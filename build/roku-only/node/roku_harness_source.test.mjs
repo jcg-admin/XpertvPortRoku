@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import {dirname, join} from "node:path";
 import test from "node:test";
 import {pathToFileURL} from "node:url";
-import {rokuHarnessURL} from "./roku_harness_source.mjs";
+import {rokuHarnessURL, videoBridgeFactory} from "./roku_harness_source.mjs";
 
 test("resolves split app and lib by package path without mixing", t => {
   const root = mkdtempSync(join(tmpdir(), "xpr-harness-roots-"));
@@ -37,4 +37,32 @@ test("resolves split app and lib by package path without mixing", t => {
   rmSync(join(root, "xupertv-app"), {recursive:true});
   rmSync(join(root, "xupertv-lib"), {recursive:true});
   assert.equal(read("components/HomeScreen/HomeScreen.brs"), "historic");
+});
+
+test("finds one historical or co-located Bridge factory in either harness layout", t => {
+  const root = mkdtempSync(join(tmpdir(), "xpr-bridge-roots-"));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  const repo = pathToFileURL(root + "/");
+  const lib = join(root, "xupertv-lib/src");
+  const current = "components/VideoPlayer/bridge/VideoBridgeFactory.brs";
+  const old = "source/VideoBridgeFactory.brs";
+  const file = (member, value) => {
+    const path = join(lib, member);
+    mkdirSync(dirname(path), {recursive:true});
+    writeFileSync(path, value);
+    return path;
+  };
+  mkdirSync(join(root, "xupertv-app/src"), {recursive:true});
+  mkdirSync(lib, {recursive:true});
+  const locate = () => videoBridgeFactory({repo, explicit:""});
+  assert.throws(locate, /Missing Roku Bridge factory/);
+  const prior = file(old, "prior");
+  assert.equal(locate().member, old);
+  assert.equal(readFileSync(locate().path, "utf8"), "prior");
+  file(current, "current");
+  assert.throws(locate, /Ambiguous Roku Bridge factory/);
+  assert.throws(() => videoBridgeFactory({source:lib}), /Ambiguous Roku Bridge factory/);
+  rmSync(prior);
+  assert.equal(locate().member, current);
+  assert.equal(readFileSync(videoBridgeFactory({source:lib}).path, "utf8"), "current");
 });

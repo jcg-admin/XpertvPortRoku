@@ -1,4 +1,4 @@
-import {rokuHarnessURL} from "./roku_harness_source.mjs";
+import {rokuHarnessURL, videoBridgeFactory} from "./roku_harness_source.mjs";
 /** Ejecuta inicio/retiro del Puente con construcción sintética. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -17,8 +17,9 @@ const blocks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
 });
 if (["owner-red", "green", "bounded", "observer-red", "observer-green"].includes(phase)) {
   assert.doesNotMatch(player, /CreateObject\("roSGNode", "BridgeTask"\)|PcBridge_LoadHost\(/);
-  assert.match(read("roku:/components/VideoPlayer/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
-  const hostSource = read("roku:/source/VideoBridgeFactory.brs");
+  const factory = videoBridgeFactory({repo:root});
+  assert.ok(read("roku:/components/VideoPlayer/VideoPlayer.xml").includes(`uri="pkg:/${factory.member}"`));
+  const hostSource = readFileSync(factory.path, "utf8");
   const host = hostSource.match(/^function ReadVideoBridgeHost\(\)[^\n]*\n[\s\S]*?^end function/m)?.[0];
   assert.ok(host);
   blocks.push(host);

@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "roku-only"))
 from build_candidate import (  # noqa: E402
+    BRIDGE_FACTORY_MEMBERS, BRIDGE_TASK_MEMBERS,
     OMIT, OWNED_CHANNEL, ROOT, admitted, roku_version, sha, validate,
 )
 
@@ -107,6 +108,24 @@ def remember_portable_member(name, identities):
             raise ValueError(f"Composed source overlap: {name}")
 
 
+def bridge_factory_member(names):
+    """Resuelve un dueño de Bridge antes de aplicar omisiones de perfil."""
+    bridge_files = BRIDGE_FACTORY_MEMBERS | BRIDGE_TASK_MEMBERS
+    basenames = {name.rsplit("/", 1)[-1].casefold() for name in bridge_files}
+    found = set()
+    for name in names:
+        if name.rsplit("/", 1)[-1].casefold() not in basenames or not admitted(name):
+            continue
+        if name not in bridge_files or name in found:
+            raise ValueError(f"Ambiguous or misplaced Bridge member: {name}")
+        found.add(name)
+    factories = found & BRIDGE_FACTORY_MEMBERS
+    task_stems = {name.rsplit(".", 1)[0] for name in found & BRIDGE_TASK_MEMBERS}
+    if len(factories) > 1 or len(task_stems) > 1:
+        raise ValueError("Ambiguous or misplaced Bridge ownership")
+    return next(iter(factories), None)
+
+
 def project_flat_replay_entry(entry):
     """Revierte sólo la línea exacta acordada con la validación Bootstrap."""
     site = rb'^([ \t]*scene = screen\.CreateScene\()"BootstrapScene"(\)[ \t]*)(?=\r?$)'
@@ -126,6 +145,7 @@ def stage_owned_sources(revision, stage, *, development=False, flat_replay=False
     roots, entries = runtime_entries(revision)
     composed = roots == COMPOSED_ROOTS
     selected = {}
+    names = []
     identities = {}
     descriptor = None
     omit = DEVELOPMENT_OMIT if development else OWNED_OMIT
@@ -134,6 +154,7 @@ def stage_owned_sources(revision, stage, *, development=False, flat_replay=False
         if root is None:
             raise ValueError("Unexpected source tree path")
         name = path.removeprefix(root + "/")
+        names.append(name)
         is_descriptor = composed and root == LIB_ROOT and name == "manifest"
         if composed and name.casefold() in APP_IDENTITIES and not is_descriptor:
             if root != APP_ROOT or APP_IDENTITIES[name.casefold()] != name:
@@ -153,6 +174,7 @@ def stage_owned_sources(revision, stage, *, development=False, flat_replay=False
             remember_portable_member(name, identities)
         selected[name] = path
 
+    bridge_factory_member(names)
     required = APP_MEMBERS if composed else {"manifest", "NOTICE.txt"}
     if not required <= selected.keys():
         raise ValueError("Missing owned manifest or notice or composed application member")
@@ -213,8 +235,8 @@ def require_owned_scene_components(stage, inventory):
 
 def compose_owned_profile(revision, stage, inventory):
     """Compone capacidades del perfil sin cambiar las reglas de admisión."""
-    factory = "source/VideoBridgeFactory.brs"
-    if factory in inventory:
+    factory = bridge_factory_member(inventory)
+    if factory is not None:
         variant = blob(revision, "build/roku-only/profiles/VideoBridgeFactory.brs")
         (stage / factory).write_bytes(variant)
     for scene_path in scene_ui_paths(stage, inventory):

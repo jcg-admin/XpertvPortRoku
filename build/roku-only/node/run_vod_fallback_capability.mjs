@@ -1,3 +1,4 @@
+import {videoBridgeFactory} from "./roku_harness_source.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -45,7 +46,7 @@ if (recovery.includes("FindNextDirectVodVariant(")) {
   parts.push(routine(read("components/VideoPlayer/vod/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }
 if (recovery.includes("ReadVideoBridgeHost(")) {
-  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+  parts.push(routine(readFileSync(videoBridgeFactory({source}).path, "utf8"), "ReadVideoBridgeHost"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
 try {
