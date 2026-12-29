@@ -17,69 +17,68 @@
     <Label text="Ajustes  &#x00B7;  XuperTV" translation="[190,60]" color="0xF8FAFCFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="42" />
     </Label>
-    <Label text="INFORMACI&#x00D3;N DEL DISPOSITIVO" translation="[190,136]" color="0xA4DEFFFF">
+    <Label text="INFORMACI&#x00D3;N DEL DISPOSITIVO" translation="[190,126]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Label id="deviceInfo" translation="[190,174]" width="1540" height="60" color="0xF8FAFCFF" wrap="true">
-      <Font role="font" uri="font:SystemFontFile" size="25" />
-    </Label>
-    <Label id="avcMark" translation="[190,236]" width="300" height="38">
-      <Font role="font" uri="font:BoldSystemFontFile" size="25" />
-    </Label>
-    <Label id="hevcMark" translation="[500,236]" width="360" height="38">
-      <Font role="font" uri="font:BoldSystemFontFile" size="25" />
-    </Label>
-    <Label id="audioCapability" translation="[900,236]" width="830" height="38" color="0xA4DEFFFF">
+    <Label id="deviceInfo" translation="[190,157]" width="1540" height="98" color="0xF8FAFCFF" wrap="true">
       <Font role="font" uri="font:SystemFontFile" size="23" />
     </Label>
-    <Label id="codecStatus" translation="[190,288]" width="1540" height="38" wrap="true">
+    <Label id="avcMark" translation="[190,260]" width="430" height="34">
+      <Font role="font" uri="font:BoldSystemFontFile" size="25" />
+    </Label>
+    <Label id="hevcMark" translation="[650,260]" width="690" height="34">
+      <Font role="font" uri="font:BoldSystemFontFile" size="25" />
+    </Label>
+    <Label id="audioCapability" translation="[190,298]" width="1540" height="30" color="0xA4DEFFFF">
+      <Font role="font" uri="font:SystemFontFile" size="23" />
+    </Label>
+    <Label id="codecStatus" translation="[190,333]" width="1540" height="48" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="23" />
     </Label>
-    <Label id="codecStatus2" translation="[190,328]" width="1540" height="52" wrap="true">
+    <Label id="codecStatus2" translation="[190,384]" width="1540" height="44" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="23" />
     </Label>
 
-    <Label text="PRIVACIDAD, HISTORIAL Y FAVORITOS" translation="[190,402]" color="0xA4DEFFFF">
+    <Label text="PRIVACIDAD, HISTORIAL Y FAVORITOS" translation="[190,434]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Rectangle id="optBg0" translation="[190,444]" width="1540" height="64" color="0x101F38FF" />
-    <Label id="opt0" text="   Borrar todo el historial" translation="[190,444]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+    <Rectangle id="optBg0" translation="[190,464]" width="1540" height="56" color="0x101F38FF" />
+    <Label id="opt0" text="Borrar todo el historial" translation="[220,464]" width="1480" height="56" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
-    <Rectangle id="optBg1" translation="[190,518]" width="1540" height="64" color="0x101F38FF" />
-    <Poster uri="pkg:/images/ui/star_gold.png" width="26" height="26" translation="[212,537]" loadDisplayMode="scaleToFit" />
-    <Label id="opt1" text="Vaciar lista de canales favoritos" translation="[250,518]" width="1460" height="64" vertAlign="center" color="0xFFFFFFFF">
+    <Rectangle id="optBg1" translation="[190,528]" width="1540" height="56" color="0x101F38FF" />
+    <Label id="opt1" text="Vaciar lista de canales favoritos" translation="[220,528]" width="1480" height="56" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
 
-    <Label text="CONTROL PARENTAL" translation="[190,610]" color="0xA4DEFFFF">
+    <Label text="CONTROL PARENTAL" translation="[190,598]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Rectangle id="optBg2" translation="[190,652]" width="1540" height="64" color="0x101F38FF" />
-    <Label id="opt2" text="   Configurar PIN +18" translation="[190,652]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+    <Rectangle id="optBg2" translation="[190,628]" width="1540" height="56" color="0x101F38FF" />
+    <Label id="opt2" text="Configurar PIN +18" translation="[220,628]" width="1480" height="56" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
-    <Label text="ESTADO DE RED" translation="[190,730]" color="0xA4DEFFFF">
+    <Label text="ESTADO DE RED" translation="[190,698]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Rectangle id="optBg3" translation="[190,766]" width="1540" height="64" color="0x101F38FF" />
-    <Label id="opt3" text="   Actualizar estado de red de Roku" translation="[190,766]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+    <Rectangle id="optBg3" translation="[190,728]" width="1540" height="56" color="0x101F38FF" />
+    <Label id="opt3" text="Actualizar estado de red de Roku" translation="[220,728]" width="1480" height="56" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
 
-    <Label id="status" translation="[190,878]" width="1540" height="62" color="0x94A3B8FF" wrap="true">
+    <Label id="status" translation="[190,802]" width="1540" height="56" color="0x94A3B8FF" wrap="true">
       <Font role="font" uri="font:SystemFontFile" size="22" />
     </Label>
-    <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" color="0x64748BFF">
+    <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" width="610" height="32" color="0xA4DEFFB3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <AppIdentityLabel id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0xA4DEFFB3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </AppIdentityLabel>
-    <Label id="networkDiagnostic" translation="[190,1003]" width="1540" height="28" color="0xCBD5E1FF">
+    <Label id="networkDiagnostic" translation="[190,866]" width="1540" height="31" wrap="true" color="0xCBD5E1FF">
       <Font role="font" uri="font:SystemFontFile" size="18" />
     </Label>
-    <Label id="observabilityDiagnostic" translation="[190,1030]" width="1540" height="28" color="0x94A3B8FF">
+    <Label id="observabilityDiagnostic" translation="[190,901]" width="1540" height="31" wrap="true" color="0x94A3B8FF">
       <Font role="font" uri="font:SystemFontFile" size="18" />
     </Label>
   </children>

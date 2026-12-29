@@ -21,15 +21,14 @@ end sub
 sub OnSettingsShown(event as Object)
     if event.GetData() <> true then return
     if m.top.visible = false then return
-    ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
+    device = CreateObject("roDeviceInfo")
+    ShowConnectionSnapshot(device)
     hw = Hardware_Detect()
-    name = SafeStr(hw.modelName)
-    if name = "" then name = "Roku " + SafeStr(hw.model)
-    mode = SafeStr(hw.videoMode)
-    if mode = "" then mode = "No determinado"
-    m.info.text = "Modelo: " + name + "   ·   Resolución: " + mode
-    m.avcMark.text = "H.264 " + Hardware_Mark(hw.avc)
-    m.hevcMark.text = "HEVC/H.265 " + Hardware_Mark(hw.hevc)
+    graphicsMode = invalid
+    if device <> invalid then graphicsMode = device.GetDisplayMode()
+    m.info.text = BuildSettingsDevicePresentation(hw, graphicsMode)
+    m.avcMark.text = "H.264: " + HardwareSupportStatusText(hw.avc)
+    m.hevcMark.text = "HEVC/H.265: " + HardwareSupportStatusText(hw.hevc)
     m.avcMark.color = CodecMarkColor(hw.avc)
     m.hevcMark.color = CodecMarkColor(hw.hevc)
     guidance = BuildSettingsCodecGuidance(hw.avc, hw.hevc)
@@ -40,7 +39,7 @@ sub OnSettingsShown(event as Object)
         m.codec2.color = "0xA4DEFFFF"
         m.codec2.text = guidance.alternativeNote
     end if
-    m.labels[2].text = Tern(v4a10(), "   Cambiar PIN +18", "   Configurar PIN +18")
+    m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
     m.status.text = ""
     HighlightSettings()
 end sub
@@ -242,7 +241,7 @@ sub OnSettingsPinButton(event as Object)
     end if
 end sub
 sub RefreshParentalOptions()
-    m.labels[2].text = Tern(v4a10(), "   Cambiar PIN +18", "   Configurar PIN +18")
+    m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
     HighlightSettings()
 end sub
 sub OnSettingsPinClosed(event as Object)
