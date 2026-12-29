@@ -101,3 +101,32 @@ class EmbeddedHostBuildTest(unittest.TestCase):
         self.assertNotEqual(preview.returncode, 0)
         self.assertIn(b"contract fields", preview.stderr)
         self.assertEqual(list(self.custody.iterdir()), [])
+
+    def test_outer_writer_refuses_changed_library_or_receipt_before_custody(self):
+        self.review.admit_outer()
+        for path, diagnostic in (
+            (self.inner.output, b"Inner library pin differs"),
+            (self.review.receipt, b"Inner receipt pin differs"),
+        ):
+            with self.subTest(path=path):
+                raw = path.read_bytes()
+                path.write_bytes(raw + b"\n")
+                result = self.build()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(list(self.custody.iterdir()), [])
+                path.write_bytes(raw)
+
+    def test_outer_writer_refuses_nonprivate_and_indirect_destinations(self):
+        self.review.admit_outer()
+        self.custody.chmod(0o755)
+        unsafe = self.build()
+        self.assertNotEqual(unsafe.returncode, 0)
+        self.assertIn(b"directory accessible only to its owner", unsafe.stderr)
+        self.custody.chmod(0o700)
+        link = self.inner.work / "alias"
+        link.symlink_to(self.custody, target_is_directory=True)
+        indirect = self.build(link / self.output.name)
+        self.assertNotEqual(indirect.returncode, 0)
+        self.assertIn(b"direct private custody outside the checkout", indirect.stderr)
+        self.assertEqual(list(self.custody.iterdir()), [])
