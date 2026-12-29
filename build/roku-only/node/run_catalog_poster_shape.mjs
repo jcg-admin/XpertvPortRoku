@@ -1,12 +1,12 @@
 /** Ejecuta la selección de imágenes, sin abrir ninguna URL. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {join} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green"].includes(phase));
+assert.ok(source && brs && ["red","green","episode-art-red","episode-art-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source,filename),"utf8");
   return names.map(name => {
@@ -17,6 +17,7 @@ function extract(filename, names) {
   });
 }
 const code = [
+  `function IncludeEpisodeArtwork() as Boolean\nreturn ${phase.startsWith("episode-art-")}\nend function`,
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs", ["ImageUrlsForItem", "FirstImageUrl"]),
   ...extract("source/ChannelUtilities.brs", ["SafeStr"]),
   ...["CatalogPosterShapeFixture.brs","check_value.brs"].map(name =>
@@ -26,7 +27,7 @@ const dir = mkdtempSync(join(tmpdir(),"xpr-poster-shape-"));
 try {
   const program = join(dir,"Probe.brs");
   writeFileSync(program,code.join("\n"));
-  const result = spawnSync(resolve(brs),["-r",dir,program],{encoding:"utf8",timeout:15000});
+  const result = runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   process.stdout.write(result.stdout);
@@ -39,9 +40,9 @@ try {
     console.log("SUMMARY red 1 PASS; malformed list aborts callback");
   } else {
     assert.equal(result.stderr,"");
-    assert.deepEqual(outcomes,Array(5).fill("PASS"));
-    assert.match(result.stdout,/^FAILURES= 0\s*$/m);
-    console.log("SUMMARY green 5 PASS 0 FAIL");
+    assert.deepEqual(outcomes, phase === "episode-art-red" ? [...Array(5).fill("PASS"),"FAIL","FAIL","FAIL","PASS"] : Array(phase === "episode-art-green" ? 9 : 5).fill("PASS"));
+    assert.match(result.stdout, phase === "episode-art-red" ? /^FAILURES= 3\s*$/m : /^FAILURES= 0\s*$/m);
+    console.log(`SUMMARY ${phase} ${outcomes.filter(x => x === "PASS").length} PASS ${outcomes.filter(x => x === "FAIL").length} FAIL`);
   }
 } finally {
   rmSync(dir,{recursive:true,force:true});

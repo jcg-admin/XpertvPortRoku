@@ -1,9 +1,9 @@
 /** Ejercita la paginación real con tareas y renderizado sintéticos. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 
 const [brs, source, requestedPhase] = process.argv.slice(2);
 const observerCase = ["observer-red", "observer-green"].includes(requestedPhase);
@@ -17,7 +17,8 @@ const firstEmpty = requestedPhase === "inconsistent-first-page";
 const totalContract = requestedPhase === "total-contract-green";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
 const envelope = requestedPhase === "page-envelope";
-const phase = envelope || totalContract || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const recommend = requestedPhase.startsWith("recommend-");
+const phase = recommend || envelope || totalContract || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -78,6 +79,7 @@ try {
     : continuation.replace("    CheckFilteredContinuationNotice()", "");
   const later = ["malformed-later-red", "malformed-later-green"].includes(requestedPhase);
   let fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
+  if (!recommend) fixtureCode = fixtureCode.replace("    CheckRecommendedPageEnvelope()\n", "");
   if (!envelope) fixtureCode = fixtureCode.replace("    CheckPageEnvelope()\n", "");
   if (!categoryRetirement) fixtureCode = fixtureCode.replace("    CheckLockedCategoryRetiresVodPage()\n", "");
   if (!retryFilter) fixtureCode = fixtureCode.replace("    CheckFilterDuringPartialRetry()\n", "");
@@ -98,7 +100,7 @@ try {
   }
   if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   if (requestedPhase === "identity-red") {
     process.stdout.write(result.stdout);
@@ -111,7 +113,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(59).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  assert.deepEqual(outcomes, recommend ? [...Array(52).fill("PASS"), ...(requestedPhase === "recommend-red" ? ["FAIL","FAIL","FAIL","FAIL","FAIL","PASS"] : Array(6).fill("PASS"))] : envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(59).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :

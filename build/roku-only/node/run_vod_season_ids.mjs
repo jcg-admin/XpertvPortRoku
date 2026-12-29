@@ -1,10 +1,10 @@
 /** Ejecuta selección y propiedad de temporadas con tareas sintéticas. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-const [source, brs, mode] = process.argv.slice(2);
+import { join } from "node:path";
+const [source, brs, mode = "green"] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
@@ -19,6 +19,8 @@ const names = ["BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodD
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
 const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "HasVodSeasonRestrictionShape", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
+  `function IncludeSeasonOrder() as Boolean\nreturn ${mode.startsWith("season-order-")}\nend function`,
+  `function IncludeEpisodeArtworkFallback() as Boolean\nreturn ${mode.startsWith("artwork-")}\nend function`,
   `function IncludeDuplicateSeasonDirectory() as Boolean\nreturn ${mode === "duplicate-directory"}\nend function`,
   `function IncludeMalformedSeason() as Boolean\nreturn ${mode === "malformed-season"}\nend function`,
   `function IncludeEmptySeasonFocus() as Boolean\nreturn ${mode === "empty-season-focus"}\nend function`,
@@ -34,13 +36,14 @@ const work = mkdtempSync(join(tmpdir(), "xpr-season-ids-"));
 try {
   const file = join(work, "Probe.brs");
   writeFileSync(file, code.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", work, file], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", work, file], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" ? 17 : 13).fill("PASS"));
-  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
+  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.match(result.stdout, mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
     assert.ok(lines.every(line => !/synthetic-private|https?:|series-root|season-two|chapter-two/.test(line)),

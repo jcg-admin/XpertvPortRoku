@@ -66,11 +66,15 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
     end for
 end sub
 
-function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic) as Object
+function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic, detail = invalid as Dynamic, parentDetail = invalid as Dynamic) as Object
     episodes = []
+    fallback = ""
+    if Type(detail) = "roAssociativeArray" then fallback = imageFor(detail)
+    if fallback = "" and Type(parentDetail) = "roAssociativeArray" then fallback = imageFor(parentDetail)
+    if fallback = "" then fallback = imageFor(series)
     for each episode in rows
         if Type(episode) = "roAssociativeArray" and validId(episode.contentId) and admitRow(episode)
-            if imageFor(episode) = "" then episode.posterUrl = imageFor(series)
+            if imageFor(episode) = "" then episode.posterUrl = fallback
             episodes.Push(episode)
         end if
     end for
@@ -84,3 +88,37 @@ function IsRecognizableVodEpisodeList(rows as Object, validId as Dynamic, validR
     end for
     return false
 end function
+
+function VodSeasonNumericSortKey(group as Object) as String
+    text = SafeStr(group.key).Trim()
+    for i = 1 to Len(text)
+        if Instr(1, "0123456789", Mid(text, i, 1)) = 0 then return ""
+    end for
+    while Len(text) > 1 and Left(text, 1) = "0"
+        text = Mid(text, 2)
+    end while
+    return text
+end function
+
+function VodSeasonComesBefore(candidate as Object, previous as Object) as Boolean
+    candidateNumber = VodSeasonNumericSortKey(candidate)
+    previousNumber = VodSeasonNumericSortKey(previous)
+    if candidateNumber = "" then return false
+    if previousNumber = "" then return true
+    if Len(candidateNumber) <> Len(previousNumber) then return Len(candidateNumber) < Len(previousNumber)
+    return candidateNumber < previousNumber
+end function
+
+sub OrderVisibleVodSeasons(groups as Object)
+    ' Orden numérico estable; los rótulos sin número conservan su orden.
+    for i = 1 to groups.Count() - 1
+        candidate = groups[i]
+        j = i - 1
+        while j >= 0
+            if not VodSeasonComesBefore(candidate, groups[j]) then exit while
+            groups[j + 1] = groups[j]
+            j -= 1
+        end while
+        groups[j + 1] = candidate
+    end for
+end sub

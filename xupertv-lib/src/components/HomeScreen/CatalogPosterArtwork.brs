@@ -156,7 +156,7 @@ function ImageUrlsForItem(it as Object) as Object
     urls = []
     seen = {}
     if it = invalid then return urls
-    for each field in ["showIconUrl", "posterUrl", "showPosterUrl", "poster", "image", "iconUrl", "icon", "coverUrl", "cover", "imageUrl", "backdropUrl", "backdrop", "landscapeUrl", "landscape", "wideImage", "bannerImage", "showBackdropUrl"]
+    for each field in ["showIconUrl", "posterUrl", "showPosterUrl", "poster", "image", "iconUrl", "icon", "coverUrl", "cover", "imageUrl", "picture", "pic", "backdropUrl", "backdrop", "landscapeUrl", "landscape", "wideImage", "bannerImage", "showBackdropUrl"]
         v = it[field]
         if v <> invalid and GetInterface(v, "ifString") <> invalid
             u = SafeStr(v).Trim()

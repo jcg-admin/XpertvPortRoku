@@ -1,0 +1,11 @@
+PASS {"actual":"https://fixture.invalid/public/cover.png","expected":"https://fixture.invalid/public/cover.png","label":"Known scalar artwork remains first"}
+PASS {"actual":"https://fixture.invalid/public/cover.png","expected":"https://fixture.invalid/public/cover.png","label":"Malformed list cannot discard known scalar artwork"}
+PASS {"actual":0,"expected":0,"label":"Malformed list without scalar artwork yields no image"}
+PASS {"actual":"https://fixture.invalid/public/cover.png,https://fixture.invalid/public/icon.png,https://fixture.invalid/public/backdrop.png","expected":"https://fixture.invalid/public/cover.png,https://fixture.invalid/public/icon.png,https://fixture.invalid/public/backdrop.png","label":"Mixed row shapes keep valid images, icon priority and scalar deduplication"}
+PASS {"actual":"","expected":"","label":"A valid empty poster list does not produce a phantom image"}
+FAIL {"actual":"","expected":"https://fixture.invalid/images/chapter.png","label":"Episode picture alias is a valid artwork candidate"}
+FAIL {"actual":"","expected":"https://fixture.invalid/images/chapter-alt.png","label":"Episode pic alias is a valid artwork candidate"}
+FAIL {"actual":"https://fixture.invalid/images/chapter.png","expected":"https://fixture.invalid/images/chapter.png,https://fixture.invalid/images/chapter-alt.png","label":"Known poster retains priority and aliases are deduplicated"}
+PASS {"actual":0,"expected":0,"label":"Nontext artwork aliases never become URLs"}
+FAILURES= 3
+SUMMARY episode-art-red 6 PASS 3 FAIL
