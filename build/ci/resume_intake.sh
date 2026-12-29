@@ -24,14 +24,15 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        ci:refs/heads/develop:refs/heads/refactor/verify-development-integration|\
-        roku:refs/heads/develop:refs/heads/fix/subtitle-cue-handoff|\
-        experiment:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-worker-release) ;;
+        ci-sync:refs/heads/develop:refs/heads/refactor/verify-development-integration) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
     g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor:refs/anchors/$lane"
     [ "$(g rev-parse FETCH_HEAD)" = "$base" ] || fail 'Fetched anchor differs'
+    prior=fd4e329a87d89034b7ada61ba39e0571504accb4
+    g fetch -q --no-tags --no-recurse-submodules "$url" "$source:refs/anchors/prior"
+    [ "$(g rev-parse FETCH_HEAD)" = "$prior" ] || fail 'PR head changed'
     repo=$carriers
     g fetch -q --depth=1 --no-tags --no-recurse-submodules "$url" "$carrier_ref:refs/anchors/carrier"
     [ "$(g rev-parse FETCH_HEAD)" = "$carrier" ] || fail 'Carrier differs'
@@ -47,6 +48,8 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     g bundle unbundle "$work/item" >/dev/null
     g merge-base --is-ancestor "$base" "$head" || fail 'Unrelated provenance'
     [ "$(g rev-list --count "$base..$head")" = "$commits" ] || fail 'Incoming commit count differs'
+    g merge-base --is-ancestor "$prior" "$head" || fail 'Previous PR head is not preserved'
+    [ "$(g show -s --format=%P "$head")" = "$prior $base" ] || fail 'Synchronization parents differ'
     g diff --check "$base..$head"
     g fsck --strict --no-dangling "$head"
     gate=$PWD/.agents/tools/git_gate.py
@@ -68,4 +71,4 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     fi
     printf '%s %s %s %s\n' "$mode" "$lane" "$head" "$sha"
 done < build/ci/resume_intake.tsv
-[ "$n" = 3 ] || fail 'Wrong number of lanes'
+[ "$n" = 1 ] || fail 'Wrong number of lanes'
