@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from roku.source_locator import current
+from roku.source_locator import current_product, revision_bytes
 import subprocess
 import tempfile
 
@@ -93,9 +93,18 @@ STOP = r"""
 
 
 def read(path, original):
+    path = Path(path)
+    if path.is_relative_to(APP):
+        relative = path.relative_to(APP).as_posix()
+        return (revision_bytes(ROOT, BASE, relative).decode("utf-8") if original
+                else current_product(ROOT, relative).read_text(encoding="utf-8"))
     if original:
-        return subprocess.check_output(["git", "show", BASE+":"+str(path).replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)], cwd=ROOT, text=True)
-    return current(ROOT / APP, Path(path).relative_to(APP).as_posix()).read_text()
+        return subprocess.check_output(
+            ["git", "show", BASE + ":" + str(path).replace(
+                "xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)],
+            cwd=ROOT, text=True,
+        )
+    return path.read_text(encoding="utf-8")
 
 
 def client(original):

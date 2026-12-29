@@ -1,12 +1,9 @@
 """Prueba emisión de códigos propios sin abrir una conexión."""
 import argparse
 from pathlib import Path
-import sys
 
-FIXTURES = Path(__file__).resolve().parents[3] / "tests/roku/catalog_timeout"
-sys.path.insert(0, str(FIXTURES))
-
-from replay import HERE, load, routines, run
+from run_catalog_timeout import HERE, load, routines, run
+from source_locator import BRIDGE_TASK
 
 
 def main():
@@ -19,10 +16,13 @@ def main():
     portal_body = load(args.source, portal)
     entry = "PortalRequestTask" if b"sub PortalRequestTask()" in portal_body else "XuperTask"
     snippets = [
-        routines(load(args.source, "components/bridge/BridgeTask.brs"), ["RunBridgeTask"]),
+        routines(load(args.source, BRIDGE_TASK), ["RunBridgeTask"]),
         routines(portal_body, [entry]),
         routines(load(args.source, "components/VideoPlayer/hls/ManifestProxy.brs"), ["RunProxy"]),
     ]
+    if b"ReadPortalRequestCandidates(" in portal_body:
+        candidates = load(args.source, "source/PortalRequestCandidates.brs")
+        snippets.append(routines(candidates, ["ReadPortalRequestCandidates"]))
     fixture = (HERE / "internal_errors_fixture.brs").read_bytes()
     if entry == "PortalRequestTask":
         fixture = fixture.replace(b"    XuperTask()", b"    PortalRequestTask()")
