@@ -5,9 +5,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [source, brs, phase = 'green'] = process.argv.slice(2);
-function extract(path, name) {
+function extract(path, name, kind = "sub") {
     const script = readFileSync(join(source, path), "utf8");
-    const re = new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "gm");
+    const re = new RegExp(`^${kind} ${name}\\([^\\n]*\\n[\\s\\S]*?^end ${kind}\\r?$`, "gm");
     const matches = [...script.matchAll(re)];
     assert.equal(matches.length, 1, name);
     return matches[0][0];
@@ -17,6 +17,8 @@ try {
     const entry = join(dir, "Test.brs");
     writeFileSync(join(dir, "manifest"), "title=Proxy delivery model\nmajor_version=1\n");
     writeFileSync(entry, [
+        extract("components/VideoPlayer/VideoPlayer.brs", "StreamFormatForUrl", "function"),
+        `function CheckDashStartup() as Boolean\nreturn ${phase === "dash"}\nend function`,
         extract("components/VideoPlayer/hls/ManifestProxy.brs", "ServeOne"),
         extract("components/VideoPlayer/hls/LiveManifestTransport.brs", "StartLive")
             .replace('createObject("roSGNode", "ManifestProxy")', "MakeFixtureProxy()"),
@@ -30,13 +32,13 @@ try {
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
+    process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
     const relative = phase === "red-relative" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS");
     const startup = phase.startsWith("startup-")
         ? [...Array(2).fill(phase === "startup-red" ? "FAIL" : "PASS"), "PASS"] : [];
-    assert.deepEqual(outcomes, [...Array(10).fill("PASS"), ...relative, ...startup]);
+    assert.deepEqual(outcomes, [...Array(10).fill("PASS"), ...relative, ...startup, ...(phase === "dash" ? ["PASS"] : [])]);
     assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red-relative" ? 3 : phase === "startup-red" ? 2 : 0}\\s*$`));
-    process.stdout.write(result.stdout);
 } finally {
     rmSync(dir, {recursive: true, force: true});
 }
