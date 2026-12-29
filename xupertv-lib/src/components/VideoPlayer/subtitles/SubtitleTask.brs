@@ -9,13 +9,17 @@ sub RunSrt()
     end if
     tmp = "tmp:/srt_" + Str(Rnd(2147483647)).Trim() + ".srt"
     xfer = CreateObject("roUrlTransfer")
+    if xfer = invalid then
+        CompleteSubtitleTask("transport_error", [])
+        return
+    end if
     xfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     xfer.InitClientCertificates()
     xfer.SetUrl(url)
     ok = xfer.GetToFile(tmp)
     ba = CreateObject("roByteArray")
     loaded = false
-    if ok = 200 then loaded = ba.ReadFile(tmp)
+    if ok = 200 and ba <> invalid then loaded = ba.ReadFile(tmp)
     DeleteFile(tmp)
     if ok <> 200
         ' Sin una primera descarga válida no reinterpretar otra respuesta.
@@ -25,11 +29,13 @@ sub RunSrt()
         CompleteSubtitleTask(resultCode, [])
         return
     end if
-    if loaded
-        text = BytesToUtf8(ba)
-    else
-        text = xfer.GetToString()
+    if not loaded
+        ' Sólo se admite el cuerpo de la respuesta cuyo estado se verificó.
+        ' No realizar una segunda solicitud con posible estado distinto.
+        CompleteSubtitleTask("local_read_error", [])
+        return
     end if
+    text = BytesToUtf8(ba)
     if text = invalid or text = "" then
         CompleteSubtitleTask("no_cues", [])
         return
