@@ -14,6 +14,7 @@ CHANGELOG = Path("CHANGELOG.rst")
 UNRELEASED = b"Unreleased\n----------\n"
 OID = re.compile(r"[0-9a-f]{40}")
 MAX_CANARY_PLAN_BYTES = 64 * 1024
+MAX_CHANGELOG_COMMITS = 4096
 
 
 def git(*args):
@@ -116,6 +117,51 @@ def check_promotion(revision, canary_path):
     }
 
 
+def exact_commit(revision):
+    if not OID.fullmatch(revision) or revision == "0" * 40:
+        return False
+    result = subprocess.run(
+        ["git", "-c", "protocol.allow=never", "cat-file", "-t", revision],
+        capture_output=True, check=False,
+    )
+    return result.returncode == 0 and result.stdout.strip() == b"commit"
+
+
+def draft_changelog(baseline, candidate):
+    """Genera notas preliminares desde objetos Git, sin modificar archivos."""
+    require(exact_commit(baseline) and exact_commit(candidate),
+            "Expected exact baseline and candidate commits")
+    require(git("rev-parse", "--is-shallow-repository").strip() == b"false",
+            "Expected complete Git history for the changelog")
+    ancestry = subprocess.run(
+        ["git", "-c", "protocol.allow=never", "merge-base", "--is-ancestor", baseline, candidate],
+        check=False,
+    )
+    require(baseline != candidate and ancestry.returncode == 0,
+            "Expected a strict ancestral baseline")
+    raw = git("-c", "protocol.allow=never", "log", "--no-notes",
+              "--no-show-signature", "--no-decorate", "--no-color", "--encoding=UTF-8",
+              f"--max-count={MAX_CHANGELOG_COMMITS + 1}", "-z", "--format=%H%x00%s",
+              f"{baseline}..{candidate}", "--")
+    fields = raw.split(b"\x00")
+    require(len(fields) > 1 and len(fields) % 2 == 1 and fields[-1] == b"",
+            "Expected delimited changelog commits")
+    entries = {}
+    for commit, subject in zip(fields[0:-1:2], fields[1:-1:2]):
+        oid = commit.decode("ascii")
+        require(OID.fullmatch(oid) and oid not in entries, "Invalid changelog commit identity")
+        entries[oid] = subject.decode("utf-8")
+    require(len(entries) <= MAX_CHANGELOG_COMMITS, "Changelog range exceeds the commit limit")
+    return {
+        "schema": "xpr_changelog_draft_v1",
+        "status": "DRAFT",
+        "baseline": baseline,
+        "candidate": candidate,
+        "order": "commit_oid_ascending",
+        "commits": [{"commit": oid, "subject": entries[oid]} for oid in sorted(entries)],
+    }
+
+
 def prepare(version):
     """Modifica únicamente ambos manifiestos y el changelog revisable."""
     new = version_tuple(version)
@@ -179,6 +225,9 @@ def main():
     promotion = commands.add_parser("check-promotion")
     promotion.add_argument("revision")
     promotion.add_argument("canary_plan", type=Path)
+    drafting = commands.add_parser("draft-changelog")
+    drafting.add_argument("baseline")
+    drafting.add_argument("candidate")
     editing = commands.add_parser("prepare")
     editing.add_argument("version")
     args = parser.parse_args()
@@ -187,6 +236,8 @@ def main():
             result = prepare(args.version)
         elif args.command == "check-promotion":
             result = check_promotion(args.revision, args.canary_plan)
+        elif args.command == "draft-changelog":
+            result = draft_changelog(args.baseline, args.candidate)
         else:
             result = plan(args.lane, args.revision, args.version)
     except (ValueError, OSError, RecursionError, subprocess.CalledProcessError) as error:

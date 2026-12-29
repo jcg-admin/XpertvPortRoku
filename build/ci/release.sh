@@ -4,10 +4,11 @@ set -eu
 
 case "${1-}" in
     plan) [ "$#" -eq 3 ] || [ "$#" -eq 4 ] || exit 2 ;;
-    check-promotion) [ "$#" -eq 3 ] || exit 2 ;;
+    check-promotion|draft-changelog) [ "$#" -eq 3 ] || exit 2 ;;
     prepare) [ "$#" -eq 2 ] || exit 2 ;;
     *) printf '%s\n' 'Usage: release.sh plan canary|stable FULL_COMMIT [X.Y.Z]' \
         '       release.sh check-promotion FULL_COMMIT CANARY_PLAN_JSON' \
+        '       release.sh draft-changelog BASE_COMMIT CANDIDATE_COMMIT' \
         '       release.sh prepare X.Y.Z' >&2; exit 2 ;;
 esac
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
