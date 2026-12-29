@@ -1430,14 +1430,14 @@
         "native-media-selection",
         "roku-source-organization"
       ],
-      "entry": "Arquitectura coordina Media, Video, Audio y Rendimiento. Usar sólo API y capacidades oficiales; conservar Modelo B autónomo como frontera.",
+      "entry": "Arquitectura coordina Media, Video, Audio y Rendimiento en una rama experimental separada. Usar sólo mecanismos oficiales y conservar Modelo B autónomo como frontera.",
       "done": "Decisión viable, no viable o inconclusa por combinación multimedia, con alcance, evidencia y bloqueos. Distinguir decodificación del hardware, codificación y remultiplexado. Un ZIP o compilación no acredita ejecución.",
       "test": "Diseñar controles reproducibles en Roku HD y 4K con fuentes sintéticas o autorizadas y Bridge apagado. Medir latencia, continuidad y sincronía A/V; medir CPU y memoria sólo con instrumentación oficial disponible. Separar dobles, loopback y ejecución física.",
-      "residual": "Definir umbrales antes de medir. No incluye exploits, jailbreak ni evasión de restricciones; sin empaquetado ni publicación. Cualificación física NOT_RUN hasta contar con autorización y evidencia propia.",
+      "residual": "Bloqueado para ejecución Roku ARM hasta identificar un runtime soportado y verificable, ABI y bibliotecas de espacio de usuario documentadas y una API de hardware oficial. Revisar la recuperación antes de cualquier modificación autorizada. Linux por software ya pasó y no se repitió; no acredita Roku. Registrar evidencia física por separado (NOT_RUN). Se excluyen jailbreak operativo, portación para eludir el aislamiento, empaquetado y publicación.",
       "acceptance": "not_granted",
       "evidence": [],
       "context": "doc/architecture/target-architecture-and-evolution.rst",
-      "disposition": "Spike P0; no implementa ni autoriza una capacidad productiva."
+      "disposition": "Spike P0 abierto, en cola y bloqueado por prerrequisitos de ejecución Roku; no implementa ni autoriza una capacidad productiva."
     }
   ],
   "scope_revision": "94e4d416e65ba634782357a8214ed6b3de668e92",
