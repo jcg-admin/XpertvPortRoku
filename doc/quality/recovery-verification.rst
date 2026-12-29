@@ -864,3 +864,30 @@ Matriz de seguimiento priorizada
   resultado y evidencia observable. Los criterios de corrección
   anteriores siguen pendientes de comprobación y aceptación; no se
   acredita construcción ni se requiere publicar evidencia privada.
+
+Seguimiento físico de LAB-0009
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Esta observación corresponde a LAB-0009, no a LAB-0008 ni a las
+pruebas de corrección sobre fuentes. El equipo observado fue un Roku
+3900RW con Roku OS 16.0.4, no el 3930 referido en pruebas anteriores.
+La interfaz mostró 720p; ese dato no determina la capacidad máxima
+de decodificación del equipo. Se mostró un aviso de H.265 no
+compatible y el intento VOD quedó bloqueado; el aviso no demuestra
+que todas las fuentes disponibles sean incompatibles.
+
+* **Media y Detalle (P0):** confirmar la variante seleccionada, su
+  compatibilidad real y si el proveedor autorizado ofrece una
+  alternativa reproducible. Separar incompatibilidad de transporte.
+* **Audio (P0):** el OSD presentó filas de audio como opciones de
+  calidad y mostró español e inglés. Dirección reportó que no
+  escuchó un cambio. Verificar nombres de pista, selección efectiva
+  y sonido audible; el idioma mostrado no acredita el recibido.
+* **Subtítulos y SceneGraph (P0):** el OSD mostró cuadros en lugar de
+  caracteres, incluso en la opción de subtítulos. Dirección reportó
+  que no aparecieron subtítulos. Verificar glifos del menú y, por
+  separado, texto sincronizado de una pista conocida y disponible.
+* **Calidad:** mantener por separado los resultados físicos de cada
+  laboratorio, testimonios y pruebas sobre fuentes. No trasladar
+  aceptación a otro corte ni marcar estas correcciones como aceptadas
+  sin evidencia específica.
