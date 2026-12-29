@@ -20,6 +20,8 @@ PORTAL_PREFLIGHTS = [
 RUNNERS = (
     ("run_scene_overlay_navigation.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
+    ("run_settings_preference_lifecycle.mjs", "green"),
+    ("run_parental_pin_persistence.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
