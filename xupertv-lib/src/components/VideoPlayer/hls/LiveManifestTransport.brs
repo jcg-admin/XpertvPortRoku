@@ -2,6 +2,10 @@ sub StartLive(url as String, headers as Object, fbUrls = invalid as Dynamic, fbH
     RetireProxyForVod()
     m.lastDirectUrl = url
     m.streamHeaders = headers
+    if StreamFormatForUrl(url, "") = "dash"
+        PlayUrl(url, headers, true, "dash")
+        return
+    end if
     proxy = createObject("roSGNode", "ManifestProxy")
     if proxy <> invalid
         proxy.generation = m.liveGen
