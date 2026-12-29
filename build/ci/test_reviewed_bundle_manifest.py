@@ -84,3 +84,38 @@ class ManifestTest(unittest.TestCase):
         record["commits"] = [dict(oid=record["head"], parent=record["base"], changes=pair[:1])]
         with self.assertRaisesRegex(ValueError, "Expected"):
             read_candidate(True)
+
+    def test_archive_checkpoint_is_not_another_linear_profile(self):
+        from reviewed_bundle_manifest import read_manifest
+
+        base = "0dafd2c842a21f559068396d4282ee3add857904"
+        first = "8fb85f45bb955dd3f433f908a404e3162b975620"
+        second = "bec32b6ed5c03db995418c1b4821b682da02c986"
+        merge = "afd861da02b23c19082f1bd748bdd4fc8a3ba093"
+        ref = "refs/heads/fix/standalone-archive-guard"
+        prototype = dict(self.record["commits"][0]["changes"][0], old="f" * 40, status="M")
+        record = dict(self.record, version=4, base=base, head=merge, source_ref=ref,
+                      target_ref=ref, commits=[
+                          dict(oid=first, parent=base, changes=[
+                              dict(prototype, path="build/roku/test_embedded_archive_guard.py")]),
+                          dict(oid=second, parent=first, changes=[
+                              dict(prototype, path="build/roku/embedded_archive_guard.py")])
+                      ])
+
+        def read_candidate(allow_checkpoint=False):
+            raw = json.dumps(record).encode()
+            self.path.write_bytes(raw)
+            if allow_checkpoint:
+                return read_manifest(self.path, digest(raw), allow_archive_checkpoint=True)
+            return read_manifest(self.path, digest(raw), allow_archive_guard=True)
+
+        with self.assertRaisesRegex(ValueError, "Unrecognized"):
+            read_candidate()
+        self.assertEqual(read_candidate(True), record)
+        for field, value in (("head", second), ("base", second),
+                             ("target_ref", "refs/heads/develop")):
+            with self.subTest(field=field):
+                previous, record[field] = record[field], value
+                with self.assertRaises(ValueError):
+                    read_candidate(True)
+                record[field] = previous
