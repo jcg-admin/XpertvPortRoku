@@ -34,6 +34,7 @@ const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome", ...(scene.includes("sub RetireIntroTimer(") ? ["RetireIntroTimer"] : [])].map(matchSub),
+  ...(scene.includes("SceneHasVisibleOverlay(") ? [read("source/SceneOverlayNavigation.brs")] : []),
   read("source/AppTitleVersionLabel.brs"),
   "function FixtureManifest() as Object\nreturn {title:" + quote(title) +
     ",major_version:" + quote(major_version) + ",minor_version:" + quote(minor_version) +
