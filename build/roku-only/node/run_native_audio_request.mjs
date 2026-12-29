@@ -6,8 +6,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, interpreter, phase] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green", "menu-red", "menu-green", "route-red", "route-green"].includes(phase));
+assert.ok(source && interpreter && ["red", "green", "menu-red", "menu-green", "route-red", "route-green", "ownership-red", "ownership-green"].includes(phase));
 const code = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
+const ownership = phase.startsWith("ownership-");
 const route = phase.startsWith("route-");
 const menu = phase.startsWith("menu-") || route;
 const method = code.match(/^sub ApplyAudioChoice\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
@@ -17,8 +18,9 @@ const work = mkdtempSync(join(tmpdir(), "xpr-native-audio-request-"));
 try {
   const entry = join(work, "Probe.brs");
   writeFileSync(entry, [method, `function CheckAudioRoutes() as Boolean\nreturn ${route}\nend function`, read("NativeAudioRequestFixture.brs"),
+    `function CheckNativeAudioOwnership() as Boolean\nreturn ${ownership}\nend function`,
+    readFileSync(join(source, "source/NativeAudioTracks.brs"), "utf8"),
     ...(menu ? [code.match(/^function GetAudioChoices\([^\n]*\n[\s\S]*?^end function/m)?.[0],
-      readFileSync(join(source, "source/NativeAudioTracks.brs"), "utf8"),
       read("NativeAudioMenuConfirmationFixture.brs")] : ["sub CheckMenuConfirmation()\nend sub"]),
     read("../../../tests/roku/check_value.brs")].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", work, entry],
@@ -29,7 +31,7 @@ try {
   process.stdout.write(result.stdout);
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
   assert.deepEqual(observed, phase === "red"
-    ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : [...Array(5).fill("PASS"), ...(menu ? (phase === "menu-red"
+    ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : [...Array(5).fill("PASS"), ...(ownership ? (phase === "ownership-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")) : []), ...(menu ? (phase === "menu-red"
       ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")) : []), ...(route ? (phase === "route-red"
       ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")) : [])]);
 } finally {
