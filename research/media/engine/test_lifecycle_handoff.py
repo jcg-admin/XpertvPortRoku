@@ -53,3 +53,33 @@ class LifecycleHandoffTests(unittest.TestCase):
             self.assertIsNotNone(worker.child.returncode)
             self.assertFalse(worker.output.exists())
             self.assertTrue(self.session.event(event)["consumed"])
+
+    def test_failed_attempt_is_released_before_recovered_start(self):
+        first = self.session.step("start")["intent"]
+        with FixtureWorker(self.session.root, first, paced=True) as old:
+            failure = old.finish(timeout=0.01)
+            self.assertEqual(failure["kind"], "failed")
+            self.assertTrue(self.session.event(failure)["consumed"])
+            release, restart = self.session.step("recover")["intent"]
+            self.assertEqual([release["generation"], restart["generation"]], [1, 2])
+            ack = old.release(release)
+            self.assertEqual((ack["kind"], ack["generation"]), ("released", 1))
+            self.assertTrue(old.released)
+            self.assertFalse(old.output.exists())
+            # Doble negativo, no es un recibo real producido por el proceso fallido.
+            self.assertFalse(self.session.event(dict(failure, kind="ready", progress=100))["consumed"])
+            self.assertEqual(self.session.state["phase"], "running")
+            with FixtureWorker(self.session.root, restart, paced=False, predecessor=old) as active:
+                ready = active.finish()
+                self.assertTrue(self.session.event(ready)["consumed"])
+                self.assertEqual(self.session.state["phase"], "ready")
+                active.release(self.session.step("release")["intent"])
+
+    def test_recovery_cannot_start_without_retired_predecessor(self):
+        first = self.session.step("start")["intent"]
+        with FixtureWorker(self.session.root, first, paced=True) as old:
+            self.assertTrue(self.session.event(old.finish(timeout=0.01))["consumed"])
+            release, restart = self.session.step("recover")["intent"]
+            with self.assertRaisesRegex(ValueError, "released predecessor"):
+                FixtureWorker(self.session.root, restart, paced=False, predecessor=old)
+            old.release(release)
