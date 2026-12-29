@@ -121,7 +121,7 @@ sub RenderSubAt(posn as Dynamic)
         c = m.subCues[i]
         if look < c.s
             exit while
-        else if look <= c.e
+        else if look < c.e
             txt = c.t
             m.subCueIdx = i
             exit while

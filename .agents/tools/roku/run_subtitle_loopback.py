@@ -11,10 +11,11 @@ import tempfile
 from threading import Thread
 
 from source_locator import revision_bytes
-SOURCES = {
-    ("components/Tasks/subtitle_task.brs", "components/Tasks/8f036.brs"): ("ParseSrt", "ParseBlock", "HmsToSec"),
-    ("components/5ac93.brs",): ("RenderSubAt",),
-}
+SOURCES = (
+    ("components/Tasks/subtitle_task.brs", None, ("ParseSrt", "ParseBlock", "HmsToSec")),
+    ("components/5ac93.brs", "components/VideoPlayer/subtitles/ApplicationSubtitles.brs",
+     ("RenderSubAt",)),
+)
 SUBTITLES = b"1\n00:00:01,000 --> 00:00:03,000\nALFA\n\n2\n00:00:06,000 --> 00:00:08,000\nBETA\n"
 
 
@@ -57,8 +58,8 @@ def download_fixture():
 def program(repo, revision, body):
     """Conserva las rutinas productivas y sustituye sólo los nodos visuales."""
     blocks = []
-    for candidates, names in SOURCES.items():
-        source = revision_bytes(repo, revision, candidates[0])
+    for path, split_path, names in SOURCES:
+        source = revision_bytes(repo, revision, path, split_path=split_path)
         for name in names:
             expression = rb"^(sub|function) " + name.encode() + rb"\(.*?^end \1\b"
             (match,) = re.finditer(expression, source, re.M | re.S)
