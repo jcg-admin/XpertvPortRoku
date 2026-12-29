@@ -1,0 +1,99 @@
+"""Comprueba la orquestación Roku POSIX con intérpretes controlados."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNNERS = (
+    ("run_live_item_observer_owner.mjs", "green"),
+    ("run_playback_status_projection.mjs", "foreground-green"),
+    ("run_live_vod_recovery_scope.mjs", "green"),
+    ("run_vod_first_error.mjs", "green"),
+)
+
+
+@unittest.skipUnless(os.name == "posix" and shutil.which("sh") and shutil.which("git")
+                     and shutil.which("bash"), "Requires executable POSIX fixtures")
+class RokuVerifyEntryTest(unittest.TestCase):
+    def setUp(self):
+        work = TemporaryDirectory(prefix="roku verification fixture ")
+        self.addCleanup(work.cleanup)
+        self.work = Path(work.name)
+        self.project = self.work / "checkout"
+        self.project.mkdir()
+        self.tools = self.work / "private tools"
+        self.brs = self.tools / "brs/node_modules/brs/bin/cli.js"
+        self.trace = self.work / "trace"
+        self.write(self.brs, b"fixture CLI\n")
+        for script in ("roku_verify.sh", "python_path.sh"):
+            self.write(self.project / "build/ci" / script,
+                       (ROOT / "build/ci" / script).read_bytes())
+        for tool in ("bsc", "brs"):
+            for name in ("package.json", "package-lock.json"):
+                self.write(self.project / "build/toolchain" / tool / name, b"{}\n")
+                self.write(self.tools / tool / name, b"{}\n")
+        self.write(self.project / "tests/roku/replay_sessions.sh",
+                   b'printf "replay\\n" >> "$TRACE"\n')
+        self.node = self.write(self.work / "node", b"""#!/bin/sh
+set -eu
+case "$1" in
+  --version) printf 'v22.16.0\\n' ;;
+  build/roku/compile_sources.mjs) ;;
+  build/roku-only/node/run_*.mjs)
+    [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  *) exit 2 ;;
+esac
+""")
+        self.python = self.write(self.work / "python", b"""#!/bin/sh
+set -eu
+if [ "$2" = build/roku/prepare_sources.py ]; then
+    for stage do :; done
+    mkdir -p "$stage"
+    : > "$stage/fixture-staged"
+fi
+""")
+        for exe in (self.node, self.python):
+            exe.chmod(0o755)
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Prepare the CI contract fixture")
+
+    def write(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def git(self, *args):
+        subprocess.run(
+            ["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+             "-c", "core.hooksPath=/dev/null", *args], cwd=self.project, check=True,
+        )
+
+    def run_verification(self, *, fail_runner=""):
+        return subprocess.run(
+            ["sh", "build/ci/roku_verify.sh", "--existing", str(self.tools)],
+            cwd=self.project, capture_output=True, text=True, timeout=30,
+            env=dict(os.environ, XPR_NODE_EXE=str(self.node), PYTHON=str(self.python),
+                     TRACE=str(self.trace), EXPECTED_BRS=str(self.brs), FAIL_RUNNER=fail_runner),
+        )
+
+    def test_directed_checks_receive_same_flat_stage_and_run_before_replay(self):
+        result = self.run_verification()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{name} {phase}" for name, phase in RUNNERS] + ["replay"])
+        self.assertIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_directed_failure_stops_before_general_replay(self):
+        result = self.run_verification(fail_runner=RUNNERS[1][0])
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{name} {phase}" for name, phase in RUNNERS[:2]])
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
