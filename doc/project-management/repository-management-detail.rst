@@ -148,3 +148,56 @@ revisión del historial que será visible, y controles confiables
 del receptor. No se reutilizan rutas de diagnóstico para publicar
 código, evidencias privadas ni binarios. El resultado de la prueba
 no habilita la recuperación de los incrementos acumulados.
+
+
+Primera recepción operativa de documentación
+--------------------------------------------
+
+El carril revisado admite, por ahora, únicamente cambios de texto
+reStructuredText en ``doc/quality/`` y una cadena lineal de commits
+explícitamente revisados. Rechaza otras rutas, tipos de objeto no
+admitidos, commits no declarados, referencias protegidas, contenido
+sensible reconocible y huellas distintas. No se acepta un reemplazo
+a partir del tip: se valida cada delta histórico y el contenido
+completo de cada blob cambiado antes de llevar el bundle al repositorio
+público. La revisión humana y el manifiesto confiable siguen
+siendo obligatorios; un filtro de texto no demuestra ausencia de
+información privada.
+
+El transporte no es la fuente de autorización. El controlador
+confiable fija la huella del manifiesto, el portador y la rama
+admitida. El importador vuelve a validar en repositorios bare sin
+checkout, repaqueta el delta alcanzable y coteja de nuevo su
+ascendencia, Git Gate y fsck. Git conserva el objeto commit literal;
+Git Gate comprueba las convenciones, no sustituye la firma de autor.
+
+La primera entrega fue sólo
+``doc/quality/recovery-verification.rst``, sobre
+``0dafd2c842a21f559068396d4282ee3add857904``, con OID original
+``1e45864a4e1f0a73b13059653150ba6c33d28b23`` y bundle SHA-256
+``5702f512fd1e9e30a5a8e8893ae4b5d69ac53f8a14ec22d5e6e2770d93117f89``.
+El destino fue ``docs/caption-verification-guide``.
+La `recepción 52471742389 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471742389>`_
+publicó el OID exacto; una lectura independiente cotejó los bytes
+del objeto con el original. El `PR 8 <https://github.com/jcg-admin/XpertvPortRoku/pull/8>`_
+se abrió en borrador contra ``develop``. Su
+`Public verification 52471970081 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471970081>`_
+concluyó correctamente sobre el OID original, con compilación app/lib
+y replay Roku sintético; no corrió una construcción de distribución
+ni Roku físico. El PR 7 se cerró sin merge.
+
+La creación mediante REST no actualiza un destino existente. Si
+el destino ya señala el OID revisado, el reintento lo reconoce sin
+volver a publicar ni crear otra referencia intermedia. Si existe
+otro OID, se detiene y conserva ambos lados. Se probó la pérdida
+de una cuarentena temporal y su reconstrucción local; esto no
+equivale a un ensayo de caída de GitHub. La relectura del remoto
+con la primera publicación ya hecha devolvió ``ALREADY_PUBLISHED``
+sin cambios en las referencias. Para un PR se busca primero la
+misma rama y base; su creación no se repite ciegamente ante un
+resultado incierto.
+
+El flujo ordinario no queda habilitado por esta recepción. Para
+ampliarlo se requiere adjudicar perfiles, manifiestos y ramas
+concretos, revisar todas las revisiones incorporadas y conservar
+carriles privados fuera del repositorio público.
