@@ -57,3 +57,11 @@ class MatrixTest(unittest.TestCase):
                         [segments[0], ("segment-001.ts", ["1", "2"])]):
             with self.assertRaises(ValueError):
                 check_segments(mutated, 2, 2, 2)
+
+    def test_av_audio_boundary_shift_or_drift_is_rejected(self):
+        from run_synthetic_media_matrix import check_av_bounds
+        source = (Fraction(0), Fraction(2))
+        check_av_bounds(source, (Fraction(1, 50), Fraction(99, 50)))
+        for output in ((Fraction(3, 100), Fraction(2)), (Fraction(0), Fraction(197, 100))):
+            with self.assertRaisesRegex(ValueError, "A/V"):
+                check_av_bounds(source, output)
