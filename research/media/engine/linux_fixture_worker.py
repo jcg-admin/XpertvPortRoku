@@ -162,6 +162,7 @@ class FixtureWorker:
         if not self.settled or self.released:
             raise ValueError("Worker is not releasable")
         self.stop()
+        self.attempt_dir.rmdir()
         self.released = True
         return self.event("released")
 
@@ -169,5 +170,6 @@ class FixtureWorker:
         return self
 
     def __exit__(self, *_):
-        self.stop()
-        self.attempt_dir.rmdir()
+        if not self.released:
+            self.stop()
+            self.attempt_dir.rmdir()
