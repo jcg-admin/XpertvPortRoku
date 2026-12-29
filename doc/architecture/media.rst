@@ -274,9 +274,8 @@ el progreso o terminar el trabajo. La recuperación emite liberación del
 intento anterior antes de solicitar otro inicio. El receptor deberá
 confirmar el cierre real antes de reutilizar recursos; el orden de
 intenciones por sí solo no lo garantiza. El estado listo sólo debe
-invocarse tras la validación independiente del resultado. No existe un
-transporte ni un ejecutor conectados a este adaptador, y el Modelo B no
-adquirió dependencia de un servicio.
+invocarse tras la validación independiente del resultado. La primera versión de este contrato no conectaba un ejecutor. La
+integración de laboratorio descrita más adelante no modifica el Modelo B.
 
 El control freestanding de ``arm_linux_smoke.sh`` compila C para
 ``arm-linux-gnueabihf`` y ``aarch64-linux-gnu``, verifica el campo
@@ -417,6 +416,58 @@ Resultados en ``research/media/evidence/``:
   tiene audio o subtítulos. Es una pasada por objetivo y no cualifica
   tiempo real sobre ARM físico ni en Roku.
 
-El control documental de conteos aún espera 30 incrementos y observa
-37. La misma falla se reproduce en la base ``6f4b3314``. La validación
-del esquema sí procesa las seis tareas sin cambiar estados de aceptación.
+En la base ``6f4b3314`` fallaba una comprobación documental que
+esperaba 30 incrementos y encontraba 37. Su reemplazo compara
+identidad, clase, grupo y estado con el registro canónico sin omitir
+archivados, faltantes o duplicados. No concede aceptación.
+
+
+Ejecutor Linux y campañas ampliadas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El carril experimental conecta el adaptador BrightScript al ejecutor
+``research/media/engine/`` por archivos de una sesión temporal privada.
+El ejecutor selecciona sólo el fixture autorizado; la petición no
+admite URL o comandos. FFprobe verifica AVC/AAC y los cuadros antes de
+emitir el resultado aceptado. Se verifica el retiro del proceso real
+antes del nuevo intento y se descartan avisos tardíos por ID y
+generación. La integración no comunica con el nodo Video productivo,
+no habilita un servicio y no requiere Windows ni Bridge. La
+telemetría lee el progreso real de FFmpeg en el directorio privado;
+limita la lectura y sólo emite incrementos del 1 al 99 hasta que el
+resultado independiente se acepta. No se configura una cuota de disco.
+
+El perfil explícito ``--static`` de
+``research/media/build_arm_linux_ffmpeg.sh`` compiló desde fuentes
+tanto ARM32 como AArch64 Linux. Deshabilitó OpenCL de x264 y comprobó
+ausencia de ``PT_INTERP`` y ``DT_NEEDED`` en FFmpeg y FFprobe. Ambas
+parejas arrancaron en QEMU sin sysroot invitado; se decodificaron
+60/60 cuadros de la salida sintética de dos segundos. Las huellas son
+recibos exactos de esa compilación, no garantía de binarios iguales
+al cambiar el prefijo absoluto de construcción.
+
+Una prueba Linux de 60 s, 480p30, comprobó los cuadros de video y PTS
+de ambas pistas AAC en 30 segmentos MPEG-TS. Detectó al retirar una
+unidad observada de la pista inglesa; el residual máximo fue
+15 ticks a 90 kHz (0.167 ms), por debajo del límite de 1 ms de la
+rejilla Matroska de la fuente. No se validaron DTS ni sincronía
+perceptual en un cliente. La prueba de subtítulos independiente
+corroboró selección de idioma, tiempos y contenido SubRip y WebVTT
+en Matroska; en la ruta probada de MPEG-TS no se reconocieron
+pistas. No se atribuye renderizado o selección de subtítulos en Roku.
+
+El coordinador de verificación local no empaqueta ni publica:
+
+.. code-block:: sh
+
+   sh build/ci/media_experiment_verify.sh /ruta/absoluta/brs
+   python3 -B research/media/run_long_synthetic_media.py --seconds 300
+   python3 -B research/media/run_long_synthetic_media.py --seconds 600
+
+Las pruebas largas registran 480p30 Main con video sintético en el
+host x86-64: 300 s produjeron 9000 cuadros y 150 segmentos; 600 s,
+18000 cuadros y 300 segmentos. En ambas se verificó continuidad de
+video y el rechazo de un segmento ausente. Las métricas de CPU, memoria y pared corresponden al
+paso MKV de software, no al paso TS, a QEMU o a una prueba nativa.
+Sus recibos se guardan separados del ensayo de continuidad AAC.
+ARM físico, codificación por hardware y Roku físico están NOT_RUN.

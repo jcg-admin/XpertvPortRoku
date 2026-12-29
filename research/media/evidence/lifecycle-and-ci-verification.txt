@@ -1,0 +1,46 @@
+.......................usage: python3 -m unittest [-h] --seconds {300,600}
+                           [--scratch-root SCRATCH_ROOT]
+python3 -m unittest: error: the following arguments are required: --seconds
+usage: python3 -m unittest [-h] --seconds {300,600}
+                           [--scratch-root SCRATCH_ROOT]
+python3 -m unittest: error: argument --seconds: invalid choice: '2' (choose from 300, 600)
+usage: python3 -m unittest [-h] --seconds {300,600}
+                           [--scratch-root SCRATCH_ROOT]
+python3 -m unittest: error: argument --seconds: invalid choice: '60' (choose from 300, 600)
+usage: python3 -m unittest [-h] --seconds {300,600}
+                           [--scratch-root SCRATCH_ROOT]
+python3 -m unittest: error: argument --seconds: invalid choice: '301' (choose from 300, 600)
+usage: python3 -m unittest [-h] --seconds {300,600}
+                           [--scratch-root SCRATCH_ROOT]
+python3 -m unittest: error: argument --seconds: invalid choice: '601' (choose from 300, 600)
+......................
+----------------------------------------------------------------------
+Ran 45 tests in 1.523s
+
+OK
+SUBTITLES: Matroska PASS; MPEG-TS copy not recognized as subtitles
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.020s
+
+OK
+PASS  Start issues one intent
+PASS  Duplicate start cannot replace owner
+PASS  Foreign progress cannot change owner
+PASS  Owned progress increases
+PASS  Regressive progress is ignored
+PASS  Running job cannot be released
+PASS  Owned failure is terminal
+PASS  Recovery releases old attempt before fresh start
+PASS  Retired completion cannot settle recovered attempt
+PASS  Owned cancel is issued once
+PASS  Cancelled attempt ignores completion
+PASS  Cancelled attempt can only be released once
+PASS  Reused job ID receives fresh ownership
+PASS  Owned validated completion is accepted
+PASS  Released completion cannot be revived
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 10.382s
+
+OK

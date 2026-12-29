@@ -1,0 +1,5 @@
+binary=ffmpeg target=arm-linux-gnueabihf bytes=3349764 sha256=085aaec20cfd23086eed01477f15b97268c66d34a3ee64a0a4c0002fe4c312f4 class=ELF32 machine=ARM interpreter=none
+ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers
+binary=ffprobe target=arm-linux-gnueabihf bytes=3289324 sha256=421bf7d7860e52f84f4b28e77f3c209cc82010b0c200cfec1d5c247069e2853b class=ELF32 machine=ARM interpreter=none
+ffprobe version 7.1.5 Copyright (c) 2007-2026 the FFmpeg developers
+scope=generic_linux_user_emulation full_static=PASS hardware=NOT_RUN

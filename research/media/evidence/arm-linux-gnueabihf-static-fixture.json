@@ -1,0 +1,26 @@
+{
+  "audio": "NOT_RUN",
+  "decoded_frames": 60,
+  "emulated_processing_fps": 146.707,
+  "emulated_wall_seconds": 0.409,
+  "emulator": "qemu-arm",
+  "ffmpeg": "ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers",
+  "hardware_encoder": "NOT_RUN",
+  "host_usage": "NOT_RUN",
+  "input": "hevc",
+  "input_sha256": "3269ea839d45950d36d59130fafbb6b0cb2d480ff947261d92cef4dad704f15e",
+  "media_seconds": 2,
+  "output": "h264",
+  "output_decode": "PASS",
+  "output_sha256": "5fcf31181a04383d77759d24b8c291391d9609d4c0d78c8ddf7f636e2198afb6",
+  "physical_arm": "NOT_RUN",
+  "physical_roku": "NOT_RUN",
+  "resolution": [
+    160,
+    90
+  ],
+  "scope": "generic_linux_user_emulation",
+  "source_fps": 30,
+  "subtitles": "NOT_RUN",
+  "target": "arm-linux-gnueabihf"
+}

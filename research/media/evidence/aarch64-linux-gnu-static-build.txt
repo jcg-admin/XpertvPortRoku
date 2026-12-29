@@ -1,0 +1,5 @@
+binary=ffmpeg target=aarch64-linux-gnu bytes=4596632 sha256=7c6d3966d49f5d7541f3bac3f5a6ff58c36056d26c18fc3ba2d1ae6128a7585c class=ELF64 machine=AArch64 interpreter=none
+ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers
+binary=ffprobe target=aarch64-linux-gnu bytes=4473016 sha256=27a015b697792f87ec5458a9e7b58c3ecb18b6282f795ed86b76cba457d8c5f9 class=ELF64 machine=AArch64 interpreter=none
+ffprobe version 7.1.5 Copyright (c) 2007-2026 the FFmpeg developers
+scope=generic_linux_user_emulation full_static=PASS hardware=NOT_RUN
