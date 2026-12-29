@@ -12,7 +12,6 @@ sub OnDisplayMode(event as Object)
         m.video.height = 588
         m.osd.visible = false
         m.liveOsd.visible = false
-        m.liveStatus.visible = false
         m.spinner.translation = [832, 410]
         if m.playbackStatus <> invalid then m.playbackStatus.translation = [622, 510]
     else
@@ -24,14 +23,7 @@ sub OnDisplayMode(event as Object)
         m.spinner.translation = [920, 398]
         if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
     end if
-    if m.playbackStatus <> invalid
-        menuOwnsForeground = m.osdMode = "vod" and m.menuOpen = true
-        showMessage = (not menuOwnsForeground and (mode <> "embedded" or m.playbackStatusIsBusy <> true))
-        m.playbackStatus.visible = (showMessage and SafeStr(m.playbackStatus.message) <> "")
-    end if
-    if m.liveStatus <> invalid and mode <> "embedded"
-        m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
-    end if
+    RefreshPlaybackForeground()
 end sub
 function ScreenFormats() as Object
     return [

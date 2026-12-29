@@ -2,7 +2,7 @@ sub OnStatusMessage(event as Object)
     msg = SafeStr(event.GetData())
     if msg <> SafeStr(m.top.statusMessage) then return
     m.liveStatusLabel.text = msg
-    m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
+    RefreshPlaybackForeground()
 end sub
 sub SetPlaybackUiState(state as String)
     m.playbackUiState = state
@@ -36,10 +36,24 @@ sub SetPlaybackUiState(state as String)
         hint = ""
         if busy and m.osdMode = "vod" and m.menuOpen <> true then hint = "Atrás: cancelar"
         m.playbackStatus.hint = hint
+    end if
+    RefreshPlaybackForeground()
+end sub
+
+sub RefreshPlaybackForeground()
+    mode = m.top.displayMode
+    menuOwnsForeground = m.osdMode = "vod" and m.menuOpen = true
+    primaryVisible = false
+    if m.playbackStatus <> invalid
         ' La vista previa mantiene el aro, sin el letrero de espera.
-        m.playbackStatus.visible = (not menuOwnsForeground and status <> "" and (not busy or m.top.displayMode <> "embedded"))
+        previewBusy = mode = "embedded" and m.playbackStatusIsBusy = true
+        hasMessage = m.playbackStatus.message <> invalid and m.playbackStatus.message <> ""
+        primaryVisible = not menuOwnsForeground and not previewBusy and hasMessage
+        m.playbackStatus.visible = primaryVisible
     end if
     if m.liveStatus <> invalid
-        m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
+        hasNotice = m.top.statusMessage <> invalid and m.top.statusMessage <> ""
+        secondaryEligible = mode = "fullscreen" and hasNotice
+        m.liveStatus.visible = secondaryEligible and not menuOwnsForeground and not primaryVisible
     end if
 end sub

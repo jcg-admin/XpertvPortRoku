@@ -25,7 +25,8 @@ const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjec
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
 const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
-const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"), routine(player, "RetireVodSelection"),
+const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
+  ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []), routine(player, "RetireVodSelection"),
 
   readFileSync(new URL("VodWatchdogFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
