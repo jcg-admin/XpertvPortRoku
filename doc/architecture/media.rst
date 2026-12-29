@@ -561,3 +561,47 @@ decodificación, no una interfaz de codificación. Los resultados no
 acreditan rendimiento UHD sostenido, aceleración, compatibilidad
 ARM, audio audible, subtítulos visibles ni ejecución Roku. No se
 incorporan al Modelo B ni al laboratorio productivo.
+
+Perfiles UHD y disponibilidad progresiva
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El ensayo acotado de dos segundos permite seleccionar 30 o 60 FPS
+de entrada Main 10 y salidas AVC de 1080, 720 o 480 líneas mediante
+las opciones --uhd-fps y --uhd-target-height. El raster de 854x480
+es el único caso adicional de reducción de aspecto distinto en
+píxeles: debe conservar la proporción efectiva 16:9 por SAR
+observada de 1280:1281. Los demás tamaños incompatibles siguen
+rechazados; no basta rotular el archivo ni su contenedor.
+
+Los cinco perfiles no ejecutados antes se caracterizaron en software
+Linux x86-64. Conservan 60 o 120 cuadros, ambas pistas AAC por tono,
+límites A/V y la carga útil y tiempos de WebVTT en MKV. Sólo la
+pasada de 30 FPS a 720 líneas superó tiempo real de conversión MKV
+(1.311x), sin demostrar rendimiento sostenido o tiempo real en
+Roku. Las nuevas pasadas son mediciones exploratorias en un host
+compartido; no constituyen una comparación controlada de rendimiento.
+El perfil anterior 30 FPS a 1080 líneas se conserva sin repetir.
+
+El arnés progresivo de HLS sintético detectó que la estrategia FPS
+por defecto generaba un cuarto segmento de un cuadro adicional.
+Con passthrough conservó los 180 cuadros de seis segundos y tres
+segmentos TS. Sólo declara candidatos del manifiesto local que
+enumera archivos completos publicados vía renombrado temporal,
+rechaza rutas externas, enlaces, tags de cifrado e init ajenos al
+fixture, y coteja el primer segmento con FFprobe antes de concluir
+que existe disponibilidad durante la conversión. En la ejecución con
+-re se observó disponibilidad tras 2.256 segundos y salida a los
+5.7142 segundos; ambas pistas AAC conservaron su continuidad, con
+15 ticks de residual máximo. La segunda corrida canceló al proceso
+propio después de decodificar el primer segmento y verificó su
+recolección y la eliminación del espacio temporal exclusivo.
+
+La consulta local de SDK (ifDeviceInfo) y Playlet conserva la
+distinción entre decodificación anunciada, selección de contenido
+y producción de flujos. No se identificó una interfaz documentada
+para transcodificar desde un canal Roku. Los wrappers de aceleración
+del FFmpeg anfitrión no disponen de nodos de dispositivo observados:
+aceleración efectiva, ARM físico y Roku siguen NOT_RUN. No se
+alteró el aislamiento de Roku ni se procesó contenido protegido.
+Los resultados están en research/media/evidence/ y su alcance es
+independiente del producto y de LAB.
