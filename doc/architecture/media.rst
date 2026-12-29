@@ -280,3 +280,28 @@ compilación de FFmpeg, compatibilidad de libc con Roku OS, aceleración
 ni ejecución física. La observación de controladores de un Linux
 genérico tampoco acredita los de Roku. El método de viabilidad del
 dispositivo mantiene su bloqueo propio, independiente de esta rama.
+
+Compilación de referencia Linux ARM
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+La receta ``research/media/build_arm_linux_ffmpeg.sh`` recibe una
+toolchain y sysroots privados GNU/Linux, fuentes verificadas de FFmpeg
+y x264 y un directorio nuevo. Se evaluaron fuentes Debian trixie FFmpeg
+7.1.5 y x264 0.164.3108 con GCC 14.2 y QEMU usuario 10.0.13. Los
+archivos se obtuvieron mediante APT con índice Debian firmado, sin
+instalación de paquetes ni cambios en el anfitrión. El perfil de
+compilación es deliberadamente mínimo y de laboratorio: MP4, HEVC
+decodificación y AVC por software con libx264; sin red, controlador de
+hardware, audio ni subtítulos. No constituye una receta para Roku OS
+ni un paquete de distribución. Incluye componentes GPL en el build
+de laboratorio; no se redistribuyen binarios.
+
+El control ``research/media/run_arm_linux_ffmpeg_fixture.py`` crea
+una imagen animada sintética de 2 s a 160×90 y 30 FPS, llama al
+ejecutable para el Linux invitado usando QEMU usuario y valida la salida
+en un proceso FFprobe del anfitrión. El oráculo exige un solo video,
+AVC, sesenta cuadros decodificables y la misma geometría/cadencia.
+Una salida aprobada no acredita compatibilidad con el ABI de un
+producto, soporte del encoder por hardware, rendimiento ARM nativo,
+ni tiempo real en el dispositivo. Audio, subtítulos y sincronía
+audiovisual quedan separados de este control puramente visual.
