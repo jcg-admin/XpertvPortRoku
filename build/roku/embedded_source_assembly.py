@@ -12,7 +12,7 @@ from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
 from library_provider import MANIFEST_PATH, ROOT_PATH
 from embedded_source_preflight import prove_embedded_sources, require_host_entry_mode
 from prepare_sources import (
-    APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, compose_owned_profile,
+    APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, bridge_factory_member, compose_owned_profile,
     remember_portable_member, runtime_entries, sha,
 )
 from build_candidate import roku_version_text
@@ -57,6 +57,7 @@ def inventory_bytes(members):
 def project_library_sources(revision, entries):
     """Proyecta sólo las fuentes de la biblioteca bajo la política propia."""
     members, portable = {}, {}
+    names = []
     wrapper = "components/MainScene.xml"
     wrapper_bytes = None
     reserved = {name.casefold(): name for name in NESTED_REQUIRED | NESTED_BLOCKED | {wrapper}}
@@ -65,6 +66,7 @@ def project_library_sources(revision, entries):
         if not path.startswith(LIB_ROOT + "/"):
             continue
         name = path.removeprefix(LIB_ROOT + "/")
+        names.append(name)
         folded = name.casefold()
         if folded in app_only or (folded in reserved and reserved[folded] != name):
             raise ValueError("Misplaced or incorrectly cased embedded library member")
@@ -84,7 +86,7 @@ def project_library_sources(revision, entries):
         raise ValueError("Missing required embedded library source inputs")
 
     # Reutiliza exactamente el filtro owned de XML y el factory sin Bridge.
-    factory = "source/VideoBridgeFactory.brs"
+    factory = bridge_factory_member(names)
     transformed = {NESTED_ROOT}
     if factory in members:
         transformed.add(factory)
