@@ -143,7 +143,10 @@ Develop es la línea de integración continua. Los agentes trabajan en
 worktrees locales y publican cambios funcionales cohesionados en ramas
 temporales de vida corta; no se crea una rama remota por agente ni por
 entrega. PM limita el trabajo en curso y coordina los cambios que
-comparten archivos. Las ramas de trabajo se eliminan al fusionar su PR.
+comparten archivos. Depura sólo las ramas temporales ya fusionadas
+y verificadas; conserva las tres ramas permanentes y la línea
+experimental. La desaparición de una rama temporal no elimina los
+commits que ya están en la línea de destino.
 
 El PR ordinario exige el check verify de GitHub Actions en el corte
 vigente y una base actualizada. Auto-merge conserva el merge commit
@@ -155,6 +158,27 @@ receta POSIX no lo automatice. No se abre un PR por cada commit.
 El procedimiento exige revisión técnica adicional para cambios
 de autorización, seguridad y publicación estable; no se exige una
 adjudicación humana repetitiva de cada incremento ordinario.
+
+En el corte de reanudación, el
+`PR #14 <https://github.com/jcg-admin/XpertvPortRoku/pull/14>`_ se
+fusionó como ``828ee74687246b2a69266b4aae5c7f09410cec69`` y su rama
+temporal dejó de aparecer en el remoto. El
+`PR #15 <https://github.com/jcg-admin/XpertvPortRoku/pull/15>`_ seguía
+abierto hacia la línea experimental en ese momento. Posteriormente
+se fusionó como ``a088929372c2a95ec4d81f2d5ae23acb22d9e6d6`` y su rama
+temporal se retiró del remoto. Develop permaneció en ``828ee746``.
+La `ejecución 52616915803 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52616915803>`_
+verificó la depuración de las cuatro referencias de staging
+``intake/dot/resume-verified-ci``, ``resume-verified-ci-sync``,
+``resume-verified-roku`` y ``resume-verified-experiment``: las cuatro
+dejaron de aparecer en el remoto. Se preservaron las dos referencias
+con contenido único de recepción/controlador: ``resume-reviewed-payload``
+y ``resume-verified-source`` bajo ``intake/dot/``. No infieras la
+configuración de borrado
+automático a partir de la ausencia de una sola rama. Las reglas de
+``develop`` exigen PR, método merge y el check ``verify`` con base al
+día; los hilos pendientes deben resolverse. Las ramas permanentes
+mantienen su protección frente a borrado y actualización no fast-forward.
 
 Test conserva la promoción verificada y main la publicación estable.
 Canary identifica un pre-release, no una rama permanente. Se conserva
@@ -353,6 +377,37 @@ usa desde Actions. La verificación fuente de la primera biblioteca integrada en
 proyectados desde Git con el inventario del plan. El inventario del
 corte comprende 122 miembros de biblioteca; no acredita un ZIP ni
 la carga en Roku. No existe admisión productiva por este control.
+
+Criterios para aplicar la política privada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para LAB-0010, la política aprobada sustituye la adjudicación manual
+rutinaria de la construcción privada, no las comprobaciones. Las
+siguientes condiciones son criterios de aceptación, no un recibo de
+admisión ni constancia de que ya se produjo un artefacto:
+
+* Fijar la revisión de fuentes y su línea base, el checkout de
+  herramientas y la versión. Conservar tres evidencias independientes
+  de comportamiento RED/GREEN, loopback de medios y delta reproducible,
+  con su alcance y SHA-256 exactos. Las evidencias sintéticas no cuentan
+  como playback físico.
+* Resolver el perfil desde una política Git de confianza y revisar que
+  cada evidencia, plan de fuentes, receta y contrato corresponda a la
+  revisión indicada. La entrada privada no se autoriza a sí misma.
+  Un resultado que falta, no coincide o no cumple detiene el proceso
+  sin escribir paquetes. Preparar o validar una propuesta no modifica
+  por sí solo el Quality Gate en el checkout.
+* Admitir y comprobar la fase interna antes de preparar la externa.
+  Conservar el recibo y los bytes del ZIP interno; identificar su
+  procedencia y contrastarlos con el contrato exterior. La fase
+  exterior exige sus propios controles ``packaging`` y
+  ``supervised_lab``, incluso si la fase interna ya pasó.
+* Registrar el resultado y los SHA-256 del ZIP y de los recibos en
+  custodia privada. No enviar evidencias privadas, contratos,
+  credenciales ni ZIP al runner público. Una construcción admitida y
+  un paquete válido no autorizan instalarlo, habilitar OTA ni publicar
+  una versión estable. La autorización separada no reemplaza la
+  cualificación en Roku físico.
 
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
