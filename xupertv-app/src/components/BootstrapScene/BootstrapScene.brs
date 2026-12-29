@@ -20,8 +20,8 @@ sub Init()
     if m.libraryPending then m.libraryDeadline.control = "start"
 end sub
 
-sub OnLibraryLoadStatus()
-    if not m.libraryPending then return
+sub OnLibraryLoadStatus(event as Object)
+    if not IsPendingLibraryEvent(m.libraryLoader, event) then return
     state = m.libraryLoader.loadStatus
     if state = "ready"
         FinishLibraryLoad(true)
@@ -30,9 +30,17 @@ sub OnLibraryLoadStatus()
     end if
 end sub
 
-sub OnLibraryTimeout()
+sub OnLibraryTimeout(event as Object)
+    if not IsPendingLibraryEvent(m.libraryDeadline, event) then return
     FinishLibraryLoad(false)
 end sub
+
+function IsPendingLibraryEvent(owner as Dynamic, event as Object) as Boolean
+    if not m.libraryPending or owner = invalid or event = invalid then return false
+    sender = event.GetRoSGNode()
+    if sender = invalid then return false
+    return owner.IsSameNode(sender)
+end function
 
 sub FinishLibraryLoad(isReady as Boolean)
     if not m.libraryPending then return
