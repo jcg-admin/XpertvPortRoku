@@ -1,0 +1,31 @@
+Base experimental: 1339666e23b8b4d2b502678a48c6fef166592bdb.
+Entorno: Linux x86-64, Python 3.12, FFmpeg/FFprobe 7.1.6.
+Referencia: dev-doc-v2.0 (SceneGraph Video, MaxVideoDecodeResolution).
+RED en la base: las dos pruebas dirigidas (5 tamaños inválidos y una
+conversión Main10 reducida) no disponían de output_geometry y fallaron.
+RED intermedio: geometría correcta pero el oráculo de subtítulos mostró
+source 100 ms / output 121 ms (audio -21 ms); hash y duración iguales.
+GREEN: copyts, avoid_negative_ts disabled, PTS 100 ms; escala real.
+
+Comando directed and regression:
+python3 -B -m unittest discover -s research/media -p 'test*.py'
+51 pruebas PASS (código 0).
+python3 -B research/media/run_synthetic_media_matrix.py --seconds 2 --uhd-to-hd
+Ver linux-uhd-main10-to-hd.json: 60/60, 0.71x, no tiempo real.
+python3 -B research/media/run_synthetic_media_matrix.py --seconds 2 --case-index 3
+PASS, caso anterior sin reducción y nuevo oráculo de subtítulos.
+
+Prueba segmentada 60 s, 320x180 Main10 a 160x90:
+PYTHONPATH=research/media python3 -B - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from run_synthetic_media_matrix import conversion
+import json
+with TemporaryDirectory(prefix="xpr-rescale-segments-") as w:
+    row = conversion("ffmpeg", "ffprobe", (320, 180, 30, "yuv420p10le"), 60,
+                     Path(w), output_geometry=(160, 90))
+print(json.dumps(row, indent=2))
+PY
+Ver linux-segmented-main10-downscale.json: 1800/1800, 30 TS, AAC PTS
+continuos y negativos detectados. La geometría se cotejó en los 30 TS.
+ARM, hardware, sincronía perceptual y Roku físico no ejecutados.

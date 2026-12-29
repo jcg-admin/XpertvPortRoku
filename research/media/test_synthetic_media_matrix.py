@@ -4,8 +4,12 @@ from fractions import Fraction
 import math
 import struct
 import unittest
+from pathlib import Path
+import shutil
+import tempfile
+from unittest.mock import patch
 
-from run_synthetic_media_matrix import CASES, check_timeline, check_tracks
+from run_synthetic_media_matrix import CASES, check_timeline, check_tracks, conversion
 
 
 class MatrixTest(unittest.TestCase):
@@ -57,6 +61,31 @@ class MatrixTest(unittest.TestCase):
                         [segments[0], ("segment-001.ts", ["1", "2"])]):
             with self.assertRaises(ValueError):
                 check_segments(mutated, 2, 2, 2)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                         "requires local FFmpeg/FFprobe")
+    def test_main10_downscale_preserves_real_output_and_tracks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = conversion(shutil.which("ffmpeg"), shutil.which("ffprobe"),
+                                (320, 180, 30, "yuv420p10le"), 2, Path(directory),
+                                output_geometry=(160, 90))
+            self.assertEqual(report["profile"], "Main 10")
+            self.assertEqual((report["width"], report["height"]), (320, 180))
+            self.assertEqual((report["output_width"], report["output_height"]), (160, 90))
+            self.assertEqual(report["frames"], 60)
+            for control in ("output_video_geometry", "decoded_audio_tones",
+                            "muxed_tracks", "decoded_video_pts",
+                            "av_boundary_preservation", "subtitle_packet_preservation"):
+                self.assertEqual(report[control], "PASS")
+
+    def test_invalid_output_size_is_rejected_before_media_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for size in ((322, 180), (160, 100), (159, 90), (0, 0), (False, 90)):
+                with self.subTest(size=size), patch("run_synthetic_media_matrix.invoke") as invoke:
+                    with self.assertRaisesRegex(ValueError, "output geometry"):
+                        conversion("ffmpeg", "ffprobe", (320, 180, 30, "yuv420p10le"),
+                                   2, Path(directory), output_geometry=size)
+                    invoke.assert_not_called()
 
     def test_av_audio_boundary_shift_or_drift_is_rejected(self):
         from run_synthetic_media_matrix import check_av_bounds
