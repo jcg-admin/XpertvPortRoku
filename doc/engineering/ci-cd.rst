@@ -470,6 +470,31 @@ contrasta el recibo del ejecutor con el OID de autoridad, herramientas
 y SHA-256 de cada receta en el árbol Git exacto antes de escribir la
 admisión; conserva el informe crudo sólo dentro de custodia local.
 
+Resultado privado de LAB-0011
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La construcción privada Modelo B del corte productivo
+a96de4d9c7893300acdf9b39b021ad15b641cc16, con herramientas de
+ad16176ed9c8cb13745e701919df6deb856ab41c, pasó ambas admisiones.
+Los cuatro controles (packaging y supervised_lab por fase) fueron
+positivos; la prueba de instalación física sin autorización fue
+denegada con código 2. En cada fase se ejecutaron, por separado,
+13 fallos RED previstos, 19 aserciones GREEN, cuatro formatos
+multimedia, 72 solicitudes loopback y diez casos de rango.
+Las dos reconstrucciones offline del delta produjeron planes
+idénticos por bytes. La biblioteca interna contiene 122 miembros,
+el anfitrión diez; se comprobó CRC, inventario e identidad de
+los bytes de la biblioteca incorporada. El retorno de cinco
+archivos desde custodia privada aprobó.
+
+El PR 21 integró las fuentes y herramientas públicas mediante
+00044746100210af829022a01aa5c85d52fc19c3 con CI hospedada aprobada.
+Los contratos y recibos privados, hashes de custodia y paquetes no
+se publican en Git. No se alteró LAB-0010. Todos los casos físicos
+de LAB-0011 permanecen NOT_RUN; la construcción y entrega privada
+no conceden instalación, aceptación funcional, OTA ni publicación
+estable. Bridge queda fuera de este corte.
+
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 

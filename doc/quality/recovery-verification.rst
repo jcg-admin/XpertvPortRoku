@@ -1262,3 +1262,27 @@ reversión: vuelve a verificar su SHA según su expediente, y utiliza
 Development Application Installer sólo si se autorizó el retorno.
 No borres sesiones ni ajustes para acreditar un arranque; no hay
 instalación automática ni OTA en este procedimiento.
+
+Resultado de construcción y custodia de LAB-0011
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El paquete privado Modelo B fue construido con fuentes
+a96de4d9c7893300acdf9b39b021ad15b641cc16 y herramientas
+ad16176ed9c8cb13745e701919df6deb856ab41c. Se aprobaron las
+admisiones de empaquetado y laboratorio supervisado de ambas
+fases, 13 RED esperados y 19 GREEN en cada fase de manera
+independiente. Se verificaron cuatro formatos, 72 solicitudes
+loopback y diez rangos; la reconstrucción del delta se repitió
+con planes iguales por bytes. Se comprobaron 122 miembros de
+la biblioteca y diez del anfitrión, CRC e identidad de la
+biblioteca embebida. Retorno privado de cinco archivos PASS.
+El PR 21 integró las fuentes y herramientas públicas con CI
+aprobada en 00044746100210af829022a01aa5c85d52fc19c3.
+
+Dirección conserva la instalación independiente: la prueba de
+admisión física sin autorización fue rechazada con código 2.
+La matriz HD/4K anterior permanece NOT_RUN para este laboratorio.
+No se acreditan audio audible, subtítulos visibles, reproducción
+AVC, HEVC o recuperación física, ni publicación estable.
+El expediente y SHA-256 del paquete se conservan fuera del
+repositorio público; LAB-0010 no fue modificado.
