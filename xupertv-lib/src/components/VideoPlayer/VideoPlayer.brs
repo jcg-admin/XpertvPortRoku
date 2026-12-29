@@ -774,6 +774,7 @@ sub TryStartVod()
         m.vodVariants = []
         m.bestBridgeVariant = invalid
         m.playingVod = false
+        m.top.lastErrorDetail = "vod_no_compatible_variant"
         if rejectedUhdVariant then m.top.lastErrorDetail = "vod_4k_not_supported"
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("nocodec")
