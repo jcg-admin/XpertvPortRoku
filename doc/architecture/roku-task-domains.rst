@@ -317,6 +317,54 @@ guardas y pruebas de revisiones históricas exactas; no se reescriben
 manifiestos o recibos registrados. El traslado no acredita empaquetado,
 ejecución de Desktop ni reproducción física.
 
+Criterios del límite de reproducción
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``bb04c2da``, ``VideoPlayer`` decide qué fuente activar y conserva
+el estado de reproducción. Es el único consumidor de ``VideoBridgeFactory``
+y el único XML que inserta ``PlaybackStatusOverlay``. En esa revisión
+el overlay aún está en la raíz de ``components/``; el traslado previsto
+a ``VideoPlayer/`` no cambia su XML ni mueve la política de interfaz.
+
+* **Puente opcional.** La fábrica lee la preferencia mediante
+  ``PcBridge_LoadHost`` y crea ``BridgeTask`` sin decidir la fuente.
+  ``VideoPlayer`` conserva generación, nodo solicitante y par host/SID:
+  valida nodo y generación antes de consumir el resultado; un cierre
+  se dirige al host de la sesión, no a la preferencia actual. El Task
+  recibe entradas, usa un puerto local y devuelve ``result`` con
+  generación y resultado de HTTP. No decide la ruta de reproducción
+  ni toma foco o control de la interfaz.
+* **Overlay.** El contrato sólo proyecta ``message`` y ``hint``,
+  ambos alias de etiquetas. ``PlaybackStatusProjection`` y
+  ``VideoViewportLayout`` son colaboradores del reproductor: éste
+  conserva el modo, el menú y el estado ocupado. El overlay no posee
+  temporizadores, llamadas de red ni la decisión de cancelar VOD.
+* **Extracción pendiente de justificar.** La proyección y el layout
+  repiten la regla de visibilidad por modo y menú; antes de extraer
+  un predicado común, prueba ambas transiciones. El Task repite
+  lanzamiento, espera y cancelación de HTTP con plazos y resultados
+  distintos según acción; un servicio común sólo procede si las
+  pruebas conservan los errores, plazos y retiro de cada solicitud.
+  El protocolo de Desktop y los auxiliares compartidos permanecen
+  fuera de la vista; no se crea un servicio por convenio de carpetas.
+
+La aceptación del límite requiere que la verificación estática
+``build/roku/verify_component_boundaries.py`` se ejecute en
+``build/ci/roku_verify.sh`` sobre el OID exacto. Debe rechazar URI
+productivos obsoletos, ausentes o con mayúsculas distintas; cargas
+de scripts remotas o que crucen proyectos; declaraciones o cargas
+duplicadas; y consumidores ajenos del Task o su fábrica. Las
+excepciones de recursos no ejecutables deben ser explícitas
+(por ejemplo, la imagen de arranque del anfitrión usada por Setup).
+Los localizadores históricos no son una segunda ruta del runtime.
+
+Complementa el resultado estático con compilación app/lib, inventarios
+de desarrollo y perfil propio y replay en el corte exacto. Incluye
+casos de resultado tardío, retiro del dueño y visibilidad al abrir o
+cerrar el menú. Esto verifica fuentes y contratos locales, no la
+resolución nativa de ``pkg:/``, una ejecución de Desktop o Roku, ni
+la aceptación global de la arquitectura.
+
 Auditoría de dependencias SceneGraph
 ------------------------------------
 
