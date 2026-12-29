@@ -8,12 +8,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import test_embedded_phase_contract as embedded_fixture
 
 from verify_qualification_gate import POLICY, REQUIRED, evaluate
-from verify_qualification_gate import generate_private_admission
+from verify_qualification_gate import HistoricalInnerInputs, generate_private_admission
 
 
 class GateTests(unittest.TestCase):
@@ -124,25 +124,45 @@ class AutomatedGateTests(unittest.TestCase):
 
     def test_outer_candidate_requires_distinct_exact_writer_and_inner_provenance(self):
         writer = b"outer writer fixture"
+        inner = HistoricalInnerInputs(self.root / "inner-evidence.json", self.contract,
+                                      self.fixture.recipe_bytes, b"inner ZIP fixture", b"inner receipt")
+        inner_policy = self.generate(producer=self.producer)["policy_candidate"]
+        self.producer.reset_mock()
         outer = dict(self.fixture.outer, inner_authority_commit="2" * 40,
-                     inner_receipt_sha256="3" * 64,
+                     inner_receipt_sha256=sha256(inner.receipt).hexdigest(),
+                     library_sha256=sha256(inner.library).hexdigest(),
                      writer_recipe_sha256=sha256(writer).hexdigest())
         raw = json.dumps(outer).encode()
-        candidate = generate_private_admission(
-            self.policy, self.fixture.revision, "outer", raw, self.fixture.plan_bytes,
-            self.fixture.recipe_bytes, self.root, baseline_package=self.baseline,
-            produce_evidence=self.producer, writer_recipe=writer,
-        )
-        self.assertEqual(candidate["policy_candidate"]["admission"]["package_authorization_sha256"],
-                         sha256(raw).hexdigest())
-        self.producer.assert_called_once_with(self.fixture.revision, "outer", self.root)
-        with self.assertRaisesRegex(ValueError, "Observed writer recipe pin differs"):
-            generate_private_admission(
-                self.policy, self.fixture.revision, "outer", raw, self.fixture.plan_bytes,
+
+        def generate_outer(policy=inner_policy, writer_recipe=writer, inputs=inner):
+            return generate_private_admission(
+                policy, self.fixture.revision, "outer", raw, self.fixture.plan_bytes,
                 self.fixture.recipe_bytes, self.root, baseline_package=self.baseline,
-                produce_evidence=self.producer, writer_recipe=b"other",
+                produce_evidence=self.producer, writer_recipe=writer_recipe, historical_inner=inputs,
             )
-        self.assertEqual(self.producer.call_count, 1)
+
+        with patch("embedded_inner_provenance.verify_inner_provenance", return_value={"fixture": True}) as prove:
+            candidate = generate_outer()
+            prove.assert_called_once_with(
+                self.fixture.revision, outer["inner_authority_commit"], inner.evidence, inner.contract,
+                self.fixture.plan_bytes, inner.recipe, inner.library, inner.receipt,
+            )
+            self.assertEqual(candidate["inner_provenance"], {"fixture": True})
+            self.assertEqual(candidate["policy_candidate"]["admission"]["package_authorization_sha256"],
+                             sha256(raw).hexdigest())
+            self.assertEqual(inner_policy["admission"]["package_authorization_sha256"],
+                             sha256(self.contract).hexdigest())
+            self.producer.assert_called_once_with(self.fixture.revision, "outer", self.root)
+            with self.assertRaisesRegex(ValueError, "Observed writer recipe pin differs"):
+                generate_outer(writer_recipe=b"other")
+            with self.assertRaisesRegex(ValueError, "Historical inner authority"):
+                generate_outer(policy=self.policy)
+            with self.assertRaisesRegex(ValueError, "Historical inner authority"):
+                generate_outer(inputs=HistoricalInnerInputs(
+                    inner.evidence, inner.contract, inner.recipe, inner.library, b"changed",
+                ))
+            self.assertEqual(prove.call_count, 1)
+            self.assertEqual(self.producer.call_count, 1)
 
     def test_cli_has_no_fallback_to_untrusted_producer(self):
         argv = [sys.executable, "-B", str(POLICY.parents[1] / "roku/verify_qualification_gate.py"),

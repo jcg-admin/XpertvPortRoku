@@ -1,11 +1,13 @@
 """Evalúa el Quality Gate, sin empaquetar ni ejecutar pruebas físicas."""
 import argparse
+from dataclasses import dataclass
 from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 POLICY = Path(__file__).resolve().parents[1] / "roku-only" / "qualification_gate.json"
 HEX = re.compile(r"[a-f0-9]{64}")
@@ -109,8 +111,36 @@ def require_baseline(policy, baseline_package):
             raise ValueError("Baseline package SHA-256 differs")
 
 
+@dataclass(frozen=True)
+class HistoricalInnerInputs:
+    """Archivos observados para demostrar la fase interna ya construida."""
+
+    evidence: Path
+    contract: bytes
+    recipe: bytes
+    library: bytes
+    receipt: bytes
+
+
+def require_historical_inner(policy, revision, approved, source_plan, inner):
+    """Reaplica la admisión interna exacta sin modificar su commit de autoridad."""
+    from embedded_inner_provenance import verify_inner_provenance
+
+    prior = policy.get("admission")
+    if (not isinstance(prior, dict) or prior.get("revision") != revision
+            or prior.get("package_authorization_sha256") != sha256(inner.contract).hexdigest()
+            or sha256(inner.library).hexdigest() != approved["library_sha256"]
+            or sha256(inner.receipt).hexdigest() != approved["inner_receipt_sha256"]):
+        raise ValueError("Historical inner authority or output pins differ")
+    return verify_inner_provenance(
+        revision, approved["inner_authority_commit"], inner.evidence, inner.contract,
+        source_plan, inner.recipe, inner.library, inner.receipt,
+    )
+
+
 def generate_private_admission(policy, revision, phase, contract, source_plan, recipe, root,
-                               *, baseline_package, produce_evidence=None, writer_recipe=None):
+                               *, baseline_package, produce_evidence=None, writer_recipe=None,
+                               historical_inner=None):
     """Compone el candidato para un único contrato a partir de ejecución confiable.
 
     El ejecutor registrado recibe (revisión, fase, custodia), corre sus
@@ -120,23 +150,27 @@ def generate_private_admission(policy, revision, phase, contract, source_plan, r
     """
     if not callable(produce_evidence):
         raise ValueError("Trusted qualification producer is not configured")
-    if (policy.get("schema") != "xpr_roku_qualification_gate_v1"
-            or policy.get("exit") != REQUIRED or policy.get("admission") is not None):
-        raise ValueError("Expected the unadmitted Quality Gate policy")
-    if phase not in ("inner", "outer") or (phase == "outer") != (writer_recipe is not None):
-        raise ValueError("Expected an exact private build phase and recipe")
+    if policy.get("schema") != "xpr_roku_qualification_gate_v1" or policy.get("exit") != REQUIRED:
+        raise ValueError("Expected the current Quality Gate policy")
+    if (phase not in ("inner", "outer") or (phase == "outer") != (writer_recipe is not None)
+            or (phase == "outer") != isinstance(historical_inner, HistoricalInnerInputs)):
+        raise ValueError("Expected exact private build phase inputs and recipe")
+    if phase == "inner" and policy.get("admission") is not None:
+        raise ValueError("Expected the unadmitted inner Quality Gate policy")
     require_private_root(root)
     require_baseline(policy, baseline_package)
 
     # El verificador del contrato y los escritores conservan sus controles.
     from embedded_phase_contract import read_embedded_contract
 
-    read_embedded_contract(
+    approved = read_embedded_contract(
         contract, expected_phase=phase, revision=revision,
         observed_source_plan=source_plan, observed_recipe=recipe,
         require_inner_provenance=(phase == "outer"),
         observed_writer_recipe=writer_recipe,
     )
+    provenance = (require_historical_inner(policy, revision, approved, source_plan, historical_inner)
+                  if phase == "outer" else None)
     evidence, scope = produce_evidence(revision, phase, root)
     if (not isinstance(evidence, dict) or evidence.get("revision") != revision
             or not isinstance(scope, str) or not scope.strip()):
@@ -166,7 +200,7 @@ def generate_private_admission(policy, revision, phase, contract, source_plan, r
         if reasons:
             raise ValueError(", ".join(reasons))
     return dict(policy_candidate=candidate, evidence=evidence, phase=phase,
-                applied=False, installed=False, published=False)
+                inner_provenance=provenance, applied=False, installed=False, published=False)
 
 
 def read_generation_input(path, limit):
@@ -186,6 +220,8 @@ def generation_main(argv):
     for name in ("baseline-package", "contract", "source-plan", "recipe", "custody"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument("--writer-recipe", type=Path)
+    for name in ("inner-evidence", "inner-contract", "inner-recipe", "inner-library", "inner-receipt"):
+        parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args(argv)
     if os.environ.get("XPR_EXECUTION_LANE") != "private":
         parser.error("Expected the private execution lane")
@@ -193,15 +229,31 @@ def generation_main(argv):
         parser.error("Trusted qualification producer is not configured")
     try:
         policy = json.loads(POLICY.read_bytes())
+        paths = (args.inner_evidence, args.inner_contract, args.inner_recipe,
+                 args.inner_library, args.inner_receipt)
+        if (args.phase == "outer" and not all(paths)) or (args.phase == "inner" and any(paths)):
+            raise ValueError("Exact historical inner inputs are only required for the outer phase")
+        historical_inner = None
+        if args.phase == "outer":
+            from embedded_archive_guard import MAX_ARCHIVE_BYTES
+
+            read_generation_input(args.inner_evidence, 4 * 1024 * 1024)
+            historical_inner = HistoricalInnerInputs(
+                args.inner_evidence, read_generation_input(args.inner_contract, 64 * 1024),
+                read_generation_input(args.inner_recipe, 4 * 1024 * 1024),
+                read_generation_input(args.inner_library, MAX_ARCHIVE_BYTES),
+                read_generation_input(args.inner_receipt, 64 * 1024),
+            )
         report = generate_private_admission(
             policy, args.revision, args.phase, read_generation_input(args.contract, 64 * 1024),
             read_generation_input(args.source_plan, 4 * 1024 * 1024),
             read_generation_input(args.recipe, 4 * 1024 * 1024), args.custody,
             baseline_package=args.baseline_package, produce_evidence=PRIVATE_EVIDENCE_PRODUCER,
+            historical_inner=historical_inner,
             writer_recipe=(read_generation_input(args.writer_recipe, 64 * 1024)
                            if args.writer_recipe is not None else None),
         )
-    except (OSError, TypeError, ValueError, RecursionError) as error:
+    except (OSError, TypeError, ValueError, RecursionError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
