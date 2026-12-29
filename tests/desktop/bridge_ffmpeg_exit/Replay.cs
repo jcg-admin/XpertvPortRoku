@@ -105,6 +105,11 @@ internal sealed partial class Replay
         var proc = new Process();
         fixture.activeFfmpeg = proc;
         bool passed = fixture.PublishReady(proc, 8L);
+        Check(fixture.PublishReady(proc, 8L, 9L, 10L),
+            "Current ready producer before the deadline is admitted");
+        int priorReads = proc.ReadCount;
+        Check(!fixture.PublishReady(proc, 8L, 10L, 10L) && proc.ReadCount == priorReads,
+            "Ready files at the startup deadline cannot publish");
         proc.HasExited = true;
         passed &= fixture.PublishReady(proc, 8L);
         proc.Code = 1;
