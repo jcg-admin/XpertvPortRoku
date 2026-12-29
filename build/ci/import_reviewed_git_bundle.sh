@@ -4,8 +4,13 @@ set -eu
 set -f
 
 deny() { printf '%s\n' "$1" >&2; exit 2; }
+source_option=
+if [ "${1-}" = --allow-reviewed-source ]; then
+    source_option=$1
+    shift
+fi
 [ "$#" -eq 4 ] || [ "$#" -eq 5 ] ||
-    deny 'Usage: import_reviewed_git_bundle.sh ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
+    deny 'Usage: import_reviewed_git_bundle.sh [--allow-reviewed-source] ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
 bundle=$1 manifest=$2 manifest_digest=$3 observed_before=$4 output=${5-}
 zero=0000000000000000000000000000000000000000
 
@@ -63,7 +68,7 @@ git -C "$root" show "$control:.agents/tools/git_gate.py" > "$work/git_gate.py"
 validator() {
     command=$1
     shift
-    python3 -I -B "$work/validator.py" "$command" "$work/manifest.json" "$manifest_digest" "$@"
+    python3 -I -B "$work/validator.py" ${source_option:+"$source_option"} "$command" "$work/manifest.json" "$manifest_digest" "$@"
 }
 
 fields=$(validator read) || deny 'Trusted manifest reader denied intake'
@@ -75,9 +80,13 @@ digest=$1 base=$2 head=$3 source_ref=$4 target_ref=$5
 hex "$digest" 64 && hex "$base" 40 && hex "$head" 40 &&
     [ "$base" != "$zero" ] && [ "$head" != "$zero" ] && [ "$base" != "$head" ] ||
     deny 'Expected full bundle and Git identities'
-case "$target_ref" in refs/heads/docs/*) ;; *) deny 'Target is outside the reviewed docs lane' ;; esac
+case "$target_ref" in
+    refs/heads/docs/*) ;;
+    refs/heads/feature/*) [ -n "$source_option" ] || deny 'Reviewed source intake is not enabled' ;;
+    *) deny 'Target is outside the reviewed intake lanes' ;;
+esac
 [ "$source_ref" = "$target_ref" ] && git check-ref-format "$source_ref" ||
-    deny 'Expected matching fully qualified docs branches'
+    deny 'Expected matching fully qualified reviewed branches'
 
 # El controlador obtuvo esta observación; este script no consulta al remoto.
 case "$observed_before" in
