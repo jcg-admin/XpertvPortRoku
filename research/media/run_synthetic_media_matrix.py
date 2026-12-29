@@ -20,6 +20,66 @@ CASES = tuple(
 )
 
 
+from aac_timeline import check_aac_timeline
+
+
+def observe_segment_aac(ffprobe, path):
+    """Vincula los PTS decodificados con PID e idioma del mismo segmento."""
+    data = json.loads(invoke(
+        ffprobe, "-v", "error", "-select_streams", "a", "-show_streams",
+        "-show_frames", "-show_entries",
+        "stream=index,id,codec_name,sample_rate,time_base:stream_tags=language:"
+        "frame=stream_index,pts,nb_samples", "-of", "json", path))
+    tracks = {}
+    by_index = {}
+    languages = set()
+    pids = set()
+    for stream in data["streams"]:
+        language = stream.get("tags", {}).get("language")
+        pid = stream.get("id")
+        index = stream["index"]
+        if (stream["codec_name"], stream["sample_rate"], stream["time_base"]) != (
+                "aac", "48000", "1/90000"):
+            raise ValueError("Unexpected TS AAC format")
+        if (language not in {"eng", "spa"} or not pid or pid in pids
+                or language in languages or index in by_index):
+            raise ValueError("Ambiguous TS AAC identity")
+        pids.add(pid)
+        languages.add(language)
+        identity = (pid, language)
+        by_index[index] = identity
+        tracks[identity] = []
+    for frame in data["frames"]:
+        if frame["nb_samples"] != 1024 or type(frame.get("pts")) is not int:
+            raise ValueError("Unexpected TS AAC frame shape")
+        tracks[by_index[frame["stream_index"]]].append(frame["pts"])
+    return tracks
+
+
+def check_observed_aac_segments(segments):
+    """Exige continuidad y detecta una unidad interna retirada del inventario."""
+    expected = set(segments[0])
+    if {language for _, language in expected} != {"eng", "spa"}:
+        raise ValueError("Missing expected TS AAC languages")
+    # MKV trae PTS cuantizados al milisegundo antes del remux TS.
+    residual = check_aac_timeline(segments, expected, clock_tolerance=90)
+    interior = len(segments) // 2
+    identity = next(track for track in expected if track[1] == "eng")
+    observed = segments[interior][identity]
+    if len(observed) < 3:
+        raise ValueError("Insufficient observed AAC units for negative control")
+    mutated = list(segments)
+    mutated[interior] = {**segments[interior], identity: observed[:1] + observed[2:]}
+    try:
+        check_aac_timeline(mutated, expected, clock_tolerance=90)
+    except ValueError as error:
+        if not str(error).startswith(f"{identity}: discontinuous PTS in segment {interior} ("):
+            raise
+    else:
+        raise ValueError("Dropped observed AAC unit was not detected")
+    return residual
+
+
 def check_timeline(instants, rate, expected_frames):
     """Compara cada PTS de salida con la cadencia CFR, tolerando 1 ms."""
     points = [Fraction(stamp) for stamp in instants]
@@ -160,6 +220,7 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
     invoke(ffmpeg, *common, "-threads", "2", "-i", output, "-map", "0:v", "-map",
            "0:a", "-f", "null", "-")
     segments = 0
+    aac_residual = None
     if seconds >= 60:
         invoke(ffmpeg, *common, "-threads", "2", "-i", source, "-map", "0:v:0",
                "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
@@ -167,15 +228,18 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
                "-sc_threshold", 0, "-c:a", "copy", "-f", "segment", "-segment_time", 2,
                work / "segment-%03d.ts")
         observed_segments = []
+        observed_aac = []
         for path in sorted(work.glob("segment-*.ts")):
             observed = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
                                          "-show_streams", "-show_frames", "-show_entries",
                                          "frame=best_effort_timestamp_time:stream=codec_name", "-of", "json", path))
             if [track["codec_name"] for track in observed["streams"]] != ["h264"]:
                 raise ValueError("Expected encoded AVC video in each segment")
+            observed_aac.append(observe_segment_aac(ffprobe, path))
             observed_segments.append((path.name, [frame["best_effort_timestamp_time"]
                                                  for frame in observed["frames"]]))
         check_segments(observed_segments, fps, seconds // 2, seconds)
+        aac_residual = check_observed_aac_segments(observed_aac)
         # Control negativo sobre el inventario observado, sin alterar ningún archivo.
         missing = observed_segments[:1] + observed_segments[2:]
         try:
@@ -191,6 +255,9 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
                 speed_ratio=round(seconds / elapsed, 3),
                 conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
                 ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, ts_missing_segment="REJECTED" if segments else "NOT_RUN",
+                ts_aac_continuity="PASS" if segments else "NOT_RUN",
+                ts_aac_max_residual_ticks=aac_residual,
+                ts_aac_missing_unit="REJECTED" if segments else "NOT_RUN",
                 ts_path="HEVC_TO_AVC_SEGMENT_MUX" if segments else "NOT_RUN", av_decode="PASS",
                 decoded_video_pts="PASS", output_video_geometry="PASS",
                 muxed_tracks="PASS", decoded_audio_tones="PASS", av_boundary_preservation="PASS",
