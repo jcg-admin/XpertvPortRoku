@@ -11,7 +11,7 @@ SCRIPT = Path(__file__).with_name("build_arm_linux_ffmpeg.sh").resolve()
 
 
 class ArmLinuxBuildTest(unittest.TestCase):
-    def run_fixture(self, target, **overrides):
+    def run_fixture(self, target, *, static=False, **overrides):
         with TemporaryDirectory(prefix="generic linux arm fixture ") as directory:
             root = Path(directory)
             tools = root / "toolchain/usr/bin"
@@ -20,9 +20,13 @@ class ArmLinuxBuildTest(unittest.TestCase):
             x264 = root / "x264 source"
             for source in (ffmpeg, x264):
                 source.mkdir()
-                self.executable(source / "configure", "exit 0")
+                expected = "--disable-opencl" if source == x264 else "--extra-ldflags=-static"
+                self.executable(source / "configure", f'''
+case " $* " in *" {expected} "*) actual=1 ;; *) actual=0 ;; esac
+[ "$actual" = "$EXPECT_STATIC" ]
+''')
             self.executable(tools / "make", '''
-if [ "$*" = "-j4 ffmpeg ffprobe" ]; then
+if [ "${2:-}" = ffmpeg ] && [ "${3:-}" = ffprobe ]; then
     printf '%s' fixture > ffmpeg
     printf '%s' fixture > ffprobe
 fi
@@ -31,13 +35,21 @@ fi
 case "$1" in
     -hW|-h)
         printf '  Class: %s\n  Machine: %s\n  Flags: %s\n' "$CLASS" "$MACHINE" "$FLAGS" ;;
-    -lW) printf ' [Requesting program interpreter: %s]\n' "$INTERPRETER" ;;
-    -dW) printf ' 0x00000001 (NEEDED) Shared library: [libc.so.6]\n' ;;
+    -lW)
+        if [ -n "$INTERPRETER" ]; then printf ' [Requesting program interpreter: %s]\n' "$INTERPRETER"; fi ;;
+    -dW)
+        if [ -n "$NEEDED" ]; then printf ' 0x00000001 (NEEDED) Shared library: [%s]\n' "$NEEDED"; fi ;;
     *) exit 7 ;;
 esac
 ''')
             qemu = '''
-tool=${3##*/}
+if [ "$EXPECT_STATIC" = 1 ]; then
+    [ "$#" -eq 2 ] && [ "$2" = -version ] && [ "$1" != -L ]
+    tool=${1##*/}
+else
+    [ "$1" = -L ]
+    tool=${3##*/}
+fi
 if [ "$tool" != "${SILENT_TOOL:-none}" ]; then printf '%s version fixture\n' "$tool"; fi
 if [ "$tool" = "${FAIL_TOOL:-none}" ]; then exit 19; fi
 '''
@@ -48,9 +60,14 @@ if [ "$tool" = "${FAIL_TOOL:-none}" ]; then exit 19; fi
                                MACHINE="ARM" if arm else "AArch64",
                                FLAGS="0x5000400, Version5 EABI, hard-float ABI" if arm else "0x0",
                                INTERPRETER="/lib/ld-linux-armhf.so.3" if arm else "/lib/ld-linux-aarch64.so.1")
+            environment["EXPECT_STATIC"] = "1" if static else "0"
+            environment["NEEDED"] = "" if static else "libc.so.6"
+            if static:
+                environment["INTERPRETER"] = ""
             environment.update(overrides)
+            extra = ["--static"] if static else []
             return subprocess.run(
-                ["sh", SCRIPT, root / "toolchain", ffmpeg, x264, root / "output", target],
+                ["sh", SCRIPT, root / "toolchain", ffmpeg, x264, root / "output", target, *extra],
                 env=environment, capture_output=True, text=True, timeout=10,
             )
 
@@ -88,3 +105,19 @@ if [ "$tool" = "${FAIL_TOOL:-none}" ]; then exit 19; fi
                     self.assertIn(f"binary={binary} target={triplet} bytes=7 sha256=", result.stdout)
                     self.assertIn(f"binary={binary} needed=libc.so.6", result.stdout)
                 self.assertIn("full_static=NOT_RUN hardware=NOT_RUN", result.stdout)
+
+    def test_static_linux_disables_opencl_and_uses_no_loader(self):
+        for target in ("arm-linux-gnueabihf", "aarch64-linux-gnu"):
+            with self.subTest(target=target):
+                result = self.run_fixture(target, static=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.count("interpreter=none"), 2)
+                self.assertNotIn("needed=", result.stdout)
+                self.assertIn("full_static=PASS hardware=NOT_RUN", result.stdout)
+
+    def test_static_linux_refuses_interpreter_or_needed_entries(self):
+        for overrides in ({"INTERPRETER": "/lib/ld-linux-aarch64.so.1"}, {"NEEDED": "libc.so.6"}):
+            with self.subTest(**overrides):
+                result = self.run_fixture("aarch64-linux-gnu", static=True, **overrides)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Linux static ELF has dynamic linkage", result.stderr)
