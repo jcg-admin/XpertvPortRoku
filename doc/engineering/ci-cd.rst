@@ -4,9 +4,59 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: implementación local; activación por Dirección y CI alojada pendientes.
+:Estado: recepción documental piloto y CI alojada verificadas; ampliación pendiente.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
+
+Recepción alojada comprobada
+-----------------------------
+
+La base pública del piloto fue ``0dafd2c8`` en ``develop``. El
+controlador de recepción ``8f41cc1f`` publicó el commit original
+``1e45864a`` en ``docs/caption-verification-guide``. La
+`recepción 52471742389 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471742389>`_
+y el `PR 8 <https://github.com/jcg-admin/XpertvPortRoku/pull/8>`_
+documentan esa entrega de reStructuredText bajo ``doc/quality/``.
+La `verificación 52471970081 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471970081>`_
+pasó sobre ese commit: compiló app/lib y ejecutó el replay sintético.
+El PR piloto #7 usó contenido sintético y se cerró sin fusionar.
+No se deduce de esta evidencia un merge del PR #8 ni la admisión
+de otros cambios. Este documento en ``doc/engineering/`` tampoco
+queda cubierto por la autorización acotada del piloto.
+
+Se verificaron el objeto Git original y su padre, autor, committer y
+mensaje, y un reintento reconoció la entrega sin crear otra rama
+o PR. PM conserva el expediente y BA delimita su alcance; Build
+mantiene el receptor, Quality comprueba independientemente el
+resultado y Dirección adjudica las rutas, los perfiles y la promoción.
+Los cambios de código fuente siguen pendientes de una recepción
+real en un carril expresamente autorizado. Un PASS de PR no es
+admisión de release ni prueba física.
+
+El controlador confiable fija la rama y las huellas del transporte
+y manifiesto revisado; el envío no se autoriza a sí mismo. Se verifica
+el rango entero, incluidos los objetos y blobs modificados, en
+cuarentena sin checkout. El importador debe detenerse ante divergencia
+o contenido no autorizado; un filtro no reemplaza la revisión humana.
+La verificación pública sigue siendo de lectura. La escritura del
+piloto es una excepción acotada del receptor revisado, no un permiso
+para CI común. No agregar runners, persistencia pública, secretos o
+nuevos trabajos sin revisar permisos, minutos y facturación.
+
+Si el receptor no está disponible, conservar el mismo delta y
+manifiesto en custodia autorizada, validar objetos y ascendencia
+localmente y reintentar tras releer el destino. La salida manual,
+si Dirección la adjudica, debe conservar el mismo OID y seguir
+exactamente la base y rama autorizadas, sin reescritura. Las
+recetas locales de verificación y planes canary/stable siguen
+disponibles sin recepción alojada; un plan no crea tags ni releases.
+La preparación de versión y notas sigue separada del PR de recepción.
+
+Modelo B y LAB se mantienen fuera de este piloto: las evidencias
+privadas, los artefactos y la construcción de distribución no
+ingresan al PR ni al runner público. LAB requiere sus autorizaciones
+de construcción y, por separado, de instalación; no hay OTA ni
+promoción a partir de un PASS documental.
 
 Objetivo y responsabilidades
 -----------------------------
