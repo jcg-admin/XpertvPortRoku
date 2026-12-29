@@ -192,10 +192,78 @@ usa desde Actions. La verificación fuente de la primera biblioteca integrada en
 ``a231213d49e80629c6a859bfaead1862268d95f0`` coteja los insumos
 proyectados desde Git con el inventario del plan. El inventario del
 corte comprende 122 miembros de biblioteca; no acredita un ZIP ni
-la carga en Roku. Sigue pendiente el lanzador confiable que vincule
-la receta ejecutada a sus bytes adjudicados. No existe admisión
-productiva por este control. La integración inner/outer y la
-publicación real de releases siguen pendientes.
+la carga en Roku. No existe admisión productiva por este control.
+
+Receta interna supervisada
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Desde un checkout limpio de la revisión exacta de herramientas,
+registra la identidad reproducible de la receta en custodia,
+fuera del checkout. Este paso no escribe un ZIP ni autoriza
+la construcción::
+
+   sh build/ci/embedded_library_build.sh recipe >"$recipe_proof"
+   sha256sum "$recipe_proof"
+
+La revisión productiva debe ser un OID completo disponible localmente
+y ancestro del HEAD de herramientas (puede ser el propio HEAD).
+Conserva por separado el plan de fuentes observado para esa revisión,
+la evidencia exacta del Quality Gate y el contrato interno adjudicado.
+El contrato debe corresponder a la fase ``inner`` y vincular la revisión
+y las huellas de esos tres insumos: evidencia, plan y receta. No edites
+un contrato para que coincida con una ejecución distinta.
+
+Sólo con admisión específica de Dirección y del Quality Gate para
+``supervised_lab``, en el carril privado y con custodia POSIX aprobada::
+
+   XPR_EXECUTION_LANE=private sh build/ci/embedded_library_build.sh \
+      build "$revision" "$gate_evidence" "$inner_contract" \
+      "$source_plan" "$custody/xupertv-lib.zip" >"$build_receipt"
+
+Usa un directorio de custodia existente, absoluto, directo, privado
+(sin permisos para grupo ni otros), fuera del checkout y con destino
+nuevo. El UID efectivo debe ser el propietario del directorio.
+Conserva el recibo junto con la identidad Git, versión, inventario
+y huellas; no subas los insumos ni el ZIP a CI público.
+La receta coteja los insumos adjudicados y vuelve a leer el ZIP
+interno antes de exponerlo sin sobrescribir. El escritor rechaza plataformas
+no POSIX. En Windows sigue pendiente verificar el aislamiento vía
+ACL de NTFS; una verificación de fuentes o simulación no lo habilita.
+
+El Quality Gate actual no admite esta construcción. No materialices
+ni adjudiques contratos mediante el runbook. La receta interna
+no genera el paquete anfitrión ni altera LAB-0004.
+
+Inspección exterior sin escritura
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Con insumos previamente adjudicados, coteja la composición propuesta
+del anfitrión y de un ZIP interno existente, sin escribir un paquete::
+
+   sh build/ci/embedded_outer_readiness.sh \
+      "$revision" "$outer_contract" "$source_plan" "$outer_gate_evidence" \
+      "$inner_zip" "$build_receipt" >"$outer_readiness"
+
+Usa el OID completo de la revisión que contiene los insumos
+productivos y la receta de verificación exterior. El contrato
+``outer`` es distinto del contrato ``inner`` y vincula las huellas
+de la receta exterior, el plan de fuentes, su evidencia Gate y
+el ZIP interno exacto. Conserva el JSON fuera del checkout.
+
+Usa el recibo interno completo, no un resumen: ámbito, rol,
+revisión de fuentes, revisión de herramientas, versión, SHA-256,
+tamaño, número de miembros y huellas del contrato, plan interno y
+receta; deben constar el estado de la inspección interna, su
+alcance de autorización, la ausencia de paquete anfitrión y de
+publicación, y ejecución nativa ``NOT_RUN``. El verificador coteja
+el recibo y los bytes observados contra los insumos de la fase
+exterior, valida los inventarios y la URI canónica local y devuelve
+el mapa de miembros con huellas. No concede autorización ni
+demuestra por sí mismo que la construcción interna histórica
+estuviera autorizada. Trazar esa autorización es el siguiente P0,
+antes de preparar un escritor exterior separado. La construcción
+exterior y la carga en Roku permanecen ``NOT_RUN``; el cotejo no
+genera ni publica un ZIP.
 
 Referencia Playlet 0.48.11
 -------------------------
