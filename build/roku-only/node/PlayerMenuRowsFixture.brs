@@ -45,5 +45,39 @@ sub Main()
     m.audio = []
     rows = BuildPlayerMenuRows()
     check_value("Playing exposes pause and default audio if no row is active", true, rows[0].val = "Pausar" and rows[2].val = "Por defecto")
+    if m.checkSummary then CheckVodAudioSummary()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+
+sub ApplyVodCoverUrls(urls as Dynamic)
+end sub
+sub SyncVodDurationFromVideo()
+end sub
+function LangName(value as String) as String
+    return value
+end function
+function SingleLangName(value as String) as String
+    return value
+end function
+sub CheckVodAudioSummary()
+    m.top = {channelCategory:"Películas", detectedVideoCodec:"H.264"}
+    m.osdCategory = {}
+    m.osdProgram = {}
+    m.vodTopQualLbl = {}
+    m.vodAudioPillLbl = {}
+    m.vodDuration = 0
+    m.vodVariants = [{audioInfo:"Español · English", quality:"1080p"}]
+    m.vodVariantIdx = 0
+    m.audio = [{kind:"none",label:"Por defecto",active:true}]
+    UpdateVodOsdMeta()
+    check_value("Provider audio inventory does not claim a current language", "Idioma no confirmado · 1080p", m.vodAudioPillLbl.text)
+    m.vodVariants[0].audioInfo = ""
+    m.audio = [{kind:"native",label:"Inglés",active:true}]
+    UpdateVodOsdMeta()
+    check_value("A confirmed renderer track does not require provider metadata", "Inglés · 1080p", m.vodAudioPillLbl.text)
+    m.vodVariants[0].audioInfo = "Español · English"
+    m.audio = [{kind:"pending",label:"Actualizando pistas…",active:false}]
+    UpdateVodOsdMeta()
+    check_value("A pending source still reports that tracks are updating", "Actualizando pistas… · 1080p", m.vodAudioPillLbl.text)
 end sub

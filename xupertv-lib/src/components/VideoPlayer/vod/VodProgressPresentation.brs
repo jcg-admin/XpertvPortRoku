@@ -21,20 +21,20 @@ sub UpdateVodOsdMeta()
 
     codecTxt = SafeStr(m.top.detectedVideoCodec).Trim()
     qTxt = ""
-    audTxt = ""
+    audTxt = "Idioma no confirmado"
     if m.vodVariants <> invalid and m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
         v = m.vodVariants[m.vodVariantIdx]
         if codecTxt = "" then codecTxt = SafeStr(v.codec).Trim()
         qTxt = SafeStr(v.quality).Trim()
         if qTxt = "" and v.height <> invalid and v.height > 0 then qTxt = v.height.ToStr() + "p"
-        if m.tsAudioTracks <> invalid and m.tsActiveAudioIdx >= 0 and m.tsActiveAudioIdx < m.tsAudioTracks.Count()
-            audTxt = SingleLangName(SafeStr(m.tsAudioTracks[m.tsActiveAudioIdx].lang))
-        else if SafeStr(v.audioInfo) <> ""
-            audItems = GetAudioChoices()
-            audTxt = ActiveLabelOf(audItems, LangName(SafeStr(v.audioInfo)))
-        end if
     end if
-    if audTxt = "" then audTxt = "Audio"
+    for each audioChoice in GetAudioChoices()
+        if audioChoice.kind = "pending" or (audioChoice.active = true and (audioChoice.kind = "native" or audioChoice.kind = "tsidx"))
+            label = SafeStr(audioChoice.label)
+            if label <> "" then audTxt = label
+            exit for
+        end if
+    end for
 
     topQual = ""
     if codecTxt <> ""
