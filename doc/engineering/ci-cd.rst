@@ -222,12 +222,12 @@ Sólo con admisión específica de Dirección y del Quality Gate para
 
 Usa un directorio de custodia existente, absoluto, directo, privado
 (sin permisos para grupo ni otros), fuera del checkout y con destino
-nuevo. Conserva el recibo junto con la identidad Git, versión,
+nuevo. El UID efectivo debe ser el propietario del directorio. Conserva el recibo junto con la identidad Git, versión,
 inventario y huellas; no subas los insumos ni el ZIP a CI público.
 La receta coteja los insumos adjudicados y vuelve a leer el ZIP
-interno antes de exponerlo sin sobrescribir. El escritor se mantiene
-denegado operativamente en Windows hasta verificar aislamiento
-mediante ACL; una verificación de fuentes o simulación no lo habilita.
+interno antes de exponerlo sin sobrescribir. El escritor rechaza plataformas
+no POSIX. En Windows sigue pendiente verificar el aislamiento vía
+ACL de NTFS; una verificación de fuentes o simulación no lo habilita.
 
 El Quality Gate actual no admite esta construcción. No materialices
 ni adjudiques contratos mediante el runbook. La fase exterior
