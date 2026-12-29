@@ -2459,7 +2459,17 @@ function GetAudioChoices() as Object
     end if
     if items.Count() = 0
         lblDef = "Por defecto"
-        if SafeStr(m.video.audioFormat) <> "" then lblDef = "Por defecto (" + UCase(SafeStr(m.video.audioFormat)) + ")"
+        if m.video <> invalid
+            ' Video.audioFormat identifica el audio observado, no el idioma.
+            token = LCase(NativeAudioFieldText(m.video.audioFormat).Trim())
+            if token = "none" then return [{kind:"unavailable", trackId:"", label:"Sin audio reproducible", active:false}]
+            if token <> ""
+                formats = {aac:"AAC", aac_adif:"AAC", aac_adts:"AAC", aac_latm:"AAC", ac3:"AC3", ac4:"AC4", alac:"ALAC", dts:"DTS", eac3:"EAC3", flac:"FLAC", mat:"MAT", mp3:"MP3", pcm:"PCM", vorbis:"Vorbis", wma:"WMA", wmapro:"WMA Pro"}
+                formatLabel = formats[token]
+                if formatLabel = invalid then formatLabel = "Códec sin confirmar"
+                lblDef = "Por defecto (" + formatLabel + ")"
+            end if
+        end if
         items.Push({ kind: "none", trackId: "", label: lblDef, active: true })
     end if
     return items
@@ -2535,11 +2545,9 @@ function GetQualityChoices() as Object
     if items.Count() = 0
         if rejected then return [{kind:"unavailable", height:0, shortLabel:"Sin opciones compatibles", label:"Sin opciones compatibles", active:false}]
         fmtInfo = SafeStr(m.video.videoFormat)
-        audInfo = SafeStr(m.video.audioFormat)
         lbl = "Automática"
         if fmtInfo <> "" then lbl = Hardware_CodecLabel(fmtInfo)
         if lbl = "" then lbl = fmtInfo
-        if audInfo <> "" then lbl = lbl + " · " + UCase(audInfo)
         items.Push({ kind: "none", height: 0, shortLabel: lbl, label: lbl + " (Única disponible)", active: true })
     else if items.Count() = 1
         items[0].label = SafeStr(items[0].label) + " (Única disponible)"
