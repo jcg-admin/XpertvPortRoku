@@ -1,5 +1,6 @@
 """Prueba preparación y plan sin paquete, etiquetas ni GitHub."""
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -59,6 +60,57 @@ class ReleaseFlowTest(unittest.TestCase):
             self.assertEqual(report["product_build"], "NOT_RUN")
         self.assertEqual(self.git("tag", "--list"), "")
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def saved_canary(self):
+        result = self.run_release("plan", "canary", self.head)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        temporary = TemporaryDirectory(prefix="release evidence ")
+        self.addCleanup(temporary.cleanup)
+        report = Path(temporary.name) / "canary.json"
+        report.write_bytes(result.stdout.encode("utf-8"))
+        return report
+
+    def test_check_promotion_matches_exact_canary_without_authorizing_release(self):
+        report = self.saved_canary()
+        result = self.run_release("check-promotion", self.head, str(report))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        verdict = json.loads(result.stdout)
+        self.assertTrue(verdict["source_plan_matches"])
+        self.assertEqual(verdict["canary_plan_sha256"], sha256(report.read_bytes()).hexdigest())
+        self.assertEqual(verdict["stable_plan"], json.loads(
+            self.run_release("plan", "stable", self.head).stdout
+        ))
+        self.assertEqual(verdict["stable_plan"]["publication"], "NOT_AUTHORIZED")
+        self.assertEqual(verdict["stable_plan"]["qualification"], "NOT_EVALUATED")
+        self.assertEqual(self.git("tag", "--list"), "")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_check_promotion_rejects_changed_canary_evidence(self):
+        report = self.saved_canary()
+        original = report.read_bytes()
+        changed = json.loads(original)
+        for key, bad in (("tree", "0" * 40), ("qualification", "PASS"),
+                         ("tag_created", 0), ("channel", "stable")):
+            with self.subTest(key=key):
+                report.write_text(json.dumps(changed | {key: bad}), encoding="utf-8")
+                result = self.run_release("check-promotion", self.head, str(report))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Canary plan does not match", result.stderr)
+                self.assertEqual(result.stdout, "")
+        report.write_bytes(b'{"channel":"stable",' + original.lstrip()[1:])
+        result = self.run_release("check-promotion", self.head, str(report))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Duplicate canary field", result.stderr)
+
+    def test_check_promotion_rejects_same_tree_at_a_different_revision(self):
+        report = self.saved_canary()
+        self.git("commit", "--allow-empty", "-qm", "Later")
+        later = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.git("rev-parse", "HEAD^{tree}"),
+                         self.git("rev-parse", f"{self.head}^{{tree}}"))
+        result = self.run_release("check-promotion", later, str(report))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Canary plan does not match", result.stderr)
 
     def test_rejects_mismatch_existing_tag_and_dirty_checkout(self):
         self.assertNotEqual(self.run_release("plan", "stable", self.head, "2.0.58").returncode, 0)
