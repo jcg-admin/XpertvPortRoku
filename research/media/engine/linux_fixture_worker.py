@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from engine_contract import OUTPUT, accepted_result, parse_request
@@ -37,6 +38,11 @@ class FileSession:
         return self.step("event", event=json.loads(path.read_text(encoding="utf-8")))
 
 
+MAX_PROGRESS_BYTES = 64 * 1024
+PROGRESS_END = re.compile(rb"(?m)^progress=continue\r?\n")
+OUTPUT_TIME = re.compile(rb"(?m)^out_time_us=([0-9]{1,12})\r?$")
+
+
 class FixtureWorker:
     """Gestiona un solo proceso propio mediante PID retenido en Popen."""
 
@@ -62,10 +68,14 @@ class FixtureWorker:
         self.output = self.attempt_dir / "output.mp4"
         self.released = False
         self.settled = False
-        duration = "20" if paced else "1"
+        self.duration = 20 if paced else 1
+        self.progress_path = self.attempt_dir / "progress.txt"
+        self.last_progress = 0
+        duration = str(self.duration)
         try:
             self.child = subprocess.Popen(
-                ["ffmpeg", "-nostdin", "-v", "error", "-n",
+                ["ffmpeg", "-nostdin", "-v", "error", "-n", "-stats_period", "0.5",
+                 "-progress", str(self.progress_path),
                  *(["-re"] if paced else []), "-f", "lavfi",
                  "-i", f"testsrc2=size=160x90:rate=20:duration={duration}",
                  "-f", "lavfi", "-i", f"sine=frequency=440:duration={duration}",
@@ -84,6 +94,30 @@ class FixtureWorker:
         return dict(job_id=self.job_id, generation=self.generation, kind=kind,
                     progress=100 if kind == "ready" else 0, **fields)
 
+    def progress(self):
+        """Lee solo registros completos y nunca equipara progreso con ready."""
+        if self.settled or self.child.poll() is not None:
+            return None
+        try:
+            with self.progress_path.open("rb") as stream:
+                sample = stream.read(MAX_PROGRESS_BYTES + 1)
+        except FileNotFoundError:
+            return None
+        if len(sample) > MAX_PROGRESS_BYTES:
+            return None
+        ends = list(PROGRESS_END.finditer(sample))
+        if not ends:
+            return None
+        start = ends[-2].end() if len(ends) > 1 else 0
+        timestamp = OUTPUT_TIME.search(sample[start:ends[-1].start()])
+        if timestamp is None:
+            return None
+        percentage = min(99, int(timestamp[1]) * 100 // (self.duration * 1_000_000))
+        if percentage <= self.last_progress:
+            return None
+        self.last_progress = percentage
+        return dict(self.event("progress"), progress=percentage)
+
     def stop(self):
         if self.child.poll() is None:
             self.child.terminate()
@@ -93,6 +127,7 @@ class FixtureWorker:
             self.child.kill()
             self.child.wait(timeout=2)
         self.output.unlink(missing_ok=True)
+        self.progress_path.unlink(missing_ok=True)
 
     def cancel(self, intent):
         self.require_intent(intent, "cancel")
