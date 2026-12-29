@@ -98,3 +98,53 @@ El modo apply requiere revisión de Dirección y ejecuta las guardas
 G02 antes del push explícito de una sola referencia. El permiso
 de producto, la habilitación de main y la instalación permanecen
 independientes de este mecanismo.
+
+
+Recepción sintética mediante GitHub
+-----------------------------------
+
+El conector GitHub crea un blob de bundle, un árbol de transporte y
+un commit portador bajo ``intake/dot/``. El OID portador no es el
+OID del código entregado. El receptor verifica el SHA-256 del
+bundle, la referencia anunciada, la base y el único padre, Git
+Gate y ``git fsck --strict`` en cuarentena. La salida segura sólo
+conserva los objetos alcanzables autorizados. Ningún script del
+bundle se ejecuta, ni siquiera en el trabajo con permiso de escritura.
+
+El piloto está restringido a una prueba pública de texto exacto:
+
+* Portador: ``6a261dffacbae891f2ecc8dacc82238e52352678``.
+* SHA-256: ``070624dc740772d263e249346f317eebca4252c7fdb0c6ba1d16b91708096beb``.
+* OID original: ``222992cad3fd627a8ab7b0efcffe57e470c7ef45``.
+* Receptor hospedado: ejecución
+  `52470564014 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52470564014>`_.
+  Verificación de sólo lectura y promoción aislada aprobadas.
+* Destino verificado: ``qa/dot-intake-smoke``. El
+  `PR 7 <https://github.com/jcg-admin/XpertvPortRoku/pull/7>`_ es
+  borrador de diagnóstico y no se debe fusionar. La ejecución
+  `Public verification 52470706871 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52470706871>`_
+  concluyó correctamente sobre el OID exacto. Un fetch aislado
+  confirmó bytes de objeto commit idénticos y fsck estricto.
+
+Se usa una referencia intermedia exclusiva de esta ejecución para
+transferir los objetos. La referencia final se crea mediante la API
+desde el commit ya importado; si existe, la creación falla en vez de
+sobrescribirla. No se utiliza force push ni se modifican ramas
+permanentes. El token del publisher tiene alcance de escritura del
+repositorio y se emplea sólo en el trabajo que revalida los bytes
+admitidos. El controlador de este piloto se mantiene en una rama
+de prueba, no en ``develop``, ``test`` o ``main``.
+
+La CI se dispara desde el PR abierto por el conector, no desde el
+push que usa ``GITHUB_TOKEN``. Las pruebas locales negativas del
+receptor se reproducen con
+``sh build/ci/test_git_bundle_intake.sh``; exigen rechazar la
+huella alterada, un destino divergente, una rama protegida y
+contenido distinto incluso si viene con nuevas huellas válidas.
+
+Activar entregas reales exige adjudicación específica, una política
+de archivos y objetos aprobados para todo el rango entrante, una
+revisión del historial que será visible, y controles confiables
+del receptor. No se reutilizan rutas de diagnóstico para publicar
+código, evidencias privadas ni binarios. El resultado de la prueba
+no habilita la recuperación de los incrementos acumulados.
