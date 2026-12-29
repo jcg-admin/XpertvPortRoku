@@ -112,6 +112,55 @@ class ReleaseFlowTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Canary plan does not match", result.stderr)
 
+    def test_changelog_drafts_an_exact_range_independent_of_checkout(self):
+        self.git("switch", "-qc", "candidate")
+        self.git("commit", "--allow-empty", "-qm", "Keep candidate commit")
+        first = self.git("rev-parse", "HEAD")
+        self.git("switch", "-qc", "topic", self.head)
+        self.git("commit", "--allow-empty", "-qm", "Integrate topic commit")
+        topic = self.git("rev-parse", "HEAD")
+        self.git("switch", "-q", "candidate")
+        self.git("merge", "--no-ff", "-qm", "Merge topic into candidate", "topic")
+        candidate = self.git("rev-parse", "HEAD")
+        self.git("switch", "-q", "--detach", self.head)
+        changelog = self.root / "CHANGELOG.rst"
+        changelog.write_bytes(b"Uncommitted input is not release evidence")
+        before = self.git("status", "--porcelain")
+        result = self.run_release("draft-changelog", self.head, candidate)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, self.run_release(
+            "draft-changelog", self.head, candidate
+        ).stdout)
+        draft = json.loads(result.stdout)
+        self.assertEqual(draft["baseline"], self.head)
+        self.assertEqual(draft["candidate"], candidate)
+        self.assertEqual(draft["order"], "commit_oid_ascending")
+        self.assertEqual(draft["status"], "DRAFT")
+        subjects = {
+            first: "Keep candidate commit", topic: "Integrate topic commit",
+            candidate: "Merge topic into candidate",
+        }
+        self.assertEqual(draft["commits"], [
+            {"commit": oid, "subject": subjects[oid]} for oid in sorted(subjects)
+        ])
+        self.assertEqual(self.git("tag", "--list"), "")
+        self.assertEqual(self.git("status", "--porcelain"), before)
+        self.assertEqual(changelog.read_bytes(), b"Uncommitted input is not release evidence")
+
+    def test_changelog_rejects_short_empty_or_reversed_ranges(self):
+        self.git("commit", "--allow-empty", "-qm", "Later")
+        candidate = self.git("rev-parse", "HEAD")
+        for base, head, reason in (
+            (self.head[:8], candidate, "Expected exact baseline and candidate commits"),
+            (candidate, candidate, "Expected a strict ancestral baseline"),
+            (candidate, self.head, "Expected a strict ancestral baseline"),
+        ):
+            with self.subTest(base=base, head=head):
+                result = self.run_release("draft-changelog", base, head)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, "")
+
     def test_rejects_mismatch_existing_tag_and_dirty_checkout(self):
         self.assertNotEqual(self.run_release("plan", "stable", self.head, "2.0.58").returncode, 0)
         self.git("commit", "--allow-empty", "-qm", "Later")
