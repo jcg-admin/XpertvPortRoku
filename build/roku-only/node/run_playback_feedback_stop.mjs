@@ -5,11 +5,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-osd", "green", "proxy-red", "proxy-green", "fallback-red", "fallback-green", "data-red", "data-green"].includes(phase));
+assert.ok(source && brs && ["red", "red-osd", "green", "proxy-red", "proxy-green", "fallback-red", "fallback-green", "data-red", "data-green", "evidence-red", "evidence-green"].includes(phase));
 const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 const dataCase = phase.startsWith("data-");
+const evidenceCase = phase.startsWith("evidence-");
 const fallbackCase = phase.startsWith("fallback-");
-const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...((fallbackCase || dataCase) ? ["RetireVodSelection"] : []), ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
+const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...((fallbackCase || dataCase || evidenceCase) ? ["RetireVodSelection"] : []), ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
 const parts = routines.map((name) => {
   const found = [...player.matchAll(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$", "gm"))];
   assert.equal(found.length, 1, name);
@@ -29,7 +30,7 @@ if (fallbackCase || player.includes("RetireVodFallbackTimer()")) {
     assert.ok(retire);
     parts.push(retire[0]);
   }
-  if (!fallbackCase && !dataCase) parts.push("sub OnVodFallbackTimer(event as Object)\nend sub");
+  if (!fallbackCase && !dataCase && !evidenceCase) parts.push("sub OnVodFallbackTimer(event as Object)\nend sub");
   else {
     const callback = recovery.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
     assert.ok(callback);
@@ -51,6 +52,7 @@ if (dataCase) {
     parts.push(decision[0]);
   }
 } else parts.push("sub SwitchVodVariantByIndex(index as Integer)\nend sub");
+parts.push(`function CheckEvidenceStop() as Boolean\nreturn ${evidenceCase}\nend function`);
 parts.push(`function CheckDataStop() as Boolean\nreturn ${dataCase}\nend function`);
 parts.push(`function CheckFallbackStop() as Boolean\nreturn ${fallbackCase}\nend function`);
 parts.push(`function CheckProxyStop() as Boolean\nreturn ${proxyCase}\nend function`);
@@ -68,10 +70,11 @@ try {
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = ["PASS", "PASS", ...Array(2).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(3).fill(phase === "green" || proxyCase || fallbackCase || dataCase ? "PASS" : "FAIL")];
+    ...Array(3).fill(phase === "green" || proxyCase || fallbackCase || dataCase || evidenceCase ? "PASS" : "FAIL")];
   if (proxyCase) expected.push(...Array(2).fill(phase === "proxy-green" ? "PASS" : "FAIL"));
   if (dataCase) expected.push(...Array(2).fill(phase === "data-red" ? "FAIL" : "PASS"));
   if (fallbackCase) expected.push(...Array(2).fill(phase === "fallback-green" ? "PASS" : "FAIL"), "PASS");
+  if (evidenceCase) expected.push(...Array(2).fill(phase === "evidence-red" ? "FAIL" : "PASS"));
   assert.deepEqual(marks, expected);
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

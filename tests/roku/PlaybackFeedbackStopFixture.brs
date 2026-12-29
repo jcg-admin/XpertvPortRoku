@@ -1,4 +1,5 @@
 sub RetireVodWatchdog()
+    m.routeEvidenceWhenRetiring = m.vodObservedRouteFormat
 end sub
 sub SetPlaybackUiState(value as String)
     m.panelState = value
@@ -79,6 +80,7 @@ sub Main()
         m.fallbackStarts = 0
         m.top = {}
     end if
+    if CheckEvidenceStop() then m.vodObservedRouteFormat = {format:"hls"}
     OnControlChanged({GetData:ReadControl, command:"stop"})
     check_value("Stop still clears video and advances both generations", true, m.video.content = invalid and m.video.control = "stop" and m.liveGen = 4 and m.vodGen = 3 and m.panelState = "none")
     check_value("Stop clears on-screen feedback", false, m.avInfo.visible)
@@ -110,6 +112,12 @@ sub Main()
         check_value("Stop retires the prior title's offered variants and TS tracks", true, m.vodVariants.Count() = 0 and not m.tsSelectable and m.tsAudioTracks = invalid)
         SwitchVodVariantByIndex(1)
         check_value("A retired quality choice cannot reopen a stopped title", 0, m.fallbackStarts)
+    end if
+    if CheckEvidenceStop()
+        check_value("Explicit stop clears route evidence before watchdog retirement", true, m.routeEvidenceWhenRetiring = invalid and m.vodObservedRouteFormat = invalid)
+        m.vodObservedRouteFormat = {format:"mp4"}
+        RetireVodSelection()
+        check_value("Selection retirement clears route evidence before watchdog retirement", true, m.routeEvidenceWhenRetiring = invalid and m.vodObservedRouteFormat = invalid)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub
