@@ -164,8 +164,17 @@ En el corte de reanudación, el
 fusionó como ``828ee74687246b2a69266b4aae5c7f09410cec69`` y su rama
 temporal dejó de aparecer en el remoto. El
 `PR #15 <https://github.com/jcg-admin/XpertvPortRoku/pull/15>`_ seguía
-abierto hacia la línea experimental; conserva su rama hasta que esa
-integración se resuelva. No infieras la configuración de borrado
+abierto hacia la línea experimental en ese momento. Posteriormente
+se fusionó como ``a088929372c2a95ec4d81f2d5ae23acb22d9e6d6`` y su rama
+temporal se retiró del remoto. Develop permaneció en ``828ee746``.
+La `ejecución 52616915803 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52616915803>`_
+verificó la depuración de las cuatro referencias de staging
+``intake/dot/resume-verified-ci``, ``resume-verified-ci-sync``,
+``resume-verified-roku`` y ``resume-verified-experiment``: las cuatro
+dejaron de aparecer en el remoto. Se preservaron las dos referencias
+con contenido único de recepción/controlador: ``resume-reviewed-payload``
+y ``resume-verified-source`` bajo ``intake/dot/``. No infieras la
+configuración de borrado
 automático a partir de la ausencia de una sola rama. Las reglas de
 ``develop`` exigen PR, método merge y el check ``verify`` con base al
 día; los hilos pendientes deben resolverse. Las ramas permanentes
