@@ -97,11 +97,13 @@ def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
     verify_anchor(git, head)
     require(remote_tip(git, destination) == upstream,
             "The destination changed; recompute the plan")
+    require(destination != DEVELOP or upstream == ZERO,
+            "Update develop through an approved pull request")
     if upstream != ZERO:
         local_commit(git, upstream)
         git("merge-base", "--is-ancestor", upstream, head)
     if destination == DEVELOP:
-        base = BOOTSTRAP_BASE if upstream == ZERO else upstream
+        base = BOOTSTRAP_BASE
     else:
         develop = remote_tip(git, DEVELOP)
         local_commit(git, develop)

@@ -61,12 +61,24 @@ class BranchFlowTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.base(flow.DEVELOP)
 
-    def test_update_develop_checks_previous_remote_ancestor(self):
+    def test_existing_develop_requires_pull_request_even_for_fast_forward(self):
         self.remote[flow.DEVELOP] = PREVIOUS
-        self.assertEqual(self.base(flow.DEVELOP, PREVIOUS), PREVIOUS)
+        with self.assertRaisesRegex(ValueError, "pull request"):
+            self.base(flow.DEVELOP, PREVIOUS)
+        record = f"{HEAD} {HEAD} {flow.DEVELOP} {PREVIOUS}\n".encode()
+        with patch.dict(os.environ, {"XPR_BRANCH_FLOW": "apply", "XPR_FLOW_EXPECTED": PREVIOUS}), \
+                patch.object(publish, "publication_commands", return_value=(self.git, {})), \
+                patch.object(publish, "verify_publication_range") as gate:
+            with self.assertRaisesRegex(ValueError, "pull request"):
+                publish.verify_pre_push(Path.cwd(), record)
+            gate.assert_not_called()
+
+    def test_update_work_checks_previous_remote_ancestor(self):
+        self.remote.update({flow.DEVELOP: flow.BOOTSTRAP_BASE, FEATURE: PREVIOUS})
+        self.assertEqual(self.base(FEATURE, PREVIOUS), PREVIOUS)
         self.divergent.add((PREVIOUS, HEAD))
         with self.assertRaises(subprocess.CalledProcessError):
-            self.base(flow.DEVELOP, PREVIOUS)
+            self.base(FEATURE, PREVIOUS)
 
     def test_new_work_branch_starts_at_develop(self):
         self.remote[flow.DEVELOP] = PREVIOUS
