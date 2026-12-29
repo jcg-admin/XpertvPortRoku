@@ -10,6 +10,12 @@ from pathlib import Path
 
 AUTHOR = "Nestor Monroy <46802445+NestorMonroy@users.noreply.github.com>"
 COMMITTER = "jcg-admin <169318663+jcg-admin@users.noreply.github.com>"
+HOSTED_COMMITTER = "GitHub <noreply@github.com>"
+HOSTED_MERGE_SUBJECT = re.compile(
+    r"Merge pull request #[1-9][0-9]* from jcg-admin/"
+    r"(?:(?:feature|fix|refactor|docs|qa|release)/[a-z0-9]+"
+    r"(?:[._-][a-z0-9]+)*|develop|test)"
+)
 BRIGHTSCRIPT_EXTENSIONS = frozenset({"brs", "bs"})
 BRIGHTSCRIPT_FILENAME = re.compile(r"[A-Z][A-Za-z0-9]*\.(brs|bs)")
 
@@ -40,6 +46,32 @@ def check(author, committer, message):
     for number, line in enumerate(lines[2:], 3):
         if len(line) > 72:
             yield f"Línea {number} de más de 72 caracteres"
+
+
+def is_hosted_merge(sha, author, committer, message):
+    """Admite sólo la forma de merge alojado con dos padres y árbol exacto.
+
+    La identidad del objeto no autentica al actor ni sustituye las reglas
+    del servidor que exigen PR y CI. Los commits de autoría conservan G01.
+    """
+    subject = message.splitlines()[0] if message.splitlines() else ""
+    if (author not in {AUTHOR, COMMITTER} or committer != HOSTED_COMMITTER
+            or not HOSTED_MERGE_SUBJECT.fullmatch(subject)):
+        return False
+    try:
+        raw = git("show", "-s", "--no-show-signature",
+                  "--format=%P%x00%T", sha).strip()
+        parents, tree = raw.split("\0", 1)
+        parents = parents.split()
+        if len(parents) != 2 or parents[0] == parents[1]:
+            return False
+        if not all(re.fullmatch(r"[0-9a-f]{40}", oid)
+                   for oid in (*parents, tree)):
+            return False
+        expected = git("merge-tree", "--write-tree", *parents).strip()
+        return expected == tree
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return False
 
 
 def identity(role):
@@ -136,6 +168,10 @@ def main():
     failed = False
     for label, author, committer, message in records:
         errors = list(check(author, committer, message))
+        if errors and not args.message and is_hosted_merge(
+                label, author, committer, message):
+            print(label, "Merge alojado: árbol reproducible")
+            continue
         failed |= bool(errors)
         print(label, " | ".join(errors) or "Identidades y sintaxis correctas")
     print("Revisión humana pendiente del inglés, imperativo, propósito y cambios.")

@@ -102,8 +102,14 @@ antes de integrar a develop. La receta no simula la aprobación del
 servidor; configura revisores y protección de ramas por separado. Si el PR
 diverge, conciliar en el worktree de integración con commits G01 y
 revalidar el candidato completo; no aceptar un merge sintético ni
-cambiar commits publicados para satisfacer CI. No utilizar auto-merge
-de GitHub con mensajes o identidades incompatibles con G01.
+cambiar commits publicados para satisfacer CI. Los commits de autoría mantienen las identidades y el mensaje de G01.
+Se admite el merge automático de GitHub con el mensaje predeterminado
+del PR, autor de XPR y committer de GitHub, exactamente dos padres y
+árbol idéntico al resultado de ``git merge-tree --write-tree``.
+Las reglas del servidor deben exigir PR y CI; el nombre del committer
+no autentica al actor. Squash y rebase no sustituyen los OID originales.
+Los merges con resolución de conflictos se realizan primero en la rama
+de trabajo y se verifican como commits de autoría.
 
 Promoción a test
 ----------------
