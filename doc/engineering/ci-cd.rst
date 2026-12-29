@@ -409,6 +409,27 @@ admisión ni constancia de que ya se produjo un artefacto:
   una versión estable. La autorización separada no reemplaza la
   cualificación en Roku físico.
 
+Resultado privado de LAB-0010
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En el corte de fuentes ``828ee74687246b2a69266b4aae5c7f09410cec69``,
+con herramientas ``a8160467532cc8f1a17169a7d58b60db2a959320``,
+la ejecución privada pasó las admisiones automatizadas de ambas fases.
+La evidencia registró dos fallos RED esperados, 66 aserciones GREEN,
+cuatro formatos de medios y 72 solicitudes loopback. El delta de
+fuentes desde ``09ce903c`` se reconstruyó dos veces con resultado idéntico.
+Se comprobaron CRC e inventario de los 122 miembros de la biblioteca
+interna y los 10 miembros del paquete anfitrión, incluida la identidad
+exacta de la biblioteca embebida. Se verificó el retorno de custodia
+privada de los artefactos.
+
+Este resultado documenta una construcción privada del modelo embebido,
+no una cualificación nativa. Los contratos, recibos, hashes de custodia
+y archivos quedan en el expediente privado; no se incorporan al
+repositorio público. Instalación, ejecución física y publicación
+permanecen NOT_RUN; tampoco se habilita OTA ni se modifica el alcance
+de los productos oficiales.
+
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
