@@ -61,7 +61,7 @@ sub Main()
     if m.vodVariantIdx = 0 then target = 1
     previous = m.directCalls
     ApplyAudioChoice({ kind:"variant", varIdx:target, label:"fixture" })
-    check_value("Current manual audio still switches and preserves title", true, m.directCalls = previous + 1 and m.manualAudioSet and m.top.vodContentId = "fixture-title")
+    check_value("An audio variant cannot replace the installed title route", true, m.directCalls = previous and not m.manualAudioSet and m.top.vodContentId = "fixture-title")
     if CheckVodTitleRecovery() then CharacterizeNewVodTitle()
     if CheckSameVodRetry() then CharacterizeSameVodTitle()
     if CheckVodProgressRetry() then CharacterizeProgressRetry()
@@ -121,6 +121,7 @@ sub CheckStaleManualTracks()
     check_value("The installed renderer still accepts a native choice", true, m.video.audioTrack = "owned" and m.manualAudioSet)
     m.fixtureLaunches = 0
     m.manualAudioSet = false
+    m.tsAudioTracks = [{idx:0,lang:"eng"},{idx:1,lang:"fra"},{idx:2,lang:"spa"}]
     ApplyAudioChoice({kind:"tsidx",idx:2,label:"Español"})
     check_value("A current TS choice still requests its route with the chosen index", true, m.fixtureLaunches = 1 and m.vodTargetAudioIdx = 2 and m.manualAudioSet)
 end sub

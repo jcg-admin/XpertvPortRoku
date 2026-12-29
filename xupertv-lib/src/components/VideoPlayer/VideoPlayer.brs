@@ -2431,16 +2431,8 @@ function GetAudioChoices() as Object
     end if
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
-        if tsList = invalid
-            vt = VodVariantAudioTokens()
-            if vt.Count() > 1
-                tsList = []
-                for vi = 0 to vt.Count() - 1
-                    tsList.Push({ idx: vi, lang: vt[vi] })
-                end for
-            end if
-        end if
-        if tsList <> invalid and tsList.Count() > 1
+        ' El catálogo describe idiomas, no un inventario de pistas del transporte.
+        if Type(tsList) = "roArray" and tsList.Count() > 1
             curTsIdx = m.tsActiveAudioIdx
             tsItems = []
             for ti = 0 to tsList.Count() - 1
@@ -2456,31 +2448,6 @@ function GetAudioChoices() as Object
                 })
             end for
             return tsItems
-        end if
-    end if
-    if items.Count() <= 1 and m.osdMode = "vod" and m.probeTask = invalid and m.vodVariants <> invalid and m.vodVariants.Count() > 1
-        seenMc = {}
-        curMc = ""
-        if m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
-            curMc = SafeStr(m.vodVariants[m.vodVariantIdx].mediaCode)
-        end if
-        vodItems = []
-        for i = 0 to m.vodVariants.Count() - 1
-            v = m.vodVariants[i]
-            mc = SafeStr(v.mediaCode)
-            if mc <> "" and seenMc[mc] = invalid
-                seenMc[mc] = true
-                vodItems.Push({
-                    kind: "variant",
-                    varIdx: i,
-                    mediaCode: mc,
-                    label: VodVariantLabel(v),
-                    active: (mc = curMc)
-                })
-            end if
-        end for
-        if vodItems.Count() > 1
-            return vodItems
         end if
     end if
     if items.Count() = 0
@@ -2659,7 +2626,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
 end sub
 
 sub ApplyAudioChoice(it as Object)
-    if it = invalid or it.kind = "pending" then return
+    if it = invalid or it.kind = "pending" or it.kind = "variant" then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
         ' Las pistas están ligadas al Video que ya recibió contenido.
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
@@ -2680,6 +2647,12 @@ sub ApplyAudioChoice(it as Object)
         end if
         FlashAV(prefix + SafeStr(it.label))
     else if it.kind = "tsidx" and it.idx <> invalid and m.tsSelectable = true
+        if m.osdMode = "vod"
+            idxType = Type(it.idx)
+            if idxType <> "Integer" and idxType <> "roInt" then return
+            if Type(m.tsAudioTracks) <> "roArray" then return
+            if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
+        end if
         m.manualAudioSet = true
         m.vodTargetAudioIdx = it.idx
         resumePos = CurPos()
@@ -2687,9 +2660,6 @@ sub ApplyAudioChoice(it as Object)
         m.preserveSubsOnPlay = true
         FlashAV("Audio: " + SafeStr(it.label))
         PlayVodUrlAt(m.vodUrlIdx)
-    else if it.kind = "variant" and it.varIdx <> invalid
-        if m.probeTask <> invalid then return
-        SwitchVodVariantByIndex(it.varIdx, SafeStr(it.label))
     else
         FlashAV("Audio único disponible")
     end if

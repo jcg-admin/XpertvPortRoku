@@ -23,6 +23,7 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "ApplyAudioChoice", "CurPos"].map((name) => routine(player, name));
+parts.push(`function IsHistoricalAudioVariantCase() as Boolean\nreturn ${phase === "audio-red"}\nend function`);
 const cases = [
   ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
   ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 3, true],
