@@ -112,7 +112,7 @@ sub OnSearchResp(event as Object)
             if advanced then RenderGrid()
             return
         end if
-        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true
+        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true and not pageEvidence.hasRestrictedRows
         m.searchPartialPageAdvanced = false
     end if
     m.searchPage = page

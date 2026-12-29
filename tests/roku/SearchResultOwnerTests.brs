@@ -134,6 +134,7 @@ sub Main()
     CheckSearchObserverFailure()
     CheckRestrictionShapeDuringPaging()
     CheckBlockedFirstPageContinuation()
+    CheckBlockedLaterPageContinuation()
     print "FAILURES=";m.failures
 end sub
 
@@ -300,4 +301,29 @@ sub CheckPartialSearchGrowth()
         if repaired = "fixed_movie_and_series" then expectedCount = 3
         check_value("Corrected page settles without duplicates or loss of cumulative progress", true, m.searchPage = 2 and not m.searchExhausted and not m.searchPageFailed and m.items.Count() = expectedCount and m.items[0].title = first.title)
     end for
+end sub
+
+sub CheckBlockedLaterPageContinuation()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    m.gridIdx = 2
+
+    RequestMoreSearchResults()
+    second = m.searchTask
+    OnSearchResp(ResultEvent(second, "fully_locked"))
+    check_value("Restricted-only continuation preserves visible rows and focus", true, m.searchPage = 2 and m.items.Count() = 3 and m.gridIdx = 2 and m.searchRequests.Count() = 2)
+    check_value("Restricted-only continuation is not evidence of exhaustion", false, m.searchExhausted)
+    requested = RequestMoreSearchResults()
+    duplicate = RequestMoreSearchResults()
+    check_value("Only explicit demand starts page three, exactly once", true, requested and not duplicate and m.searchRequests.Count() = 3 and m.searchRequests[2].page = 3)
+    if requested
+        third = m.searchTask
+        OnSearchResp(ResultEvent(second, "late synthetic result"))
+        if m.searchTask <> invalid and m.searchTask.IsSameNode(third) then OnSearchResp(ResultEvent(third, "public page three"))
+    end if
+    check_value("Public results from the next page append without revealing restricted rows", true, m.searchPage = 3 and m.items.Count() = 4 and m.items.Peek().title = "public page three" and m.gridIdx = 2)
+    requested = RequestMoreSearchResults()
+    if requested then OnSearchResp(ResultEvent(m.searchTask, "explicit_empty"))
+    check_value("Explicit empty page terminates continuation", true, requested and m.searchPage = 4 and m.searchExhausted and not RequestMoreSearchResults() and m.items.Count() = 4)
 end sub
