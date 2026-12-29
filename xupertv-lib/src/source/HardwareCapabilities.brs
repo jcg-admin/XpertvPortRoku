@@ -77,10 +77,11 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
     heightType = Type(height)
     if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
     if height > 1080
-        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3930.
+        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3900 y 3930.
         ' https://developer.roku.com/dev/docs/hardware
         for each value in [info.model, info.modelNumber]
             model = UCase(SafeStr(value).Trim())
+            if model = "3900X" or model = "3900RW" then return false
             if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
         end for
     end if
