@@ -30,12 +30,14 @@ RUNNERS = (
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_search_result_owner.mjs", "retirement-green"),
     ("run_catalog_poster_shape.mjs", "episode-art-green"),
+    ("run_vod_badge_layout.mjs", "bounded-green"),
     ("run_vod_season_ids.mjs", "artwork-green"),
     ("run_vod_season_ids.mjs", "season-order-green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_subtitle_payload.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
+    ("run_audio_menu_format.mjs", "green"),
     ("run_caption_roster.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
@@ -104,6 +106,10 @@ case "$1" in
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_vod_badge_layout.mjs)
+    [ "$#" -eq 3 ] && [ "$2" = "$EXPECTED_BRS" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$3" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_*.mjs)
     [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
