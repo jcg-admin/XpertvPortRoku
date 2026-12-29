@@ -224,6 +224,9 @@ def verify_pre_push(root, records):
     zero = b"0" * 40
     if destination == DELIVERY_REF.encode("ascii"):
         return verify_reception_push(root, source, head, destination, upstream)
+    if os.environ.get("XPR_BRANCH_FLOW") == "workflow-recovery":
+        from workflow_recovery import verify_recovery_push
+        return verify_recovery_push(root, source, head, destination, upstream)
     # El flujo nuevo se admite sólo con el punto de entrada explícito.
     if os.environ.get("XPR_BRANCH_FLOW") == "apply":
         from branch_flow import allowed_ref, verify_flow_push
