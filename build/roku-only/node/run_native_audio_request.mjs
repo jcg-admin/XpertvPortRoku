@@ -6,16 +6,17 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, interpreter, phase] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green", "menu-red", "menu-green"].includes(phase));
+assert.ok(source && interpreter && ["red", "green", "menu-red", "menu-green", "route-red", "route-green"].includes(phase));
 const code = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
-const menu = phase.startsWith("menu-");
+const route = phase.startsWith("route-");
+const menu = phase.startsWith("menu-") || route;
 const method = code.match(/^sub ApplyAudioChoice\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
 assert.ok(method);
 const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-native-audio-request-"));
 try {
   const entry = join(work, "Probe.brs");
-  writeFileSync(entry, [method, read("NativeAudioRequestFixture.brs"),
+  writeFileSync(entry, [method, `function CheckAudioRoutes() as Boolean\nreturn ${route}\nend function`, read("NativeAudioRequestFixture.brs"),
     ...(menu ? [code.match(/^function GetAudioChoices\([^\n]*\n[\s\S]*?^end function/m)?.[0],
       readFileSync(join(source, "source/NativeAudioTracks.brs"), "utf8"),
       read("NativeAudioMenuConfirmationFixture.brs")] : ["sub CheckMenuConfirmation()\nend sub"]),
@@ -29,7 +30,8 @@ try {
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
   assert.deepEqual(observed, phase === "red"
     ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : [...Array(5).fill("PASS"), ...(menu ? (phase === "menu-red"
-      ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")) : [])]);
+      ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")) : []), ...(route ? (phase === "route-red"
+      ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")) : [])]);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
