@@ -1,9 +1,11 @@
 """Comprueba selección de CI usando objetos Git reales."""
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "build/ci"))
 import verification_scope as scope
@@ -56,6 +58,18 @@ class VerificationScopeTest(unittest.TestCase):
         self.assertEqual(self.profile(self.commit()), "documentation")
         (self.root / "doc/engineering/ci-cd.rst").unlink()
         self.assertEqual(self.profile(self.commit()), "full")
+
+    def test_scope_uses_selected_checkout_despite_inherited_git_context(self):
+        self.write("doc/engineering/ci-cd.rst", b"Title\n=====\n\nNew.\n")
+        head = self.commit()
+        with tempfile.TemporaryDirectory() as redirected:
+            subprocess.run(["git", "init", "-q", redirected], check=True)
+            context = {
+                "GIT_DIR": str(Path(redirected) / ".git"),
+                "GIT_WORK_TREE": redirected,
+            }
+            with patch.dict(os.environ, context):
+                self.assertEqual(self.profile(head, check=True), "documentation")
 
     def test_mode_change_requires_full(self):
         self.git("update-index", "--chmod=+x", "doc/engineering/ci-cd.rst")
