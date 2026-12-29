@@ -30,5 +30,6 @@ sub Main()
     m.video.currentAudioTrack = "original"
     ApplyAudioChoice(english)
     check_value("Live retains existing manual feedback", true, m.video.audioTrack = "eng" and m.notice = "Audio: Inglés")
+    CheckMenuConfirmation()
     print "FAILURES="; m.failures
 end sub
