@@ -44,6 +44,7 @@ RUNNERS = (
     ("run_audio_menu_format.mjs", "green"),
     ("run_caption_roster.mjs", "green"),
     ("run_codec_identity.mjs", "green"),
+    ("run_codec_identity.mjs", "malformed-green"),
     ("run_avc_capability_evidence.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
