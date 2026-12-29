@@ -1,0 +1,9 @@
+PASS {"actual":"primary","expected":"primary","label":"Primary field wins alias and secondary source"}
+PASS {"actual":"primary-alias","expected":"primary-alias","label":"Primary alias wins secondary preferred field"}
+PASS {"actual":"secondary","expected":"secondary","label":"Missing fields fall back to secondary"}
+PASS {"actual":"0","expected":"0","label":"Scalar numeric input stays text-compatible"}
+PASS {"actual":"one · two","expected":"one · two","label":"Array keeps order and omits empty parts"}
+PASS {"actual":"","expected":"","label":"Explicit empty array retains precedence"}
+PASS {"actual":2,"expected":2,"label":"Raw projection preserves original array values"}
+PASS {"actual":"","expected":"","label":"Missing sources resolve to an empty display string"}
+/tmp/xpr-metadata-presentation-XftQmH/Test.brs(33,21-22): 'ToStr' is not a function and cannot be called.

@@ -1,10 +1,10 @@
 import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta texto productivo de ficha VOD con registros sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {join} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after", "provider-synopsis"].includes(phase));
@@ -27,16 +27,18 @@ if (phase !== "before") {
   program.push(routine(projection, "BuildVodSynopsis"));
 }
 program.push("function CheckProviderSynopsis() as Boolean\nreturn " + (phase === "provider-synopsis") + "\nend function");
-for (const name of ["ChooseVodSynopsis", "VodSynopsisText"]) {
+for (const name of ["ChooseVodSynopsis", "VodSynopsisText", "LocalizeVodGenre", "JoinVodGenres", "VodDisplayGenres"]) {
   if (read(projection).includes("function " + name + "(")) program.push(routine(projection, name));
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-vod-display-copy-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=VOD display copy\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...program, read("tests/roku/VodDisplayCopyTests.brs"),
+  let fixture = read("tests/roku/VodDisplayCopyTests.brs");
+  if (phase === "before") fixture = fixture.replace("2025  ·  Drama", "2025  ·  Drama  ·  60 min");
+  writeFileSync(entry, [...program, fixture,
     read("tests/roku/check_value.brs")].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(interpreter, ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

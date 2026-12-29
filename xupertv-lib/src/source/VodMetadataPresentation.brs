@@ -113,11 +113,58 @@ function BuildVodSynopsis(item as Object, data as Dynamic, isEpisode as Boolean,
     end if
     return txt
 end function
+function LocalizeVodGenre(label as String) as String
+    text = label.Trim()
+    labels = {
+        action: "Acción", accion: "Acción", adventure: "Aventuras"
+        animation: "Animación", animacion: "Animación", comedy: "Comedia"
+        crime: "Crimen", documentary: "Documental", family: "Familia"
+        fantasy: "Fantasía", fantasia: "Fantasía", horror: "Terror"
+        mystery: "Misterio", romance: "Romance", romantico: "Romántico"
+        "science fiction": "Ciencia ficción", "science-fiction": "Ciencia ficción"
+        "sci-fi": "Ciencia ficción", "ciencia ficcion": "Ciencia ficción"
+        thriller: "Suspenso", war: "Bélico", western: "Western"
+        history: "Historia", music: "Música", sports: "Deportes", drama: "Drama"
+    }
+    localized = labels[LCase(text)]
+    if localized <> invalid then return localized
+    return text
+end function
+
+function JoinVodGenres(values as Object) as String
+    names = []
+    for each value in values
+        kind = LCase(Type(value))
+        if kind = "string" or kind = "rostring"
+            for each label in value.Split(",")
+                localized = LocalizeVodGenre(label)
+                if localized <> "" then names.Push(localized)
+            end for
+        end if
+    end for
+    return names.Join(" · ")
+end function
+
+function VodDisplayGenres(primary as Dynamic, secondary as Dynamic) as String
+    ' Proyecta sólo etiquetas; no modifica los tags enviados al catálogo.
+    for each source in [primary, secondary]
+        if Type(source) = "roAssociativeArray"
+            for each key in ["genres", "genre", "genreName", "categoryName", "tags"]
+                value = source[key]
+                kind = LCase(Type(value))
+                if kind = "roarray" then return JoinVodGenres(value)
+                if (kind = "string" or kind = "rostring") and value.Trim() <> "" then return JoinVodGenres([value])
+            end for
+        end if
+    end for
+    return ""
+end function
+
 function VodSecondaryLine(item as Object, data as Dynamic) as String
     out = ""
     year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear", "releaseTime"])
     if Len(year) > 4 and Mid(year, 5, 1) = "-" then year = Left(year, 4)
-    genre = VodTextValue(data, item, ["genres", "genre", "genreName", "categoryName", "tags"])
+    genre = VodDisplayGenres(data, item)
     for each value in [year, genre]
         if value <> ""
             if out <> "" then out = out + "  ·  "

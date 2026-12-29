@@ -11,6 +11,8 @@ sub Main()
     check_value("Raw projection preserves original array values", 2, raw[1])
     check_value("Missing sources resolve to an empty display string", "", VodTextValue(invalid, invalid, keys))
     if CheckCodecBadges() then VerifyCodecBadgeClaims()
+    if CheckGenreLabels() then VerifyGenreLabels()
+    if CheckMalformedGenre() then VerifyMalformedGenre()
     print "FAILURES="; m.failures
 end sub
 
@@ -24,7 +26,7 @@ end function
 function VodAudioForItem(item as Object, data as Dynamic) as String
     return SafeStr(item.audio)
 end function
-function AddVodTag(root as Object, label as String, x as Integer, y as Integer, background = "" as String, color = "" as String) as Integer
+function AddVodTag(root as Object, label as String, x as Integer, y as Integer, background = "" as String, color = "" as String, maxWidth = 0 as Integer) as Integer
     if label <> "" then m.tagText.Push(label)
     return x + 1
 end function
@@ -47,4 +49,22 @@ sub VerifyCodecBadgeClaims()
     m.tagText = []
     AddVodTechnicalTags({}, {}, invalid, 0, 0)
     check_value("The empty codec retains the pending indicator", "Verificando códec...", m.tagText[0])
+end sub
+
+sub VerifyGenreLabels()
+    check_value("Known scalar genre is localized in detail", "2024  ·  Acción", VodSecondaryLine({year:"2024",genre:"Action"}, invalid))
+    check_value("Comma-separated genre labels are localized and ordered", "Acción · Comedia · Unknown", VodSecondaryLine({}, {tags:"Action, Comedy, Unknown"}))
+    check_value("Genre array maps full aliases without translating unknown labels", "Drama · Ciencia ficción · Suspenso · Actionhouse", VodSecondaryLine({}, {genres:["Drama","SCI-FI","Thriller","Actionhouse"]}))
+    check_value("Unrecognized compound genre string stays unchanged", "Action/Drama", VodSecondaryLine({}, {genre:"Action/Drama"}))
+    row = {contentId:"fixture-id",tags:"Comedy,Animation",year:"2025"}
+    before = FormatJson(row)
+    projected = VodSecondaryLine(row, invalid)
+    check_value("Genre projection never mutates catalog identity or filter tags", before, FormatJson(row))
+    check_value("Existing Mexican-Spanish and known English labels coexist", "2025  ·  Comedia · Animación", projected)
+end sub
+
+sub VerifyMalformedGenre()
+    check_value("Malformed genre object cannot erase a usable catalog fallback", "Acción", VodSecondaryLine({genre:"Action"}, {genre:{unknown:true}}))
+    check_value("Malformed nested rows are ignored without inventing labels", "Comedia · Unmapped", VodSecondaryLine({}, {genres:[{}, "Comedy", [], "Unmapped"]}))
+    check_value("Explicit empty list retains priority over a lower-priority alias", "", VodSecondaryLine({genre:"ignored"}, {genres:[]}))
 end sub
