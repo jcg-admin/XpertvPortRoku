@@ -1,4 +1,4 @@
-"""Comprueba la admisión puntual de las dos referencias de recepción."""
+"""Comprueba la recepción de custodia sin reabrir la integración histórica."""
 
 from pathlib import Path
 import sys
@@ -13,12 +13,13 @@ import test_integrate_bundles_publish as publication_tests
 class DotReceptionTest(unittest.TestCase):
     ROOT = Path.cwd()
     INTEGRATION = target.RECOVERED_MERGE
+    HISTORICAL_REF = "refs/heads/xpr-integration-03651b0d"
     ZERO = "0" * 40
 
     def setUp(self):
         self.dirty = False
         self.descends_from_recovery = True
-        self.branch = target.INTEGRATION_REF.removeprefix("refs/heads/")
+        self.branch = "develop"
         self.calls = []
 
     def git(self, *args):
@@ -46,11 +47,9 @@ class DotReceptionTest(unittest.TestCase):
             target.verify_pre_push(self.ROOT, record)
         return gate
 
-    def test_exact_delivery_and_integration_use_separate_bases(self):
+    def test_exact_delivery_retains_its_own_base(self):
         gate = self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
         gate.assert_called_once_with(self.git, {}, target.DELIVERY_BASE, target.DELIVERY_HEAD)
-        gate = self.verify(target.INTEGRATION_REF, self.INTEGRATION)
-        gate.assert_called_once_with(self.git, {}, target.PUBLISHED_HEAD, self.INTEGRATION)
 
     def test_delivery_uses_checkout_and_immutable_recovered_merge(self):
         self.branch = "develop"
@@ -59,13 +58,13 @@ class DotReceptionTest(unittest.TestCase):
                                      target.DELIVERY_HEAD)
         self.assertIn(("merge-base", "--is-ancestor", target.RECOVERED_MERGE,
                        self.INTEGRATION), self.calls)
-        self.assertNotIn(("rev-parse", "--verify", target.INTEGRATION_REF),
+        self.assertNotIn(("rev-parse", "--verify", self.HISTORICAL_REF),
                          self.calls)
 
     def test_rejects_updates_deletion_wrong_tip_and_unknown_branch(self):
         for ref, head, upstream in (
             (target.DELIVERY_REF, target.DELIVERY_HEAD, "b" * 40),
-            (target.INTEGRATION_REF, self.INTEGRATION, "b" * 40),
+            (self.HISTORICAL_REF, self.INTEGRATION, "b" * 40),
             (target.DELIVERY_REF, self.ZERO, self.ZERO),
             (target.DELIVERY_REF, "b" * 40, self.ZERO),
             ("refs/heads/main", target.DELIVERY_HEAD, self.ZERO),
@@ -79,7 +78,7 @@ class DotReceptionTest(unittest.TestCase):
         self.branch = "main"
         with self.assertRaisesRegex(ValueError, "clean integration"):
             self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
-        self.branch = target.INTEGRATION_REF.removeprefix("refs/heads/")
+        self.branch = "develop"
         self.dirty = True
         with self.assertRaisesRegex(ValueError, "clean integration"):
             self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
@@ -89,10 +88,9 @@ class DotReceptionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not an ancestor"):
             self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
 
-    def test_rejects_descendant_as_historical_integration_destination(self):
-        self.INTEGRATION = "b" * 40
-        with self.assertRaisesRegex(ValueError, "exact recovered merge"):
-            self.verify(target.INTEGRATION_REF, self.INTEGRATION)
+    def test_rejects_historical_integration_creation(self):
+        with self.assertRaisesRegex(ValueError, "creation is not authorized"):
+            self.verify(self.HISTORICAL_REF, self.INTEGRATION)
 
     def test_rejects_wrong_source_ref(self):
         with self.assertRaises(ValueError):
