@@ -143,3 +143,20 @@ Estado de ejecución: revisión documental realizada; controles HD,
 4K y transcodificación física **NOT_RUN**. Reproducción de un medio
 ya preparado no demuestra codificación. El resultado del spike no
 adjudica C06, BLD07 ni Quality Gate.
+
+Control reproducible en Linux
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``python3 -B research/media/verify_software_transcode.py --evidence /tmp/xpr-linux-software-transcode.json``
+requiere FFmpeg/FFprobe locales confiables con libx265 y libx264.
+Genera video sintético, lo codifica como HEVC y mide únicamente el tiempo
+de la conversión de ese archivo a AVC por software. Comprueba geometría,
+frecuencia, duración, cuadros decodificados e integridad de la salida.
+La velocidad depende del CPU, los hilos y el preajuste y no se compara
+directamente con ensayos de configuraciones distintas.
+
+El control sólo abarca video. Hardware, Roku físico, integración con
+``xupertv-lib``, audio, subtítulos y sincronización A/V no se ejecutan.
+No depende del kit adjunto ni de herramientas del sistema Roku, y no
+agrega ninguna dependencia al Modelo B. Las pruebas del oráculo se
+ejecutan en ``research/media`` con ``python3 -B -m unittest``.
