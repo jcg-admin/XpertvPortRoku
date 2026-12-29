@@ -161,6 +161,55 @@ class ReleaseFlowTest(unittest.TestCase):
                 self.assertIn(reason, result.stderr)
                 self.assertEqual(result.stdout, "")
 
+    def test_rehearsal_binds_existing_canary_plan_and_changelog(self):
+        self.git("commit", "--allow-empty", "-qm", "Review canary")
+        candidate = self.git("rev-parse", "HEAD")
+        result = self.run_release("rehearse", self.head, candidate)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["schema"], "xpr_release_rehearsal_v1")
+        self.assertEqual(report["canary_plan"], json.loads(
+            self.run_release("plan", "canary", candidate).stdout
+        ))
+        self.assertEqual(report["changelog_draft"], json.loads(
+            self.run_release("draft-changelog", self.head, candidate).stdout
+        ))
+        temporary = TemporaryDirectory(prefix="release rehearsal ")
+        self.addCleanup(temporary.cleanup)
+        evidence = Path(temporary.name) / "rehearsal.json"
+        evidence.write_bytes(result.stdout.encode("utf-8"))
+        checked = self.run_release("check-promotion", candidate, str(evidence), self.head)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        verdict = json.loads(checked.stdout)
+        self.assertEqual(verdict["rehearsal_sha256"], sha256(evidence.read_bytes()).hexdigest())
+        self.assertEqual(verdict["stable_plan"]["publication"], "NOT_AUTHORIZED")
+        self.assertEqual(verdict["stable_plan"]["qualification"], "NOT_EVALUATED")
+        self.assertEqual(self.git("tag", "--list"), "")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_rehearsal_rejects_substituted_baseline_and_notes(self):
+        self.git("commit", "--allow-empty", "-qm", "Alternative baseline")
+        different = self.git("rev-parse", "HEAD")
+        self.git("commit", "--allow-empty", "-qm", "Review canary")
+        candidate = self.git("rev-parse", "HEAD")
+        temporary = TemporaryDirectory(prefix="release rehearsal ")
+        self.addCleanup(temporary.cleanup)
+        evidence = Path(temporary.name) / "rehearsal.json"
+        original = self.run_release("rehearse", self.head, candidate)
+        self.assertEqual(original.returncode, 0, original.stderr)
+        for payload in (self.run_release("rehearse", different, candidate).stdout,
+                        original.stdout.replace("Review canary", "Injected release note")):
+            with self.subTest(payload=payload):
+                evidence.write_bytes(payload.encode("utf-8"))
+                checked = self.run_release("check-promotion", candidate, str(evidence), self.head)
+                self.assertNotEqual(checked.returncode, 0)
+                self.assertIn("Rehearsal does not match", checked.stderr)
+                self.assertEqual(checked.stdout, "")
+        evidence.write_bytes(original.stdout.encode("utf-8"))
+        bare_check = self.run_release("check-promotion", candidate, str(evidence))
+        self.assertNotEqual(bare_check.returncode, 0)
+        self.assertIn("Canary plan does not match", bare_check.stderr)
+
     def test_rejects_mismatch_existing_tag_and_dirty_checkout(self):
         self.assertNotEqual(self.run_release("plan", "stable", self.head, "2.0.58").returncode, 0)
         self.git("commit", "--allow-empty", "-qm", "Later")
