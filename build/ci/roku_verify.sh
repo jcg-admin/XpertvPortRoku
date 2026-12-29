@@ -42,6 +42,19 @@ if [ "$1" = --restore ]; then
     : > "$work/global.npmrc"
     # Se conservan sólo los tarballs npm; npm ci valida integridad y reconstruye.
     npm_cache=${XPR_NPM_CACHE_DIR:-$work/cache}
+    case $(uname -s) in
+        MINGW*|MSYS*|CYGWIN*)
+            case "$npm_cache" in
+                /*|[A-Za-z]:/*|[A-Za-z]:\\*)
+                    npm_cache=$(cygpath -au -- "$npm_cache") ;;
+                *) npm_cache= ;;
+            esac
+            ;;
+    esac
+    case "$npm_cache" in
+        /*) ;;
+        *) printf '%s\n' 'Expected an absolute npm cache path' >&2; exit 2 ;;
+    esac
     for consumer in brs bsc; do
         mkdir -p "$tools/$consumer"
         for file in package.json package-lock.json; do

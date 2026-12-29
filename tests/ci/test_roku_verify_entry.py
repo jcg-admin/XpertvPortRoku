@@ -124,6 +124,43 @@ fi
                      TRACE=str(self.trace), EXPECTED_BRS=str(self.brs), FAIL_RUNNER=fail_runner),
         )
 
+    def run_with_restore_cache(self, cache):
+        npm = self.write(self.work / "npm", b'''#!/bin/sh
+set -eu
+if [ "$1" = --version ]; then
+    printf '%s\\n' '10.9.2'
+    exit 0
+fi
+while [ "$#" -gt 1 ]; do
+    if [ "$1" = --cache ]; then
+        printf '%s\\n' "$2" > "$TRACE"
+        exit 19
+    fi
+    shift
+done
+exit 2
+''')
+        npm.chmod(0o755)
+        result = subprocess.run(
+            ["sh", "build/ci/roku_verify.sh", "--restore"],
+            cwd=self.project, capture_output=True, text=True, timeout=30,
+            env=dict(os.environ, XPR_NODE_EXE=str(self.node), PYTHON=str(self.python),
+                     TRACE=str(self.trace), XPR_NPM_CACHE_DIR=str(cache)),
+        )
+        return result
+
+    def test_restore_rejects_relative_cache_before_npm_install(self):
+        result = self.run_with_restore_cache("relative cache")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Expected an absolute npm cache path", result.stderr)
+        self.assertFalse(self.trace.exists())
+
+    def test_restore_passes_absolute_cache_with_spaces_to_npm(self):
+        cache = self.work / "shared cache"
+        result = self.run_with_restore_cache(cache)
+        self.assertEqual(result.returncode, 19, result.stderr)
+        self.assertEqual(Path(self.trace.read_text().strip()), cache)
+
     def test_directed_checks_receive_same_flat_stage_and_run_before_replay(self):
         result = self.run_verification()
         self.assertEqual(result.returncode, 0, result.stderr)
