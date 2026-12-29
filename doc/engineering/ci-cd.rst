@@ -222,18 +222,48 @@ Sólo con admisión específica de Dirección y del Quality Gate para
 
 Usa un directorio de custodia existente, absoluto, directo, privado
 (sin permisos para grupo ni otros), fuera del checkout y con destino
-nuevo. El UID efectivo debe ser el propietario del directorio. Conserva el recibo junto con la identidad Git, versión,
-inventario y huellas; no subas los insumos ni el ZIP a CI público.
+nuevo. El UID efectivo debe ser el propietario del directorio.
+Conserva el recibo junto con la identidad Git, versión, inventario
+y huellas; no subas los insumos ni el ZIP a CI público.
 La receta coteja los insumos adjudicados y vuelve a leer el ZIP
 interno antes de exponerlo sin sobrescribir. El escritor rechaza plataformas
 no POSIX. En Windows sigue pendiente verificar el aislamiento vía
 ACL de NTFS; una verificación de fuentes o simulación no lo habilita.
 
 El Quality Gate actual no admite esta construcción. No materialices
-ni adjudiques contratos mediante el runbook. La fase exterior
-conserva inspección del paquete sin escritor; su construcción,
-carga en Roku y publicación no están acreditadas (``NOT_RUN``).
-La receta interna no genera el paquete anfitrión ni altera LAB-0004.
+ni adjudiques contratos mediante el runbook. La receta interna
+no genera el paquete anfitrión ni altera LAB-0004.
+
+Inspección exterior sin escritura
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Con insumos previamente adjudicados, coteja la composición propuesta
+del anfitrión y de un ZIP interno existente, sin escribir un paquete::
+
+   sh build/ci/embedded_outer_readiness.sh \
+      "$revision" "$outer_contract" "$source_plan" "$outer_gate_evidence" \
+      "$inner_zip" "$build_receipt" >"$outer_readiness"
+
+Usa el OID completo de la revisión que contiene los insumos
+productivos y la receta de verificación exterior. El contrato
+``outer`` es distinto del contrato ``inner`` y vincula las huellas
+de la receta exterior, el plan de fuentes, su evidencia Gate y
+el ZIP interno exacto. Conserva el JSON fuera del checkout.
+
+Usa el recibo interno completo, no un resumen: ámbito, rol,
+revisión de fuentes, revisión de herramientas, versión, SHA-256,
+tamaño, número de miembros y huellas del contrato, plan interno y
+receta; deben constar el estado de la inspección interna, su
+alcance de autorización, la ausencia de paquete anfitrión y de
+publicación, y ejecución nativa ``NOT_RUN``. El verificador coteja
+el recibo y los bytes observados contra los insumos de la fase
+exterior, valida los inventarios y la URI canónica local y devuelve
+el mapa de miembros con huellas. No concede autorización ni
+demuestra por sí mismo que la construcción interna histórica
+estuviera autorizada. Trazar esa autorización es el siguiente P0,
+antes de preparar un escritor exterior separado. La construcción
+exterior y la carga en Roku permanecen ``NOT_RUN``; el cotejo no
+genera ni publica un ZIP.
 
 Referencia Playlet 0.48.11
 -------------------------
