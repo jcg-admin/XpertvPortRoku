@@ -53,21 +53,28 @@ class FixtureWorker:
         if recovering and (
             predecessor is None or not predecessor.released or predecessor.job_id != self.job_id
             or predecessor.generation + 1 != self.generation
-            or predecessor.output.parent != root
+            or predecessor.root != root
         ):
             raise ValueError("Recovery requires the released predecessor")
-        self.output = root / f"attempt-{self.generation}.mp4"
+        self.root = root
+        self.attempt_dir = root / f"attempt-{self.generation}.mp4"
+        self.attempt_dir.mkdir(mode=0o700)
+        self.output = self.attempt_dir / "output.mp4"
         self.released = False
         self.settled = False
         duration = "20" if paced else "1"
-        self.child = subprocess.Popen(
-            ["ffmpeg", "-nostdin", "-v", "error", "-n",
-             *(["-re"] if paced else []), "-f", "lavfi",
-             "-i", f"testsrc2=size=160x90:rate=20:duration={duration}",
-             "-f", "lavfi", "-i", f"sine=frequency=440:duration={duration}",
-             "-c:v", "libx264", "-threads", "1", "-c:a", "aac", str(self.output)],
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
+        try:
+            self.child = subprocess.Popen(
+                ["ffmpeg", "-nostdin", "-v", "error", "-n",
+                 *(["-re"] if paced else []), "-f", "lavfi",
+                 "-i", f"testsrc2=size=160x90:rate=20:duration={duration}",
+                 "-f", "lavfi", "-i", f"sine=frequency=440:duration={duration}",
+                 "-c:v", "libx264", "-threads", "1", "-c:a", "aac", str(self.output)],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except OSError:
+            self.attempt_dir.rmdir()
+            raise
 
     def require_intent(self, intent, action):
         if intent != dict(action=action, job_id=self.job_id, generation=self.generation):
@@ -128,3 +135,4 @@ class FixtureWorker:
 
     def __exit__(self, *_):
         self.stop()
+        self.attempt_dir.rmdir()
