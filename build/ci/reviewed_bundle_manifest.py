@@ -9,6 +9,14 @@ import subprocess
 
 OID = re.compile(r"[0-9a-f]{40}")
 SHA = re.compile(r"[0-9a-f]{64}")
+CHECKPOINT_BASE = "0dafd2c842a21f559068396d4282ee3add857904"
+CHECKPOINT_TOPIC = (
+    "8fb85f45bb955dd3f433f908a404e3162b975620",
+    "bec32b6ed5c03db995418c1b4821b682da02c986",
+)
+CHECKPOINT_HEAD = "afd861da02b23c19082f1bd748bdd4fc8a3ba093"
+CHECKPOINT_TREE = "6714c7ff5c71e721d132194acf36651d33f54ba4"
+CHECKPOINT_SHA = "162e6478dc8c4f61b70175ba7839c03325f20c60ebb26f6a7fad0aa9fbf1d3a7"
 ARCHIVE_REF = re.compile(r"refs/heads/fix/standalone-archive-guard")
 ARCHIVE_PATHS = {"build/roku/embedded_archive_guard.py",
                  "build/roku/test_embedded_archive_guard.py"}
@@ -50,7 +58,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_guard=False):
+def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_guard=False,
+                  allow_archive_checkpoint=False):
     with path.open("rb") as source:
         raw = source.read((128 * 1024) + 1)
     require(len(raw) <= 128 * 1024 and matching(SHA, expected) and digest(raw) == expected,
@@ -61,6 +70,8 @@ def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_
         versions.add(2)
     if allow_archive_guard:
         versions.add(3)
+    if allow_archive_checkpoint:
+        versions = {4}
     require(exact_keys(data, "version bundle_sha256 base head source_ref target_ref commits")
             and type(data["version"]) is int
             and data["version"] in versions,
@@ -69,8 +80,9 @@ def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_
             and matching(OID, data["head"]) and ZERO not in (data["base"], data["head"])
             and data["base"] != data["head"], "Invalid reviewed object identity")
     source_lane = data["version"] == 2
-    archive_lane = data["version"] == 3
-    ref_pattern = {1: REF, 2: SOURCE_REF, 3: ARCHIVE_REF}[data["version"]]
+    checkpoint_lane = data["version"] == 4
+    archive_lane = data["version"] in (3, 4)
+    ref_pattern = {1: REF, 2: SOURCE_REF, 3: ARCHIVE_REF, 4: ARCHIVE_REF}[data["version"]]
     require(matching(ref_pattern, data["target_ref"]) and data["source_ref"] == data["target_ref"],
             "Unapproved reviewed reference")
     commits = data["commits"]
@@ -109,7 +121,12 @@ def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_
         seen.add(parent)
     require(not source_lane or source_seen, "Expected an approved source modification")
     require(not archive_lane or archive_seen == ARCHIVE_PATHS, "Expected both approved archive guard changes")
-    require(parent == data["head"], "Manifest head differs from declared history")
+    if checkpoint_lane:
+        require((data["base"], data["head"]) == (CHECKPOINT_BASE, CHECKPOINT_HEAD)
+                and tuple(commit["oid"] for commit in commits) == CHECKPOINT_TOPIC,
+                "Unapproved archive checkpoint identity")
+    else:
+        require(parent == data["head"], "Manifest head differs from declared history")
     return data
 
 
@@ -118,10 +135,35 @@ def git(repo, *args):
                           stdin=subprocess.DEVNULL, timeout=30).stdout
 
 
+def raw_delta(repo, parent, head):
+    return git(repo, "diff-tree", "-r", "--no-abbrev", "--no-renames",
+               "--no-commit-id", "--raw", "-z", parent, head)
+
+
+def audit_checkpoint(repo, base, head, second):
+    raw_commit = git(repo, "cat-file", "commit", head)
+    headers, message = raw_commit.split(b"\n\n", 1)
+    parents = [line[7:] for line in headers.splitlines() if line.startswith(b"parent ")]
+    trees = [line[5:] for line in headers.splitlines() if line.startswith(b"tree ")]
+    require(parents == [base.encode(), second.encode()], "Unapproved checkpoint parent order")
+    require(trees == [CHECKPOINT_TREE.encode()]
+            and git(repo, "rev-parse", f"{second}^{{tree}}").strip() == CHECKPOINT_TREE.encode()
+            and raw_delta(repo, second, head) == b"",
+            "Unapproved checkpoint resolution delta")
+    require(raw_delta(repo, base, head) == raw_delta(repo, base, second),
+            "Unapproved checkpoint first-parent delta")
+    require(digest(raw_commit) == CHECKPOINT_SHA and not SECRET.search(message.decode("utf-8")),
+            "Unapproved checkpoint commit bytes")
+
+
 def audit(repo, record):
     base, head = record["base"], record["head"]
     actual = git(repo, "rev-list", "--reverse", f"{base}..{head}").decode("ascii").splitlines()
-    require(actual == [item["oid"] for item in record["commits"]],
+    expected_history = [item["oid"] for item in record["commits"]]
+    checkpoint_lane = record["version"] == 4
+    if checkpoint_lane:
+        expected_history.append(head)
+    require(actual == expected_history,
             "Imported commit set differs from reviewed manifest")
     for commit in record["commits"]:
         oid, parent = commit["oid"], commit["parent"]
@@ -131,8 +173,7 @@ def audit(repo, record):
                    if part.startswith(b"parent ")]
         require(parents == [parent] and not SECRET.search(message.decode("utf-8")),
                 "Unapproved commit ancestry or message")
-        pairs = git(repo, "diff-tree", "-r", "--no-abbrev", "--no-renames",
-                    "--no-commit-id", "--raw", "-z", parent, oid).rstrip(b"\0").split(b"\0")
+        pairs = raw_delta(repo, parent, oid).rstrip(b"\0").split(b"\0")
         require(len(pairs) % 2 == 0, "Invalid raw tree delta")
         expected = {item["path"]: item for item in commit["changes"]}
         require(len(pairs) == 2 * len(expected), "Unexpected number of historical changes")
@@ -152,12 +193,16 @@ def audit(repo, record):
                     and all(char in "\n\t" or ord(char) >= 32 and ord(char) != 127 for char in text),
                     "Reviewed document hash or content admission rejected")
 
+    if checkpoint_lane:
+        audit_checkpoint(repo, base, head, record["commits"][-1]["oid"])
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     profile = parser.add_mutually_exclusive_group()
     profile.add_argument("--allow-reviewed-source", action="store_true")
     profile.add_argument("--allow-archive-guard", action="store_true")
+    profile.add_argument("--allow-archive-checkpoint", action="store_true")
     parser.add_argument("operation", choices=("read", "audit"))
     parser.add_argument("manifest", type=Path)
     parser.add_argument("manifest_sha256")
@@ -166,7 +211,8 @@ def main():
     try:
         record = read_manifest(args.manifest, args.manifest_sha256,
                                allow_reviewed_source=args.allow_reviewed_source,
-                               allow_archive_guard=args.allow_archive_guard)
+                               allow_archive_guard=args.allow_archive_guard,
+                               allow_archive_checkpoint=args.allow_archive_checkpoint)
         if args.operation == "read" and args.repository is None:
             for key in ("bundle_sha256", "base", "head", "source_ref", "target_ref"):
                 print(record[key])
