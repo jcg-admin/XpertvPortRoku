@@ -2,11 +2,18 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
+
+import test_embedded_phase_contract as embedded_fixture
 
 from verify_qualification_gate import POLICY, REQUIRED, evaluate
+from verify_qualification_gate import HistoricalInnerInputs, generate_private_admission
 
 
 class GateTests(unittest.TestCase):
@@ -59,3 +66,158 @@ class GateTests(unittest.TestCase):
                          package_authorization_sha256="b" * 64)
         self.assertNotIn("package_authorization_not_adjudicated", matching)
         self.assertIn("package_authorization_not_adjudicated", other)
+
+class AutomatedGateTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.fixture = embedded_fixture.EmbeddedPhaseContractTest()
+        self.fixture.setUp()
+        self.policy = json.loads(POLICY.read_bytes())
+        self.baseline = self.root / "baseline.zip"
+        self.baseline.write_bytes(b"baseline package fixture")
+        self.policy["baseline"]["sha256"] = sha256(self.baseline.read_bytes()).hexdigest()
+        self.evidence = {"baseline": self.policy["baseline"],
+                         "revision": self.fixture.revision, "evidence": {}}
+        for criterion, kind in REQUIRED.items():
+            path = self.root / criterion
+            if criterion == "source_delta":
+                path.write_text(json.dumps({"plan_sha256": sha256(self.fixture.plan_bytes).hexdigest(),
+                                            "package_generated": False, "runtime": "NOT_RUN"}))
+            else:
+                path.write_text("synthetic test only: " + kind, encoding="utf-8")
+            self.evidence["evidence"][criterion] = {
+                "kind": kind, "status": "PASS", "revision": self.fixture.revision,
+                "sha256": sha256(path.read_bytes()).hexdigest(), "path": criterion,
+            }
+        self.contract = json.dumps(self.fixture.inner).encode()
+        self.producer = Mock(return_value=(self.evidence, "Private fixture regression"))
+
+    def generate(self, *, producer=None, contract=None, phase="inner", plan=None):
+        return generate_private_admission(
+            self.policy, self.fixture.revision, phase,
+            self.contract if contract is None else contract,
+            self.fixture.plan_bytes if plan is None else plan,
+            self.fixture.recipe_bytes, self.root, baseline_package=self.baseline,
+            produce_evidence=producer,
+        )
+
+    def test_missing_trusted_producer_cannot_confer_authority(self):
+        with self.assertRaisesRegex(ValueError, "Trusted qualification producer"):
+            self.generate()
+
+    def test_generated_policy_pins_three_evidence_files_and_exact_contract(self):
+        decision = self.generate(producer=self.producer)
+        self.producer.assert_called_once_with(self.fixture.revision, "inner", self.root)
+        admission = decision["policy_candidate"]["admission"]
+        contract_sha = sha256(self.contract).hexdigest()
+        self.assertEqual(admission["package_authorization_sha256"], contract_sha)
+        self.assertEqual(set(admission["authorized_actions"]), {"packaging", "supervised_lab"})
+        self.assertEqual(admission["evidence"], {
+            key: outcome["sha256"] for key, outcome in self.evidence["evidence"].items()
+        })
+        self.assertEqual(evaluate(decision["policy_candidate"], decision["evidence"], self.root,
+                                  "packaging", package_authorization_sha256=contract_sha), [])
+        self.assertIn("package_authorization_not_adjudicated",
+                      evaluate(decision["policy_candidate"], self.evidence, self.root, "packaging",
+                               package_authorization_sha256=sha256(self.contract + b" ").hexdigest()))
+        self.assertIn("action_not_authorized",
+                      evaluate(decision["policy_candidate"], self.evidence, self.root, "physical_request"))
+        self.assertIsNone(self.policy["admission"])
+
+    def test_outer_candidate_requires_distinct_exact_writer_and_inner_provenance(self):
+        writer = b"outer writer fixture"
+        inner = HistoricalInnerInputs(self.root / "inner-evidence.json", self.contract,
+                                      self.fixture.recipe_bytes, b"inner ZIP fixture", b"inner receipt")
+        inner_policy = self.generate(producer=self.producer)["policy_candidate"]
+        self.producer.reset_mock()
+        outer = dict(self.fixture.outer, inner_authority_commit="2" * 40,
+                     inner_receipt_sha256=sha256(inner.receipt).hexdigest(),
+                     library_sha256=sha256(inner.library).hexdigest(),
+                     writer_recipe_sha256=sha256(writer).hexdigest())
+        raw = json.dumps(outer).encode()
+
+        def generate_outer(policy=inner_policy, writer_recipe=writer, inputs=inner):
+            return generate_private_admission(
+                policy, self.fixture.revision, "outer", raw, self.fixture.plan_bytes,
+                self.fixture.recipe_bytes, self.root, baseline_package=self.baseline,
+                produce_evidence=self.producer, writer_recipe=writer_recipe, historical_inner=inputs,
+            )
+
+        with patch("embedded_inner_provenance.verify_inner_provenance", return_value={"fixture": True}) as prove:
+            candidate = generate_outer()
+            prove.assert_called_once_with(
+                self.fixture.revision, outer["inner_authority_commit"], inner.evidence, inner.contract,
+                self.fixture.plan_bytes, inner.recipe, inner.library, inner.receipt,
+            )
+            self.assertEqual(candidate["inner_provenance"], {"fixture": True})
+            self.assertEqual(candidate["policy_candidate"]["admission"]["package_authorization_sha256"],
+                             sha256(raw).hexdigest())
+            self.assertEqual(inner_policy["admission"]["package_authorization_sha256"],
+                             sha256(self.contract).hexdigest())
+            self.producer.assert_called_once_with(self.fixture.revision, "outer", self.root)
+            with self.assertRaisesRegex(ValueError, "Observed writer recipe pin differs"):
+                generate_outer(writer_recipe=b"other")
+            with self.assertRaisesRegex(ValueError, "Historical inner authority"):
+                generate_outer(policy=self.policy)
+            with self.assertRaisesRegex(ValueError, "Historical inner authority"):
+                generate_outer(inputs=HistoricalInnerInputs(
+                    inner.evidence, inner.contract, inner.recipe, inner.library, b"changed",
+                ))
+            self.assertEqual(prove.call_count, 1)
+            self.assertEqual(self.producer.call_count, 1)
+
+    def test_cli_has_no_fallback_to_untrusted_producer(self):
+        script = self.root / "verify_qualification_gate.py"
+        script.write_bytes((POLICY.parents[1] / "roku/verify_qualification_gate.py").read_bytes())
+        argv = [sys.executable, "-B", str(script),
+                "generate-private-admission", "--revision", self.fixture.revision, "--phase", "inner",
+                "--baseline-package", str(self.baseline), "--contract", str(self.root / "contract"),
+                "--source-plan", str(self.root / "sources"), "--recipe", str(self.root / "recipe"),
+                "--custody", str(self.root)]
+        for lane, expected in (("public", "Expected the private execution lane"),
+                               ("private", "Trusted qualification producer is not configured")):
+            with self.subTest(lane=lane):
+                result = subprocess.run(argv, check=False, capture_output=True, text=True,
+                                        env=dict(os.environ, XPR_EXECUTION_LANE=lane))
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(expected, result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_altered_baseline_package_stops_before_running_producer(self):
+        self.baseline.write_bytes(b"unknown baseline")
+        with self.assertRaisesRegex(ValueError, "Baseline package SHA-256 differs"):
+            self.generate(producer=self.producer)
+        self.producer.assert_not_called()
+
+    def test_altered_contract_or_source_plan_stops_before_running_producer(self):
+        for args in ({"phase": "outer"}, {"plan": b"forged"},
+                     {"contract": self.contract.replace(b"1111", b"2222", 1)}):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.generate(producer=self.producer, **args)
+        self.producer.assert_not_called()
+
+    def test_unqualified_or_tampered_evidence_cannot_confer_authority(self):
+        previous = deepcopy(self.evidence)
+        for mutation in ("missing", "wrong_revision", "wrong_baseline", "failed", "unit", "reused"):
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                observed = deepcopy(previous)
+                row = observed["evidence"]["functional_red_green"]
+                if mutation == "missing":
+                    del observed["evidence"]["functional_red_green"]
+                elif mutation == "wrong_revision":
+                    row["revision"] = "2" * 40
+                elif mutation == "wrong_baseline":
+                    observed["baseline"]["version"] = "99"
+                elif mutation == "failed":
+                    row["status"] = "FAIL"
+                elif mutation == "unit":
+                    row["kind"] = "unit"
+                else:
+                    row["sha256"] = observed["evidence"]["functional_loopback"]["sha256"]
+                    row["path"] = observed["evidence"]["functional_loopback"]["path"]
+                self.generate(producer=Mock(return_value=(observed, "fixture")))
+        (self.root / "functional_red_green").write_text("tampered", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "evidence_not_verified"):
+            self.generate(producer=self.producer)
