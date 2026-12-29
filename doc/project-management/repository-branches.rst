@@ -215,3 +215,18 @@ anterior. No autoriza modificación, ejecución ni publicación OTA.
 La recepción no acredita una construcción productiva, un release,
 instalación ni pruebas físicas. La promoción posterior conserva sus
 propios criterios y autorizaciones.
+
+
+Flujo portable de desarrollo y entrega
+--------------------------------------
+
+Se implementó la receta de transición descrita en
+:doc:`/engineering/ci-cd`. Conserva el corte de recepción publicado
+``98a92972d45d6b61147c30afd58fcdc67669dd9d`` como ancestro fijo.
+La creación y actualización de develop, test y ramas de encargo
+se realizan exclusivamente con la entrada explícita de flujo, G02
+y avance rápido; test exige CI alojada exitosa del SHA de develop.
+El resto de destinos, incluyendo main y el upstream del fork, no se
+habilitan por esta implementación. No se han creado ramas remotas
+con la receta; la activación, revisión de permisos y ejecución
+Git Bash/Actions del nuevo corte siguen pendientes.

@@ -68,6 +68,17 @@ correspondiente. C06, Quality Gate y BLD07 no cambian de estado.
    falta verificar cuántas páginas entrega el proveedor y comprobar
    catálogo y reproducción en Roku físico.
 
+Flujo Git y CI/CD
+-----------------
+
+El corte de recepción ``98a92972`` es la base para implementar
+el flujo POSIX de ramas, verificación y planes de release.
+Project Manager conserva el criterio de automatización del Sprint
+Backlog; Build y Quality mantienen las comprobaciones y Dirección
+decide activación y aceptación. Consulta :doc:`/engineering/ci-cd`.
+Hosted CI, Git Bash del incremento, promoción estable y cualificación
+física permanecen pendientes. No se modifican C06, BLD07 ni Quality Gate.
+
 Base de trabajo
 ---------------
 

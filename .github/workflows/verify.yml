@@ -2,16 +2,21 @@ name: Public verification
 
 on:
   push:
-    branches: [xpr-coord-operational-milestone]
+    branches: [xpr-coord-operational-milestone, develop, test, main]
 
   pull_request:
-    branches: [xpr-coord-operational-milestone]
+    branches: [xpr-coord-operational-milestone, develop, test, main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
+    if: ${{ github.repository == 'jcg-admin/XpertvPortRoku' && !github.event.repository.private }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -68,7 +73,8 @@ jobs:
         env:
           XPR_EXECUTION_LANE: public
           INTEGRATION_BASE: ${{ github.event.before }}
-        run: sh build/ci/verify.sh "$INTEGRATION_BASE"
+          SOURCE_REF: ${{ github.ref }}
+        run: sh build/ci/verify_event.sh "$SOURCE_REF" "$INTEGRATION_BASE"
       - name: Verify the authoring head and the lab input plan
         if: github.event_name == 'pull_request'
         env:
@@ -76,3 +82,15 @@ jobs:
           REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
           REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
         run: sh build/ci/verify.sh "$REVIEW_BASE" "$REVIEW_HEAD"
+      - name: Plan canary without publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/test'
+        shell: sh
+        env:
+          RELEASE_HEAD: ${{ github.sha }}
+        run: sh build/ci/release.sh plan canary "$RELEASE_HEAD"
+      - name: Plan stable without publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: sh
+        env:
+          RELEASE_HEAD: ${{ github.sha }}
+        run: sh build/ci/release.sh plan stable "$RELEASE_HEAD"

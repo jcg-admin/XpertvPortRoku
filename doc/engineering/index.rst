@@ -28,6 +28,7 @@ física o nativa se registra por separado para la revisión correspondiente.
    documentation-strategy
    semantic-baseline
    bundle-integration
+   ci-cd
    multiplatform-reference-custody
    document-disposition
    document-transition

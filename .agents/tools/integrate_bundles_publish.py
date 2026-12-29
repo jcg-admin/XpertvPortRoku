@@ -234,6 +234,12 @@ def verify_pre_push(root, records):
     zero = b"0" * 40
     if destination in {DELIVERY_REF.encode("ascii"), INTEGRATION_REF.encode("ascii")}:
         return verify_reception_push(root, source, head, destination, upstream)
+    # El flujo nuevo se admite sólo con el punto de entrada explícito.
+    if os.environ.get("XPR_BRANCH_FLOW") == "apply":
+        from branch_flow import allowed_ref, verify_flow_push
+
+        if allowed_ref(destination.decode("ascii")):
+            return verify_flow_push(root, source, head, destination, upstream)
     if source == b"(delete)" or head == zero or upstream == zero:
         raise ValueError("Branch deletion or creation is not authorized")
     if destination != REMOTE_REF.encode("ascii") or source not in {destination, head}:

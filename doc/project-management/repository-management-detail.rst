@@ -87,3 +87,14 @@ habilitada ni como autorización::
 Los hooks locales no interceptan clientes de API independientes.
 Limitar también los permisos de escritura de las credenciales al
 repositorio propio. No probar el bloqueo mediante envíos externos.
+
+
+Entrada explícita del nuevo flujo
+---------------------------------
+
+Consulta :doc:`/engineering/ci-cd` para la transición controlada.
+El modo plan de ``build/ci/branch_flow.sh`` no escribe referencias.
+El modo apply requiere revisión de Dirección y ejecuta las guardas
+G02 antes del push explícito de una sola referencia. El permiso
+de producto, la habilitación de main y la instalación permanecen
+independientes de este mecanismo.
