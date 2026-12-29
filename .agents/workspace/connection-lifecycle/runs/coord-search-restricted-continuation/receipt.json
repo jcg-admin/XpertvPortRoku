@@ -1,0 +1,52 @@
+{
+  "base": "7bffa9c4c0ac88178b9927a57a15b2e79690cbda",
+  "scope": "search_catalog_pagination",
+  "environment": {
+    "platform": "Linux",
+    "node": "22.16.0",
+    "brs": "0.45.0"
+  },
+  "reference": {
+    "name": "Jixen-1.0.0.tar.gz",
+    "sha256": "c55d319149feff5540de466db28c1efc77bb7a56d20c6bfb914890aee7ab65e0",
+    "member": "service/provider.js",
+    "applicability": "La referencia distingue consulta y número de página para la caché. No se copiaron rutas, credenciales, servicios ni políticas de acceso."
+  },
+  "defect": "La página posterior que sólo contiene filas restringidas establecía agotamiento sin demostrar que hubiera terminado la búsqueda.",
+  "replay": [
+    {
+      "phase": "blocked-later-page-red",
+      "passed": 36,
+      "failed": 4,
+      "expected_failed": 4,
+      "log": "red.log"
+    },
+    {
+      "phase": "blocked-later-page-green",
+      "passed": 40,
+      "failed": 0,
+      "log": "green.log"
+    }
+  ],
+  "regressions": {
+    "blocked-first-page": 40,
+    "partial-growth": 41,
+    "partial-group-green": 42,
+    "observer-green": 43,
+    "restriction-shape-green": 37,
+    "nested-id-green": 38,
+    "green": 35
+  },
+  "cohorts_additive": false,
+  "command": "node build/roku-only/node/run_search_result_owner.mjs ABSOLUTE_BRS_CLI xupertv-lib/src/components/HomeScreen/HomeScreen.brs PHASE",
+  "acceptance": [
+    "No mostrar filas restringidas ni emitir una solicitud automática.",
+    "Conservar selección y resultados visibles.",
+    "Permitir una única solicitud explícita de la página siguiente y rechazar el callback retirado.",
+    "Una página explícitamente vacía termina la continuación."
+  ],
+  "provider": "NOT_RUN",
+  "roku_physical": "NOT_RUN",
+  "windows_native": "NOT_RUN",
+  "package": "NOT_RUN"
+}

@@ -1,0 +1,41 @@
+PASS {"actual":0,"expected":0,"label":"Retired response is not parsed"}
+PASS {"actual":"Fila actual","expected":"Fila actual","label":"Retired response cannot overwrite current rows"}
+PASS {"actual":3,"expected":3,"label":"Retired response cannot move selection"}
+PASS {"actual":0,"expected":0,"label":"Retired search cannot initiate license handling"}
+PASS {"actual":"Fila actual","expected":"Fila actual","label":"Search results cannot overwrite Favorites"}
+PASS {"actual":"ready","expected":"ready","label":"Search errors cannot overwrite Favorites state"}
+PASS {"actual":"Coincidencia","expected":"Coincidencia","label":"Current search installs rows"}
+PASS {"actual":true,"expected":true,"label":"Current search consumes owner"}
+PASS {"actual":"Coincidencia","expected":"Coincidencia","label":"Duplicate response leaves current rows intact"}
+PASS {"actual":"ready","expected":"ready","label":"Late error after delivery is ignored"}
+PASS {"actual":"http_503","expected":"http_503","label":"Owned error still reports original code"}
+PASS {"actual":true,"expected":true,"label":"Owned error consumes owner"}
+PASS {"actual":2,"expected":2,"label":"Search renders only objects"}
+PASS {"actual":"Pelicula","expected":"Pelicula","label":"Search preserves valid resource first"}
+PASS {"actual":"Serie","expected":"Serie","label":"Search preserves valid series"}
+PASS {"actual":1,"expected":1,"label":"Search retains resources if series list is malformed"}
+PASS {"actual":"Pelicula","expected":"Pelicula","label":"Search preserves valid sibling group"}
+PASS {"actual":2,"expected":2,"label":"Search preserves parental exclusions across groups"}
+PASS {"actual":"Pelicula","expected":"Pelicula","label":"Allowed movie still precedes allowed series"}
+PASS {"actual":"Serie","expected":"Serie","label":"Allowed series follows directly"}
+PASS {"actual":"invalid_response","expected":"invalid_response","label":"Malformed groups report invalid response"}
+PASS {"actual":0,"expected":0,"label":"Search legitimately has no rows: explicit_empty"}
+PASS {"actual":"","expected":"","label":"Search legitimately has no error: explicit_empty"}
+PASS {"actual":0,"expected":0,"label":"Search legitimately has no rows: omitted_groups"}
+PASS {"actual":"","expected":"","label":"Search legitimately has no error: omitted_groups"}
+PASS {"actual":0,"expected":0,"label":"Search legitimately has no rows: fully_locked"}
+PASS {"actual":"","expected":"","label":"Search legitimately has no error: fully_locked"}
+PASS {"actual":"error","expected":"error","label":"Owned search failure offers recovery"}
+PASS {"actual":true,"expected":true,"label":"OK retries the retained term only once"}
+PASS {"actual":0,"expected":0,"label":"Retired search cannot replace the retry"}
+PASS {"actual":"Coincidencia nueva","expected":"Coincidencia nueva","label":"New owner updates the search results"}
+PASS {"actual":true,"expected":true,"label":"Without a term OK opens search instead of loading a category"}
+PASS {"actual":true,"expected":true,"label":"VOD grid errors continue retrying the category"}
+PASS {"actual":3,"expected":3,"label":"Duplicate identities do not multiply rows within one result kind"}
+PASS {"actual":"Primary|Distinct case|Different result kind","expected":"Primary|Distinct case|Different result kind","label":"Search keeps first row, case distinction and cross-kind identity"}
+PASS {"actual":true,"expected":true,"label":"Restricted-only continuation preserves visible rows and focus"}
+FAIL {"actual":true,"expected":false,"label":"Restricted-only continuation is not evidence of exhaustion"}
+FAIL {"actual":false,"expected":true,"label":"Only explicit demand starts page three, exactly once"}
+FAIL {"actual":false,"expected":true,"label":"Public results from the next page append without revealing restricted rows"}
+FAIL {"actual":false,"expected":true,"label":"Explicit empty page terminates continuation"}
+FAILURES= 4
