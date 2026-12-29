@@ -143,3 +143,49 @@ Estado de ejecución: revisión documental realizada; controles HD,
 4K y transcodificación física **NOT_RUN**. Reproducción de un medio
 ya preparado no demuestra codificación. El resultado del spike no
 adjudica C06, BLD07 ni Quality Gate.
+
+Fronteras del laboratorio siguiente
+------------------------------------
+
+La capacidad máxima documentada de una familia no equivale a la
+resolución de salida, interfaz, fuente ni perfil de decodificación
+efectivamente disponible. SettingsCodecPresentation distingue esos
+campos y representa por separado el resultado de las consultas HEVC
+4K Main y Main 10; las respuestas desconocidas no se transforman
+en incompatibilidad verificada. No certifica el modelo regional ni
+la reproducción real. Mantener la selección nativa compatible antes
+de reducir resolución o considerar cualquier procesamiento alternativo.
+
+SubtitleTask es dueño de la adquisición y el parseo; reconoce SRT y
+WebVTT no segmentado con reloj válido, conserva fracciones y texto,
+y no muestra bloques NOTE, STYLE o REGION como cues. El mapa temporal
+segmentado sin contexto se rechaza; no se afirma soporte íntegro
+de WebVTT. CaptionTrackSelection y ApplicationSubtitles separan
+identidad, petición pendiente, carga admitida y overlay activo.
+Una negativa HTTP o finalización retirada no puede aportar cues al
+caché vigente. Una respuesta no legible no desencadena un segundo GET
+no verificado; se informa una falla local depurada y se limpia el
+recurso temporal. La elección distingue dos pistas externas del mismo
+idioma sin mostrar direcciones de fuente. El texto lógico de un doble
+no demuestra renderizado, sincronización o audibilidad física.
+
+La comprobación del proveedor y del dispositivo queda separada del
+parser, del menú, de los dobles y del empaquetado. El motor experimental
+continúa en su propia genealogía y no se incorpora al Modelo B por
+tener resultados de FFmpeg sobre Linux.
+
+El resumen de calidad no utiliza un identificador de audio como
+calidad de video. El formato AAC observado conserva sus aliases
+AAC_ADIF, AAC_ADTS y AAC_LATM como descripción AAC; un dato
+desconocido no se confirma ni se convierte en una inferencia de
+reproducción. La etiqueta y la selección nativa de idioma permanecen
+separadas de la variante y no prueban sonido audible.
+
+La recuperación VOD por timeout maduro requiere una posición
+confirmada de la selección vigente y una ruta directa explícita.
+Retira el renderer anterior, conserva el ticket de seek acotado
+por generación y variante e impide una cascada de watchdog en el
+intento recuperado. No prolonga el plazo individual, no reemplaza
+un seek manual pendiente ni exige Bridge. Es un oráculo sintético
+de ownership y transición, no prueba de la causa de VOD-002 en
+LAB-0010 ni de la recuperación perceptible en Roku.
