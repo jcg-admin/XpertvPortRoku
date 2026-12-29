@@ -74,27 +74,38 @@ function Hardware_CodecLabel(raw as Dynamic) as String
 end function
 function Hardware_CodecFromMetadata(data as Dynamic) as String
     if data = invalid or GetInterface(data, "ifAssociativeArray") = invalid then return ""
-    for each key in ["encodeFormat", "videoCodec", "video_codec", "vCodec", "videoEncoding", "videoCoding", "codec", "videoFormat"]
-        value = data[key]
-        valueType = LCase(Type(value))
-        if valueType = "string" or valueType = "rostring"
-            compact = LCase(value).Replace("-", "").Replace("_", "").Replace(" ", "")
-            ' MPEG-2 Transport Stream identifica el contenedor, aun en un campo de códec.
-            containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
-            if not containerOnly
-                label = Hardware_CodecLabel(value)
-                if label <> "" then return label
+    family = ""
+    pending = [data]
+    inspected = 0
+    while pending.Count() > 0
+        ' Acotar estructuras anidadas; no concluir con evidencia parcial.
+        if inspected >= 32 then return ""
+        current = pending.Shift()
+        inspected++
+        for each key in ["encodeFormat", "videoCodec", "video_codec", "vCodec", "videoEncoding", "videoCoding", "codec", "videoFormat"]
+            value = current[key]
+            valueType = LCase(Type(value))
+            if valueType = "string" or valueType = "rostring"
+                for each token in value.Split(",")
+                    compact = LCase(token).Replace("-", "").Replace("_", "").Replace(" ", "")
+                    ' MPEG-2 Transport Stream identifica el contenedor, aun en un campo de códec.
+                    containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
+                    if not containerOnly
+                        label = Hardware_CodecLabel(token)
+                        if label <> ""
+                            if family <> "" and family <> label then return ""
+                            family = label
+                        end if
+                    end if
+                end for
             end if
-        end if
-    end for
-    for each key in ["videoInfo", "videoTrack", "technicalInfo", "mediaInfo", "selectedTrack"]
-        nested = data[key]
-        if nested <> invalid and GetInterface(nested, "ifAssociativeArray") <> invalid
-            label = Hardware_CodecFromMetadata(nested)
-            if label <> "" then return label
-        end if
-    end for
-    return ""
+        end for
+        for each key in ["videoInfo", "videoTrack", "technicalInfo", "mediaInfo", "selectedTrack"]
+            nested = current[key]
+            if nested <> invalid and GetInterface(nested, "ifAssociativeArray") <> invalid then pending.Push(nested)
+        end for
+    end while
+    return family
 end function
 function Hardware_CodecSupported(info as Object, codecLabel as String) as Dynamic
     if info = invalid or codecLabel = "" then return invalid
