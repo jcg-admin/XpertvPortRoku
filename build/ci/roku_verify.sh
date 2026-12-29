@@ -1,0 +1,91 @@
+#!/bin/sh
+# Validación de fuentes app/lib y campaña BrightScript sin empaquetar.
+set -eu
+
+case "${1-}" in
+    --restore) [ "$#" -eq 1 ] || exit 2 ;;
+    --existing) [ "$#" -eq 2 ] || exit 2 ;;
+    *) printf '%s\n' 'Usage: roku_verify.sh --restore | --existing ABSOLUTE_TOOL_ROOT' >&2; exit 2 ;;
+esac
+root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
+cd "$root"
+unset NODE_OPTIONS NODE_PATH GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE \
+    GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_NAMESPACE
+export GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0
+[ -z "$(git status --porcelain=v1 --untracked-files=all)" ] ||
+    { printf '%s\n' 'Expected a clean checkout' >&2; exit 2; }
+revision=$(git rev-parse --verify HEAD)
+node=${XPR_NODE_EXE:-$(command -v node)}
+[ -f "$node" ] && [ "$("$node" --version)" = v22.16.0 ] ||
+    { printf '%s\n' 'Expected Node 22.16.0' >&2; exit 2; }
+node_dir=$(CDPATH='' cd "$(dirname "$node")" && pwd -P)
+PATH=$node_dir:$PATH
+export PATH
+python=$(sh build/ci/python_path.sh "${PYTHON:-python3}")
+unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
+temp_root=${TMPDIR:-/tmp}
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) temp_root=$(cygpath -au -- "$temp_root") ;;
+esac
+work=$(mktemp -d "$temp_root/xpr-ci-roku.XXXXXX")
+trap 'rm -rf "$work"' 0
+trap 'exit 1' HUP INT TERM
+
+if [ "$1" = --restore ]; then
+    # Se restaura una copia efímera desde los locks públicos, sin hooks npm.
+    tools=$work/tools
+    npm=$node_dir/npm
+    [ -f "$npm" ] && [ "$("$npm" --version)" = 10.9.2 ] ||
+        { printf '%s\n' 'Expected npm 10.9.2 from the same Node installation' >&2; exit 2; }
+    : > "$work/user.npmrc"
+    : > "$work/global.npmrc"
+    for consumer in brs bsc; do
+        mkdir -p "$tools/$consumer"
+        for file in package.json package-lock.json; do
+            git cat-file blob "$revision:build/toolchain/$consumer/$file" > "$tools/$consumer/$file"
+        done
+        "$python" -B - "$tools/$consumer/package-lock.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+lock = json.loads(Path(sys.argv[1]).read_bytes())
+for name, entry in lock["packages"].items():
+    if name and (not entry.get("resolved", "").startswith("https://registry.npmjs.org/")
+                 or not entry.get("integrity", "").startswith("sha512-")):
+        raise SystemExit(f"Unpinned or non-registry dependency: {name}")
+PY
+        (
+            cd "$tools/$consumer"
+            "$npm" ci --ignore-scripts --engine-strict --no-audit --no-fund \
+                --registry=https://registry.npmjs.org/ --cache "$work/cache" \
+                --userconfig "$work/user.npmrc" --globalconfig "$work/global.npmrc"
+        )
+    done
+else
+    tools=$(CDPATH='' cd "$2" && pwd -P)
+fi
+for consumer in brs bsc; do
+    for file in package.json package-lock.json; do
+        git cat-file blob "$revision:build/toolchain/$consumer/$file" > "$work/expected"
+        cmp "$work/expected" "$tools/$consumer/$file"
+    done
+done
+# En Git Bash los procesos nativos reciben rutas compatibles con Windows.
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*)
+        node=$(cygpath -am -- "$node")
+        tools=$(cygpath -am -- "$tools")
+        work_native=$(cygpath -am -- "$work")
+        ;;
+    *) work_native=$work ;;
+esac
+"$python" -B build/roku/prepare_sources.py --revision "$revision" \
+    --profile development-flat-replay --proof "$work_native/source-receipt.json" "$work_native/source"
+"$node" build/roku/compile_sources.mjs --independent-revision "$revision" \
+    --toolchain "$tools/bsc"
+"$node" build/roku/compile_sources.mjs --source "$work_native/source" --toolchain "$tools/bsc"
+XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
+    XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \
+    bash tests/roku/replay_sessions.sh
+printf '%s\n' 'Roku source and synthetic replay verified; physical and package NOT_RUN'

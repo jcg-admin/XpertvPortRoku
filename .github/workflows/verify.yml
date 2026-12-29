@@ -82,6 +82,13 @@ jobs:
           REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
           REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
         run: sh build/ci/verify.sh "$REVIEW_BASE" "$REVIEW_HEAD"
+      - name: Set up pinned Node for synthetic Roku tests
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.16.0'
+      - name: Compile app and library and replay Roku sessions
+        shell: sh
+        run: sh build/ci/roku_verify.sh --restore
       - name: Plan canary without publishing
         if: github.event_name == 'push' && github.ref == 'refs/heads/test'
         shell: sh

@@ -195,8 +195,16 @@ en un repositorio privado, no se usan runners grandes, servicios de
 terceros, cron, cachés remotas, upload-artifact, Packages o tokens PAT
 en workflows. Sólo lectura de contenidos, checkout fijado a commit
 completo y ShellCheck 0.11.0 con verificación de SHA-256. La CI
-pública actualmente verifica fuentes, contratos y pruebas locales;
-no sustituye la campaña BrightScript ni los arneses nativos.
+pública verifica fuentes, contratos y pruebas locales. El job restaura
+Node 22.16.0 y npm 10.9.2 con brs/BSC desde locks públicos en un
+directorio efímero. No usa scripts de instalación de npm ni cache
+remota; se exige integridad SHA-512 y origen registry.npmjs.org.
+Compila app/lib por separado y el árbol transitorio, y reproduce
+las suites BrightScript con el adaptador existente. No acredita
+carga por ComponentLibrary, BLD07, Windows/net48 ni Roku físico.
+Puede repetirse con herramientas ya restauradas, sin red::
+
+   sh build/ci/roku_verify.sh --existing /ruta/absoluta/herramientas
 
 GitHub documenta que los runners estándar son gratuitos en
 repositorios públicos. Si cambia visibilidad, plan o política de
