@@ -14,6 +14,7 @@ CHANGELOG = Path("CHANGELOG.rst")
 UNRELEASED = b"Unreleased\n----------\n"
 OID = re.compile(r"[0-9a-f]{40}")
 MAX_CANARY_PLAN_BYTES = 64 * 1024
+MAX_REHEARSAL_BYTES = 1024 * 1024
 MAX_CHANGELOG_COMMITS = 4096
 
 
@@ -98,22 +99,41 @@ def unique_fields(pairs):
     return fields
 
 
-def check_promotion(revision, canary_path):
-    """Coteja el plan revisado con Git; no admite ni publica un release."""
-    regenerated = plan("canary", revision)
-    require(canary_path.is_file(), "Expected a regular canary plan file")
-    with canary_path.open("rb") as stream:
-        raw = stream.read(MAX_CANARY_PLAN_BYTES + 1)
-    require(0 < len(raw) <= MAX_CANARY_PLAN_BYTES, "Invalid canary plan size")
-    observed = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+def read_plan(path, max_bytes):
+    require(path.is_file(), "Expected a regular canary plan file")
+    with path.open("rb") as stream:
+        raw = stream.read(max_bytes + 1)
+    require(0 < len(raw) <= max_bytes, "Invalid canary plan size")
+    return raw, json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+
+
+def same_plan(observed, expected):
     # Igualdad JSON tipada: Python considera False == 0.
-    require(json.dumps(observed, sort_keys=True) == json.dumps(regenerated, sort_keys=True),
-            "Canary plan does not match the exact candidate")
+    return json.dumps(observed, sort_keys=True) == json.dumps(expected, sort_keys=True)
+
+
+def check_promotion(revision, canary_path, baseline=None):
+    """Coteja el plan revisado con Git; no admite ni publica un release."""
+    if baseline is None:
+        candidate_plan = plan("canary", revision)
+        raw, observed = read_plan(canary_path, MAX_CANARY_PLAN_BYTES)
+        require(same_plan(observed, candidate_plan),
+                "Canary plan does not match the exact candidate")
+        schema = "xpr_release_promotion_check_v1"
+        digest_key = "canary_plan_sha256"
+    else:
+        regenerated = rehearse(baseline, revision)
+        candidate_plan = regenerated["canary_plan"]
+        raw, observed = read_plan(canary_path, MAX_REHEARSAL_BYTES)
+        require(same_plan(observed, regenerated),
+                "Rehearsal does not match the exact baseline and candidate")
+        schema = "xpr_release_rehearsal_check_v1"
+        digest_key = "rehearsal_sha256"
     return {
-        "schema": "xpr_release_promotion_check_v1",
+        "schema": schema,
         "source_plan_matches": True,
-        "canary_plan_sha256": sha256(raw).hexdigest(),
-        "stable_plan": plan("stable", revision, regenerated["version"]),
+        digest_key: sha256(raw).hexdigest(),
+        "stable_plan": plan("stable", revision, candidate_plan["version"]),
     }
 
 
@@ -160,6 +180,22 @@ def draft_changelog(baseline, candidate):
         "order": "commit_oid_ascending",
         "commits": [{"commit": oid, "subject": entries[oid]} for oid in sorted(entries)],
     }
+
+
+def render_report(report):
+    return json.dumps(report, indent=2, sort_keys=True) + "\n"
+
+
+def rehearse(baseline, candidate):
+    """Reúne planes reproducibles, sin comprobar la admisión o publicar."""
+    report = {
+        "schema": "xpr_release_rehearsal_v1",
+        "canary_plan": plan("canary", candidate),
+        "changelog_draft": draft_changelog(baseline, candidate),
+    }
+    require(len(render_report(report).encode("utf-8")) <= MAX_REHEARSAL_BYTES,
+            "Rehearsal exceeds the evidence size limit")
+    return report
 
 
 def prepare(version):
@@ -225,9 +261,13 @@ def main():
     promotion = commands.add_parser("check-promotion")
     promotion.add_argument("revision")
     promotion.add_argument("canary_plan", type=Path)
+    promotion.add_argument("baseline", nargs="?")
     drafting = commands.add_parser("draft-changelog")
     drafting.add_argument("baseline")
     drafting.add_argument("candidate")
+    rehearsal = commands.add_parser("rehearse")
+    rehearsal.add_argument("baseline")
+    rehearsal.add_argument("candidate")
     editing = commands.add_parser("prepare")
     editing.add_argument("version")
     args = parser.parse_args()
@@ -235,14 +275,16 @@ def main():
         if args.command == "prepare":
             result = prepare(args.version)
         elif args.command == "check-promotion":
-            result = check_promotion(args.revision, args.canary_plan)
+            result = check_promotion(args.revision, args.canary_plan, args.baseline)
         elif args.command == "draft-changelog":
             result = draft_changelog(args.baseline, args.candidate)
+        elif args.command == "rehearse":
+            result = rehearse(args.baseline, args.candidate)
         else:
             result = plan(args.lane, args.revision, args.version)
     except (ValueError, OSError, RecursionError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Release plan denied: {error}") from error
-    print(json.dumps(result, indent=2, sort_keys=True))
+    print(render_report(result), end="")
 
 
 if __name__ == "__main__":
