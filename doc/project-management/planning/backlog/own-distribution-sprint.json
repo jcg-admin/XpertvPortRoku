@@ -358,7 +358,7 @@
         {
           "id": "ROKU-LAB-PREFLIGHT",
           "state": "blocked",
-          "done": "Reproducir dos inventarios owned-roku idénticos y someter los tres criterios del Gate y la identidad del contrato a Dirección; mantener la revisión exacta."
+          "done": "Reproducir dos inventarios owned-roku idénticos y someter los tres criterios del Gate y la identidad del contrato a Dirección; mantener la revisión exacta. P0 Modelo B: comprobar builds independientes app/lib, inventarios y huellas del mismo OID y biblioteca embebida local una sola vez sin fallback plano ni remoto. Separar evidencia de fuentes/CI y dobles, artefactos bajo custodia y prueba física. No armar un ZIP nuevo sin Quality Gate y adjudicación específica por fase; LAB-0004 y su expediente permanecen inmutables."
         },
         {
           "id": "ROKU-LAB-CROSS-PLATFORM-INPUTS",
