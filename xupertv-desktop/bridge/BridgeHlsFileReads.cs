@@ -7,14 +7,26 @@ namespace XuperTvBridge
 {
     internal static class BridgeHlsFileReads
     {
-        internal static string ReadSharedText(string path)
+        internal static string ReadSharedText(string path, Func<bool> current = null)
         {
+            if (current != null && !current()) return "";
             try
             {
                 using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (StreamReader sr = new StreamReader(fs, Encoding.UTF8))
                 {
-                    return sr.ReadToEnd();
+                    if (current == null) return sr.ReadToEnd();
+                    // Conserva la decodificación UTF-8 y comprueba el dueño
+                    // entre bloques, sin mantener procLock durante disco.
+                    var result = new StringBuilder();
+                    var buffer = new char[8192];
+                    while (true)
+                    {
+                        int count = sr.Read(buffer, 0, buffer.Length);
+                        if (!current()) return "";
+                        if (count == 0) return result.ToString();
+                        result.Append(buffer, 0, count);
+                    }
                 }
             }
             catch { return ""; }
