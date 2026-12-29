@@ -185,3 +185,33 @@ La autoridad G01/G02 se conserva en los documentos históricos. Para esta etapa 
 La rama documental parte de fd0c16c; coord-0031 queda intacto. Los bundles se verifican desde clon independiente y se cotejan HEAD, tree y manifiesto. No se configura origin ni se autoriza publicación remota.
 
 Fuentes: :doc:`/project-management/repository-management-detail`, :doc:`/standards/git-branches-commits-and-hooks`.
+
+Recepción puntual de los 31 bundles de dot
+-----------------------------------------
+
+:Origen: ``623890ec70dc2dcf604168230b5af1a7daca46a6``.
+:Destino de recepción: ``03651b0db21764c326aec194922f2dd3ca3c9a27``.
+:Corte publicado por Dirección: ``46e136d836b2ce5bd3f2caeda090f8d4e64839a7``.
+
+La autorización de recepción contempla exclusivamente la creación de
+``xpr-dot-delivery`` con el SHA exacto recuperado y de
+``xpr-integration-03651b0d`` con ambos historiales como ancestros. El hook
+G02 conserva la validación de identidades, sintaxis, rutas, integridad
+y ascendencia, así como el destino autorizado ``origin``. Las dos altas
+se realizan desde el worktree limpio de integración. No se autorizan
+actualizaciones posteriores, eliminación de las ramas, force push,
+publicación en upstream ni modificaciones directas de ``main`` o de la
+rama de coordinación.
+
+El único movimiento histórico restringido admitido es el blob público
+``0287422ff5d0e6bc2367ac11dc099f4ef4b364d1``, de
+``xupertv-roku/installer/publicar_ota.py`` a
+``xupertv-lib/src/installer/publicar_ota.py``, en
+``78fe1d7c14107924c8fd68511683a0ae87b3f7c3`` o en la arista del
+merge de los cortes exactos de Dirección y dot. La admisión exige alta
+y baja emparejadas, modo y contenido idénticos, sin retorno al nombre
+anterior. No autoriza modificación, ejecución ni publicación OTA.
+
+La recepción no acredita una construcción productiva, un release,
+instalación ni pruebas físicas. La promoción posterior conserva sus
+propios criterios y autorizaciones.

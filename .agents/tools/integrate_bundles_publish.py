@@ -9,6 +9,16 @@ import sys
 
 AUTHORIZED_BRANCH = "xpr-coord-operational-milestone"
 REMOTE_REF = "refs/heads/" + AUTHORIZED_BRANCH
+# Recepción puntual de Dirección: no habilita otras ramas ni OTA.
+DELIVERY_REF = "refs/heads/xpr-dot-delivery"
+INTEGRATION_REF = "refs/heads/xpr-integration-03651b0d"
+DELIVERY_BASE = "623890ec70dc2dcf604168230b5af1a7daca46a6"
+DELIVERY_HEAD = "03651b0db21764c326aec194922f2dd3ca3c9a27"
+PUBLISHED_HEAD = "46e136d836b2ce5bd3f2caeda090f8d4e64839a7"
+OTA_MOVE_COMMIT = "78fe1d7c14107924c8fd68511683a0ae87b3f7c3"
+OTA_SOURCE = "xupertv-roku/installer/publicar_ota.py"
+OTA_DESTINATION = "xupertv-lib/src/installer/publicar_ota.py"
+OTA_BLOB = b"0287422ff5d0e6bc2367ac11dc099f4ef4b364d1"
 TOOLS = Path(__file__).resolve().parent
 RESTRICTED = re.compile(
     r"(^|/)(bld07|reference-custody|incoming-references)(/|$)"
@@ -74,6 +84,33 @@ def publication_changes(git, commit, parent):
         yield os.fsdecode(encoded_path), *values
 
 
+def ota_relocation(git, upstream, head):
+    """Admite sólo la relocalización histórica del blob público intacto."""
+    def entries(revision):
+        return {
+            os.fsdecode(path): tuple(metadata.split())
+            for record in nul_records(git(
+                "ls-tree", "-z", revision, "--", OTA_SOURCE, OTA_DESTINATION,
+                raw=True,
+            ))
+            for metadata, path in (record.split(b"\t", 1),)
+        }
+
+    expected = (b"100644", b"blob", OTA_BLOB)
+    return (entries(upstream) == {OTA_SOURCE: expected}
+            and entries(head) == {OTA_DESTINATION: expected})
+
+
+def ota_relocation_edge(changes):
+    """Exige alta y baja emparejadas con el mismo modo y objeto Git."""
+    zero = b"0" * 40
+    expected = {
+        (OTA_SOURCE, b"100644", b"000000", OTA_BLOB, zero, b"D"),
+        (OTA_DESTINATION, b"000000", b"100644", zero, OTA_BLOB, b"A"),
+    }
+    return expected <= set(changes)
+
+
 def check_publication_paths(git, upstream, head):
     """Autoriza sólo las bajas exactas, verificando cada arista de la historia."""
     baseline = retirement_entries(git, upstream)
@@ -82,6 +119,7 @@ def check_publication_paths(git, upstream, head):
                  if kind == b"blob" and mode in {b"100644", b"100755"}}
     retired_blobs = set(oid for mode, oid in originals.values())
     blocked = []
+    relocation = ota_relocation(git, upstream, head)
     history = git("log", "--topo-order", "--reverse", "--format=%H %P", "--no-show-signature",
                   "--no-decorate", upstream + ".." + head)
     for row in history.splitlines():
@@ -89,11 +127,19 @@ def check_publication_paths(git, upstream, head):
         if not all(re.fullmatch(r"[0-9a-f]{40}", oid) for oid in [commit, *parents]):
             raise ValueError("Malformed Git publication ancestry")
         for parent in parents or [None]:
-            for path, old_mode, _, old_oid, new_oid, status in publication_changes(git, commit, parent):
+            changes = list(publication_changes(git, commit, parent))
+            scoped_edge = (commit == OTA_MOVE_COMMIT
+                           or (parent == PUBLISHED_HEAD and len(parents) == 2
+                               and DELIVERY_HEAD in parents))
+            exact_move = relocation and scoped_edge and ota_relocation_edge(changes)
+            for path, old_mode, _, old_oid, new_oid, status in changes:
+                if exact_move and path in {OTA_SOURCE, OTA_DESTINATION}:
+                    continue
                 if (status == b"D" and path not in final
                         and originals.get(path) == (old_mode, old_oid)):
                     continue
-                if RESTRICTED.search(path) or new_oid in retired_blobs:
+                if (RESTRICTED.search(path) or new_oid in retired_blobs
+                        or new_oid == OTA_BLOB):
                     blocked.append(f"{status.decode()} {path!r} commit={commit} parent={parent or 'root'}")
     if blocked:
         raise ValueError("Restricted publication paths in pending commits:\n" + "\n".join(blocked))
@@ -136,6 +182,47 @@ def verify_publication_range(git, options, upstream, head):
     git("fsck", "--strict", "--no-dangling")
 
 
+def verify_reception_push(root, source, head, destination, upstream):
+    """Verifica dos altas explícitas; conserva la política normal de G02."""
+    zero = b"0" * 40
+    if upstream != zero or head == zero or source not in {destination, head}:
+        raise ValueError("Reception permits only explicit branch creation")
+    head = head.decode("ascii")
+    destination = destination.decode("ascii")
+    git, options = publication_commands(root)
+    branch = INTEGRATION_REF.removeprefix("refs/heads/")
+    if (git("branch", "--show-current") != branch
+            or git("status", "--porcelain=v1", "--untracked-files=all")):
+        raise ValueError("Reception requires a clean integration worktree")
+    current = git("rev-parse", "--verify", "HEAD")
+    if git("rev-parse", "--verify", INTEGRATION_REF) != current:
+        raise ValueError("Integration branch tip differs from HEAD")
+    if git("rev-parse", "--verify", destination) != head:
+        raise ValueError("Reception source differs from its local ref")
+    if destination == DELIVERY_REF:
+        if head != DELIVERY_HEAD:
+            raise ValueError("Delivery must preserve the exact recovered commit")
+        base = DELIVERY_BASE
+    elif destination == INTEGRATION_REF:
+        if head != current:
+            raise ValueError("Integration publication must identify HEAD")
+        git("merge-base", "--is-ancestor", DELIVERY_HEAD, head)
+        base = PUBLISHED_HEAD
+    else:
+        raise ValueError("Unknown reception ref")
+    for oid in (base, head, PUBLISHED_HEAD, DELIVERY_HEAD):
+        if git("cat-file", "-t", oid) != "commit":
+            raise ValueError("Reception requires exact local commit objects")
+    git("merge-base", "--is-ancestor", PUBLISHED_HEAD, current)
+    git("merge-base", "--is-ancestor", DELIVERY_HEAD, current)
+    verify_publication_range(git, options, base, head)
+    if (git("branch", "--show-current") != branch
+            or git("rev-parse", "--verify", "HEAD") != current
+            or git("rev-parse", "--verify", destination) != head
+            or git("status", "--porcelain=v1", "--untracked-files=all")):
+        raise ValueError("Reception changed during verification")
+
+
 def verify_pre_push(root, records):
     """Exige una actualización de la rama autorizada, con objetos locales exactos."""
     if not records:
@@ -145,6 +232,8 @@ def verify_pre_push(root, records):
         raise ValueError("Malformed pre-push records; expected one ref update")
     source, head, destination, upstream = record.groups()
     zero = b"0" * 40
+    if destination in {DELIVERY_REF.encode("ascii"), INTEGRATION_REF.encode("ascii")}:
+        return verify_reception_push(root, source, head, destination, upstream)
     if source == b"(delete)" or head == zero or upstream == zero:
         raise ValueError("Branch deletion or creation is not authorized")
     if destination != REMOTE_REF.encode("ascii") or source not in {destination, head}:
