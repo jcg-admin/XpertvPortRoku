@@ -160,3 +160,81 @@ El control sólo abarca video. Hardware, Roku físico, integración con
 No depende del kit adjunto ni de herramientas del sistema Roku, y no
 agrega ninguna dependencia al Modelo B. Las pruebas del oráculo se
 ejecutan en ``research/media`` con ``python3 -B -m unittest``.
+
+
+Ampliación experimental: condiciones para ejecutar en Roku ARM
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La investigación permanece abierta, con ejecución física **bloqueada**
+para el **Express 3900RW / Roku OS 16.0.4** reportado por Dirección. La
+rama experimental no cambia el ZIP de LAB-0009 ni las fuentes de la
+aplicación o biblioteca productivas. No se repite la prueba previa en
+Linux x86_64 y no se traslada su rendimiento a Roku ARM.
+
+* **Vías de ejecución.** El SDK de canales y el modo de desarrollo
+  documentado no dan acceso a un entorno para ejecutar FFmpeg como
+  proceso nativo. Roku sí ofreció en 2021 el Independent Developer
+  Kit (IDK) para apps personales fuera del modelo de canal. En 2023
+  retiró el IDK y anunció el fin de la ejecución de esas apps después
+  de la actualización de otoño de ese año. No es una alternativa
+  acreditada para Roku OS 16.0.4. Véanse `historial oficial del IDK
+  <https://blog.roku.com/developer/category/idk>`_ y `entorno de
+  desarrollo <https://developer.roku.com/dev/docs/dev-environment>`_.
+  No se verificó un mecanismo permitido vigente para este modelo y
+  firmware. RootMyRoku permanece como antecedente histórico, no como
+  vía de ejecución; no se inspeccionó su archivo ni se evaluó el
+  funcionamiento del jailbreak contra el equipo.
+* **Arquitectura y ABI.** La `tabla de hardware
+  <https://developer.roku.com/dev/docs/hardware>`_ identifica el
+  3900X Gilbert con Cortex-A53, 512 MB e interfaz de 720p, con salida
+  de reproducción de hasta 1080p. No enumera 3900RW por separado.
+  La capacidad de la CPU, incluida la posibilidad de ejecutar
+  instrucciones de 32 o 64 bits de la familia ARM, no identifica
+  el ABI efectivo del espacio de usuario, el cargador, las
+  bibliotecas compartidas ni las llamadas admitidas en ese firmware.
+  No se acreditó compatibilidad de binarios FFmpeg con el equipo.
+* **Decodificador frente a codificador.** `ifDeviceInfo
+  <https://developer.roku.com/dev/docs/ifdeviceinfo>`_ consulta
+  decodificación para reproducir; no acredita codificación ni permisos
+  para un controlador del sistema. No se encontró un contrato público
+  de encoder para el 3900RW. El hardware, la interfaz expuesta y el
+  permiso de una aplicación son condiciones distintas. Que un encoder
+  aparezca en una compilación de FFmpeg no prueba que se pueda usar.
+* **Recuperación.** El `restablecimiento del reproductor
+  <https://support.roku.com/es-mx/article/factory-reset-your-roku-tv-player-or-projector>`_
+  borra preferencias y desvincula la cuenta; Roku no lo documenta
+  como reparación de particiones modificadas. El `modo que reinstala
+  el sistema <https://support.roku.com/en-us/article/roku-tv-keeps-restarting>`_
+  se documenta para televisores Roku compatibles, no para este
+  Express. Antes de cualquier cambio faltaría revisar con Dirección
+  un respaldo de datos recuperables y una vía de restauración
+  confirmada para el equipo y firmware exactos. No se cambió el
+  dispositivo, ni se autoriza restablecerlo.
+
+**Condiciones de reanudación, en ese orden:**
+
+1. Una vía oficialmente soportada o documentada por Roku para
+   ejecutar una prueba nativa inofensiva en ese equipo y firmware.
+   Identificar cómo instalar y retirar la prueba sin alterar el
+   sistema. Si requiriera cambios, primero se necesita un procedimiento
+   de recuperación revisado e independiente del ensayo.
+2. Identificar, con esa vía, el ABI del espacio de usuario y las
+   versiones de runtime y bibliotecas que Roku autoriza. Validar un
+   programa pequeño de control con un resultado generado en el
+   dispositivo, antes de presuponer que FFmpeg puede cargarse.
+3. Verificar, por separado, que la prueba puede decodificar HEVC,
+   usar un encoder AVC autorizado y producir salida reproducible.
+   Comparar software y hardware sólo si el controlador existe, está
+   documentado y la prueba puede confirmar cuál actuó.
+4. Con medio sintético o autorizado, verificar 1,800 de 1,800
+   cuadros a 720p30 y duración de 60 s; comprobar que la salida
+   AVC se decodifica con un verificador independiente. Para tiempo
+   real, medir al menos 30 cuadros/s sostenidos sin perder cuadros,
+   con la metodología de CPU, memoria, latencia y pruebas repetidas
+   del spike. Audio, subtítulos y sincronía A/V son controles
+   adicionales, no resultados inferidos de un video sin pistas.
+
+El adjunto del arnés externo no pudo materializarse (HTTP 401 en el
+intento previo). El control independiente de Linux quedó en
+``1c9f1daa``. Recuperar ese adjunto no resolvería el bloqueo principal:
+no hay una vía soportada de ejecución ARM verificada en el dispositivo.
