@@ -1,3 +1,4 @@
+import {videoBridgeFactory} from "./roku_harness_source.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -59,7 +60,7 @@ const parts = [
     routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
     routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"),
     routine(read("components/VideoPlayer/vod/VodFallbackSelection.brs"), "FindNextDirectVodVariant"),
-    routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"),
+    routine(readFileSync(videoBridgeFactory({source}).path, "utf8"), "ReadVideoBridgeHost"),
     routine(probeSource, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()").replace('CreateObject("roTimespan")', "FixtureInitialClock()")] : []),
   `function HasOpaqueAlternateProbe() as Boolean\nreturn ${withAlternateProbe}\nend function`,
   `function CheckOpaqueAlternateProbe() as Boolean\nreturn ${opaqueCase}\nend function`,
