@@ -1,0 +1,42 @@
+name: Dot intake synthetic proof
+on:
+  push:
+    branches: [intake/dot/poc-runner]
+
+permissions: {}
+
+concurrency:
+  group: xpr-synthetic-intake
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/poc-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact synthetic bundle without publishing
+        run: sh build/ci/github_intake_synthetic.sh verify
+
+  promote:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/poc-runner'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reverify on a fresh runner and promote only the fixed synthetic object
+        env:
+          XPR_INTAKE_TOKEN: ${{ github.token }}
+        run: sh build/ci/github_intake_synthetic.sh promote
