@@ -1,0 +1,15 @@
+PASS {"actual":true,"expected":true,"label":"Empty badge neither draws nor advances"}
+PASS {"actual":"Poster:Poster:Label","expected":"Poster:Poster:Label","label":"Badge layers use original SceneGraph node types"}
+PASS {"actual":114,"expected":114,"label":"Short badge keeps its minimum width and spacing"}
+PASS {"actual":true,"expected":true,"label":"Badge origin and border offset stay aligned"}
+PASS {"actual":true,"expected":true,"label":"Default badge palette remains unchanged"}
+PASS {"actual":true,"expected":true,"label":"Default badge text remains centered and bold"}
+PASS {"actual":281,"expected":281,"label":"Long badge widens with actual text measurement"}
+PASS {"actual":true,"expected":true,"label":"Custom colors affect only their original layers"}
+PASS {"actual":12,"expected":12,"label":"All technical badges remain represented: movie"}
+FAIL {"actual":false,"expected":true,"label":"Technical badges stay disjoint and inside detail card: movie"}
+FAIL {"actual":false,"expected":true,"label":"Clipped metadata has explicit ellipsis and retains label text: movie"}
+PASS {"actual":12,"expected":12,"label":"All technical badges remain represented: series"}
+FAIL {"actual":false,"expected":true,"label":"Technical badges stay disjoint and inside detail card: series"}
+FAIL {"actual":false,"expected":true,"label":"Clipped metadata has explicit ellipsis and retains label text: series"}
+FAILURES= 4
