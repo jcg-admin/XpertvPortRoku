@@ -1,0 +1,18 @@
+binary=ffmpeg target=arm-linux-gnueabihf bytes=2953296 sha256=142c473a231d7458dbf98e1b82bcf25bb92863ed2e85d9174aee0ee7baae3de0 class=ELF32 machine=ARM interpreter=/lib/ld-linux-armhf.so.3
+binary=ffmpeg needed=libm.so.6
+binary=ffmpeg needed=libc.so.6
+ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers
+binary=ffprobe target=arm-linux-gnueabihf bytes=2892804 sha256=873c71b6c28a5e2d53bcad3405e408f06e3c2367ce61421c93e64681e52418a4 class=ELF32 machine=ARM interpreter=/lib/ld-linux-armhf.so.3
+binary=ffprobe needed=libm.so.6
+binary=ffprobe needed=libc.so.6
+ffprobe version 7.1.5 Copyright (c) 2007-2026 the FFmpeg developers
+scope=generic_linux_user_emulation full_static=NOT_RUN hardware=NOT_RUN
+binary=ffmpeg target=aarch64-linux-gnu bytes=4067520 sha256=7f8bedadd2b0bb4a370de00d1c05e262e04afb93354ff6dcc10b39cce45283ce class=ELF64 machine=AArch64 interpreter=/lib/ld-linux-aarch64.so.1
+binary=ffmpeg needed=libm.so.6
+binary=ffmpeg needed=libc.so.6
+ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers
+binary=ffprobe target=aarch64-linux-gnu bytes=3943816 sha256=55549185500d26b038dd2ffb67b370bed20c12351f584ed2e348db3244423178 class=ELF64 machine=AArch64 interpreter=/lib/ld-linux-aarch64.so.1
+binary=ffprobe needed=libm.so.6
+binary=ffprobe needed=libc.so.6
+ffprobe version 7.1.5 Copyright (c) 2007-2026 the FFmpeg developers
+scope=generic_linux_user_emulation full_static=NOT_RUN hardware=NOT_RUN

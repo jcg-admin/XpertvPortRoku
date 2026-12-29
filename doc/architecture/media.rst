@@ -354,8 +354,8 @@ Los arneses difieren en alcance:
 * ``run_synthetic_media_matrix.py`` genera medios para FFmpeg del
   anfitrión Linux y conserva mediciones de software. La continuidad de
   segmentos se verifica sobre los tiempos y cuadros del video que el
-  lector restituyó después del remux, no sobre la reproducción de un
-  cliente de streaming ni sobre la continuidad de sus pistas.
+  lector restituyó tras codificar HEVC a AVC directamente en MPEG-TS, no
+  sobre la reproducción de un cliente de streaming ni la continuidad de sus pistas.
 * ``run_arm_linux_ffmpeg_fixture.py --preset sustained`` mide una carga
   visual de 60 segundos en QEMU usuario. Los tiempos, CPU y RSS
   corresponden al proceso emulado en el anfitrión. El oráculo del
@@ -364,3 +364,59 @@ Los arneses difieren en alcance:
 * ``scenegraph/run_lifecycle.sh`` verifica con BrightScript las
   transiciones de propiedad, cancelación, recuperación y avisos tardíos.
   No inicia un proceso ni conecta su resultado al nodo ``Video``.
+
+Reproducción del experimento
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Usa fuentes y herramientas Debian trixie cotejadas con su índice APT
+firmado, extraídas en un prefijo privado. Conserva la lista exacta de
+entradas de esta ejecución en
+``research/media/evidence/debian-arm-inputs.sha256``. El directorio de
+salida debe ser nuevo. Con el prefijo, fuentes y GNU time verificados,
+la secuencia es:
+
+.. code-block:: sh
+
+   sh research/media/build_arm_linux_ffmpeg.sh \
+       "$tool_root" "$ffmpeg_source" "$x264_source" "$out" "$triplet"
+   python3 -B research/media/run_arm_linux_ffmpeg_fixture.py \
+       "$tool_root" "$out" "$triplet" --preset sustained \
+       --time-tool "$tool_root/usr/bin/time"
+   python3 -B research/media/run_synthetic_media_matrix.py --seconds 2
+   python3 -B research/media/run_synthetic_media_matrix.py \
+       --seconds 60 --case-index 4
+
+Los tripletes admitidos son ``arm-linux-gnueabihf`` y
+``aarch64-linux-gnu``. La descarga y la extracción no forman parte
+de la receta offline. La evidencia de APT liga los archivos a los
+índices firmados; no se acreditó independientemente la firma en línea
+de cada archivo dsc.
+
+Como variante experimental de AArch64, se conservó el compilador y se
+recompiló la biblioteca x264 con ``--disable-opencl``. Se reenlazaron
+en copia privada los objetos FFmpeg/FFprobe con ``-static`` y esa
+biblioteca. Se verificó que ambos ELF carecieran de ``PT_INTERP``
+y ``DT_NEEDED``, y arrancaron en QEMU sin ``-L``. El ensayo
+de 60 cuadros validó el camino de software sin OpenCL. Es una
+caracterización de reenlace, no aún un perfil estático oficial del
+aprovisionador ni una prueba estática ARM32.
+
+Resultados en ``research/media/evidence/``:
+
+* Linux x86-64: 12/12 combinaciones de dos segundos (480p, 720p y
+  1080p; 30/60 FPS; HEVC Main/Main 10). La fila de 60 s a 720p30
+  conservó 1800 cuadros. Se distinguieron las dos pistas AAC por tonos
+  decodificados, y se comprobó una pista WebVTT en el MKV. La ruta
+  segmentada codificó 30 segmentos TS; su oráculo rechazó la ausencia
+  de uno. Los extremos temporales A/V de cada pista AAC se conservaron en el
+  MKV con tolerancia de 25 ms; no mide sincronía perceptual. Las
+  métricas del MKV no corresponden a la ruta segmentada.
+* QEMU usuario: video de 60 s a 854×480, AVC, 1800 cuadros decodificados
+  por objetivo. ARM32: 63.6104 s, 28.297 cuadros/s, RSS de 46,816 KiB.
+  AArch64: 56.7309 s, 31.729 cuadros/s, RSS de 49,536 KiB. La carga no
+  tiene audio o subtítulos. Es una pasada por objetivo y no cualifica
+  tiempo real sobre ARM físico ni en Roku.
+
+El control documental de conteos aún espera 30 incrementos y observa
+37. La misma falla se reproduce en la base ``6f4b3314``. La validación
+del esquema sí procesa las seis tareas sin cambiar estados de aceptación.

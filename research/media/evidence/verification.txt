@@ -1,0 +1,22 @@
+Verification scope: experimental local Linux; no Roku physical run
+...................................
+----------------------------------------------------------------------
+Ran 35 tests in 0.343s
+
+OK
+PASS  Start issues one intent
+PASS  Duplicate start cannot replace owner
+PASS  Foreign progress cannot change owner
+PASS  Owned progress increases
+PASS  Regressive progress is ignored
+PASS  Running job cannot be released
+PASS  Owned failure is terminal
+PASS  Recovery releases old attempt before fresh start
+PASS  Retired completion cannot settle recovered attempt
+PASS  Owned cancel is issued once
+PASS  Cancelled attempt ignores completion
+PASS  Cancelled attempt can only be released once
+PASS  Reused job ID receives fresh ownership
+PASS  Owned validated completion is accepted
+PASS  Released completion cannot be revived
+Backlog schema accepted. Existing count test FAIL at base and final: 37 != 30.

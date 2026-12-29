@@ -1,0 +1,10 @@
+Host: x86_64
+qemu-arm version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  deb.debian.org_debian_dists_trixie_InRelease
+ V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)
+ V..... h264_qsv             H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (Intel Quick Sync Video acceleration) (codec h264)
+ V..... h264_v4l2m2m         V4L2 mem2mem H.264 encoder wrapper (codec h264)
+ V....D h264_vaapi           H.264/AVC (VAAPI) (codec h264)
+No V4L2 video device node visible in generic Linux runner
+No hardware encoding attempted

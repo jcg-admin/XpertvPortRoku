@@ -1,0 +1,15 @@
+Scope: one AArch64 GNU/Linux experimental static relink; OpenCL disabled in libx264
+binary=ffmpeg bytes=4596632 sha256=025c636bfbb2e676be54850105e87b78e1e92c58800ac68b7ad4456998e7c479
+  Class:                             ELF64
+  Machine:                           AArch64
+PT_INTERP=absent DT_NEEDED=absent
+ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers
+binary=ffprobe bytes=4473016 sha256=7ec3c4f161f053e8e697fc527656ed75fdcf43696a95afa640628a9ee6505f52
+  Class:                             ELF64
+  Machine:                           AArch64
+PT_INTERP=absent DT_NEEDED=absent
+ffprobe version 7.1.5 Copyright (c) 2007-2026 the FFmpeg developers
+LD	ffmpeg_g
+LD	ffprobe_g
+STRIP	ffmpeg
+STRIP	ffprobe

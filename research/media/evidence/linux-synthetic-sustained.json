@@ -1,0 +1,33 @@
+{
+  "scope": "generic_linux_software",
+  "architecture": "x86_64",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitle_rendering": "NOT_RUN",
+  "audio_sync": "NOT_RUN",
+  "physical_playback": "NOT_RUN",
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "profile": "Main",
+      "frames": 1800,
+      "media_seconds": 60,
+      "wall_seconds": 3.4698,
+      "speed_ratio": 17.292,
+      "conversion_cpu_seconds": 12.465,
+      "peak_rss_kib": 107336,
+      "ts_video_continuity": "PASS",
+      "ts_segments": 30,
+      "ts_missing_segment": "REJECTED",
+      "ts_path": "HEVC_TO_AVC_SEGMENT_MUX",
+      "av_decode": "PASS",
+      "decoded_video_pts": "PASS",
+      "output_video_geometry": "PASS",
+      "muxed_tracks": "PASS",
+      "decoded_audio_tones": "PASS",
+      "av_boundary_preservation": "PASS",
+      "av_boundary_tolerance_ms": 25
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "audio": "NOT_RUN",
+  "decoded_frames": 1800,
+  "emulated_processing_fps": 31.729,
+  "emulated_wall_seconds": 56.7309,
+  "emulator": "qemu-aarch64",
+  "ffmpeg": "ffmpeg version 7.1.5 Copyright (c) 2000-2026 the FFmpeg developers",
+  "hardware_encoder": "NOT_RUN",
+  "host_usage": {
+    "max_rss_kib": 49536,
+    "system_cpu_seconds": 0.37,
+    "user_cpu_seconds": 88.94
+  },
+  "input": "hevc",
+  "input_sha256": "93d45db6b4d1ae72c222d41f912a6c56a4c95211da9b84f7d6fcc74f95ff91ea",
+  "media_seconds": 60,
+  "output": "h264",
+  "output_decode": "PASS",
+  "output_sha256": "1ea9048627bccccc07000f66e9a34e50a4428672d449c012903db49cdf94ce7a",
+  "physical_arm": "NOT_RUN",
+  "physical_roku": "NOT_RUN",
+  "resolution": [
+    854,
+    480
+  ],
+  "scope": "generic_linux_user_emulation",
+  "source_fps": 30,
+  "subtitles": "NOT_RUN",
+  "target": "aarch64-linux-gnu"
+}
