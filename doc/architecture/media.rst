@@ -305,3 +305,13 @@ Una salida aprobada no acredita compatibilidad con el ABI de un
 producto, soporte del encoder por hardware, rendimiento ARM nativo,
 ni tiempo real en el dispositivo. Audio, subtítulos y sincronía
 audiovisual quedan separados de este control puramente visual.
+
+**Resultado del laboratorio genérico:** FFmpeg y FFprobe se enlazaron
+para las dos arquitecturas. Se inspeccionó cada ELF y se comprobó el
+arranque del ejecutable bajo su QEMU usuario. El fixture HEVC→AVC de
+2 s pasó con 60/60 cuadros a 160×90 en ambos invitados. Los tiempos de
+pared de una ejecución fueron 0.4017 s (ARM32) y 0.4140 s (AArch64);
+incluyen lanzamiento y emulación y no predicen tiempo real en un
+dispositivo. Son resultados distintos al control Linux x86_64 de
+720p, que no se repitió. Sin binarios redistribuidos, encoder de
+hardware, prueba física, audio, subtítulos o integración del canal.
