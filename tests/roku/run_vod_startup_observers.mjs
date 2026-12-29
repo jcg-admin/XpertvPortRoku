@@ -1,12 +1,14 @@
 /** Ejecuta el inicio VOD productivo con nodos Portal sintéticos. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, player, phase = "normal"] = process.argv.slice(2);
 assert.ok(brs && player && ["normal", "deadline-red", "deadline-green", "selection-red", "selection-green"].includes(phase), "Usage: run_vod_startup_observers.mjs BRS VIDEOPLAYER");
+const componentWatchdog = join(resolve(player), "../vod/VodPlaybackWatchdog.brs");
+const componentLayout = existsSync(componentWatchdog);
 const source = readFileSync(player, "utf8");
 const selection = phase.startsWith("selection-");
 const playerRoutines = ["OnVodContentSet", "DetachVodPortalTask", "FailVodPortalSelection"];
@@ -17,12 +19,12 @@ const routines = playerRoutines.map(name => {
     return routine[0];
 });
 if (selection && source.includes("Hardware_VariantSupported(")) {
-    const hardware = readFileSync(join(resolve(player), "../../source/HardwareCapabilities.brs"), "utf8");
+    const hardware = readFileSync(join(resolve(player), componentLayout ? "../../../source/HardwareCapabilities.brs" : "../../source/HardwareCapabilities.brs"), "utf8");
     const variantRule = hardware.match(/^function Hardware_VariantSupported\([^\r\n]*\)[\s\S]*?^end function\b/m);
     assert.ok(variantRule);
     routines.push(variantRule[0]);
 }
-const watchdog = readFileSync(join(resolve(player), "../VodPlaybackWatchdog.brs"), "utf8");
+const watchdog = readFileSync(componentLayout ? componentWatchdog : join(resolve(player), "../VodPlaybackWatchdog.brs"), "utf8");
 for (const name of ["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"]) {
     const routine = watchdog.match(new RegExp("^sub " + name + "\\([^\\n]+\\n[\\s\\S]*?^end sub", "m"));
     assert.ok(routine, name);

@@ -13,22 +13,23 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-uninstalled", "red-resume-bound", "red-renderer", "green", "trace-red", "trace-green", "legacy-red", "legacy-green"].includes(phase),
+assert.ok(source && brs && ["red", "red-uninstalled", "red-resume-bound", "red-renderer", "green", "trace-red", "trace-green", "legacy-red", "legacy-green", "aac-format-red", "aac-format-green"].includes(phase),
   "Usage: node run_playing_notice.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const projectionPath = join(source, "components/PlaybackStatusProjection.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
-const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const legacy = phase.startsWith("legacy-");
 const trace = phase.startsWith("trace-") || legacy;
-const profile = trace ? "green" : phase;
-const parts = [`function CheckLegacyVideoTrace() as Boolean\nreturn ${legacy}\nend function`, `function CheckObservedTrace() as Boolean\nreturn ${trace}\nend function`, routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
+const aac = phase.startsWith("aac-format-");
+const profile = trace || aac ? "green" : phase;
+const parts = [`function CheckAacFormatTrace() as Boolean\nreturn ${aac}\nend function`, `function CheckLegacyVideoTrace() as Boolean\nreturn ${legacy}\nend function`, `function CheckObservedTrace() as Boolean\nreturn ${trace}\nend function`, routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("PlayingNoticeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
@@ -58,6 +59,17 @@ try {
         {stage:"video", state:"playing", codec:"unknown", audio_codec:"unknown"}]);
       assert.doesNotMatch(section, /TRACE_PRIVATE/);
     }
+  }
+  if (aac) {
+    const section = result.stdout.split("FIXTURE_AAC_FORMAT_START")[1];
+    assert.ok(section);
+    const rows = section.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "))
+      .map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));
+    assert.deepEqual(rows, [
+      ...Array(3).fill({stage:"video", state:"playing", codec:"avc", audio_codec:phase === "aac-format-red" ? "unknown" : "aac"}),
+      {stage:"video", state:"playing", codec:"avc", audio_codec:"unknown"},
+    ]);
+    assert.doesNotMatch(section, /aac_not_a_roku_format/i);
   }
   if (legacy) {
     const section = result.stdout.split("FIXTURE_LEGACY_START")[1];

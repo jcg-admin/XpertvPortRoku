@@ -110,6 +110,7 @@ sub Main()
     CheckSeasonEpisodeFocus()
     if IncludeDuplicateSeasonDirectory() then CheckDuplicateSeasonDirectory()
     if IncludeEmptySeasonFocus() then CheckEmptySeasonFocus()
+    if IncludeMalformedSeason() then CheckMalformedSeasonCanRetry()
     print "FAILURES=";m.failures
 end sub
 
@@ -185,4 +186,30 @@ sub CheckEmptySeasonFocus()
     HandleVodDetailKey("down")
     HandleVodDetailKey("OK")
     check_value("Down and OK can enter the adjacent season without pressing Left first", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "episodes")
+end sub
+
+sub CheckMalformedSeasonCanRetry()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"series-malformed-case"}
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{seasonId:"season-malformed-case",loaded:false,episodes:[]},{seasonId:"season-restricted-case",loaded:false,episodes:[]}]
+    HandleVodDetailKey("OK")
+    first = m.detailTask
+    bad = [17,{contentId:{nested:"bad"}},{contentId:"ambiguous",restricted:{nested:"bad"}}]
+    OnVodDetailResp(Reply(first, {assetData:{contentId:"season-malformed-case",simpleProgramList:bad}}))
+    check_value("A nonempty malformed episode list stays retryable and keeps season focus", true, m.vodDetailSeasons[0].failed and not m.vodDetailSeasons[0].loaded and m.vodDetailSeasons[0].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
+    HandleVodDetailKey("OK")
+    retry = m.detailTask
+    check_value("OK starts a fresh task for the same selected season", true, retry <> invalid and not retry.IsSameNode(first) and m.requests.Peek() = "season-malformed-case")
+    if retry <> invalid
+        OnVodDetailResp(Reply(first, {assetData:{simpleProgramList:[{contentId:"retired"}]}}))
+        OnVodDetailResp(Reply(retry, {assetData:{simpleProgramList:[17,{contentId:"recovered"}]}}))
+    end if
+    check_value("Only the retry publishes its eligible chapter and enters episodes", true, m.vodDetailRegion = "episodes" and m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "recovered")
+    m.vodDetailRegion = "seasons"
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"blocked",isLock:true}]}}))
+    check_value("A correctly restricted episode stays hidden and does not force retry", true, m.vodDetailSeasons[1].loaded and not m.vodDetailSeasons[1].failed and m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
 end sub

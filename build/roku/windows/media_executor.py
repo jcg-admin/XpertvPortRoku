@@ -9,6 +9,7 @@ import platform
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "build/toolchain"))
@@ -148,6 +149,39 @@ def report_problem(name, raw):
     return None if report_valid(name, report) else "UNEXPECTED_REPORT"
 
 
+def prepare_source(args, git, record, output, env, target):
+    """Compone una sola entrada exacta para los dos consumidores de fuentes."""
+    if Path(git).name.lower() not in {"git", "git.exe"}:
+        raise ValueError("Use the local Git executable under its standard name")
+    proof = output / "source-proof.json"
+    command = [sys.executable, "-B", str(ROOT / "build/roku/prepare_sources.py"),
+               "--profile", "development", "--revision", args.expected_revision,
+               "--proof", str(proof), str(target)]
+    # El compositor invoca Git localmente; no restablecer el PATH global.
+    source_env = {**env, "PATH": str(Path(git).parent)}
+    stage = capture("source", command, output, ROOT, source_env, 180)
+    record["stages"]["source"] = stage
+    if stage["status"] != "PASS":
+        raise ValueError("Could not prepare the exact Roku source")
+    try:
+        report = json.loads(proof.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+        valid = (report["source_revision"] == args.expected_revision
+                 and report["source_profile"] == "development"
+                 and report["source_tree"] in {"composed-roku", "xupertv-roku"}
+                 and report["native"] == "NOT_RUN"
+                 and report["package_generated"] is False and report["network"] is False
+                 and isinstance(report["files"], dict) and "manifest" in report["files"]
+                 and report["files"]["manifest"] == digest((target / "manifest").read_bytes())
+                 and (report["source_tree"] != "composed-roku" or report.get("source_roots")
+                      == ["xupertv-app/src", "xupertv-lib/src"]))
+    except (KeyError, TypeError, ValueError, OSError):
+        valid = False
+    if not valid:
+        stage["status"] = "INVALID_REPORT"
+        raise ValueError("Unbound Roku source composition")
+    record["source_proof"] = {"file": proof.name, "sha256": digest(proof.read_bytes())}
+
+
 def execute(args, record, output):
     if sys.platform != "win32" or platform.machine().lower() not in {"amd64", "x86_64"}:
         raise ValueError("Windows x64 required")
@@ -179,28 +213,32 @@ def execute(args, record, output):
     record["media"] = verify_media_tools(local_input(args.media_manifest), args.approved_media_sha256, media)
     record["tool_entry_sha256"] = {name: digest(path.read_bytes()) for name, path in
                                   (("node", node), ("brs_entry", brs))}
-    commands = (
-        ("node_version", [str(node), "--version"], 15, b"v22.16.0"),
-        ("brs_version", [str(node), str(brs), "--version"], 15, b"0.45.0"),
-        ("compiler", [str(node), str(ROOT / "build/roku/compile_sources.mjs"), "--toolchain", str(bsc)], 270, None),
-        ("direct_media", [str(node), str(ROOT / "build/roku-only/hls/run_direct_media.mjs"), str(brs),
-                          str(media / "ffmpeg.exe"), str(media / "ffprobe.exe")], 450, None),
-    )
-    for name, command, seconds, expected in commands:
-        stage = capture(name, command, output, ROOT, env, seconds)
-        record["stages"][name] = stage
-        if stage["status"] != "PASS":
-            return 1
-        raw = (output / f"{name}.stdout").read_bytes()
-        if expected is not None and raw.rstrip(b"\r\n") != expected:
-            stage["status"] = "UNEXPECTED_VERSION"
-            return 1
-        if expected is None:
-            problem = report_problem(name, raw)
-            if problem is not None:
-                stage.update(status="INVALID_REPORT", report_problem=problem)
+    with tempfile.TemporaryDirectory(prefix="source-", dir=output) as temporary:
+        source = Path(temporary) / "tree"
+        prepare_source(args, git, record, output, env, source)
+        commands = (
+            ("node_version", [str(node), "--version"], 15, b"v22.16.0"),
+            ("brs_version", [str(node), str(brs), "--version"], 15, b"0.45.0"),
+            ("compiler", [str(node), str(ROOT / "build/roku/compile_sources.mjs"), "--toolchain", str(bsc), "--source", str(source)], 270, None),
+            ("direct_media", [str(node), str(ROOT / "build/roku-only/hls/run_direct_media.mjs"),
+                              "--source", str(source), str(brs),
+                              str(media / "ffmpeg.exe"), str(media / "ffprobe.exe")], 450, None),
+        )
+        for name, command, seconds, expected in commands:
+            stage = capture(name, command, output, ROOT, env, seconds)
+            record["stages"][name] = stage
+            if stage["status"] != "PASS":
                 return 1
-    return 0
+            raw = (output / f"{name}.stdout").read_bytes()
+            if expected is not None and raw.rstrip(b"\r\n") != expected:
+                stage["status"] = "UNEXPECTED_VERSION"
+                return 1
+            if expected is None:
+                problem = report_problem(name, raw)
+                if problem is not None:
+                    stage.update(status="INVALID_REPORT", report_problem=problem)
+                    return 1
+        return 0
 
 
 def main():

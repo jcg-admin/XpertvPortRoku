@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const [source, interpreter, phase, ffmpeg] = process.argv.slice(2);
 assert.ok(source && interpreter && ["red", "green", "media-green"].includes(phase));
 assert.equal(Boolean(ffmpeg), phase === "media-green");
-const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
+const original = readFileSync(join(source, "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
 assert.ok(routines.length >= 2);
 const fixtures = ["BinaryCodecEvidenceTests.brs", "transport_packets.brs", "check_value.brs"]

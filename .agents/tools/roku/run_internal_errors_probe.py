@@ -15,13 +15,13 @@ def main():
     cli.add_argument("brs", type=Path)
     cli.add_argument("--expected", choices=("red", "green"), required=True)
     args = cli.parse_args()
-    portal = "components/Tasks/PortalRequestTask.brs"
+    portal = "components/portal/PortalRequestTask.brs"
     portal_body = load(args.source, portal)
     entry = "PortalRequestTask" if b"sub PortalRequestTask()" in portal_body else "XuperTask"
     snippets = [
-        routines(load(args.source, "components/Tasks/BridgeTask.brs"), ["RunBridgeTask"]),
+        routines(load(args.source, "components/bridge/BridgeTask.brs"), ["RunBridgeTask"]),
         routines(portal_body, [entry]),
-        routines(load(args.source, "components/Tasks/ManifestProxy.brs"), ["RunProxy"]),
+        routines(load(args.source, "components/VideoPlayer/hls/ManifestProxy.brs"), ["RunProxy"]),
     ]
     fixture = (HERE / "internal_errors_fixture.brs").read_bytes()
     if entry == "PortalRequestTask":

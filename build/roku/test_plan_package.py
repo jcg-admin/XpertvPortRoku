@@ -48,11 +48,12 @@ class PlanPackageTest(unittest.TestCase):
         cygpath.write_bytes(b'#!/bin/sh\n[ "$1" = -au ] && [ "$2" = -- ] || exit 3\n'
                             b'printf "%s\\n" "$WORK"\n')
         cygpath.chmod(0o755)
-        result = self.invoke("plan", self.revision,
+        revision = self.contract()["revision"]
+        result = self.invoke("plan", revision,
                              TMPDIR=r"D:\native temp", WORK=str(self.work),
                              PATH=str(tools) + os.pathsep + os.environ["PATH"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout)["source_revision"], self.revision)
+        self.assertEqual(json.loads(result.stdout)["source_revision"], revision)
         self.assertEqual(list(self.work.iterdir()), [tools])
 
     def test_plan_shell_wrapper_keeps_lf_on_crlf_checkouts(self):
@@ -63,24 +64,40 @@ class PlanPackageTest(unittest.TestCase):
         self.assertEqual(attrs.strip(), "build/roku/plan_package.sh: eol: lf")
 
     def test_plan_stages_and_cleans_only_temporary_sources(self):
-        first = self.invoke("plan", self.revision)
-        second = self.invoke("plan", self.revision)
+        revision = self.contract()["revision"]
+        first = self.invoke("plan", revision)
+        second = self.invoke("plan", revision)
         self.assertEqual(first.returncode, 0, first.stderr)
         self.assertEqual(second.returncode, 0, second.stderr)
         self.assertEqual(first.stdout, second.stdout)
         receipt = json.loads(first.stdout)
-        self.assertEqual(receipt["source_revision"], self.revision)
+        self.assertEqual(receipt["source_revision"], revision)
         self.assertIn("NOTICE.txt", receipt["files"])
         self.assertFalse(receipt["package_generated"])
         self.assertEqual(receipt["native"], "NOT_RUN")
         self.assertEqual(list(self.work.iterdir()), [])
 
+    def test_plan_rejects_canonical_bootstrap_without_leaving_output(self):
+        entry = subprocess.check_output(
+            ["git", "-C", str(ROOT), "show", f"{self.revision}:xupertv-app/src/source/Main.brs"],
+            timeout=15,
+        )
+        self.assertIn(b'screen.CreateScene("BootstrapScene")', entry)
+        result = self.invoke("plan", self.revision)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Embedded BootstrapScene entry cannot be staged by the flat owned profile",
+                      result.stderr)
+        self.assertEqual(list(self.work.iterdir()), [])
+
     def test_open_and_recovery_share_transport_locator(self):
-        player = (ROOT / "xupertv-roku/components/VideoPlayer.brs").read_text(encoding="utf-8")
-        transport = (ROOT / "xupertv-roku/components/LiveManifestTransport.brs").read_text(
+        owned_lib = ROOT / "xupertv-lib/src"
+        root = owned_lib if owned_lib.is_dir() else ROOT / "xupertv-roku"
+        player = (root / "components/VideoPlayer/VideoPlayer.brs").read_text(encoding="utf-8")
+        transport = (root / "components/VideoPlayer/hls/LiveManifestTransport.brs").read_text(
             encoding="utf-8")
-        wiring = (ROOT / "xupertv-roku/components/VideoPlayer.xml").read_text(encoding="utf-8")
-        self.assertIn('uri="pkg:/components/LiveManifestTransport.brs"', wiring)
+        wiring = (root / "components/VideoPlayer/VideoPlayer.xml").read_text(encoding="utf-8")
+        self.assertIn('uri="pkg:/components/VideoPlayer/hls/LiveManifestTransport.brs"', wiring)
         self.assertEqual(player.count("= LiveProxyPlaybackUrl()"), 2)
         self.assertIn("PlayUrl(LiveProxyPlaybackUrl(), m.streamHeaders)", transport)
         self.assertEqual(transport.count("function LiveProxyPlaybackUrl()"), 1)

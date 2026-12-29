@@ -1,16 +1,22 @@
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green"].includes(phase));
+assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green", "search-series-kind"].includes(phase));
 const app = readFileSync(source, "utf8");
+function metadataSource(name) {
+  const matches = ["../source", "../../source"].map(path => join(dirname(source), path, name)).filter(existsSync);
+  assert.equal(matches.length, 1, name);
+  return readFileSync(matches[0], "utf8");
+}
 const historyEpisode = phase === "history-episode-green";
 const episodeAdmission = phase === "episode-admission-green";
 const observerCase = ["observer-red", "observer-green"].includes(phase);
-const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission || observerCase;
+const searchSeries = phase === "search-series-kind";
+const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission || observerCase || searchSeries;
 const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayableEpisodeId"] : [];
 const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
 const trace = app.includes("sub LogVodDetailTrace(") ? ["LogVodDetailTrace"] : [];
@@ -20,15 +26,15 @@ const code = [...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["
   return match[0];
 });
 if (app.includes("AdmitVodEpisodes(")) {
-  code.push(readFileSync(join(dirname(source), "../source/VodSeasonPresentation.brs"), "utf8"));
-  for (const name of ["IsAvailableVodSeasonRow", "IsLocked"]) {
+  code.push(metadataSource("VodSeasonPresentation.brs"));
+  for (const name of ["IsAvailableVodSeasonRow", "IsLocked", ...(app.includes("function HasVodSeasonRestrictionShape(") ? ["HasVodSeasonRestrictionShape"] : [])]) {
     const match = app.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match, name);
     code.push(match[0]);
   }
 }
 if (trace.length > 0) {
-  const metadata = readFileSync(join(dirname(source), "../source/VodMetadataPresentation.brs"), "utf8");
+  const metadata = metadataSource("VodMetadataPresentation.brs");
   for (const name of ["ChooseVodSynopsis", "VodSynopsisText"]) {
     const match = metadata.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match, name);
@@ -43,6 +49,7 @@ try {
   writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function\nfunction IncludeObserverCase() as Boolean\nreturn ${observerCase}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
     (name) => {
       let fixture = readFileSync(new URL(name, base), "utf8");
+      if (!searchSeries) fixture = fixture.replace("    CheckSearchSeriesDetailKind()\n", "");
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
       if (!episodeAdmission) fixture = fixture.replace("    CheckEpisodeAdmission()\n", "");
       return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
@@ -59,7 +66,7 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : observerCase ? 32 : historyEpisode || episodeAdmission ? 16 : 14);
+    assert.equal(observed.length, phase === "red" ? 8 : observerCase ? 32 : searchSeries ? 18 : historyEpisode || episodeAdmission ? 16 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
     assert.equal(fails, phase === "red" ? 6 : phase === "observer-red" ? 18 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);

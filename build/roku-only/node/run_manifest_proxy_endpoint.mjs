@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Prueba los consumidores productivos sin abrir sockets. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,14 +8,14 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8");
-const app = "xupertv-roku/";
+const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
+const app = "roku:/";
 const theme = "source/VisualTheme.brs";
 const owner = phase === "before" ? theme : "source/ManifestProxyEndpoint.brs";
 const port = read(app + owner).match(/^function PROXY_PORT\(\).*?end function$/im)?.[0];
 assert.ok(port);
-const manifest = "components/Tasks/ManifestProxy";
-const player = "components/VideoPlayer";
+const manifest = "components/VideoPlayer/hls/ManifestProxy";
+const player = "components/VideoPlayer/VideoPlayer";
 for (const consumer of [manifest, player]) {
   assert.ok(read(app + consumer + ".xml").includes('uri="pkg:/' + owner + '"'), consumer);
 }
@@ -28,7 +29,7 @@ function routine(component, name) {
   assert.ok(found, name);
   return found[0];
 }
-const transport = phase === "before" ? player : "components/LiveManifestTransport";
+const transport = phase === "before" ? player : "components/VideoPlayer/hls/LiveManifestTransport";
 let server = routine(manifest, "RunProxy");
 for (const [name, dummy] of [
   ["roStreamSocket", "FixtureSocket()"],

@@ -494,6 +494,13 @@
       "basis": "BLD07 requiere identidad externa de política y revisión de almacenamiento comprobada. HEAD no autoautoriza ni equivale a X02."
     },
     {
+      "unit": "XPR-KU-00178",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "disposition": "retained_historical",
+      "basis": "Las líneas 1–33 conservan la preimagen. El recibo A05-remaining-distributions.json confirma 250 de 287 distribuciones históricas, con 37 pendientes; Node anfitrión no forma parte de ese total. Recepción no equivale a disponibilidad, licencia, instalación, uso, activación o cualificación actuales."
+    },
+    {
       "unit": "XPR-KU-00192",
       "path": "doc/knowledge-base/foundations/evidence-and-identity.rst",
       "indexed_sha256": "ef270681b1a49971302bd36d0c78eb32e11b62e596300868e24c479e5d65a6c1",
@@ -1549,6 +1556,48 @@
       "indexed_sha256": "3d7cd47c3401166a65475302cbea93758ff6d6ff982fa6d03a53be7f7ead5734",
       "disposition": "known_test_boundary",
       "basis": "R01-04 conserva cinco de seis proyecciones iguales y 24 pares: testigo hipotético discrimina; SEM-01/02 no lo acredita en respuesta nativa ni impone 25 s."
+    },
+    {
+      "unit": "XPR-KU-00413",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "3057a1f129268aad11d69eebe6b23d09fdbe29f0a05e30768ed209c02b0f68ae",
+      "disposition": "retained_historical",
+      "basis": "El registro candidato de Q01-03 distingue CLI, API directa y check-only. Los controles sintéticos de staging, limpieza y rechazo no prueban procedencia independiente del dict de la API directa ni confieren autorización; no se adjudica admisión BLD07."
+    },
+    {
+      "unit": "XPR-KU-00433",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "b39a5a75e0f8c62d2fb36353718604bdaab180dd12fe6f2d6d55ffe7e99e4d9c",
+      "disposition": "retained_historical",
+      "basis": "El registro candidato de Q01-04 conserva tres fallas RED y cinco pruebas GREEN del modelo puro. La verificación del digest esperado en CLI no confiere autoridad y no acredita la procedencia independiente del dict que recibe la API directa; BLD07 y CST01–CST07 siguen fuera de esta revisión."
+    },
+    {
+      "unit": "XPR-KU-00368",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "5a4a3df0fea97e141cf3f44cf2a44a0fd9998053ba48bcc9c9baf9422ad5cd16",
+      "disposition": "retained_historical",
+      "basis": "La recepción D03-F01 conserva una discrepancia estática del corte privado de Desktop: detectar AMF no acreditaba usar h264_amf; la rama efectiva observada por inspección caía en libx264. No se atribuye al baseline común ni acredita ejecución nativa o corrección TO-BE."
+    },
+    {
+      "unit": "XPR-KU-00387",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "52987f59e0e66695f64eb239c4fab8f3c5bac522d269f1de5ba9ddf5c89501f3",
+      "disposition": "retained_historical",
+      "basis": "El inventario candidato Q01-01 identifica 287 originales únicos en ocho lotes y vincula las 35 ruedas al lock. Los 250 recibidos describen el estado histórico y no se cuentan de nuevo ni prueban licencias, disponibilidad actual, admisión o cualificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00378",
+      "path": "doc/engineering/managed-build-admission.rst",
+      "indexed_sha256": "5ce95e10926914aa2ec2b4585cc84de4dfe493924ad5b45a220d14c93be86d92",
+      "disposition": "retained_historical",
+      "basis": "La nota candidata Q02-02 conserva la separación entre disponer de insumos con identidad y autorizar una ejecución. El expediente histórico registra la construcción no ejecutada y no emitió ZIP ni PE; no se acredita admisión, disponibilidad vigente ni cualificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00380",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "3174e60bab6a1b962f2d823b409dd9f04ee962cb1b30bb0b4611b11c1380e88d",
+      "disposition": "retained_historical",
+      "basis": "La nota candidata Q01-02 distingue verificar una copia y seleccionar un lote de conferir autoridad. La verificación posterior a sonda es parcial; el expediente no acredita atomicidad general, rollback ni procedencia independiente para la API directa. No se adjudica aceptación técnica ni cualificación nativa."
     }
   ],
   "bounded_replay": {

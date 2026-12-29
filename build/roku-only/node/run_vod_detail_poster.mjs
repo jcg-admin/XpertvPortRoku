@@ -7,8 +7,8 @@ import { join, resolve } from "node:path";
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: run_vod_detail_poster.mjs <source> <brs>");
 const read = path => readFileSync(join(source, path), "utf8");
-const artwork = read("components/CatalogPosterArtwork.brs");
-const home = read("components/HomeScreen.brs");
+const artwork = read("components/HomeScreen/CatalogPosterArtwork.brs");
+const home = read("components/HomeScreen/HomeScreen.brs");
 const helper = "sub SetupVodDetailPoster(";
 const usesDetailHelper = artwork.includes(helper);
 for (const name of ["RenderVodPlayableDetail", "RenderVodSeriesDetail"]) {

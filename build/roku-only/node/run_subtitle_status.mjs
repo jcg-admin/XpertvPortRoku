@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const script = readFileSync(join(source, "components/Tasks/SubtitleTask.brs"), "utf8");
+const script = readFileSync(join(source, "components/VideoPlayer/subtitles/SubtitleTask.brs"), "utf8");
 const fetch = script.match(/^sub RunSrt\(\)[\s\S]*?^end sub$/m)[0]
     .replaceAll("CreateObject(", "NewFixtureObject(")
     .replace("DeleteFile(", "RemoveFixtureFile(");

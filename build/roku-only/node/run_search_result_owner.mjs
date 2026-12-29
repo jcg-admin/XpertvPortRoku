@@ -3,11 +3,18 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {dirname, join, resolve} from "node:path";
+import {basename, dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
 assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth"].includes(phase));
 const observerCase = ["observer-red", "observer-green"].includes(phase);
+const componentDirectory = dirname(resolve(path));
+// Usa la misma raíz pkg que el HomeScreen explícito, incluso en un árbol combinado.
+const componentsDirectory = basename(componentDirectory) === "HomeScreen"
+  ? dirname(componentDirectory)
+  : componentDirectory;
+assert.equal(basename(componentsDirectory), "components", "Expected a Roku HomeScreen source path");
+const sharedSourceDirectory = join(dirname(componentsDirectory), "source");
 let source = readFileSync(path, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(source) && phase !== "red") {
   source += "\n" + readFileSync(join(dirname(path), "SearchCatalog.brs"), "utf8");
@@ -27,13 +34,13 @@ for (const name of ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPag
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "m"));
   if (implementation) nodes.push(implementation);
 }
-const utilities = readFileSync(join(dirname(path), "../source/ChannelUtilities.brs"), "utf8");
+const utilities = readFileSync(join(sharedSourceDirectory, "ChannelUtilities.brs"), "utf8");
 const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end function/gm);
 assert.equal(stringify?.length, 1);
 const lab = mkdtempSync(join(tmpdir(), "xpr-search-result-"));
 try {
   const support = nodes.some((node) => node[0].includes("MergeVodPageRows(")) ?
-    [readFileSync(join(dirname(path), "../source/VodCatalogPageData.brs"), "utf8")] : [];
+    [readFileSync(join(sharedSourceDirectory, "VodCatalogPageData.brs"), "utf8")] : [];
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");

@@ -7,7 +7,7 @@ import {join, resolve} from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
-const component = readFileSync(join(source, "components/VodVariantRecovery.brs"), "utf8");
+const component = readFileSync(join(source, "components/VideoPlayer/vod/VodVariantRecovery.brs"), "utf8");
 const callback = component.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
 assert.ok(callback);
 const retire = component.match(/^sub RetireVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);

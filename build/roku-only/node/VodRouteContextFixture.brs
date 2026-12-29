@@ -194,4 +194,22 @@ sub CheckObservedManifestRetry(owner as Object)
     m.vodProbeAttempt = m.vodProbeAttempt + 1
     PlayVodUrlAt(0)
     check_value("Selection replacement cannot reuse an earlier probe format", manifestRoute + ":first:ts", m.launches.Peek())
+    if not CheckRouteEvidenceIdentity() then return
+    m.vodProbeAttempt = m.vodObservedRouteFormat.attempt
+    m.vodGen = m.vodGen + 1
+    PlayVodUrlAt(0)
+    check_value("A new generation cannot reuse observed format", manifestRoute + ":first:ts", m.launches.Peek())
+    m.vodGen = m.vodObservedRouteFormat.generation
+    m.vodVariants.Push({format:"ts"})
+    m.vodVariantIdx = 1
+    PlayVodUrlAt(0)
+    check_value("Another variant cannot reuse observed format", manifestRoute + ":first:ts", m.launches.Peek())
+    m.vodVariantIdx = 0
+    m.vodUrls[0] = "https://synthetic.invalid/other"
+    PlayVodUrlAt(0)
+    check_value("Another URL cannot reuse observed format", m.vodUrls[0] + ":first:ts", m.launches.Peek())
+    m.vodUrls[0] = "https://synthetic.invalid/explicit.mp4"
+    m.vodObservedRouteFormat.url = m.vodUrls[0]
+    PlayVodUrlAt(0)
+    check_value("An explicit format outranks an observed route format", m.vodUrls[0] + ":first:mp4", m.launches.Peek())
 end sub

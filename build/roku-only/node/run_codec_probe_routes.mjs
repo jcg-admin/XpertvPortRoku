@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
-const text = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
+const text = readFileSync(join(source, "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
 const probe = text.match(/^function ProbeVariantBytes\([^\n]*\)[\s\S]*?^end function/m)?.[0];
 assert.ok(probe);
 const read = (name) => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");

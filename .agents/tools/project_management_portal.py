@@ -179,7 +179,7 @@ def record_stale_guard(root, sheets, summary, receipt, revision):
     if len(original) != source["bytes"] or audit.digest(original) != source["sha256"]:
         raise ValueError("Stale-session historical source differs")
     checked(root, record["runner"], HISTORIC_RUNNERS)
-    checked(root, record["fixture"])
+    checked(root, record["fixture"], HISTORIC_RUNNERS)
     log = record["log"]
     lines = checked(root, log).decode().splitlines()
     rows = [json.loads(line[5:]) for line in lines if line.startswith("PASS ")]

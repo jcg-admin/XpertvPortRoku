@@ -167,11 +167,14 @@ function IsLiveSection(section as String) as Boolean
 end function
 sub SetSection(index as Integer)
 end sub
+function FixtureSettingsHasField(field as String) as Boolean
+    return field = "showSettings"
+end function
 sub OpenSettingsFromCatalog()
     m.NAV.Push({id:"settings"})
     m.region = "nav"
     m.navCursor = 1
-    m.top = {scene:{showSettings:false}, GetScene:GetFixtureScene}
+    m.top = {scene:{showSettings:false, HasField:FixtureSettingsHasField}, GetScene:GetFixtureScene}
     EnterContent()
 end sub
 sub CheckSettingsPagination()

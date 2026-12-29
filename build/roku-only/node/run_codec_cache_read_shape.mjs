@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la carga real con semilla y registro sintéticos. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -7,8 +8,8 @@ import { join, resolve } from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const source = read("xupertv-roku/source/HardwareCapabilities.brs");
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const source = read("roku:/source/HardwareCapabilities.brs");
 const blocks = ["CodecCache_Load", "CodecCache_CodeToLabel", "Hardware_CodecLabel"].map((name) => {
   const found = source.match(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function", "m"))?.[0];
   assert.ok(found, name);

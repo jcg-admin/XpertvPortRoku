@@ -7,7 +7,7 @@ import {join, resolve} from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-duplicate", "green-source-switch", "green", "pair-red", "pair-green", "ready-error-red", "ready-error-green"].includes(phase));
-const transport = readFileSync(join(source, "components/LiveManifestTransport.brs"), "utf8");
+const transport = readFileSync(join(source, "components/VideoPlayer/hls/LiveManifestTransport.brs"), "utf8");
 const tests = new URL("../../../tests/roku/", import.meta.url);
 const temp = mkdtempSync(join(tmpdir(), "xpr-manifest-proxy-retirement-"));
 try {

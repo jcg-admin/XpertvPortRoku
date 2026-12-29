@@ -14,8 +14,8 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_vod_progress_projection.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
-const progress = read("components/VodProgressPresentation.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const progress = read("components/VideoPlayer/vod/VodProgressPresentation.brs");
 const parts = [
   ...["UpdateVodProgress", "SyncVodDurationFromVideo"].map((name) => routine(progress, name)),
   routine(player, "FmtTime"),

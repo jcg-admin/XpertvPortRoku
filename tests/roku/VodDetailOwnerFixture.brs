@@ -26,6 +26,7 @@ function Api_ParseOp(data as Dynamic) as Dynamic
 end function
 function Api_OpTask(op as String, args as Object) as Object
     m.retries += 1
+    m.lastRequestArgs = args
     m.startedTask = FixtureTask("retry")
     m.startedTask.control = "INIT"
     m.startedTask.deniedField = m.deniedField
@@ -87,6 +88,7 @@ sub Main()
     check_value("Current error preserves the existing retry", 1, m.retries)
     CheckSeriesResponseShape()
     if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
+    CheckSearchSeriesDetailKind()
     CheckHistoryEpisodeContext()
     CheckEpisodeAdmission()
     if IncludeObserverCase() then CheckObserverFailureSettlesDetail()
@@ -179,4 +181,16 @@ sub CheckObserverFailureSettlesDetail()
             check_value(entry + " detaches callbacks after " + deniedField + " registration fails", true, removed <> invalid and removed.Count() = 2)
         end for
     end for
+end sub
+
+sub CheckSearchSeriesDetailKind()
+    m.deniedField = "" : m.retries = 0
+    OpenVodDetail({contentId:"same-id", title:"Series result", _searchResultKind:"seriesList"})
+    check_value("Search series group without program type requests a series detail", true, m.vodDetailMode = "series" and m.vodDetailRegion = "seasons" and m.lastRequestArgs.itemType = "0" and m.lastRequestArgs.contentId = "same-id")
+    OpenVodDetail({contentId:"same-id", title:"Movie result", _searchResultKind:"resourceList"})
+    check_value("Homonymous resource result retains the movie route", true, m.vodDetailMode = "movie" and m.lastRequestArgs.itemType = "1")
+    OpenVodDetail({contentId:"explicit-series", programType:"teleplay"})
+    check_value("Explicit series program type is unchanged", true, m.vodDetailMode = "series" and m.lastRequestArgs.itemType = "0")
+    OpenVodDetail({contentId:"explicit-movie", programType:"movie", _searchResultKind:"seriesList"})
+    check_value("Search fallback never overrides an explicit program type", true, m.vodDetailMode = "movie" and m.lastRequestArgs.itemType = "1")
 end sub

@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const transport = read("components/LiveManifestTransport.brs");
+const transport = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
 const parts = [routine(transport, "OnProxyReady"),
   ...(transport.includes("function LiveProxyPlaybackUrl(") ? [routine(transport, "LiveProxyPlaybackUrl")] : []), routine(transport, "OnProxyError"), routine(transport, "RetireProxyForVod"),
   readFileSync(new URL("ActiveProxyHandoffFixture.brs", import.meta.url), "utf8"),

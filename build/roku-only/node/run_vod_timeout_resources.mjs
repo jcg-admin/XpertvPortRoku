@@ -13,7 +13,7 @@ const terminalLock = phase.startsWith("terminal-lock");
 const zeroStartup = phase.startsWith("zero-");
 const watchRecovery = phase.startsWith("recovery-");
 const terminal = watchRecovery || zeroStartup || phase.startsWith("terminal") || finished;
-const player = read("VideoPlayer.brs");
+const player = read("VideoPlayer/VideoPlayer.brs");
 const callback = player.match(/^sub OnVideoState\([^\n]*\n[\s\S]*?^end sub\r?$/m)?.[0];
 if (terminal) assert.ok(callback);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-timeout-resources-"));

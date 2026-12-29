@@ -14,13 +14,13 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green", "phases-red", "phases-green", "menu-red", "menu-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/PlaybackStatusProjection.brs");
-const layout = read("components/VideoViewportLayout.brs");
+const player = read("components/VideoPlayer/PlaybackStatusProjection.brs");
+const layout = read("components/VideoPlayer/VideoViewportLayout.brs");
 const bounds = phase.startsWith("bounds-");
-const spinnerNode = read("components/VideoPlayer.xml").match(/<LoadingIndicator id="spinner"[^>]*>/)?.[0];
+const spinnerNode = read("components/VideoPlayer/VideoPlayer.xml").match(/<LoadingIndicator id="spinner"[^>]*>/)?.[0];
 const clip = spinnerNode?.match(/clippingRect="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const initialSpinner = spinnerNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
-const overlayNode = read("components/VideoPlayer.xml").match(/<PlaybackStatusOverlay id="playbackStatus"[^>]*>/)?.[0];
+const overlayNode = read("components/VideoPlayer/VideoPlayer.xml").match(/<PlaybackStatusOverlay id="playbackStatus"[^>]*>/)?.[0];
 const initialBand = overlayNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const band = read("components/PlaybackStatusOverlay.xml").match(/<Rectangle width="(\d+)" height="(\d+)"/);
 assert.ok(band);
@@ -29,7 +29,7 @@ const overlay = read("components/PlaybackStatusOverlay.xml");
 const hasHintAlias = /<field id="hint"[^>]*alias="hintLabel.text"/.test(overlay) && /<Label id="hintLabel"/.test(overlay);
 const fixture = readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8");
 const menu = phase.startsWith("menu-");
-const playerMenu = phases || menu ? read("components/VideoPlayer.brs") : "";
+const playerMenu = phases || menu ? read("components/VideoPlayer/VideoPlayer.brs") : "";
 const parts = [
   ...(phases || menu ? [routine(playerMenu, "OpenPlayerMenu"), routine(playerMenu, "ClosePlayerMenu"),
     "sub RenderPlayerMenu()\nend sub", "sub RetireOsdTimer()\nend sub",

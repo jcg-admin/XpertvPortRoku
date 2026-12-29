@@ -46,7 +46,7 @@ if ! exact_commit "$base" || [ "$base" = "$head" ] ||
     printf '%s\n' 'Expected an exact Git integration base ancestral to HEAD' >&2
     exit 2
 fi
-if ! checkout_status=$(git status --porcelain); then
+if ! checkout_status=$(git status --porcelain=v1 --untracked-files=all); then
     printf '%s\n' 'Cannot verify checkout cleanliness' >&2
     exit 2
 fi
@@ -62,7 +62,7 @@ git fsck --strict --no-dangling
 "$python" -B .agents/tools/git_gate.py "$base..$head"
 "$python" -B -m unittest discover -s .agents/tools/tests -p "test_git*.py"
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles.py
-"$python" -B .agents/tools/verify.py --check structure
+"$python" -B .agents/tools/verify.py --check structure --check resources
 "$python" -B -m unittest discover -s tests/ci
 "$python" -B -m unittest discover -s tests/toolchain -p test_environment_profiles.py
 "$python" -B -m unittest discover -s tests/toolchain -p test_windows_node_restore.py

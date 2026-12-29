@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-zero-bound", "green", "source-red", "source"].includes(phase));
-const progress = readFileSync(join(source, "components/VodProgressPresentation.brs"), "utf8");
-const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+const progress = readFileSync(join(source, "components/VideoPlayer/vod/VodProgressPresentation.brs"), "utf8");
+const transport = readFileSync(join(source, "components/VideoPlayer/PlaybackTransportControls.brs"), "utf8");
 const routines = ["SeekBy", "SyncVodDurationFromVideo"].map((name) => {
   const found = [...(name === "SeekBy" ? transport : progress).matchAll(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "gm"))];
   assert.equal(found.length, 1, name);

@@ -13,21 +13,21 @@ function routine(data, symbol) {
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green", "cycle-owner-red", "cycle-owner-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
-const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
+const subtitles = readFileSync(join(source, "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "utf8");
 const cycle = phase.startsWith("cycle-");
 const nativeReset = phase.startsWith("native-reset-");
 const cycleOwner = phase.startsWith("cycle-owner-");
-const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+const transport = readFileSync(join(source, "components/VideoPlayer/PlaybackTransportControls.brs"), "utf8");
 const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
 const parts = [
   `function CheckCycleOwner() as Boolean\nreturn ${cycleOwner}\nend function`,
   ...(cycleOwner ? [routine(transport, "OnTransport"), ...guard] : []),
   `function CheckNativeCaptionReset() as Boolean\nreturn ${nativeReset}\nend function`,
-  ...(nativeReset || cycle ? [routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice")] : []),
+  ...(nativeReset || cycle ? [routine(readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice")] : []),
   ...(nativeReset ? [
     'function SafeStr(value as Dynamic) as String\nif value = invalid then return ""\nreturn value.ToStr()\nend function'] : []),
   ...(cycle ? [routine(subtitles, "CycleSub"),
-    routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "CaptionFieldText"),
+    routine(readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8"), "CaptionFieldText"),
     'function LangName(lang as String) as String\nreturn lang\nend function',
     'function SafeStr(value as Dynamic) as String\nreturn CaptionFieldText(value)\nend function'] : []),
   `function CheckSubtitleCycle() as Boolean\nreturn ${cycle}\nend function`,

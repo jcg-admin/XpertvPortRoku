@@ -25,6 +25,9 @@ class DeadlineSourceLayoutTests(unittest.TestCase):
 set -eu
 if test "$1" = Fixture.dll; then
 cat <<'END'
+Ready read just before the local deadline can publish
+Ready read crossing the local deadline cannot publish
+cancel-probe 0 0 0 0 False
 fail 0 6 502 0 False
 fast 0 1 200 0 False
 late 15600 2 502 1 False
@@ -40,7 +43,7 @@ fi
         self.sdk.write_text(runner)
         self.sdk.chmod(0o755)
         for path in (".agents/tools/deadline.py", ".agents/tools/project_management_source_paths.py",
-                     ".agents/tools/desktop_source_layout.py", "xupertv-roku/components/Tasks/BridgeTask.brs"):
+                     ".agents/tools/desktop_source_layout.py", "xupertv-roku/components/bridge/BridgeTask.brs"):
             self.copy(path, path)
 
     def copy(self, path, target):

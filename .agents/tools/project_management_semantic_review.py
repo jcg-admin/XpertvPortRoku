@@ -15,6 +15,36 @@ PENDING = {
 }
 
 
+def review_queue(knowledge):
+    """Deriva prioridades y responsables sin adjudicar la evidencia."""
+    by_unit = audit.index_unique(
+        [{"unit": row[0], "row": row} for row in knowledge], "unit")
+    queue = []
+    for key, unit in by_unit.items():
+        row = unit["row"]
+        source, family, status = row[2], row[10], row[11]
+        if status not in PENDING:
+            continue
+        if family in {"engineering_control", "technical_dependency", "observed_constraints"}:
+            priority, owner, reviewer = "P0", "Business Analyst", "Coordination"
+        elif source.startswith(("doc/requirements/", "doc/business/", "doc/analysis/",
+                                "doc/architecture/")):
+            priority, owner, reviewer = "P1", "Business Analyst", "Documentation"
+        else:
+            priority, owner, reviewer = "P2", "Documentation", "Quality"
+        queue.append({
+            "unit": key, "source": source, "indexed_revision": row[4],
+            "indexed_sha256": row[5], "indexed_span": row[6:8],
+            "status": status, "priority": priority, "owner": owner, "reviewer": reviewer,
+            "acceptance_criterion": (
+                "reconcile_preimage_and_record_review"
+                if status == "pending_revision_reconciliation" else "record_review"
+            ),
+        })
+    return sorted(queue, key=lambda entry: (
+        entry["priority"], entry["status"] != "pending_revision_reconciliation", entry["unit"]))
+
+
 def documentary_dispositions(root, knowledge, units):
     """Aplica cada decisión únicamente a la identidad y preimagen revisadas."""
     control = audit.read(root, REVIEW)

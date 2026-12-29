@@ -772,11 +772,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--summary", type=Path)
+    parser.add_argument("--review-queue", type=Path)
     args = parser.parse_args()
     model = build(ROOT)
     args.output.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n")
     if args.summary:
         args.summary.write_text(json.dumps(model["summary"], ensure_ascii=False, indent=2) + "\n")
+    if args.review_queue:
+        from project_management_semantic_review import review_queue
+
+        units = review_queue(model["sheets"]["Knowledge Unit Audit"]["rows"])
+        queue = {"revision": git(ROOT, "rev-parse", "HEAD").decode("ascii").strip(), "units": units}
+        args.review_queue.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":

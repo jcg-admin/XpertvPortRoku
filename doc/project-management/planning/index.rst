@@ -67,6 +67,63 @@ copia de PMBOK 8. No se verificó esa edición completa en este alcance;
 las reglas anteriores describen cómo aplicar la práctica en XPR,
 no una transcripción ni una afirmación sobre esas páginas.
 
+Uso del PMBOK 8 en la inspección de XPR
+---------------------------------------
+
+La revisión temática cotejó el índice general y el texto extraído del
+PDF de 386 páginas. Los localizadores siguientes son páginas físicas
+del PDF, no la numeración impresa de cada parte. Esta síntesis no
+reproduce texto, tablas, figuras ni el archivo fuente; no sustituye
+la lectura detallada de cada proceso. Las correspondencias son una
+adaptación a XPR, no una autorización nueva.
+
+* Estándar, secciones 1–4 (pp. 23–92): los fundamentos, entrega de
+  valor, principios y ciclo de vida se aplican al distinguir el valor
+  del incremento de la cantidad de tareas, responsabilizar a dueños
+  verificables y elegir la cadencia según el tipo de evidencia.
+  Las pp. 44 y 81 ayudan a distinguir funciones de coordinación y el
+  enfoque adaptativo; no asignan roles de XPR ni mandan una cadencia fija.
+* Guía, secciones 1 y 2 (pp. 101–199): relacionar los siete dominios
+  con decisiones concretas. Gobernanza (p. 107): conservar compuertas
+  y autoridades. Alcance (p. 132, en particular pp. 135–137): desglosar
+  un resultado en PBI, criterio y tarea sin cambiar el universo
+  histórico. Calendario (p. 144): ordenar por dependencia y valor.
+  Finanzas (p. 155): identificar tiempo y capacidad consumidos,
+  sin inferir presupuesto aprobado. Interesados (p. 164): distinguir
+  quién aporta evidencia de quién acepta. Recursos (p. 176): controlar
+  trabajo simultáneo con disponibilidad real. Riesgo (p. 189):
+  registrar exposición, responsable y condición de escalamiento.
+* Guía, secciones 3–5 (pp. 200–312): ajustar el proceso al contexto,
+  identificar qué entra a cada decisión y verificar qué sale; usar
+  medidas, revisión y representación que respondan a una pregunta
+  concreta. No adoptar todas las herramientas ni crear otro tablero.
+* Apéndices (pp. 313–355): los apartados de colaboradores y evolución
+  contextualizan la fuente; PMO, inteligencia artificial y adquisiciones
+  orientan la coordinación, revisión humana y custodia de dependencias.
+  No prueban que XPR tenga PMO, autorización de agentes o una compra
+  aprobada. Referencias, glosario e índice (desde p. 356) se usan para
+  localizar términos, no como criterios de aceptación.
+
+Inspección activada por eventos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Al cambiar una revisión, dependencia, pronóstico de capacidad,
+resultado de control o disposición de Dirección, Project Manager
+Agile reevalúa la fila afectada del Sprint Backlog y su vínculo RTM
+antes de despachar más trabajo. Anota en su registro existente el
+hecho que disparó la inspección, la revisión y la evidencia, el
+impacto en valor, dueño y criterio, y la siguiente decisión. Si
+una ruta queda bloqueada, delimita el impedimento y conserva el
+trabajo paralelo listo; no reabre toda la tanda.
+
+Al terminar el incremento, Calidad reproduce el criterio con la
+revisión y el entorno registrados. La Definition of Done documenta
+lo que efectivamente terminó; sólo Dirección otorga la aceptación
+reservada. Un evento sin cambio de disposición no crea filas
+duplicadas. Esta práctica adapta el seguimiento de las áreas de
+enfoque del Estándar (sección 4.5, pp. 87–92) y el ajuste del proceso
+de la Guía (sección 3, pp. 200–209).
+
 .. toctree::
    :maxdepth: 1
 

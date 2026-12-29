@@ -15,7 +15,7 @@ function methods(file, names) {
         return matches[0][0];
     });
 }
-const home = methods("components/HomeScreen.brs", ["LoadCategoriesForSection", "IsVodSection", "OpenItem"]);
+const home = methods("components/HomeScreen/HomeScreen.brs", ["LoadCategoriesForSection", "IsVodSection", "OpenItem"]);
 const helpers = home.join("\n").includes("CanPlayVod(") ? ["SafeStr", "CanPlayVod"] : ["SafeStr"];
 const parts = [...home, ...methods("source/ChannelUtilities.brs", helpers),
     ...methods("source/VisualTheme.brs", ["Tern"]),

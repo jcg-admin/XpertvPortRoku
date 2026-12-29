@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-osd", "green", "proxy-red", "proxy-green", "fallback-red", "fallback-green", "data-red", "data-green"].includes(phase));
-const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
+const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 const dataCase = phase.startsWith("data-");
 const fallbackCase = phase.startsWith("fallback-");
 const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...((fallbackCase || dataCase) ? ["RetireVodSelection"] : []), ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
@@ -17,13 +17,13 @@ const parts = routines.map((name) => {
 });
 const proxyCase = phase.startsWith("proxy-");
 if (player.includes("RetireProxyForVod()")) {
-  const transport = readFileSync(join(source, "components/LiveManifestTransport.brs"), "utf8");
+  const transport = readFileSync(join(source, "components/VideoPlayer/hls/LiveManifestTransport.brs"), "utf8");
   const retire = transport.match(/^sub RetireProxyForVod\([^\n]*\n[\s\S]*?^end sub\r?$/m);
   assert.ok(retire, "RetireProxyForVod");
   parts.push(retire[0]);
 }
 if (fallbackCase || player.includes("RetireVodFallbackTimer()")) {
-  const recovery = readFileSync(join(source, "components/VodVariantRecovery.brs"), "utf8");
+  const recovery = readFileSync(join(source, "components/VideoPlayer/vod/VodVariantRecovery.brs"), "utf8");
   const retire = recovery.match(/^sub RetireVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
   if (player.includes("RetireVodFallbackTimer()")) {
     assert.ok(retire);

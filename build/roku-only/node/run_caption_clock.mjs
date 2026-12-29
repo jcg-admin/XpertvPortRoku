@@ -20,9 +20,9 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const subtitles = read("components/ApplicationSubtitles.brs");
-const transport = read("components/PlaybackTransportControls.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const subtitles = read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs");
+const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
 const parts = [routine(transport, "NudgeSub"), routine(player, "CurPos"), routine(subtitles, "RenderSubAt"),
   readFileSync(new URL("caption_clock_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];

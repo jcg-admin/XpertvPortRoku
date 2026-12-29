@@ -105,6 +105,7 @@ sub Main()
     check_value("Foreign error with equal data cannot fail current playback", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
     if CheckObservedTrace() then CheckOwnedTrace()
     if CheckLegacyVideoTrace() then CheckLegacyOwnedState()
+    if CheckAacFormatTrace() then CheckOwnedAacFormats()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -154,4 +155,25 @@ sub CheckLegacyOwnedState()
     m.vodPlaybackState = "PLAYBACK_LOADING"
     m.video.errorCode = -5
     OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
+end sub
+
+sub CheckOwnedAacFormats()
+    print "FIXTURE_AAC_FORMAT_START"
+    m.vodSourceInstalled = true
+    m.pendingVodSeek = 0
+    m.video.state = "playing"
+    m.video.videoFormat = "avc"
+    retired = {id:"retired-video", IsSameNode:match_proxy}
+    for each format in ["aac_adif", "aac_adts", "aac_latm", "aac_not_a_roku_format"]
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.previousVideoState = "loading"
+        m.video.audioFormat = format
+        OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"playing"})
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    end for
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.previousVideoState = "loading"
+    m.video.audioFormat = "aac_adts"
+    m.playingBridge = true
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
 end sub

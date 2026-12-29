@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta proyección productiva de metadatos con registros sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -8,9 +9,9 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after", "codec-badge"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const projection = "xupertv-roku/source/VodMetadataPresentation.brs";
+const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const projection = "roku:/source/VodMetadataPresentation.brs";
 function routine(path, name) {
   const found = read(path).match(new RegExp("^(sub|function) " + name
     + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
@@ -19,13 +20,13 @@ function routine(path, name) {
 }
 const owner = phase === "before" ? home + ".brs" : projection;
 const program = ["VodTextValue", "VodRawValue"].map((name) => routine(owner, name));
-program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
+program.push(routine("roku:/source/ChannelUtilities.brs", "SafeStr"));
 if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
 }
 if (phase === "codec-badge") {
   program.push(routine(home + ".brs", "AddVodTechnicalTags"));
-  program.push(routine("xupertv-roku/source/HardwareCapabilities.brs", "Hardware_CodecSupported"));
+  program.push(routine("roku:/source/HardwareCapabilities.brs", "Hardware_CodecSupported"));
   program.push("function CheckCodecBadges() as Boolean\nreturn true\nend function");
 } else {
   program.push("function CheckCodecBadges() as Boolean\nreturn false\nend function");

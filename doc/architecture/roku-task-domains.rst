@@ -1,0 +1,492 @@
+Monolito modular Roku por componente
+====================================
+
+:Corte local documentado: ``7f0ce7b0``.
+:Alcance: estructura interna del canal; no acredita ejecución física.
+
+XuperTV Roku sigue siendo un solo canal SceneGraph. Agrupa el XML,
+BrightScript y colaboradores privados con el componente que los compone,
+no por el tipo de archivo ni por el mecanismo de ejecución. Conserva
+fuera del propietario los productores compartidos y las integraciones
+con contrato independiente. La primera migración ubicó productores
+privados y sus coordinadores bajo ``VideoPlayer/``.
+
+Composición plana verificada para regresiones
+---------------------------------------------
+
+La aplicación, en ``xupertv-app/src/``, posee el punto de entrada
+``source/Main.brs``, la marca de arranque, el ``manifest`` ejecutable
+y el único ``NOTICE.txt`` del canal. ``Main.brs`` sigue creando
+``MainScene``, cuyo XML vive en la biblioteca. El corte preserva
+ese comportamiento y no agrega una pantalla de arranque nueva.
+La biblioteca, en ``xupertv-lib/src/``, aloja los componentes y
+módulos BrightScript propios del canal; no representa una aplicación
+publicable. Su archivo ``xupertv-lib/src/manifest`` es un descriptor
+de composición: su versión debe coincidir con la de la aplicación y no
+se copia al árbol preparado. Cada destino lógico tiene un solo propietario
+físico; una separación de repositorio no crea dos espacios
+``pkg:/`` ni modifica los contratos SceneGraph.
+
+El preparador materializa desde un único commit Git local un árbol
+temporal con ``manifest``, ``NOTICE.txt``, ``source/``,
+``components/`` y los recursos admitidos. Conserva los URI
+``pkg:/...`` y valida los orígenes físicos y sus destinos sin
+aceptar colisiones ni sustituir miembros implícitamente. Compila y
+ejecuta los arneses locales contra ese árbol, no contra una mitad ni
+contra entradas descargadas. Para trazabilidad, distingue la ruta
+Git original de la ruta lógica del árbol preparado; no reproduzcas
+un SHA histórico usando el árbol nuevo ni reescribas sus recibos.
+
+Con un commit local exacto y dos destinos absolutos nuevos fuera del
+checkout, prepara las fuentes de desarrollo desde la raíz del repo:
+
+.. code-block:: sh
+
+   revision="$(git rev-parse --verify HEAD)"
+   work="$(mktemp -d)"
+   python3 -B build/roku/prepare_sources.py --profile development \
+       --revision "$revision" --proof "$work/source-receipt.json" "$work/source"
+
+Usa ``$work/source`` como raíz del runtime en las herramientas que
+reciben una ruta explícita, por ejemplo en la compilación local con
+``--source "$work/source"``. El recibo de desarrollo registra
+``source_profile=development``, ``package_generated=false``,
+``native=NOT_RUN`` y ``network=false``. La preparación y las
+regresiones son de fuentes: no generan ZIP, no instalan y no requieren
+red. Los perfiles
+aprobados conservan sus propias reglas. En particular, los recortes
+del perfil de distribución ``owned-roku`` no sustituyen el árbol
+íntegro que requieren las regresiones de desarrollo. Cualquier
+generación de ZIP, instalación o publicación sigue el procedimiento
+autorizado por separado. No se integra ``ComponentLibrary``, ni
+se instala o descarga un segundo paquete de código. Bridge permanece
+un complemento independiente y no se vuelve requisito del canal.
+
+Construcción independiente y composición plana
+----------------------------------------------
+
+La arquitectura distingue dos proyectos construibles, aplicación y
+biblioteca, y un solo runtime Roku. En el corte local ``3948e2d4`` se
+observaron compilaciones manuales separadas de los proyectos fuente con
+sus configuraciones BrighterScript. Esa observación no acredita una
+receta reproducible ni la emisión de artefactos intermedios. Un
+intermedio de compilación, si la receta lo requiere, no es un producto
+publicable adicional.
+
+Para verificar el flujo reproducible, registra estas tres etapas por
+separado y para el mismo commit exacto:
+
+* Compila la aplicación y la biblioteca en invocaciones aisladas, cada
+  una con su configuración, su raíz y su manifiesto. Registra versión de
+  herramientas, identidad de insumos y resultado por proyecto. Si se
+  generan salidas intermedias, identifica su contenido y huella sin
+  tratarlas como ZIP de distribución.
+* Compón sin red un solo árbol con las fuentes verificadas de ambas
+  construcciones, conservando un único espacio ``pkg:/``. Verifica la
+  coincidencia de versiones y rechaza entradas incompletas o
+  colisiones; la versión de biblioteca no sustituye el manifiesto de
+  aplicación. Compila por separado ese resultado combinado.
+* Comprueba en el árbol combinado que ``source/Main.brs`` de la
+  aplicación puede crear ``MainScene`` de la biblioteca y que una
+  escena inicial inválida se rechaza sin abrir la pantalla. Registra
+  la ejecución del arnés y de las regresiones pertinentes como
+  evidencia local, no como arranque observado en Roku físico.
+
+La aplicación no necesita ejecutar por sí sola la escena que provee
+la biblioteca. La composición no descarga código, no instala
+``ComponentLibrary`` ni inicia un segundo runtime. Vincula los tres
+resultados al mismo origen en el registro de verificación; esta
+prueba no autoriza construir un ZIP de distribución ni instalar,
+publicar o admitir una versión.
+
+Arquitectura objetivo: biblioteca embebida
+-----------------------------------------
+
+La composición plana anterior se conserva como vía de regresión;
+no satisface la arquitectura objetivo ni acredita el cargador nuevo.
+El objetivo de Dirección mantiene dos construcciones independientes:
+la biblioteca produce un artefacto SceneGraph con su propio manifiesto
+e identidad, y la aplicación anfitriona incorpora esa salida exacta
+como recurso local. Los recibos deben vincular revisión, herramientas,
+versiones y SHA-256 tanto del artefacto de biblioteca como del recurso
+embebido en la salida anfitriona. El canal a instalar es sólo el
+anfitrión; no se instala ni se descarga otra aplicación o biblioteca.
+
+El anfitrión conserva la escena raíz y observa el estado de
+``ComponentLibrary`` antes de asignar el URI ``pkg:/...`` del recurso.
+El estado ``ready`` no basta: primero hay que crear y validar el
+componente de entrada con su espacio de nombres. La antigua
+``MainScene`` es una ``Scene``; la raíz de biblioteca debe poder
+montarse bajo el anfitrión. Las señales que hoy usan ``GetScene()``
+deben conservar un destino explícito al cruzar esa frontera. Una
+biblioteca ausente, dañada o incompatible debe producir una salida
+acotada, sin marcar la app lista ni intentar una descarga alterna.
+
+La referencia autorizada Playlet 0.48.11 muestra el patrón en
+``playlet-app/src/components/BootstrapScene/BootstrapScene.bs`` y
+``playlet-lib/src/components/MainScene.xml``. Es una referencia de
+implementación, no una garantía para XPR ni una razón para adoptar los
+fallbacks remotos de Playlet. La
+`documentación de Roku sobre ComponentLibrary <https://developer.roku.com/dev/docs/componentlibrary>`_
+describe el ciclo de carga, los componentes con espacio de nombres y
+el manifiesto separado (incluido ``rsg_version=1.3``); su documentación
+de URL no sustituye una prueba del URI embebido en el equipo objetivo.
+
+Una demostración local sólo acredita el contrato que ejecute. La
+verificación del canal instalado requiere, con autorización separada,
+arranque en frío sin conectividad externa, carga del recurso embebido
+y creación de la vista funcional inicial; también deben comprobarse
+los estados de error y que no se necesita otra instalación. Este
+documento no autoriza generar paquetes, instalar ni publicar.
+
+Evidencia sintética y futura receta embebida
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``6fe90f53``, ``build/roku/embedded_source_assembly.py`` y el arnés
+``build/roku-only/node/run_app_bootstrap.mjs`` ejercitan el traspaso
+sintético al único destino ``pkg:/lib/xupertv-lib.zip`` y la entrada
+automática sin volver al árbol plano. Por separado,
+``build/roku/test_embedded_archive_guard.py`` verifica ZIP sintéticos:
+inventarios, miembros seguros, integridad, versión y los bytes del
+proveedor. Una identidad declarada no demuestra que el nombre calificado
+del componente funcione en SceneGraph. Estos controles no producen el
+instalable de XPR ni ejecutan el arranque en un Roku.
+
+Para una admisión futura, registra el commit completo y las herramientas
+fijadas por el lock para ambos proyectos. En biblioteca, fija
+``xupertv-lib/bsconfig.json``, el manifiesto propio, los componentes,
+scripts y recursos admitidos, el espacio de nombres y el componente de
+entrada. Registra inventario y huella del artefacto resultante. En el
+anfitrión, fija ``xupertv-app/bsconfig.json``, su manifiesto, punto de
+entrada, escena de arranque y recursos propios. La receta deberá
+verificar la huella de la biblioteca al incorporarla y al releerla del
+anfitrión, sin sustituir el manifiesto de la app ni agregar otra ruta de
+carga. El patrón se contrastó en Library con
+``dev-doc-v2.0/docs/REFERENCES/scenegraph/control-nodes/componentlibrary.md``
+(manifiesto y nombres calificados) y con
+``Playlet 0.48.11/playlet-app/src/components/BootstrapScene/BootstrapScene.bs``
+(observador antes del URI); el URI embebido está en el manifiesto de
+esa app. Estas referencias no sustituyen la prueba en el equipo.
+
+``build/roku/plan_package.sh`` admite hoy ``owned-roku`` por su
+contrato vigente; el éxito del plan o de un guard sintético no admite
+otro perfil. Una futura receta embebida debe quedar registrada y pasar
+``verify_qualification_gate.py`` para la revisión, alcance y huella de
+autorización aplicables antes de emitir un paquete. Un perfil
+desconocido debe rechazarse, no tratarse como ``owned-roku`` ni entrar
+por un empaquetador directo que no compruebe esa admisión. Esto deja
+pendientes la autorización de construcción y, por separado, la de
+instalación y prueba física.
+
+Transición del punto de entrada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``b25988a9``, el ``Main.brs`` canónico de ``xupertv-app`` crea
+``BootstrapScene``; la evidencia de fuentes de ``229c3738`` se
+refiere a ese corte. El flujo anterior se conserva sólo como
+caracterización mediante el perfil explícito ``development-flat-replay``:
+proyecta una entrada de prueba hacia ``MainScene`` sin reescribir
+``Main.brs`` en Git ni representar un instalable nuevo. La receta plana
+histórica no se usa para construir el corte con entrada embebida.
+Una prueba de fuentes o una regresión plana no acredita arranque
+en hardware.
+
+Como propuesta para una futura receta, sin habilitar acciones nuevas,
+reutiliza la compuerta de admisión en dos fases. Primero se autoriza por
+separado la construcción interna de la biblioteca para el commit y
+perfil exactos, con inventario de insumos vinculado. Una vez producida
+bajo esa autorización, se verifica su inventario efectivo y se calcula
+el SHA-256 sobre los bytes reales. Sólo entonces la autorización de
+construcción del anfitrión puede vincular esa huella, su único destino
+embebido y el inventario exterior. La receta exterior debe comprobar
+que esos bytes coincidan con los del artefacto interno autorizado.
+Una huella esperada o simulada no sustituye esa comprobación. Este orden
+no cambia la compuerta ni el estado de C06, BLD07 o Quality Gate, y no
+autoriza instalación.
+
+Primer corte: VideoPlayer
+-------------------------
+
+Bajo ``xupertv-lib/src/components/VideoPlayer/`` están
+``VideoPlayer.xml``, ``VideoPlayer.brs`` y los 14 colaboradores
+BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
+
+* ``ApplicationSubtitles``, ``CaptionTrackSelection``,
+  ``NativeAudioPreference`` y ``TsAudioPlayback``.
+* ``LiveManifestTransport``, ``VodPlaybackWatchdog``,
+  ``VodDurationProbe``, ``VodVariantRecovery`` y ``VodSourceProbe``.
+* ``VideoViewportLayout``, ``PlaybackStatusProjection``,
+  ``PlaybackTransportControls``, ``VodProgressPresentation`` y
+  ``PlaybackMenuRows``.
+
+En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``
+y ``vod/`` agrupan sólo los pares XML/BrightScript de los productores
+de reproducción indicados abajo. No arrastres por proximidad los scripts
+compartidos de ``source/``: sus consumidores no cambian por el traslado
+del XML.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 21 31 28
+
+   * - Componente
+     - Destino en ``components/``
+     - Consumidor y frontera
+     - Campos del contrato
+   * - ``PortalRequestTask``
+     - ``portal/``
+     - ``PortalApi`` crea el nodo; lo consumen la escena, catálogo y
+       reproducción. El Task ejecuta HTTP y su política de respuesta,
+       no decide navegación ni presenta errores.
+     - Entrada: ``generation``, URLs, encabezados y cuerpo.
+       Salida: ``rawResp``, ``error``; ambos notifican aun si se repite
+       el valor.
+   * - ``BridgeTask``
+     - ``bridge/``
+     - ``VideoBridgeFactory`` crea el nodo para reproducción. La
+       integración con Desktop es opcional; el canal no depende de
+       ella para una fuente compatible.
+     - Entrada: ``generation``, ``action``, ``bridgeHost``,
+       ``payload``; salida: ``result``.
+   * - ``ManifestProxy``
+     - ``VideoPlayer/hls/``
+     - ``LiveManifestTransport`` crea y retira el proxy. Conserva
+       la ventana que puede servir y anuncia cuándo debe intervenir
+       el reproductor nativo; no decodifica.
+     - Entrada: generación y pares URL/encabezados. Salida: ``ready``,
+       ``error``, ``coldNativeRequest``, ``warmPrimaryNeedsNative``
+       y ``nativeRecoveryUrl``.
+   * - ``TsAudioProxy``
+     - ``VideoPlayer/audio/``
+     - ``TsAudioPlayback`` controla el proxy local y aplica la pista
+       elegida; el Task procesa MPEG-TS, no presenta menús.
+     - Entrada: origen, encabezados, preferencia de pista y ``stopReq``.
+       Salida: ``ready``, ``proxyUrl``, ``detectedTracksJson``,
+       ``selectedAudioIdx`` y ``error``.
+   * - ``SubtitleTask``
+     - ``VideoPlayer/subtitles/``
+     - ``ApplicationSubtitles`` solicita y observa la lectura. La
+       vista conserva el control de la pista y su proyección.
+     - Entrada: ``url``. Salida: ``cues``.
+   * - ``VodDurTask``
+     - ``VideoPlayer/vod/``
+     - ``VodDurationProbe`` coordina el sondeo opcional de duración.
+       El Task lee rangos; duración no equivale a avance.
+     - Entrada: ``generation``, ``cancelled``, ``url`` y
+       ``headers``. Salida: ``duration``.
+   * - ``VodProbeTask``
+     - ``VideoPlayer/vod/``
+     - ``VodSourceProbe`` coordina el sondeo inicial y las alternativas
+       de la selección vigente. MIME es evidencia declarada, no códec.
+     - Entrada: generación, intento, pares de rutas y ``budgetMs``.
+       Salida: ``selectedIndex``, ``sourceOutcome``,
+       ``observedFormat`` y ``okUrl``; se observa ``okUrl``.
+   * - ``CodecProbeTask``
+     - ``HomeScreen/CodecProbeTask/``
+     - ``HomeScreen`` es el único componente que crea el nodo,
+       en dos sitios: cuadrícula y ficha, con propietarios de
+       solicitud distintos dentro de la misma pantalla. El Task indaga evidencia de formato,
+       no ocupa el rol de productor de catálogo o reproductor.
+     - Entrada: generación, ``items`` y ``traceEvidence``.
+       Salida: ``probeResult`` y ``done``.
+
+Fronteras y migración verificable
+---------------------------------
+
+La composición actual parte de escena y coordinadores hacia el Task;
+el Task recibe entradas y publica resultados que el consumidor valida
+por propietario, generación o intento según su contrato. Mantén la
+presentación y las decisiones de usuario fuera del worker. En
+particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
+del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
+es compartido: no se duplica para autenticación, catálogo y reproducción.
+
+El sondeo de códec vive bajo ``HomeScreen/``, no bajo
+``VideoPlayer/``. Portal y Bridge conservan por separado sus
+fronteras ``portal/`` y ``bridge/``; ninguno queda subordinado al
+reproductor.
+
+Auditoría de dependencias SceneGraph
+------------------------------------
+
+La revisión manual de la referencia publicada ``46e136d8`` registró
+30 scripts XML en ``VideoPlayer`` (15 de ``source/`` y 15 de
+``components/``), 26 en ``HomeScreen`` (19 y siete) y diez en
+``MainScene`` (ocho y dos). Estas cifras describen la referencia,
+no son métricas de diseño. El corte local ``7f0ce7b0`` retiró
+dos cargas verificadas como innecesarias:
+
+* ``HomeScreen.xml`` no llama a ``Help_Get``. Su único
+  consumidor productivo directo es ``PlaybackErrorDialog``;
+  ``HelpContent.brs`` se trasladó junto a ese diálogo y se
+  conserva su carga XML en el diálogo.
+* ``MainScene.xml`` ya no carga ``DeviceFeatureFlags.brs``.
+  Sus funciones no tienen llamadas productivas externas al propio
+  archivo ni están enlazadas como callbacks de la escena. El archivo
+  sigue en ``source/``; no se eliminó.
+
+No es seguro retirar una carga de Portal por verla repetida en varios
+XML: ``VideoPlayer`` llama a ``Api_OpTask`` y ``Api_ParseOp``
+y consulta la sesión; ``PortalApi`` usa ``Api_BuildPortalUrls``
+de ``PortalRouting``, el estado de sesión y los auxiliares de identidad
+y protocolo. A su vez, ``PortalSessionState`` usa ``JsonEsc`` y
+``CoerceInteger`` de la API. Es un conjunto de dependencias real.
+Distínguelo de un callback SceneGraph: ``MainScene`` llama a
+``ClearHistoryMemory`` y ``ClearFavoritesMemory`` mediante
+``CallFunc`` sobre la interfaz declarada de ``HomeScreen``.
+Mover proveedores exclusivos de VOD o separar un contrato puro
+requiere su propia validación; reducir la cuenta no es el objetivo.
+
+El movimiento debe actualizar en el mismo incremento los URI activos
+``pkg:/components/...`` de los XML y los localizadores activos de arneses, herramientas y admisión de fuentes
+que consumen rutas, aun cuando ``CreateObject("roSGNode", "...")`` no
+cambie. Se conservan nombres de componentes, tipo, campos,
+``alwaysNotify`` y callbacks; comprueba cada consumidor individual y
+la existencia de cada URI en el árbol candidato. No reescribas
+manifiestos históricos, recibos ni localizadores que reproducen un
+SHA anterior. Si un arnés admite ambos cortes, debe resolver la ruta
+inequívoca de la revisión que se prueba.
+
+HomeScreen y sus colaboradores
+------------------------------
+
+Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
+``LiveRemoteNavigation``, ``SearchCatalog``,
+``CatalogPosterArtwork``, ``LiveStartupRecovery`` y
+``LiveBrowserPresentation``. Están agrupados en
+``components/HomeScreen/``, junto con ``HomeScreen.xml`` y
+``HomeScreen.brs``. Mantén fuera a ``VideoPlayer``, Portal,
+Bridge y el sondeo de códec. No muevas vistas ni módulos de
+``source/`` sólo por su nombre: inventaría sus consumidores primero.
+El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
+agrupan como componentes propios dentro de la pantalla.
+
+Fronteras de source y pruebas
+----------------------------
+
+El inventario de ``source/`` comprendía 39 scripts en ``70f48918`` (antes del corte local).
+La evidencia inicial son los URI declarados por los XML productivos:
+24 scripts de carga única, 13 de carga múltiple y dos sin carga
+explícita desde un XML. Importar un archivo no prueba que cada función
+se use; antes de moverlo, verifica las llamadas, el alcance de
+arranque y los consumidores externos a la composición.
+
+* **Arranque y atribución.** ``Main.brs`` es el punto de entrada
+  del canal: crea ``roSGScreen``, abre ``MainScene`` y espera
+  al cierre. No pertenece a la carpeta de esa escena. En
+  ``BrandAttribution.brs`` no se encontraron URI XML ni llamadas
+  productivas directas a sus dos funciones públicas. No reasignes
+  ni elimines ese archivo por el resultado de la búsqueda: verifica
+  antes la atribución y sus consumidores de admisión.
+* **Candidatos propios de HomeScreen.** Sólo su XML carga ``CatalogSelection``, ``CatalogViewport``,
+  ``CategoryRailLayout``, ``LiveGuideLayout``,
+  ``VodBadgeLayout``, ``VodCatalogPageData``,
+  ``VodMetadataPresentation`` y ``VodSeasonPresentation``.
+  Las llamadas a ``ResolveCatalogSelection`` y
+  ``CatalogViewportOffset`` también residen en ``HomeScreen.brs``.
+  Son candidatos de un corte separado del traslado de los seis
+  colaboradores de ``components/``.
+* **Otros candidatos de carga única.** ``MainScene`` carga
+  ``SceneOverlayNavigation``;
+  ``SettingsScreen``, los tres scripts propios
+  ``SettingsCodecPresentation``, ``SettingsConnectionPresentation``
+  y ``SettingsOptionNavigation``. ``VideoPlayer`` carga
+  ``NativeAudioTracks``, ``VideoBridgeFactory``,
+  ``VodAudioPreference``, ``VodFallbackSelection`` y
+  ``VodRouteContext``; ``ManifestProxy`` carga
+  ``ManifestWindowLayout``, y ``TsAudioProxy`` carga
+  ``TsAudioLanguagePolicy`` y ``TsProgramTables``.
+  Los tres scripts de ``PortalRequestTask`` son
+  ``PortalAttemptBudget``, ``PortalRequestCandidates`` y
+  ``PortalResponsePolicy``: podrían quedar en su frontera Portal,
+  no junto a la vista que solicita una operación.
+* **Contratos compartidos.** ``PortalApi``, ``PortalIdentityHelpers``,
+  ``PortalRouting`` y ``PortalSessionState`` se cargan desde
+  ``MainScene``, ``HomeScreen``, ``VideoPlayer``,
+  ``DebugScreen`` y ``CodecProbeTask``. La API entrega el
+  transporte/resultado de operaciones a distintos dueños; el estado
+  y la persistencia de sesión no son privados del consumidor que los
+  consulta. ``ManifestProxyEndpoint`` enlaza a
+  ``VideoPlayer`` con ``ManifestProxy``; si se mueve,
+  ambos URI cambian juntos dentro de esa frontera. Otros contratos
+  compartidos son ``ChannelUtilities``, ``HardwareCapabilities``,
+  ``ProtocolAndParentalControls``, ``VisualTheme``,
+  ``ClockDisplay``, ``DebugStatusPresentation``,
+  y ``AppTitleVersionLabel``. No los dupliques
+  ni construyas una carpeta comodín sólo para sacarlos de ``source/``.
+
+En Playlet la decisión también depende del propietario y del alcance:
+``playlet-app/src/source/Main.bs`` conserva el arranque,
+``AppManager.spec.bs`` vive junto a ``AppManager.bs``, y
+``playlet-lib/src/components/VideoPlayerDev/tests/`` reúne
+``VideoPlayerDevSeam.spec.bs`` y su doble XML/BrightScript. No hay
+una regla universal de que todas las pruebas deban vivir junto al
+producto. XuperTV mantiene ``tests/roku/`` fuera del paquete y separa
+allí las pruebas que usan componentes productivos, el loopback y la
+ejecución nativa. Si conviene agrupar una suite de dueño único, hazlo
+dentro de ese árbol no productivo y actualiza sus ejecutores y rutas
+en el mismo corte. Una prueba que cruza catálogo y reproducción se
+identifica por el flujo comprobado, no por la carpeta de cada archivo
+ejecutado. No copies la convención de Playlet si altera admisión,
+descubrimiento o empaquetado de las pruebas de XuperTV.
+
+Resultado del corte HomeScreen y VOD
+-------------------------------------
+
+Se confirmó que VodFallbackSelection sólo se llama desde
+VodVariantRecovery y que VodRouteContext sólo lo usa
+VodSourceProbe; ambos viven en VideoPlayer/vod/. La preferencia
+de audio tiene dos consumidores dentro del mismo propietario,
+VideoPlayer y NativeAudioPreference, por lo que VodAudioPreference
+reside en VideoPlayer/audio/. Los arneses llaman a esas mismas
+fuentes, no a copias.
+
+La decisión de conservar un formato observado recibe la evidencia,
+la identidad de ruta (generación, intento, variante, índice y URL) y
+el formato alternativo. Esta función no lee ni cambia el estado
+del componente. El controlador retiene la propiedad del temporizador
+y de la entrega al reproductor; una extensión de formato explícita
+conserva precedencia. La comparación del callback antes y después
+caracteriza la frontera sin cambiar su contrato.
+
+Permanecen compartidos los contratos de Portal. El análisis del
+ciclo de símbolos entre sesión y API, distinto del ciclo de
+renovación en ejecución, se conserva en la guía Portal API. Ni la
+nueva estructura ni el retiro de dos cargas obsoletas constituyen
+por sí solos evidencia de ejecución nativa.
+
+Contraste comprobado con Playlet 0.48.11
+----------------------------------------
+
+Se verificó la copia autorizada ``playlet-0.48.11.tar.gz``, SHA-256
+``02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca``,
+leyendo miembros sin extraer ni incorporar fuentes o dependencias.
+Playlet separa ``playlet-app``, ``playlet-lib`` y ``playlet-web``.
+Sus dos configuraciones Roku usan ``src/`` como raíz y generan
+``playlet-app.zip`` y ``playlet-lib.zip`` por separado. El
+manifiesto de biblioteca declara ``sg_component_libs_provided``;
+el de la aplicación admite orígenes remotos, de depuración e
+incrustados para cargarla. XuperTV toma la separación física de
+responsabilidades, no ese mecanismo de ejecución o entrega.
+Dentro de ``playlet-lib/src/components/`` se observa:
+
+* ``AppController/`` contiene los pares de ``AppController``,
+  ``AppRoot`` y ``AppScreens``. El grupo reúne la composición
+  y sus colaboradores, no todos los XML de la biblioteca.
+* ``Screens/SearchScreen/`` contiene el par de ``SearchScreen``,
+  ``SearchSuggestionsJob.bs`` y las subcarpetas
+  ``SearchFilters/`` y ``SearchKeyboard/``. La propia pantalla
+  cancela el callback anterior y encola ``Jobs.SearchSuggestionsJob``.
+  ``Jobs`` en esta llamada es un espacio de nombres, no una carpeta
+  raíz para reunir todos los trabajos.
+* ``ButtonEx/`` aloja el par de un control reutilizable. Los trabajos
+  con propietario concreto también se quedan junto a él:
+  ``VideoPlayer/VideoContentJob.bs`` y
+  ``VideoPlayer/MarkVideoWatchedJob.bs``.
+  ``JobSystem/`` contiene infraestructura de ejecución de Playlet
+  (por ejemplo ``JobQueueTask`` y ``JobTask``); no es equivalente
+  a sus trabajos de producto ni se incorpora a XuperTV.
+
+La adaptación es la propiedad del código y la cercanía de los
+colaboradores, no copiar el árbol completo, sus complementos de
+BrighterScript, su sistema de trabajos ni sus servicios.

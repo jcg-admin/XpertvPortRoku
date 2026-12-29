@@ -60,8 +60,8 @@ assert.equal(globVersion, "3.3.3");
 const glob = load("fast-glob");
 const root = realpathSync(mkdtempSync(path.join(tmpdir(), "xpr SceneGraph ")));
 try {
-    mkdirSync(path.join(root, "components"));
-    writeFileSync(path.join(root, "components/VideoPlayer.xml"),
+    mkdirSync(path.join(root, "components/VideoPlayer"), { recursive: true });
+    writeFileSync(path.join(root, "components/VideoPlayer/VideoPlayer.xml"),
         '<component name="VideoPlayer" extends="Group" />\n');
     const parts = ["{components,}", "**", "*.xml"];
     const windowsPattern = path.win32.join(...parts);
@@ -77,7 +77,7 @@ try {
     const windowsMatches = glob.sync(windowsPattern, options);
     const portableMatches = glob.sync(portablePattern, options);
     assert.deepEqual(windowsMatches, []);
-    assert.deepEqual(portableMatches, ["components/VideoPlayer.xml"]);
+    assert.deepEqual(portableMatches, ["components/VideoPlayer/VideoPlayer.xml"]);
     const discovery = await probeComponentProcessor({
         packageRoot, load, glob, root, options,
     });

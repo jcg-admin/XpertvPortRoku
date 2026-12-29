@@ -8,16 +8,16 @@ import { join, resolve } from "node:path";
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: run_catalog_state_view.mjs <source> <brs>");
 const read = path => readFileSync(join(source, path), "utf8");
-const home = read("components/HomeScreen.brs");
+const home = read("components/HomeScreen/HomeScreen.brs");
 const theme = read("source/VisualTheme.brs")
   .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
-const xmlPath = "components/ui/CatalogStateView.xml";
+const xmlPath = "components/HomeScreen/CatalogStateView/CatalogStateView.xml";
 const available = existsSync(join(source, xmlPath));
 if (available) {
   const xml = read(xmlPath);
   assert.match(xml, /<component name="CatalogStateView" extends="Group">/);
   assert.match(xml, /<function name="PresentCatalogState"\s*\/>/);
-  assert.match(xml, /pkg:\/components\/ui\/CatalogStateView\.brs/);
+  assert.match(xml, /pkg:\/components\/HomeScreen\/CatalogStateView\/CatalogStateView\.brs/);
   assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
@@ -29,7 +29,7 @@ const routines = names.map(name => {
   assert.ok(match, name);
   return match[0];
 });
-const presentation = available ? read("components/ui/CatalogStateView.brs") :
+const presentation = available ? read("components/HomeScreen/CatalogStateView/CatalogStateView.brs") :
   "sub PresentCatalogState(model as Object)\nend sub";
 const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
   readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));

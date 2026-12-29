@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta el texto productivo de diagnóstico con datos artificiales, sin conexiones. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -9,21 +10,21 @@ const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["red", "ota-red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 function getRoutine(path, name) {
-  const product = readFileSync(new URL(path, root), "utf8");
+  const product = readFileSync(rokuHarnessURL(path, root), "utf8");
   const match = product.match(new RegExp("^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, name);
   return match[0];
 }
-const fill = getRoutine("xupertv-roku/components/DebugScreen.brs", "Fill")
+const fill = getRoutine("roku:/components/DebugScreen.brs", "Fill")
   .replace('CreateObject("roAppInfo")', "FixtureApp()");
 const presentation = [];
 if (fill.includes("BuildDebugStatusHeader(")) {
-  const debugXml = readFileSync(new URL("xupertv-roku/components/DebugScreen.xml", root), "utf8");
+  const debugXml = readFileSync(rokuHarnessURL("roku:/components/DebugScreen.xml", root), "utf8");
   assert.match(debugXml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
-  presentation.push(getRoutine("xupertv-roku/source/DebugStatusPresentation.brs", "BuildDebugStatusHeader"));
+  presentation.push(getRoutine("roku:/source/DebugStatusPresentation.brs", "BuildDebugStatusHeader"));
 }
-const capabilities = "xupertv-roku/source/HardwareCapabilities.brs";
-const stateLabel = readFileSync(new URL(capabilities, root), "utf8").includes("function HardwareSupportStatusText(")
+const capabilities = "roku:/source/HardwareCapabilities.brs";
+const stateLabel = readFileSync(rokuHarnessURL(capabilities, root), "utf8").includes("function HardwareSupportStatusText(")
   ? "HardwareSupportStatusText" : "Hardware_YesNo";
 const lab = mkdtempSync(join(tmpdir(), "xpr-debug-privacy-"));
 try {

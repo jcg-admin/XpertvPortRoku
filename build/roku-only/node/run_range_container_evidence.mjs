@@ -10,7 +10,7 @@ const fragmentTail = phase.startsWith("fragment-tail-");
 const syncCollision = phase.startsWith("sync-collision-");
 assert.equal(Boolean(ffmpeg), phase.startsWith("media-") || fragmentTail || syncCollision);
 
-const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
+const original = readFileSync(join(source, "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
 assert.ok(routines.length >= 2);
 const fixtures = ["RangeContainerEvidenceTests.brs", "transport_packets.brs", "check_value.brs"]

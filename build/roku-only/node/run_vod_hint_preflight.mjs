@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Discrimina un indicio histórico de una advertencia antes de reproducir. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -7,9 +8,9 @@ import { join, resolve } from "node:path";
 const [interpreter, phase = "green"] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const from = (p) => readFileSync(new URL(p, root), "utf8");
-const home = from("xupertv-roku/components/HomeScreen.brs");
-const hardware = from("xupertv-roku/source/HardwareCapabilities.brs");
+const from = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
+const home = from("roku:/components/HomeScreen/HomeScreen.brs");
+const hardware = from("roku:/source/HardwareCapabilities.brs");
 const names = ["VodContentVersion", "VodCodecKey", "VodCodecForItem", "PlayVodDetail",
   "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection"];
 if (home.includes("function VodCodecForPreflight(")) names.push("VodCodecForPreflight");

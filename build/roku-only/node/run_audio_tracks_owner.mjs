@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const path = join(source, "components/NativeAudioPreference.brs");
-const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const path = join(source, "components/VideoPlayer/audio/NativeAudioPreference.brs");
+const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const parts = [routine(audio, "OnAvailableAudioTracks"),
   `function CheckTerminalAudioNotice() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
   `function CheckAudioNoticeEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`,

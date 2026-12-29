@@ -14,7 +14,7 @@ const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "red-conflict", "green-conflict"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const hardware = read("source/HardwareCapabilities.brs");
 let support = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
   .split("sub Main()")[0]

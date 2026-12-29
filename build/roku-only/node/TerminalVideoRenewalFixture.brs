@@ -44,6 +44,7 @@ function AddRendererField(field as String, fieldType as String, alwaysNotify as 
     return true
 end function
 function TrackObserver(field as String, callback as String, infoFields = invalid as Dynamic) as Boolean
+    if field = "state" and m.rejectStateObserver = true then return false
     if infoFields <> invalid and m.rejectContextObserver = true then return false
     m.observers[field] = callback
     if field = "state" then m.stateContextFields = infoFields
@@ -55,7 +56,7 @@ sub UntrackObserver(field as String)
 end sub
 function CreateFixtureRenderer() as Dynamic
     if m.createFails then return invalid
-    return {identity:"replacement", visible:true, IsSameNode:SameRenderer, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, HasField:HasRendererField, AddField:AddRendererField, observers:{}}
+    return {identity:"replacement", visible:true, IsSameNode:SameRenderer, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, HasField:HasRendererField, AddField:AddRendererField, observers:{}, rejectStateObserver:m.rejectSuccessorState, UnobserveField:UntrackObserver, unobserved:[]}
 end function
 function AppendRenderer(node as Object) as Boolean
     m.attached = node
@@ -223,6 +224,14 @@ sub Main()
         oldProducerAfterSwitch = CaptureRendererState(original, "playing")
         OnVideoState(oldProducerAfterSwitch)
         check_value("A change after the epoch switch carries no producer identity", "playing", m.projection)
+    end if
+    if CheckStateObserverRejection()
+        SetupRenderer("error")
+        previous = m.video
+        m.rejectSuccessorState = true
+        PlayUrl("synthetic", invalid, false, "mp4")
+        check_value("No state subscription leaves the original renderer and its observers installed", true, m.video.IsSameNode(previous) and m.videoFrame.children[1].IsSameNode(previous) and previous.unobserved.Count() = 0)
+        check_value("The observed source receives no duplicate launch write", 1, m.playWrites)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

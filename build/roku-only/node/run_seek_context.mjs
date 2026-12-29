@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const transport = read("components/PlaybackTransportControls.brs");
+const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
 const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
 const parts = [routine(transport, "OnTransport"), ...guard,
   readFileSync(new URL("seek_context_fixture.brs", import.meta.url), "utf8"),

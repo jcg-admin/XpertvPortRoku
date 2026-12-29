@@ -1,0 +1,6 @@
+{
+  "rootDir": "src",
+  "createPackage": false,
+  "copyToStaging": false,
+  "deploy": false
+}

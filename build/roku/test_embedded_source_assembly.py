@@ -1,0 +1,113 @@
+"""Ejercita el perfil de ensamble sin construir ni escribir un ZIP."""
+
+from hashlib import sha256
+import unittest
+
+from embedded_source_assembly import assemble_source_members
+
+
+class EmbeddedSourceAssemblyTest(unittest.TestCase):
+    def setUp(self):
+        self.revision = "1" * 40
+        self.version = "2.0.57"
+        self.original = b'scene = screen.CreateScene("MainScene")\n'
+        self.entry = b'scene = screen.CreateScene("BootstrapScene")\n'
+        self.payload = b"Opaque dummy library fixture; not an archive."
+        self.digest = sha256(self.payload).hexdigest()
+        self.members = {"source/Main.brs": self.original, "manifest": b"fixture host manifest"}
+        self.artifact = dict(role="xupertv-lib", revision=self.revision, version=self.version, sha256=self.digest)
+        self.host = dict(project="xupertv-app", source_revision=self.revision, entry_scene="BootstrapScene",
+                         tracked_main_sha256=sha256(self.original).hexdigest(),
+                         compiled_main_sha256=sha256(self.entry).hexdigest(),
+                         library_archive_present=False, compile="PASS", runtime="NOT_RUN",
+                         package_generated=False)
+
+    def assemble(self, *, members=None, entry=None, payload=None, receipt=None, host=None):
+        return assemble_source_members(
+            self.members if members is None else members, self.entry if entry is None else entry,
+            self.payload if payload is None else payload, self.artifact if receipt is None else receipt,
+            self.host if host is None else host, revision=self.revision, version=self.version,
+            expected_sha256=self.digest,
+        )
+
+    def test_one_host_entry_and_exact_local_slot(self):
+        result = self.assemble()
+        self.assertEqual(list(result), ["lib/xupertv-lib.zip", "manifest", "source/Main.brs"])
+        self.assertIs(result["lib/xupertv-lib.zip"], self.payload)
+        self.assertEqual(result["source/Main.brs"], self.entry)
+        self.assertEqual(self.members["source/Main.brs"], self.original)
+
+    def test_wrong_entry_slot_and_artifact_fail_without_fallback(self):
+        for kwargs in (
+            {"entry": self.original},
+            {"host": {**self.host, "entry_scene": "MainScene"}},
+            {"host": {**self.host, "source_revision": "2" * 40}},
+            {"payload": b""},
+            {"payload": b"corrupt"},
+            {"receipt": {**self.artifact, "version": "2.0.56"}},
+            {"members": {**self.members, "LIB/XUPERTV-LIB.ZIP": b"occupied"}},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                self.assemble(**kwargs)
+
+    def test_independent_library_inventory_excludes_wrapper_and_debug(self):
+        from unittest.mock import patch
+        from embedded_source_assembly import inventory_bytes, project_library_sources
+        prefix = "xupertv-lib/src/"
+        tree = {
+            "manifest": b"manifest bytes",
+            "components/LibraryRoot.xml": (
+                b'<component name="LibraryRoot" extends="Group"><children>'
+                b'<DebugScreen id="debugScreen" /><Label id="kept" />'
+                b'</children></component>'
+            ),
+            "components/MainScene.xml": b'<component name="MainScene" extends="Scene"/>',
+            "components/MainScene.brs": b"shared script",
+            "components/DebugScreen.xml": b"developer XML",
+            "components/DebugScreen.brs": b"developer script",
+            "components/bridge/BridgeTask.xml": b"Bridge",
+            "installer/publisher.py": b"custody only",
+            "rsc/vod_codecs.json": b"{}",
+        }
+        entries = [(prefix + name, b"100644", b"blob") for name in tree]
+        entries.append(("xupertv-app/src/source/Main.brs", b"100644", b"blob"))
+        with patch("embedded_source_assembly.blob", side_effect=lambda _, path: tree[path.removeprefix(prefix)]):
+            result = project_library_sources(self.revision, reversed(entries))
+        self.assertEqual(list(result), ["components/LibraryRoot.xml", "components/MainScene.brs",
+                                       "manifest", "rsc/vod_codecs.json"])
+        self.assertEqual(result["components/MainScene.brs"], tree["components/MainScene.brs"])
+        self.assertNotIn(b"DebugScreen", result["components/LibraryRoot.xml"])
+        self.assertIn(b'<Label id="kept"', result["components/LibraryRoot.xml"])
+        self.assertEqual(inventory_bytes(result)["components/MainScene.brs"],
+                         {"bytes": 13, "sha256": sha256(b"shared script").hexdigest()})
+
+    def test_rejects_unsafe_library_input_before_projection(self):
+        from embedded_source_assembly import project_library_sources
+        for entries in (
+            [("xupertv-lib/src/manifest", b"120000", b"blob")],
+            [("xupertv-lib/src/source/Main.brs", b"100644", b"blob")],
+            [("xupertv-lib/src/components/libraryroot.xml", b"100644", b"blob")],
+            [("xupertv-lib/src/components/debugscreen.xml", b"100644", b"blob")],
+        ):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                project_library_sources(self.revision, entries)
+
+    def test_identity_preserves_exact_entry_and_rejects_mode_mixing(self):
+        digest = sha256(self.entry).hexdigest()
+        host = dict(self.host, entry_transform="identity",
+                    tracked_main_sha256=digest, compiled_main_sha256=digest)
+        members = {**self.members, "source/Main.brs": self.entry}
+        def plan(data, report, identity):
+            return assemble_source_members(
+                members, data, self.payload, self.artifact, report,
+                revision=self.revision, version=self.version, expected_sha256=self.digest,
+                bootstrap_identity=identity,
+            )
+        self.assertEqual(plan(self.entry, host, True)["source/Main.brs"], self.entry)
+        for data, report, identity in (
+            (self.entry, host, False),
+            (self.original, {**host, "compiled_main_sha256": sha256(self.original).hexdigest()}, True),
+            (self.entry, {**host, "entry_transform": None}, True),
+        ):
+            with self.subTest(data=data, identity=identity), self.assertRaises(ValueError):
+                plan(data, report, identity)

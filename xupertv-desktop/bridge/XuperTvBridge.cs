@@ -540,6 +540,7 @@ namespace XuperTvBridge
                     string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path);
                     if (BridgeHlsReadiness.IsReadable(txt, firstSegPath))
                     {
+                        if (budget.ElapsedMilliseconds >= deadline) break;
                         return CanPublishReadyProducer(proc, owner);
                     }
                 }

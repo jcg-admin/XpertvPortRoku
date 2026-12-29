@@ -20,16 +20,17 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const path = join(source, "components/VodSourceProbe.brs");
-const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const path = join(source, "components/VideoPlayer/vod/VodSourceProbe.brs");
+const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const budget = phase.startsWith("budget-");
 const producer = phase === "producer" || budget;
 const parts = producer
-  ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
+  ? [routine(read("components/VideoPlayer/vod/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
 const route = phase.startsWith("route-");
 if (!producer) parts.push(`function CheckPerRouteHandoff() as Boolean\nreturn ${route}\nend function`);
 const manifestRetry = phase.startsWith("manifest-retry-");
+if (!producer) parts.push(`function CheckRouteEvidenceIdentity() as Boolean\nreturn ${phase === "manifest-retry-green"}\nend function`);
 if (!producer) parts.push(`function CheckManifestRetry() as Boolean\nreturn ${manifestRetry}\nend function`);
 const rejected = phase === "explicit-rejection-green";
 const observed = phase === "observed-format-green";
@@ -38,14 +39,14 @@ if (!producer) parts.push(`function CheckEmptyOwnedRoute() as Boolean\nreturn ${
 if (!producer) parts.push(`function CheckExplicitRejection() as Boolean\nreturn ${rejected}\nend function`);
 if (!producer) parts.push(`function CheckObservedRouteFormat() as Boolean\nreturn ${observed}\nend function`);
 if (!producer && probe.includes("StreamFormatForUrl(")) {
-  parts.push(routine(read("components/VideoPlayer.brs"), "StreamFormatForUrl"));
+  parts.push(routine(read("components/VideoPlayer/VideoPlayer.brs"), "StreamFormatForUrl"));
 }
 if (budget) parts.push(`function CheckReducedProbeBudget() as Boolean\nreturn ${phase === "budget-remainder"}\nend function`);
 const fixture = budget ? "VodProbeBudgetFixture.brs" : producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 if (!producer && probe.includes("ResolveVodRouteContext(")) {
-  parts.push(read("source/VodRouteContext.brs"));
+  parts.push(read("components/VideoPlayer/vod/VodRouteContext.brs"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
@@ -69,6 +70,7 @@ try {
   if (observed) expected.push("PASS", "PASS", "PASS", "PASS");
   if (route) expected.push(...(phase === "route-red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")));
   if (manifestRetry) expected.push(...(phase === "manifest-retry-red" ? ["PASS","FAIL","PASS","PASS"] : Array(4).fill("PASS")));
+  if (phase === "manifest-retry-green") expected.push(...Array(4).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);

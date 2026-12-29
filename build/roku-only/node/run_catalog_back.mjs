@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,8 +8,8 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
 const program = [];
 function append(path, names) {
   for (const name of names) {
@@ -21,7 +22,7 @@ function append(path, names) {
 append(home + ".brs", ["MoveBack", "IsLiveSection"]);
 if (phase === "after") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/CatalogViewport\.brs"/);
-  append("xupertv-roku/source/CatalogViewport.brs", ["CatalogGridBackRegion"]);
+  append("roku:/source/CatalogViewport.brs", ["CatalogGridBackRegion"]);
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-catalog-back-"));
 try {

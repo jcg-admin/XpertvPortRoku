@@ -16,8 +16,8 @@ assert.ok(source && brs && ["red", "green", "registration-red", "registration-gr
   "Usage: node run_vod_duration_revoke.mjs SOURCE BRS [phase]");
 const registration = phase?.startsWith("registration-") ?? false;
 const read = (path) => readFileSync(join(source, path), "utf8");
-const durationProbe = read("components/VodDurationProbe.brs");
-const player = read("components/VideoPlayer.brs");
+const durationProbe = read("components/VideoPlayer/vod/VodDurationProbe.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = [
   ...["StopVodDurTask", "OnVodDurDone"].map((name) => routine(durationProbe, name)),
   ...(registration ? [routine(durationProbe, "StartVodDurTask").replace('CreateObject("roSGNode", "VodDurTask")', "CreateDurationFixtureTask()")] : []),

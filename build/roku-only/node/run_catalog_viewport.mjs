@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,9 +8,9 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const theme = "xupertv-roku/source/VisualTheme.brs";
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const theme = "roku:/source/VisualTheme.brs";
 const program = [];
 function append(path, names) {
   for (const name of names) {
@@ -25,7 +26,7 @@ assert.equal(constants.length, 2);
 program.push(...constants);
 if (phase === "after") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/CatalogViewport\.brs"/);
-  append("xupertv-roku/source/CatalogViewport.brs", ["CatalogViewportOffset"]);
+  append("roku:/source/CatalogViewport.brs", ["CatalogViewportOffset"]);
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-catalog-viewport-"));
 try {

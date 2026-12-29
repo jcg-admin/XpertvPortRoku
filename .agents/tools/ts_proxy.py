@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "xupertv-roku/components/Tasks/TsAudioProxy.brs"
+SOURCE = ROOT / "xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs"
 LANGUAGE_POLICY = ROOT / "xupertv-roku/source/TsAudioLanguagePolicy.brs"
 PROGRAM_TABLES = ROOT / "xupertv-roku/source/TsProgramTables.brs"
 BRS = os.getenv("BRS", ROOT.parent / ".xpr/node_modules/.bin/brs")

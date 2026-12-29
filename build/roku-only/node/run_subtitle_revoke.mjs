@@ -13,7 +13,7 @@ function routine(data, symbol) {
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
-const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
+const subtitles = readFileSync(join(source, "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "utf8");
 const parts = [
   ...["OnSrtParsed", "SubOff", "LoadSub", "ResetSubContent", "SubtitlePosition", "RenderSubAt"]
     .map((name) => routine(subtitles, name)),

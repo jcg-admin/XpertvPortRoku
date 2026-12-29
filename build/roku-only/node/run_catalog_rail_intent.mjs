@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "history-return"].includes(phase));
-const app = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const app = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const routines = ["EnterContent", "MaybeEnterPending", "Move", "IsLiveSection"];
 const historyReturn = phase === "history-return";
 if (historyReturn) routines.push("MoveBack");

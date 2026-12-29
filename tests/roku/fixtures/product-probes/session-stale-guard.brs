@@ -42,6 +42,6 @@ sub Main()
     m.top.sessionStale = true
     OnSessionStale({GetData:Data,signal:true})
     check_value("Second stale signal after starting stays single-flight",1,m.requests)
-    check_value("Check intent is upstream of the guard; never executed by spy",4,m.otaIntent)
+    check_value("Stale-session renewal never requests an OTA check",0,m.otaIntent)
     print "FAILURES="; m.failures
 end sub

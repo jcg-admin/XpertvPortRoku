@@ -19,7 +19,7 @@ def main():
     cli.add_argument("brs", type=Path)
     cli.add_argument("--expected", choices=("red", "green"), required=True)
     args = cli.parse_args()
-    content = current(args.source, "components/HomeScreen.brs").read_bytes()
+    content = current(args.source, "components/HomeScreen/HomeScreen.brs").read_bytes()
     assignment, = re.findall(rb"(?m)^    m.VOD_GENRES = \[\r?\n[\s\S]*?^    \]", content)
     setup = b"sub ConfigureGenres()\n" + assignment + b"\nend sub\n"
     names = ["LoadVodPage", "SetGridError"]

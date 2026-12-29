@@ -11,7 +11,7 @@ from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = Path("xupertv-roku")
-TASK = APP / "components/Tasks/CodecProbeTask.brs"
+TASK = APP / "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 # Nombre, función, evento, datos y resultado. 0 representa vencimiento.

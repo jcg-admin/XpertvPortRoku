@@ -64,3 +64,25 @@ por revisión y localizador. La trazabilidad se audita por cambios, no
 por calendario. Se selecciona el siguiente trabajo según evidencia y
 dependencias; un perfil nativo pendiente no congela la caracterización
 local o el cierre documental independiente.
+
+Capacidad y resguardo preventivos
+=================================
+
+Antes de integrar, registrar ``df`` para los volúmenes de trabajo y de
+persistencia, ``du`` por ruta, ``git count-objects -vH`` y
+``git worktree list --porcelain``. Distinguir bloques asignados de
+tamaño lógico y no sumar dos veces enlaces al mismo inodo. Una marca
+``prunable`` no acredita recuperación de un worktree ni autoriza
+retirarlo. Si falta espacio, trasladar los trabajos reproducibles a
+un volumen temporal con capacidad; mantener una reserva que cubra
+el pack entrante, índice, archivos modificados y la escritura atómica.
+
+Retirar sólo cachés, extracciones o resultados reproducibles cuya
+recuperación se comprobó. Verificar el origen, materializar en un
+directorio aislado y comparar las huellas antes de borrar la copia
+expandida. Conservar el archivo original, los insumos offline
+necesarios, los expedientes y el historial. Un inventario de packs
+o una igualdad por nombre no acredita redundancia de objetos.
+Los PDF de referencia se conservan en una sola copia local
+verificada y excluida, que las especialidades leen sin multiplicar
+la extracción completa. No incluirlos en bundles.

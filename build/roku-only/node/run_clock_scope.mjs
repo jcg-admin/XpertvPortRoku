@@ -33,7 +33,7 @@ try {
   console.log("PASS complete clock composition");
 
   for (const consumer of ["HomeScreen", "VideoPlayer"]) {
-    const xml = join(stage, "components", consumer + ".xml");
+    const xml = join(stage, "components", consumer === "VideoPlayer" ? "VideoPlayer/VideoPlayer.xml" : "HomeScreen/HomeScreen.xml");
     const original = readFileSync(xml, "utf8");
     const lines = original.split(/(?<=\n)/);
     const imports = lines.filter((line) => line.includes(pkgClock));

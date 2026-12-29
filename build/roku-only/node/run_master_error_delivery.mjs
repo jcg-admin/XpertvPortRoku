@@ -17,12 +17,12 @@ try {
     const entry = join(dir, "Test.brs");
     writeFileSync(join(dir, "manifest"), "title=Proxy delivery model\nmajor_version=1\n");
     writeFileSync(entry, [
-        extract("components/Tasks/ManifestProxy.brs", "ServeOne"),
-        extract("components/LiveManifestTransport.brs", "StartLive")
+        extract("components/VideoPlayer/hls/ManifestProxy.brs", "ServeOne"),
+        extract("components/VideoPlayer/hls/LiveManifestTransport.brs", "StartLive")
             .replace('createObject("roSGNode", "ManifestProxy")', "MakeFixtureProxy()"),
         `function CheckProxyStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,
-        extract("components/LiveManifestTransport.brs", "OnProxyError"),
-        extract("components/LiveManifestTransport.brs", "RetireProxyForVod"),
+        extract("components/VideoPlayer/hls/LiveManifestTransport.brs", "OnProxyError"),
+        extract("components/VideoPlayer/hls/LiveManifestTransport.brs", "RetireProxyForVod"),
         ...["ManifestErrorDeliveryTests.brs", "check_value.brs"].map(
             name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))
     ].join("\n"));

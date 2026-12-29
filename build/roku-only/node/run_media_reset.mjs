@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = ["OnVideoFormat", "OnAudioFormat", "PlayUrl"].map((name) => routine(player, name));
 if (player.includes("function OwnsVideoFormatEvent(")) {

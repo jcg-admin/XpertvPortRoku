@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const transport = read("components/LiveManifestTransport.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const transport = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
 const portalCleanup = ["DetachVodPortalTask", "FailVodPortalSelection"]
   .filter((name) => player.includes(`sub ${name}(`))
   .map((name) => routine(player, name));

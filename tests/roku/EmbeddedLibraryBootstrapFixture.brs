@@ -1,0 +1,134 @@
+sub Main()
+    TestBootstrap("ready")
+    TestBootstrap("invalid-child")
+    TestBootstrap("refused")
+    TestBootstrap("wrong-type")
+    TestBootstrap("missing-ack")
+    TestBootstrap("timeout")
+    TestBootstrap("failure")
+    TestBootstrap("observer")
+    TestBootstrap("timer")
+    TestBootstrap("no-loader")
+end sub
+
+sub TestBootstrap(scenario as String)
+    m.mode = scenario
+    m.creates = 0
+    m.calls = 0
+    m.removes = 0
+    m.loaderRemoves = 0
+    m.loaderRetiredBeforeDetach = false
+    m.ownerFirst = false
+    m.loader = { role: "loader", loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.errorLabel = { visible: false, text: "" }
+    m.deadline = { control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
+    m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
+    scene = m
+    m.top.scene = scene
+    m.loader.scene = scene
+    m.deadline.scene = scene
+    Init()
+    if scenario = "observer" or scenario = "timer" or scenario = "no-loader"
+        VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
+        if scenario = "observer" then VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
+        if scenario <> "observer" then VerifyBootstrap(m.loaderRemoves = 0, scenario + "-detach")
+        VerifyBootstrapError(scenario)
+        return
+    end if
+    VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
+    if scenario = "timeout"
+        OnLibraryTimeout()
+    else if scenario = "failure"
+        m.loader.loadStatus = "failed"
+        OnLibraryLoadStatus()
+    end if
+    m.loader.loadStatus = "ready"
+    OnLibraryLoadStatus()
+    OnLibraryLoadStatus()
+    OnLibraryTimeout()
+    if scenario = "ready"
+        m.sentinel.role = "updated-exact-root"
+        VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
+    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+        VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1 and m.removes = 1, scenario)
+    else if scenario = "invalid-child"
+        VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1, scenario)
+    else
+        VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 0, scenario)
+    end if
+    shouldCall = scenario = "ready" or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+    VerifyBootstrap((shouldCall and m.calls = 1 and m.ownerFirst) or (not shouldCall and m.calls = 0), scenario + "-activation")
+    VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed, scenario + "-retired")
+    if scenario = "ready"
+        VerifyBootstrap(m.loaderRemoves = 0 and m.libraryLoader <> invalid, scenario + "-detach")
+    else
+        VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
+    end if
+    VerifyBootstrapError(scenario)
+end sub
+
+sub VerifyBootstrapError(scenario as String)
+    if scenario = "ready"
+        VerifyBootstrap(not m.errorLabel.visible, scenario + "-message")
+    else
+        VerifyBootstrap(m.errorLabel.visible and m.errorLabel.text = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.", scenario + "-message")
+    end if
+end sub
+
+function FixtureObserve(field as String, callback as String) as Boolean
+    if field = "loadStatus"
+        if m.scene.mode = "observer" or m.scene.loader.uri <> "" or callback <> "OnLibraryLoadStatus" then return false
+        m.scene.loader.observed = true
+    else if m.scene.mode = "timer" or field <> "fire" or callback <> "OnLibraryTimeout"
+        return false
+    end if
+    return true
+end function
+
+sub FixtureUnobserve(field as String)
+    if field = "loadStatus" then m.scene.loader.observed = false
+end sub
+
+function FixtureFindNode(id as String) as Dynamic
+    if id = "bootstrapError" then return m.scene.errorLabel
+    if id <> "libraryDeadline" then return invalid
+    return m.scene.deadline
+end function
+
+function FixtureCreate(kind as String) as Dynamic
+    if kind = "ComponentLibrary"
+        if m.scene.mode = "no-loader" then return invalid
+        return m.scene.loader
+    end if
+    if kind <> "XuperTVLib:LibraryRoot" then return invalid
+    m.scene.creates++
+    if m.scene.mode = "invalid-child" then return invalid
+    return m.scene.sentinel
+end function
+
+function FixtureCall(name as String) as Dynamic
+    m.scene.calls++
+    m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus <> "ready"
+    if name <> "ActivateLibraryUi" then return invalid
+    if m.scene.mode = "refused" then return false
+    if m.scene.mode = "wrong-type" then return "true"
+    if m.scene.mode = "missing-ack" then return invalid
+    return true
+end function
+
+sub FixtureRemove(child as Object)
+    if child.role = "exact-root" then m.scene.removes++
+    if child.role = "loader"
+        m.scene.loaderRemoves++
+        m.scene.loaderRetiredBeforeDetach = not child.observed and m.scene.deadline.control = "stop" and not m.scene.libraryPending
+    end if
+end sub
+
+sub VerifyBootstrap(condition as Boolean, label as String)
+    if condition
+        print "PASS " + label
+    else
+        print "FAIL " + label
+    end if
+end sub

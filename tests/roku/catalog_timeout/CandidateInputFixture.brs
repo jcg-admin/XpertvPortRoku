@@ -9,11 +9,15 @@ sub Main()
     PortalRequestTask()
     check_value("Only nonempty string entries become attempts", 2, m.sent.Count())
     check_value("Usable values keep supplied order and win over singular input", first+"|"+second, m.sent[0].target+"|"+m.sent[1].target)
-    reset_net([first,first,second],[0,0,0])
+    reset_net([first,first,second],[0,0])
     m.top.url = fallback
-    m.responses = ["","",""]
+    m.responses = ["",""]
     PortalRequestTask()
-    check_value("Existing repeated candidates retain order and multiplicity", first+"|"+first+"|"+second, m.sent[0].target+"|"+m.sent[1].target+"|"+m.sent[2].target)
+    targets = []
+    for each transfer in m.sent
+        targets.Push(transfer.target)
+    end for
+    check_value("Repeated candidates retain first-seen order without another attempt", FormatJson([first,second]), FormatJson(targets))
     reset_net([invalid,7,""],[0])
     m.top.url = fallback
     m.responses = [""]

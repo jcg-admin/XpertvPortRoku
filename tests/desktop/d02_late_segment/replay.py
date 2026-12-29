@@ -60,6 +60,7 @@ def main():
     reader = src.with_name("BridgeHlsFileReads.cs")
     if reader.is_file():
         shared_reads = reader.read_text(encoding="utf-8-sig")
+        shared_reads = shared_reads.replace("Thread.Sleep(35)", "WaitForSegmentRetryFixture(35)")
         standalone = "    internal static class BridgeHlsFileReads"
         if standalone in shared_reads:
             fragment += shared_reads[shared_reads.index(standalone):shared_reads.rindex("\n}")] + "\n"

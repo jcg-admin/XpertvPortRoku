@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green", "trace-red", "trace-green", "legacy-red", "legacy-green"].includes(phase));
-const script = readFileSync(join(source, "components", "VideoPlayer.brs"), "utf8");
+const script = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 const routines = [...script.matchAll(/^sub PlayUrl\([^\n]*\n[\s\S]*?^end sub\r?$/gmi)];
 assert.equal(routines.length, 1);
 const markerCase = phase.startsWith("handoff-");

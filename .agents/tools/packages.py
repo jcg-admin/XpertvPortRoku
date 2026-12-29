@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import zipfile
 
+from roku_channel_root import development_channel
+
 ROOT = Path(__file__).resolve().parents[2]
 CHANNEL = ROOT / "xupertv-roku"
 
@@ -41,15 +43,19 @@ def build(root, target):
             archive.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED, 6)
 
 
+def write_canonical_members(archive, entries):
+    """Escribe miembros ordenados con metadatos fijos en un ZIP ya abierto."""
+    for name, data in sorted(entries):
+        item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+        item.create_system = 3
+        item.external_attr = 0o100644 << 16
+        archive.writestr(item, data)
+
+
 def build_canonical(root, target):
     """Empaqueta miembros ordenados sin variaciones de zlib o plataforma."""
     with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_STORED) as archive:
-        for name, data in sorted(members(root)):
-            item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
-            item.create_system = 3
-            item.external_attr = 0o100644 << 16
-            archive.writestr(item, data)
-
+        write_canonical_members(archive, members(root))
 
 def inventory(path):
     entries = {}
@@ -88,7 +94,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("plan",))
     parser.parse_args()
-    print(json.dumps(source_inventory(CHANNEL), sort_keys=True))
+    with development_channel(ROOT, CHANNEL) as channel:
+        print(json.dumps(source_inventory(channel), sort_keys=True))
     return 0
 
 

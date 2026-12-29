@@ -8,11 +8,18 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from xml.etree import ElementTree
 
+from roku_channel_root import development_channel
+
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "xupertv-roku"
 
 
 def inventory():
+    with development_channel(ROOT, APP) as channel:
+        return inventory_channel(channel)
+
+
+def inventory_channel(channel):
     rows = set()
     definitions = defaultdict(set)
     references = []
@@ -22,7 +29,7 @@ def inventory():
     def record(kind, target, origin="", number=0):
         rows.add((path, number, origin, kind, target))
 
-    files = {p.relative_to(APP).as_posix(): p for p in APP.rglob("*") if p.is_file()}
+    files = {p.relative_to(channel).as_posix(): p for p in channel.rglob("*") if p.is_file()}
     for path, file in sorted(files.items()):
         ext = file.suffix
         record("file", ext or "manifest")

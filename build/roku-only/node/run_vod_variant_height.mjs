@@ -14,7 +14,7 @@ const fixtures = ["VodVariantHeightTests.brs", "check_value.brs"].map(name =>
 const temp = mkdtempSync(join(tmpdir(), "xpr-variant-height-"));
 try {
   const program = join(temp, "Control.brs");
-  writeFileSync(program, [...routines.map(row => row[0]), read("VodFallbackSelection"), ...fixtures, `function CheckAvcHeight() as Boolean\nreturn ${phase.startsWith("avc-")}\nend function`].join("\n"));
+  writeFileSync(program, [...routines.map(row => row[0]), readFileSync(join(source, "components/VideoPlayer/vod/VodFallbackSelection.brs"), "utf8"), ...fixtures, `function CheckAvcHeight() as Boolean\nreturn ${phase.startsWith("avc-")}\nend function`].join("\n"));
   const run = spawnSync(resolve(interpreter), ["-r", temp, program], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);

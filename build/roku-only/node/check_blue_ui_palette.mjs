@@ -40,8 +40,8 @@ test("The shared theme has blue accents with readable text", () => {
   assert.ok(contrast(color("THEME_TEXT"), color("THEME_ACCENT")) >= 4.5);
   assert.ok(contrast(color("THEME_ACCENT_LT"), color("THEME_SURFACE")) >= 4.5);
 });
-for (const path of ["components/HomeScreen.brs", "components/HomeScreen.xml",
-  "components/VideoPlayer.brs", "components/VideoPlayer.xml"]) {
+for (const path of ["components/HomeScreen/HomeScreen.brs", "components/HomeScreen/HomeScreen.xml",
+  "components/VideoPlayer/VideoPlayer.brs", "components/VideoPlayer/VideoPlayer.xml"]) {
   test(`${path} has no purple or pink literals`, () => {
     const unexpected = [...new Set([...read(path).matchAll(/0x([0-9A-F]{6})[0-9A-F]{2}\b/gi)]
       .filter(match => isPurpleOrPink(match[1])).map(match => match[0]))].sort();

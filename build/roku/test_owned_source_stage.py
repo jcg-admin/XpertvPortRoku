@@ -5,15 +5,64 @@ import contextlib
 import io
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
 import prepare_sources as candidate
 
 
+class ActiveHomeScreenLayoutTest(unittest.TestCase):
+    def setUp(self):
+        library = candidate.ROOT / candidate.LIB_ROOT
+        self.source = library if library.is_dir() else candidate.ROOT / candidate.OWNED_CHANNEL
+
+    def test_component_tree_owns_home_screen_and_its_private_xml_components(self):
+        source = self.source
+        components = source / "components"
+        home = components / "HomeScreen"
+        for name in ("HomeScreen", "CodecProbeTask", "CatalogStateView", "PlaybackErrorDialog"):
+            with self.subTest(component=name):
+                folder = home if name == "HomeScreen" else home / name
+                xml = folder / (name + ".xml")
+                script = folder / (name + ".brs")
+                self.assertEqual(list(components.rglob(name + ".xml")), [xml])
+                self.assertEqual(list(components.rglob(name + ".brs")), [script])
+                node = ET.parse(xml).getroot()
+                self.assertEqual(node.get("name"), name)
+                owned_script = "pkg:/" + script.relative_to(source).as_posix()
+                self.assertIn(owned_script, [child.get("uri") for child in node.findall("script")])
+                for child in node.findall("script"):
+                    uri = child.get("uri")
+                    self.assertTrue(uri.startswith("pkg:/"), uri)
+                    self.assertTrue((source / uri.removeprefix("pkg:/")).is_file(), uri)
+
+
+    def test_scene_loads_help_only_in_its_dialog_owner(self):
+        components = self.source / "components"
+        home = components / "HomeScreen"
+        owners = {}
+        for path in components.rglob("*.xml"):
+            node = ET.parse(path).getroot()
+            for script in node.findall("script"):
+                uri = script.get("uri", "")
+                if uri.endswith("/HelpContent.brs"):
+                    owners.setdefault(node.get("name"), []).append(uri)
+        dialog_path = home / "PlaybackErrorDialog" / "PlaybackErrorDialog.brs"
+        self.assertIn("Help_Get(", dialog_path.read_text(encoding="utf-8"))
+        help_uri = "pkg:/components/HomeScreen/PlaybackErrorDialog/HelpContent.brs"
+        self.assertEqual(owners, {"PlaybackErrorDialog": [help_uri]})
+
+    def test_root_scene_does_not_load_unused_device_flags(self):
+        scene = self.source / "components/MainScene.xml"
+        uris = [script.get("uri") for script in ET.parse(scene).getroot().findall("script")]
+        self.assertNotIn("pkg:/source/DeviceFeatureFlags.brs", uris)
+
+
 class OwnedSourceStageTest(unittest.TestCase):
     def setUp(self):
         self.revision = "0" * 40
+        self.composed = None
         self.object_type = b"commit\n"
         self.resolved_revision = self.revision
         self.files = {
@@ -32,21 +81,234 @@ class OwnedSourceStageTest(unittest.TestCase):
             return self.object_type
         if args == ("rev-parse", "--verify", "--end-of-options", self.revision + "^{commit}"):
             return self.resolved_revision.encode("ascii") + b"\n"
-        self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku"))
+        self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku",
+                                 "xupertv-app", "xupertv-lib"))
         modes = {"source/symlink.brs": b"120000"}
-        return b"".join(modes.get(name, b"100644") + b" blob 0\txupertv-roku/"
-                        + name.encode() + b"\0" for name in self.files)
+        paths = self.composed if self.composed is not None else {
+            "xupertv-roku/" + name: data for name, data in self.files.items()
+        }
+        return b"".join(modes.get(path.split("/src/", 1)[-1].removeprefix("xupertv-roku/"), b"100644")
+                        + b" blob 0\t" + path.encode() + b"\0" for path in paths)
 
     def read_blob(self, commit, name):
         self.assertEqual(commit, self.revision)
         if name == "build/roku-only/profiles/VideoBridgeFactory.brs":
             return b'function ReadVideoBridgeHost() as String\n    return ""\nend function\nfunction CreateVideoBridgeTask() as Dynamic\n    return invalid\nend function\n'
+        if self.composed is not None:
+            return self.composed[name]
         self.assertTrue(name.startswith("xupertv-roku/"))
         return self.files[name.removeprefix("xupertv-roku/")]
 
-    def prepare(self, output):
+    def prepare(self, output, *, development=False, flat_replay=False):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
-            return candidate.prepare_owned_stage(self.revision, output)
+            options = {"flat_replay": True} if flat_replay else {}
+            return candidate.prepare_owned_stage(self.revision, output, development=development, **options)
+
+    def use_composition(self):
+        app, lib = "xupertv-app/src/", "xupertv-lib/src/"
+        assets = ("images/icon_focus_hd.png", "images/icon_side_hd.png",
+                  "images/splash_hd.jpg", "images/splash_fhd.jpg")
+        self.composed = {}
+        for path, raw in self.files.items():
+            self.composed[(app if path in ("manifest", "NOTICE.txt", "source/Main.brs") else lib) + path] = raw
+        self.composed.update({app + member: b"app artwork" for member in assets})
+        self.composed[lib + "manifest"] = b"title=Library descriptor\n" + self.files["manifest"]
+        return app, lib
+
+    def test_composes_one_channel_without_staging_lib_descriptor_or_custody(self):
+        app, lib = self.use_composition()
+        self.composed[lib + "installer/publisher.py"] = b"custody only"
+        self.composed[lib + "components/bridge/BridgeTask.brs"] = b"profile excluded"
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            proof = self.prepare(output)
+            self.assertEqual((output / "manifest").read_bytes(), self.composed[app + "manifest"])
+            self.assertEqual((output / "source/Main.brs").read_bytes(), self.composed[app + "source/Main.brs"])
+            self.assertIn("components/Tasks/PortalRequestTask.xml", proof["files"])
+            self.assertNotIn("installer/publisher.py", proof["files"])
+            self.assertNotIn("components/bridge/BridgeTask.brs", proof["files"])
+            self.assertEqual(proof["source_roots"], [app.rstrip("/"), lib.rstrip("/")])
+            self.assertEqual(proof["version"], "2.0.56")
+            self.assertFalse(proof["package_generated"])
+
+    def test_development_keeps_authentic_factory_and_omits_the_descriptor(self):
+        app, lib = self.use_composition()
+        factory = "source/VideoBridgeFactory.brs"
+        self.composed[lib + factory] = b'sub Marker()\nend sub\n'
+        self.composed[lib + "components/bridge/BridgeTask.brs"] = b"development Bridge"
+        self.composed[lib + "components/DebugScreen.brs"] = b"development debug"
+        self.composed[lib + "components/DebugScreen.xml"] = b"<component />"
+        self.composed[lib + "components/MainScene.xml"] = (
+            b'<component><children><DebugScreen id="debugScreen"/></children></component>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            developer = self.prepare(root / "developer", development=True)
+            owned = self.prepare(root / "owned")
+            self.assertEqual(developer["source_profile"], "development")
+            self.assertNotIn("source_profile", owned)
+            self.assertEqual((root / "developer" / factory).read_bytes(), self.composed[lib + factory])
+            self.assertNotEqual((root / "owned" / factory).read_bytes(), self.composed[lib + factory])
+            for name in ("components/DebugScreen.brs", "components/bridge/BridgeTask.brs"):
+                self.assertIn(name, developer["files"])
+                self.assertNotIn(name, owned["files"])
+            self.assertIn(b"DebugScreen", (root / "developer/components/MainScene.xml").read_bytes())
+            self.assertNotIn(b"DebugScreen", (root / "owned/components/MainScene.xml").read_bytes())
+            self.assertEqual((root / "developer/manifest").read_bytes(), self.composed[app + "manifest"])
+            self.assertFalse(developer["package_generated"])
+            self.assertFalse(developer["network"])
+
+    def test_single_root_mixed_roots_wrong_owner_and_skew_are_rejected(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        variants = (
+            ("one-root", {name: raw for name, raw in original.items() if not name.startswith(lib)},
+             "both composed source roots"),
+            ("mixed", {**original, "xupertv-roku/manifest": self.files["manifest"]}, "Mixed"),
+            ("main", {**{name: raw for name, raw in original.items() if name != app + "source/Main.brs"},
+                      lib + "source/Main.brs": self.files["source/Main.brs"]}, "Incorrect composed source owner"),
+            ("version", {**original, lib + "manifest": self.files["manifest"].replace(b"build_version=56", b"build_version=55")},
+             "version differs"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, self.composed, expected in variants:
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, expected):
+                    self.prepare(Path(tmp) / label)
+
+    def test_transitional_app_bootstrap_requires_the_exact_owned_pair(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        prefix = "components/BootstrapScene/BootstrapScene"
+        xml, script = prefix + ".xml", prefix + ".brs"
+        xml_bytes = b'<component name="BootstrapScene" extends="Scene"/>'
+        script_bytes = b"sub Init()\nend sub\n"
+        cases = (
+            ("historic", {}, None),
+            ("pair", {app + xml: xml_bytes, app + script: script_bytes}, None),
+            ("xml-only", {app + xml: xml_bytes}, "Incomplete app bootstrap pair"),
+            ("script-only", {app + script: script_bytes}, "Incomplete app bootstrap pair"),
+            ("wrong-owner", {app + xml: xml_bytes, lib + script: script_bytes},
+             "Incorrect composed source owner"),
+            ("wrong-case", {app + xml.lower(): xml_bytes, app + script: script_bytes},
+             "Incorrect composed source owner"),
+            ("extra", {app + xml: xml_bytes, app + script: script_bytes,
+                       app + "components/BootstrapScene/Extra.brs": script_bytes},
+             "Incorrect composed source owner"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for development in (False, True):
+                for label, additions, error in cases:
+                    with self.subTest(development=development, scenario=label):
+                        self.composed = {**original, **additions}
+                        output = Path(tmp) / f"{development}-{label}"
+                        if error is not None:
+                            with self.assertRaisesRegex(ValueError, error):
+                                self.prepare(output, development=development)
+                            self.assertFalse(output.exists())
+                            continue
+                        report = self.prepare(output, development=development)
+                        self.assertFalse(report["package_generated"])
+                        if label == "pair" and development:
+                            self.assertEqual((output / xml).read_bytes(), xml_bytes)
+                            self.assertEqual((output / script).read_bytes(), script_bytes)
+                        else:
+                            self.assertTrue({xml, script}.isdisjoint(report["files"]))
+
+    def test_flat_owned_rejects_embedded_entry_before_writing_any_member(self):
+        app, _ = self.use_composition()
+        self.composed[app + "source/Main.brs"] = b'    scene = screen.CreateScene("BootstrapScene")\n'
+        prefix = app + "components/BootstrapScene/BootstrapScene"
+        self.composed[prefix + ".xml"] = b'<component name="BootstrapScene" extends="Scene"/>'
+        self.composed[prefix + ".brs"] = b"sub Init()\nend sub\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
+                with self.assertRaisesRegex(ValueError, "Embedded BootstrapScene entry"):
+                    candidate.stage_owned_sources(self.revision, stage)
+            self.assertEqual(list(stage.iterdir()), [])
+            proof = self.prepare(stage / "development", development=True)
+            self.assertIn("components/BootstrapScene/BootstrapScene.xml", proof["files"])
+
+    def test_development_flat_replay_projects_only_the_canonical_entry(self):
+        app, lib = self.use_composition()
+        original = b'sub Main()\r\n    scene = screen.CreateScene("BootstrapScene")\r\nend sub\r\n'
+        projected = original.replace(b'"BootstrapScene"', b'"MainScene"')
+        self.composed[app + "source/Main.brs"] = original
+        prefix = app + "components/BootstrapScene/BootstrapScene"
+        self.composed[prefix + ".xml"] = b'<component name="BootstrapScene" extends="Scene"/>'
+        self.composed[prefix + ".brs"] = b"sub Init()\nend sub\n"
+        self.composed[lib + "components/MainScene.xml"] = b'<component name="MainScene" extends="Scene"/>'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            direct = self.prepare(root / "direct", development=True)
+            replay = self.prepare(root / "replay", flat_replay=True)
+            self.assertEqual((root / "direct/source/Main.brs").read_bytes(), original)
+            self.assertEqual((root / "replay/source/Main.brs").read_bytes(), projected)
+            self.assertEqual(self.composed[app + "source/Main.brs"], original)
+            self.assertEqual(direct["source_profile"], "development")
+            self.assertNotIn("entry_projection", direct)
+            self.assertEqual(replay["source_profile"], "development-flat-replay")
+            self.assertEqual(replay["entry_projection"], {
+                "tracked_scene": "BootstrapScene", "staged_scene": "MainScene",
+                "tracked_sha256": candidate.sha(original), "staged_sha256": candidate.sha(projected),
+            })
+            self.assertEqual({name for name in direct["files"] if direct["files"][name] != replay["files"][name]},
+                             {"source/Main.brs"})
+            for bad_input in (
+                original + original, original.replace(b"BootstrapScene", b"MainScene"),
+                original.replace(b"scene =", b"other ="),
+                original.replace(b"CreateScene", b"createScene"),
+                original + b"\xff",
+            ):
+                self.composed[app + "source/Main.brs"] = bad_input
+                with self.subTest(bad_input=bad_input), self.assertRaisesRegex(ValueError, "canonical BootstrapScene"):
+                    self.prepare(root / "invalid", flat_replay=True)
+                self.assertFalse((root / "invalid").exists())
+            self.composed[app + "source/Main.brs"] = original
+            self.composed[lib + "components/MainScene.xml"] = b'<component name="MainScene" extends="Group"/>'
+            with self.assertRaisesRegex(ValueError, "legacy MainScene Scene"):
+                self.prepare(root / "wrong-scene", flat_replay=True)
+            self.assertFalse((root / "wrong-scene").exists())
+
+    def test_both_profiles_require_matching_library_manifest(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        descriptor = lib + "manifest"
+        candidates = (
+            ("missing", {name: raw for name, raw in original.items() if name != descriptor},
+             "Missing composed library manifest"),
+            ("skewed", {**original, descriptor: original[descriptor].replace(b"build_version=56", b"build_version=55")},
+             "version differs"),
+            ("matching", original, None),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for development in (False, True):
+                for label, self.composed, expected_error in candidates:
+                    with self.subTest(development=development, descriptor=label):
+                        output = Path(tmp) / f"{development}-{label}"
+                        if expected_error:
+                            with self.assertRaisesRegex(ValueError, expected_error):
+                                self.prepare(output, development=development)
+                            self.assertFalse(output.exists())
+                        else:
+                            proof = self.prepare(output, development=development)
+                            self.assertEqual(proof["version"], "2.0.56")
+                            self.assertEqual((output / "manifest").read_bytes(),
+                                             original[app + "manifest"])
+                            self.assertEqual(list(output.rglob("manifest")), [output / "manifest"])
+
+    def test_portable_identity_rejects_casefold_path_and_nonregular_source(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, rel in (
+                ("directory-case", "components/tasks/Extra.brs"),
+                ("file-case", "source/main.brs"),
+                ("different-kind", "source/symlink.brs"),
+            ):
+                self.composed = {**original, lib + rel: b"not a new portable member"}
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, "Unsafe|overlap|owner"):
+                    self.prepare(Path(tmp) / label)
 
     def test_composed_scene_ignores_host_text_newline_translation(self):
         scene_name = "components/MainScene.xml"
@@ -206,6 +468,57 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid owned product transport"):
                 self.prepare(Path(tmp) / "stage")
 
+    def test_video_component_preserves_only_the_existing_loopback_sites(self):
+        transport = "components/VideoPlayer/hls/LiveManifestTransport.brs"
+        proxy = "components/VideoPlayer/audio/TsAudioProxy.brs"
+        self.files[transport] = b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
+        self.files[proxy] = b'address = "127.0.0.1"'
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = self.prepare(Path(tmp) / "current")
+            self.assertIn(transport, proof["files"])
+            self.assertIn(proxy, proof["files"])
+            historical = "components/LiveManifestTransport.brs"
+            self.files[historical] = self.files[transport]
+            with self.assertRaisesRegex(ValueError, "Private literal"):
+                self.prepare(Path(tmp) / "duplicate")
+            del self.files[historical]
+            self.files[transport] += b'\nbackup = "http://127.0.0.1:9000/live.m3u8"'
+            with self.assertRaisesRegex(ValueError, "Private literal"):
+                self.prepare(Path(tmp) / "unexpected")
+
+    def move_fixture_transport(self):
+        old = "components/Tasks/PortalRequestTask"
+        new = "components/portal/PortalRequestTask"
+        for suffix in (".brs", ".xml"):
+            self.files[new + suffix] = self.files.pop(old + suffix).replace(
+                old.encode(), new.encode())
+
+    def test_functional_layout_stages_portal_and_excludes_bridge(self):
+        self.move_fixture_transport()
+        for suffix in (".brs", ".xml"):
+            self.files["components/bridge/BridgeTask" + suffix] = b"excluded"
+        self.files["components/playback/audio/TsAudioProxy.brs"] = b'address = "127.0.0.1"'
+        with tempfile.TemporaryDirectory() as tmp:
+            report = self.prepare(Path(tmp) / "stage")
+        self.assertIn("components/portal/PortalRequestTask.xml", report["files"])
+        self.assertIn("components/playback/audio/TsAudioProxy.brs", report["files"])
+        self.assertFalse(any(name.startswith("components/bridge/") for name in report["files"]))
+        self.assertFalse(report["package_generated"])
+
+    def test_mixed_or_duplicate_transport_paths_are_rejected(self):
+        old = "components/Tasks/PortalRequestTask"
+        new = "components/portal/PortalRequestTask"
+        historical = {old + ext: self.files[old + ext] for ext in (".brs", ".xml")}
+        self.move_fixture_transport()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.files[old + ".brs"] = historical[old + ".brs"]
+            with self.assertRaisesRegex(ValueError, "Ambiguous owned product transport"):
+                self.prepare(Path(tmp) / "mixed")
+            self.files.update(historical)
+            with self.assertRaisesRegex(ValueError, "Ambiguous owned product transport"):
+                self.prepare(Path(tmp) / "duplicate")
+        self.assertIn(new + ".xml", self.files)
+
     def invoke_cli(self, output, proof):
         args = ["prepare_sources.py", "--revision", self.revision, "--proof", str(proof), str(output)]
         with patch("sys.argv", args), patch.object(candidate, "git", self.git_tree), \
@@ -283,7 +596,8 @@ class OwnedSourceStageTest(unittest.TestCase):
                 candidate.main()
         self.assertEqual(stopped.exception.code, 0)
         help_text = stdout.getvalue()
-        self.assertNotIn("--profile", help_text)
+        self.assertIn("--profile {owned-roku,development", help_text)
+        self.assertNotIn("--authorization", help_text)
         self.assertNotIn("--bsc", help_text)
         self.assertNotIn("0006", help_text)
 

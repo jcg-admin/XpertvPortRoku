@@ -2,6 +2,14 @@ function FixtureScene() as Dynamic
     return m.scene
 end function
 
+function FixtureHasField(name as String) as Boolean
+    return m.DoesExist(name)
+end function
+
+function FixtureSameScene(node as Object) as Boolean
+    return m.nodeId = node.nodeId
+end function
+
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     if Type(value) = "roAssociativeArray" then return ""
@@ -60,7 +68,7 @@ sub Main()
     check_value("Detached response yields no data or pending renewal", true, result = invalid and status.renewing = false)
     check_value("Detached response does not consume retry cooldown", 0, m.registry.writes)
 
-    scene = {sessionStale:false}
+    scene = {sessionStale:false, HasField:FixtureHasField}
     m.top.scene = scene
     Api_ParseOp(refused, status)
     check_value("First attached refusal can still request recovery", true, scene.sessionStale and status.renewing)
@@ -89,5 +97,58 @@ sub Main()
             check_value("Malformed application envelope does not trigger renewal or persist cooldown", true, result = invalid and not scene.sessionStale and not status.renewing and m.registry.writes = 0)
         end for
     end if
+    if m.checkBoundary
+        m.registry.timestamp = invalid
+        m.registry.writes = 0
+        status.renewing = true
+        scene.sessionStale = true
+        samples = ["null", "[]", "{}", "{""returnCode"":0.5}", "{""returnCode"":false}"]
+        for each raw in samples
+            result = Api_ParseOp(raw, status)
+            check_value("Unclassified response preserves pending state", true, result = invalid and scene.sessionStale and status.renewing and m.registry.writes = 0)
+        end for
+        samples = ["{""returnCode"":""0"",""data"":false}", "{""returnCode"":0,""data"":[]}", "{""returnCode"":0,""data"":""""}"]
+        expected = ["false", "[]", Chr(34) + Chr(34)]
+        for index = 0 to samples.Count() - 1
+            result = Api_ParseOp(samples[index], status)
+            check_value("Successful payload bytes remain unchanged", expected[index], FormatJson(result))
+        end for
+        check_value("Successful payloads leave pending flags untouched", true, scene.sessionStale and status.renewing and m.registry.writes = 0)
+        scene.sessionStale = false
+        status.renewing = false
+        result = Api_ParseOp("{""returnCode"":"" 0 "",""data"":true}", status)
+        check_value("Padded zero remains failure, not success", true, result = invalid and scene.sessionStale and status.renewing and m.registry.writes = 1)
+        scene.sessionStale = false
+        result = Api_ParseOp("{""returnCode"":""fixture_expired""}")
+        check_value("Expiry does not require a status output", true, result = invalid and scene.sessionStale and m.registry.writes = 1)
+        m.top.scene = invalid
+        result = Api_ParseOp("{""returnCode"":""fixture_expired""}", status)
+        check_value("Detached expiry preserves an existing pending status", true, result = invalid and status.renewing and m.registry.writes = 1)
+    end if
+    if m.checkSignalOwner then CheckSignalOwner(refused)
     print "FAILURES=";m.failures
+end sub
+
+sub CheckSignalOwner(refused as String)
+    child = {nodeId:"library", sessionStale:false, HasField:FixtureHasField}
+    host = {nodeId:"host", sessionStale:false, librarySignalOwner:child, HasField:FixtureHasField, IsSameNode:FixtureSameScene}
+    m.top.scene = host
+    m.registry.timestamp = invalid
+    m.registry.writes = 0
+    status = {renewing:false}
+    result = Api_ParseOp(refused, status)
+    check_value("Embedded signal reaches library owner only", true, result = invalid and child.sessionStale and not host.sessionStale and status.renewing and m.registry.writes = 1)
+    missingField = {nodeId:"not-owner", HasField:FixtureHasField}
+    for each owner in [invalid, host, missingField]
+        host.librarySignalOwner = owner
+        host.sessionStale = false
+        status.renewing = false
+        m.registry.timestamp = invalid
+        m.registry.writes = 0
+        result = Api_ParseOp(refused, status)
+        check_value("Declared host without a valid child does not consume cooldown", true, result = invalid and not host.sessionStale and not status.renewing and m.registry.writes = 0)
+    end for
+    m.top.scene = missingField
+    result = Api_ParseOp(refused, status)
+    check_value("Flat scene without a declared signal does not consume cooldown", true, result = invalid and not status.renewing and m.registry.writes = 0)
 end sub

@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const path = join(source, "components/VodVariantRecovery.brs");
-const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const path = join(source, "components/VideoPlayer/vod/VodVariantRecovery.brs");
+const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const watchdog = phase === "watchdog-green";
 const parts = [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "MakeFallbackFixtureTimer()"), routine(recovery, "OnVodFallbackTimer"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
@@ -32,17 +32,17 @@ const parts = [routine(recovery, "TryNextVodVariant").replace('CreateObject("roS
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 parts.push('function CheckWatchdogFallback() as Boolean\nreturn ' + watchdog + '\nend function');
 if (watchdog) {
-  const watchdogSource = read("components/VodPlaybackWatchdog.brs");
+  const watchdogSource = read("components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
   for (const name of ["OnVodWatchdog", "RetireVodWatchdog"]) {
     parts.push(routine(watchdogSource, name));
   }
 }
 if (recovery.includes("ClearPlaybackError()")) {
-  parts.push(routine(read("components/VideoPlayer.brs"), "ClearPlaybackError"));
+  parts.push(routine(read("components/VideoPlayer/VideoPlayer.brs"), "ClearPlaybackError"));
 }
 if (recovery.includes("sub RetireVodFallbackTimer(")) parts.push(routine(recovery, "RetireVodFallbackTimer"));
 if (recovery.includes("FindNextDirectVodVariant(")) {
-  parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
+  parts.push(routine(read("components/VideoPlayer/vod/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }
 if (recovery.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));

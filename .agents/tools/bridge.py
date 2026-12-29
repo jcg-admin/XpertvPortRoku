@@ -10,7 +10,7 @@ from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = Path("xupertv-roku")
-TASK = APP / "components/Tasks/BridgeTask.brs"
+TASK = APP / "components/bridge/BridgeTask.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 CASES = [
     ("stop", False, 200, {"ok": True}, "async_fallo"),

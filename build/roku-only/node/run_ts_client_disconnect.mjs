@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase),
   "Usage: node run_ts_client_disconnect.mjs SOURCE BRS red|green");
-const code = readFileSync(join(source, "components/Tasks/TsAudioProxy.brs"), "utf8");
+const code = readFileSync(join(source, "components/VideoPlayer/audio/TsAudioProxy.brs"), "utf8");
 function routine(name) {
   const matches = [...code.matchAll(
     new RegExp(`^function ${name}\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$`, "gm"),

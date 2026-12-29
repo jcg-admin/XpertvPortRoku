@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const projectionPath = join(source, "components/PlaybackStatusProjection.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
 const parts = [routine(projection, "OnStatusMessage"),
   readFileSync(new URL("LiveStatusNoticeFixture.brs", import.meta.url), "utf8"),

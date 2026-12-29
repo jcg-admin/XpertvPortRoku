@@ -54,9 +54,12 @@ namespace XuperTvBridge
                     try { if (Directory.Exists(directory)) Directory.Delete(directory, true); } catch { }
                 };
                 if (queueCleanup != null) queueCleanup(cleanup);
-                else if (!ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(250); cleanup(); }))
+                else
                 {
-                    cleanup();
+                    bool queued = false;
+                    try { queued = ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(250); cleanup(); }); }
+                    catch (NotSupportedException) { }
+                    if (!queued) cleanup();
                 }
             }
         }

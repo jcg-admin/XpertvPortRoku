@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,9 +8,9 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after", "intent-red", "trailing-red", "embedded-preview"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const theme = "xupertv-roku/source/VisualTheme.brs";
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const theme = "roku:/source/VisualTheme.brs";
 const program = [];
 function append(path, names) {
   for (const name of names) {
@@ -34,7 +35,7 @@ program.push(`function CheckRailIntent() as Boolean\nreturn ${phase !== "before"
 if (phase !== "before") {
   append(home + ".brs", ["MaybeEnterPending"]);
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/CatalogViewport\.brs"/);
-  append("xupertv-roku/source/CatalogViewport.brs", ["NextCatalogGridIndex"]);
+  append("roku:/source/CatalogViewport.brs", ["NextCatalogGridIndex"]);
 }
 if (phase === "before") program.push("sub MaybeEnterPending()\nend sub");
 const lab = mkdtempSync(join(tmpdir(), "xpr-grid-direction-"));

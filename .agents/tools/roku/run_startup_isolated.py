@@ -21,8 +21,8 @@ for name in names:
     print("SOURCE", name, hashlib.sha256(match).hexdigest())
 fixture = repo.joinpath("tests/roku/fixtures/product-probes/startup-isolated.brs").read_bytes()
 expected = {
-    "account-init", "account-ota-boundary", "account-home", "account-home-once",
-    "no-account-init", "no-account-registration-boundary", "no-account-ota-boundary",
+    "account-init", "account-no-ota", "account-home", "account-home-once",
+    "no-account-init", "no-account-registration-boundary", "no-account-no-ota",
     "no-account-waits",
 }
 assert subprocess.check_output([str(brs), "--version"], text=True).strip() == "0.45.0"

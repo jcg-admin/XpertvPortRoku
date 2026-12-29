@@ -13,15 +13,17 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "edition-red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "edition-red", "green", "scope"].includes(phase),
   "Usage: node run_grid_probe_result.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/HomeScreen.brs");
+const player = read("components/HomeScreen/HomeScreen.brs");
 const parts = [routine(player, "OnCodecProbeResult"), routine(player, "OnGridCodecProbeDone"),
+  ...["SyncGridCodecProbeScope", "IsVodFilterContext", "IsVodSection"].map(name => routine(player, name)),
+  `function IncludeResultScopeCase() as Boolean\nreturn ${phase === "scope"}\nend function`,
   ...(phase === "red" ? [] : [routine(player, "OnDetailCodecProbeResult")]),
   ...(phase === "red" ?
     [readFileSync(new URL("GridProbeResultFixture.brs", import.meta.url), "utf8").replace("    CheckEditionBadge(activeNode)", "")] :
@@ -37,10 +39,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "green" ? 0 : phase === "red" ? 2 : 3;
+  const fails = ["green", "scope"].includes(phase) ? 0 : phase === "red" ? 2 : 3;
   assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS"] :
     phase === "edition-red" ? [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS"] :
-      Array(9).fill("PASS"));
+      Array(phase === "scope" ? 12 : 9).fill("PASS"));
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {

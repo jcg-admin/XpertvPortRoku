@@ -7,11 +7,11 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from source_locator import current
+from source_locator import current_product
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "tests/roku"
-SOURCE = current(ROOT / "xupertv-roku", "components/MainScene.brs")
+SOURCE = current_product(ROOT, "components/MainScene.brs")
 FIXTURE = HERE / "fixtures/product-probes/session-stale-guard.brs"
 
 

@@ -41,11 +41,21 @@ namespace XuperTvBridge
 
         private void SetStreamLabel(string text, Func<bool> current)
         {
+            if (IsDisposed || Disposing) return;
             Action publish = () =>
             {
-                if (current == null || current()) lblStream.Text = text;
+                if (!IsDisposed && !Disposing && (current == null || current()))
+                    lblStream.Text = text;
             };
-            if (InvokeRequired) BeginInvoke(publish);
+            if (InvokeRequired)
+            {
+                try { BeginInvoke(publish); }
+                catch (InvalidOperationException)
+                {
+                    // La ventana puede perder su handle durante el despacho.
+                    if (!IsDisposed && !Disposing) throw;
+                }
+            }
             else publish();
         }
 

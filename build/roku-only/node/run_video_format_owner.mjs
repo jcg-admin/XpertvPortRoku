@@ -13,16 +13,19 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green"].includes(phase),
+assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green", "finished-red", "finished-green"].includes(phase),
   "Usage: node run_video_format_owner.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const finished = phase.startsWith("finished-");
+const terminal = phase.startsWith("terminal-") || finished;
 const parts = ["OnVideoFormat", "OnAudioFormat"].map((name) => routine(player, name));
-parts.push(`function CheckTerminalFormats() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`);
+parts.push(`function CheckTerminalFormats() as Boolean\nreturn ${terminal}\nend function`);
+parts.push(`function CheckFinishedFormats() as Boolean\nreturn ${finished}\nend function`);
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
 }
@@ -41,8 +44,9 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS",
-    ...Array(2).fill(phase === "green" || phase.startsWith("terminal-") ? "PASS" : "FAIL"), "PASS"];
-  if (phase.startsWith("terminal-")) expected.push(...Array(3).fill(phase === "terminal-red" ? "FAIL" : "PASS"), "PASS");
+    ...Array(2).fill(phase === "green" || terminal ? "PASS" : "FAIL"), "PASS"];
+  if (terminal) expected.push(...Array(3).fill(phase === "terminal-red" ? "FAIL" : "PASS"), "PASS");
+  if (finished) expected.push(...Array(2).fill(phase === "finished-red" ? "FAIL" : "PASS"), "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

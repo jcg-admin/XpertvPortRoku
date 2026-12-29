@@ -20,7 +20,7 @@ if historical:
     CS = subprocess.check_output(["git", "show", f"{BASE}:{locator}"], cwd=ROOT, text=True)
 else:
     CS = desktop_source_path(ROOT, "bridge").read_text()
-ROKU = (APP / "components/Tasks/BridgeTask.brs").read_text()
+ROKU = (APP / "components/bridge/BridgeTask.brs").read_text()
 CLIENT = int(re.search(r"msg = wait\((\d+), port\)", ROKU.split('if act = "session"')[1])[1])
 
 
@@ -185,6 +185,20 @@ else:
             throw new InvalidOperationException("Cancellation was logged as startup timeout");
     }
 """)
+               .replace("public static void Main() {", """public static void Main() {
+        var early = new Case { mode="ready-before-boundary" };
+        early.activeFfmpeg=new Process();
+        if (!early.WaitForInitialHlsSegment(early.activeFfmpeg, early.sessionEpoch,
+            Stopwatch.StartNew(), "playlist", "segment", "synthetic"))
+            throw new InvalidOperationException("Ready HLS within the local deadline was rejected");
+        Console.WriteLine("Ready read just before the local deadline can publish");
+        var lastMoment = new Case { mode="ready-at-boundary" };
+        lastMoment.activeFfmpeg=new Process();
+        bool accepted = lastMoment.WaitForInitialHlsSegment(lastMoment.activeFfmpeg,
+            lastMoment.sessionEpoch, Stopwatch.StartNew(), "playlist", "segment", "synthetic");
+        if (accepted)
+            throw new InvalidOperationException("HLS readiness observed at the local deadline was accepted");
+        Console.WriteLine("Ready read crossing the local deadline cannot publish");""")
                .replace("c.Run();", """c.Run();
             if (name=="timeout" && c.startupTimeouts==0)
                 throw new InvalidOperationException("Active timeout no longer emits diagnostics");""")
@@ -199,6 +213,9 @@ else:
                .replace("BridgeHlsFileReads.ReadSharedText(", "ReadSharedText(")
                .replace("BridgeHlsReadiness.IsReadable(txt, firstSegPath)",
                         "IsHlsReady(txt, new FileInfo(firstSegPath).Length)")
+               .replace('mode=="fast" ||', 'mode=="fast" || mode=="ready-at-boundary" || mode=="ready-before-boundary" ||')
+               .replace("ReadSharedText(string p)=>", 'ReadSharedText(string p) { if(mode=="ready-at-boundary") ms=14000; if(mode=="ready-before-boundary") ms=13999; return ')
+               .replace(r'seg.ts";', r'seg.ts"; }')
                .replace("File.Exists", "Exists").replace("Thread.Sleep(120)", "Tick(120)")
                .replace(r"#EXTINF:2,\nseg.ts", r"#EXTM3U\n#EXTINF:2,\nseg_00000.ts")
                .replace("void SendJson(object o,int status,string data) { code=status; }",
@@ -227,6 +244,8 @@ with tempfile.TemporaryDirectory() as tmp:
         "timeout 84240 6 502 5 False", "stop 70320 6 502 5 False",
         "replace 84240 6 502 5 True", "shutdown 120 6 502 5 False",
     ] if historical else [
+        "Ready read just before the local deadline can publish",
+        "Ready read crossing the local deadline cannot publish",
         "cancel-probe 0 0 0 0 False", "fail 0 6 502 0 False", "fast 0 1 200 0 False", "late 15600 2 502 1 False",
         "timeout 15600 2 502 1 False", "stop 120 1 0 0 False",
         "replace 120 1 0 0 False", "shutdown 120 1 0 0 False",

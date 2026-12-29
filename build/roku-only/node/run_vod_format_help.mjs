@@ -8,19 +8,19 @@ import { join, resolve } from "node:path";
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "timeout-red", "four-k-help"].includes(phase));
 assert.ok(source && brs, "Usage: run_vod_format_help.mjs <source> <brs>");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const utils = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
 const render = home.match(/^sub RenderVodErrorPanel\([^\n]*\)[\s\S]*?^end sub/m);
 const safeStr = utils.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m);
 assert.ok(render && safeStr);
-const component = readFileSync(join(source, "components/ui/PlaybackErrorDialog.brs"), "utf8");
-const xml = readFileSync(join(source, "components/ui/PlaybackErrorDialog.xml"), "utf8");
+const component = readFileSync(join(source, "components/HomeScreen/PlaybackErrorDialog/PlaybackErrorDialog.brs"), "utf8");
+const xml = readFileSync(join(source, "components/HomeScreen/PlaybackErrorDialog/PlaybackErrorDialog.xml"), "utf8");
 assert.match(xml, /<component name="PlaybackErrorDialog"/);
 assert.match(xml, /<function name="SetPlaybackError"/);
 for (const [, id] of component.matchAll(/FindNode\("([^"]+)"\)/g)) {
   assert.ok(xml.includes('id="' + id + '"'), id);
 }
-const help = readFileSync(join(source, "source/HelpContent.brs"), "utf8");
+const help = readFileSync(join(source, "components/HomeScreen/PlaybackErrorDialog/HelpContent.brs"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-vod-format-help-"));
 try {
   const program = join(work, "Probe.brs");

@@ -39,15 +39,16 @@ function extract(name, fallback) {
 if (["filter-pending-red", "filter-error-red", "green"].includes(phase)) symbols.push("CycleVodFilter");
 if (categoryRetirement || categorySwitch) symbols.push("ChooseCat");
 if (categorySwitch) symbols.push("LoadItemsForCurrentCategory");
-if (partialBack) symbols.push("MoveBack");
+if (partialBack) symbols.push("MoveBack", "HasRetainedLiveCategoryStatus", "CanRetainLivePreview", "HasActiveLivePreview", "IsLocked", "IsLivePreviewCategoryProtected");
 if (partialBack || totalContract) symbols.push("Move");
+if (app.includes("ResolveHomeSignalOwner(")) symbols.push("ResolveHomeSignalOwner");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("MergeVodPageRows(")) {
-  blocks.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
+  blocks.push(readFileSync(join(dirname(source), "../../source/VodCatalogPageData.brs"), "utf8"));
 }
 if (partialBack || totalContract) {
-  const viewport = readFileSync(join(dirname(source), "../source/CatalogViewport.brs"), "utf8");
+  const viewport = readFileSync(join(dirname(source), "../../source/CatalogViewport.brs"), "utf8");
   const backRegion = viewport.match(/^function (?:CatalogGridBackRegion)\([^\n]*\)[\s\S]*?^end function/m);
   assert.ok(backRegion);
   blocks.push(backRegion[0]);
@@ -89,13 +90,13 @@ try {
   if (!firstEmpty) fixtureCode = fixtureCode.replace("    CheckInconsistentFirstPage()\n", "");
   if (!totalContract) fixtureCode = fixtureCode.replace("    CheckPageTotalContract()\n", "");
   if (identityRows) {
-    const utilities = readFileSync(join(dirname(source), "../source/ChannelUtilities.brs"), "utf8");
+    const utilities = readFileSync(join(dirname(source), "../../source/ChannelUtilities.brs"), "utf8");
     const safeStr = utilities.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)?.[0];
     assert.ok(safeStr);
     fixtureCode = fixtureCode.replace(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m, safeStr)
       .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
   }
-  if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../source/CatalogSelection.brs"), "utf8"));
+  if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

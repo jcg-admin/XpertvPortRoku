@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Verifica el nombre de presentación real sin consultar el catálogo. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -7,7 +8,7 @@ import { join, resolve } from "node:path";
 const [brs, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (p) => readFileSync(new URL(p, root), "utf8");
+const read = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
 function routine(path, name) {
   const match = read(path).match(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function", "m"));
   assert.ok(match, name);
@@ -18,8 +19,8 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Category display name\nmajor_version=1\n");
   const entry = join(lab, "Probe.brs");
   writeFileSync(entry, [
-    routine("xupertv-roku/components/HomeScreen.brs", "CategoryDisplayName"),
-    routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"),
+    routine("roku:/components/HomeScreen/HomeScreen.brs", "CategoryDisplayName"),
+    routine("roku:/source/ChannelUtilities.brs", "SafeStr"),
     read("tests/roku/CategoryDisplayNameTests.brs"),
     read("tests/roku/check_value.brs"),
   ].join("\n"));

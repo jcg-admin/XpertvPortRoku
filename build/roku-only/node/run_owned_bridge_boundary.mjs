@@ -9,11 +9,13 @@ const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_owned_bridge_boundary.mjs STAGED_SOURCE BRS");
 const read = (name) => readFileSync(join(source, name), "utf8");
 for (const name of ["BridgeTask", "OtaKitTask"]) {
-  for (const ext of ["brs", "xml"]) assert.ok(!existsSync(join(source, "components/Tasks", name + "." + ext)));
+  for (const folder of ["components/Tasks", "components/bridge"]) {
+    for (const ext of ["brs", "xml"]) assert.ok(!existsSync(join(source, folder, name + "." + ext)));
+  }
 }
 const factory = read("source/VideoBridgeFactory.brs");
-assert.match(read("components/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
-const player = read("components/VideoPlayer.brs");
+assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const callbacks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
   const code = player.match(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub`, "m"))?.[0];
   assert.ok(code, name);

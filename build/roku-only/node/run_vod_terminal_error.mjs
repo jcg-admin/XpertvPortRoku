@@ -13,14 +13,14 @@ function routine(data, symbol) {
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry", "four-k-terminal"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
 const fourK = phase === "four-k-terminal";
 const retry = phase === "home-retry";
 const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8");
 const startVod = retry ? routine(home, "StartVodPlayback") : "";
 if (retry) {
-  const xml = readFileSync(join(source, "components/VideoPlayer.xml"), "utf8");
+  const xml = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.xml"), "utf8");
   assert.match(xml, /<field id="vodContentId"[^>]*alwaysNotify="true"/);
   const trigger = startVod.indexOf("m.player.vodContentId =");
   for (const field of ["columnId", "vodSeriesContentId"]) {

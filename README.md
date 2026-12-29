@@ -2,12 +2,16 @@
 
 Port no oficial de XuperTV para Roku. El [aviso de atribución](NOTICE.txt)
 distingue el copyright histórico de XuperTV del crédito de la edición
-Manguangua. El [aviso del canal](xupertv-roku/NOTICE.txt) se conserva por
+Manguangua. El [aviso del canal](xupertv-app/src/NOTICE.txt) se conserva por
 separado para la preparación Roku. Ninguno concede una licencia nueva.
 
 Para trabajar en el corte vigente, consulta [Ingeniería](doc/engineering/index.rst)
 y el [flujo de integración local](doc/engineering/bundle-integration.rst).
-El canal vive en `xupertv-roku/` y Bridge en `xupertv-desktop/bridge/`.
+El canal separa su aplicación (`xupertv-app/src/`) y su biblioteca
+(`xupertv-lib/src/`). La preparación local reúne ambas en un solo árbol
+Roku, sin descargar ni instalar una biblioteca aparte. Consulta la
+[estructura y preparación de fuentes](doc/architecture/roku-task-domains.rst).
+Bridge vive en `xupertv-desktop/bridge/`.
 [.agents/](.agents/README.md) es la única estructura canónica del repositorio
 para roles, instrucciones y flujos de agentes. No se duplica por proveedor.
 El distribuible principal es el ZIP propio de Roku. La instalación, el
