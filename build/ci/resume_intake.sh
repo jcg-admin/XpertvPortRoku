@@ -24,7 +24,8 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        native-publisher-source:refs/heads/develop:refs/heads/refactor/native-autonomy-and-publisher) ;;
+        native-publisher-materialization:refs/heads/intake/dot/resume-verified-native-publisher-source:refs/heads/refactor/native-autonomy-and-publisher|\
+        experimental-progress-source:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-progress-evidence) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
@@ -78,4 +79,4 @@ HOOK
     fi
     printf '%s %s %s %s\n' "$mode" "$lane" "$head" "$sha"
 done < build/ci/resume_intake.tsv
-[ "$n" = 1 ] || fail 'Wrong number of lanes'
+[ "$n" = 2 ] || fail 'Wrong number of lanes'
