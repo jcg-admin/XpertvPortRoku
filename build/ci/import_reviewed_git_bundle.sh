@@ -4,8 +4,12 @@ set -eu
 set -f
 
 deny() { printf '%s\n' "$1" >&2; exit 2; }
+source_option=
+case "${1-}" in
+    --allow-reviewed-source|--allow-archive-guard|--allow-archive-checkpoint) source_option=$1; shift ;;
+esac
 [ "$#" -eq 4 ] || [ "$#" -eq 5 ] ||
-    deny 'Usage: import_reviewed_git_bundle.sh ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
+    deny 'Usage: import_reviewed_git_bundle.sh [--allow-reviewed-source|--allow-archive-guard|--allow-archive-checkpoint] ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
 bundle=$1 manifest=$2 manifest_digest=$3 observed_before=$4 output=${5-}
 zero=0000000000000000000000000000000000000000
 
@@ -63,7 +67,7 @@ git -C "$root" show "$control:.agents/tools/git_gate.py" > "$work/git_gate.py"
 validator() {
     command=$1
     shift
-    python3 -I -B "$work/validator.py" "$command" "$work/manifest.json" "$manifest_digest" "$@"
+    python3 -I -B "$work/validator.py" ${source_option:+"$source_option"} "$command" "$work/manifest.json" "$manifest_digest" "$@"
 }
 
 fields=$(validator read) || deny 'Trusted manifest reader denied intake'
@@ -75,16 +79,27 @@ digest=$1 base=$2 head=$3 source_ref=$4 target_ref=$5
 hex "$digest" 64 && hex "$base" 40 && hex "$head" 40 &&
     [ "$base" != "$zero" ] && [ "$head" != "$zero" ] && [ "$base" != "$head" ] ||
     deny 'Expected full bundle and Git identities'
-case "$target_ref" in refs/heads/docs/*) ;; *) deny 'Target is outside the reviewed docs lane' ;; esac
+case "$target_ref" in
+    refs/heads/docs/*) ;;
+    refs/heads/feature/*) [ "$source_option" = --allow-reviewed-source ] || deny 'Reviewed source intake is not enabled' ;;
+    refs/heads/fix/standalone-archive-guard)
+        case "$source_option" in
+            --allow-archive-guard|--allow-archive-checkpoint) ;;
+            *) deny 'Reviewed archive guard intake is not enabled' ;;
+        esac ;;
+    *) deny 'Target is outside the reviewed intake lanes' ;;
+esac
 [ "$source_ref" = "$target_ref" ] && git check-ref-format "$source_ref" ||
-    deny 'Expected matching fully qualified docs branches'
+    deny 'Expected matching fully qualified reviewed branches'
 
 # El controlador obtuvo esta observación; este script no consulta al remoto.
-case "$observed_before" in
-    "$zero") outcome=READY_NEW_TARGET ;;
-    "$head") outcome=ALREADY_AT_REVIEWED_HEAD ;;
-    *) deny 'Existing target differs from the exact reviewed head' ;;
-esac
+if [ "$source_option" != --allow-archive-checkpoint ]; then
+    case "$observed_before" in
+        "$zero") outcome=READY_NEW_TARGET ;;
+        "$head") outcome=ALREADY_AT_REVIEWED_HEAD ;;
+        *) deny 'Existing target differs from the exact reviewed head' ;;
+    esac
+fi
 [ "$(git -C "$root" cat-file -t "$base" 2>/dev/null)" = commit ] ||
     deny 'Reviewed base is not a trusted local commit'
 
@@ -117,6 +132,15 @@ audit() {
     validator audit "$1" || deny 'Trusted manifest audit denied the commit range'
 }
 audit "$incoming"
+if [ "$source_option" = --allow-archive-checkpoint ]; then
+    reviewed_parent=$(qgit "$incoming" rev-parse --verify "$head^2") ||
+        deny 'Could not identify the exact reviewed topic parent'
+    case "$observed_before" in
+        "$reviewed_parent") outcome=READY_CHECKPOINT_ADVANCE ;;
+        "$head") outcome=ALREADY_AT_REVIEWED_HEAD ;;
+        *) deny 'Existing target is not at the reviewed topic parent or checkpoint' ;;
+    esac
+fi
 
 # El resultado final no conserva objetos ajenos al delta alcanzable.
 printf '%s\n^%s\n' "$head" "$base" > "$work/revisions"

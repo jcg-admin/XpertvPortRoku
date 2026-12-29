@@ -1,0 +1,40 @@
+{
+  "version": 3,
+  "bundle_sha256": "fdae24b7a0c6ec4b969c68e094ad90c3748f048d18fd3376e12411b92650bf2b",
+  "base": "0dafd2c842a21f559068396d4282ee3add857904",
+  "head": "bec32b6ed5c03db995418c1b4821b682da02c986",
+  "source_ref": "refs/heads/fix/standalone-archive-guard",
+  "target_ref": "refs/heads/fix/standalone-archive-guard",
+  "commits": [
+    {
+      "oid": "8fb85f45bb955dd3f433f908a404e3162b975620",
+      "parent": "0dafd2c842a21f559068396d4282ee3add857904",
+      "changes": [
+        {
+          "path": "build/roku/test_embedded_archive_guard.py",
+          "status": "M",
+          "old": "effeb8a238fffbaf94625a9ffd8b467ef78f932d",
+          "new": "fdc1e9b7b5287d8a7fd24a4bb4c75f58d644d03d",
+          "mode": "100644",
+          "sha256": "de4d6c3441f8824d7f602da19c42af06240be80dcf5128158c197c0295fe0473",
+          "size": 11599
+        }
+      ]
+    },
+    {
+      "oid": "bec32b6ed5c03db995418c1b4821b682da02c986",
+      "parent": "8fb85f45bb955dd3f433f908a404e3162b975620",
+      "changes": [
+        {
+          "path": "build/roku/embedded_archive_guard.py",
+          "status": "M",
+          "old": "7d2d4d7cf475ec9c362b3b68d47d11295351d26a",
+          "new": "4e3412d53f171d4f591d8442b776c537e14a2a3b",
+          "mode": "100644",
+          "sha256": "1c531fdbeafbb75910162fb686183812a3f77b2d315a303e7a2f36c81466eead",
+          "size": 8324
+        }
+      ]
+    }
+  ]
+}
