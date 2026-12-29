@@ -102,7 +102,20 @@ fi
 xpr_component_xml() {
     case "$2" in
         ManifestProxy) printf '%s\n' "$1/$xpr_playback_component_root/hls/ManifestProxy.xml" ;;
-        BridgeTask) printf '%s\n' "$1/components/bridge/BridgeTask.xml" ;;
+        BridgeTask)
+            local current="$1/components/VideoPlayer/bridge/BridgeTask"
+            local previous="$1/components/bridge/BridgeTask"
+            if [[ -e "$current.xml" || -e "$current.brs" ]]; then
+                [[ -f "$current.xml" && -f "$current.brs" &&
+                   ! -e "$previous.xml" && ! -e "$previous.brs" &&
+                   ! -e "$1/components/Tasks/BridgeTask.xml" &&
+                   ! -e "$1/components/Tasks/BridgeTask.brs" ]] || return 1
+                printf '%s\n' "$current.xml"
+            else
+                [[ -f "$previous.xml" && -f "$previous.brs" ]] || return 1
+                printf '%s\n' "$previous.xml"
+            fi
+            ;;
         TsAudioProxy) printf '%s\n' "$1/$xpr_playback_component_root/audio/TsAudioProxy.xml" ;;
         CodecProbeTask)
             local component="$1/components/HomeScreen/CodecProbeTask/CodecProbeTask.xml"
