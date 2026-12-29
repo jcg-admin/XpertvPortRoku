@@ -84,7 +84,7 @@ class EmbeddedLibraryBuildTest(unittest.TestCase):
         return subprocess.run(["sh", SHELL, *map(str, args)], cwd=self.repo, capture_output=True,
                               env=dict(os.environ, XPR_EXECUTION_LANE=lane), timeout=25)
 
-    def admit_fixture(self, *, wrong_pin=False, wrong_inventory=False, supervised=True):
+    def admit_fixture(self, *, wrong_pin=False, wrong_inventory=False, supervised=True, host=None):
         fixture = test_embedded_phase_contract.EmbeddedPhaseContractTest()
         fixture.setUp()
         plan = fixture.source_plan
@@ -103,6 +103,14 @@ class EmbeddedLibraryBuildTest(unittest.TestCase):
         plan["planned_source_inventories"]["xupertv-lib"] = (
             inventory_bytes({**self.members, "components/MainScene.brs": b"diff"}) if wrong_inventory else inventory)
         plan["planned_library_provider_files"] = preflight["provider_source"]["files"]
+        if host is not None:
+            inventory = inventory_bytes(host)
+            plan["planned_source_inventories"]["xupertv-app"] = inventory
+            preflight["host_compile"].update(
+                manifest_sha256=inventory["manifest"]["sha256"],
+                tracked_main_sha256=inventory["source/Main.brs"]["sha256"],
+                compiled_main_sha256=inventory["source/Main.brs"]["sha256"],
+            )
         self.plan = self.work / "source plan.json"
         self.write_json(self.plan, plan)
         recipe = self.invoke("recipe")

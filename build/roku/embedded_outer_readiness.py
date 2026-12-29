@@ -99,6 +99,19 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
                           observed_recipe=recipe)
     approved = json.loads(contract.decode("utf-8"), object_pairs_hook=unique_members)
     plan = json.loads(source_plan.decode("utf-8"), object_pairs_hook=unique_members)
+    library = read_regular(library_path, MAX_ARCHIVE_BYTES)
+    receipt = json.loads(read_regular(receipt_path, MAX_CONTRACT_BYTES).decode("utf-8"),
+                         object_pairs_hook=unique_members)
+    contract_digest = sha256(contract).hexdigest()
+    result = check_outer_composition(revision, approved, plan, library, receipt, contract_digest=contract_digest)
+    return dict(scope="roku_embedded_outer_readiness", **result,
+                source_plan_sha256=sha256(source_plan).hexdigest(),
+                recipe_sha256=sha256(recipe).hexdigest(), authorization="NOT_CONFERRED",
+                package_generated=False, runtime="NOT_RUN")
+
+
+def check_outer_composition(revision, approved, plan, library, receipt, *, contract_digest):
+    """Coteja bytes observados una sola vez por invocación, sin otorgar admisión."""
     inventories = plan["planned_source_inventories"]
     host = project_host_members(revision)
     if inventory_bytes(host) != inventories["xupertv-app"]:
@@ -109,10 +122,6 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
     if assignments != [b'"' + LIBRARY_URI.encode("ascii") + b'"']:
         raise ValueError("Expected the single canonical local library URI in the host")
 
-    library = read_regular(library_path, MAX_ARCHIVE_BYTES)
-    receipt = json.loads(read_regular(receipt_path, MAX_CONTRACT_BYTES).decode("utf-8"),
-                         object_pairs_hook=unique_members)
-    contract_digest = sha256(contract).hexdigest()
     identity = inner_handoff(receipt, approved, outer_digest=contract_digest, library_size=len(library))
     slot = plan_embedded_library(
         library, identity, expected_revision=revision, expected_version=approved["version"],
@@ -125,14 +134,10 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
     )
     if inspected["members"] != receipt["members"]:
         raise ValueError("Private inner build receipt member count differs")
-    return dict(
-        scope="roku_embedded_outer_readiness", source_revision=revision, version=approved["version"],
-        local_library_uri=slot.uri, library_sha256=inspected["library_sha256"],
-        app_inventory=inventory_bytes({**host, slot.member: slot.payload}),
-        contract_sha256=contract_digest, source_plan_sha256=sha256(source_plan).hexdigest(),
-        recipe_sha256=sha256(recipe).hexdigest(), authorization="NOT_CONFERRED",
-        package_generated=False, runtime="NOT_RUN",
-    )
+    return dict(source_revision=revision, version=approved["version"],
+                local_library_uri=slot.uri, library_sha256=inspected["library_sha256"],
+                app_inventory=inventory_bytes({**host, slot.member: slot.payload}),
+                contract_sha256=contract_digest)
 
 
 def main():

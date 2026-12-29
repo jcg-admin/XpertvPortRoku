@@ -19,12 +19,14 @@ PROFILE = "embedded-roku"
 PHASES = {"inner", "outer"}
 COMMON_FIELDS = {"profile", "phase", "revision", "version", "source_plan_sha256", "recipe_sha256"}
 OUTER_FIELDS = {"library_slot", "library_sha256"}
+OUTER_PROVENANCE_FIELDS = {"inner_authority_commit", "inner_receipt_sha256"}
 MARKER_SHA256 = sha256(FIXTURE_PAYLOAD).hexdigest()
 MAX_CONTRACT_BYTES = 64 * 1024
 
 
 def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
-                           observed_source_plan: bytes, observed_recipe: bytes) -> dict:
+                           observed_source_plan: bytes, observed_recipe: bytes,
+                           require_inner_provenance: bool = False) -> dict:
     """Comprueba estructura e identidades sin conferir una admisión."""
     if expected_phase not in PHASES or not re.fullmatch(r"[0-9a-f]{40}", revision) or revision == "0" * 40:
         raise ValueError("Invalid embedded build phase or exact revision")
@@ -35,6 +37,10 @@ def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
             or record.get("phase") != expected_phase or record.get("revision") != revision):
         raise ValueError("Embedded contract profile, phase or revision differs")
     fields = COMMON_FIELDS | (OUTER_FIELDS if expected_phase == "outer" else set())
+    if require_inner_provenance:
+        if expected_phase != "outer":
+            raise ValueError("Historical provenance applies only to the outer phase")
+        fields |= OUTER_PROVENANCE_FIELDS
     if (record.keys() != fields or not isinstance(record["version"], str)
             or not VERSION.fullmatch(record["version"])
             or any(not valid_pin(record[field]) for field in ("source_plan_sha256", "recipe_sha256"))):
@@ -43,6 +49,11 @@ def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
         if (record["library_slot"] != LIBRARY_URI or not valid_pin(record["library_sha256"])
                 or record["library_sha256"] == MARKER_SHA256):
             raise ValueError("Embedded outer phase requires a pinned non-marker library SHA")
+    if require_inner_provenance:
+        authority = record["inner_authority_commit"]
+        if (not isinstance(authority, str) or not re.fullmatch(r"[a-f0-9]{40}", authority)
+                or authority == "0" * 40 or not valid_pin(record["inner_receipt_sha256"])):
+            raise ValueError("Invalid pinned historical inner provenance fields")
     verify_observed_inputs(observed_source_plan, observed_recipe, record, pairs_hook=unique_members)
     return record
 
