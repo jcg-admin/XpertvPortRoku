@@ -75,6 +75,9 @@ def main():
     pr.add_argument("branch")
     pr.add_argument("title")
     args = parser.parse_args()
+    if args.command == "pr":
+        require(False, "Usa sh build/ci/branch_flow.sh pr WORK_BRANCH FULL_COMMIT TITLE "
+                "para abrir un PR hacia develop.")
     audit(args.command == "install")
     if args.command == "push":
         require(args.remote == "origin" and args.url == URL)
@@ -84,15 +87,7 @@ def main():
             detail = (error.stderr or error.stdout or str(error)).strip() if isinstance(
                 error, subprocess.CalledProcessError) else str(error)
             require(False, detail)
-    if args.command == "pr":
-        git("check-ref-format", "refs/heads/" + args.branch)
-        require(git("branch", "--show-current") == [args.branch])
-        sha, = git("rev-parse", "HEAD")
-        ref = "refs/heads/" + args.branch
-        require(git("ls-remote", "origin", ref) == [sha + "\t" + ref])
-        subprocess.run(["gh", "api", "--hostname", "github.com", "--method", "POST",
-                        "repos/" + REPO + "/pulls", "-f", "base=main", "-f", "head=" + args.branch,
-                        "-f", "title=" + args.title, "-F", "body=@-"], check=True)
+
 
 
 if __name__ == "__main__":
