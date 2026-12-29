@@ -99,15 +99,16 @@ resultados al mismo origen en el registro de verificación; esta
 prueba no autoriza construir un ZIP de distribución ni instalar,
 publicar o admitir una versión.
 
-Arquitectura objetivo: biblioteca embebida
------------------------------------------
+Arquitectura objetivo P0: Modelo B, biblioteca embebida
+-------------------------------------------------------
 
-La composición plana anterior se conserva como vía de regresión;
-no satisface la arquitectura objetivo ni acredita el cargador nuevo.
+La composición plana queda limitada a la regresión explícita
+``development-flat-replay``. No satisface Modelo B, no es ruta de
+carga alternativa y no puede entrar al ZIP candidato.
 El objetivo de Dirección mantiene dos construcciones independientes:
 la biblioteca produce un artefacto SceneGraph con su propio manifiesto
 e identidad, y la aplicación anfitriona incorpora esa salida exacta
-como recurso local. Los recibos deben vincular revisión, herramientas,
+una sola vez como recurso local ``pkg:/lib/xupertv-lib.zip``. Los recibos deben vincular revisión, herramientas,
 versiones y SHA-256 tanto del artefacto de biblioteca como del recurso
 embebido en la salida anfitriona. El canal a instalar es sólo el
 anfitrión; no se instala ni se descarga otra aplicación o biblioteca.
@@ -131,6 +132,31 @@ fallbacks remotos de Playlet. La
 describe el ciclo de carga, los componentes con espacio de nombres y
 el manifiesto separado (incluido ``rsg_version=1.3``); su documentación
 de URL no sustituye una prueba del URI embebido en el equipo objetivo.
+
+Adjudicación y evidencia por nivel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Fuentes y CI:** verifica las raíces, manifiestos y configuraciones
+  de ``xupertv-app`` y ``xupertv-lib`` por separado, inventarios y
+  regresiones sobre el mismo OID. Distingue los dobles del runtime:
+  el plan o ZIP sintético sólo verifica los contratos que ejercita.
+* **Artefactos bajo custodia:** previa admisión, verifica el inventario
+  y SHA-256 real de la biblioteca. En el anfitrión, comprueba un único
+  miembro en ``lib/xupertv-lib.zip``, igualdad exacta de bytes, ausencia
+  de fuentes aplanadas de la biblioteca y correspondencia con ambos
+  manifiestos. Identifica por separado ambos builds y sus recibos.
+* **Roku físico:** una aprobación distinta permite instalar un ZIP
+  nuevo, arrancar en frío sin conectividad externa, confirmar la
+  carga local y la activación de ``LibraryRoot``, y probar rechazo
+  acotado de biblioteca ausente, dañada o incompatible. No se
+  intenta un fallback plano ni remoto.
+
+``XPR-ROKU-LAB-0004`` y su expediente histórico son inmutables.
+El nuevo ZIP anfitrión y su evidencia pertenecen a otra revisión
+adjudicada. No se arma ni reemplaza ningún ZIP productivo sin su
+Quality Gate y adjudicación específica de Dirección por fase.
+La admisión de fuentes, el resultado de CI o una autorización
+histórica no conceden permiso de construcción ni instalación.
 
 Una demostración local sólo acredita el contrato que ejecute. La
 verificación del canal instalado requiere, con autorización separada,
