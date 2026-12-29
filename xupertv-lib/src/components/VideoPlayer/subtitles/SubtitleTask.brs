@@ -131,10 +131,26 @@ function ParseSrt(text as String) as Object
     normalizedText = text.Replace(Chr(13) + Chr(10), Chr(10)).Replace(Chr(13), Chr(10))
     ' La lectura directa como texto también puede entregar la marca inicial.
     leadingBomRx = CreateObject("roRegex", "^" + Chr(65279), "")
-    blocks = blockRx.Split(leadingBomRx.Replace(normalizedText, ""))
+    normalizedText = leadingBomRx.Replace(normalizedText, "")
+    blocks = blockRx.Split(normalizedText)
+    ' WebVTT permite reloj mm:ss.mmm con horas opcionales. Sólo se
+    ' habilita con una cabecera válida, nunca para una línea SRT ambigua.
+    vttHeaderRx = CreateObject("roRegex", "^WEBVTT(?:[ \t][^\r\n]*)?(?:\n|$)", "")
+    isWebVtt = vttHeaderRx.IsMatch(normalizedText)
+    if isWebVtt
+        tsRx = CreateObject("roRegex", "^[ \t]*(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})[ \t]+-->[ \t]+(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})(?:[ \t]|$)", "")
+        ' El mapa MPEGTS requiere el reloj de segmentos HLS y no se
+        ' interpreta como un archivo VOD autónomo.
+        header = blocks.Shift()
+        if Instr(1, header, Chr(10) + "X-TIMESTAMP-MAP=") > 0 then return cues
+    end if
+    vttMetadataRx = CreateObject("roRegex", "^(?:NOTE(?:[ \t\n]|$)|STYLE(?:\n|$)|REGION(?:\n|$))", "")
     needsSort = false
     for each block in blocks
-        cue = ParseBlock(block, lineRx, tsRx, tagRx)
+        cue = invalid
+        if not isWebVtt or not vttMetadataRx.IsMatch(block)
+            cue = ParseBlock(block, lineRx, tsRx, tagRx)
+        end if
         if cue <> invalid
             if cues.Count() > 0
                 if cue.s < cues[cues.Count() - 1].s then needsSort = true
@@ -198,5 +214,6 @@ function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as
     return { s: startS, e: endS, t: txt }
 end function
 function HmsToSec(h as String, mn as String, s as String, fractionDigits as String) as Float
+    if h = "" then h = "0"
     return Val(h) * 3600.0 + Val(mn) * 60.0 + Val(s) + Val("0." + fractionDigits)
 end function
