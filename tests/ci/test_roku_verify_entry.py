@@ -33,6 +33,7 @@ RUNNERS = (
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_subtitle_payload.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
+    ("run_subtitle_status.mjs", "allocation-green"),
     ("run_caption_roster.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),

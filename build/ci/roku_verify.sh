@@ -148,6 +148,7 @@ printf '%s\n' 'Directed Roku grouped recommendations'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
 run_directed run_subtitle_payload green
 run_directed run_subtitle_selection green
+run_directed run_subtitle_status allocation-green
 run_directed run_caption_roster green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
