@@ -3,12 +3,8 @@ sub init()
     m.homeScreen  = m.top.FindNode("homeScreen")
     m.debugScreen = m.top.FindNode("debugScreen")
     m.introAudio  = m.top.FindNode("introAudio")
-    if m.debugScreen <> invalid then m.debugScreen.ObserveField("action", "OnDebugAction")
-    m.top.ObserveField("showDebug", "OnShowDebug")
     m.settingsScreen = m.top.FindNode("settingsScreen")
-    if m.settingsScreen <> invalid then m.settingsScreen.ObserveField("action", "OnSettingsAction")
-    m.top.ObserveField("showSettings", "OnShowSettings")
-    m.top.ObserveField("sessionStale", "OnSessionStale")
+    m.uiObserversReady = WireMainUiObservers()
 
     if m.top.deferLibraryActivation <> true
         ActivateMainUi()
@@ -17,8 +13,26 @@ sub init()
         OnLibraryStartRequested()
     end if
 end sub
+function WireMainUiObservers() as Boolean
+    debugReady = true
+    if m.debugScreen <> invalid then debugReady = m.debugScreen.ObserveField("action", "OnDebugAction")
+    showDebugReady = m.top.ObserveField("showDebug", "OnShowDebug")
+    settingsReady = false
+    if m.settingsScreen <> invalid then settingsReady = m.settingsScreen.ObserveField("action", "OnSettingsAction")
+    showSettingsReady = m.top.ObserveField("showSettings", "OnShowSettings")
+    sessionReady = m.top.ObserveField("sessionStale", "OnSessionStale")
+    ready = debugReady and showDebugReady and settingsReady and showSettingsReady and sessionReady
+    if ready then return true
+    ' Retirar sólo los observadores instalados por esta activación fallida.
+    if m.debugScreen <> invalid and debugReady then m.debugScreen.UnobserveField("action")
+    if showDebugReady then m.top.UnobserveField("showDebug")
+    if settingsReady then m.settingsScreen.UnobserveField("action")
+    if showSettingsReady then m.top.UnobserveField("showSettings")
+    if sessionReady then m.top.UnobserveField("sessionStale")
+    return false
+end function
 sub ActivateMainUi()
-    if m.mainUiActivated = true then return
+    if m.mainUiActivated = true or m.uiObserversReady <> true then return
     if m.top.deferLibraryActivation = true
         if m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid then return
     end if

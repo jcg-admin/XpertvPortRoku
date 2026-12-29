@@ -1,11 +1,15 @@
-sub ObserveFixture(field as String, observer as String)
+function ObserveFixture(field as String, observer as String) as Boolean
     GetGlobalAA().startupObservations.Push(field)
+    return GetGlobalAA().rejectedStartupObserver <> field
+end function
+sub UnobserveFixture(field as String)
+    GetGlobalAA().startupRetirements.Push(field)
 end sub
 sub FocusFixture(focused as Boolean)
     m.focused = focused
 end sub
 function FixtureScreen() as Object
-    return {visible:false,busy:false,start:false,focused:false,ObserveField:ObserveFixture,SetFocus:FocusFixture}
+    return {visible:false,busy:false,start:false,focused:false,ObserveField:ObserveFixture,UnobserveField:UnobserveFixture,SetFocus:FocusFixture}
 end function
 function FixtureLookup(name as String) as Dynamic
     return m.nodes[name]
@@ -36,7 +40,9 @@ sub ResetStartup(cached as Boolean)
     m.libraryUiInitialized = false
     m.libraryActivationStarted = false
     GetGlobalAA().startupObservations = []
-    m.top = {nodes:{}, FindNode:FixtureLookup, ObserveField:ObserveFixture, GetParent:FixtureParent, libraryStartRequested:false, libraryActivationStatus:"idle", attached:true}
+    GetGlobalAA().startupRetirements = []
+    GetGlobalAA().rejectedStartupObserver = ""
+    m.top = {nodes:{}, FindNode:FixtureLookup, ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, GetParent:FixtureParent, libraryStartRequested:false, libraryActivationStatus:"idle", attached:true}
     for each name in ["setupScreen","homeScreen","settingsScreen"]
         m.top.nodes[name] = FixtureScreen()
     end for
@@ -105,6 +111,20 @@ sub Main()
         m.top.libraryStartRequested = true
         OnLibraryStartRequested()
         check_value("Detached library refuses without authentication", true, m.top.libraryActivationStatus = "failed" and m.authReads = 0)
+    end if
+    if CheckObserverRejection()
+        for each field in ["action","showSettings","sessionStale","showDebug"]
+            ResetStartup(true)
+            GetGlobalAA().rejectedStartupObserver = field
+            m.top.deferLibraryActivation = true
+            InitScene()
+            m.top.libraryStartRequested = true
+            OnLibraryStartRequested()
+            check_value("Rejected " + field + " cannot acknowledge ready", true, m.top.libraryActivationStatus = "failed" and m.authReads = 0 and m.introStarts = 0)
+            check_value("Rejected " + field + " retires the successful observer siblings", 3, GetGlobalAA().startupRetirements.Count())
+            OnLibraryStartRequested()
+            check_value("Rejected " + field + " cannot restart", true, m.authReads = 0 and m.introStarts = 0 and m.top.libraryActivationStatus = "failed")
+        end for
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub
