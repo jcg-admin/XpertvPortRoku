@@ -530,12 +530,18 @@ function VodFirstStr(mv as Object, tm as Object, ep as Object, keys as Object) a
     return ""
 end function
 function VodTrackNumber(src as Object, keys as Object) as Float
-    if src = invalid then return 0.0
+    if src = invalid or GetInterface(src, "ifAssociativeArray") = invalid then return 0.0
+    numberRx = CreateObject("roRegex", "^[0-9]{1,8}(?:\.[0-9]{1,12})?$", "")
     for each k in keys
-        s = SafeStr(src[k]).Trim()
-        if s <> ""
-            n = Val(s)
-            if n > 0 then return n + 0.0
+        raw = src[k]
+        rawType = LCase(Type(raw))
+        if rawType = "string" or rawType = "rostring" or rawType = "integer" or rawType = "roint" or rawType = "rointeger" or rawType = "longinteger" or rawType = "rolonginteger" or rawType = "float" or rawType = "rofloat" or rawType = "double" or rawType = "rodouble"
+            value = SafeStr(raw).Trim()
+            ' Val puede aceptar un prefijo numérico de una cadena inválida.
+            if numberRx.IsMatch(value)
+                n = Val(value)
+                if n > 0 then return n + 0.0
+            end if
         end if
     end for
     return 0.0
@@ -557,17 +563,25 @@ function VodTrackBitrate(mv as Object) as Float
     return 0.0
 end function
 function VodTrackHeight(mv as Object, tm as Object, qText as String) as Integer
-    h = Int(VodTrackNumber(mv, ["videoHeight", "height", "pixelHeight"]))
-    if h > 0 then return h
-    h = Int(VodTrackNumber(tm, ["videoHeight", "height", "pixelHeight"]))
-    if h > 0 then return h
-    qualityText = LCase(qText)
-    if Instr(1, qualityText, "2160") > 0 or Instr(1, qualityText, "4k") > 0 or Instr(1, qualityText, "uhd") > 0 then return 2160
-    if Instr(1, qualityText, "1440") > 0 then return 1440
-    if Instr(1, qualityText, "1080") > 0 or Instr(1, qualityText, "fhd") > 0 then return 1080
-    if Instr(1, qualityText, "720") > 0 or Instr(1, qualityText, "hd") > 0 then return 720
-    if Instr(1, qualityText, "480") > 0 or Instr(1, qualityText, "sd") > 0 then return 480
-    if Instr(1, qualityText, "360") > 0 then return 360
+    for each source in [mv, tm]
+        for each key in ["videoHeight", "height", "pixelHeight"]
+            declared = VodTrackNumber(source, [key])
+            ' La altura es un número entero de píxeles, no una fracción.
+            if declared > 0 and declared <= 16384
+                if declared = Int(declared) then return Int(declared)
+            end if
+        end for
+    end for
+    qualityText = LCase(qText.Trim())
+    ' Sólo las declaraciones de calidad completas son una pista de altura.
+    ' No inferir UHD a partir de texto libre, negaciones o errores.
+    suffixRx = CreateObject("roRegex", "[ \t]+(?:hdr|sdr)$", "")
+    qualityText = suffixRx.Replace(qualityText, "")
+    aliases = {"4k":2160, uhd:2160, "4k uhd":2160, fhd:1080, "full hd":1080, hd:720, sd:480}
+    if aliases.DoesExist(qualityText) then return aliases[qualityText]
+    qualityRx = CreateObject("roRegex", "^(?:[1-9][0-9]{2,4}[x×*])?(360|480|720|1080|1440|2160)(?:p(?:24|25|30|50|60)?)?$", "")
+    matched = qualityRx.Match(qualityText)
+    if matched.Count() = 2 then return Int(Val(matched[1]))
     return 0
 end function
 function VodDurationOf(mv as Object, ep as Object) as Integer
@@ -651,7 +665,6 @@ end function
 function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer) as Integer
     score = containerPenalty
     codecName = SafeStr(v.codec)
-    rawEnc = SafeStr(v.rawEncode)
     supported = Hardware_VariantSupported(hw, codecName, v.height)
     if supported = false
         score = score + 20000
@@ -660,7 +673,7 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
     else if codecName <> "H.264/AVC"
         score = score + 160
     end if
-    if Instr(1, rawEnc, "av1") > 0 or Instr(1, rawEnc, "vp9") > 0 or Instr(1, rawEnc, "10bit") > 0 or Instr(1, rawEnc, "hdr") > 0
+    if codecName = "AV1" or codecName = "VP9"
         score = score + 500
     end if
     score = score + VodAudioPenalty(SafeStr(v.audioInfo))
