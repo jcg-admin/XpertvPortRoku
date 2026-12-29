@@ -16,6 +16,38 @@ su manifiesto, la ascendencia y la integridad en un checkout aislado.
 No vuelvas a transferir commits ya alcanzables por Git ni tomes la
 recuperación del bundle como autorización de publicación.
 
+Habilitación y verificación de la entrega
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Build comprueba por separado la credencial Git del host y el alcance
+  de la aplicación GitHub. Leer el repositorio público o consultar refs
+  no demuestra permiso de escritura. La instalación de la aplicación
+  no autentica automáticamente al cliente Git del host. No registrar
+  secretos ni considerar la autenticación confirmada sin una prueba
+  acorde con el permiso necesario.
+* Coordinación confirma el destino efectivo de lectura y escritura,
+  el árbol de trabajo, el SHA completo de la rama de trabajo y el SHA
+  remoto de ``develop``. Arquitectura revisa alcance y dependencias;
+  Build verifica ascendencia, identidades, integridad y diff. Si hay
+  divergencia, preservar ambas genealogías y preparar conciliación
+  explícita en rama temporal, sin reescribir commits ni hacer push
+  directo a ramas permanentes.
+* Publicar sólo la rama de trabajo autorizada en el destino exclusivo
+  indicado abajo. No hacer push sin verificar previamente el ref y su
+  ancestro. Cotejar el SHA remoto anunciado y presentar el PR a
+  ``develop``. Calidad debe verificar CI y revisión independiente para
+  el mismo SHA; una calificación anterior no se transfiere.
+* Promover a ``test`` sólo el corte seleccionado y exacto, y a ``main``
+  únicamente con las adjudicaciones aplicables. CI aprobada no
+  sustituye autorización de construcción ni publicación. Registrar en
+  el backlog el estado efectivo: local, rama publicada, PR, CI, revisión
+  y promoción, según corresponda.
+* Si no se puede verificar permiso Git, conservar la rama y confirmar
+  si el historial ya es alcanzable por Git. Para un faltante real,
+  conservar como contingencia el bundle verificado con referencias
+  exactas, base, SHA-256 e integridad comprobada; recuperar primero en
+  un checkout aislado. El bundle no sustituye CI ni las adjudicaciones.
+
 Receta histórica, no operativa
 ------------------------------
 
