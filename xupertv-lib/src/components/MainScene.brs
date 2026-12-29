@@ -155,6 +155,7 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("ClearFavoritesMemory")
     else if action = "close"
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
+        m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
     end if
 end sub
 sub RetirePortalSetupWork()
@@ -181,6 +182,7 @@ sub RetirePortalSetupWork()
     end if
 end sub
 sub ShowSetup()
+    m.homeResumePending = false
     RetirePortalSetupWork()
     m.portalRenewalRequired = false
     m.enteredHome = false
@@ -200,6 +202,12 @@ sub ShowHome()
     m.setupScreen.busy    = false
     m.setupScreen.visible = false
     m.homeScreen.visible  = true
+    if SceneHasVisibleOverlay(m.settingsScreen, m.debugScreen)
+        ' La renovación no debe reiniciar el catálogo ni quitar el foco modal.
+        m.homeResumePending = true
+        return
+    end if
+    m.homeResumePending = false
     m.homeScreen.SetFocus(true)
     m.homeScreen.start = true
 end sub
@@ -215,7 +223,8 @@ sub OnDebugAction(event as Object)
     if not SceneOverlayOwnsAction(m.debugScreen, event) then return
     action = SafeStr(event.GetData())
     if action = "renew"
-        CloseDebug()
+        ReturnFromOverlay(m.debugScreen, m.homeScreen)
+        m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
         v4a24()
