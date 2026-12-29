@@ -234,6 +234,35 @@ El Quality Gate actual no admite esta construcción. No materialices
 ni adjudiques contratos mediante el runbook. La receta interna
 no genera el paquete anfitrión ni altera LAB-0004.
 
+Auditoría de procedencia interna
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Antes de la inspección exterior, vuelve a verificar la procedencia
+interna con el OID de admisión histórica confirmado por Dirección,
+seleccionado fuera del recibo y alcanzable desde el HEAD local::
+
+   sh build/ci/embedded_inner_provenance.sh \
+      "$revision" "$inner_admission_revision" "$inner_gate_evidence" \
+      "$inner_contract" "$source_plan" "$recipe_proof" \
+      "$inner_zip" "$build_receipt" >"$inner_provenance"
+
+Conserva la secuencia sin autorreferencia: parte del OID de fuentes
+y de la receta con huellas Git; fija después el contrato interno
+y adjudícalo en una revisión de admisión que descienda de las
+fuentes. El contrato no contiene el OID de ese commit de admisión.
+Después de una construcción autorizada, el recibo identifica la
+revisión de herramientas usada, que en esta auditoría debe coincidir
+con el OID de admisión seleccionado externamente. Sólo entonces se
+pueden fijar los bytes observados de la biblioteca en el contrato
+exterior independiente.
+
+La auditoría reaplica los predicados actuales de ``packaging`` y
+``supervised_lab`` a la política Git retenida en el commit de
+admisión; coteja también receta, contrato, plan, ZIP y recibo.
+Conserva ambos resultados (procedencia interna e inspección
+exterior). El auditor no autentica a Dirección, no adjudica
+permisos y no genera un ZIP.
+
 Inspección exterior sin escritura
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -259,9 +288,9 @@ publicación, y ejecución nativa ``NOT_RUN``. El verificador coteja
 el recibo y los bytes observados contra los insumos de la fase
 exterior, valida los inventarios y la URI canónica local y devuelve
 el mapa de miembros con huellas. No concede autorización ni
-demuestra por sí mismo que la construcción interna histórica
-estuviera autorizada. Trazar esa autorización es el siguiente P0,
-antes de preparar un escritor exterior separado. La construcción
+demuestra por sí mismo la procedencia histórica de la construcción
+interna: para ese alcance usa la auditoría separada de arriba.
+El escritor exterior sigue pendiente. La construcción
 exterior y la carga en Roku permanecen ``NOT_RUN``; el cotejo no
 genera ni publica un ZIP.
 
