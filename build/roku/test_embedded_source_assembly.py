@@ -183,7 +183,7 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         def fake_compile(command, **kwargs):
             path = Path(command[command.index("--source") + 1])
             staged.append(path)
-            self.assertEqual({str(file.relative_to(path)): file.read_bytes()
+            self.assertEqual({file.relative_to(path).as_posix(): file.read_bytes()
                               for file in path.rglob("*") if file.is_file()}, sources)
             return SimpleNamespace(stdout=json.dumps(receipt).encode())
 
