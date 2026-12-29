@@ -1,7 +1,0 @@
-FAIL {"actual":"ts","expected":"hls","label":"Authority suffix cannot turn an opaque root stream into TS"}
-FAIL {"actual":"mp4","expected":"hls","label":"Authority suffix cannot classify an opaque root as MP4"}
-PASS {"actual":"mp4","expected":"mp4","label":"Recognized absolute media path still determines container"}
-PASS {"actual":true,"expected":true,"label":"Master playlist remains HLS and its URI is unchanged"}
-PASS {"actual":"ts","expected":"ts","label":"Relative TS media path still determines container"}
-FAILURES= 2
-SUMMARY red 3 PASS 2 FAIL

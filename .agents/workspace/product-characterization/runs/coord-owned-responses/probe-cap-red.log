@@ -1,2 +1,0 @@
-PASS Capture retains exactly the permitted size
-FAIL Capture rejects a line whose terminator exceeds the limit

@@ -1,8 +1,0 @@
-PASS {"actual":"history","expected":"history","label":"opening search preserves active section"}
-PASS {"actual":0,"expected":0,"label":"cancel preserves prior content owner"}
-PASS {"actual":"synthetic-row","expected":"synthetic-row","label":"cancel keeps existing rows"}
-PASS {"actual":1,"expected":1,"label":"cancel restores focus once"}
-PASS {"actual":"history","expected":"history","label":"empty search keeps original section"}
-PASS {"actual":"search","expected":"search","label":"accepted search selects search section"}
-PASS {"actual":"example","expected":"example","label":"accepted search submits exactly its term"}
-FAILURES= 0

@@ -1,8 +1,0 @@
-PASS start unknown: 3/3
-PASS switch unknown: 3/3
-PASS start explicit: 3/3
-PASS switch explicit: 3/3
-PASS switch supported: 3/3
-RED fractional resume: CurPos rejects the fractional Video position
-RED early resume: CurPos rejects the fractional Video position
-PASS missing resume: 3/3

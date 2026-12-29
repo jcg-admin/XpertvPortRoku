@@ -1,7 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"Disable retires pending probe"}
-FAIL {"actual":"✓ Puente PC conectado en  (codificador: fixture). Listo para películas HEVC.","expected":"Puente PC desactivado.","label":"Delayed result cannot revive disabled Bridge"}
-FAIL {"actual":"No responde el Puente PC en fixture.invalid:8787. Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall).","expected":"pendiente","label":"Wrong node cannot replace status"}
-FAIL {"actual":"No responde el Puente PC en fixture.invalid:8787. Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall).","expected":"pendiente","label":"Result for a retired host does not claim the active host"}
-FAIL {"actual":false,"expected":true,"label":"Observed owner completes and retires exactly once"}
-FAIL {"actual":"No responde el Puente PC en fixture.invalid:8787. Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall).","expected":"conservado","label":"Duplicate callback cannot overwrite completed result"}
-FAILURES= 6

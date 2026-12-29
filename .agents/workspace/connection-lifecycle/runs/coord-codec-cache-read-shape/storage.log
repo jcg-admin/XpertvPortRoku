@@ -1,5 +1,0 @@
-PASS {"actual":"4","expected":"4","label":"Valid existing codec remains"}
-PASS {"actual":"6:second","expected":"6:second","label":"Valid new codec retains established map and order"}
-PASS {"actual":"4:4:third","expected":"4:4:third","label":"Malformed order cannot poison a later observation"}
-PASS {"actual":"6:fourth","expected":"6:fourth","label":"Malformed items shape is rebuilt"}
-FAILURES= 0

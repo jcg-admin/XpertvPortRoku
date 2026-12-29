@@ -1,5 +1,0 @@
-live-vod.log: SUMMARY live_vod_hls 15 PASS 0 FAIL
-run_channel_list_probe.log: SUMMARY green 4 PASS 0 FAIL
-run_media_layout.log: SUMMARY green 14 PASS 0 FAIL
-run_subtitle_time_probe.log: SUMMARY green 5 PASS 0 FAIL
-variants.log: SUMMARY HLS 35 PASS 0 FAIL

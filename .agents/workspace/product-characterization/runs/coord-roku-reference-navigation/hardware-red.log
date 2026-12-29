@@ -1,8 +1,0 @@
-PASS {"actual":false,"expected":false,"label":"An explicit HEVC denial remains false despite the suggested AVC"}
-PASS {"actual":"hevc","expected":"hevc","label":"The hardware API receives the requested HEVC codec"}
-PASS {"actual":true,"expected":true,"label":"An explicit acceptance remains true"}
-PASS {"actual":true,"expected":true,"label":"No result remains unknown"}
-FAIL {"actual":false,"expected":true,"label":"A non-Boolean result is not an explicit rejection"}
-FAIL {"actual":false,"expected":true,"label":"Text does not confirm device incompatibility"}
-PASS {"actual":true,"expected":true,"label":"No device object remains unknown"}
-FAILURES= 2

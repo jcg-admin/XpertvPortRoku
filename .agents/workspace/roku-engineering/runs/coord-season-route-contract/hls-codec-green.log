@@ -1,9 +1,0 @@
-PASS Uniform AVC
-PASS Uniform HEVC
-PASS Mixed AVC and HEVC
-PASS Unknown alternate does not establish uniformity
-PASS URI token is not a codec
-PASS HTML text is not a master
-PASS I-frame codec is not a normal variant
-PASS Descriptor without a URI is not evidence
-PASS Other attributes are not CODECS

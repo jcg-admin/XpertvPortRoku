@@ -1,8 +1,0 @@
-PASS {"actual":0,"expected":0,"label":"Retired payload is not parsed"}
-PASS {"actual":"existing","expected":"existing","label":"Visible rows remain in current category"}
-PASS {"actual":true,"expected":true,"label":"Current category cache is not poisoned"}
-PASS {"actual":3,"expected":3,"label":"Current selection is not reset"}
-PASS {"actual":0,"expected":0,"label":"Retired response does not enter pending focus"}
-PASS {"actual":"new_item","expected":"new_item","label":"Active category is rendered and cached"}
-PASS {"actual":1,"expected":1,"label":"Active response drives pending focus once"}
-FAILURES= 0

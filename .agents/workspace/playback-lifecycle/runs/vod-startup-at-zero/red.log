@@ -1,6 +1,0 @@
-[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
-FAIL {"actual":false,"expected":true,"label":"Playing at zero keeps its startup deadline"}
-FAIL {"actual":null,"expected":"vod_timeout_startup","label":"Startup expiry at zero publishes a timeout"}
-[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
-PASS {"actual":true,"expected":true,"label":"Position advancement preserves valid playback"}
-FAILURES= 2

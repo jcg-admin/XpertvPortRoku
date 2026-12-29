@@ -1,5 +1,0 @@
-FAIL {"actual":true,"expected":false,"label":"Interrupted first write does not publish warm media"}
-PASS {"actual":true,"expected":true,"label":"Interrupted first write closes without posting another error"}
-PASS {"actual":true,"expected":true,"label":"Complete multi-write response publishes warm media once"}
-PASS {"actual":true,"expected":true,"label":"A later failed write does not erase prior complete delivery"}
-FAILURES= 1

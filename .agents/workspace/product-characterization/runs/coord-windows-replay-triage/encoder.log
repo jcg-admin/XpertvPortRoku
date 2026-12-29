@@ -1,2 +1,0 @@
-PASS A timed-out encoder waits before the next candidate [start:1;wait:1:3500;kill:1;wait:1:500;dispose:1;start:2;wait:2:3500;dispose:2]
-PASS A termination race retains the bounded wait before the next candidate [start:1;wait:1:3500;kill:1;wait:1:500;dispose:1;start:2;wait:2:3500;dispose:2]

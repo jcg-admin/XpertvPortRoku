@@ -1,6 +1,0 @@
-HTTP/1.1 200 OK
-Content-Type: application/json; charset=utf-8
-Content-Length: 97
-Connection: close
-
-{"ok":true,"sid":"current","playUrl":"http://service.invalid/current/index.m3u8","encoder":"AVC"}

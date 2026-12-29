@@ -1,9 +1,0 @@
-Bridge_sha256=4f94ec4fe674b22f1fcced14bdbf167c98e218dd57d20c5c95eaeaf432754242
-PASS STOP fence rejects queued admission even when SID is reused
-PASS Current admission with reused SID is still allowed
-PASS Response is allowed just before the elapsed limit
-PASS Response is rejected at the elapsed limit
-PASS A different SID cannot receive the response
-PASS A stopped session cannot receive the response
-PASS Old owner produces no bytes despite reused SID
-PASS Current owner delivers its own response

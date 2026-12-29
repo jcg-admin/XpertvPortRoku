@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Retired same-generation completion cannot schedule a probe"}
-PASS {"actual":0,"expected":0,"label":"A false completion is ignored without retiring the owner"}
-PASS {"actual":1,"expected":1,"label":"The current completion schedules pending work once"}
-FAIL {"actual":2,"expected":1,"label":"Duplicate completion cannot reschedule the same work"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

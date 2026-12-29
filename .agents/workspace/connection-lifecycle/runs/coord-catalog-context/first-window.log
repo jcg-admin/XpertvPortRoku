@@ -1,7 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Empty first origin does not suppress working alternate"}
-PASS {"actual":1,"expected":1,"label":"Only useful origin is retained"}
-PASS {"actual":4,"expected":4,"label":"Empty origin retries then tries alternate"}
-PASS {"actual":0,"expected":0,"label":"Initial playable playlist stays on primary"}
-PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\nmain_7.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\nmain_7.ts\n","label":"Repeated primary returns the retained segment"}
-PASS {"actual":"https://main.invalid/video","expected":"https://main.invalid/video","label":"Repeated current source keeps its origin"}
-FAILURES= 0

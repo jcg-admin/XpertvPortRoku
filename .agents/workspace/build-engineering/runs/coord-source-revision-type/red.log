@@ -1,8 +1,0 @@
-FAIL: test_source_cli_rejects_noncommit_objects_before_writing (test_owned_source_stage.OwnedSourceStageTest.test_source_cli_rejects_noncommit_objects_before_writing) (kind=b'tree\n')
-AssertionError: SystemExit not raised
-FAIL: test_source_cli_rejects_noncommit_objects_before_writing (test_owned_source_stage.OwnedSourceStageTest.test_source_cli_rejects_noncommit_objects_before_writing) (kind=b'blob\n')
-AssertionError: 'Expected the exact local Git commit' not found in 'usage: prepare_sources.py [-h] --revision REVISION --proof PROOF output\nprepare_sources.py: error: Source or receipt destination already exists\n'
-FAIL: test_source_cli_rejects_noncommit_objects_before_writing (test_owned_source_stage.OwnedSourceStageTest.test_source_cli_rejects_noncommit_objects_before_writing) (kind=b'tag\n')
-AssertionError: 'Expected the exact local Git commit' not found in 'usage: prepare_sources.py [-h] --revision REVISION --proof PROOF output\nprepare_sources.py: error: Source or receipt destination already exists\n'
-Ran 16 tests in 0.119s
-FAILED (failures=3)

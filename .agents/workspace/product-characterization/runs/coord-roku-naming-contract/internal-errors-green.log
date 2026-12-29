@@ -1,6 +1,0 @@
-PASS {"actual":"missing_host","expected":"missing_host","label":"Missing Bridge host has internal English code"}
-PASS {"actual":19,"expected":19,"label":"Bridge result retains caller generation"}
-PASS {"actual":"missing_url","expected":"missing_url","label":"Missing Portal URL has internal English code"}
-PASS {"actual":"missing_url","expected":"missing_url","label":"Missing manifest URL has internal English code"}
-FAILURES= 0
-SUMMARY internal_errors 4 PASS 0 FAIL

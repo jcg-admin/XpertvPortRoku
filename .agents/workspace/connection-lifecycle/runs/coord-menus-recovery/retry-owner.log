@@ -1,5 +1,0 @@
-PASS {"actual":"0:unchanged","expected":"0:unchanged","label":"Foreign timer cannot start or change status"}
-PASS {"actual":0,"expected":0,"label":"Timer cannot supersede registration in flight"}
-PASS {"actual":1,"expected":1,"label":"Current timer starts one registration"}
-PASS {"actual":1,"expected":1,"label":"Duplicate timer cannot start another registration"}
-FAILURES= 0

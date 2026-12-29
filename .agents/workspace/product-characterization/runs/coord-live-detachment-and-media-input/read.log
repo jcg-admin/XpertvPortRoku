@@ -1,5 +1,0 @@
-Bridge_sha256=c99d66ecb9317a35727dc5f4fca8fe87dbd5b5ed32a44a76894ecb570f22c936
-PASS UTF-8 playlist removes the encoding marker and preserves the text
-PASS Empty bytes differ from a missing segment; text retains its sentinel
-PASS Segment retry stops when its owner retires
-Fixture handles remaining=0

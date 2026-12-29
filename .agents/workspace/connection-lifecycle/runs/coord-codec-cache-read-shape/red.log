@@ -1,5 +1,0 @@
-PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Valid registry keeps established precedence over bundled seed"}
-PASS {"actual":"AV1","expected":"AV1","label":"Valid registry can add a known codec"}
-Probe.brs(26,45-59): Attempting to retrieve property from iterable with illegal index type
-    left: Object
-    right: Object

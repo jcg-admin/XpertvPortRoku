@@ -1,9 +1,0 @@
-PASS {"actual":"","expected":"","label":"partial history deletion is not reported as complete"}
-PASS {"actual":true,"expected":true,"label":"failed history key remains"}
-PASS {"actual":false,"expected":false,"label":"other history keys still attempted"}
-PASS {"actual":true,"expected":true,"label":"history clear preserves favorites"}
-PASS {"actual":"","expected":"","label":"failed favorites deletion is not reported as complete"}
-PASS {"actual":"favoritesCleared","expected":"favoritesCleared","label":"successful favorites deletion emits result"}
-PASS {"actual":true,"expected":true,"label":"favorites clear does not remove history"}
-PASS {"actual":"","expected":"","label":"failed flush is not reported as complete"}
-FAILURES= 0

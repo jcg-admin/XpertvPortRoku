@@ -1,2 +1,0 @@
-Bridge_sha256=afe690a6a7682f916b7ccecbb033a8d02917813f425d82e51b4f65f13a0a82cb
-PASS HEAD missing resource sends headers only and EOF

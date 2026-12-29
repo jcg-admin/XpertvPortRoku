@@ -1,6 +1,0 @@
-prueba: python3 -B -m unittest discover -s .agents/tools/tests -p test_*layout.py
-base=a7cb9fa7
-RED: 29 casos; 8 fallas y 6 errores
-revision=785d363cd028bd6700fdd4b5792ad0dd58b0a9c0
-GREEN: 29 casos; 29 aprobados
-scope: fixtures de localización; Installer histórico solamente; sin Build ni Windows

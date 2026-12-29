@@ -1,7 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Disable retires pending probe"}
-PASS {"actual":"Puente PC desactivado.","expected":"Puente PC desactivado.","label":"Delayed result cannot revive disabled Bridge"}
-PASS {"actual":"pendiente","expected":"pendiente","label":"Wrong node cannot replace status"}
-PASS {"actual":"pendiente","expected":"pendiente","label":"Result for a retired host does not claim the active host"}
-PASS {"actual":true,"expected":true,"label":"Observed owner completes and retires exactly once"}
-PASS {"actual":"conservado","expected":"conservado","label":"Duplicate callback cannot overwrite completed result"}
-FAILURES= 0

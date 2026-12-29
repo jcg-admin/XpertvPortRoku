@@ -1,2 +1,0 @@
-*.diff -text -diff
-*_explicit_*.py -text -diff

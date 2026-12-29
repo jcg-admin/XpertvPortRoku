@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Initial projected numbering and discontinuity baseline"}
-PASS {"actual":true,"expected":true,"label":"Discontinuity belongs to segment 101"}
-PASS {"actual":true,"expected":true,"label":"One new segment drops only segment 100"}
-PASS {"actual":true,"expected":true,"label":"Segment 106 enters the projected tail"}
-PASS {"actual":true,"expected":true,"label":"Trimming transition increments projected discontinuity baseline"}
-PASS {"actual":0,"expected":0,"label":"An already counted transition is not re-emitted"}
-PASS {"actual":true,"expected":true,"label":"Exactly one new segment accepted after overlap"}
-FAILURES= 0

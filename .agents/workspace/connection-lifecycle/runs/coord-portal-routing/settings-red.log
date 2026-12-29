@@ -1,6 +1,0 @@
-FAIL {"actual":"","expected":"Internet (estado guardado por Roku): con conexión.","label":"Online means cached Roku status only"}
-FAIL {"actual":"","expected":"Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.","label":"Other layers are explicitly not observed"}
-FAIL {"actual":"","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Offline stays distinct from Portal failure"}
-FAIL {"actual":"","expected":"Internet (estado guardado por Roku): no disponible.","label":"Missing device state is not offline"}
-FAIL {"actual":"","expected":"Internet (estado guardado por Roku): no disponible.","label":"Hidden settings retain last displayed snapshot"}
-FAILURES= 5

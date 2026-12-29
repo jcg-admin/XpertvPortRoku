@@ -1,8 +1,0 @@
-diff --git a/components/5ac93.brs b/components/5ac93.brs
-index 540d234427cc6832a30ec36c6dbea545cbccb60f..c20d99716574f59536460499391fba58b5bd74d4 100644
---- a/components/5ac93.brs
-+++ b/components/5ac93.brs
-@@ -1874,0 +1875,3 @@ sub OnVideoState(event as Object)
-+    if state = "stopped" or state = "closed" or state = "finished"
-+        if m.video.state <> state then return
-+    end if

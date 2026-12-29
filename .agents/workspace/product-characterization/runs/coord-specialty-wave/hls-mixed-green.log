@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Mixed master delegates instead of rewriting rendition groups"}
-PASS {"actual":0,"expected":0,"label":"Variant and rendition relative references are never fetched by local projection"}
-PASS {"actual":"https://main.invalid/video","expected":"https://main.invalid/video","label":"Master URL is not replaced by a relative child"}
-FAILURES= 0

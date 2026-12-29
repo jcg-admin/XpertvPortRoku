@@ -1,7 +1,0 @@
-PROGRAM_SHA256=e319a7fdf4cf3791d2558f8ea3aba1b8e990cfcc71a6f1cd0f47620f262ceacf
-INTERPRETER_EXIT=0
-[XuperVOD] variant code= AV1  codec= AV1  fmt= mp4  audio= spa  q= 1080  score= 160
-[XuperVOD] variant code= AV1  codec= AV1  fmt= ts  audio= spa  q= 1080  score= 660
-<probe>(151,53-56): Attempting to NOT non-boolean value.
-                            value type: Invalid
-SUMMARY red Invalid runtime error; interpreter exit 0

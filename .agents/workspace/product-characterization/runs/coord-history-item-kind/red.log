@@ -1,6 +1,0 @@
-FAIL {"actual":"vod:Movie title","expected":"vod:Movie title,live:Live title","label":"A movie cannot evict a channel with the same identifier"}
-FAIL {"actual":"live:Live updated","expected":"live:Live updated,vod:Movie title","label":"Revisiting a channel replaces only that channel record"}
-PASS {"actual":"vod:Watched again","expected":"vod:Watched again","label":"Rewatching the same VOD item does not duplicate it"}
-PASS {"actual":true,"expected":true,"label":"History remains newest-first and capped at ten"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

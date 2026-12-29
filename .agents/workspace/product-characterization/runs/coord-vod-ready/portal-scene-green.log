@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Detached response yields no data or pending renewal"}
-PASS {"actual":0,"expected":0,"label":"Detached response does not consume retry cooldown"}
-PASS {"actual":true,"expected":true,"label":"First attached refusal can still request recovery"}
-PASS {"actual":1,"expected":1,"label":"Generic recovery persists cooldown exactly once"}
-PASS {"actual":true,"expected":true,"label":"A second attached generic refusal respects cooldown"}
-PASS {"actual":true,"expected":true,"label":"Explicit expiry still signals during generic cooldown"}
-PASS {"actual":"[1]","expected":"[1]","label":"Successful response still returns data"}
-FAILURES= 0

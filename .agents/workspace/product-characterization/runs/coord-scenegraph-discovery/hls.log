@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"A repeated media list keeps ownership and the existing window"}
-PASS {"actual":true,"expected":true,"label":"An alternate does not assert independence for retained primary segments"}
-PASS {"actual":true,"expected":true,"label":"A promoted alternate keeps its URL and own headers"}
-PASS {"actual":true,"expected":true,"label":"With no usable alternate the proxy keeps the same absolute window"}
-FAILURES= 0

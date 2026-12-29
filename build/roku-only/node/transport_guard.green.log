@@ -1,6 +1,0 @@
-PASS {"actual":"stop","expected":"stop","label":"Cancelled content does not accept pause"}
-PASS {"actual":"stop","expected":"stop","label":"Terminal Video does not report a pause"}
-PASS {"actual":"pause","expected":"pause","label":"Active playback can still pause"}
-PASS {"actual":"resume","expected":"resume","label":"Paused active playback can still resume"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

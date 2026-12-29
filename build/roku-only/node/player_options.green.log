@@ -1,6 +1,0 @@
-PASS {"actual":false,"expected":false,"label":"Options closes audio submenu and parent"}
-PASS {"actual":false,"expected":false,"label":"Options closes a menu even if rows have disappeared"}
-PASS {"actual":"","expected":"","label":"Back returns to the menu parent"}
-PASS {"actual":true,"expected":true,"label":"Back keeps the parent menu open"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

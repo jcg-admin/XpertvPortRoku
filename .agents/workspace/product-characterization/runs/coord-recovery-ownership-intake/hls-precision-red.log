@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"The final signed-32-bit sequence starts the local window"}
-PASS {"actual":true,"expected":true,"label":"A new opaque URI is accepted beyond signed-32-bit range"}
-FAIL {"actual":"9007199254740992","expected":"9007199254740994","label":"Large overlapping sequences retain unit precision"}
-FAIL {"actual":false,"expected":true,"label":"Only the new segment is appended from a large overlapping refresh"}
-FAILURES= 2

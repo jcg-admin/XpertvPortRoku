@@ -1,6 +1,0 @@
-PASS {"actual":false,"expected":false,"label":"Optional backend flag is disabled"}
-PASS {"actual":"legacy_compatible","expected":"legacy_compatible","label":"Status preserves legacy compatibility mode"}
-PASS {"actual":false,"expected":false,"label":"Status does not enable an optional backend"}
-PASS {"actual":false,"expected":false,"label":"Status does not infer backend configuration"}
-PASS {"actual":false,"expected":false,"label":"Status calls return independent snapshots"}
-FAILURES= 0

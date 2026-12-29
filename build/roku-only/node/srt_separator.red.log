@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
-FAIL {"actual":false,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
-PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
-PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

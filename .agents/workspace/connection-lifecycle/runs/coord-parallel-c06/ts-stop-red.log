@@ -1,7 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Stop while checking pending client prevents upstream read"}
-PASS {"actual":true,"expected":true,"label":"Stop while reading closes the pending client"}
-FAIL {"actual":1,"expected":0,"label":"Stop while checking pending client prevents active send"}
-PASS {"actual":true,"expected":true,"label":"Stop while writing closes the pending client"}
-PASS {"actual":true,"expected":true,"label":"Without stop or pending client the send completes"}
-FAILURES= 2
-SUMMARY red 3 PASS 2 FAIL

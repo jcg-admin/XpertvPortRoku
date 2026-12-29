@@ -1,6 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Other category may not parse or consume current request"}
-PASS {"actual":true,"expected":true,"label":"Current rows publish once to cache and retire"}
-PASS {"actual":1,"expected":1,"label":"Duplicate current response cannot re-run continuation"}
-PASS {"actual":"ready","expected":"ready","label":"Queued current error cannot erase ready rows"}
-PASS {"actual":true,"expected":true,"label":"Owned failure is terminal once"}
-FAILURES= 0

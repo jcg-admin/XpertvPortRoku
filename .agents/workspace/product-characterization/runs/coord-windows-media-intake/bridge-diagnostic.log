@@ -1,6 +1,0 @@
-PASS Preserve producer command and diagnostic routing
-PASS Ignore progress and end of diagnostics
-PASS Report producer errors once without raw lines
-PASS Retired producer cannot log for its successor
-PASS Current producer reports without holding the lock
-PASS Disposed diagnostic sink does not escape the producer callback

@@ -1,9 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Different version at prior index is not opened"}
-FAIL {"actual":false,"expected":true,"label":"Stale selection restores focus"}
-FAIL {"actual":1,"expected":0,"label":"Same identity in a different section is not opened"}
-FAIL {"actual":"","expected":"title|one","label":"Current choice goes through the normal entry once"}
-FAIL {"actual":"title|one","expected":"","label":"Confirmation does not persist"}
-PASS {"actual":1,"expected":1,"label":"Duplicate confirmation starts once"}
-PASS {"actual":0,"expected":0,"label":"Dismissal keeps playback stopped"}
-PASS {"actual":true,"expected":true,"label":"Dismissal returns focus"}
-FAILURES= 5

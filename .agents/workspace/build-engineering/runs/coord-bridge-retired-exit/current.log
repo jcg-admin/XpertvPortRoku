@@ -1,5 +1,0 @@
-PASS Retired process event does not modify the active lifecycle
-PASS Current process event records the real exit code
-PASS Late retired exit leaves the successor completion intact
-PASS Exit arriving after detach does not inspect the retired process
-PASS Unavailable exit code still reports current process completion

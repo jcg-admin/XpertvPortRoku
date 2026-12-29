@@ -1,4 +1,0 @@
-sprint_rows 10
-trace_links 19
-automation_criteria 6
-inherited_full_model_blocker=Product changes invalidate the replay: .agents/tools/languages.py

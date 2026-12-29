@@ -1,1 +1,0 @@
-The test doubles model the Video field changing before notification; the stale terminal event is a separate discriminating case.

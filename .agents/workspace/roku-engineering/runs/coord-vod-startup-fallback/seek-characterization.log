@@ -1,4 +1,0 @@
-EDGE zero:  PLAYBACK_PLAYING   playing  spinner= false  seek= 30  timer= true
-EDGE seek-only expiry:  PLAYBACK_PLAYING   playing  timer= false
-EDGE seek-only duplicate:  playing  timer= false
-EDGE duplicate expiry:  playing  timer= false

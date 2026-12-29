@@ -1,6 +1,0 @@
-PASS {"actual":"12:00 AM","expected":"12:00 AM","label":"Midnight shows twelve AM"}
-PASS {"actual":"8:07 AM","expected":"8:07 AM","label":"Morning minutes are padded"}
-PASS {"actual":"12:00 PM","expected":"12:00 PM","label":"Noon shows twelve PM"}
-PASS {"actual":"11:59 PM","expected":"11:59 PM","label":"End of day shows eleven PM"}
-PASS {"actual":1440,"expected":1440,"label":"All minutes match the display contract"}
-FAILURES= 0

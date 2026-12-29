@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Consume the owner before detaching its fire observer"}
-PASS {"actual":true,"expected":true,"label":"The owned timer stops and launches exactly once"}
-PASS {"actual":true,"expected":true,"label":"A duplicate fire leaves the successor intact"}
-FAILURES= 0

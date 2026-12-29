@@ -1,4 +1,0 @@
-Portable net8: 7 synthetic checks and 9 loopback checks; output unchanged.
-Pinned SDK 8.0.428; Roslyn -langversion:5; net48 reference assemblies.
-COMPILED_NOT_RUN: net48 listener characterization (fixture only).
-Invalid reference directory: exit 1 and no output assembly.

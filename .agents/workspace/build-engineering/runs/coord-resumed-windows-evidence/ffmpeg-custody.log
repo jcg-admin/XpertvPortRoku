@@ -1,9 +1,0 @@
-test_fails_if_a_member_is_missing_or_has_changed (test_media_tools.MediaCustodyTests.test_fails_if_a_member_is_missing_or_has_changed) ... ok
-test_rejects_platform_and_source_mismatch (test_media_tools.MediaCustodyTests.test_rejects_platform_and_source_mismatch) ... ok
-test_rejects_unpinned_or_incomplete_records (test_media_tools.MediaCustodyTests.test_rejects_unpinned_or_incomplete_records) ... ok
-test_verifies_only_exact_pair_without_executing_it (test_media_tools.MediaCustodyTests.test_verifies_only_exact_pair_without_executing_it) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.528s
-
-OK

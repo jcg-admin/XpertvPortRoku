@@ -1,6 +1,0 @@
-PASS {"actual":"#EXTINF:6,\nfragmentA?part=one\n","expected":"#EXTINF:6,\nfragmentA?part=one\n","label":"Opaque relative media keeps its exact URI and query"}
-PASS {"actual":3,"expected":3,"label":"Opaque relative media is not merged into the next segment"}
-PASS {"actual":true,"expected":true,"label":"Legacy extension-based media stays admitted"}
-PASS {"actual":0,"expected":0,"label":"An opaque line without EXTINF is not admitted"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

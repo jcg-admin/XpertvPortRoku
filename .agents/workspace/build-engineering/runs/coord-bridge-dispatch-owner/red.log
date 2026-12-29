@@ -1,2 +1,0 @@
-Portable C# 5: seven prior controls pass.
-RED: Rejected dispatch disposes unassigned client (assertion fails).

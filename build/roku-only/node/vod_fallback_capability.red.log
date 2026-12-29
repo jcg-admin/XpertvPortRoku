@@ -1,8 +1,0 @@
-FAIL {"actual":1,"expected":2,"label":"Known unsupported AV1 is skipped for compatible AVC"}
-FAIL {"actual":1,"expected":2,"label":"Current fallback timer launches the selected AVC"}
-FAIL {"actual":true,"expected":false,"label":"Unsupported-only remainder does not schedule direct playback"}
-PASS {"actual":1,"expected":1,"label":"Unclassified variant remains eligible"}
-PASS {"actual":true,"expected":true,"label":"Missing hardware probe evidence does not reject explicit codec"}
-PASS {"actual":1,"expected":1,"label":"Unknown capability retains original candidate order"}
-FAILURES= 3
-SUMMARY red 3 PASS 3 FAIL

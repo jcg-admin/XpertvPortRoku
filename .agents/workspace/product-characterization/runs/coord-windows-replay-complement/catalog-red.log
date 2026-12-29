@@ -1,3 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"A known codec skips a new probe and releases the previous owner"}
-FAIL {"actual":false,"expected":true,"label":"Retired probe cannot update the cache or redraw the new detail"}
-FAILURES= 2

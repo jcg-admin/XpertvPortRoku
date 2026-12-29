@@ -1,6 +1,0 @@
-PASS {"actual":38,"expected":38,"label":"Short current Video duration bounds VOD forward seek"}
-PASS {"actual":58,"expected":58,"label":"Sixty-second current Video overrides old duration"}
-PASS {"actual":63,"expected":63,"label":"Unknown duration retains an existing VOD bound"}
-PASS {"actual":45,"expected":45,"label":"Buffering does not claim a new authoritative duration"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

@@ -1,4 +1,0 @@
-PASS {"actual":"#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXT-X-MEDIA-SEQUENCE:1\n#EXT-X-PROGRAM-DATE-TIME:2026-01-01T00:00:06Z\n#EXTINF:6,\nvideo_2.ts\n","expected":"#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXT-X-MEDIA-SEQUENCE:1\n#EXT-X-PROGRAM-DATE-TIME:2026-01-01T00:00:06Z\n#EXTINF:6,\nvideo_2.ts\n","label":"The cropped window begins with its own time anchor"}
-PASS {"actual":true,"expected":true,"label":"The final segment retains its own time anchor"}
-PASS {"actual":true,"expected":true,"label":"The six-segment local window remains usable"}
-FAILURES= 0

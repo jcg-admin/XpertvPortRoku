@@ -1,9 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"Catalog renderer delegates state: loading"}
-FAIL {"actual":false,"expected":true,"label":"Catalog renderer delegates state: empty"}
-FAIL {"actual":false,"expected":true,"label":"Catalog renderer delegates state: error"}
-PASS {"actual":true,"expected":true,"label":"Partial presentation does not erase rows or change focus"}
-PASS {"actual":true,"expected":true,"label":"Ready VOD still uses the existing grid renderer"}
-FAIL {"actual":false,"expected":true,"label":"Error view retains the detail and explicit retry labels"}
-FAIL {"actual":false,"expected":true,"label":"Loading view retains skeletons and a loading label"}
-PASS {"actual":false,"expected":false,"label":"Reusing the view replaces the previous loading visuals"}
-FAIL {"actual":false,"expected":true,"label":"Empty Favorites keeps its own instructions"}

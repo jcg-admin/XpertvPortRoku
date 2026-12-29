@@ -1,7 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"Forward near the end does not set a backward seek"}
-FAIL {"actual":118,"expected":119,"label":"Ignored forward command keeps the visible progress"}
-FAIL {"actual":"Avance +15s","expected":"","label":"Ignored forward command does not announce a false jump"}
-PASS {"actual":104,"expected":104,"label":"Backward command still leaves the end zone"}
-PASS {"actual":"play","expected":"play","label":"Manual seek does not change play control"}
-PASS {"actual":118,"expected":118,"label":"Forward command below the end zone keeps the safe clamp"}
-FAILURES= 3

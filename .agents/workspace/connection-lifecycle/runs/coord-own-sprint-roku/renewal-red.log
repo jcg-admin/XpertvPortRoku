@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Session renewal does not trigger an OTA task"}
-PASS {"actual":1,"expected":1,"label":"Existing session still requests one automatic renewal"}
-PASS {"actual":false,"expected":false,"label":"Stale session notice is acknowledged"}
-PASS {"actual":1,"expected":1,"label":"Renewal already in progress does not restart"}
-FAILURES= 1
-SUMMARY red 3 PASS 1 FAIL

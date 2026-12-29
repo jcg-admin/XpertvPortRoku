@@ -1,6 +1,0 @@
-127.0.0.1 - - [time] "GET /media/duration.ts HTTP/1.1" 206 -
-127.0.0.1 - - [time] "GET /media/duration.ts HTTP/1.1" 206 -
-127.0.0.1 - - [time] "GET /media/duration.ts HTTP/1.1" 416 -
-127.0.0.1 - - [time] "GET /media/synthetic.srt HTTP/1.1" 200 -
-127.0.0.1 - - [time] code 404, message Not Found
-127.0.0.1 - - [time] "GET /channel/manifest HTTP/1.1" 404 -

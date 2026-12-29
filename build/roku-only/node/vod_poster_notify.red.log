@@ -1,9 +1,0 @@
-[XuperCover] start uri= fixture-retired  count= 1
-FAIL {"actual":"fixture-retired","expected":"fixture-alt-current","label":"Queued poster list cannot replace the current title image"}
-FAIL {"actual":1,"expected":2,"label":"Queued poster list cannot replace the current title alternatives"}
-[XuperCover] start uri= fixture-valid-update  count= 1
-PASS {"actual":"fixture-valid-update","expected":"fixture-valid-update","label":"Current title poster notification still changes the image"}
-[XuperCover] empty urls fallback= fixture-current-logo
-PASS {"actual":"fixture-current-logo","expected":"fixture-current-logo","label":"Clearing current title posters restores its logo"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

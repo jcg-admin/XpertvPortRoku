@@ -1,7 +1,0 @@
-test_current_receipt_resolves_a_byte_identical_relocated_source (test_desktop_move_binding.DesktopMoveBindingTest.test_current_receipt_resolves_a_byte_identical_relocated_source) ... ok
-test_project_projection_only_restores_desktop_source_links (test_desktop_move_binding.DesktopMoveBindingTest.test_project_projection_only_restores_desktop_source_links) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.002s
-
-OK

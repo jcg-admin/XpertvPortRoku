@@ -1,3 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"I-frame variant master is delegated without being rendered as media"}
-PASS {"actual":true,"expected":true,"label":"I-frame-only media tag does not imply a master"}
-FAILURES= 0

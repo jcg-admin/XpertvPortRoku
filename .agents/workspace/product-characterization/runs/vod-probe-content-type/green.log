@@ -1,7 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Explicit HTML is skipped for typed video"}
-PASS {"actual":true,"expected":true,"label":"HTML followed by JSON does not fall back"}
-PASS {"actual":true,"expected":true,"label":"Explicit nonmedia does not mask an inconclusive fallback"}
-PASS {"actual":true,"expected":true,"label":"Denied access never probes the next route"}
-PASS {"actual":true,"expected":true,"label":"Missing content type keeps an otherwise successful response"}
-PASS {"actual":true,"expected":true,"label":"Generic content type retains compatibility"}
-FAILURES= 0

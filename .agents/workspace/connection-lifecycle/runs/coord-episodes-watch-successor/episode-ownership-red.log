@@ -1,6 +1,0 @@
-PASS {"actual":"before","expected":"before","label":"Retired task cannot install episodes"}
-FAIL {"actual":"other","expected":"before","label":"Other series cannot install episodes"}
-PASS {"actual":"current","expected":"current","label":"Current task installs episodes"}
-FAIL {"actual":1,"expected":0,"label":"Consumed task cannot emit a later error"}
-FAIL {"actual":"duplicate","expected":"current","label":"Consumed task cannot replace current episodes"}
-FAILURES= 3

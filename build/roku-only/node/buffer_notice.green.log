@@ -1,6 +1,0 @@
-PASS {"actual":"playing","expected":"playing","label":"Queued buffering cannot replace current Live playback"}
-PASS {"actual":false,"expected":false,"label":"Queued buffering cannot raise a false loading indicator"}
-PASS {"actual":"buffering","expected":"buffering","label":"Current buffering remains visible to the scene"}
-PASS {"actual":true,"expected":true,"label":"Current buffering still shows its loading indicator"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

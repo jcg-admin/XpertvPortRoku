@@ -1,9 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"retired registration ignored"}
-FAIL {"actual":1,"expected":0,"label":"retired activation ignored"}
-FAIL {"actual":1,"expected":0,"label":"activation ignored while registration owns renewal"}
-FAIL {"actual":1,"expected":0,"label":"inactive renewal ignored"}
-FAIL {"actual":1,"expected":0,"label":"missing source ignored"}
-PASS {"actual":1,"expected":1,"label":"current registration fails once"}
-PASS {"actual":1,"expected":1,"label":"current activation fails once"}
-FAIL {"actual":2,"expected":1,"label":"duplicate activation error ignored"}
-FAILURES= 6

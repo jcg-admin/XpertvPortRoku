@@ -1,2 +1,0 @@
-PASS Startup prepares an idempotent temporary root
-PASS Startup cleanup removes nested session directories and preserves the root

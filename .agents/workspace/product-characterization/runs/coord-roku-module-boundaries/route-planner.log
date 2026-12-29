@@ -1,4 +1,0 @@
-PASS {"actual":"https://primary.invalid/api/columns|0","expected":"https://primary.invalid/api/columns|0","label":"Planner uses supplied preference without reading registry"}
-PASS {"actual":"https://primary.invalid/api/columns","expected":"https://primary.invalid/api/columns","label":"Planner rejects an unlisted preference"}
-PASS {"actual":"https://remembered.invalid/api/columns|1","expected":"https://remembered.invalid/api/columns|1","label":"Compatible wrapper still reads preference exactly once"}
-PASS {"actual":"0|1","expected":"0|1","label":"Unsupported operation returns without reading preference"}

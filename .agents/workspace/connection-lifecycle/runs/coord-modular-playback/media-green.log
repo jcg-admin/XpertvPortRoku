@@ -1,9 +1,0 @@
-PASS {"actual":"","expected":"","label":"MPEG-2 transport stream is not evidence of the MPEG-2 video codec"}
-PASS {"actual":"","expected":"","label":"Compact transport container cannot become codec"}
-PASS {"actual":"","expected":"","label":"Segmented HLS is not codec evidence"}
-PASS {"actual":"","expected":"","label":"Progressive MP4 is not codec evidence"}
-PASS {"actual":"","expected":"","label":"Fragmented MP4 is not codec evidence"}
-PASS {"actual":"VP9","expected":"VP9","label":"Explicit VP9 remains distinct from MP4 container"}
-PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Explicit MPEG-2 codec remains distinct from TS container"}
-PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Explicit AVC remains authoritative for HLS"}
-FAILURES= 0

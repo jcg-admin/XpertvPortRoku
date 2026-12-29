@@ -1,6 +1,0 @@
-PASS {"actual":false,"expected":false,"label":"Collapsed contradictory Content-Range cannot provide duration"}
-PASS {"actual":false,"expected":false,"label":"Collapsed contradictory entity tags cannot provide duration"}
-PASS {"actual":true,"expected":true,"label":"Equivalent duplicate ranges remain usable"}
-PASS {"actual":true,"expected":true,"label":"Equivalent entity tags remain usable"}
-PASS {"actual":true,"expected":true,"label":"A normal single range remains usable"}
-FAILURES= 0

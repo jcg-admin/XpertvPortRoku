@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Current category success renders and retires"}
-PASS {"actual":"ready","expected":"ready","label":"Queued error cannot replace already available categories"}
-PASS {"actual":1,"expected":1,"label":"Duplicate success cannot parse again"}
-PASS {"actual":true,"expected":true,"label":"Current failure reports once and retires"}
-FAILURES= 0

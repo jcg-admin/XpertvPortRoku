@@ -1,3 +1,0 @@
-PASS Adjacent FFmpeg wins over configured search path
-PASS First configured directory wins with surrounding whitespace
-PASS Search continues to second directory when first file is absent

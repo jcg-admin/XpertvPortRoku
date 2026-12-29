@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Explicit Probar still starts one ping"}
-PASS {"actual":true,"expected":true,"label":"Back retires ping before requesting close"}
-PASS {"actual":"","expected":"","label":"Retired ping cannot update reopened Settings"}
-PASS {"actual":"previous","expected":"previous","label":"Hidden screen ignores result before observer runs"}
-PASS {"actual":true,"expected":true,"label":"External hide retires the current ping"}
-PASS {"actual":"0x34D399FF","expected":"0x34D399FF","label":"Current visible ping still succeeds"}
-PASS {"actual":true,"expected":true,"label":"Completed current ping has one owner"}
-FAILURES= 0

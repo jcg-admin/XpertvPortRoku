@@ -1,6 +1,0 @@
-diff --git a/components/5ac93.brs b/components/5ac93.brs
-index cd7cc12..be8212c 100644
---- a/components/5ac93.brs
-+++ b/components/5ac93.brs
-@@ -1864,0 +1865 @@ sub OnVideoState(event as Object)
-+    if m.osdMode = "live" and state = "error" and m.video.state <> state then return

@@ -1,7 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"Selecting a VOD title retires and stops its former Live proxy"}
-FAIL {"actual":1,"expected":0,"label":"Retired Live ready cannot start playback during VOD selection"}
-FAIL {"actual":2,"expected":0,"label":"Retired Live error cannot start the old direct source"}
-PASS {"actual":"vod","expected":"vod","label":"VOD mode still becomes active"}
-PASS {"actual":9,"expected":9,"label":"VOD selection still advances its own generation"}
-FAILURES= 3
-SUMMARY red 2 PASS 3 FAIL

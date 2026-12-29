@@ -1,6 +1,0 @@
-PASS {"actual":null,"expected":null,"label":"Replaced response cannot poison active cache"}
-PASS {"actual":"cached","expected":"cached","label":"Cached route cannot be replaced by pending response"}
-PASS {"actual":"current","expected":"current","label":"Owned response fills current cache"}
-PASS {"actual":"current","expected":"current","label":"Already consumed owner cannot redraw"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

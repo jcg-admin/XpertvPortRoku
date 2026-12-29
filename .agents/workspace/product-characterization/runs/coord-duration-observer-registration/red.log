@@ -1,6 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Notification during retirement cannot change duration or progress"}
-PASS {"actual":true,"expected":true,"label":"Retirement still cancels and stops the former owner"}
-PASS {"actual":true,"expected":true,"label":"Previous duration task retires when selection changes"}
-FAIL {"actual":false,"expected":true,"label":"Unobserved duration task cannot start or take ownership"}
-PASS {"actual":true,"expected":true,"label":"Observed duration task keeps current context and runs"}
-FAILURES= 1

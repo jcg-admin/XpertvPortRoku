@@ -1,6 +1,0 @@
-FAIL {"actual":"paused","expected":"buffering","label":"Queued pause cannot replace new Live state"}
-FAIL {"actual":false,"expected":true,"label":"Queued pause cannot hide the buffering indicator"}
-PASS {"actual":"buffering","expected":"buffering","label":"Already guarded old terminal state stays ignored"}
-PASS {"actual":"paused","expected":"paused","label":"Genuine current pause is still projected"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

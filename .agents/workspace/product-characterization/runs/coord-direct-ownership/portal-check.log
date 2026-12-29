@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Existing context alone does not start a retry"}
-PASS {"actual":1,"expected":1,"label":"Stale signal starts one renewal"}
-PASS {"actual":true,"expected":true,"label":"Failed renewal retains a retry owner despite cached context"}
-PASS {"actual":1,"expected":1,"label":"Foreign timer leaves registration count unchanged"}
-PASS {"actual":2,"expected":2,"label":"Owned timeout retries exactly once despite cached context"}
-PASS {"actual":true,"expected":true,"label":"Successful activation stores new user and ends renewal"}
-PASS {"actual":true,"expected":true,"label":"Successful activation clears forced retry mode"}
-FAILURES= 0

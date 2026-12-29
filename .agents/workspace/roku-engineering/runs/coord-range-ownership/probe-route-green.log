@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Progressive alternative leaves authorization suffix unchanged"}
-PASS {"actual":true,"expected":true,"label":"HLS with fragment uses one HLS probe without rewriting its suffix"}
-PASS {"actual":true,"expected":true,"label":"Equal URLs preserve separately authorized probe entries"}
-FAILURES= 0

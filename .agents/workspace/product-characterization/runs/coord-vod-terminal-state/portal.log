@@ -1,8 +1,0 @@
-RED
-FAIL Portal factory writes to an invalid node: Attempting to set property on non-iterable value
-GREEN (integrated tree)
-PASS {"actual":true,"expected":true,"label":"Missing Portal node returns invalid"}
-PASS {"actual":0,"expected":0,"label":"Missing Portal node does not build headers"}
-PASS {"actual":"playVodEp|roSGNode:PortalRequestTask","expected":"playVodEp|roSGNode:PortalRequestTask","label":"Episode still requests its existing operation and Portal task"}
-PASS {"actual":true,"expected":true,"label":"Valid task receives unmodified inputs"}
-FAILURES= 0

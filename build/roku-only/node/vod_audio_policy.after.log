@@ -1,8 +1,0 @@
-PASS {"actual":"en:es-mx:es-es","expected":"en:es-mx:es-es","label":"Variant audio normalizes delimiters and strips empty entries"}
-PASS {"actual":0,"expected":0,"label":"Latin Spanish outranks English and Castilian"}
-PASS {"actual":"200:50","expected":"200:50","label":"Castilian and generic Spanish keep their relative priorities"}
-PASS {"actual":0,"expected":0,"label":"Empty metadata preserves its neutral variant score"}
-PASS {"actual":1000,"expected":1000,"label":"An empty delimited token retains its historical penalty"}
-PASS {"actual":0,"expected":0,"label":"Live does not reuse VOD variant audio metadata"}
-FAILURES= 0
-SUMMARY green 6 PASS 0 FAIL

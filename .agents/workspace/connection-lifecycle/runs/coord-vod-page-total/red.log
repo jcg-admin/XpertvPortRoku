@@ -1,5 +1,0 @@
-FAIL {"actual":-1,"expected":30,"label":"Negative total cannot terminate pagination prematurely"}
-FAIL {"actual":"unknown","expected":30,"label":"Malformed total cannot replace last usable count"}
-PASS {"actual":51,"expected":51,"label":"Valid total still updates the page limit"}
-PASS {"actual":true,"expected":true,"label":"Valid rows and cursor still advance"}
-FAILURES= 2

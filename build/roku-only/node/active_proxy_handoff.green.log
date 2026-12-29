@@ -1,6 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Terminal proxy fallback relinquishes ownership before retry"}
-PASS {"actual":1,"expected":1,"label":"Duplicate retired callbacks cannot interrupt direct playback"}
-PASS {"actual":"synthetic-direct-url:existing-source-context","expected":"synthetic-direct-url:existing-source-context","label":"Direct playback keeps its prior URL and context"}
-PASS {"actual":1,"expected":1,"label":"New proxy owner can still start its own route"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

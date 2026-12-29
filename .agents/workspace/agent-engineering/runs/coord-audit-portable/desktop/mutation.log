@@ -1,3 +1,0 @@
-Unhandled exception. System.Exception: Deadline crosses during header, suppressing JSON body
-   at Harness.Check(String name, Boolean passed)
-   at Harness.Main()

@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Retired Video cannot trigger current track selection"}
-FAIL {"actual":2,"expected":0,"label":"Ownerless notification cannot redraw current audio menu"}
-PASS {"actual":1,"expected":1,"label":"Current Video can apply track selection"}
-PASS {"actual":1,"expected":1,"label":"Current Video can redraw audio menu"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component name="CatalogStateView" extends="Group">
-  <interface>
-    <function name="PresentCatalogState" />
-  </interface>
-  <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
-  <script type="text/brightscript" uri="pkg:/components/HomeScreen/CatalogStateView/CatalogStateView.brs" />
-</component>

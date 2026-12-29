@@ -1,6 +1,0 @@
-FAIL {"actual":21.5,"expected":0,"label":"Retired node cannot move the progress bar"}
-FAIL {"actual":20.5,"expected":0,"label":"Delayed position cannot displace current subtitles"}
-FAIL {"actual":21.5,"expected":0,"label":"Withdrawn content cannot update progress"}
-PASS {"actual":21.5,"expected":21.5,"label":"Current source still updates progress"}
-FAILURES= 3
-SUMMARY red 1 PASS 3 FAIL

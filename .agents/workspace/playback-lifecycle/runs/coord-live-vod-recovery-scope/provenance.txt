@@ -1,5 +1,0 @@
-revision=3d57c6cbcbba0c6c1e080b7d6c385f8bb5c8a542
-node=v22.16.0
-brs=0.45.0
-bsc=0.73.9
-exit=0

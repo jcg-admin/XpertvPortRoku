@@ -1,8 +1,0 @@
-[XuperVideo] state=error mode= live  errCode= invalid
-FAIL {"actual":false,"expected":true,"label":"Discrepant Live error leaves the alternate pair pending"}
-FAIL {"actual":1,"expected":0,"label":"Discrepant Live error does not restart current source"}
-[XuperVideo] state=error mode= live  errCode= invalid
-PASS {"actual":1,"expected":1,"label":"Current Live error starts the alternate exactly once"}
-PASS {"actual":"synthetic-alternate:alternate-context","expected":"synthetic-alternate:alternate-context","label":"Current Live recovery preserves the alternate context"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

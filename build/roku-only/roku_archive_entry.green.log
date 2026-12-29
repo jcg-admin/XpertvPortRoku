@@ -1,9 +1,0 @@
-test_help_advertises_only_source_staging (__main__.OwnedSourceStageTest.test_help_advertises_only_source_staging) ... ok
-test_stage_only_reads_product_runtime_from_git (__main__.OwnedSourceStageTest.test_stage_only_reads_product_runtime_from_git) ... ok
-test_unchanged_gate_blocks_bridge_constructor (__main__.OwnedSourceStageTest.test_unchanged_gate_blocks_bridge_constructor) ... ok
-test_unsafe_git_member_is_rejected (__main__.OwnedSourceStageTest.test_unsafe_git_member_is_rejected) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.011s
-
-OK

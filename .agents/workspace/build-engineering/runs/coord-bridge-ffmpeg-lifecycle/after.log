@@ -1,3 +1,0 @@
-PASS Retired process event does not modify the active lifecycle
-PASS Current process event records the real exit code
-PASS Unavailable exit code still reports current process completion

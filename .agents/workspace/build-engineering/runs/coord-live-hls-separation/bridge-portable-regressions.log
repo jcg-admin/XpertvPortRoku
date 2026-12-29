@@ -1,8 +1,0 @@
-PASS STOP during segment header suppresses retired bytes
-PASS Delayed STOP cleanup preserves successor directory
-PASS Reused SID delivers only successor segment
-PASS STOP fence rejects queued admission even when SID is reused
-PASS Current admission with reused SID is still allowed
-PASS Old owner produces no bytes despite reused SID
-PASS Current owner delivers its own response
-PASS loopback HTTP framing and EOF

@@ -1,7 +1,0 @@
-{
-  "default_routes": 10,
-  "candidate_only": 2,
-  "provider_live": "NOT_RUN",
-  "dns_live": "NOT_RUN",
-  "physical": "NOT_RUN"
-}

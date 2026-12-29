@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Result without an active batch owner cannot reach cache"}
-FAIL {"actual":1,"expected":0,"label":"Retired node with same generation cannot reach cache"}
-PASS {"actual":1,"expected":1,"label":"Current node result reaches cache before completion"}
-PASS {"actual":2,"expected":2,"label":"Queued result for the completed batch is still delivered"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

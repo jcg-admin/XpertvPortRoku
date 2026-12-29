@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Automatic activation uses only Portal task operations"}
-PASS {"actual":true,"expected":true,"label":"Valid first listed code retains precedence"}
-PASS {"actual":true,"expected":true,"label":"Incomplete listed entry falls back to direct code"}
-PASS {"actual":true,"expected":true,"label":"Non-text listed code falls back to established default"}
-PASS {"actual":true,"expected":true,"label":"Empty list retains the direct Portal code"}
-PASS {"actual":true,"expected":true,"label":"Missing optional code retains the existing default"}
-PASS {"actual":true,"expected":true,"label":"Missing user still rejects activation"}
-FAILURES= 0

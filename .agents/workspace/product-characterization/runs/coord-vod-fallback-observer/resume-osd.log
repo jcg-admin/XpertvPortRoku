@@ -1,6 +1,0 @@
-[XuperOSD] pos= 0  vodDur= 60  videoDur= 0
-PASS {"actual":true,"expected":true,"label":"Paused progress stays visible without a timer"}
-[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
-PASS {"actual":true,"expected":true,"label":"Resuming arms the dismissal timer for the visible OSD"}
-PASS {"actual":"playing","expected":"playing","label":"Playing remains active"}
-FAILURES= 0

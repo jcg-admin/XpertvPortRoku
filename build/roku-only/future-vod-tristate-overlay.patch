@@ -1,9 +1,0 @@
-diff --git a/components/5ac93.brs b/components/5ac93.brs
-index e9bafdd..cd7cc12 100644
---- a/components/5ac93.brs
-+++ b/components/5ac93.brs
-@@ -788,3 +788,3 @@
-     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
--    if not hevcOk and (playable[0].score >= 20000 or not bestSupported) and bridgeHost <> ""
-+    if not hevcOk and (playable[0].score >= 20000 or bestSupported = false) and bridgeHost <> ""
-         TryStartVodViaBridge(playable[0])

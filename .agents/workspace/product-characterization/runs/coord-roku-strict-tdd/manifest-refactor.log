@@ -1,6 +1,0 @@
-PASS {"actual":"Título alterno 7.8.90","expected":"Título alterno 7.8.90","label":"Use both native manifest fields"}
-PASS {"actual":"Título alterno","expected":"Título alterno","label":"Missing version retains manifest title"}
-PASS {"actual":"Aplicación","expected":"Aplicación","label":"Missing metadata does not invent a product"}
-PASS {"actual":"Aplicación","expected":"Aplicación","label":"Missing SDK object does not invent a product"}
-FAILURES= 0
-SUMMARY manifest_title_version 4 PASS 0 FAIL

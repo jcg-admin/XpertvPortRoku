@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Current feedback is visible and has an owner"}
-FAIL {"actual":false,"expected":true,"label":"Replacing feedback retires its previous timer"}
-FAIL {"actual":false,"expected":true,"label":"Previous timer cannot hide the current feedback"}
-FAIL {"actual":false,"expected":true,"label":"Missing timer cannot hide the current feedback"}
-FAIL {"actual":false,"expected":true,"label":"Current expiry hides feedback and releases its timer"}
-FAIL {"actual":false,"expected":true,"label":"Duplicate expiry cannot hide a later feedback"}
-FAILURES= 5
-SUMMARY player-red 1 PASS 5 FAIL

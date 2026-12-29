@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Unexpected notification cancels its unfinished probe"}
-PASS {"actual":true,"expected":true,"label":"Timeout still cancels the unfinished probe"}
-PASS {"actual":true,"expected":true,"label":"Completed range probe succeeds without cancellation"}
-PASS {"actual":true,"expected":true,"label":"Failed start does not cancel a nonexistent request"}
-FAILURES= 0

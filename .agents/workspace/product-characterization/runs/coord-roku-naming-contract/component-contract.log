@@ -1,2 +1,0 @@
-PASS 16 SceneGraph components; exact scripts, type references and task callbacks
-RED: 13 legacy component paths detected

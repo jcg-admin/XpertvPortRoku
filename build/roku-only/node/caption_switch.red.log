@@ -1,6 +1,0 @@
-FAIL {"actual":"case-cc","expected":"","label":"Switching to SRT clears Video native track selection"}
-PASS {"actual":"Off","expected":"Off","label":"External subtitle mode disables native presentation"}
-PASS {"actual":"http://synthetic.invalid/caption.srt","expected":"http://synthetic.invalid/caption.srt","label":"External subtitle request remains selected"}
-PASS {"actual":"replacement-cc:On","expected":"replacement-cc:On","label":"Selecting native again updates active track and mode"}
-FAILURES= 1
-SUMMARY red 3 PASS 1 FAIL

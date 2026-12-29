@@ -1,9 +1,0 @@
-PASS Uniform AVC
-PASS Uniform HEVC
-FAIL Mixed AVC and HEVC: H.264/AVC
-FAIL Unknown alternate does not establish uniformity: H.264/AVC
-FAIL URI token is not a codec: H.264/AVC
-FAIL HTML text is not a master: H.264/AVC
-FAIL I-frame codec is not a normal variant: H.264/AVC
-FAIL Descriptor without a URI is not evidence: H.264/AVC
-FAIL Other attributes are not CODECS: H.264/AVC

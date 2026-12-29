@@ -1,6 +1,0 @@
-FAIL {"actual":"hls","expected":"mp4","label":"Explicit progressive MP4 is not routed as HLS"}
-FAIL {"actual":"hls","expected":"ts","label":"Progressive TS fragment does not hide the format"}
-PASS {"actual":"hls","expected":"hls","label":"HLS remains HLS irrespective of fMP4 query"}
-PASS {"actual":true,"expected":true,"label":"Actual request URI and non-live flag are unchanged"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

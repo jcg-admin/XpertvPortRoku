@@ -1,7 +1,0 @@
-PASS {"actual":"fixture-primary","expected":"fixture-primary","label":"Queued failure does not skip current loading cover"}
-PASS {"actual":"fixture-primary","expected":"fixture-primary","label":"Another poster cannot advance current fallback"}
-[XuperCover] fallback idx= 1
-PASS {"actual":"fixture-alternate","expected":"fixture-alternate","label":"Current failure still advances to next cover"}
-PASS {"actual":1,"expected":1,"label":"Exhausted alternatives remain bounded"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

@@ -1,7 +1,0 @@
-PASS {"actual":":0","expected":":0","label":"Generic format error does not create codec evidence"}
-PASS {"actual":"VOD-005:1","expected":"VOD-005:1","label":"Format error keeps fallback CTA and detail rendering"}
-PASS {"actual":"H.265/HEVC:0","expected":"H.265/HEVC:0","label":"Explicit codec evidence is not rewritten or removed"}
-PASS {"actual":"VOD-002:1","expected":"VOD-002:1","label":"Non-format error still renders catalog with distinct code"}
-PASS {"actual":true,"expected":true,"label":"Catalog is visible after returning to grid"}
-FAILURES= 0
-SUMMARY green 5 PASS 0 FAIL

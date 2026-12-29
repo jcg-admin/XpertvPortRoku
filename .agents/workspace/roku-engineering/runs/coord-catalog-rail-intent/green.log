@@ -1,7 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Explicit selection starts only the intended catalog"}
-PASS {"actual":true,"expected":true,"label":"Moving the rail highlight does not select a new route"}
-PASS {"actual":true,"expected":true,"label":"Old completion does not open the newly highlighted route"}
-PASS {"actual":true,"expected":true,"label":"Unchanged highlight keeps the request pending while loading"}
-PASS {"actual":true,"expected":true,"label":"Unchanged explicit selection enters its own ready catalog"}
-FAILURES= 0
-SUMMARY green 5 PASS 0 FAIL

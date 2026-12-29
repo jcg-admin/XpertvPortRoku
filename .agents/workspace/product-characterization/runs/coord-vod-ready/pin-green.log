@@ -1,9 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"retired timer preserves current timer"}
-PASS {"actual":true,"expected":true,"label":"retired timer preserves queued dialog"}
-PASS {"actual":"original","expected":"original","label":"retired timer does not change current message"}
-PASS {"actual":0,"expected":0,"label":"retired timer cannot steal focus"}
-PASS {"actual":"latest reset","expected":"latest reset","label":"current timer applies latest message"}
-PASS {"actual":1,"expected":1,"label":"current timer restores focus once"}
-PASS {"actual":true,"expected":true,"label":"current timer clears queued ownership"}
-PASS {"actual":1,"expected":1,"label":"duplicate event cannot remove observer twice"}
-FAILURES= 0

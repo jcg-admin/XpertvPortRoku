@@ -1,8 +1,0 @@
-[XuperPlay] isLive= true  fmt= hls  codec= H.264/AVC
-PASS {"actual":"","expected":"","label":"Retry no longer exposes former native video format"}
-PASS {"actual":"","expected":"","label":"Retry no longer exposes former native audio format"}
-PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Declared codec is not erased by the source launch"}
-PASS {"actual":"avc","expected":"avc","label":"Fresh video observation repopulates format"}
-PASS {"actual":"aac","expected":"aac","label":"Fresh audio observation repopulates format"}
-FAILURES= 0
-SUMMARY green 5 PASS 0 FAIL

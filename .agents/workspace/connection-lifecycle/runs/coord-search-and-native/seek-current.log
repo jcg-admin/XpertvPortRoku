@@ -1,6 +1,0 @@
-PASS {"actual":0,"expected":0,"label":"Short paused VOD never seeks below zero"}
-PASS {"actual":0,"expected":0,"label":"Short VOD progress never becomes negative"}
-PASS {"actual":58,"expected":58,"label":"Long VOD retains its end guard"}
-PASS {"actual":"pause","expected":"pause","label":"Manual seeking does not change pause control"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

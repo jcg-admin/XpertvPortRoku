@@ -1,6 +1,0 @@
-PASS {"actual":"","expected":"","label":"Superseded Live status cannot replace current cleared label"}
-PASS {"actual":false,"expected":false,"label":"Superseded Live status cannot reopen cleared overlay"}
-PASS {"actual":true,"expected":true,"label":"Current fullscreen notice still appears"}
-PASS {"actual":false,"expected":false,"label":"Current blank notice still dismisses the overlay"}
-FAILURES= 0
-SUMMARY green 4 PASS 0 FAIL

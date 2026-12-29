@@ -1,5 +1,0 @@
-ERROR: test_plan_records_the_projects_that_control_the_build (test_owned_desktop_inputs.OwnedDesktopInputTest.test_plan_records_the_projects_that_control_the_build) (component='bridge')
-ERROR: test_plan_records_the_projects_that_control_the_build (test_owned_desktop_inputs.OwnedDesktopInputTest.test_plan_records_the_projects_that_control_the_build) (component='installer')
-FAIL: test_missing_project_stops_preflight (test_owned_desktop_inputs.OwnedDesktopInputTest.test_missing_project_stops_preflight)
-Ran 7 tests in 0.008s
-FAILED (failures=1, errors=2)

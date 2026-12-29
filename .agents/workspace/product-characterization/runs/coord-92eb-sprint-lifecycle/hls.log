@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Initial projection advertises the four-second source target"}
-PASS {"actual":true,"expected":true,"label":"An oversized refresh of the active source cannot mutate the published URL"}
-PASS {"actual":true,"expected":true,"label":"The warm origin requests native recovery without declaring an immediate handoff"}
-PASS {"actual":true,"expected":true,"label":"A projectable absolute alternate wins without mixing overlimit segments"}
-FAILURES= 0

@@ -1,3 +1,0 @@
-G02: publicación bloqueada. Revisar origen, destinos y hooks.
-Causa comprobada: git remote no devuelve origin.
-No se configura remoto; se conserva bloqueo de publicación Git.

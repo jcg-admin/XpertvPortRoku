@@ -1,3 +1,0 @@
-Existing CLI with --loopback --net48-references <reference-directory>:
-replay.py: error: unrecognized arguments: --net48-references <reference-directory>
-Exit 2; output directory absent.

@@ -1,7 +1,0 @@
-FAIL {"actual":"","expected":"first","label":"First fractional cue appears"}
-PASS {"actual":"","expected":"","label":"Gap clears cue"}
-FAIL {"actual":"","expected":"second","label":"Second fractional cue appears"}
-FAIL {"actual":"","expected":"first","label":"Backward seek restores first cue"}
-FAIL {"actual":"","expected":"first","label":"Sync control renders at a fractional node position"}
-FAILURES= 4
-SUMMARY red 1 PASS 4 FAIL

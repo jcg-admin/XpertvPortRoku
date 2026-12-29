@@ -1,3 +1,0 @@
-PASS {"actual":"https://fixture.invalid/public/cover.png","expected":"https://fixture.invalid/public/cover.png","label":"Known scalar artwork remains first"}
-Probe.brs(15,56-57): 'Count' is not a function and cannot be called.
-SUMMARY red 1 PASS; malformed list aborts callback

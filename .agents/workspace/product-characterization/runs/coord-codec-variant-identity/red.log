@@ -1,5 +1,0 @@
-FAIL {"actual":"H.265/HEVC","expected":"H.264/AVC","label":"Distinct variant metadata survives repeated media identity"}
-FAIL {"actual":"same:ts","expected":"same:ts|same:mp4","label":"Identical byte probe is deduplicated but another format is sampled"}
-FAIL {"actual":"","expected":"H.264/AVC","label":"AVC found only by probing the second format"}
-PASS {"actual":"","expected":"","label":"Inconclusive byte observations leave the codec unknown"}
-FAILURES= 3

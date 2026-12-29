@@ -1,5 +1,0 @@
-PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Distinct variant metadata survives repeated media identity"}
-PASS {"actual":"same:ts|same:mp4","expected":"same:ts|same:mp4","label":"Identical byte probe is deduplicated but another format is sampled"}
-PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC found only by probing the second format"}
-PASS {"actual":"","expected":"","label":"Inconclusive byte observations leave the codec unknown"}
-FAILURES= 0

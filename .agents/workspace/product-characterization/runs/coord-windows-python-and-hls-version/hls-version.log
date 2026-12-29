@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Initial ranged playlist advertises version four"}
-PASS {"actual":true,"expected":true,"label":"An older declared version cannot under-declare the retained ranged block"}
-PASS {"actual":true,"expected":true,"label":"An alternate without a version cannot under-declare the retained ranged block"}
-PASS {"actual":true,"expected":true,"label":"A fresh short playlist keeps its own earlier version"}
-FAILURES= 0

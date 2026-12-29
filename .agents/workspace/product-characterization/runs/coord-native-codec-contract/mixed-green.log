@@ -1,6 +1,0 @@
-PASS {"actual":"","expected":"","label":"Mixed AVC and HEVC list has no single codec"}
-PASS {"actual":"","expected":"","label":"Mixed codec result does not depend on ordering"}
-PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Audio label does not hide AVC"}
-PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Multiple sample entries of the same family retain HEVC"}
-PASS {"actual":"","expected":"","label":"Audio-only metadata provides no video codec"}
-FAILURES= 0

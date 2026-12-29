@@ -1,5 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Probe publishes the second matching route and its index"}
-PASS {"actual":true,"expected":true,"label":"Unsuccessful probes retain the first route fallback"}
-PASS {"actual":true,"expected":true,"label":"Empty probe resets the index and address"}
-FAILURES= 0
-SUMMARY producer 3 PASS 0 FAIL

@@ -1,9 +1,0 @@
-PASS {"actual":2,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
-PASS {"actual":true,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
-PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
-PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
-FAIL {"actual":1,"expected":0,"label":"Invalid start seconds cannot shift a cue into another minute"}
-FAIL {"actual":1,"expected":0,"label":"Invalid end minutes cannot extend a cue into another hour"}
-PASS {"actual":"Cambio de hora","expected":"Cambio de hora","label":"A legal hour rollover retains its cue"}
-FAILURES= 2
-SUMMARY clock-red 5 PASS 2 FAIL

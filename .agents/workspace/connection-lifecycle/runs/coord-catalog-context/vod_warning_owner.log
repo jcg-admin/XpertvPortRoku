@@ -1,8 +1,0 @@
-PASS {"actual":0,"expected":0,"label":"Retired dialog does not start current selection"}
-PASS {"actual":true,"expected":true,"label":"Retired dialog does not discard current warning"}
-PASS {"actual":1,"expected":1,"label":"Owner confirmation starts once"}
-PASS {"actual":true,"expected":true,"label":"Owner confirmation consumes warning"}
-PASS {"actual":true,"expected":true,"label":"Dismissal restores focus without playback"}
-PASS {"actual":true,"expected":true,"label":"Leaving detail closes its warning"}
-PASS {"actual":0,"expected":0,"label":"Leaving detail prevents queued confirmation"}
-FAILURES= 0

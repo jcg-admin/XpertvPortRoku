@@ -1,2 +1,0 @@
-Portable .NET 8: 19 PASS before the change.
-With --net48-references: CLI rejected the option, exit 2; no assembly.

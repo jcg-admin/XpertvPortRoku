@@ -1,8 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"First retained range has a usable explicit offset"}
-PASS {"actual":true,"expected":true,"label":"The first source segment was removed from output"}
-PASS {"actual":6,"expected":6,"label":"Output serves its bounded six-segment window"}
-PASS {"actual":true,"expected":true,"label":"Explicit ranges remain intact without eviction"}
-PASS {"actual":true,"expected":true,"label":"Different URI cannot supply an implicit offset"}
-PASS {"actual":true,"expected":true,"label":"No range offset is inferred across a discontinuity"}
-PASS {"actual":true,"expected":true,"label":"A prior playlist cannot supply an implicit offset"}
-FAILURES= 0

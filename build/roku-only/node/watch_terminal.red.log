@@ -1,6 +1,0 @@
-FAIL {"actual":1,"expected":0,"label":"Paused player cannot queue buffering recovery"}
-FAIL {"actual":1,"expected":0,"label":"Stopped player cannot queue buffering recovery"}
-PASS {"actual":"timeout_buffering","expected":"timeout_buffering","label":"Live buffering still queues the existing decision"}
-PASS {"actual":"timeout_startup","expected":"timeout_startup","label":"Startup without native play retains its watchdog"}
-FAILURES= 2
-SUMMARY red 2 PASS 2 FAIL

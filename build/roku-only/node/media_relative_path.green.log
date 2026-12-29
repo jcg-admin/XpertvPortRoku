@@ -1,5 +1,0 @@
-PASS {"actual":"mp4","expected":"mp4","label":"Colon in a relative path is not a scheme"}
-PASS {"actual":"hls","expected":"hls","label":"Scheme-relative authority without a media path remains opaque"}
-PASS {"actual":"dash","expected":"dash","label":"Scheme-relative manifest determines container"}
-FAILURES= 0
-SUMMARY path-green 3 PASS 0 FAIL

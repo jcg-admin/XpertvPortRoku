@@ -1,5 +1,0 @@
-RED start unknown: Invalid cannot be negated (interpreter exit 0)
-RED switch unknown: Invalid cannot be negated (interpreter exit 0)
-PASS start explicit: 3/3
-PASS switch explicit: 2/2
-PASS switch supported: 2/2

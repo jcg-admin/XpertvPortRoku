@@ -1,6 +1,0 @@
-FAIL {"actual":"aac","expected":"","label":"Current empty format clears previous audio evidence"}
-PASS {"actual":"ac3","expected":"ac3","label":"Current positive format updates evidence"}
-PASS {"actual":"ac3","expected":"ac3","label":"Queued empty format cannot erase a current format"}
-PASS {"actual":"ac3","expected":"ac3","label":"Retired node cannot clear current owner's evidence"}
-FAILURES= 1
-SUMMARY red 3 PASS 1 FAIL

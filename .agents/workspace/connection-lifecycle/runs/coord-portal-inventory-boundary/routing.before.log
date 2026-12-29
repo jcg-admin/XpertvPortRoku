@@ -1,8 +1,0 @@
-Authorized default order SHA-256: dea0534a2c452db43ba089b0a8e0218589a57e95422c2f122b59daf905655681
-PASS {"actual":"fixture-1.invalid,fixture-2.invalid,fixture-3.invalid,fixture-4.invalid,fixture-5.invalid,fixture-6.invalid,fixture-7.invalid,fixture-8.invalid,fixture-9.invalid,fixture-10.invalid","expected":"fixture-1.invalid,fixture-2.invalid,fixture-3.invalid,fixture-4.invalid,fixture-5.invalid,fixture-6.invalid,fixture-7.invalid,fixture-8.invalid,fixture-9.invalid,fixture-10.invalid","label":"Default runtime consumes authorized inventory order only"}
-PASS {"actual":"two.invalid,one.invalid","expected":"two.invalid,one.invalid","label":"Explicit allowlist normalizes case and rejects invalid hosts"}
-PASS {"actual":"https://two.invalid/base/operation","expected":"https://two.invalid/base/operation","label":"Allowed preference outranks allowed base"}
-PASS {"actual":"https://one.invalid/base/operation","expected":"https://one.invalid/base/operation","label":"Unlisted remembered candidate never becomes active"}
-PASS {"actual":0,"expected":0,"label":"Explicit empty configuration never restores defaults"}
-PASS {"actual":"fixture-11.invalid","expected":"fixture-11.invalid","label":"Explicit authorized candidate is admitted as sole host"}
-FAILURES= 0

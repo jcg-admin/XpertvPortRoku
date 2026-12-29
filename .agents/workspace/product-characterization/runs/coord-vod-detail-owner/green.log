@@ -1,9 +1,0 @@
-PASS {"actual":0,"expected":0,"label":"Retired result is not parsed"}
-PASS {"actual":"current","expected":"current","label":"Retired result cannot repaint current title"}
-PASS {"actual":true,"expected":true,"label":"Current title keeps loading"}
-PASS {"actual":true,"expected":true,"label":"Retired error cannot retry or stop current task"}
-PASS {"actual":"fresh","expected":"fresh","label":"Current result renders the new title"}
-PASS {"actual":true,"expected":true,"label":"Current result consumes the owner"}
-PASS {"actual":"fresh","expected":"fresh","label":"Duplicate result cannot repaint title"}
-PASS {"actual":1,"expected":1,"label":"Current error preserves the existing retry"}
-FAILURES= 0

@@ -1,6 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"New toast stops old timer and keeps the duration"}
-FAIL {"actual":"","expected":"Quitado","label":"Retired timer cannot hide the newer favorite toast"}
-FAIL {"actual":false,"expected":true,"label":"Owned expiry clears and consumes the toast once"}
-FAIL {"actual":"","expected":"Aviso posterior","label":"Repeated expiry cannot hide a newer notification"}
-PASS {"actual":"Recuperando","expected":"Recuperando","label":"Current toast expiry preserves recovery feedback"}
-FAILURES= 3

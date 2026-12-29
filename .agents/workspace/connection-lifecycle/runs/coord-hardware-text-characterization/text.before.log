@@ -1,6 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Supported and unsupported H.264 remain distinct"}
-PASS {"actual":true,"expected":true,"label":"Undetermined HEVC is not labeled unsupported"}
-PASS {"actual":true,"expected":true,"label":"Reported video format remains explicit"}
-PASS {"actual":"Información de hardware no determinada.","expected":"Información de hardware no determinada.","label":"Absent hardware keeps its fallback"}
-FAILURES= 0
-SUMMARY 4 PASS 0 FAIL

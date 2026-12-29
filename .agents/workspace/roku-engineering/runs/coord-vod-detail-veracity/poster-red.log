@@ -1,6 +1,0 @@
-FAIL {"actual":false,"expected":true,"label":"Missing detail art shows the packaged placeholder without a watcher"}
-FAIL {"actual":false,"expected":true,"label":"Known art loads first with a placeholder for loading and failure"}
-FAIL {"actual":"https://catalog.invalid/images/first.png","expected":"https://metadata.invalid/images/second.png","label":"Failed catalog art can use artwork from current detail metadata"}
-FAIL {"actual":false,"expected":true,"label":"Metadata artwork does not mark the catalog host dead"}
-FAIL {"actual":false,"expected":true,"label":"Exhausted detail fallbacks remain bounded with a visible placeholder"}
-FAIL {"actual":1,"expected":0,"label":"Late status from a replaced poster cannot mark its host active"}

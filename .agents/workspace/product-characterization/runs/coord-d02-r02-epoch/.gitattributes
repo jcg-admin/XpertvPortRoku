@@ -1,3 +1,0 @@
-# Conservar bytes de las bitácoras de interpretación y mutación.
-player.log -text -diff
-mutation-*.log -text -diff

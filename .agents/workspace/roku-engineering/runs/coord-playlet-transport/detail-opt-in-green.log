@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"A known codec skips a new probe and releases the previous owner"}
-PASS {"actual":true,"expected":true,"label":"Retired probe cannot update the cache or redraw the new detail"}
-PASS {"actual":true,"expected":true,"label":"Only the foreground detail task requests structural observations"}
-FAILURES= 0

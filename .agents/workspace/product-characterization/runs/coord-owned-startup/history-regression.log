@@ -1,9 +1,0 @@
-PASS {"actual":"vod:Movie title,live:Live title","expected":"vod:Movie title,live:Live title","label":"A movie cannot evict a channel with the same identifier"}
-PASS {"actual":"live:Live updated,vod:Movie title","expected":"live:Live updated,vod:Movie title","label":"Revisiting a channel replaces only that channel record"}
-PASS {"actual":"vod:Watched again","expected":"vod:Watched again","label":"Rewatching the same VOD item does not duplicate it"}
-PASS {"actual":true,"expected":true,"label":"History remains newest-first and capped at ten"}
-PASS {"actual":2,"expected":2,"label":"Ignore non-record entries in saved history"}
-PASS {"actual":"First,Second","expected":"First,Second","label":"Keep valid neighboring history rows in order"}
-PASS {"actual":"vod:Second anonymous movie,vod:First anonymous movie","expected":"vod:Second anonymous movie,vod:First anonymous movie","label":"Unidentified films are not assumed to be the same entry"}
-FAILURES= 0
-SUMMARY missing-key-green 7 PASS 0 FAIL

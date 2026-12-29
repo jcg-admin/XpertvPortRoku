@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Same codec observation persists an order repair"}
-PASS {"actual":true,"expected":true,"label":"Repair retains all mappings and rebuilds a valid order"}
-PASS {"actual":true,"expected":true,"label":"Same observation with a valid order remains a no-op"}
-FAILURES= 0

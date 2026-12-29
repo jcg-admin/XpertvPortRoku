@@ -1,9 +1,0 @@
-PASS {"actual":"[11000]","expected":"[11000]","label":"Rejected start never waits"}
-PASS {"actual":false,"expected":false,"label":"Rejected start never cancels a transfer that did not start"}
-PASS {"actual":true,"expected":true,"label":"Alternate waits on its own started transfer"}
-PASS {"actual":true,"expected":true,"label":"Completed alternate is delivered and preferred once"}
-PASS {"actual":true,"expected":true,"label":"Every rejected start avoids waits and cancellation"}
-PASS {"actual":"async_request_failed","expected":"async_request_failed","label":"Exhausted start failures preserve exact terminal error"}
-PASS {"actual":true,"expected":true,"label":"Unexpected event cancels the pending transfer"}
-PASS {"actual":1,"expected":1,"label":"Unexpected event never starts the alternate"}
-PASS {"actual":true,"expected":true,"label":"Unexpected event neither publishes data nor saves origin"}

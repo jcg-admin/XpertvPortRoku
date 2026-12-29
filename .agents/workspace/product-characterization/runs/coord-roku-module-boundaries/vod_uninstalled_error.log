@@ -1,4 +1,0 @@
-PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Error before current VOD content cannot mark title failed"}
-PASS {"actual":"loading","expected":"loading","label":"Source selection keeps its loading state"}
-PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Matching Video error after installation still fails title"}
-PASS {"actual":"error","expected":"error","label":"Matching installed Video error remains publicly visible"}

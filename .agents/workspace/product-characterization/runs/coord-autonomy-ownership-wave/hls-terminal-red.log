@@ -1,4 +1,0 @@
-PASS {"actual":true,"expected":true,"label":"Implicit sequence starts an open media window"}
-PASS {"actual":false,"expected":false,"label":"Equal filename counter does not terminate a different retained segment"}
-FAIL {"actual":false,"expected":true,"label":"An unchanged retained segment accepts terminal replay without explicit sequence"}
-FAILURES= 1
