@@ -65,7 +65,7 @@ sub Main()
     m.srtTask = reentrant
     OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:reentrant, cues:cues})
     check_value("Completed subtitle ownership is consumed before observer detachment", 1, reentrant.detachCount)
-    check_value("A duplicate empty completion cannot flash an error beside valid captions", true, m.notice = "" and m.subGroup.visible and m.subLabel.text = "Cue A" and m.subCache.owned.Count() = 2)
+    check_value("A duplicate empty completion cannot flash an error beside valid captions", true, m.notice = "Subtítulos preparados" and m.subGroup.visible and m.subLabel.text = "Cue A" and m.subCache.owned.Count() = 2)
     if CheckSubtitleStartup()
         rejected = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:false}
         m.nextSubtitleTask = rejected
