@@ -87,6 +87,17 @@ esac
 "$node" build/roku/compile_sources.mjs --independent-revision "$revision" \
     --toolchain "$tools/bsc"
 "$node" build/roku/compile_sources.mjs --source "$work_native/source" --toolchain "$tools/bsc"
+# Esta cohorte dirigida se informa aparte del replay general.
+brs_cli=$tools/brs/node_modules/brs/bin/cli.js
+run_directed() {
+    printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
+    "$node" "build/roku-only/node/$1.mjs" "$work_native/source" "$brs_cli" "$2"
+}
+run_directed run_live_item_observer_owner green
+run_directed run_playback_status_projection foreground-green
+run_directed run_live_vod_recovery_scope green
+run_directed run_vod_first_error green
+printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \
     bash tests/roku/replay_sessions.sh
