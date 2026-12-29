@@ -145,3 +145,36 @@ de variantes UHD en Express y una corrección independiente de retiro
 de diagnóstico en Bridge opcional; sus pruebas dirigidas no acreditan
 decodificación o WinForms reales. Se preserva la ausencia de aceptación
 funcional y se mantienen C06, BLD07 y Quality Gate vigentes.
+
+Retorno físico parcial y apertura del siguiente laboratorio
+===========================================================
+
+Dirección confirmó instalación e inicio de LAB-0010, acceso al catálogo,
+fichas y reproductor en 3940MX, sobre la revisión productiva 828ee746.
+El retorno documenta también fallos de activación/visibilidad SRT,
+VOD-002, Recomendados, catálogo, calidad y presentación; es PARTIAL,
+no aceptación integral. La matriz :ref:`xpr-lab0010-physical-return`
+separa cada observación. Las correcciones de PR 18 no se calificaron
+físicamente por el retorno de una revisión anterior.
+
+La siguiente planificación conserva las 39 actividades de producto
+y sus seis adicionales exclusivamente experimentales. Conserva las
+108 tareas históricas. Se reabre arte de fichas por fallo observado,
+y se reasignan prioridades P0 a subtítulos, VOD, metadatos, catálogo,
+capacidad y ajuste de la interfaz. Los dueños canónicos y las
+dependencias permanecen; las disposiciones registran ejecutor,
+reserva y verificación independiente por frontera. Las seis tareas
+experimentales mantienen Linux, QEMU y Roku físico como poblaciones
+distintas; una limitación de runtime Roku no bloquea la ingeniería
+portable. No volver a ejecutar una corrección de PR 18 como si fuera
+un defecto nuevo de las fuentes vigentes.
+
+Definition of Done para la tanda: identificar el defecto frente a una
+observación o requisito, probar RED/GREEN sobre código productivo del
+corte, comprobar el resultado combinado y documentar la revisión,
+límites de evidencia y resultado físico real sólo cuando exista.
+El expediente de LAB-0010 no se modifica. La matriz del sucesor
+:ref:`xpr-lab0011-physical-matrix` tiene todos sus casos NOT_RUN al
+planificar y no sustituye la admisión privada. Se preservan C06,
+BLD07, Quality Gate y autorización separada de instalación y
+publicación estable.

@@ -971,3 +971,292 @@ aceptación de LAB-0010. Si Dirección autoriza la reversión, verificar
 primero la huella custodiada y usar el procedimiento manual anterior.
 No modificar su expediente ni incorporar fotos, credenciales ni
 datos del proveedor a Git.
+
+.. _xpr-lab0010-physical-return:
+
+LAB-0010: retorno físico parcial de Dirección
+---------------------------------------------
+
+Dirección reportó la instalación manual de LAB-0010, Modelo B 2.0.57,
+corte productivo 828ee74687246b2a69266b4aae5c7f09410cec69,
+en Roku Express 4K 3940MX, Roku OS 16.0.4 build 853. La fuente
+de este registro es el testimonio de Dirección del 29 de diciembre de
+2026, recibido después de los PR 17, 18 y 19; las capturas originales
+son privadas y no se incorporan. No se reproducen ni se reconstruyen
+archivos privados. El estado de la campaña en conjunto es PARTIAL,
+sin aceptación funcional integral. Este retorno posterior no modifica
+el expediente de construcción ni traslada resultados a otra revisión.
+
+.. list-table:: Resultados físicos de LAB-0010
+   :header-rows: 1
+   :widths: 28 12 60
+
+   * - Criterio
+     - Estado
+     - Alcance observado o límite
+   * - Instalación manual
+     - PASS
+     - Dirección confirmó la instalación de este laboratorio.
+   * - Inicio del Modelo B
+     - PASS
+     - El canal inicia y permite acceder a sus vistas. No consta ensayo
+       frío sin Internet, estado de Bridge ni cronología de LibraryRoot.
+   * - Acceso al catálogo
+     - PASS
+     - Acceso observado; no acredita completitud, Recomendados ni paginación.
+   * - Acceso a fichas
+     - PASS
+     - Acceso observado; no acredita portadas o exactitud de metadatos.
+   * - Acceso al reproductor
+     - PASS
+     - Acceso observado; no equivale a reproducción efectiva.
+   * - Arranque VOD
+     - FAIL
+     - VOD-002 por agotamiento del tiempo de carga. Se desconoce
+       causa, variante, contenedor, avance previo y respuesta del CDN.
+   * - Reproducción de VOD integral
+     - PARTIAL
+     - Se llegó al reproductor y se observó al menos un fallo de
+       arranque; no se acredita imagen, audio o avance de una fuente.
+   * - Descubrimiento SRT
+     - PASS
+     - Aparecen opciones SRT; no hay confirmación de carga ni renderizado.
+   * - Identificación individual SRT
+     - FAIL
+     - Dos opciones Español (SRT) sin diferenciación suficiente.
+   * - Activación y visibilidad SRT
+     - FAIL
+     - Las pistas disponibles no se activan ni se visualizan correctamente;
+       causa, descarga HTTP y sincronización no quedaron determinadas.
+   * - Exactitud de calidad anunciada y disponible
+     - FAIL
+     - Inconsistencia entre resoluciones de ficha y reproductor.
+   * - Estado de capacidad en Ajustes
+     - FAIL
+     - En el dispositivo 4K la página informa 1080p sin distinguir
+       capacidad máxima, salida, interfaz y fuente. La salida real
+       y capacidad efectiva de decodificación no quedan demostradas.
+   * - Recomendados
+     - FAIL
+     - Error de carga observado; sin diagnóstico de red, Portal o CDN.
+   * - Portadas y arte de episodios
+     - FAIL
+     - Portadas faltantes y arte de serie/reproductor ausente en fichas.
+   * - Distribución y legibilidad visual
+     - FAIL
+     - Superposición, truncamiento, espacios y tipografía/iconos
+       inconsistentes; no hay calificación por todas las resoluciones.
+   * - Ordenamiento y localización
+     - FAIL
+     - Temporadas sin orden claro, géneros/metadatos sin localizar,
+       identificadores técnicos como aac_adts expuestos.
+   * - Menús de pistas, HEVC y carga
+     - FAIL
+     - Opciones ambiguas e indicadores de compatibilidad y carga
+       inconsistentes; no demuestra incompatibilidad HEVC.
+   * - Ajustes integral
+     - PARTIAL
+     - La página está disponible, sin materializar todas las opciones
+       previstas. Persistencia y aplicación efectiva no verificadas.
+   * - Cambio de idioma de audio
+     - NOT_RUN
+     - El antecedente de mezcla de idiomas y resoluciones no acredita
+       ejecución ni cambio audible en esta campaña.
+   * - AVC/HEVC, HDR, 4K, FPS y contenedores
+     - NOT_RUN
+     - Sin identificación de fuente efectiva ni observación por formato.
+   * - Vivo, cancelación, recuperación, posición
+     - NOT_RUN
+     - Sin casos y resultados físicos individualizados.
+   * - WebVTT, pistas embebidas, sincronización, retorno
+     - NOT_RUN
+     - No informado en el retorno.
+   * - Autonomía sin Bridge y otros dispositivos
+     - NOT_RUN
+     - No se informó condición de Bridge ni resultados en Roku HD.
+   * - Publicación estable
+     - NOT_RUN
+     - No autorizada por este resultado.
+
+El PR 18 en 13f1514c contiene cambios posteriores al corte productivo
+de LAB-0010: 3a46a7a3 había corregido límites temporales SRT antes
+del corte; c4f651ff distingue pista nativa y modo de captions en el
+menú, pero no prueba que se cargue una pista SRT o se renderice.
+843c2fbe aplica el límite de resolución de los Express 3900/3930,
+no el de 3940MX. Las correcciones de búsqueda/observadores
+ace4a218 y 1acec69f no explican por sí mismas el error de Recomendados.
+420e92af y f2cf856c protegen ownership de overlays y arranque del
+host; no corrigen portadas, distribución visual ni preferencias.
+Los ensayos dirigidos y las regresiones correspondientes se
+registran en el backlog modular. La evidencia física de las fuentes
+posteriores permanece NOT_RUN: no se reinstaló ni se actualizó el
+LAB-0010 para probarlas.
+
+.. _xpr-lab0011-physical-matrix:
+
+LAB-0011: matriz de cualificación propuesta
+-----------------------------------------
+
+Preparar una nueva campaña de Modelo B sobre el corte productivo
+integrado y admitido. La construcción, el ZIP y su SHA sólo se registran
+después de comprobar la receta y el inventario exactos de cada fase;
+este documento no los concede ni modifica los anteriores. El estado
+inicial de cada caso es NOT_RUN en ambos dispositivos. No se suman
+cohortes de pruebas de host, dobles, QEMU y Roku físico. Las pruebas
+deben incluir medios sintéticos o fuentes autorizadas sin credenciales,
+URL, nombres de contenido, fotos ni capturas en el expediente público.
+
+.. list-table:: Casos de la siguiente campaña
+   :header-rows: 1
+   :widths: 18 47 20 15
+
+   * - Caso
+     - Oráculo observable
+     - Responsable operativo
+     - HD / 4K
+   * - MODEL-B
+     - Instalar anfitrión con biblioteca incorporada; iniciar, ir a Home,
+       reabrir y cerrar sin instalar por segunda vez; registrar etapas y
+       ausencia de descarga obligatoria de biblioteca.
+     - Roku App / Quality
+     - NOT_RUN / NOT_RUN
+   * - NATIVE-AVC
+     - Imagen, audio y avance con variante AVC conocida, por MP4 y HLS;
+       distinguir contenedor, fuente y formato realmente observado.
+     - Video / Media
+     - NOT_RUN / NOT_RUN
+   * - NATIVE-HEVC
+     - Elegir variante HEVC sólo cuando el equipo indique capacidades
+       efectivas; registrar perfil, nivel, profundidad, resolución y FPS.
+       Si falla, distinguir incompatibilidad de transporte.
+     - Video / Media
+     - NOT_RUN / NOT_RUN
+   * - ALTERNATE
+     - Ofrecer mejor alternativa nativa o menor resolución compatible,
+       conservar diagnóstico cuando no exista; no exigir Bridge.
+     - Media / Video
+     - NOT_RUN / NOT_RUN
+   * - VOD-002
+     - Resolver fuente, conexión, carga, buffering y progreso por intento.
+       Probar timeout y cancelación acotados, rechazo de callback tardío,
+       recuperación y posición cuando corresponda.
+     - Video / Network
+     - NOT_RUN / NOT_RUN
+   * - TRACK-AUDIO
+     - Separar calidad de idioma; solicitar dos pistas de idiomas
+       distintos, confirmar identidad efectiva y escuchar cada cambio.
+       Conservar posición y preferencia.
+     - Audio / Quality
+     - NOT_RUN / NOT_RUN
+   * - TRACK-QUALITY
+     - Confirmar calidad efectiva al variar y mantener audio, subtítulos
+       y posición; distinguir resoluciones ofertadas y observadas.
+     - Media / Video
+     - NOT_RUN / NOT_RUN
+   * - TRACK-SRT
+     - Dos pistas del mismo idioma identificables por identidad;
+       verificar descarga/respuesta, parseo, selección solicitada,
+       cargada, activa, visible y cambio efectivo. Activar/desactivar;
+       rechazar evento de otra sesión.
+     - Audio / Video
+     - NOT_RUN / NOT_RUN
+   * - TRACK-TIMING
+     - SRT, WebVTT y pista embebida con texto conocido y cronología
+       controlada; verificar presencia visible en intervalos, seek,
+       tamaño, posición, caracteres, sincronía y cambio de fuente.
+     - Video / SceneGraph
+     - NOT_RUN / NOT_RUN
+   * - DEVICE
+     - Mostrar capacidad máxima, resolución de salida, interfaz y
+       fuente por separado; informar dato desconocido como tal.
+     - Architecture / Roku
+     - NOT_RUN / NOT_RUN
+   * - PREFERENCES
+     - Aplicar y restaurar calidad, audio, subtítulos y formato; comprobar
+       navegación, persistencia, privacidad, favoritos, historial y
+       control parental; confirmar operación destructiva sin ejecutarla
+       cuando no haya permiso.
+     - SceneGraph / Quality
+     - NOT_RUN / NOT_RUN
+   * - CATALOG
+     - Recomendados, búsqueda y paginación; sólo el dueño vigente
+       cambia filas y foco. Recuperar errores temporales sin presentar
+       datos inválidos ni repetir filas.
+     - Portal / Catalog
+     - NOT_RUN / NOT_RUN
+   * - DETAIL
+     - Revisar portadas y marcador, fallback de arte de episodio,
+       sinopsis, orden de temporadas y episodios, géneros y etiquetas
+       localizadas contra metadatos conocidos.
+     - Catalog / SceneGraph
+     - NOT_RUN / NOT_RUN
+   * - VIEWPORT
+     - Medir distribución en HD y Full HD: encabezados, contadores,
+       tarjetas, fichas, controles, legibilidad, iconos y foco; verificar
+       escalado en equipo 4K sin asumir interfaz 4K, conservar azul XPR.
+     - SceneGraph / Quality
+     - NOT_RUN / NOT_RUN
+   * - LIVE
+     - Sintonizar, observar imagen/sonido/avance y cambiar canal sólo
+       por intención explícita; cancelar, recuperar foco y probar
+       HLS después de discontinuidad.
+     - Video / Network
+     - NOT_RUN / NOT_RUN
+   * - AUTONOMY
+     - Iniciar y reproducir fuente conocida con Bridge apagado;
+       cambiar red o recuperar conectividad y conservar estado válido.
+       No depender de ejecución multimedia externa.
+     - Roku / Quality
+     - NOT_RUN / NOT_RUN
+
+Clasificar PASS únicamente cuando se observe el oráculo completo,
+FAIL cuando se constate su incumplimiento, PARTIAL cuando sólo parte
+esté demostrada y NOT_RUN cuando no se haya ejecutado o informado
+una prueba individualizada. Registrar modelo, revisión y versión
+del ZIP, resultado por paso, entorno y tiempo; si falla, distinguir
+primera capa observable y condición desconocida. No publicar evidencia
+privada. Cualificación final y publicación estable siguen reservadas.
+
+Procedimiento manual reproducible en Git Bash
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tras autorizar la instalación de LAB-0011 y recuperar su expediente
+privado, designa las rutas locales y la IP del dispositivo propio.
+El siguiente control es de sólo lectura y no instala ni contacta
+ningún servicio externo. Obtén el SHA esperado del recibo privado
+cuyo OID y versión coincidan con la admisión; no lo deduzcas del ZIP
+que se va a comprobar. No uses una ruta fija de laboratorio.
+
+.. code-block:: sh
+
+   (
+       set -eu
+       : "${XPR_LAB_ARCHIVE:?Ruta del ZIP privado}"
+       : "${XPR_EXPECTED_SHA256:?SHA-256 del recibo aprobado}"
+       : "${ROKU_IP:?IP local del Roku autorizado}"
+       actual="$(sha256sum "$XPR_LAB_ARCHIVE" | cut -d ' ' -f 1)"
+       test "$actual" = "$XPR_EXPECTED_SHA256"
+       unzip -t "$XPR_LAB_ARCHIVE"
+       curl -fsS --noproxy '*' --connect-timeout 5 --max-time 10 \
+           "http://$ROKU_IP:8060/query/device-info" |
+           grep -E '<(model-number|software-version|software-build|developer-enabled)>'
+   )
+
+Si ECP no responde, registra el impedimento y diagnostica la
+conectividad local y Developer Mode mediante la pantalla del equipo.
+No desactives controles de acceso ni automatices un reinicio. No
+incluyas salida completa de device-info (puede revelar identificadores)
+ni detalles privados de configuración. Verifica el acceso a
+Development Application Installer en el navegador local; introduce
+la contraseña directamente allí, nunca en el shell, registros o chat.
+Selecciona manualmente el ZIP verificado, instala sólo bajo la
+autorización independiente y observa el resultado. Confirma la
+aplicación y versión mostradas; abre por Home y ejecuta la matriz.
+
+Si la instalación no termina, se pierde el acceso o el arranque
+falla, detén el ensayo y conserva el dato depurado antes de
+considerar un retorno. LAB-0010 se conserva como referencia de
+reversión: vuelve a verificar su SHA según su expediente, y utiliza
+Development Application Installer sólo si se autorizó el retorno.
+No borres sesiones ni ajustes para acreditar un arranque; no hay
+instalación automática ni OTA en este procedimiento.
