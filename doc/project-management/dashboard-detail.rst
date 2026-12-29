@@ -71,13 +71,16 @@ correspondiente. C06, Quality Gate y BLD07 no cambian de estado.
 Flujo Git y CI/CD
 -----------------
 
-El corte de recepción ``98a92972`` es la base para implementar
-el flujo POSIX de ramas, verificación y planes de release.
-Project Manager conserva el criterio de automatización del Sprint
-Backlog; Build y Quality mantienen las comprobaciones y Dirección
-decide activación y aceptación. Consulta :doc:`/engineering/ci-cd`.
-Hosted CI, Git Bash del incremento, promoción estable y cualificación
-física permanecen pendientes. No se modifican C06, BLD07 ni Quality Gate.
+Dirección confirmó develop y test en ``0dafd2c8``, main en
+``1c03939f`` y Public verification #3 satisfactoria. El flujo ordinario
+usa PR a develop y verificación independiente por SHA; los bundles
+quedan como respaldo sin conectividad autenticada.
+Project Manager conserva criterios y evidencia en el Sprint Backlog.
+Build y Quality verifican ascendencia sin dependencia de la rama
+histórica, REST sin GitHub CLI y los casos negativos de promoción.
+Consulta :doc:`/engineering/ci-cd`. La cualificación Git Bash del nuevo
+corte y la promoción estable siguen pendientes. No cambian C06, BLD07
+ni Quality Gate.
 
 Base de trabajo
 ---------------

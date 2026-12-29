@@ -4,7 +4,7 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: implementación local; activación por Dirección y CI alojada pendientes.
+:Estado: flujo activo; Dirección confirmó Public verification #3.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
 
@@ -44,39 +44,38 @@ No hay una rama de producción adicional: main identifica el código
 estable, los tags identifican versiones y test identifica el corte
 de QA. El ambiente privado de LAB no es una rama ni un runner público.
 
-Activación inicial
-------------------
+Verificación inicial del checkout
+---------------------------------
 
-Verifica el bundle y su manifiesto, en un checkout limpio cuya base sea
-el SHA de recepción publicado. Después de aplicar el bundle, usa un
-worktree nuevo para la verificación nativa. Revisa el cambio y configura
-los hooks con el instalador vigente, sin omitirlos::
+Recupera ``develop`` del fork autorizado y verifica el SHA completo
+anunciado. Concilia cualquier avance local mediante Git sin alterar
+los commits originales. Un bundle con manifiesto verificado se usa
+sólo si falta conectividad autenticada. Configura los hooks con
+el instalador vigente, sin omitirlos::
 
    python3 -B .agents/tools/publication.py install
    python3 -B .agents/tools/publication.py check
-   revision=$(git rev-parse HEAD)
-   XPR_EXECUTION_LANE=public sh build/ci/verify.sh \
-       98a92972d45d6b61147c30afd58fcdc67669dd9d
+   anchor=98a92972d45d6b61147c30afd58fcdc67669dd9d
+   git merge-base --is-ancestor "$anchor" HEAD
+   XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$anchor"
 
-El modo plan consulta origin sin escribir. El modo apply es una decisión
-explícita del operador: comprueba Git Gate, integridad, rutas de custodia,
-árbol limpio y ascendencia; ejecuta las pruebas; el hook vuelve a
-comprobar el destino y el antiguo SHA anunciado. Un rechazo conserva
-la rama. Nunca usa force push ni deshabilita hooks. Sólo opera sobre el
-fork de Dirección; autentícate con Git y, para consultas de CI y PR,
-GitHub CLI, mediante las credenciales autorizadas del operador.
+El modo plan consulta origin sin escribir. El modo apply comprueba Git
+Gate, integridad, custodia, árbol limpio y ascendencia con autorización
+por destino; el hook coteja nuevamente el SHA previo anunciado. No
+omite hooks, no fuerza referencias ni escribe en upstream. No se
+presupone autenticación Git ni acceso de escritura.
 
-Después de la revisión técnica y la confirmación de Dirección::
-
-   sh build/ci/branch_flow.sh plan develop "$revision"
-   sh build/ci/branch_flow.sh apply develop "$revision"
-
-La primera publicación exige el ancestro de recepción exacto. El
-script sólo crea develop en ausencia de esa ref o la actualiza por
-avance rápido. No mueve main ni las referencias de recepción. Si un
-objeto remoto necesario no está en el clon, recupera exclusivamente
-su rama con ``git fetch --no-tags origin <rama>`` y repite el plan.
-No se presupone autenticación ni acceso de escritura.
+La ascendencia usa el objeto Git de recepción fijado por OID y la
+punta anunciada de develop; no exige el nombre de la rama histórica
+que publicó esa recepción. Las entradas POSIX y la lógica de Git
+permanecen separadas de la integración REST de GitHub. El requisito
+de portabilidad es utilizar la biblioteca estándar de Python en ese
+adaptador, sin instalar ni exigir GitHub CLI. Para GitLab se sustituye
+la integración REST, no los controles de Git ni las recetas de pruebas.
+El adaptador GitHub lee ``XPR_GITHUB_TOKEN`` del entorno: es opcional
+para consultar CI pública y obligatorio para abrir PR. Limita la
+credencial al fork y a la operación; no la pases en argumentos ni la
+registres. La autenticación del transporte Git se valida por separado.
 
 Trabajo concurrente
 -------------------
@@ -96,10 +95,10 @@ el plan y la publicación de su propia rama. Ejemplo::
        "Preserve video event ownership"
 
 El subcomando pr usa la API fija del fork y abre únicamente un PR a
-develop con autoría y punta remota exactas. El operador debe revisar
-el PR y registrar aceptación del incremento antes de aplicar a
-develop; la receta no simula una aprobación del servidor. Es necesario
-configurar revisores y protección de ramas por separado. Si el PR
+develop con autoría y punta remota exactas. Un revisor independiente debe
+verificar el PR; el operador registra el resultado de CI y la revisión
+antes de integrar a develop. La receta no simula la aprobación del
+servidor; configura revisores y protección de ramas por separado. Si el PR
 diverge, conciliar en el worktree de integración con commits G01 y
 revalidar el candidato completo; no aceptar un merge sintético ni
 cambiar commits publicados para satisfacer CI. No utilizar auto-merge
@@ -156,8 +155,9 @@ El tag propuesto canary-vX.Y.Z-SHA es inmutable, en vez de borrar y
 reutilizar un tag mutable. El tag estable propuesto es vX.Y.Z.
 Un tag existente con otro commit causa rechazo. Ninguna receta de
 este incremento crea tags, releases, ZIP, paquetes firmados, OTA
-o despliegues. El plan stable se ejecutará en el push a main sólo
-cuando se haya autorizado ese destino.
+o despliegues. El plan stable se ejecuta sólo para una revisión
+autorizada en main.
+Un plan generado por CI no crea una release ni concede permisos.
 
 QA debe comprobar el artefacto específico de app/lib, el contrato de
 biblioteca embebida y sus huellas, primero en la ejecución privada

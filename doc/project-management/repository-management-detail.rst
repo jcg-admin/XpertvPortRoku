@@ -4,17 +4,17 @@ Persistencia incremental
 Publicación vigente
 ------------------
 
-Sólo se publica mediante el integrador sobre referencias expresamente
-autorizadas de ``jcg-admin/XpertvPortRoku``, conforme a G01/G02.
-La rama operativa vigente es ``xpr-coord-operational-milestone``.
-Para una publicación ya autorizada, desde la raíz y con el intervalo
-revisado, el punto de entrada es::
+El flujo ordinario usa Git y PR al ``develop`` del fork autorizado
+``jcg-admin/XpertvPortRoku``, conforme a G01/G02. Integra únicamente
+con CI sobre el SHA exacto y revisión independiente. El flujo de
+promoción a ``test`` y la reserva de ``main`` se describen en
+:doc:`repository-branches` y :doc:`/engineering/ci-cd`.
 
-   python3 -B .agents/tools/integrate_bundles.py publish
-
-Un resultado conforme no sustituye la autorización ni permite otro
-destino. Las ramas futuras y sus condiciones de transición se describen
-en :doc:`repository-branches`; no están habilitadas.
+El integrador de bundles queda como mecanismo alternativo de
+recuperación si falta conectividad autenticada. Verifica el bundle,
+su manifiesto, la ascendencia y la integridad en un checkout aislado.
+No vuelvas a transferir commits ya alcanzables por Git ni tomes la
+recuperación del bundle como autorización de publicación.
 
 Receta histórica, no operativa
 ------------------------------

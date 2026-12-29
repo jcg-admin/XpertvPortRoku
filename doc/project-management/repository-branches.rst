@@ -42,57 +42,48 @@ de Stage 2; véase :doc:`planning/execution-populations`.
 La publicación Git no es admisión de construcción ni cualificación
 de los productos.
 
-Operación vigente y transición propuesta
----------------------------------------
+Operación vigente
+-----------------
 
-La única rama operativa de publicación es
-``xpr-coord-operational-milestone``, dentro del alcance previamente
-autorizado. Coordinación integra por avance rápido; sólo se publica
-mediante el integrador y sobre la referencia autorizada. Una rama
-local o un worktree no concede escritura remota. Véase
-:doc:`repository-management-detail`.
+Dirección confirmó la activación del flujo Git y CI alojada:
 
-La siguiente separación es una **propuesta no habilitada**. No crea
-ramas, modifica protecciones ni cambia el destino de publicación.
+* ``develop`` y ``test``: ``0dafd2c842a21f559068396d4282ee3add857904``.
+* ``main``: ``1c03939ffd9e06398843fd80c1218ef7a98b277f``.
+* Public verification #3: satisfactorio según Dirección.
 
 .. list-table::
    :header-rows: 1
 
-   * - Rama futura
-     - Responsabilidad propuesta
+   * - Rama permanente
+     - Responsabilidad
    * - ``develop``
-     - Integrar incrementos revisados con base, evidencia y dueño
-       identificados; la integración no equivale a aceptación.
+     - Base de desarrollo. Integra por PR revisado, CI y verificación
+       independiente; integrar no equivale a aceptar el producto.
    * - ``test``
-     - Fijar la revisión candidata para verificación independiente.
-       Sólo usa datos sintéticos y evidencia pública depurada; no
-       aloja insumos privados, artefactos de LAB ni credenciales.
+     - Fija el SHA de develop aprobado por CI alojada para verificación
+       independiente; no aloja insumos privados ni salidas de LAB.
    * - ``main``
-     - Conservar únicamente el estado aprobado para ese destino.
-       Publicar Git no habilita construcción, instalación ni
-       distribución.
+     - Conserva el código estable aprobado. Su promoción queda reservada
+       a Dirección y no concede instalación ni distribución.
 
-Para encargos concurrentes, usa familias **locales** como
-``feature/<encargo>``, ``fix/<encargo>``, ``refactor/<encargo>``,
-``test/<encargo>`` y ``docs/<encargo>`` en worktrees aislados, con
-base exacta y rutas exclusivas. Entrega la evidencia y el diff o
-referencia al integrador; conserva el original si el incremento no
-se admite. Los nombres no reactivan Workers históricos ni autorizan
-crear las ramas futuras.
+Usa worktrees separados con base exacta de develop y rutas exclusivas
+para ``feature/*``, ``fix/*``, ``refactor/*``, ``docs/*``, ``qa/*`` y
+``release/*``. El PR registra base y punta por SHA completo, criterios,
+evidencia y revisor distinto del autor. Conserva los OID originales:
+no uses squash, rebase ni merge automático que viole G01. Si hay
+divergencia, concilia en una rama de integración y revalida el
+candidato completo; no cambies el destino fuera del PR autorizado.
 
-Antes de habilitar la transición, Dirección debe poder cotejar:
+Sólo las ramas temporales ya integradas pueden eliminarse
+automáticamente después del merge. Antes, confirma en el servidor
+que la punta revisada es alcanzable desde el destino y que la evidencia
+permanece disponible. No elimines ``main``, ``develop`` ni ``test``.
+No retires las referencias históricas hasta verificar la conciliación
+de todos los avances y la sustitución de sus dependencias operativas.
 
-#. Repositorio, referencias, base y punta por SHA completo, con
-   ascendencia comprobada; autorización expresa por destino.
-#. Dueños y revisores con permisos y protecciones **acreditados**
-   por su configuración efectiva, no sólo por un archivo propuesto.
-#. Git Gate, integridad y pruebas del flujo aprobados en Linux y
-   Windows/Git Bash sobre el intervalo exacto.
-#. Separación comprobada entre el flujo de pruebas y la custodia
-   privada, sin secretos ni publicación automática de salidas.
-#. Retiro del permiso o pausa de promoción practicables sin forzar
-   referencias, reescribir historia publicada ni perder evidencia.
-   Si una comprobación falla, se conserva el flujo vigente.
+Un checkout, una credencial o un PR no conceden por sí solos permiso
+de escritura. Aplica G01/G02 en el fork autorizado; nunca uses force
+push ni publiques en upstream. Consulta :doc:`repository-management-detail`.
 
 Verificación de PR no equivale a admisión
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -138,8 +129,8 @@ exactos, comandos, salidas y entorno para reproducción independiente de
 Calidad; consulta el contrato de asignación ``.agents/context/assignment-template.md``.
 
 Esto no acredita ejecución Windows/Git Bash, revisión independiente ni
-protecciones de GitHub. Esas comprobaciones siguen pendientes antes de
-cualquier transición. No se crean ni se modifican ramas reales mediante
+protecciones de GitHub. No atribuyas esas comprobaciones al ensayo; valida permisos y entornos
+por separado en el corte correspondiente. No se crean ni se modifican ramas reales mediante
 este procedimiento, ni se prueban credenciales o protecciones remotas.
 
 Comprobación de un checkout anterior a los atributos LF
@@ -171,7 +162,7 @@ Los cinco hooks deben conservar LF en índice y disco y modo Git
 conforme y rechazó un mensaje incompleto. HEAD y árbol permanecieron
 sin cambios y ``git fsck --strict --no-dangling`` fue satisfactorio.
 No modifica atributos ni normaliza otros archivos. Repetir en Git Bash
-antes de atribuirle cualificación Windows o activar la transición.
+antes de atribuirle cualificación Windows a ese ensayo.
 
 Antecedente de organización
 ---------------------------
@@ -220,13 +211,15 @@ propios criterios y autorizaciones.
 Flujo portable de desarrollo y entrega
 --------------------------------------
 
-Se implementó la receta de transición descrita en
-:doc:`/engineering/ci-cd`. Conserva el corte de recepción publicado
-``98a92972d45d6b61147c30afd58fcdc67669dd9d`` como ancestro fijo.
-La creación y actualización de develop, test y ramas de encargo
-se realizan exclusivamente con la entrada explícita de flujo, G02
-y avance rápido; test exige CI alojada exitosa del SHA de develop.
-El resto de destinos, incluyendo main y el upstream del fork, no se
-habilitan por esta implementación. No se han creado ramas remotas
-con la receta; la activación, revisión de permisos y ejecución
-Git Bash/Actions del nuevo corte siguen pendientes.
+El procedimiento vigente está en :doc:`/engineering/ci-cd`. La
+ascendencia se prueba con objetos Git: el OID fijo de recepción
+``98a92972d45d6b61147c30afd58fcdc67669dd9d`` es el ancla verificable;
+la punta anunciada de develop se fija por SHA completo para cada
+operación. El nombre histórico ``xpr-integration-03651b0d`` no debe
+constituir una dependencia operativa. No se elimina como parte de
+este cambio.
+
+Git y PR son el mecanismo ordinario de entrega. Conserva bundles
+como respaldo cuando falte conectividad autenticada, no como paso
+previo al PR. La verificación independiente, el Quality Gate y la
+adjudicación de cada fase de empaquetado permanecen separados de CI.
