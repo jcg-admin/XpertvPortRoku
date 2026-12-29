@@ -82,7 +82,41 @@ def evaluate(policy, evidence, root, action, *, package_authorization_sha256=Non
 
 
 PRIVATE_ACTIONS = ("packaging", "supervised_lab")
-def installed_private_producer(revision):
+
+
+def require_reviewed_tooling(git, reviewed_revision, phase):
+    """Vincula la ejecución a la revisión confiable elegida fuera del informe."""
+    if (not isinstance(reviewed_revision, str) or not OID.fullmatch(reviewed_revision)
+            or reviewed_revision == "0" * 40 or phase not in ("inner", "outer")):
+        raise ValueError("Expected exact reviewed tooling revision and phase")
+    policy_path = "build/roku-only/qualification_gate.json"
+    try:
+        current = git("rev-parse", "HEAD").decode("ascii").strip()
+        if git("rev-parse", "--verify", reviewed_revision + "^{commit}").decode().strip() != reviewed_revision:
+            raise ValueError("Reviewed tooling must identify a commit directly")
+        baseline = json.loads(git("cat-file", "blob", f"{reviewed_revision}:{policy_path}"))
+        if not isinstance(baseline, dict) or "admission" not in baseline or baseline["admission"] is not None:
+            raise ValueError("Reviewed tooling must hold an unadmitted policy")
+        if phase == "inner":
+            if current != reviewed_revision:
+                raise ValueError("Inner producer must use the exact reviewed tooling")
+        else:
+            parents = git("rev-list", "--parents", "-n", "1", current).decode().split()
+            changes = git("diff-tree", "--no-commit-id", "--name-only", "-r",
+                          "-z", reviewed_revision, current).split(b"\0")
+            if parents != [current, reviewed_revision] or changes != [policy_path.encode(), b""]:
+                raise ValueError("Outer authority must be a single policy-only child of reviewed tooling")
+            policy = json.loads(git("cat-file", "blob", f"{current}:{policy_path}"))
+            if (not isinstance(policy, dict) or not isinstance(policy.get("admission"), dict)
+                    or {k: v for k, v in policy.items() if k != "admission"}
+                    != {k: v for k, v in baseline.items() if k != "admission"}):
+                raise ValueError("Outer authority changes policy outside the admission slot")
+    except subprocess.SubprocessError as error:
+        raise ValueError("Reviewed tooling commit is unavailable") from error
+    return current
+
+
+def installed_private_producer(revision, reviewed_revision, phase):
     """Exige un checkout de autoridad limpio y los bytes exactos del ejecutor."""
     root = POLICY.resolve().parents[2]
     if not Path(__file__).with_name("lab0010_source_delta.py").is_file():
@@ -98,7 +132,8 @@ def installed_private_producer(revision):
             cwd=root, env=env, check=True, capture_output=True, timeout=20,
             stdin=subprocess.DEVNULL,
         ).stdout
-    git("merge-base", "--is-ancestor", revision, "HEAD")
+    current = require_reviewed_tooling(git, reviewed_revision, phase)
+    git("merge-base", "--is-ancestor", revision, reviewed_revision)
     if git("status", "--porcelain=v1", "--untracked-files=all"):
         raise ValueError("Expected a clean qualification authority checkout")
     checked = (
@@ -114,7 +149,7 @@ def installed_private_producer(revision):
         hashes[name] = sha256(path.read_bytes()).hexdigest()
     from lab0010_qualification import evidence_run
 
-    return evidence_run, {"revision": git("rev-parse", "HEAD").decode("ascii").strip(), "files": hashes}
+    return evidence_run, {"revision": current, "reviewed_revision": reviewed_revision, "files": hashes}
 
 
 def require_private_root(root):
@@ -254,6 +289,7 @@ def generation_main(argv):
     parser = argparse.ArgumentParser(description="Generate a private one-phase admission candidate")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--phase", choices=("inner", "outer"), required=True)
+    parser.add_argument("--tools-revision", required=True, help="Externally selected reviewed tooling commit")
     for name in ("baseline-package", "contract", "source-plan", "recipe", "custody"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument("--writer-recipe", type=Path)
@@ -263,7 +299,7 @@ def generation_main(argv):
     if os.environ.get("XPR_EXECUTION_LANE") != "private":
         parser.error("Expected the private execution lane")
     try:
-        producer, authority = installed_private_producer(args.revision)
+        producer, authority = installed_private_producer(args.revision, args.tools_revision, args.phase)
         policy = json.loads(POLICY.read_bytes())
         paths = (args.inner_evidence, args.inner_contract, args.inner_recipe,
                  args.inner_library, args.inner_receipt)
