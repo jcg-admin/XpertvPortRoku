@@ -26,12 +26,14 @@ class RecoveryTests(unittest.TestCase):
         merge, tree = "1" * 40, "2" * 40
         outputs = {
             ("cat-file", "-t", merge): "commit",
+            ("cat-file", "-t", recovery.EXPERIMENT): "commit",
+            ("merge-base", "--is-ancestor", recovery.EXPERIMENT, recovery.EXPERIMENT): "",
             ("rev-list", "--parents", "-n", "1", merge):
                 f"{merge} {recovery.EXPERIMENT} {recovery.WORKFLOW}",
             ("rev-parse", merge + "^{tree}"): tree,
             ("merge-tree", "--write-tree", recovery.EXPERIMENT, recovery.WORKFLOW): tree,
             ("rev-list", "--parents", "-n", "1", recovery.WORKFLOW):
-                f"{recovery.WORKFLOW} {recovery.ORIGINAL}",
+                f"{recovery.WORKFLOW} {recovery.ORIGINAL_FIRST} {recovery.ORIGINAL}",
             ("merge-base", "--is-ancestor", recovery.PREREQUISITE, recovery.WORKFLOW): "",
         }
         git = lambda *args: outputs[args]
@@ -51,7 +53,7 @@ class RecoveryTests(unittest.TestCase):
         item = recovery.RETIREMENTS[0]
         git = Mock()
         with patch.object(recovery, "remote_tip", side_effect=[item[1], item[3]]):
-            recovery.validate_retirement(git, *item)
+            self.assertEqual(recovery.validate_retirement(git, *item), "READY")
         git.assert_any_call("merge-base", "--is-ancestor", item[1], item[3])
         with patch.object(recovery, "remote_tip", return_value="f" * 40):
             with self.assertRaises(ValueError):
@@ -75,7 +77,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_apply_dry_run_precedes_exact_push_and_readback(self):
         head = "1" * 40
-        with patch.object(recovery, "validate_target"), patch.object(recovery, "verify_flow_range"), \
+        with patch.object(recovery, "validate_target", return_value=recovery.EXPERIMENT), patch.object(recovery, "verify_flow_range"), \
                 patch.object(recovery, "remote_tip", side_effect=[
                     recovery.ZERO, recovery.ZERO, recovery.EXPERIMENT, head]), \
                 patch.object(recovery.subprocess, "run") as run:
@@ -89,10 +91,28 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(run.call_args_list[1].kwargs["env"]["XPR_BRANCH_FLOW"], "workflow-recovery")
 
     def test_dry_run_failure_prevents_actual_write(self):
-        with patch.object(recovery, "validate_target"), patch.object(recovery, "verify_flow_range"), \
+        with patch.object(recovery, "validate_target", return_value=recovery.EXPERIMENT), patch.object(recovery, "verify_flow_range"), \
                 patch.object(recovery, "remote_tip", return_value=recovery.ZERO), \
                 patch.object(recovery.subprocess, "run",
                              side_effect=recovery.subprocess.CalledProcessError(1, "git")) as run:
             with self.assertRaises(recovery.subprocess.CalledProcessError):
                 recovery.apply(Path("."), Mock(), {"env": {}}, "1" * 40)
         self.assertEqual(run.call_count, 1)
+
+    def test_retirement_is_idempotent_if_destination_preserved_ancestry(self):
+        item = recovery.RETIREMENTS[0]
+        git = Mock()
+        later = "e" * 40
+        with patch.object(recovery, "remote_tip", side_effect=[recovery.ZERO, later]):
+            self.assertEqual(recovery.validate_retirement(git, *item), "ALREADY_RETIRED")
+        git.assert_any_call("merge-base", "--is-ancestor", item[3], later)
+        git.assert_any_call("merge-base", "--is-ancestor", item[1], later)
+
+    def test_only_append_only_document_resolution_is_admitted(self):
+        self.assertEqual(recovery.merge_document(b"base\n", b"base\ncurrent\n",
+                                                b"base\nrecovered\n"),
+                         b"base\ncurrent\nrecovered\n")
+        for current, recovered in ((b"edited", b"base\nrecovered"), (b"base\ncurrent", b"edited"),
+                                   (b"base\ncurrent", b"base\ncurrent")):
+            with self.subTest(current=current, recovered=recovered), self.assertRaises(ValueError):
+                recovery.merge_document(b"base\n", current, recovered)

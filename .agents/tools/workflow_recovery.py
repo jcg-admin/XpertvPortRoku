@@ -14,6 +14,7 @@ from integrate_bundles_publish import publication_commands
 ZERO = "0" * 40
 BUNDLE_SHA256 = "ffbe0eacfc5a33498c933f2d081597eae0d2f355ef8e65cdae8f6ad9bf4b2091"
 PREREQUISITE = "a088929372c2a95ec4d81f2d5ae23acb22d9e6d6"
+ORIGINAL_FIRST = "a952d00c8a66b30a5b43598b48de652f77173bd7"
 ORIGINAL = "0446f47ef3681faaaaa3c4e1372307792011c99e"
 WORKFLOW = "6a335cbd48765b2a153c24d9344dd2be2b9850da"
 EXPERIMENT = "b0b1353d76f5486dfd23c635aeaaf739fee270f3"
@@ -40,32 +41,91 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def validate_merge(git, head):
-    """Sólo los dos padres originales, ordenados, y su árbol de merge limpio."""
+def expected_tree(git, anchor, options=None):
+    """Resuelve únicamente el conflicto documental de adiciones independientes."""
+    try:
+        return git("merge-tree", "--write-tree", anchor, WORKFLOW)
+    except subprocess.CalledProcessError as error:
+        require(error.returncode == 1 and options is not None and isinstance(error.stdout, str),
+                "Recovery merge requires manual conflict resolution")
+        lines = error.stdout.splitlines()
+        document = "doc/architecture/media.rst"
+        records = [line for line in lines[1:] if "\t" in line]
+        stages = [line.split("\t", 1) for line in records]
+        require(exact_oid(lines[0]) and len(stages) == 3
+                and all(path == document for _, path in stages)
+                and {meta.split()[-1] for meta, _ in stages} == {"1", "2", "3"},
+                "Only the reviewed append-only document conflict can be resolved")
+        common = git("merge-base", "--all", anchor, WORKFLOW)
+        require(common == ORIGINAL_FIRST, "Unexpected common base for document resolution")
+        base, current, recovered = (git("cat-file", "blob", f"{oid}:{document}", raw=True)
+                                    for oid in (common, anchor, WORKFLOW))
+        merged = merge_document(base, current, recovered)
+        with tempfile.TemporaryDirectory(prefix="xpr-workflow-index-") as directory:
+            env = dict(options["env"], GIT_INDEX_FILE=str(Path(directory) / "index"))
+            command_options = dict(cwd=options["cwd"], env=env, check=True, capture_output=True)
+            oid = subprocess.run(["git", "hash-object", "-w", "--stdin"], input=merged,
+                                 **command_options).stdout.decode().strip()
+            subprocess.run(["git", "read-tree", lines[0]], **command_options)
+            subprocess.run(["git", "update-index", "--cacheinfo", f"100644,{oid},{document}"],
+                           **command_options)
+            return subprocess.run(["git", "write-tree"], **command_options).stdout.decode().strip()
+
+
+def merge_document(base, current, recovered):
+    """Conserva ambos sufijos, sin inferir una resolución de contenido editado."""
+    require(current.startswith(base) and recovered.startswith(base)
+            and current != base and recovered != base
+            and recovered[len(base):] not in current,
+            "Document conflict is not two independent append-only additions")
+    return current + recovered[len(base):]
+
+
+def validate_anchor(git, anchor):
+    require(exact_oid(anchor) and git("cat-file", "-t", anchor) == "commit",
+            "Expected exact reviewed experimental anchor")
+    git("merge-base", "--is-ancestor", EXPERIMENT, anchor)
+
+
+def validate_original(git):
+    require(git("rev-list", "--parents", "-n", "1", WORKFLOW)
+            == f"{WORKFLOW} {ORIGINAL_FIRST} {ORIGINAL}", "Original workflow parents differ")
+    git("merge-base", "--is-ancestor", PREREQUISITE, WORKFLOW)
+
+
+def validate_merge(git, head, options=None):
+    """Sólo padres ordenados y árbol calculado por la resolución revisada."""
     require(exact_oid(head) and git("cat-file", "-t", head) == "commit",
             "Expected exact recovery commit")
-    require(git("rev-list", "--parents", "-n", "1", WORKFLOW)
-            == f"{WORKFLOW} {ORIGINAL}", "Original workflow parent differs")
-    git("merge-base", "--is-ancestor", PREREQUISITE, WORKFLOW)
-    require(git("rev-list", "--parents", "-n", "1", head)
-            == f"{head} {EXPERIMENT} {WORKFLOW}", "Recovery merge parents differ")
-    expected = git("merge-tree", "--write-tree", EXPERIMENT, WORKFLOW)
-    require(exact_oid(expected) and git("rev-parse", head + "^{tree}") == expected,
+    validate_original(git)
+    parents = git("rev-list", "--parents", "-n", "1", head).split()
+    require(len(parents) == 3 and parents[0] == head and parents[2] == WORKFLOW,
+            "Recovery merge parents differ")
+    anchor = parents[1]
+    validate_anchor(git, anchor)
+    tree = expected_tree(git, anchor, options)
+    require(exact_oid(tree) and git("rev-parse", head + "^{tree}") == tree,
             "Recovery merge tree differs")
+    return anchor
 
 
 def validate_retirement(git, ref, source, destination, reviewed_tip):
     """No extiende la autorización a otras ramas, aunque parezcan redundantes."""
     require((ref, source, destination, reviewed_tip) in RETIREMENTS, "Ref was not selected for retirement")
-    require(remote_tip(git, ref) == source, "Retirement ref changed")
-    require(remote_tip(git, destination) == reviewed_tip, "Retirement destination changed")
-    git("merge-base", "--is-ancestor", source, reviewed_tip)
+    actual = remote_tip(git, ref)
+    require(actual in (source, ZERO), "Retirement ref changed")
+    tip = remote_tip(git, destination)
+    require(exact_oid(tip), "Retirement destination unavailable")
+    git("merge-base", "--is-ancestor", reviewed_tip, tip)
+    git("merge-base", "--is-ancestor", source, tip)
+    return "ALREADY_RETIRED" if actual == ZERO else "READY"
 
 
-def validate_target(git, head):
-    require(remote_tip(git, EXPERIMENT_REF) == EXPERIMENT, "Experimental anchor changed")
+def validate_target(git, head, options=None):
+    anchor = validate_merge(git, head, options)
+    require(remote_tip(git, EXPERIMENT_REF) == anchor, "Experimental anchor changed")
     require(remote_tip(git, TARGET) in (ZERO, head), "Recovery work branch already differs")
-    validate_merge(git, head)
+    return anchor
 
 
 def verify_recovery_push(root, source, head, destination, upstream):
@@ -76,9 +136,9 @@ def verify_recovery_push(root, source, head, destination, upstream):
     git, options = publication_commands(root)
     clean_head(git, git("rev-parse", "HEAD"))
     oid = head.decode("ascii")
-    validate_target(git, oid)
+    anchor = validate_target(git, oid, options)
     require(remote_tip(git, TARGET) == ZERO, "Recovery destination changed")
-    verify_flow_range(git, options, EXPERIMENT, oid)
+    verify_flow_range(git, options, anchor, oid)
 
 
 def snapshot_bundle(bundle, target):
@@ -98,11 +158,12 @@ def snapshot_bundle(bundle, target):
     require(digest.hexdigest() == BUNDLE_SHA256, "Recovery bundle SHA-256 differs")
 
 
-def prepare(root, git, options, bundle):
+def prepare(root, git, options, bundle, anchor):
     """Importa objetos exactos, sin modificar el checkout ni referencias remotas."""
-    require(remote_tip(git, EXPERIMENT_REF) == EXPERIMENT, "Experimental anchor changed")
+    require(exact_oid(anchor) and remote_tip(git, EXPERIMENT_REF) == anchor, "Experimental anchor changed")
     git("fetch", "--no-tags", "--no-recurse-submodules", "origin", EXPERIMENT_REF)
-    require(git("rev-parse", "FETCH_HEAD") == EXPERIMENT, "Fetched experimental anchor differs")
+    require(git("rev-parse", "FETCH_HEAD") == anchor, "Fetched experimental anchor differs")
+    validate_anchor(git, anchor)
     with tempfile.TemporaryDirectory(prefix="xpr-workflow-recovery-") as directory:
         snapshot = Path(directory) / "payload.bundle"
         snapshot_bundle(bundle, snapshot)
@@ -110,42 +171,41 @@ def prepare(root, git, options, bundle):
                 "Recovery bundle advertises unexpected reference")
         git("bundle", "verify", str(snapshot))
         git("bundle", "unbundle", str(snapshot))
-    require(git("rev-list", "--parents", "-n", "1", WORKFLOW) == f"{WORKFLOW} {ORIGINAL}",
-            "Original workflow parent differs")
+    validate_original(git)
     verify_flow_range(git, options, PREREQUISITE, WORKFLOW)
     previous = remote_tip(git, TARGET)
     if previous != ZERO:
-        validate_target(git, previous)
-        verify_flow_range(git, options, EXPERIMENT, previous)
+        require(validate_target(git, previous, options) == anchor, "Existing recovery anchor differs")
+        verify_flow_range(git, options, anchor, previous)
         return previous
-    tree = git("merge-tree", "--write-tree", EXPERIMENT, WORKFLOW)
+    tree = expected_tree(git, anchor, options)
     require(exact_oid(tree), "Recovery merge requires manual conflict resolution")
     env = dict(options["env"], GIT_AUTHOR_NAME="Nestor Monroy",
                GIT_AUTHOR_EMAIL="46802445+NestorMonroy@users.noreply.github.com",
                GIT_COMMITTER_NAME="jcg-admin",
                GIT_COMMITTER_EMAIL="169318663+jcg-admin@users.noreply.github.com")
     merge = subprocess.check_output(
-        ["git", "-c", "commit.gpgsign=false", "commit-tree", tree, "-p", EXPERIMENT, "-p", WORKFLOW,
+        ["git", "-c", "commit.gpgsign=false", "commit-tree", tree, "-p", anchor, "-p", WORKFLOW,
          "-m", "Recover original experimental workflow",
          "-m", "Preserve both published and recovered histories without rewriting."],
         cwd=root, env=env, text=True).strip()
-    validate_target(git, merge)
-    verify_flow_range(git, options, EXPERIMENT, merge)
+    validate_target(git, merge, options)
+    verify_flow_range(git, options, anchor, merge)
     return merge
 
 
 def apply(root, git, options, head):
     """Usa el gestor existente, con dry-run obligatorio y el hook G02 vigente."""
-    validate_target(git, head)
+    anchor = validate_target(git, head, options)
     if remote_tip(git, TARGET) == head:
         return
-    verify_flow_range(git, options, EXPERIMENT, head)
+    verify_flow_range(git, options, anchor, head)
     env = dict(options["env"], XPR_BRANCH_FLOW="workflow-recovery")
     args = ["git", "-c", "push.followTags=false", "-c", "push.recurseSubmodules=no",
             "push", "--porcelain"]
     tail = ["origin", head + ":" + TARGET]
     subprocess.run(args + ["--dry-run"] + tail, cwd=root, env=env, check=True)
-    require(remote_tip(git, TARGET) == ZERO and remote_tip(git, EXPERIMENT_REF) == EXPERIMENT,
+    require(remote_tip(git, TARGET) == ZERO and remote_tip(git, EXPERIMENT_REF) == anchor,
             "Reference changed after dry-run")
     subprocess.run(args + tail, cwd=root, env=env, check=True)
     require(remote_tip(git, TARGET) == head, "Recovery reference not confirmed")
@@ -156,7 +216,9 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("prepare").add_argument("bundle", type=Path)
+    preparation = commands.add_parser("prepare")
+    preparation.add_argument("bundle", type=Path)
+    preparation.add_argument("--experimental-anchor", required=True)
     commands.add_parser("apply").add_argument("head")
     commands.add_parser("retirement-plan")
     args = parser.parse_args()
@@ -171,14 +233,15 @@ def main():
     try:
         clean_head(git, git("rev-parse", "HEAD"))
         if args.action == "prepare":
-            print(prepare(root, git, options, args.bundle))
+            print(prepare(root, git, options, args.bundle, args.experimental_anchor))
         elif args.action == "apply":
             apply(root, git, options, args.head)
             print("PUBLISHED_WORK_BRANCH; PR and hosted CI required")
         else:
-            for row in RETIREMENTS:
-                validate_retirement(git, *row)
-            print(json.dumps(RETIREMENTS, indent=2))
+            result = [{"ref": row[0], "oid": row[1], "destination": row[2],
+                       "reviewed_tip": row[3], "status": validate_retirement(git, *row)}
+                      for row in RETIREMENTS]
+            print(json.dumps(result, indent=2))
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.error(str(error))
 

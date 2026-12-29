@@ -254,17 +254,25 @@ por la ubicación de su descarga; ejecuta un único bloque::
        python3 -B .agents/tools/publication.py install
        python3 -B .agents/tools/publication.py check
 
-       head=$(python3 -B .agents/tools/workflow_recovery.py prepare "$bundle")
+       anchor=b0b1353d76f5486dfd23c635aeaaf739fee270f3
+       head=$(python3 -B .agents/tools/workflow_recovery.py prepare "$bundle" \
+           --experimental-anchor "$anchor")
        python3 -B .agents/tools/workflow_recovery.py apply "$head"
 
        git ls-remote origin refs/heads/feature/experimental-media-continuity
    )
 
+Actualiza anchor sólo con una punta experimental completa revisada,
+descendiente del ancla histórica indicada.
+
 La preparación verifica el SHA del bundle, su única ref, la topología
 original y G01/G02. Sólo genera un commit de merge de dos padres
 ordenados con el árbol calculado por Git: primero la punta experimental
-observada, luego la entrega original. Ante conflictos o cambio del
-ancla, se detiene; no hay rebase, squash, escritura en upstream,
+observada, luego la entrega original, que conserva sus propios dos
+padres. Si el único conflicto es doc/architecture/media.rst, admite
+la unión de dos sufijos independientemente agregados al mismo
+contenido base; conserva ambos. Ante otros conflictos, ediciones
+del prefijo común o cambio del ancla, se detiene; no hay rebase, squash, escritura en upstream,
 modificación de ramas permanentes ni force push. El modo apply prueba
 primero un push --dry-run, y el pre-push vigente comprueba nuevamente
 el destino permitido, el SHA previo y el rango completo. El dry-run
@@ -296,10 +304,10 @@ El mecanismo de retiro de referencias sólo produce un plan comprobado::
 
 La selección contiene siete referencias de recepción ya preservadas
 en develop o en la rama experimental. Se exige cada OID original
-remoto y su ascendencia al destino revisado, con ambas puntas intactas.
-No borra ninguna rama. Si ya se retiró una referencia o avanzó algún
-destino, el plan conservador se detiene hasta revisar nuevas
-identidades. El carrier del payload y el controlador conservan historia
+remoto y su ascendencia al destino actual, que debe conservar la
+punta revisada. No borra ninguna rama. Una ref ausente se registra
+ALREADY_RETIRED sólo si el destino sigue preservando su OID; una ref
+modificada o una genealogía no preservada detiene el plan. El carrier del payload y el controlador conservan historia
 operativa única y no se retiran por parecer temporales. Las ramas
 permanentes tampoco se retiran; después de cada PR sólo se elimina
 la rama temporal una vez verificada su preservación e integración.
