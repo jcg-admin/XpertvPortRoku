@@ -9,6 +9,9 @@ import subprocess
 
 OID = re.compile(r"[0-9a-f]{40}")
 SHA = re.compile(r"[0-9a-f]{64}")
+ARCHIVE_REF = re.compile(r"refs/heads/fix/standalone-archive-guard")
+ARCHIVE_PATHS = {"build/roku/embedded_archive_guard.py",
+                 "build/roku/test_embedded_archive_guard.py"}
 SOURCE_REF = re.compile(r"refs/heads/feature/[a-z0-9]+(?:-[a-z0-9]+)*")
 SOURCE_PATH = "xupertv-lib/src/components/VideoPlayer/PlaybackMenuRows.brs"
 REF = re.compile(r"refs/heads/docs/[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -47,27 +50,35 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_manifest(path, expected, *, allow_reviewed_source=False):
+def read_manifest(path, expected, *, allow_reviewed_source=False, allow_archive_guard=False):
     with path.open("rb") as source:
         raw = source.read((128 * 1024) + 1)
     require(len(raw) <= 128 * 1024 and matching(SHA, expected) and digest(raw) == expected,
             "Trusted reviewed manifest digest differs")
     data = json.loads(raw, object_pairs_hook=unique_pairs)
+    versions = {1}
+    if allow_reviewed_source:
+        versions.add(2)
+    if allow_archive_guard:
+        versions.add(3)
     require(exact_keys(data, "version bundle_sha256 base head source_ref target_ref commits")
             and type(data["version"]) is int
-            and (data["version"] == 1 or (allow_reviewed_source and data["version"] == 2)),
+            and data["version"] in versions,
             "Unrecognized reviewed manifest contract")
     require(matching(SHA, data["bundle_sha256"]) and matching(OID, data["base"])
             and matching(OID, data["head"]) and ZERO not in (data["base"], data["head"])
             and data["base"] != data["head"], "Invalid reviewed object identity")
     source_lane = data["version"] == 2
-    require(matching(SOURCE_REF if source_lane else REF, data["target_ref"]) and data["source_ref"] == data["target_ref"],
+    archive_lane = data["version"] == 3
+    ref_pattern = {1: REF, 2: SOURCE_REF, 3: ARCHIVE_REF}[data["version"]]
+    require(matching(ref_pattern, data["target_ref"]) and data["source_ref"] == data["target_ref"],
             "Unapproved reviewed reference")
     commits = data["commits"]
     require(type(commits) is list and 1 <= len(commits) <= 32,
             "Unsupported reviewed history size")
     parent, seen = data["base"], {data["base"]}
     source_seen = False
+    archive_seen = set()
     for commit in commits:
         require(exact_keys(commit, "oid parent changes") and matching(OID, commit["oid"])
                 and commit["parent"] == parent and commit["oid"] not in seen,
@@ -80,7 +91,9 @@ def read_manifest(path, expected, *, allow_reviewed_source=False):
             require(exact_keys(change, "path status old new mode sha256 size"),
                     "Unapproved reviewed document change")
             source_change = source_lane and change["path"] == SOURCE_PATH
-            require((matching(PATH, change["path"]) or (source_change and change["status"] == "M"))
+            archive_change = archive_lane and type(change["path"]) is str and change["path"] in ARCHIVE_PATHS
+            approved_path = (archive_change if archive_lane else matching(PATH, change["path"]) or source_change)
+            require(approved_path and (not (source_change or archive_change) or change["status"] == "M")
                     and change["path"] not in paths
                     and change["status"] in ("A", "M") and change["mode"] == "100644"
                     and matching(OID, change["old"]) and matching(OID, change["new"])
@@ -90,9 +103,12 @@ def read_manifest(path, expected, *, allow_reviewed_source=False):
                     "Unapproved reviewed document change")
             paths.add(change["path"])
             source_seen = source_seen or source_change
+            if archive_change:
+                archive_seen.add(change["path"])
         parent = commit["oid"]
         seen.add(parent)
     require(not source_lane or source_seen, "Expected an approved source modification")
+    require(not archive_lane or archive_seen == ARCHIVE_PATHS, "Expected both approved archive guard changes")
     require(parent == data["head"], "Manifest head differs from declared history")
     return data
 
@@ -139,7 +155,9 @@ def audit(repo, record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allow-reviewed-source", action="store_true")
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--allow-reviewed-source", action="store_true")
+    profile.add_argument("--allow-archive-guard", action="store_true")
     parser.add_argument("operation", choices=("read", "audit"))
     parser.add_argument("manifest", type=Path)
     parser.add_argument("manifest_sha256")
@@ -147,7 +165,8 @@ def main():
     args = parser.parse_args()
     try:
         record = read_manifest(args.manifest, args.manifest_sha256,
-                               allow_reviewed_source=args.allow_reviewed_source)
+                               allow_reviewed_source=args.allow_reviewed_source,
+                               allow_archive_guard=args.allow_archive_guard)
         if args.operation == "read" and args.repository is None:
             for key in ("bundle_sha256", "base", "head", "source_ref", "target_ref"):
                 print(record[key])

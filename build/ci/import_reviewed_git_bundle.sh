@@ -5,12 +5,11 @@ set -f
 
 deny() { printf '%s\n' "$1" >&2; exit 2; }
 source_option=
-if [ "${1-}" = --allow-reviewed-source ]; then
-    source_option=$1
-    shift
-fi
+case "${1-}" in
+    --allow-reviewed-source|--allow-archive-guard) source_option=$1; shift ;;
+esac
 [ "$#" -eq 4 ] || [ "$#" -eq 5 ] ||
-    deny 'Usage: import_reviewed_git_bundle.sh [--allow-reviewed-source] ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
+    deny 'Usage: import_reviewed_git_bundle.sh [--allow-reviewed-source|--allow-archive-guard] ABS_BUNDLE ABS_MANIFEST MANIFEST_SHA256 OBSERVED_BEFORE [ABS_NEW_VERIFIED_OUTPUT]'
 bundle=$1 manifest=$2 manifest_digest=$3 observed_before=$4 output=${5-}
 zero=0000000000000000000000000000000000000000
 
@@ -82,7 +81,9 @@ hex "$digest" 64 && hex "$base" 40 && hex "$head" 40 &&
     deny 'Expected full bundle and Git identities'
 case "$target_ref" in
     refs/heads/docs/*) ;;
-    refs/heads/feature/*) [ -n "$source_option" ] || deny 'Reviewed source intake is not enabled' ;;
+    refs/heads/feature/*) [ "$source_option" = --allow-reviewed-source ] || deny 'Reviewed source intake is not enabled' ;;
+    refs/heads/fix/standalone-archive-guard)
+        [ "$source_option" = --allow-archive-guard ] || deny 'Reviewed archive guard intake is not enabled' ;;
     *) deny 'Target is outside the reviewed intake lanes' ;;
 esac
 [ "$source_ref" = "$target_ref" ] && git check-ref-format "$source_ref" ||
