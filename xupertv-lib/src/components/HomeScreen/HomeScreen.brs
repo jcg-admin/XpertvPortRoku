@@ -456,6 +456,7 @@ sub OnVodPageResp(event as Object)
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
+    if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
     validationError = VodPageValidationError(data, m.pendingVodPage)
     if validationError <> ""
         FinishVodPageFailure(validationError)
@@ -2477,7 +2478,7 @@ sub OnVodDetailResp(event as Object)
                 list = ad.simpleProgramList
                 if Type(list) <> "roArray" then list = []
                 trace.episodes_received = list.Count()
-                episodes = AdmitVodEpisodes(list, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
+                episodes = AdmitVodEpisodes(list, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad)
                 trace.episodes_admitted = episodes.Count()
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
@@ -2488,6 +2489,7 @@ sub OnVodDetailResp(event as Object)
                         if season.seasonId <> invalid then trace.directory_admitted += 1
                     end for
                 end if
+                OrderVisibleVodSeasons(m.vodDetailSeasons)
             end if
         end if
     end if
@@ -2898,7 +2900,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
-                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
+                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
                     trace.admitted = episodes.Count()

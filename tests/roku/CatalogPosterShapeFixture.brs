@@ -10,5 +10,15 @@ sub Main()
     actual = ImageUrlsForItem({posterUrl:cover,posterList:rows})
     check_value("Mixed row shapes keep valid images, icon priority and scalar deduplication", cover + "," + icon + "," + backdrop, actual.Join(","))
     check_value("A valid empty poster list does not produce a phantom image", "", FirstImageUrl({posterList:[]}))
+    if IncludeEpisodeArtwork() then CheckEpisodeArtwork()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckEpisodeArtwork()
+    picture = "https://fixture.invalid/images/chapter.png"
+    alternate = "https://fixture.invalid/images/chapter-alt.png"
+    check_value("Episode picture alias is a valid artwork candidate", picture, FirstImageUrl({picture:picture}))
+    check_value("Episode pic alias is a valid artwork candidate", alternate, FirstImageUrl({pic:alternate}))
+    check_value("Known poster retains priority and aliases are deduplicated", picture + "," + alternate, ImageUrlsForItem({posterUrl:picture,picture:picture,pic:alternate}).Join(","))
+    check_value("Nontext artwork aliases never become URLs", 0, ImageUrlsForItem({picture:[],pic:{wrong:true}}).Count())
 end sub

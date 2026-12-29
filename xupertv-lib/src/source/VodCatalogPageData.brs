@@ -1,3 +1,20 @@
+function NormalizeRecommendedPage(data as Dynamic) as Dynamic
+    if Type(data) <> "roAssociativeArray" then return data
+    ' No sustituir una lista directa declarada pero inválida.
+    if data.DoesExist("assetList") or Type(data.recommendList) <> "roArray" then return data
+    items = []
+    for each row in data.recommendList
+        if Type(row) <> "roAssociativeArray" or Type(row.assetList) <> "roArray" then return data
+        for each item in row.assetList
+            items.Push(item)
+        end for
+    end for
+    normalized = {}
+    normalized.Append(data)
+    normalized.assetList = items
+    return normalized
+end function
+
 function VodPageValidationError(data as Dynamic, page as Integer) as String
     if data = invalid then return "invalid_response"
     if Type(data) <> "roAssociativeArray" then return "invalid_list"
