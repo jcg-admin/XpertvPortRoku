@@ -26,6 +26,7 @@ RUNNERS = (
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
+    ("run_vod_watchdog.mjs", "mature-recovery-green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_search_result_owner.mjs", "retirement-green"),

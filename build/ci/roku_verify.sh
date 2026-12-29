@@ -135,6 +135,7 @@ run_directed run_live_item_observer_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
+run_directed run_vod_watchdog mature-recovery-green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
