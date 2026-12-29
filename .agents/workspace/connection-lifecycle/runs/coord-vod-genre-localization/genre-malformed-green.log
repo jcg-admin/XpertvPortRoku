@@ -1,0 +1,12 @@
+PASS {"actual":"primary","expected":"primary","label":"Primary field wins alias and secondary source"}
+PASS {"actual":"primary-alias","expected":"primary-alias","label":"Primary alias wins secondary preferred field"}
+PASS {"actual":"secondary","expected":"secondary","label":"Missing fields fall back to secondary"}
+PASS {"actual":"0","expected":"0","label":"Scalar numeric input stays text-compatible"}
+PASS {"actual":"one · two","expected":"one · two","label":"Array keeps order and omits empty parts"}
+PASS {"actual":"","expected":"","label":"Explicit empty array retains precedence"}
+PASS {"actual":2,"expected":2,"label":"Raw projection preserves original array values"}
+PASS {"actual":"","expected":"","label":"Missing sources resolve to an empty display string"}
+PASS {"actual":"Acción","expected":"Acción","label":"Malformed genre object cannot erase a usable catalog fallback"}
+PASS {"actual":"Comedia · Unmapped","expected":"Comedia · Unmapped","label":"Malformed nested rows are ignored without inventing labels"}
+PASS {"actual":"","expected":"","label":"Explicit empty list retains priority over a lower-priority alias"}
+FAILURES= 0
