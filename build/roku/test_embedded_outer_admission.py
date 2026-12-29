@@ -27,7 +27,8 @@ class EmbeddedOuterAdmissionTest(unittest.TestCase):
         self.addCleanup(inner.doCleanups)
         self.inner = inner
         for name in (ENTRY, VERIFIER, "build/roku/embedded_outer_readiness.py",
-                     "build/roku/embedded_inner_provenance.py", "build/roku/embedded_zip_canonical.py"):
+                     "build/roku/embedded_inner_provenance.py", "build/roku/embedded_zip_canonical.py",
+                     "build/roku/recipe_identity.py"):
             path = ROOT / name
             inner.write(inner.repo / name, path.read_bytes() if path.exists() else b"")
         host = dict.fromkeys(HOST_MEMBERS, b"Fixture")

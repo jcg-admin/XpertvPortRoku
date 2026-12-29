@@ -23,7 +23,8 @@ class EmbeddedInnerProvenanceTest(unittest.TestCase):
         inner.setUp()
         self.addCleanup(inner.doCleanups)
         self.inner = inner
-        for name in (WRAPPER, VERIFY, "build/roku/embedded_outer_readiness.py"):
+        for name in (WRAPPER, VERIFY, "build/roku/embedded_outer_readiness.py",
+                     "build/roku/recipe_identity.py"):
             path = ROOT / name
             inner.write(inner.repo / name, path.read_bytes() if path.exists() else b"")
         inner.commit("Install synthetic provenance checker")
