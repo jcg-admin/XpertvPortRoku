@@ -11,7 +11,9 @@ AUTHORIZED_BRANCH = "xpr-coord-operational-milestone"
 REMOTE_REF = "refs/heads/" + AUTHORIZED_BRANCH
 # Recepción puntual de Dirección: no habilita otras ramas ni OTA.
 DELIVERY_REF = "refs/heads/xpr-dot-delivery"
+# Destino histórico de reconstrucción, nunca prerrequisito local.
 INTEGRATION_REF = "refs/heads/xpr-integration-03651b0d"
+RECOVERED_MERGE = "f36000e5fabbf920e4f7037474808b4661364516"
 DELIVERY_BASE = "623890ec70dc2dcf604168230b5af1a7daca46a6"
 DELIVERY_HEAD = "03651b0db21764c326aec194922f2dd3ca3c9a27"
 PUBLISHED_HEAD = "46e136d836b2ce5bd3f2caeda090f8d4e64839a7"
@@ -190,13 +192,11 @@ def verify_reception_push(root, source, head, destination, upstream):
     head = head.decode("ascii")
     destination = destination.decode("ascii")
     git, options = publication_commands(root)
-    branch = INTEGRATION_REF.removeprefix("refs/heads/")
-    if (git("branch", "--show-current") != branch
+    branch = git("branch", "--show-current")
+    if (branch not in {"develop", INTEGRATION_REF.removeprefix("refs/heads/")}
             or git("status", "--porcelain=v1", "--untracked-files=all")):
         raise ValueError("Reception requires a clean integration worktree")
     current = git("rev-parse", "--verify", "HEAD")
-    if git("rev-parse", "--verify", INTEGRATION_REF) != current:
-        raise ValueError("Integration branch tip differs from HEAD")
     if git("rev-parse", "--verify", destination) != head:
         raise ValueError("Reception source differs from its local ref")
     if destination == DELIVERY_REF:
@@ -204,15 +204,16 @@ def verify_reception_push(root, source, head, destination, upstream):
             raise ValueError("Delivery must preserve the exact recovered commit")
         base = DELIVERY_BASE
     elif destination == INTEGRATION_REF:
-        if head != current:
-            raise ValueError("Integration publication must identify HEAD")
+        if head != RECOVERED_MERGE or head != current:
+            raise ValueError("Integration publication must identify the exact recovered merge")
         git("merge-base", "--is-ancestor", DELIVERY_HEAD, head)
         base = PUBLISHED_HEAD
     else:
         raise ValueError("Unknown reception ref")
-    for oid in (base, head, PUBLISHED_HEAD, DELIVERY_HEAD):
+    for oid in (base, head, PUBLISHED_HEAD, DELIVERY_HEAD, RECOVERED_MERGE, current):
         if git("cat-file", "-t", oid) != "commit":
             raise ValueError("Reception requires exact local commit objects")
+    git("merge-base", "--is-ancestor", RECOVERED_MERGE, current)
     git("merge-base", "--is-ancestor", PUBLISHED_HEAD, current)
     git("merge-base", "--is-ancestor", DELIVERY_HEAD, current)
     verify_publication_range(git, options, base, head)

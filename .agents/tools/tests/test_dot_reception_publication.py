@@ -12,11 +12,12 @@ import test_integrate_bundles_publish as publication_tests
 
 class DotReceptionTest(unittest.TestCase):
     ROOT = Path.cwd()
-    INTEGRATION = "a" * 40
+    INTEGRATION = target.RECOVERED_MERGE
     ZERO = "0" * 40
 
     def setUp(self):
         self.dirty = False
+        self.descends_from_recovery = True
         self.branch = target.INTEGRATION_REF.removeprefix("refs/heads/")
         self.calls = []
 
@@ -31,6 +32,8 @@ class DotReceptionTest(unittest.TestCase):
         if args[0] == "cat-file":
             return "commit"
         if args[0] == "merge-base":
+            if args[2] == target.RECOVERED_MERGE and not self.descends_from_recovery:
+                raise ValueError("Recovered merge is not an ancestor")
             return ""
         raise AssertionError(args)
 
@@ -54,8 +57,7 @@ class DotReceptionTest(unittest.TestCase):
         gate = self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
         gate.assert_called_once_with(self.git, {}, target.DELIVERY_BASE,
                                      target.DELIVERY_HEAD)
-        recovered = "f36000e5fabbf920e4f7037474808b4661364516"
-        self.assertIn(("merge-base", "--is-ancestor", recovered,
+        self.assertIn(("merge-base", "--is-ancestor", target.RECOVERED_MERGE,
                        self.INTEGRATION), self.calls)
         self.assertNotIn(("rev-parse", "--verify", target.INTEGRATION_REF),
                          self.calls)
@@ -81,6 +83,16 @@ class DotReceptionTest(unittest.TestCase):
         self.dirty = True
         with self.assertRaisesRegex(ValueError, "clean integration"):
             self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
+
+    def test_name_cannot_substitute_for_missing_ancestry(self):
+        self.descends_from_recovery = False
+        with self.assertRaisesRegex(ValueError, "not an ancestor"):
+            self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
+
+    def test_rejects_descendant_as_historical_integration_destination(self):
+        self.INTEGRATION = "b" * 40
+        with self.assertRaisesRegex(ValueError, "exact recovered merge"):
+            self.verify(target.INTEGRATION_REF, self.INTEGRATION)
 
     def test_rejects_wrong_source_ref(self):
         with self.assertRaises(ValueError):
