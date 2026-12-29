@@ -12,6 +12,8 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
+// El modo red conserva la regresión histórica 6ea6dd1970ca6d66cf57005cef431649ecf033ef.
+// El modo green ejercita fuentes de un solo layout; no acredita Roku físico.
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase),
   "Usage: node run_live_vod_recovery_scope.mjs SOURCE BRS red|green");
@@ -20,7 +22,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs", "components/VideoPlayer.brs");
 const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
 const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
@@ -31,6 +33,18 @@ const parts = [routine(player, "OnVideoState"), routine(projection, "SetPlayback
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
+}
+// Incluye las dependencias reales que alcanzan los escenarios actuales.
+if (parts.some((part) => /\bSafeStr\(/i.test(part))) {
+  parts.push(routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs",
+    "source/d29a3.brs"), "SafeStr"));
+}
+if (parts.some((part) => /\bRetireProxyForVod\(/i.test(part))) {
+  const transportPath = join(source, "components/VideoPlayer/hls/LiveManifestTransport.brs");
+  const owners = [player, ...(existsSync(transportPath) ? [readFileSync(transportPath, "utf8")] : [])]
+    .filter((body) => /^sub RetireProxyForVod\(/im.test(body));
+  assert.equal(owners.length, 1, "Missing or ambiguous RetireProxyForVod owner");
+  parts.push(routine(owners[0], "RetireProxyForVod"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));
 try {
