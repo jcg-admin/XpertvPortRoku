@@ -65,16 +65,26 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
             "components/MainScene.brs": b"shared script",
             "components/DebugScreen.xml": b"developer XML",
             "components/DebugScreen.brs": b"developer script",
-            "components/bridge/BridgeTask.xml": b"Bridge",
+            "components/VideoPlayer/bridge/BridgeTask.xml": b"Bridge",
+            "components/VideoPlayer/bridge/VideoBridgeFactory.brs": b"Desktop factory",
             "installer/publisher.py": b"custody only",
             "rsc/vod_codecs.json": b"{}",
         }
         entries = [(prefix + name, b"100644", b"blob") for name in tree]
         entries.append(("xupertv-app/src/source/Main.brs", b"100644", b"blob"))
-        with patch("embedded_source_assembly.blob", side_effect=lambda _, path: tree[path.removeprefix(prefix)]):
+        def read_blob(_, path):
+            if path == "build/roku-only/profiles/VideoBridgeFactory.brs":
+                return b"Disabled factory"
+            return tree[path.removeprefix(prefix)]
+
+        with patch("embedded_source_assembly.blob", side_effect=read_blob), patch(
+            "prepare_sources.blob", side_effect=read_blob
+        ):
             result = project_library_sources(self.revision, reversed(entries))
         self.assertEqual(list(result), ["components/LibraryRoot.xml", "components/MainScene.brs",
+                                       "components/VideoPlayer/bridge/VideoBridgeFactory.brs",
                                        "manifest", "rsc/vod_codecs.json"])
+        self.assertEqual(result["components/VideoPlayer/bridge/VideoBridgeFactory.brs"], b"Disabled factory")
         self.assertEqual(result["components/MainScene.brs"], tree["components/MainScene.brs"])
         self.assertNotIn(b"DebugScreen", result["components/LibraryRoot.xml"])
         self.assertIn(b'<Label id="kept"', result["components/LibraryRoot.xml"])
