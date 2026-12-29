@@ -270,10 +270,12 @@ admitido, sin poder lanzar el proceso. El adaptador experimental
 frontera con dobles: acepta un identificador lógico de trabajo ya
 validado, asigna una generación por intento y devuelve intenciones de
 inicio, cancelación y liberación. Sólo el intento vigente puede actualizar
-el progreso o terminar el trabajo. La recuperación emite liberación del
-intento anterior antes de solicitar otro inicio. El receptor deberá
-confirmar el cierre real antes de reutilizar recursos; el orden de
-intenciones por sí solo no lo garantiza. El estado listo sólo debe
+el progreso o terminar el trabajo. El adaptador mantiene los estados
+intermedios ``cancelling``, ``releasing`` y ``recovering`` con el
+propietario vigente; rechaza nuevas solicitudes mientras espera la
+confirmación correspondiente. La recuperación emite sólo la liberación
+y difiere la intención de inicio hasta recibir la confirmación de
+liberación para el mismo identificador y generación. El estado listo sólo debe
 invocarse tras la validación independiente del resultado. La primera versión de este contrato no conectaba un ejecutor. La
 integración de laboratorio descrita más adelante no modifica el Modelo B.
 
@@ -491,3 +493,29 @@ No califica transporte MPEG-TS de subtítulos, visibilidad, sincronía
 perceptual ni Roku nativo. Las dos poblaciones de prueba se conservan
 por separado y no equivalen a una reproducción de cliente de extremo
 a extremo.
+
+Confirmación del cierre y la recuperación
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sobre la base experimental ``a0889293``, tres pruebas con el adaptador
+BrightScript y FFmpeg real en Linux reprodujeron transiciones prematuras:
+cancelación pasaba a cancelado, liberación a inactivo y recuperación a
+ejecución de la siguiente generación sin recibir confirmación del
+ejecutor. El adaptador ahora conserva el propietario mientras espera el
+evento correspondiente. Confirma cancelación antes de permitir liberar;
+sólo acepta el evento de liberación del intento vigente; la recuperación
+emite la nueva intención después de ese evento. El ejecutor conserva su
+comprobación independiente del predecesor retirado. Si no puede retirar
+el directorio temporal por un recurso desconocido, no emite el evento
+y el adaptador no permite otra solicitud. Un reintento explícito de la
+liberación puede confirmar el cierre una vez resuelto el impedimento.
+
+Se consultaron las referencias privadas ``playlet-0.48.11``
+(JobQueueTask, confirmación de disponibilidad antes de reutilizar
+trabajadores) y ``dev-doc-v2.0`` (Task, separación de hilos y cuidado
+al acceder a archivos persistentes antes de finalizar una operación).
+Se aplica el patrón de confirmación y propiedad, no su implementación.
+La confirmación pertenece sólo al ejecutor local confiable del arnés;
+no autentica mensajes de terceros ni implica ejecución FFmpeg en Roku.
+Las evidencias y comandos están en
+``research/media/evidence/lifecycle-release-acknowledgement.txt``.

@@ -9,12 +9,19 @@ sub Main()
         intent = CancelEngineJob(state, request.job_id, request.generation)
     else if request.action = "recover"
         intent = RecoverEngineJob(state, request.job_id, request.generation)
-        if intent <> invalid then intent[1].action = "recover-start"
     else if request.action = "release"
         intent = ReleaseEngineJob(state, request.job_id, request.generation)
     else if request.action = "event"
         message = request.event
-        consumed = UpdateEngineJob(state, message.job_id, message.generation, message.kind, message.progress)
+        if message.kind = "released"
+            ack = AcknowledgeEngineRelease(state, message.job_id, message.generation)
+            if ack <> invalid
+                consumed = true
+                intent = ack.intent
+            end if
+        else
+            consumed = UpdateEngineJob(state, message.job_id, message.generation, message.kind, message.progress)
+        end if
     end if
     print FormatJson({adapter: state, intent: intent, consumed: consumed})
 end sub

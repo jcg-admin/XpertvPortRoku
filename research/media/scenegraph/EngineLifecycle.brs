@@ -18,7 +18,12 @@ end function
 
 ' Ready solo debe provenir de una validación externa de accepted_result.
 function UpdateEngineJob(state as Object, jobId as String, generation as Integer, eventKind as String, progress as Integer) as Boolean
-    if state.phase <> "running" or not OwnsEngineJob(state, jobId, generation) then return false
+    if not OwnsEngineJob(state, jobId, generation) then return false
+    if state.phase = "cancelling" and eventKind = "cancelled"
+        state.phase = "cancelled"
+        return true
+    end if
+    if state.phase <> "running" then return false
     if eventKind = "progress"
         if progress <= state.progress or progress >= 100 then return false
         state.progress = progress
@@ -35,22 +40,35 @@ end function
 
 function CancelEngineJob(state as Object, jobId as String, generation as Integer) as Dynamic
     if state.phase <> "running" or not OwnsEngineJob(state, jobId, generation) then return invalid
-    state.phase = "cancelled"
+    state.phase = "cancelling"
     return EngineIntent("cancel", state)
 end function
 
 function ReleaseEngineJob(state as Object, jobId as String, generation as Integer) as Dynamic
-    if state.phase = "running" or not OwnsEngineJob(state, jobId, generation) then return invalid
-    intent = EngineIntent("release", state)
-    state.phase = "idle"
-    state.jobId = invalid
-    state.progress = 0
-    return intent
+    if not OwnsEngineJob(state, jobId, generation) then return invalid
+    if state.phase <> "ready" and state.phase <> "failed" and state.phase <> "cancelled" then return invalid
+    state.phase = "releasing"
+    return EngineIntent("release", state)
 end function
 
 function RecoverEngineJob(state as Object, jobId as String, generation as Integer) as Dynamic
     if state.phase <> "failed" or not OwnsEngineJob(state, jobId, generation) then return invalid
-    retired = ReleaseEngineJob(state, jobId, generation)
-    started = BeginEngineJob(state, jobId)
-    return [retired, started]
+    state.phase = "recovering"
+    return EngineIntent("release", state)
+end function
+
+' La confirmación debe proceder del ejecutor que liberó los recursos.
+function AcknowledgeEngineRelease(state as Object, jobId as String, generation as Integer) as Dynamic
+    if not OwnsEngineJob(state, jobId, generation) then return invalid
+    if state.phase <> "releasing" and state.phase <> "recovering" then return invalid
+    recovering = state.phase = "recovering"
+    state.phase = "idle"
+    state.jobId = invalid
+    state.progress = 0
+    started = invalid
+    if recovering
+        started = BeginEngineJob(state, jobId)
+        started.action = "recover-start"
+    end if
+    return {intent: started}
 end function
