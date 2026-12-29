@@ -2,7 +2,8 @@ function GetAudioChoices() as Object
     return m.audio
 end function
 function GetSubChoices() as Object
-    return [{label:"Off",active:true},{label:"SRT"}]
+    if m.captionRows <> invalid then return m.captionRows
+    return [{kind:"off",label:"Off",active:true},{label:"SRT"}]
 end function
 function GetQualityChoices() as Object
     return [{label:"720p"},{label:"1080p HDMI",shortLabel:"1080p",active:true}]
@@ -45,7 +46,21 @@ sub Main()
     m.audio = []
     rows = BuildPlayerMenuRows()
     check_value("Playing exposes pause and default audio if no row is active", true, rows[0].val = "Pausar" and rows[2].val = "Por defecto")
-    if m.checkSummary then CheckVodAudioSummary()
+    if m.checkSummary then
+        CheckVodAudioSummary()
+    end if
+    if m.checkCaptionSummary
+        m.captionRows = [{kind:"off",label:"Apagados (Off)",active:false},{kind:"native",label:"Español (CC)",active:true}]
+        rows = BuildPlayerMenuRows()
+        check_value("System native track is reflected in the options summary", "Español (CC)", rows[3].val)
+        m.nativeSubTrack = "remembered"
+        m.captionRows = [{kind:"off",label:"Apagados (Off)",active:true},{kind:"native",label:"Español (CC)",active:false}]
+        rows = BuildPlayerMenuRows()
+        check_value("Disabled native captions summarize as Off despite local request", "Apagados (1 disp.)", rows[3].val)
+        m.captionRows[0].active = false
+        rows = BuildPlayerMenuRows()
+        check_value("No effective selection is not reported as Off", "Sin selección confirmada", rows[3].val)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 

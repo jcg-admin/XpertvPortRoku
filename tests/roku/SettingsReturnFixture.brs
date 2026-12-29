@@ -27,13 +27,13 @@ sub RunReturnCheck(owner as Integer, section as String)
     m.items = ["synthetic-row"]
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.itemTask = {control:"RUN"}
-    m.searchTask = {control:"RUN"}
+    m.searchTask = {control:"RUN", UnobserveField:UnobserveSearchField}
     priorCatalog = m.itemTask
     priorSearch = m.searchTask
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
-    m.settingsScreen = {visible:true}
+    m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     EnterContent()
-    OnSettingsAction({value:"close",GetData:EventData})
+    OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
     check_value(section + " keeps its content identity", section, m.section)
     check_value(section + " returns rail cursor to active section", owner, m.navCursor)
     check_value(section + " retains catalog rows", "synthetic-row", m.items[0])
@@ -53,6 +53,8 @@ sub Main()
     print "FAILURES="; m.failures
 end sub
 
+sub UnobserveSearchField(field as String)
+end sub
 function ObserveSearchField(field as String, callback as String) as Boolean
     return true
 end function
@@ -65,7 +67,7 @@ end function
 function Api_OpTask(operation as String, arguments as Object) as Object
     if operation <> "search" then stop
     m.searchStarts.Push(arguments.value)
-    return {serial:m.searchStarts.Count(), ObserveField:ObserveSearchField, IsSameNode:SameSearchTask}
+    return {serial:m.searchStarts.Count(), ObserveField:ObserveSearchField, UnobserveField:UnobserveSearchField, IsSameNode:SameSearchTask}
 end function
 function Api_ParseOp(raw as String) as Dynamic
     m.parsedSearchResponses += 1
@@ -94,14 +96,14 @@ sub CheckInterruptedSearch()
     m.parsedSearchResponses = 0
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
-    m.settingsScreen = {visible:true}
+    m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     term = "Consulta sintética"
     RunSearch(term)
     prior = m.searchTask
     m.region = "nav"
     m.navCursor = 1
     EnterContent()
-    OnSettingsAction({value:"close",GetData:EventData})
+    OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
     check_value("Settings stops the interrupted Search task", true, m.searchTask = invalid and prior.control = "STOP")
     check_value("Settings returns HomeScreen focus with the same term", true, m.homeScreen.focusCount = 1 and m.lastSearch = term)
     check_value("Interrupted Search returns to its explicit retry", true, m.gridState = "error" and m.region = "grid" and Instr(1,m.errorDetail,"Ajustes") > 0)
@@ -130,10 +132,10 @@ sub CheckInterruptedLiveList()
     m.parsedSearchResponses = 0
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
-    m.settingsScreen = {visible:true}
+    m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     prior = m.itemTask
     EnterContent()
-    OnSettingsAction({value:"close",GetData:EventData})
+    OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
     check_value("Settings retires only the interrupted Live item request", true, m.itemTask = invalid and prior.control = "STOP" and m.activeItemCacheKey = invalid)
     check_value("Settings returns focus without discarding Live rows", true, m.homeScreen.focusCount = 1 and m.catIdx = 1 and m.items[0].channelCode = "retained")
     check_value("Interrupted Live list returns to explicit retry", true, m.gridState = "error" and m.gridErrorScope = "channelList" and m.region = "grid")
@@ -196,11 +198,11 @@ sub CheckVodPageSettingsHandoff()
         m.itemTask = prior : m.searchTask = invalid
         m.top = {scene:host,GetScene:FixtureScene}
         m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
-        m.settingsScreen = {visible:true}
+        m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
         EnterContent()
         retained = m.gridIdx = 1 and m.rowOffset = 1 and m.items[1] = "retained" and m.vodPage = 1
         if mode = "hosted" or mode = "legacy"
-            OnSettingsAction({value:"close",GetData:EventData})
+            OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
             expectedSignal = (mode = "hosted" and receiver.showSettings and not host.showSettings) or (mode = "legacy" and host.showSettings and not receiver.showSettings)
             check_value(mode + " accepts Settings and retires page for exact retry", true, retained and expectedSignal and m.itemTask = invalid and prior.control = "STOP" and not m.vodLoadingMore and m.vodFailedPage = 2 and m.homeScreen.focusCount = 1)
         else

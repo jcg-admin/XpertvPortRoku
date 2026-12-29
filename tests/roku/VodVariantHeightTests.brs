@@ -32,4 +32,15 @@ sub Main()
             check_value("Gilbert keeps explicit absence of HEVC HD support", false, Hardware_VariantSupported({model:"3900RW", hevc:false}, hevc, 1080))
         end if
     end if
+    if CheckOtherCodecHeight()
+        express = {model:"3900X", mpeg2:true, av1:true}
+        check_value("Explicit MPEG2 capability cannot bypass Express resolution ceiling", false, Hardware_VariantSupported(express, "MPEG-2", 2160))
+        check_value("Explicit AV1 capability cannot bypass Express resolution ceiling", false, Hardware_VariantSupported(express, "AV1", 2160))
+        check_value("Declared VP9 UHD is excluded by known hardware ceiling", false, Hardware_VariantSupported(express, "VP9", 2160))
+        check_value("Unknown codec metadata stays eligible for evidence collection", invalid, Hardware_VariantSupported(express, "", 2160))
+        check_value("Other device keeps its reported AV1 capability", true, Hardware_VariantSupported({model:"3940X", av1:true}, "AV1", 2160))
+        check_value("Express MPEG2 HD retains explicit codec answer", true, Hardware_VariantSupported(express, "MPEG-2", 1080))
+        mixed = [{codec:"MPEG-2", height:2160}, {codec:"AV1", height:2160}, {codec:"H.264/AVC", height:1080}]
+        check_value("Fallback skips every declared UHD codec on Express", 2, FindNextDirectVodVariant(mixed, -1, express))
+    end if
 end sub

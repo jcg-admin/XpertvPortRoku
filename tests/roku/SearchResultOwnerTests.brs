@@ -56,7 +56,7 @@ sub ConfigureFixture(section as String)
     m.NAV = [{id:section}]
     m.navIdx = 0
     m.searchPendingPage = invalid
-    m.searchTask = {key:"new", IsSameNode:SearchFixtureMatch}
+    m.searchTask = {key:"new", detachedFields:[], control:"RUN", IsSameNode:SearchFixtureMatch, UnobserveField:UnobserveSearchField}
     m.rawItems = [{title:"Fila actual"}]
     m.items = m.rawItems
     m.gridIdx = 3
@@ -134,6 +134,8 @@ sub Main()
     CheckSearchObserverFailure()
     CheckRestrictionShapeDuringPaging()
     CheckBlockedFirstPageContinuation()
+    CheckBlockedLaterPageContinuation()
+    CheckSearchObserverRetirement()
     print "FAILURES=";m.failures
 end sub
 
@@ -300,4 +302,50 @@ sub CheckPartialSearchGrowth()
         if repaired = "fixed_movie_and_series" then expectedCount = 3
         check_value("Corrected page settles without duplicates or loss of cumulative progress", true, m.searchPage = 2 and not m.searchExhausted and not m.searchPageFailed and m.items.Count() = expectedCount and m.items[0].title = first.title)
     end for
+end sub
+
+sub CheckBlockedLaterPageContinuation()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    m.gridIdx = 2
+
+    RequestMoreSearchResults()
+    second = m.searchTask
+    OnSearchResp(ResultEvent(second, "fully_locked"))
+    check_value("Restricted-only continuation preserves visible rows and focus", true, m.searchPage = 2 and m.items.Count() = 3 and m.gridIdx = 2 and m.searchRequests.Count() = 2)
+    check_value("Restricted-only continuation is not evidence of exhaustion", false, m.searchExhausted)
+    requested = RequestMoreSearchResults()
+    duplicate = RequestMoreSearchResults()
+    check_value("Only explicit demand starts page three, exactly once", true, requested and not duplicate and m.searchRequests.Count() = 3 and m.searchRequests[2].page = 3)
+    if requested
+        third = m.searchTask
+        OnSearchResp(ResultEvent(second, "late synthetic result"))
+        if m.searchTask <> invalid and m.searchTask.IsSameNode(third) then OnSearchResp(ResultEvent(third, "public page three"))
+    end if
+    check_value("Public results from the next page append without revealing restricted rows", true, m.searchPage = 3 and m.items.Count() = 4 and m.items.Peek().title = "public page three" and m.gridIdx = 2)
+    requested = RequestMoreSearchResults()
+    if requested then OnSearchResp(ResultEvent(m.searchTask, "explicit_empty"))
+    check_value("Explicit empty page terminates continuation", true, requested and m.searchPage = 4 and m.searchExhausted and not RequestMoreSearchResults() and m.items.Count() = 4)
+end sub
+
+sub CheckSearchObserverRetirement()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    former = m.searchTask
+    RunSearch("Nueva consulta")
+    current = m.searchTask
+    check_value("Replacing search detaches both retired response observers", true, former.detachedFields.Count() = 2 and former.detachedFields[0] = "rawResp" and former.detachedFields[1] = "error")
+    check_value("Replacing search stops the retired request, not its successor", true, former.control = "STOP" and current.control = "RUN" and current.detachedFields.Count() = 0)
+    OnSearchResp(ResultEvent(former, "late synthetic result"))
+    OnSearchErr(ResultEvent(former, "fixture_renew"))
+    check_value("Late events cannot detach observers from the current owner", true, m.searchTask.IsSameNode(current) and current.detachedFields.Count() = 0 and m.parseCount = 0 and m.licenseChecks = 0)
+    OnSearchResp(ResultEvent(current, "fresh synthetic result"))
+    check_value("Consumed response detaches both observers without aborting a completed transfer", true, current.detachedFields.Count() = 2 and current.detachedFields[0] = "rawResp" and current.detachedFields[1] = "error" and current.control = "RUN" and m.searchTask = invalid)
+    OnSearchErr(ResultEvent(current, "fixture_renew"))
+    check_value("A duplicate terminal callback has no effect", true, current.detachedFields.Count() = 2 and m.licenseChecks = 0 and m.items.Count() = 1)
+    RequestMoreSearchResults()
+    failed = m.searchTask
+    OnSearchErr(ResultEvent(failed, "http_503"))
+    check_value("Consumed error detaches both observers, preserving prior results", true, failed.detachedFields.Count() = 2 and m.searchTask = invalid and m.searchPageFailed and m.items.Count() = 1)
 end sub

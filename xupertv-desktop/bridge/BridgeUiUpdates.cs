@@ -41,11 +41,18 @@ namespace XuperTvBridge
 
         private void SetStreamLabel(string text, Func<bool> current)
         {
+            DispatchPresentation(() =>
+            {
+                if (current == null || current()) lblStream.Text = text;
+            });
+        }
+
+        private void DispatchPresentation(Action update)
+        {
             if (IsDisposed || Disposing) return;
             Action publish = () =>
             {
-                if (!IsDisposed && !Disposing && (current == null || current()))
-                    lblStream.Text = text;
+                if (!IsDisposed && !Disposing) update();
             };
             if (InvokeRequired)
             {
@@ -73,14 +80,7 @@ namespace XuperTvBridge
         private void Log(string msg)
         {
             string line = string.Format("[{0:HH:mm:ss}] {1}", DateTime.Now, msg);
-            if (InvokeRequired)
-            {
-                BeginInvoke(new Action(() => AppendLog(line)));
-            }
-            else
-            {
-                AppendLog(line);
-            }
+            DispatchPresentation(() => AppendLog(line));
         }
 
         private void AppendLog(string line)

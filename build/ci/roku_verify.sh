@@ -126,11 +126,22 @@ run_directed() {
     printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
     "$node" "build/roku-only/node/$1.mjs" "$work_native/source" "$brs_cli" "$2"
 }
+# Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
+run_directed run_scene_overlay_navigation green
 run_directed run_live_item_observer_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_episode_observer_owner green
+printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green
+printf '%s\n' 'Directed Roku Portal search observer retirement'
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" retirement-green
+run_directed run_caption_roster green
+run_directed run_vod_variant_height other-codec-green
+run_directed run_player_menu_rows caption-summary-green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \

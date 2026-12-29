@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 
@@ -36,9 +37,8 @@ def custody_target(path, root):
 
 def environment(toolchain):
     """Suprime red de Git y configuración heredada del proceso padre."""
-    env = {key: value for key, value in os.environ.items()
-           if not key.startswith(("GIT_", "PYTHON", "NODE_", "XPR_"))}
-    return env | dict(
+    return dict(
+        PATH="/usr/bin:/bin",
         GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_NO_REPLACE_OBJECTS="1",
         GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="file", GIT_TERMINAL_PROMPT="0",
         XPR_EXECUTION_LANE="private", XPR_PRIVATE_QUALIFICATION_TOOLCHAIN=str(toolchain),
@@ -92,11 +92,12 @@ def evidence_from_authority(result, phase):
     return policy, evidence
 
 
-def stage_authority(repo, env, custody, phase, baseline, contract, plan, recipe, extra=()):
+def stage_authority(repo, env, custody, tools_revision, phase, baseline, contract, plan, recipe, extra=()):
     """Genera evidencia fresca, conserva sólo la política y reaplica el Gate."""
     result = json.loads(execute_tool(
         repo, env, "verify_qualification_gate", "generate-private-admission",
-        "--revision", SOURCE, "--phase", phase, "--baseline-package", baseline,
+        "--revision", SOURCE, "--phase", phase, "--tools-revision", tools_revision,
+        "--baseline-package", baseline,
         "--contract", contract, "--source-plan", plan, "--recipe", recipe,
         "--custody", custody, *extra))
     policy, evidence = evidence_from_authority(result, phase)
@@ -140,9 +141,22 @@ def verified_package(path, receipt_path, expected_scope, authority):
     return receipt
 
 
+def source_plan(repo, env, custody, toolchain):
+    """Restaura el compilador fijado antes de ejecutar incluso un plan de fuentes."""
+    from lab0010_qualification import install_tools
+
+    with TemporaryDirectory(prefix="plan-tools-", dir=custody) as directory:
+        workspace = Path(directory)
+        isolated = dict(env, HOME=directory, TMPDIR=directory)
+        node, _, bsc, tool_env = install_tools(toolchain, workspace, isolated)
+        return execute_tool(repo, tool_env, "embedded_source_assembly", "--revision", SOURCE,
+                            "--node", node, "--toolchain", bsc, "--bootstrap-entry-identity")
+
+
 def build_private(custody, toolchain, baseline, tools_revision, phase):
     """Completa ambas fases en un clon sin remotos, sólo hasta el archivo privado."""
     if (not OID.fullmatch(tools_revision) or not toolchain.is_absolute() or not toolchain.is_dir()
+            or toolchain.resolve(strict=True) != toolchain
             or not baseline.is_absolute() or not baseline.is_file()
             or baseline.is_symlink() or baseline.resolve() != baseline):
         raise ValueError("Expected exact tooling revision and direct local input paths")
@@ -159,12 +173,7 @@ def build_private(custody, toolchain, baseline, tools_revision, phase):
     if git(repo, env, "remote"):
         raise ValueError("Private authority clone must not retain a remote")
 
-    # El compilador exacto se restaura en el paso de cualificación. El plan
-    # inicial sólo usa herramientas verificadas en la custodia indicada.
-    node = toolchain / "node/bin/node"
-    bsc = toolchain / "bsc"
-    raw_plan = execute_tool(repo, env, "embedded_source_assembly", "--revision", SOURCE,
-                            "--node", node, "--toolchain", bsc, "--bootstrap-entry-identity")
+    raw_plan = source_plan(repo, env, custody, toolchain)
     plan = save_bytes(custody / "source-plan.json", raw_plan)
     plan_entry = json.loads(raw_plan)
     version = plan_entry["version"]
@@ -180,7 +189,7 @@ def build_private(custody, toolchain, baseline, tools_revision, phase):
     inner_contract = save_json(custody / "inner-contract.json", common | dict(
         phase="inner", recipe_sha256=digest(inner_recipe.read_bytes())))
     inner_authority, inner_evidence = stage_authority(
-        repo, env, custody, "inner", baseline, inner_contract, plan, inner_recipe)
+        repo, env, custody, tools_revision, "inner", baseline, inner_contract, plan, inner_recipe)
     inner_zip = custody / "xupertv-lib.zip"
     inner_receipt = save_bytes(custody / "inner-receipt.json", run(
         repo, env, "sh", "build/ci/embedded_library_build.sh", "build", SOURCE, inner_evidence,
@@ -206,7 +215,7 @@ def build_private(custody, toolchain, baseline, tools_revision, phase):
                   "--inner-contract", inner_contract, "--inner-recipe", inner_recipe,
                   "--inner-library", inner_zip, "--inner-receipt", inner_receipt)
     outer_authority, outer_evidence = stage_authority(
-        repo, env, custody, "outer", baseline, outer_contract, plan, auditor, additional)
+        repo, env, custody, tools_revision, "outer", baseline, outer_contract, plan, auditor, additional)
     outer_zip = custody / f"XuperTV-Roku-{version}.zip"
     outer_receipt = save_bytes(custody / "outer-receipt.json", run(
         repo, env, "sh", "build/ci/embedded_host_build.sh", "build", SOURCE, outer_contract,

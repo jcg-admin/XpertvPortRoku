@@ -10,11 +10,13 @@ end function
 function ObserveRequest(field as String, callback as String) as Boolean
     return true
 end function
+sub UnobserveRequest(field as String)
+end sub
 function Api_OpTask(operation as String, parameters as Object) as Object
     if operation <> "search" then stop
     m.requests.Push(parameters.value)
     if m.pages <> invalid then m.pages.Push(parameters.page)
-    return {requestId:m.requests.Count(), ObserveField:ObserveRequest, IsSameNode:SameRequest}
+    return {requestId:m.requests.Count(), ObserveField:ObserveRequest, UnobserveField:UnobserveRequest, IsSameNode:SameRequest}
 end function
 function Api_ParseOp(data as Dynamic) as Dynamic
     m.parses += 1

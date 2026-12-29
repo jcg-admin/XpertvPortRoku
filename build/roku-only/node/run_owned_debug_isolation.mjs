@@ -24,6 +24,9 @@ const player = read("components/MainScene.brs");
 const parts = [routine(player, "OnShowDebug"),
   readFileSync(new URL("../../../tests/roku/OwnedDebugIsolationTests.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("CanOpenSceneOverlay(")) {
+  parts.push(routine(read("source/SceneOverlayNavigation.brs"), "CanOpenSceneOverlay"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");

@@ -1,7 +1,11 @@
 sub RetireSearchTask()
     previousTask = m.searchTask
     m.searchTask = invalid
-    if previousTask <> invalid then previousTask.control = "STOP"
+    if previousTask <> invalid
+        previousTask.UnobserveField("rawResp")
+        previousTask.UnobserveField("error")
+        previousTask.control = "STOP"
+    end if
 end sub
 function TakeOwnedSearchTask(event as Object) as Boolean
     if m.NAV[m.navIdx].id <> "search" then return false
@@ -9,6 +13,8 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     if sender = invalid or m.searchTask = invalid then return false
     if not m.searchTask.IsSameNode(sender) then return false
     m.searchTask = invalid
+    sender.UnobserveField("rawResp")
+    sender.UnobserveField("error")
     return true
 end function
 sub RunSearch(term as String)
@@ -112,7 +118,7 @@ sub OnSearchResp(event as Object)
             if advanced then RenderGrid()
             return
         end if
-        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true
+        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true and not pageEvidence.hasRestrictedRows
         m.searchPartialPageAdvanced = false
     end if
     m.searchPage = page

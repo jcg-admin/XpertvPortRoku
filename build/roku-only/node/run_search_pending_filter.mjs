@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "error-green", "kind-focus-green", "demand-green"].includes(phase));
 function routines(component, names) {
-  const text = readFileSync(join(source, "components", component + ".brs"), "utf8");
+  const text = readFileSync(join(source, "components/HomeScreen", component + ".brs"), "utf8");
   return names.map(name => {
     const rows = [...text.matchAll(new RegExp(
       "^(function|sub) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "gm"))];

@@ -26,7 +26,16 @@ end function
 
 function GetSubChoices() as Object
     items = []
-    offActive = (m.subLangIdx < 0 and SafeStr(m.nativeSubTrack) = "")
+    ' El modo del Video refleja también las elecciones del sistema Roku.
+    ' Un modo condicional selecciona pista, pero no acredita que sea visible.
+    nativeEnabled = SafeStr(m.nativeSubTrack) <> ""
+    if m.video <> invalid
+        mode = CaptionFieldText(m.video.globalCaptionMode)
+        if mode = "Off" then nativeEnabled = false
+        if mode = "On" or mode = "Instant replay" or mode = "When mute" then nativeEnabled = true
+    end if
+    nativeEnabled = m.subLangIdx < 0 and nativeEnabled
+    offActive = (m.subLangIdx < 0 and not nativeEnabled)
     items.Push({ kind: "off", label: "Apagados (Off)", active: offActive })
     if m.osdMode = "vod"
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
@@ -72,7 +81,7 @@ function GetSubChoices() as Object
                         kind: "native",
                         trackId: tid,
                         label: lbl + " (CC)",
-                        active: (m.nativeSubTrack <> "" and effectiveTrack = tid)
+                        active: (nativeEnabled and effectiveTrack = tid)
                     })
                     nIdx = nIdx + 1
                 end if

@@ -1,11 +1,12 @@
 /** Ejecuta la navegación de MainScene con dobles de nodos y eventos. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const name = "SceneOverlayNavigation.brs";
 const scene = read("components/MainScene.brs");
@@ -15,7 +16,7 @@ const routine = (code, symbol) => {
   assert.ok(match, symbol);
   return match[0];
 };
-const bodies = ["OnShowSettings", "OnSettingsAction", "OnShowDebug"].map((symbol) => routine(scene, symbol));
+const bodies = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"].map((symbol) => routine(scene, symbol));
 if (xml.includes("pkg:/source/" + name)) {
   bodies.push(read("source/" + name));
   assert.doesNotMatch(scene, /m\.(settingsScreen|debugScreen)\.SetFocus\(true\)/);
@@ -30,13 +31,30 @@ try {
     ...["SceneOverlayNavigationTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
   ].join("\n"));
-  const run = spawnSync(resolve(brs), ["-r", sandbox, file], { encoding: "utf8", timeout: 15000 });
+  const run = runDirectedBrs(brs, ["-r", sandbox, file], { encoding: "utf8", timeout: 15000 });
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
-  assert.equal(run.stdout.match(/^PASS /gm)?.length, 9);
-  assert.match(run.stdout, /FAILURES= 0\s*$/);
+  const results = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
+    ([, status, row]) => [status, JSON.parse(row).label]);
+  assert.equal(results.length, 21);
+  const failed = results.filter(([status]) => status === "FAIL").map(([, label]) => label);
+  const expected = phase === "red" ? [
+    "Settings owns overlay while competing Debug signal is consumed",
+    "Duplicate open does not refocus Settings",
+    "Foreign action cannot clear Home history",
+    "Foreign action cannot close Settings",
+    "Retired Settings close cannot revive hidden Home",
+    "Retired Settings action cannot touch Home favorites",
+    "Setup-owned navigation suppresses Settings",
+    "Debug owns overlay while competing Settings signal is consumed",
+    "Foreign Debug renew cannot retire Debug or renew session",
+    "Retired Debug wipe cannot reset account",
+    "Retired Debug close cannot reenter Home",
+  ] : [];
+  assert.deepEqual(failed, expected);
+  assert.match(run.stdout, new RegExp("FAILURES= " + expected.length + "\\s*$"));
 } finally {
   rmSync(sandbox, { recursive: true, force: true });
 }

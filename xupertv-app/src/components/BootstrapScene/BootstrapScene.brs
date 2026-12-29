@@ -87,6 +87,8 @@ sub StartLibraryActivation()
     end if
     m.libraryActivationObserved = true
     m.activationDeadline.control = "start"
+    ' Una expiración entregada durante el arranque pudo desprender LibraryRoot.
+    if not m.libraryPending then return
     if not child.SetField("libraryStartRequested", true)
         FinishLibraryStartup(false, "BOOT-008")
     end if
