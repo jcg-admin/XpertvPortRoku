@@ -26,17 +26,12 @@ chmod 700 "$work/hooks/pre-push"
 git_safe() { git --git-dir="$work/repo" -c credential.helper= -c core.hooksPath="$work/hooks" -c http.followRedirects=false "$@"; }
 tab=$(printf '\t')
 fail() { echo "$1" >&2; exit 2; }
-[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 7 ] || fail 'Unexpected cleanup manifest count'
-[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 7 ] || fail 'Duplicate cleanup reference'
+[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 2 ] || fail 'Unexpected cleanup manifest count'
+[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 2 ] || fail 'Duplicate cleanup reference'
 while IFS="$tab" read -r ref old destination expected_target; do
   case "$ref:$destination" in
-    refs/heads/intake/dot/resume-verified-experimental-release-ack:refs/heads/feature/experimental-media-engine|\
-    refs/heads/intake/dot/resume-verified-lab11-experimental-media:refs/heads/feature/experimental-media-engine|\
-    refs/heads/intake/dot/resume-verified-lab11-post-freeze:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-lab11-product-cut:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-lab-policy:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-lab-policy-result-doc:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-sprint-goal:refs/heads/develop) ;;
+    refs/heads/intake/dot/resume-verified-autonomy-progressive:refs/heads/feature/experimental-media-engine|\
+    refs/heads/intake/dot/resume-verified-autonomy-native-product:refs/heads/develop) ;;
     *) fail 'Reference outside explicit redundant staging scope' ;;
   esac
   observed=$(git_safe ls-remote "$url" "$ref")
