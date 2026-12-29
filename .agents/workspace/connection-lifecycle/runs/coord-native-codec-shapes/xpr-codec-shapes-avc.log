@@ -1,0 +1,12 @@
+PASS {"actual":null,"expected":null,"label":"AVC family alone cannot confirm UHD"}
+PASS {"actual":null,"expected":null,"label":"HD output cannot confirm an AVC UHD stream"}
+PASS {"actual":false,"expected":false,"label":"Explicit AVC family rejection remains a rejection"}
+PASS {"actual":false,"expected":false,"label":"Known Express model still rejects AVC UHD"}
+PASS {"actual":null,"expected":null,"label":"A rejected AVC High 1080 probe does not confirm every 1080 stream"}
+PASS {"actual":null,"expected":null,"label":"A rejected AVC High 720 probe does not confirm every 720 stream"}
+PASS {"actual":null,"expected":null,"label":"Contradictory HD acceptance cannot become a definitive rejection"}
+PASS {"actual":false,"expected":false,"label":"Explicit rejected family and HD probe preserve rejection"}
+PASS {"actual":true,"expected":true,"label":"Positive AVC family and probe preserve HD eligibility"}
+PASS {"actual":0,"expected":0,"label":"Unconfirmed UHD remains eligible for a real native attempt"}
+PASS {"actual":1,"expected":1,"label":"Verified model ceiling falls back to delivered HD"}
+FAILURES= 0
