@@ -1,0 +1,10 @@
+test_embedded_track_payload_timing_and_language_selection (test_subtitle_conservation.SubtitleConservationTest.test_embedded_track_payload_timing_and_language_selection) ... ok
+test_cues_span_sustained_mkv (test_subtitle_conservation.SustainedSubtitleConservationTest.test_cues_span_sustained_mkv) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.506s
+
+OK
+SUBTITLES: Matroska PASS; MPEG-TS copy not recognized as subtitles
+SUBTITLES: 300s, 300 cue payloads per language, Spanish selection PASS, temp bytes=144261
+SUBTITLES: 600s, 600 cue payloads per language, Spanish selection PASS, temp bytes=283508

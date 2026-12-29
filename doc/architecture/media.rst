@@ -471,3 +471,23 @@ video y el rechazo de un segmento ausente. Las métricas de CPU, memoria y pared
 paso MKV de software, no al paso TS, a QEMU o a una prueba nativa.
 Sus recibos se guardan separados del ensayo de continuidad AAC.
 ARM físico, codificación por hardware y Roku físico están NOT_RUN.
+
+Revalidación integrada de continuidad prolongada
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sobre ``a80f26e8``, el oráculo AAC se ejecutó junto con video en
+las filas Linux x86-64 de 300 y 600 segundos. Conservó ambos idiomas
+en 150 y 300 segmentos TS, respectivamente. El residual de PTS de
+audio fue como máximo 15 ticks a 90 kHz. Se rechazaron un segmento
+omitido y una unidad AAC borrada de la secuencia observada. Las
+métricas de FFmpeg de la conversión MKV son 8.0985 s y 16.1342 s de
+pared, 29.556 s y 57.563 s de CPU y un pico RSS de 71460 y 73124 KiB.
+No miden latencia de arranque del motor ni de un dispositivo real.
+
+La campaña independiente de subtítulos generó 300 y 600 eventos por
+pista y conservó texto, PTS y duración SubRip en inglés y WebVTT en
+español en Matroska. La selección aisló toda la pista española.
+No califica transporte MPEG-TS de subtítulos, visibilidad, sincronía
+perceptual ni Roku nativo. Las dos poblaciones de prueba se conservan
+por separado y no equivalen a una reproducción de cliente de extremo
+a extremo.
