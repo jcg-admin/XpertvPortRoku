@@ -82,8 +82,39 @@ def evaluate(policy, evidence, root, action, *, package_authorization_sha256=Non
 
 
 PRIVATE_ACTIONS = ("packaging", "supervised_lab")
-# Registrar sólo un ejecutor del repositorio, verificado en CI privada.
-PRIVATE_EVIDENCE_PRODUCER = None
+def installed_private_producer(revision):
+    """Exige un checkout de autoridad limpio y los bytes exactos del ejecutor."""
+    root = POLICY.resolve().parents[2]
+    if not Path(__file__).with_name("lab0010_source_delta.py").is_file():
+        raise ValueError("Trusted qualification producer is not configured")
+    if not isinstance(revision, str) or not OID.fullmatch(revision) or revision == "0" * 40:
+        raise ValueError("Expected an exact qualification commit")
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+               GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    def git(*args):
+        return subprocess.run(
+            ["git", "--no-replace-objects", "-c", "protocol.allow=never", *args],
+            cwd=root, env=env, check=True, capture_output=True, timeout=20,
+            stdin=subprocess.DEVNULL,
+        ).stdout
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    if git("status", "--porcelain=v1", "--untracked-files=all"):
+        raise ValueError("Expected a clean qualification authority checkout")
+    checked = (
+        "build/roku/verify_qualification_gate.py", "build/roku/lab0010_qualification.py",
+        "build/roku/lab0010_source_delta.py", "build/roku-only/qualification_gate.json",
+        "build/roku/embedded_phase_contract.py", "build/roku/embedded_inner_provenance.py",
+    )
+    hashes = {}
+    for name in checked:
+        path = root / name
+        if path.resolve(strict=True) != path or path.read_bytes() != git("cat-file", "blob", f"HEAD:{name}"):
+            raise ValueError("Qualification recipe differs from committed bytes: " + name)
+        hashes[name] = sha256(path.read_bytes()).hexdigest()
+    from lab0010_qualification import evidence_run
+
+    return evidence_run, {"revision": git("rev-parse", "HEAD").decode("ascii").strip(), "files": hashes}
 
 
 def require_private_root(root):
@@ -199,6 +230,12 @@ def generate_private_admission(policy, revision, phase, contract, source_plan, r
         reasons = evaluate(candidate, evidence, root, action, **checks)
         if reasons:
             raise ValueError(", ".join(reasons))
+    observed_plan = json.loads((root / records["source_delta"]["path"]).read_bytes())
+    if (not isinstance(observed_plan, dict)
+            or observed_plan.get("plan_sha256") != approved["source_plan_sha256"]
+            or observed_plan.get("package_generated") is not False
+            or observed_plan.get("runtime") != "NOT_RUN"):
+        raise ValueError("Offline evidence differs from the approved source plan")
     return dict(policy_candidate=candidate, evidence=evidence, phase=phase,
                 inner_provenance=provenance, applied=False, installed=False, published=False)
 
@@ -225,9 +262,8 @@ def generation_main(argv):
     args = parser.parse_args(argv)
     if os.environ.get("XPR_EXECUTION_LANE") != "private":
         parser.error("Expected the private execution lane")
-    if PRIVATE_EVIDENCE_PRODUCER is None:
-        parser.error("Trusted qualification producer is not configured")
     try:
+        producer, authority = installed_private_producer(args.revision)
         policy = json.loads(POLICY.read_bytes())
         paths = (args.inner_evidence, args.inner_contract, args.inner_recipe,
                  args.inner_library, args.inner_receipt)
@@ -248,14 +284,14 @@ def generation_main(argv):
             policy, args.revision, args.phase, read_generation_input(args.contract, 64 * 1024),
             read_generation_input(args.source_plan, 4 * 1024 * 1024),
             read_generation_input(args.recipe, 4 * 1024 * 1024), args.custody,
-            baseline_package=args.baseline_package, produce_evidence=PRIVATE_EVIDENCE_PRODUCER,
+            baseline_package=args.baseline_package, produce_evidence=producer,
             historical_inner=historical_inner,
             writer_recipe=(read_generation_input(args.writer_recipe, 64 * 1024)
                            if args.writer_recipe is not None else None),
         )
     except (OSError, TypeError, ValueError, RecursionError, subprocess.SubprocessError) as error:
         parser.error(str(error))
-    print(json.dumps(report, indent=2, sort_keys=True))
+    print(json.dumps({**report, "recipe_authority": authority}, indent=2, sort_keys=True))
     return 0
 
 

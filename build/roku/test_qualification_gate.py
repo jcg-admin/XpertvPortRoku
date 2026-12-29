@@ -82,7 +82,11 @@ class AutomatedGateTests(unittest.TestCase):
                          "revision": self.fixture.revision, "evidence": {}}
         for criterion, kind in REQUIRED.items():
             path = self.root / criterion
-            path.write_text("synthetic test only: " + kind, encoding="utf-8")
+            if criterion == "source_delta":
+                path.write_text(json.dumps({"plan_sha256": sha256(self.fixture.plan_bytes).hexdigest(),
+                                            "package_generated": False, "runtime": "NOT_RUN"}))
+            else:
+                path.write_text("synthetic test only: " + kind, encoding="utf-8")
             self.evidence["evidence"][criterion] = {
                 "kind": kind, "status": "PASS", "revision": self.fixture.revision,
                 "sha256": sha256(path.read_bytes()).hexdigest(), "path": criterion,
@@ -165,7 +169,9 @@ class AutomatedGateTests(unittest.TestCase):
             self.assertEqual(self.producer.call_count, 1)
 
     def test_cli_has_no_fallback_to_untrusted_producer(self):
-        argv = [sys.executable, "-B", str(POLICY.parents[1] / "roku/verify_qualification_gate.py"),
+        script = self.root / "verify_qualification_gate.py"
+        script.write_bytes((POLICY.parents[1] / "roku/verify_qualification_gate.py").read_bytes())
+        argv = [sys.executable, "-B", str(script),
                 "generate-private-admission", "--revision", self.fixture.revision, "--phase", "inner",
                 "--baseline-package", str(self.baseline), "--contract", str(self.root / "contract"),
                 "--source-plan", str(self.root / "sources"), "--recipe", str(self.root / "recipe"),
