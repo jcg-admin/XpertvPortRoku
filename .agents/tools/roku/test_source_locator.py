@@ -1,10 +1,11 @@
 """Comprueba la procedencia de los scripts de pruebas Roku."""
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from source_locator import current_product
+from source_locator import current_product, revision_bytes
 
 
 VIDEO_BRIDGE = "components/VideoPlayer/bridge"
@@ -43,6 +44,36 @@ class SourceLocatorTests(unittest.TestCase):
         self.put(f"xupertv-lib/src/{PRODUCT}")
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             current_product(self.repo, PRODUCT)
+
+    def commit(self):
+        """Registra un árbol sintético independiente del contenido del checkout."""
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "-c", "user.name=Fixture",
+                        "-c", "user.email=fixture@example.test", "commit",
+                        "-qm", "Record fixture"], check=True)
+        return "HEAD"
+
+    def test_subtitle_parser_resolves_split_from_historical_alias(self):
+        self.put("xupertv-app/src/manifest")
+        parser = "components/VideoPlayer/subtitles/SubtitleTask.brs"
+        self.put(f"xupertv-lib/src/{parser}")
+        self.assertEqual(revision_bytes(self.repo, self.commit(),
+                                        "components/Tasks/subtitle_task.brs"), b"fixture")
+
+    def test_subtitle_renderer_uses_its_own_split_component(self):
+        self.put("xupertv-app/src/manifest")
+        self.put("xupertv-lib/src/components/VideoPlayer/VideoPlayer.brs").write_bytes(b"player")
+        renderer = "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"
+        self.put(f"xupertv-lib/src/{renderer}").write_bytes(b"renderer")
+        self.assertEqual(revision_bytes(self.repo, self.commit(), "components/5ac93.brs",
+                                        split_path=renderer), b"renderer")
+
+    def test_subtitle_renderer_preserves_historical_git_source(self):
+        self.put("xupertv-roku/components/5ac93.brs")
+        renderer = "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"
+        self.assertEqual(revision_bytes(self.repo, self.commit(), "components/5ac93.brs",
+                                        split_path=renderer), b"fixture")
 
     def test_bridge_task_resolves_historical_and_current_exactly_once(self):
         for name in BRIDGE_TASKS:
