@@ -819,3 +819,48 @@ no necesita Internet ni Bridge. Autenticación Portal, catálogo y
 reproducción en vivo o VOD con un proveedor son casos separados, con
 conectividad y autorización propias. Están fuera de este resultado aun
 si el arranque sin Internet se verifica.
+
+Seguimiento de observaciones de LAB-0009
+---------------------------------------
+
+El catálogo fue accesible. Vivo mostró 1034 elementos y una región
+de reproducción vacía antes de sintonizar; esto no confirma una falla
+de sintonización. Se observó un marcador superpuesto al encabezado y
+una insignia HEVC incompatible seguida del reintento genérico
+``VOD-005``. Dirección reportó que seleccionar inglés conservó el
+audio original, que los subtítulos no aparecieron y que Ajustes
+estaba incompleto. No se cuenta con observación visual de Ajustes.
+
+Matriz de seguimiento priorizada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **P0 · Live Engineering.** Separar carga, selección y sintonización
+  explícita. Verificar en frío con Bridge apagado que una selección no
+  confirmada no se confunda con un error y que, al confirmar un canal
+  autorizado, se observe inicio de imagen, audio y avance o un error
+  específico con fin de carga.
+* **P0 · Detalle y Media Engineering.** Reproducir HEVC incompatible
+  sin alternativa y con alternativa compatible. Distinguir ese caso
+  del transporte, mostrar aviso específico y no ofrecer un reintento
+  genérico ``VOD-005`` para la incompatibilidad confirmada.
+* **P0 · Audio Engineering.** Cambiar del audio original a inglés y
+  regresar. Comparar la pista solicitada con la informada por el
+  reproductor y el sonido audible confirmado; verificar que no se
+  muestre una pista como activa si el cambio no se aplicó.
+* **P0 · Subtítulos Engineering.** Probar una pista disponible en una
+  escena con intervalos conocidos. Confirmar texto visible y
+  sincronía, apagado y recuperación tras cambio de fuente; no
+  acreditar visibilidad por la sola presencia de una pista.
+* **P1 · Detalle y SceneGraph Engineering.** Reproducir el marcador
+  en carga y al resolver el contenido; verificar que no cubra el
+  encabezado ni bloquee navegación, foco o cancelación.
+* **P1 · Settings Engineering.** Inventariar las opciones y estados
+  observables contra el alcance vigente, reproducir cuáles faltan y
+  comprobar acceso, foco y persistencia aplicable. El reporte por
+  sí solo aún no identifica opciones defectuosas.
+* **Quality Engineering.** Reproducir las fallas con controles sobre
+  código productivo; registrar aparte dobles, integración y Roku
+  físico. Para cada caso conservar revisión, condiciones depuradas,
+  resultado y evidencia observable. Los criterios de corrección
+  anteriores siguen pendientes de comprobación y aceptación; no se
+  acredita construcción ni se requiere publicar evidencia privada.
