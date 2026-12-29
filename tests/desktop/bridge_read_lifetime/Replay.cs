@@ -35,6 +35,21 @@ internal static partial class Replay
         if (current == null || current.Length != 3 || current[1] != 42)
             throw new InvalidOperationException("Current segment no longer readable");
         Console.WriteLine("PASS Segment retry stops when its owner retires");
+        byte[] largeSegment = new byte[200000];
+        for (int i = 0; i < largeSegment.Length; i++) largeSegment[i] = (byte)(i % 251);
+        File.WriteAllBytes(path, largeSegment);
+        int readChecks = 0;
+        byte[] retiredDuringRead = ReadSharedBytes(path, () => ++readChecks == 1);
+        if (retiredDuringRead != null || readChecks != 2)
+            throw new InvalidOperationException("Retired segment was returned after file acquisition");
+        Console.WriteLine("PASS Retirement during file acquisition drops the segment bytes");
+        readChecks = 0;
+        byte[] completeSegment = ReadSharedBytes(path, () => { readChecks++; return true; });
+        if (completeSegment == null || completeSegment.Length != largeSegment.Length || readChecks < 4)
+            throw new InvalidOperationException("Current segment did not complete blockwise acquisition");
+        for (int i = 0; i < completeSegment.Length; i++)
+            if (completeSegment[i] != largeSegment[i]) throw new InvalidOperationException("Segment bytes changed");
+        Console.WriteLine("PASS A current owner receives the complete segment across multiple blocks");
         int live = 0;
         foreach (string fd in Directory.EnumerateFiles("/proc/self/fd"))
             if (new FileInfo(fd).LinkTarget == path) live++;

@@ -31,8 +31,21 @@ namespace XuperTvBridge
                     using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                     using (MemoryStream ms = new MemoryStream())
                     {
-                        fs.CopyTo(ms);
-                        return ms.ToArray();
+                        if (current == null)
+                        {
+                            fs.CopyTo(ms);
+                            return ms.ToArray();
+                        }
+                        // Sondea la propiedad entre bloques sin retener el bloqueo
+                        // de sesión durante la lectura o mantener un archivo retirado.
+                        var buffer = new byte[81920];
+                        while (true)
+                        {
+                            int count = fs.Read(buffer, 0, buffer.Length);
+                            if (!current()) return null;
+                            if (count == 0) return ms.ToArray();
+                            ms.Write(buffer, 0, count);
+                        }
                     }
                 }
                 catch
