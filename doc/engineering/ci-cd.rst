@@ -4,10 +4,84 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: flujo activo; Public verification #3 aprobó el corte publicado
-   ``0dafd2c842a21f559068396d4282ee3add857904``, no sus sucesores.
+:Estado: flujo activo; la integración ``40f30eeea01987e495c184c5fd2ef2e13bd2ef26``
+   en develop pasó Public verification. La automatización posterior
+   de promociones y releases permanece pendiente.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
+
+Recepción alojada comprobada
+-----------------------------
+
+La base pública del piloto fue ``0dafd2c8`` en ``develop``. El
+controlador de recepción ``8f41cc1f`` publicó el commit original
+``1e45864a`` en ``docs/caption-verification-guide``. La
+`recepción 52471742389 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471742389>`_
+y el `PR 8 <https://github.com/jcg-admin/XpertvPortRoku/pull/8>`_
+documentan esa entrega de reStructuredText bajo ``doc/quality/``.
+La `verificación 52471970081 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52471970081>`_
+pasó sobre ese commit: compiló app/lib y ejecutó el replay sintético.
+El PR piloto #7 usó contenido sintético y se cerró sin fusionar.
+La recepción del piloto, por sí sola, no equivalió a un merge del
+PR #8 ni a la admisión de otros cambios. Este documento en
+``doc/engineering/`` quedó fuera del alcance inicial del piloto.
+
+Se verificaron el objeto Git original y su padre, autor, committer y
+mensaje, y un reintento reconoció la entrega sin crear otra rama
+o PR. PM conserva el expediente y BA delimita su alcance; Build
+mantiene el receptor, Quality comprueba independientemente el
+resultado y Dirección adjudica las rutas, los perfiles y la promoción.
+La primera recepción real de código usó una autorización separada
+para los commits originales ``8fb85f45`` y ``bec32b6e``, en
+``fix/standalone-archive-guard``. El alcance exacto fue
+``build/roku/embedded_archive_guard.py`` y
+``build/roku/test_embedded_archive_guard.py``. La
+`recepción 52474062797 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52474062797>`_
+publicó ese rango y la
+`verificación 52474283120 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52474283120>`_
+pasó en el `PR 9 <https://github.com/jcg-admin/XpertvPortRoku/pull/9>`_
+entonces en borrador hacia ``develop``. Esa primera recepción no
+equivalía a su integración. El perfil documental v1 estaba
+restringido al reStructuredText admitido de ``doc/quality/``.
+
+La conciliación posterior conservó los 192 commits del PR #9 y
+actualizó su cabeza a ``08055992f612e2fec7944880cb0d9cacb3ae889c``.
+La verificación de PR
+`52597952360 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52597952360>`_
+pasó; Dirección autorizó el merge original en ``develop``,
+``40f30eeea01987e495c184c5fd2ef2e13bd2ef26``. La verificación
+del push
+`52599390907 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52599390907>`_
+también pasó, incluidas las reglas de Git Gate para el merge alojado.
+Las ramas test y main no se modificaron. La recepción específica de
+historias no lineales no habilita todos los perfiles de recepción.
+Un PASS de PR o de integración no es admisión de release ni
+prueba física.
+
+El controlador confiable fija la rama y las huellas del transporte
+y manifiesto revisado; el envío no se autoriza a sí mismo. Se verifica
+el rango entero, incluidos los objetos y blobs modificados, en
+cuarentena sin checkout. El importador debe detenerse ante divergencia
+o contenido no autorizado; un filtro no reemplaza la revisión humana.
+La verificación pública sigue siendo de lectura. La escritura del
+piloto es una excepción acotada del receptor revisado, no un permiso
+para CI común. No agregar runners, persistencia pública, secretos o
+nuevos trabajos sin revisar permisos, minutos y facturación.
+
+Si el receptor no está disponible, conservar el mismo delta y
+manifiesto en custodia autorizada, validar objetos y ascendencia
+localmente y reintentar tras releer el destino. La salida manual,
+si Dirección la adjudica, debe conservar el mismo OID y seguir
+exactamente la base y rama autorizadas, sin reescritura. Las
+recetas locales de verificación y planes canary/stable siguen
+disponibles sin recepción alojada; un plan no crea tags ni releases.
+La preparación de versión y notas sigue separada del PR de recepción.
+
+Modelo B y LAB se mantienen fuera de este piloto: las evidencias
+privadas, los artefactos y la construcción de distribución no
+ingresan al PR ni al runner público. LAB requiere sus autorizaciones
+de construcción y, por separado, de instalación; no hay OTA ni
+promoción a partir de un PASS documental.
 
 Objetivo y responsabilidades
 -----------------------------

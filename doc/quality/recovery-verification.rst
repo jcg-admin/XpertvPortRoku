@@ -907,6 +907,22 @@ controles dirigidos y 362 regresiones de reproducción en el árbol
 transitorio de caracterización. El Modelo B y LAB-0009 no se modificaron;
 la cualificación física requiere un corte y autorización posteriores.
 
+Selección y visibilidad de subtítulos
+------------------------------------
+
+Una prueba sobre fuentes puede comprobar qué pista solicita el
+reproductor y cómo reacciona cuando no recibe confirmación. No
+acredita que el dispositivo dibuje el texto ni que esté sincronizado.
+
+Para verificarlo en Roku, usa un medio autorizado con una pista
+conocida y un intervalo de referencia. Registra revisión exacta,
+modelo y versión del sistema, pista solicitada, pista confirmada
+y si el texto se vio en el intervalo previsto. Si el equipo no
+confirma la selección o no aparece el texto, conserva ambos
+estados por separado; no marques la selección como efectiva por
+la sola presencia de la opción en el menú. No incluyas títulos,
+URL ni credenciales en el informe.
+
 LAB-0010: preparación de la campaña física
 -----------------------------------------
 
