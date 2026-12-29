@@ -86,3 +86,44 @@ o una igualdad por nombre no acredita redundancia de objetos.
 Los PDF de referencia se conservan en una sola copia local
 verificada y excluida, que las especialidades leen sin multiplicar
 la extracción completa. No incluirlos en bundles.
+
+Conciliación del 29 de diciembre
+================================
+
+El corte publicado de desarrollo 7bffa9c4 incorpora los PR 14,
+16 y 17; el PR 15 quedó exclusivamente en a0889293 del motor
+experimental. Dirección confirmó los 220 objetos originales recibidos
+(170 en desarrollo y 50 exclusivos del experimento). No se retransmiten.
+El registro modular de desarrollo conserva sus 39 entradas (ocho
+frentes y 31 incrementos): 23 en avance parcial, 12 en cola, dos
+pendientes de cualificación y dos archivados. Los seis incrementos
+del experimento se siguen en su propia genealogía; son adicionales,
+no seis productos y no seis cierres. No se modifican las 108 tareas
+históricas ni se transfieren resultados por afinidad de nombre.
+
+Project Manager mantiene la fila modular existente como control de
+responsabilidad, prioridad, dependencias, estado, criterio de entrada,
+Definition of Done, prueba, evidencia y disposición; Business Analyst
+comprueba el vínculo entre necesidad, PBI y tarea padre y separa
+resultado verificable de decisión pendiente. Los perfiles de ejecución
+y revisión de la disposición no reemplazan al responsable canónico
+XPR-COORD-01. La reserva se libera al entregar evidencia y revisión
+independiente; las filas en cola no implican un despacho activo.
+
+Se consultaron de forma privada PMBOK 8, PDF páginas 44, 81 y 135–137
+(separación entre estrategia y proyecto, adaptación, backlog por valor,
+descomposición y DoD), y BABOK v3, introducción y mapa de áreas de
+conocimiento (planificación/monitoreo, ciclo de vida y trazabilidad
+de requisitos). Son prácticas adaptadas, no nuevos requisitos ni una
+declaración de cumplimiento integral. No se incorporan las copias de
+los libros o sus textos al incremento.
+
+La prioridad del Sprint sigue siendo la operación autónoma comprobable.
+LAB-0010 es una referencia inmutable de construcción privada Modelo B.
+La autorización automatizada de construcción exige identidad exacta de
+corte, herramientas, contrato, evidencias y etapa; no autoriza que las
+evidencias se concedan su propia admisión. La revisión de seguridad se
+mantiene como prerrequisito de reutilización. La instalación y la
+cualificación física están separadas, al igual que Windows/net48,
+host Linux, emulación ARM y publicación estable. Ninguna compuerta
+se cierra por esta conciliación.
