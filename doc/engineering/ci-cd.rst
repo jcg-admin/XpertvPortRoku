@@ -4,7 +4,7 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: recepción documental piloto y CI alojada verificadas; ampliación pendiente.
+:Estado: recepciones acotadas de documentación y código verificadas; ampliación pendiente.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
 
@@ -29,9 +29,21 @@ mensaje, y un reintento reconoció la entrega sin crear otra rama
 o PR. PM conserva el expediente y BA delimita su alcance; Build
 mantiene el receptor, Quality comprueba independientemente el
 resultado y Dirección adjudica las rutas, los perfiles y la promoción.
-Los cambios de código fuente siguen pendientes de una recepción
-real en un carril expresamente autorizado. Un PASS de PR no es
-admisión de release ni prueba física.
+La primera recepción real de código usó una autorización separada
+para los commits originales ``8fb85f45`` y ``bec32b6e``, en
+``fix/standalone-archive-guard``. El alcance exacto fue
+``build/roku/embedded_archive_guard.py`` y
+``build/roku/test_embedded_archive_guard.py``. La
+`recepción 52474062797 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52474062797>`_
+publicó ese rango y la
+`verificación 52474283120 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52474283120>`_
+pasó en el `PR 9 <https://github.com/jcg-admin/XpertvPortRoku/pull/9>`_
+en borrador hacia ``develop``. Esto no es un merge, no integra
+los demás bundles ni habilita la recepción ordinaria de código.
+El carril ordinario v1 sigue restringido al reStructuredText
+admitido de ``doc/quality/``; la recepción de historial no lineal
+queda pendiente de cualificación. Un PASS de PR no es admisión
+de release ni prueba física.
 
 El controlador confiable fija la rama y las huellas del transporte
 y manifiesto revisado; el envío no se autoriza a sí mismo. Se verifica
