@@ -48,3 +48,12 @@ class MatrixTest(unittest.TestCase):
         check_tone(tone, 660)
         with self.assertRaises(ValueError):
             check_tone(tone, 440)
+
+    def test_numbered_segments_reject_loss_and_timestamp_discontinuity(self):
+        from run_synthetic_media_matrix import check_segments
+        segments = [("segment-000.ts", ["0", "0.5"]), ("segment-001.ts", ["1", "1.5"])]
+        check_segments(segments, 2, 2, 2)
+        for mutated in (segments[:1], [segments[1], segments[0]],
+                        [segments[0], ("segment-001.ts", ["1", "2"])]):
+            with self.assertRaises(ValueError):
+                check_segments(mutated, 2, 2, 2)
