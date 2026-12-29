@@ -17,11 +17,11 @@ internal static class BridgeHlsReadiness
                        FileShare.ReadWrite | FileShare.Delete))
             {
                 long length = segment.Length;
-                if (length > 2048) return IsReady(playlist, length) && segment.ReadByte() >= 0;
-                // Un HLS breve puede finalizar con un solo cuadro y pocos paquetes.
+                // La publicación de TS exige paquetes completos cualquiera sea
+                // el tamaño. Un HLS breve sólo es admisible si ya finalizó.
                 if (length < 3 * TsPacketBytes || length % TsPacketBytes != 0 ||
                     !IsPlaylistReady(playlist) ||
-                    !HasSingleFinalEndList(playlist)) return false;
+                    (length <= 2048 && !HasSingleFinalEndList(playlist))) return false;
                 for (long offset = 0; offset < length; offset += TsPacketBytes)
                 {
                     segment.Position = offset;
