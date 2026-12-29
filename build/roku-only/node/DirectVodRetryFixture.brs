@@ -36,6 +36,7 @@ sub Main()
     check_value("An explicit HTTPS TS route goes to Video directly without an inherited map", true, m.video.content.streamformat = "ts" and m.video.content.url = m.vodUrls[1] and m.vodDirectHeaders = invalid and m.tsProxyTask = invalid and m.playingBridge <> true and m.video.control = "play")
     CheckAlternateNativeRoute("https://fixture.invalid/movie.ts", "ts")
     CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
+    if CheckProbeDenial() then CheckOwnedProbeDenials()
     if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
     if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
     if CheckAlternateProbeDeadline() then CheckSilentAlternateDeadline()
@@ -266,7 +267,7 @@ sub CheckSilentAlternateDeadline()
     m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
     GetGlobalAA().elapsed = 6000
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
-    check_value("A denial already published by the owned Task remains terminal", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1 and m.top.lastErrorDetail = invalid)
+    check_value("A denial already published by the owned Task remains terminal", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1 and m.top.lastErrorDetail = "vod_probe_access_denied")
     SetupOpaqueFallback()
     OnVideoState(CaptureRendererState(m.video, "error"))
     deadline = m.vodAltProbeDeadline
@@ -333,7 +334,7 @@ sub CheckSilentInitialProbe()
     m.probeTask.sourceOutcome = "access_denied"
     GetGlobalAA().elapsed = 6000
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
-    check_value("An owned initial denial precludes even an explicit alternative", true, m.playWrites = 0 and m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorDetail = invalid)
+    check_value("An owned initial denial precludes even an explicit alternative", true, m.playWrites = 0 and m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorDetail = "vod_probe_access_denied")
     SetupInitialProbe(true)
     PlayVodUrl()
     owner = m.probeTask
@@ -412,4 +413,31 @@ sub CheckAutomaticFallbackFormatOwner()
     OnVodFallbackTimer(ProbeNotice(m.vodFallbackTimer, ""))
     check_value("Fallback admits the next source without prematurely playing it", true, m.vodVariantIdx = 1 and m.probeTask <> invalid and m.probeTask.urls[0] = nextUrl and m.playWrites = 0)
     check_value("The pending source does not publish the retired renderer formats", true, m.top.detectedVideoCodec = "" and m.top.detectedVideoFormat = "" and m.top.detectedAudioFormat = "")
+end sub
+
+
+sub CheckOwnedProbeDenials()
+    for each caseName in ["initial-response", "initial-deadline", "alternate-response", "alternate-deadline"]
+        if Left(caseName, 7) = "initial"
+            SetupInitialProbe(true)
+            PlayVodUrl()
+        else
+            SetupOpaqueFallback()
+            OnVideoState(CaptureRendererState(m.video, "error"))
+        end if
+        owner = m.probeTask
+        deadline = m.vodAltProbeDeadline
+        owner.sourceOutcome = "access_denied"
+        if Instr(1, caseName, "deadline") > 0
+            GetGlobalAA().elapsed = 6000
+            OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+        else
+            OnVodHostPicked(ProbeNotice(owner, ""))
+        end if
+        OnVodHostPicked(ProbeNotice(owner, "https://fixture.invalid/late"))
+        fixedDetail = m.top.lastErrorDetail = "vod_probe_access_denied" and m.top.lastErrorMessage = "El servidor no autorizó esta fuente."
+        clean = m.probeTask = invalid and m.vodAltProbeDeadline = invalid and owner.unobserved = true and owner.control = "STOP"
+        terminal = m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1
+        check_value("Owned denial closes without another stream: " + caseName, true, fixedDetail and clean and terminal)
+    end for
 end sub

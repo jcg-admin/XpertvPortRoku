@@ -80,6 +80,13 @@ sub Main()
         RenderVodErrorPanel(panel)
         check_value("A confirmed non-UHD rejection explains no compatible option", true, IsDisplayed(panel, "No se encontró una opción compatible") and not ContainsText(panel, "4K") and ContainsText(panel, "Volver al catálogo"))
     end if
+    if IncludeAccessHelp()
+        m.vodErrorCode = "VOD-002"
+        m.vodErrorDetail = "vod_probe_access_denied"
+        panel.children = []
+        RenderVodErrorPanel(panel)
+        check_value("Owned access rejection has separate guidance", true, IsDisplayed(panel, "El servidor no autorizó esta fuente") and IsDisplayed(panel, "VOD-002"))
+    end if
     print "FAILURES="; m.failures
 end sub
 
