@@ -64,6 +64,7 @@ sub OnVodWatchdog(event as Object)
             startupPositionUnconfirmed = m.video.position = invalid or m.video.position <= m.vodStartupRetainedPosition
         end if
     end if
+    rebufferSeekPending = m.vodRebufferSeekTarget <> invalid
     RetireVodWatchdog()
     if m.osdMode <> "vod" or m.video = invalid then return
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
@@ -83,12 +84,43 @@ sub OnVodWatchdog(event as Object)
     position = m.video.position
     positivePosition = position <> invalid and position > 0
     if state = "playing" and timer.watchKind = "startup" and positivePosition and not startupSeekUnconfirmed and not startupPositionUnconfirmed then return
-    if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
+    if state = "paused" or state = "error" or state = "finished" or state = "closed" or state = "stopped" or state = "stopping" then return
+    ' Una recuperación madura admite sólo una alternativa directa explícita de
+    ' la selección vigente; no reinicia plazos ni reemplaza un seek manual.
+    if timer.watchKind = "buffering" and not rebufferSeekPending and not resumeQueued and not retryPending
+        if m.vodMatureRecoveryGeneration <> m.vodGen and m.vodSourceInstalled = true and m.playingBridge <> true and m.bridgeUsed <> true and m.tsProxyTask = invalid
+            if m.vodRetryProgress <> invalid and Type(m.vodUrls) = "roArray" and m.vodUrlIdx <> invalid and m.vodUrlIdx >= 0 and m.vodUrlIdx + 1 < m.vodUrls.Count()
+                snapshot = GetVodRetrySnapshot()
+                nextIdx = m.vodUrlIdx + 1
+                nextUrl = SafeStr(m.vodUrls[nextIdx])
+                format = StreamFormatForUrl(nextUrl, "")
+                lowerUrl = LCase(nextUrl)
+                directRoute = Left(lowerUrl, 7) = "http://" or Left(lowerUrl, 8) = "https://"
+                safeFormat = format = "mp4" or format = "hls" or format = "dash" or format = "mkv"
+                if snapshot <> invalid and directRoute and safeFormat and nextUrl <> m.vodUrls[m.vodUrlIdx]
+                    m.vodMatureRecoveryGeneration = m.vodGen
+                    m.vodMatureRecoveryVariant = m.vodVariantIdx
+                    m.vodRetrySeek = {generation:m.vodGen, position:snapshot.position}
+                    m.vodIgnoreTerminal = true
+                    m.vodSourceInstalled = false
+                    m.playingVod = false
+                    if m.vodDurTask <> invalid then StopVodDurTask()
+                    m.video.control = "stop"
+                    m.video.content = invalid
+                    SetVodPlaybackState("PLAYBACK_LOADING")
+                    SetPlaybackUiState("recovering")
+                    ProbeVodAlternateRoute(nextIdx)
+                    return
+                end if
+            end if
+        end if
+    end if
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
     beforeAdvance = not positivePosition or startupSeekUnconfirmed or startupPositionUnconfirmed
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
-    if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
+    matureRecoveryActive = m.vodMatureRecoveryGeneration = m.vodGen and m.vodMatureRecoveryVariant = m.vodVariantIdx
+    if beforeAdvance and not matureRecoveryActive and (timer.watchKind = "startup" or timer.watchKind = "buffering")
         if m.vodSourceInstalled = true and (m.playingVod = true or timer.watchKind = "startup") and m.playingBridge <> true and m.bridgeUsed <> true
             if Type(m.vodUrls) = "roArray" and m.vodUrlIdx <> invalid and m.vodUrlIdx >= 0 and m.vodUrlIdx + 1 < m.vodUrls.Count()
                 ' Revoca este intento antes de que la ruta siguiente instale su Video.
