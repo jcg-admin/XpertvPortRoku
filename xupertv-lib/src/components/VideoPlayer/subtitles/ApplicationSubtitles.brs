@@ -98,6 +98,7 @@ sub OnSrtParsed(event as Object)
         if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
         if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
         if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
+        if resultCode = "local_read_error" then notice = "No se pudieron leer los subtítulos descargados"
         FlashAV(notice)
         m.subGroup.visible = false
         if m.menuOpen = true then RenderPlayerMenu()
