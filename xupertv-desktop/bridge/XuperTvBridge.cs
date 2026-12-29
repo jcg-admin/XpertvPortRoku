@@ -537,7 +537,8 @@ namespace XuperTvBridge
             {
                 if (File.Exists(m3u8Path) && File.Exists(firstSegPath))
                 {
-                    string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path);
+                    string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path,
+                        () => budget.ElapsedMilliseconds < deadline && CanStart(owner, budget));
                     if (BridgeHlsReadiness.IsReadable(txt, firstSegPath))
                     {
                         if (budget.ElapsedMilliseconds >= deadline) break;
@@ -626,14 +627,14 @@ namespace XuperTvBridge
                     if (!IsCurrentHlsOwner(owner, sid, dirNow)) break;
                     if (readText == null)
                     {
-                        body = BridgeHlsFileReads.ReadSharedText(full);
+                        body = BridgeHlsFileReads.ReadSharedText(full, () => IsCurrentHlsOwner(owner, sid, dirNow));
                     }
                     else
                     {
                         body = readText(full);
                     }
-                    if (!string.IsNullOrEmpty(body)) break;
-                    Thread.Sleep(30);
+                    if (!string.IsNullOrEmpty(body) || !IsCurrentHlsOwner(owner, sid, dirNow)) break;
+                    if (k < 7) Thread.Sleep(30);
                 }
             }
             else
