@@ -13,7 +13,8 @@ from embedded_outer_readiness import inner_handoff, read_regular
 from embedded_phase_contract import MAX_CONTRACT_BYTES, read_embedded_contract, unique_members
 from embedded_phase_inputs import MAX_OBSERVED_BYTES
 from embedded_source_assembly import verify_projected_library
-from prepare_sources import blob, git, require_local_commit
+from prepare_sources import git, require_local_commit
+from recipe_identity import regular_git_blob
 from verify_qualification_gate import evaluate
 
 
@@ -26,15 +27,6 @@ def read_object(raw):
     if not isinstance(value, dict):
         raise ValueError("Expected a JSON object")
     return value
-
-
-def regular_git_blob(revision, path):
-    """No admite symlinks Git ni descarga objetos."""
-    entry = git("ls-tree", "-z", revision, "--", path)
-    metadata, separator, name = entry.partition(b"\t")
-    if not separator or name != path.encode() + b"\0" or not re.fullmatch(rb"100644 blob [a-f0-9]{40}", metadata):
-        raise ValueError(f"Expected a regular historic Git input: {path}")
-    return blob(revision, path)
 
 
 def check_recipe(approval, raw):
