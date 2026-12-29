@@ -11,14 +11,18 @@ unset XPR_INTAKE_TOKEN GIT_TRACE GIT_TRACE_CURL GIT_CURL_VERBOSE
 export GIT_TERMINAL_PROMPT=0 GIT_NO_REPLACE_OBJECTS=1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' 0
-repo=$work/objects.git
-git init --bare -q --template= "$repo"
-g() { git -C "$repo" -c credential.helper= -c protocol.file.allow=never "$@"; }
+trusted=$work/trusted.git
+carriers=$work/carriers.git
+repo=$trusted
+git init --bare -q --template= "$trusted"
+git init --bare -q --template= "$carriers"
+g() { git --git-dir="$repo" -c credential.helper= -c protocol.file.allow=never "$@"; }
 tab=$(printf '\t')
 fail() { printf '%s\n' "$1" >&2; exit 2; }
 n=0
 while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref size commits; do
     n=$((n+1))
+    repo=$trusted
     case "$lane:$anchor:$source" in
         ci:refs/heads/develop:refs/heads/refactor/verify-development-integration|\
         roku:refs/heads/develop:refs/heads/fix/subtitle-cue-handoff|\
@@ -26,14 +30,18 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
-    g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor"
+    g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor:refs/anchors/$lane"
     [ "$(g rev-parse FETCH_HEAD)" = "$base" ] || fail 'Fetched anchor differs'
-    g fetch -q --no-tags --no-recurse-submodules "$url" "$carrier_ref"
+    repo=$carriers
+    g fetch -q --depth=1 --no-tags --no-recurse-submodules "$url" "$carrier_ref:refs/anchors/carrier"
     [ "$(g rev-parse FETCH_HEAD)" = "$carrier" ] || fail 'Carrier differs'
     [ "$(g cat-file -s "$carrier:$lane.bundle")" = "$size" ] || fail 'Payload size differs'
     g cat-file blob "$carrier:$lane.bundle" > "$work/item"
     observed=$(sha256sum < "$work/item")
     [ "${observed%% *}" = "$sha" ] || fail 'Payload SHA differs'
+    repo=$work/verified-$lane.git
+    git init --bare -q --template= "$repo"
+    printf '%s\n' "$trusted/objects" > "$repo/objects/info/alternates"
     [ "$(g bundle list-heads "$work/item")" = "$head $source" ] || fail 'Payload advertises different refs'
     g bundle verify "$work/item"
     g bundle unbundle "$work/item" >/dev/null
