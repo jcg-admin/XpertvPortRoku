@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import unittest
 
@@ -26,7 +27,7 @@ class EmbeddedOuterAdmissionTest(unittest.TestCase):
         self.addCleanup(inner.doCleanups)
         self.inner = inner
         for name in (ENTRY, VERIFIER, "build/roku/embedded_outer_readiness.py",
-                     "build/roku/embedded_inner_provenance.py"):
+                     "build/roku/embedded_inner_provenance.py", "build/roku/embedded_zip_canonical.py"):
             path = ROOT / name
             inner.write(inner.repo / name, path.read_bytes() if path.exists() else b"")
         host = dict.fromkeys(HOST_MEMBERS, b"Fixture")
@@ -77,7 +78,25 @@ class EmbeddedOuterAdmissionTest(unittest.TestCase):
         self.assertEqual(report["inner_provenance"]["admission_revision"], self.authority)
         self.assertEqual(report["inner_receipt_sha256"], self.contract["inner_receipt_sha256"])
         self.assertEqual(report["authorization"], "NOT_CONFERRED")
+        self.assertTrue(report["inner_archive_canonical"])
         self.assertFalse(report["package_generated"])
+
+    def test_rejects_adjudicated_archive_with_noncanonical_local_metadata(self):
+        raw = bytearray(self.inner.output.read_bytes())
+        struct.pack_into("<H", raw, 10, 1)
+        changed = bytes(raw)
+        self.inner.output.write_bytes(changed)
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["sha256"] = fixture.digest(changed)
+        self.inner.write_json(self.receipt, receipt)
+        self.contract["library_sha256"] = receipt["sha256"]
+        self.contract["inner_receipt_sha256"] = fixture.digest(self.receipt.read_bytes())
+        self.admit_outer()
+
+        result = self.inspect()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"Noncanonical embedded ZIP local header", result.stderr)
+        self.assertFalse(result.stdout)
 
     def test_never_falls_back_to_legacy_outer_contract(self):
         del self.contract["inner_authority_commit"]

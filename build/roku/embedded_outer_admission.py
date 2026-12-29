@@ -13,11 +13,13 @@ from embedded_library_build import POLICY
 from embedded_outer_readiness import check_outer_composition, read_regular
 from embedded_phase_contract import MAX_CONTRACT_BYTES, read_embedded_contract, unique_members
 from embedded_phase_inputs import MAX_OBSERVED_BYTES
+from embedded_zip_canonical import verify_canonical_zip
 from package_channel import require_roku_gate
 from prepare_sources import ROOT, git, require_local_commit
 
 
 RECIPE = "build/roku/embedded_outer_admission.py"
+CANONICAL_VERIFIER = "build/roku/embedded_zip_canonical.py"
 
 
 def digest(raw):
@@ -42,6 +44,7 @@ def verify_outer_admission(revision, outer_contract, source_plan, outer_evidence
     head = git("rev-parse", "--verify", "HEAD").strip().decode("ascii")
     git("merge-base", "--is-ancestor", revision, head)
     recipe = checked_bytes(revision, RECIPE)
+    checked_bytes(revision, CANONICAL_VERIFIER)
     checked_bytes(head, POLICY)
     approved = read_embedded_contract(
         outer_contract, expected_phase="outer", revision=revision, require_inner_provenance=True,
@@ -61,12 +64,14 @@ def verify_outer_admission(revision, outer_contract, source_plan, outer_evidence
         revision, approved["inner_authority_commit"], inner_evidence,
         inner_contract, source_plan, inner_recipe, library, receipt,
     )
+    verify_canonical_zip(library)
     composition = check_outer_composition(
         revision, approved, json.loads(source_plan, object_pairs_hook=unique_members),
         library, json.loads(receipt, object_pairs_hook=unique_members), contract_digest=outer_digest,
     )
     return dict(scope="roku_embedded_outer_admission_review", **composition, inner_provenance=history,
                 inner_receipt_sha256=approved["inner_receipt_sha256"], recipe_sha256=digest(recipe),
+                inner_archive_canonical=True,
                 source_plan_sha256=digest(source_plan), authorization="NOT_CONFERRED",
                 package_generated=False, runtime="NOT_RUN")
 
