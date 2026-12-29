@@ -219,9 +219,9 @@ BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
   ``PlaybackTransportControls``, ``VodProgressPresentation`` y
   ``PlaybackMenuRows``.
 
-En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``
-y ``vod/`` agrupan sólo los pares XML/BrightScript de los productores
-de reproducción indicados abajo. No arrastres por proximidad los scripts
+En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``, ``vod/``
+y ``bridge/`` agrupan productores de reproducción. ``bridge/`` reúne
+el par XML/BrightScript del Task y su fábrica exclusiva. No arrastres por proximidad los scripts
 compartidos de ``source/``: sus consumidores no cambian por el traslado
 del XML.
 
@@ -242,10 +242,10 @@ del XML.
        Salida: ``rawResp``, ``error``; ambos notifican aun si se repite
        el valor.
    * - ``BridgeTask``
-     - ``bridge/``
-     - ``VideoBridgeFactory`` crea el nodo para reproducción. La
-       integración con Desktop es opcional; el canal no depende de
-       ella para una fuente compatible.
+     - ``VideoPlayer/bridge/``
+     - ``VideoBridgeFactory`` pertenece a ``VideoPlayer`` y crea el
+       nodo para reproducción. La integración con Desktop es
+       opcional; no se requiere para una fuente compatible.
      - Entrada: ``generation``, ``action``, ``bridgeHost``,
        ``payload``; salida: ``result``.
    * - ``ManifestProxy``
@@ -302,9 +302,20 @@ del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
 es compartido: no se duplica para autenticación, catálogo y reproducción.
 
 El sondeo de códec vive bajo ``HomeScreen/``, no bajo
-``VideoPlayer/``. Portal y Bridge conservan por separado sus
-fronteras ``portal/`` y ``bridge/``; ninguno queda subordinado al
-reproductor.
+``VideoPlayer/``. Portal conserva la frontera compartida ``portal/``.
+El cliente Roku de Bridge pertenece a ``VideoPlayer/bridge/``;
+``xupertv-desktop/bridge/`` permanece como producto separado. La
+agrupación no cambia el nombre SceneGraph ``BridgeTask``, sus campos
+ni su dependencia de ``ChannelUtilities``.
+
+Los perfiles de desarrollo conservan ese cliente; los perfiles
+propios excluyen el Task y mantienen la sustitución de su fábrica
+por la variante sin Bridge. Contrasta los URI activos y el inventario
+de ambos perfiles, compila fuentes y reproduce el replay. Las rutas
+anteriores del Task y de la fábrica se reconocen sólo para proyecciones,
+guardas y pruebas de revisiones históricas exactas; no se reescriben
+manifiestos o recibos registrados. El traslado no acredita empaquetado,
+ejecución de Desktop ni reproducción física.
 
 Auditoría de dependencias SceneGraph
 ------------------------------------
@@ -355,8 +366,9 @@ Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
 ``CatalogPosterArtwork``, ``LiveStartupRecovery`` y
 ``LiveBrowserPresentation``. Están agrupados en
 ``components/HomeScreen/``, junto con ``HomeScreen.xml`` y
-``HomeScreen.brs``. Mantén fuera a ``VideoPlayer``, Portal,
-Bridge y el sondeo de códec. No muevas vistas ni módulos de
+``HomeScreen.brs``. Mantén fuera a ``VideoPlayer`` y Portal; no
+mezcles el cliente de Bridge ni el sondeo de códec con estos
+colaboradores. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
 El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
 agrupan como componentes propios dentro de la pantalla.
@@ -391,8 +403,7 @@ arranque y los consumidores externos a la composición.
   ``SettingsScreen``, los tres scripts propios
   ``SettingsCodecPresentation``, ``SettingsConnectionPresentation``
   y ``SettingsOptionNavigation``. ``VideoPlayer`` carga
-  ``NativeAudioTracks``, ``VideoBridgeFactory``,
-  ``VodAudioPreference``, ``VodFallbackSelection`` y
+  ``NativeAudioTracks``, ``VodAudioPreference``, ``VodFallbackSelection`` y
   ``VodRouteContext``; ``ManifestProxy`` carga
   ``ManifestWindowLayout``, y ``TsAudioProxy`` carga
   ``TsAudioLanguagePolicy`` y ``TsProgramTables``.
