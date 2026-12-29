@@ -4,7 +4,8 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: flujo activo; Dirección confirmó Public verification #3.
+:Estado: flujo activo; Public verification #3 aprobó el corte publicado
+   ``0dafd2c842a21f559068396d4282ee3add857904``, no sus sucesores.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
 
@@ -159,16 +160,27 @@ o despliegues. El plan stable se ejecuta sólo para una revisión
 autorizada en main.
 Un plan generado por CI no crea una release ni concede permisos.
 
-Para cotejar el plan canary conservado antes de proponer stable,
-usa un checkout limpio en el commit canary exacto. Pasa el JSON
-observado, fuera del checkout, y el SHA completo::
+Ensayo reproducible de promoción
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   sh build/ci/release.sh check-promotion "$candidate" "$canary_plan"
+Selecciona la base y el candidato por OID completo en un historial
+Git no superficial. La base debe ser un ancestro estricto del
+candidato. Conserva el borrador y el recibo JSON fuera del checkout;
+el ensayo y su cotejo exigen HEAD exacto y árbol limpio::
 
-El control regenera el plan canary, coteja el árbol, versión y
-huellas de manifiestos, y devuelve el plan stable propuesto y el
-SHA-256 del reporte observado. Es una comprobación local, no
-adjudica QA ni crea una etiqueta, release o artefacto.
+   sh build/ci/release.sh draft-changelog "$baseline" "$candidate"        >"$changelog_draft"
+   sh build/ci/release.sh rehearse "$baseline" "$candidate"        >"$rehearsal"
+   sh build/ci/release.sh check-promotion "$candidate" "$rehearsal" "$baseline"
+
+El borrador identifica los commits y asuntos del intervalo, ordenados
+por OID. No modifica ``CHANGELOG.rst`` ni sustituye su revisión manual.
+El ensayo registra el borrador y el plan canary reproducible. El
+cotejo regenera ambos contra Git, exige igualdad JSON tipada y devuelve
+el plan stable propuesto y el SHA-256 del recibo observado. La variante
+anterior, sin argumento de base, sólo coteja el plan canary individual.
+
+Estas comprobaciones no requieren red ni ``gh``. Verifican fuentes e
+identidades, no adjudican QA ni crean una etiqueta, release o artefacto.
 
 QA debe comprobar el artefacto específico de app/lib, el contrato de
 biblioteca embebida y sus huellas, primero en la ejecución privada
@@ -176,8 +188,14 @@ adjudicada y después en el dispositivo autorizado. Sólo un canary
 conforme, con autorización separada, puede promoverse a estable
 usando los mismos bytes; no reconstruir para sustituir la evidencia.
 La receta privada de LAB existente conserva sus dos gates y no se
-usa desde Actions. La integración del constructor inner/outer y la
-publicación real de releases se mantienen como trabajo pendiente.
+usa desde Actions. La verificación fuente de la primera biblioteca integrada en
+``a231213d49e80629c6a859bfaead1862268d95f0`` coteja los insumos
+proyectados desde Git con el inventario del plan. El inventario del
+corte comprende 122 miembros de biblioteca; no acredita un ZIP ni
+la carga en Roku. Sigue pendiente el lanzador confiable que vincule
+la receta ejecutada a sus bytes adjudicados. No existe admisión
+productiva por este control. La integración inner/outer y la
+publicación real de releases siguen pendientes.
 
 Referencia Playlet 0.48.11
 -------------------------
