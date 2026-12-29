@@ -89,7 +89,13 @@ sub OnSrtParsed(event as Object)
     m.subCueIdx = 0
     if cues.Count() = 0
         m.subLangIdx = -1
-        FlashAV("Subtítulo vacío")
+        notice = "Subtítulo vacío"
+        resultCode = src.resultCode
+        if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
+        if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
+        if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
+        if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
+        FlashAV(notice)
         m.subGroup.visible = false
         return
     end if
