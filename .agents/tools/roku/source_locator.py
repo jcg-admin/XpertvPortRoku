@@ -27,6 +27,7 @@ COMPONENT_LOCATIONS = {
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",
     "components/Tasks/CodecProbeTask.brs": "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs",
+    "components/Tasks/SubtitleTask.brs": "components/VideoPlayer/subtitles/SubtitleTask.brs",
 }
 
 
@@ -83,12 +84,14 @@ def current_product(repo, path):
     return repo / resolve_product(path, split, exists)
 
 
-def revision_bytes(repo, revision, path):
+def revision_bytes(repo, revision, path, *, split_path=None):
+    """Lee la fuente exacta, incluso si la extracción modular cambió su ubicación."""
     roots = (*APP_ROOTS, *(root.split("/")[0] for root in SPLIT_ROOTS))
     entries = set(subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "-z", revision, "--", *roots]
     ).decode().split("\0"))
     split = split_layout(lambda name: any(entry.startswith(name + "/") for entry in entries),
                          entries.__contains__)
-    selected = resolve_product(path, split, entries.__contains__)
+    owned_path = split_path if split and split_path is not None else path
+    selected = resolve_product(owned_path, split, entries.__contains__)
     return subprocess.check_output(["git", "-C", str(repo), "show", f"{revision}:{selected}"])
