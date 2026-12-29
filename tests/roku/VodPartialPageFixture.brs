@@ -135,6 +135,7 @@ sub Main()
     CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
     CheckPageEnvelope()
+    CheckRecommendedPageEnvelope()
     CheckPageTotalContract()
     CheckInconsistentFirstPage()
     CheckCompletedPageOwner()
@@ -577,4 +578,31 @@ sub CheckPageEnvelope()
     check_value("Late retired payload cannot replace the retry owner", true, m.itemTask <> invalid and m.rawItems.Count() = 2)
     if retried then OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"recovered"}],totalSize:3}))
     check_value("The valid retry appends without changing the selected title", true, m.vodPage = 2 and m.rawItems.Count() = 3 and m.items[m.gridIdx].contentId = "B")
+end sub
+
+sub CheckRecommendedPageEnvelope()
+    PreparePage()
+    m.NAV[0].id = "home"
+    m.rawItems = []
+    m.items = []
+    m.vodPage = 0
+    m.pendingVodPage = 1
+    m.vodTotal = 0
+    m.gridState = "loading"
+    active = m.itemTask
+    OnVodPageResp(EventFor(active, {recommendList:[{assetList:[{contentId:"one"},{contentId:"two"}]},{assetList:[{contentId:"two"},{contentId:"three"}]}],totalSize:3}))
+    check_value("Recommended groups publish unique ordered rows through the owned page", true, m.vodPage = 1 and m.items.Count() = 3 and m.items[0].contentId = "one" and m.items[2].contentId = "three" and m.gridState = "ready" and m.itemTask = invalid)
+    LoadVodPage(2)
+    nextPage = m.itemTask
+    OnVodPageResp(EventFor(active, {recommendList:[{assetList:[{contentId:"retired"}]}]}))
+    check_value("Retired grouped response cannot affect successor", true, m.itemTask.IsSameNode(nextPage) and m.rawItems.Count() = 3)
+    OnVodPageResp(EventFor(nextPage, {recommendList:[{assetList:[{contentId:"unconfirmed"}]},{assetList:"malformed"}]}))
+    check_value("Malformed grouped page preserves rows and exact retry cursor", true, m.rawItems.Count() = 3 and m.vodPage = 1 and m.vodFailedPage = 2 and not m.vodLoadingMore)
+    retried = RetryFailedVodPage()
+    check_value("Explicit retry requests the same page", true, retried and m.requests.Peek() = 2)
+    if retried then OnVodPageResp(EventFor(m.itemTask,{recommendList:[],totalSize:3}))
+    check_value("Explicitly empty recommendation page settles without inventing rows", true, retried and m.vodPage = 2 and m.rawItems.Count() = 3 and m.vodFailedPage = invalid and not m.vodLoadingMore)
+    PreparePage()
+    OnVodPageResp(EventFor(m.itemTask,{recommendList:[{assetList:[{contentId:"not-for-vod"}]}],totalSize:3}))
+    check_value("Grouped home envelope is not accepted in movie or series catalog", true, m.rawItems.Count() = 2 and m.vodPage = 1 and m.vodFailedPage = 2)
 end sub

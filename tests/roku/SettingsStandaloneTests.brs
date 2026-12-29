@@ -18,6 +18,12 @@ end function
 function Hardware_Detect() as Object
     return {modelName:"Fixture", avc:m.avc, hevc:m.hevc}
 end function
+function HardwareSupportStatusText(value as Dynamic) as String
+    return "fixture"
+end function
+function FixtureDisplayMode() as String
+    return "1080p"
+end function
 function Hardware_Mark(value as Dynamic) as String
     return "fixture"
 end function

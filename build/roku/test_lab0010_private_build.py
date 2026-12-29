@@ -93,3 +93,27 @@ class PrivateBuildFlowTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "Pin differs"):
             source_plan(self.repo, {}, self.root, self.root)
         execute.assert_not_called()
+
+    def test_authority_binds_nonhistorical_product_revision(self):
+        report = dict(phase="inner", policy_candidate={"admission": {}},
+                      evidence={"revision": "a" * 40}, applied=False, installed=False, published=False)
+        self.assertEqual(evidence_from_authority(report, "inner", revision="a" * 40),
+                         (report["policy_candidate"], report["evidence"]))
+        with self.assertRaises(ValueError):
+            evidence_from_authority(report, "inner", revision="b" * 40)
+
+    def test_recipe_authority_binds_current_and_reviewed_commits_and_all_files(self):
+        from hashlib import sha256
+        from lab0010_private_build import validate_recipe_authority
+        from verify_qualification_gate import REVIEWED_RECIPE_FILES
+
+        blob = lambda name: name.encode()
+        files = {name: sha256(blob(name)).hexdigest() for name in REVIEWED_RECIPE_FILES}
+        authority = {"revision": "b" * 40, "reviewed_revision": "a" * 40, "files": files}
+        check = lambda record: validate_recipe_authority(
+            {"recipe_authority": record}, "a" * 40, "b" * 40, blob)
+        check(authority)
+        for change in (dict(revision="c" * 40), dict(reviewed_revision="d" * 40),
+                       dict(files={}), dict(files=files | {"unreviewed": "a" * 64})):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check(authority | change)

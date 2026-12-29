@@ -36,7 +36,12 @@ try {
         .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened") + "\n    m.checkLayerSeparation = " + phase.startsWith("layers-") + "\n    m.checkRefresh = " + (phase === "refresh"))),
   ].join("\n"));
   if (phase === "reopened") {
-    assert.match(bodies[0], /ShowConnectionSnapshot\(CreateObject\("roDeviceInfo"\)\)/);
+    if (bodies[0].includes("BuildSettingsDevicePresentation(")) {
+      assert.match(bodies[0], /device = CreateObject\("roDeviceInfo"\)/);
+      assert.match(bodies[0], /ShowConnectionSnapshot\(device\)/);
+    } else {
+      assert.match(bodies[0], /ShowConnectionSnapshot\(CreateObject\("roDeviceInfo"\)\)/);
+    }
     assert.match(bodies[1], /deviceInfo\.GetInternetStatus\(\)/);
     assert.doesNotMatch(bodies.slice(0, 2).join("\n"), /(?:Bridge|roUrlTransfer|roRegistrySection|GetIpAddress)/i);
   }

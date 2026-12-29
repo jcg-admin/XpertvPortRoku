@@ -128,10 +128,14 @@ run_directed() {
 }
 # Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
 run_directed run_scene_overlay_navigation green
+run_directed run_settings_device_presentation green
+run_directed run_settings_preference_lifecycle green
+run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
+run_directed run_vod_watchdog mature-recovery-green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
@@ -139,6 +143,17 @@ printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 printf '%s\n' 'Directed Roku Portal search observer retirement'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" retirement-green
+run_directed run_catalog_poster_shape episode-art-green
+"$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
+run_directed run_vod_season_ids artwork-green
+run_directed run_vod_season_ids season-order-green
+printf '%s\n' 'Directed Roku grouped recommendations'
+"$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
+run_directed run_subtitle_payload green
+run_directed run_subtitle_selection green
+run_directed run_subtitle_status allocation-green
+run_directed run_audio_menu_format green
 run_directed run_caption_roster green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green

@@ -1,0 +1,28 @@
+{
+  "base": "13f1514c",
+  "scope": "lab_0010_catalog_feedback",
+  "reference": {
+    "name": "Jixen-1.0.0.tar.gz",
+    "sha256": "c55d319149feff5540de466db28c1efc77bb7a56d20c6bfb914890aee7ab65e0",
+    "member": "service/provider.js",
+    "applicability": "Se confirmaron campos de arte de capítulo picture/pic y el sobre agrupado recommendList/assetList; no se copiaron servicios, destinos, credenciales ni solicitudes."
+  },
+  "environment": {"platform":"Linux", "node":"22.16.0", "brs":"0.45.0"},
+  "cohorts": [
+    {"runner":"run_catalog_poster_shape.mjs", "red":"episode-art-red", "pass_red":6, "fail_red":3, "green":"episode-art-green", "pass_green":9, "fail_green":0},
+    {"runner":"run_vod_season_ids.mjs", "red":"artwork-red", "pass_red":13, "fail_red":4, "green":"artwork-green", "pass_green":17, "fail_green":0},
+    {"runner":"run_vod_partial_page.mjs", "red":"recommend-red", "pass_red":53, "fail_red":5, "green":"recommend-green", "pass_green":58, "fail_green":0},
+    {"runner":"run_vod_season_ids.mjs", "red":"season-order-red", "pass_red":14, "fail_red":2, "green":"season-order-green", "pass_green":16, "fail_green":0}
+  ],
+  "cohorts_additive": false,
+  "acceptance": [
+    "Reconocer picture/pic sin inventar URLs a partir de valores compuestos.",
+    "Conservar arte propio de capítulo y recurrir a metadatos del dueño de temporada, título o catálogo cuando falta.",
+    "Normalizar sólo el sobre agrupado de Inicio en el callback de página vigente, manteniendo reintento, deduplicación y el contrato de filtros.",
+    "Ordenar numéricamente temporadas identificadas de modo estable, sin perder IDs ni episodios cargados; preservar desconocidas al final."
+  ],
+  "provider":"NOT_RUN",
+  "roku_physical":"NOT_RUN",
+  "windows_native":"NOT_RUN",
+  "package":"NOT_RUN"
+}

@@ -456,6 +456,7 @@ sub OnVodPageResp(event as Object)
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
+    if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
     validationError = VodPageValidationError(data, m.pendingVodPage)
     if validationError <> ""
         FinishVodPageFailure(validationError)
@@ -2345,16 +2346,16 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     if codec <> ""
         supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
         if supported = false
-            x = AddVodTag(root, codec + " · No admitido en este Roku", x, y, "0x45121CFF", "0xFF6B7DFF")
+            x = AddVodTag(root, codec + " · No admitido en este Roku", x, y, "0x45121CFF", "0xFF6B7DFF", 430)
         else
-            x = AddVodTag(root, codec + " · Códec indicado", x, y, "0x174D76EA", "0xA4DEFFFF")
+            x = AddVodTag(root, codec + " · Códec indicado", x, y, "0x174D76EA", "0xA4DEFFFF", 430)
         end if
     else if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
-        x = AddVodTag(root, "Verificando códec...", x, y, "0x101F38E8", "0x9CA3B8FF")
+        x = AddVodTag(root, "Verificando códec...", x, y, "0x101F38E8", "0x9CA3B8FF", 430)
     end if
-    x = AddVodTag(root, resolution, x, y)
-    x = AddVodTag(root, audio, x, y)
-    x = AddVodTag(root, duration, x, y)
+    x = AddVodTag(root, resolution, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
+    x = AddVodTag(root, audio, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
+    x = AddVodTag(root, duration, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
 end sub
 function EpisodeSeasonKey(ep as Object) as String
     return VodTextValue(ep, invalid, ["seasonNumber", "season", "seasonNum", "seasonNo", "seriesNo"])
@@ -2477,7 +2478,7 @@ sub OnVodDetailResp(event as Object)
                 list = ad.simpleProgramList
                 if Type(list) <> "roArray" then list = []
                 trace.episodes_received = list.Count()
-                episodes = AdmitVodEpisodes(list, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
+                episodes = AdmitVodEpisodes(list, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad)
                 trace.episodes_admitted = episodes.Count()
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
@@ -2488,6 +2489,7 @@ sub OnVodDetailResp(event as Object)
                         if season.seasonId <> invalid then trace.directory_admitted += 1
                     end for
                 end if
+                OrderVisibleVodSeasons(m.vodDetailSeasons)
             end if
         end if
     end if
@@ -2898,7 +2900,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
-                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
+                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
                     trace.admitted = episodes.Count()

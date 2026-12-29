@@ -9,13 +9,17 @@ sub RunSrt()
     end if
     tmp = "tmp:/srt_" + Str(Rnd(2147483647)).Trim() + ".srt"
     xfer = CreateObject("roUrlTransfer")
+    if xfer = invalid then
+        CompleteSubtitleTask("transport_error", [])
+        return
+    end if
     xfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     xfer.InitClientCertificates()
     xfer.SetUrl(url)
     ok = xfer.GetToFile(tmp)
     ba = CreateObject("roByteArray")
     loaded = false
-    if ok = 200 then loaded = ba.ReadFile(tmp)
+    if ok = 200 and ba <> invalid then loaded = ba.ReadFile(tmp)
     DeleteFile(tmp)
     if ok <> 200
         ' Sin una primera descarga válida no reinterpretar otra respuesta.
@@ -25,11 +29,13 @@ sub RunSrt()
         CompleteSubtitleTask(resultCode, [])
         return
     end if
-    if loaded
-        text = BytesToUtf8(ba)
-    else
-        text = xfer.GetToString()
+    if not loaded
+        ' Sólo se admite el cuerpo de la respuesta cuyo estado se verificó.
+        ' No realizar una segunda solicitud con posible estado distinto.
+        CompleteSubtitleTask("local_read_error", [])
+        return
     end if
+    text = BytesToUtf8(ba)
     if text = invalid or text = "" then
         CompleteSubtitleTask("no_cues", [])
         return
@@ -131,10 +137,26 @@ function ParseSrt(text as String) as Object
     normalizedText = text.Replace(Chr(13) + Chr(10), Chr(10)).Replace(Chr(13), Chr(10))
     ' La lectura directa como texto también puede entregar la marca inicial.
     leadingBomRx = CreateObject("roRegex", "^" + Chr(65279), "")
-    blocks = blockRx.Split(leadingBomRx.Replace(normalizedText, ""))
+    normalizedText = leadingBomRx.Replace(normalizedText, "")
+    blocks = blockRx.Split(normalizedText)
+    ' WebVTT permite reloj mm:ss.mmm con horas opcionales. Sólo se
+    ' habilita con una cabecera válida, nunca para una línea SRT ambigua.
+    vttHeaderRx = CreateObject("roRegex", "^WEBVTT(?:[ \t][^\r\n]*)?(?:\n|$)", "")
+    isWebVtt = vttHeaderRx.IsMatch(normalizedText)
+    if isWebVtt
+        tsRx = CreateObject("roRegex", "^[ \t]*(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})[ \t]+-->[ \t]+(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})(?:[ \t]|$)", "")
+        ' El mapa MPEGTS requiere el reloj de segmentos HLS y no se
+        ' interpreta como un archivo VOD autónomo.
+        header = blocks.Shift()
+        if Instr(1, header, Chr(10) + "X-TIMESTAMP-MAP=") > 0 then return cues
+    end if
+    vttMetadataRx = CreateObject("roRegex", "^(?:NOTE(?:[ \t\n]|$)|STYLE(?:\n|$)|REGION(?:\n|$))", "")
     needsSort = false
     for each block in blocks
-        cue = ParseBlock(block, lineRx, tsRx, tagRx)
+        cue = invalid
+        if not isWebVtt or not vttMetadataRx.IsMatch(block)
+            cue = ParseBlock(block, lineRx, tsRx, tagRx)
+        end if
         if cue <> invalid
             if cues.Count() > 0
                 if cue.s < cues[cues.Count() - 1].s then needsSort = true
@@ -198,5 +220,6 @@ function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as
     return { s: startS, e: endS, t: txt }
 end function
 function HmsToSec(h as String, mn as String, s as String, fractionDigits as String) as Float
+    if h = "" then h = "0"
     return Val(h) * 3600.0 + Val(mn) * 60.0 + Val(s) + Val("0." + fractionDigits)
 end function

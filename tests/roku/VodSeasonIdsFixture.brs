@@ -79,7 +79,7 @@ sub Main()
     HandleVodDetailKey("OK")
     current = m.detailTask
     if current <> invalid then OnVodDetailResp(Reply(current,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"chapter-two"},{contentId:"blocked-chapter",restricted:"1"}]}}))
-    check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two" and m.vodDetailSeasons[1].episodes[0].posterUrl = "series-art")
+    check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two" and m.vodDetailSeasons[1].episodes[0].posterUrl = "https://fixture.invalid/image")
     if current <> invalid
         HandleVodDetailKey("OK")
         StartVodDetailPlayback()
@@ -111,6 +111,8 @@ sub Main()
     if IncludeDuplicateSeasonDirectory() then CheckDuplicateSeasonDirectory()
     if IncludeEmptySeasonFocus() then CheckEmptySeasonFocus()
     if IncludeMalformedSeason() then CheckMalformedSeasonCanRetry()
+    if IncludeEpisodeArtworkFallback() then CheckEpisodeArtworkFallback()
+    if IncludeSeasonOrder() then CheckSeasonOrder()
     print "FAILURES=";m.failures
 end sub
 
@@ -212,4 +214,53 @@ sub CheckMalformedSeasonCanRetry()
     HandleVodDetailKey("OK")
     OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"blocked",isLock:true}]}}))
     check_value("A correctly restricted episode stays hidden and does not force retry", true, m.vodDetailSeasons[1].loaded and not m.vodDetailSeasons[1].failed and m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
+end sub
+
+sub CheckEpisodeArtworkFallback()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"art-title"}
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = []
+    m.vodDetailLoading = false
+    StartVodDetailRequest("art-title", "0")
+    OnVodDetailResp(Reply(m.detailTask, {assetData:{posterUrl:"title-art",simpleProgramList:[{contentId:"artless",seasonNumber:1},{contentId:"specific",seasonNumber:1,posterUrl:"chapter-art"},{contentId:"blocked",seasonNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"art-title",seasonNumber:1},{contentId:"art-season",seasonNumber:2},{contentId:"no-art-season",seasonNumber:3}]}}))
+    check_value("Missing chapter artwork inherits owned title detail artwork", "title-art", m.vodDetailSeasons[0].episodes[0].posterUrl)
+    check_value("Chapter own artwork and restrictions remain authoritative", true, m.vodDetailSeasons[0].episodes.Count() = 2 and m.vodDetailSeasons[0].episodes[1].posterUrl = "chapter-art")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"art-season",posterUrl:"season-art",simpleProgramList:[{contentId:"season-chapter"}]}}))
+    check_value("Remote season art precedes title fallback", "season-art", m.vodDetailSeasons[1].episodes[0].posterUrl)
+    HandleVodDetailKey("left")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"no-art-season",simpleProgramList:[{contentId:"another-chapter"}]}}))
+    check_value("Remote season without artwork inherits retained title detail", "title-art", m.vodDetailSeasons[2].episodes[0].posterUrl)
+end sub
+
+sub CheckSeasonOrder()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"season-ten"}
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = []
+    m.vodDetailLoading = false
+    StartVodDetailRequest("season-ten", "0")
+    OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"chapter-ten",seasonNumber:10}],sameSeasonSeriesList:[{contentId:"season-ten",seasonNumber:10},{contentId:"season-two",seasonNumber:2},{contentId:"season-unknown"},{contentId:"season-one",seasonNumber:1},{contentId:"season-three",seasonNumber:"03"},{contentId:"season-special",seasonNumber:"Especial"},{contentId:"season-restricted",seasonNumber:4,isLock:true}]}}))
+    ids = []
+    for each season in m.vodDetailSeasons
+        ids.Push(season.seasonId)
+    end for
+    check_value("Visible numeric seasons are ordered naturally with unknowns kept last", "season-one,season-two,season-three,season-ten,season-unknown,season-special", ids.Join(","))
+    found = false
+    for each season in m.vodDetailSeasons
+        if season.seasonId = "season-ten" then found = season.loaded = true and season.episodes[0].contentId = "chapter-ten"
+    end for
+    check_value("Reordering does not detach cached chapters or admit locked seasons", true, found and ids.Count() = 6)
+    HandleVodDetailKey("OK")
+    check_value("Opening the first visible season resolves its actual ID", true, m.detailTask <> invalid and m.requests.Peek() = "season-one")
 end sub

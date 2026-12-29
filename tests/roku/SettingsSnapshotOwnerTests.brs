@@ -11,7 +11,7 @@ sub Main()
     m.labels = [{},{},{},{}]
     m.bgs = [{},{},{},{}]
     m.status = {}
-    m.device = {GetInternetStatus:FixtureInternetStatus, GetLinkStatus:FixtureLinkStatus, online:true}
+    m.device = {GetInternetStatus:FixtureInternetStatus, GetLinkStatus:FixtureLinkStatus, GetDisplayMode:FixtureDisplayMode, online:true}
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     previous = m.diagnostic.text
     check_value("Opening Settings shows only Roku cached state", "Internet (estado guardado por Roku): con conexión.", previous)

@@ -42,19 +42,31 @@ function GetSubChoices() as Object
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
     end if
     if Type(m.vodSubs) = "roArray"
+        labelCounts = {}
         for i = 0 to m.vodSubs.Count() - 1
             s = m.vodSubs[i]
             if Type(s) = "roAssociativeArray"
                 url = CaptionFieldText(s.url)
                 if url <> ""
+                    label = LangName(CaptionFieldText(s.lang)) + " (SRT)"
+                    if not labelCounts.DoesExist(label) then labelCounts[label] = 0
+                    labelCounts[label]++
                     items.Push({
                         kind: "srt",
                         idx: i,
                         url: url,
-                        label: LangName(CaptionFieldText(s.lang)) + " (SRT)",
+                        label: label,
+                        pending: (m.subLangIdx = i and m.srtTask <> invalid),
                         active: (m.subLangIdx = i)
                     })
                 end if
+            end if
+        end for
+        ' Identifica pistas de un mismo idioma sin divulgar la URL.
+        for each item in items
+            if item.kind = "srt"
+                if labelCounts[item.label] > 1 then item.label += " · Pista " + (item.idx + 1).ToStr()
+                if item.pending then item.label += " · Cargando…"
             end if
         end for
     end if
@@ -121,7 +133,7 @@ sub ApplySubChoice(it as Object)
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         m.subLangIdx = it.idx
-        FlashAV("Subtítulos: " + SafeStr(it.label))
+        FlashAV("Cargando subtítulos: " + SafeStr(it.label))
         LoadSub(SafeStr(it.url))
     else if it.kind = "native" and CaptionFieldText(it.trackId) <> ""
         tracks = m.video.availableSubtitleTracks

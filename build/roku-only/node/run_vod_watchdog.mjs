@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green", "mature-recovery-red", "mature-recovery-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -33,11 +33,16 @@ const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), rout
 if (player.includes("RetireVodFallbackTimer()")) {
   parts.push(routine(read("components/VideoPlayer/vod/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
 }
+const mature = phase.startsWith("mature-recovery-");
+parts.push(`function CheckMatureRecovery() as Boolean
+return ${mature}
+end function`);
+parts.push(routine(player, "GetVodRetrySnapshot"), routine(player, "StreamFormatForUrl"));
 const retryDeadline = phase.startsWith("retry-deadline-");
 parts.push(`function CheckOwnedRetryDeadline() as Boolean\nreturn ${retryDeadline}\nend function`);
 const retryPos = phase.startsWith("retry-pos-");
 parts.push(`function CheckPendingRetryPosition() as Boolean\nreturn ${retryPos}\nend function`);
-if (retryPos || retryDeadline) parts.push(routine(player, "ApplyVodRetrySeek"), routine(player, "BindVodRetrySeek"));
+if (retryPos || retryDeadline || mature) parts.push(routine(player, "ApplyVodRetrySeek"), routine(player, "BindVodRetrySeek"));
 const resume = phase.startsWith("resume-");
 const title = phase.startsWith("resume-title-");
 parts.push(`function CheckPositionTitleOwner() as Boolean\nreturn ${title}\nend function`);
@@ -88,7 +93,7 @@ try {
   const host = join(dir, "host.brs");
   writeFileSync(host, 'sub Main()\nCreateObject("roSGNode", "WatchFixture")\nend sub\n');
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, host], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, host], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
@@ -113,6 +118,7 @@ try {
   if (playingRoute) expected.push(...Array(8).fill(phase === "playing-route-red" ? "FAIL" : "PASS"));
   if (missing) expected.push(...Array(4).fill(phase === "missing-position-red" ? "FAIL" : "PASS"));
   if (established) expected.push("PASS", phase === "established-resume-red" ? "FAIL" : "PASS");
+  if (mature) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS")));
   if (menuProjection) expected.push(phase === "menu-projection-red" ? "FAIL" : "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;

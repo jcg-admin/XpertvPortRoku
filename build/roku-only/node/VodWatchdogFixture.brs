@@ -137,6 +137,7 @@ sub Init()
     if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
     if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
     if CheckEstablishedResume() then CheckMissingPositionAfterPause()
+    if CheckMatureRecovery() then CheckMatureBufferingRecovery()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
@@ -527,4 +528,41 @@ sub CheckExpirationWhileRetryWaits()
             check_value("A stale retry ticket cannot expire the current playing renderer", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.routeOrders.Count() = 0 and m.video.content <> invalid)
         end if
     end for
+end sub
+
+sub CheckMatureBufferingRecovery()
+    m.top.vodContentId = "movie"
+    m.top.vodSeriesContentId = ""
+    m.vodUrls = ["https://synthetic.invalid/current.mp4", "https://synthetic.invalid/next.mp4"]
+    m.vodUrlIdx = 0
+    m.routeOrders = []
+    m.retiredBeforeRoute = false
+    timer = BeginSyntheticRebuffer()
+    m.vodRetryProgress = {contentId:"movie", seriesId:"", generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:29}
+    Fire(timer)
+    check_value("Mature buffering advances one explicit direct route", true, m.routeOrders.Count() = 1 and m.routeOrders[0] = 1)
+    check_value("Mature recovery retires old renderer before installing successor", true, m.retiredBeforeRoute)
+    check_value("Mature recovery queues confirmed owned position, not raw Video position", true, m.vodRetrySeek <> invalid and m.vodRetrySeek.position = 29 and m.vodRetrySeek.generation = m.vodGen and m.vodRetrySeek.attempt = invalid)
+    Fire(timer)
+    check_value("Late mature timer cannot spend another route", true, m.routeOrders.Count() <= 1)
+    ' Invalid owner must never recover.
+    m.vodGen = m.vodGen + 1
+    m.vodRetrySeek = invalid
+    m.routeOrders = []
+    timer = BeginSyntheticRebuffer()
+    m.vodRetryProgress = {contentId:"other", seriesId:"", generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:29}
+    Fire(timer)
+    check_value("Mature snapshot from another title cannot seed retry", true, m.routeOrders.Count() = 0 and m.vodPlaybackState = "PLAYBACK_FAILED")
+    m.routeOrders = []
+    timer = BeginSyntheticRebuffer()
+    m.vodRetryProgress = {contentId:"movie", seriesId:"", generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:29}
+    m.vodRebufferSeekTarget = 60
+    Fire(timer)
+    check_value("Pending manual seek is never replaced by automatic mature retry", true, m.routeOrders.Count() = 0 and m.vodPlaybackState = "PLAYBACK_FAILED")
+    m.routeOrders = []
+    timer = BeginSyntheticRebuffer()
+    m.vodRetryProgress = {contentId:"movie", seriesId:"", generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:29}
+    m.vodMatureRecoveryGeneration = m.vodGen
+    Fire(timer)
+    check_value("Mature retry remains bounded to one per selection", true, m.routeOrders.Count() = 0 and m.vodPlaybackState = "PLAYBACK_FAILED")
 end sub
