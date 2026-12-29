@@ -9,6 +9,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+BOOTSTRAP = "run_embedded_library_bootstrap.mjs"
 RUNNERS = (
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
@@ -45,6 +46,11 @@ set -eu
 case "$1" in
   --version) printf 'v22.16.0\\n' ;;
   build/roku/compile_sources.mjs) ;;
+  build/roku-only/node/run_embedded_library_bootstrap.mjs)
+    [ "$#" -eq 5 ] && [ "$2" = "$EXPECTED_BRS" ] && [ "$3" = green ] &&
+        [ "$4" = --revision ] && [ "$5" = "$(git rev-parse --verify HEAD)" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$3" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_*.mjs)
     [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
@@ -89,12 +95,21 @@ fi
         result = self.run_verification()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green"] +
                          [f"{name} {phase}" for name, phase in RUNNERS] + ["replay"])
+        self.assertIn("Directed Roku bootstrap checks passed", result.stdout)
         self.assertIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_directed_failure_stops_before_general_replay(self):
         result = self.run_verification(fail_runner=RUNNERS[-1][0])
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green"] +
                          [f"{name} {phase}" for name, phase in RUNNERS])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_bootstrap_failure_stops_before_flat_directed_and_replay(self):
+        result = self.run_verification(fail_runner=BOOTSTRAP)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(), [f"{BOOTSTRAP} green"])
+        self.assertNotIn("Directed Roku bootstrap checks passed", result.stdout)
