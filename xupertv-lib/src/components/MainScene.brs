@@ -254,6 +254,8 @@ sub OnRenewActive(event as Object)
     if source = invalid then return
     if not m.actTask.IsSameNode(source) then return
     m.actTask = invalid
+    source.UnobserveField("rawResp")
+    source.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     if Type(data) <> "roAssociativeArray" or not IsValidStr(data.userId) or data.userId.Trim() = ""
         RenewFailed("active sin userId")
