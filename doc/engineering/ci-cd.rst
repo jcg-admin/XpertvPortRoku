@@ -426,9 +426,17 @@ privada de los artefactos.
 Este resultado documenta una construcción privada del modelo embebido,
 no una cualificación nativa. Los contratos, recibos, hashes de custodia
 y archivos quedan en el expediente privado; no se incorporan al
-repositorio público. Instalación, ejecución física y publicación
-permanecen NOT_RUN; tampoco se habilita OTA ni se modifica el alcance
-de los productos oficiales.
+repositorio público. Al emitir este resultado, instalación, ejecución
+física y publicación estaban NOT_RUN. Posteriormente Dirección informó
+instalación, inicio y acceso al catálogo, las fichas y el reproductor
+en 3940MX, Roku OS 16.0.4 build 853: cualificación física PARTIAL,
+sin aceptación funcional. Los defectos SRT, VOD-002 y de presentación
+se conservan abiertos en :ref:`xpr-lab0010-physical-return`.
+No se habilita OTA ni se modifica el alcance de los productos oficiales.
+La instalación y publicación de cada sucesor siguen sujetas a autoridad
+independiente. LAB-0011 requiere su propio corte, admisión y expedientes;
+la matriz :ref:`xpr-lab0011-physical-matrix` no otorga admisión ni
+constituye ejecución.
 
 Endurecimiento de la admisión reutilizable
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
