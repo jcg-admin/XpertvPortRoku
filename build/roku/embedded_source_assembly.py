@@ -100,7 +100,7 @@ def project_library_sources(revision, entries):
     return dict(sorted(members.items()))
 
 
-def verify_projected_library(revision, plan):
+def _verified_projected_library(revision, plan):
     """Coteja un plan de fuentes con la biblioteca proyectada del Git exacto."""
     if (not isinstance(plan, dict) or plan.get("scope") != "roku_embedded_source_assembly_simulation"
             or plan.get("source_revision") != revision):
@@ -120,9 +120,42 @@ def verify_projected_library(revision, plan):
     version = roku_version_text(members["manifest"].decode("utf-8"))
     if plan.get("version") != version:
         raise ValueError("Projected library version differs")
-    return dict(scope="roku_projected_library_source_match", source_revision=revision,
-                version=version, library_members=len(observed), package_generated=False,
-                authorization="NOT_CONFERRED", runtime="NOT_RUN")
+    report = dict(scope="roku_projected_library_source_match", source_revision=revision,
+                  version=version, library_members=len(observed), package_generated=False,
+                  authorization="NOT_CONFERRED", runtime="NOT_RUN")
+    return report, members
+
+
+def verify_projected_library(revision, plan):
+    """Devuelve evidencia de correspondencia sin exponer los bytes proyectados."""
+    report, _ = _verified_projected_library(revision, plan)
+    return report
+
+
+def compile_projected_library(revision, plan, node, toolchain):
+    """Compila sólo la proyección verificada en un directorio temporal privado."""
+    if not node.is_absolute() or not node.is_file():
+        raise ValueError("Pass the absolute path to the pinned Node executable")
+    report, members = _verified_projected_library(revision, plan)
+    compiler = ROOT / "build/roku/compile_sources.mjs"
+    with TemporaryDirectory(prefix="xpr-verified-library-compile-") as directory:
+        source = Path(directory)
+        for name, data in members.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as output:
+                output.write(data)
+        process = subprocess.run(
+            [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), "--source", directory],
+            cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
+            env=source_node_environment(),
+        )
+    receipt = json.loads(process.stdout)
+    if (receipt.get("scope") != "bright_script_source_compile" or receipt.get("compile") != "PASS"
+            or receipt.get("physical") != "NOT_RUN"
+            or any(receipt.get(flag) is not False for flag in ("package_generated", "staging_written", "deploy"))):
+        raise ValueError("Projected library compile receipt exceeds source-only scope")
+    return {**report, "scope": "roku_projected_library_source_compile", "projected_compile": receipt}
 
 
 def simulate_assembly(revision, node, toolchain, *, bootstrap_identity=False):
