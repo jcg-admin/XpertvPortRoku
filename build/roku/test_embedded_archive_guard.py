@@ -8,7 +8,7 @@ from unittest.mock import patch
 from warnings import catch_warnings, simplefilter
 from zipfile import ZipFile
 
-from embedded_archive_guard import inspect_embedded_archives
+from embedded_archive_guard import inspect_embedded_archives, inspect_inner_library
 
 
 SLOT = "lib/xupertv-lib.zip"
@@ -73,6 +73,37 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
             expected_provider_files=self.provider_files if provider_files is None else provider_files,
             expected_app_inventory=app_inventory, expected_library_inventory=library_inventory,
         )
+
+    def inspect_inner(self, library, inventory=None, version=None):
+        return inspect_inner_library(
+            library, expected_version=version or self.version,
+            expected_provider_files=self.provider_files,
+            expected_library_inventory=(fixture_inventory(self.inner_entries)
+                                        if inventory is None else inventory),
+        )
+
+    def test_inner_archive_measures_bytes_without_outer_or_authority(self):
+        report = self.inspect_inner(self.library)
+        self.assertEqual(report["library_sha256"], self.expected)
+        self.assertEqual(report["library_bytes"], len(self.library))
+        self.assertEqual(report["members"], 3)
+        self.assertEqual(report["authorization"], "NOT_CONFERRED")
+        self.assertEqual(report["runtime"], "NOT_RUN")
+
+    def test_inner_archive_rejects_crc_and_projected_inventory_differences(self):
+        corrupt = self.library.replace(b"fixture shared lifecycle", b"fixture bruise lifecycle")
+        with self.assertRaisesRegex(ValueError, "Invalid embedded ZIP structure"):
+            self.inspect_inner(corrupt)
+        changed = fixture_zip(self.inner_entries[:-1] +
+                              [("components/MainScene.brs", b"fixture edited lifecycle")])
+        with self.assertRaisesRegex(ValueError, "inventory digest"):
+            self.inspect_inner(changed)
+
+    def test_inner_archive_rejects_version_and_size_limits(self):
+        with self.assertRaisesRegex(ValueError, "version differs"):
+            self.inspect_inner(self.library, version="2.0.56")
+        with patch("embedded_archive_guard.MAX_ARCHIVE_BYTES", 1), self.assertRaises(ValueError):
+            self.inspect_inner(self.library)
 
     def test_valid_structural_evidence_never_authorizes(self):
         result = self.inspect(self.outer_entries)
