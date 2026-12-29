@@ -92,16 +92,37 @@ def evidence_from_authority(result, phase, *, revision=SOURCE):
     return policy, evidence
 
 
+def validate_recipe_authority(result, reviewed_revision, authority_revision, git_blob):
+    """Coteja la procedencia del ejecutor antes de registrar la admisión."""
+    from verify_qualification_gate import REVIEWED_RECIPE_FILES
+
+    receipt = result.get("recipe_authority")
+    if (not isinstance(receipt, dict) or receipt.keys() != {"revision", "reviewed_revision", "files"}
+            or receipt["revision"] != authority_revision
+            or receipt["reviewed_revision"] != reviewed_revision):
+        raise ValueError("Qualification recipe authority identity differs")
+    expected = {name: digest(git_blob(name)) for name in REVIEWED_RECIPE_FILES}
+    if receipt["files"] != expected:
+        raise ValueError("Qualification recipe authority files differ from Git")
+
+
+
 def stage_authority(repo, env, custody, tools_revision, phase, baseline, contract, plan, recipe,
                     extra=(), *, revision=SOURCE):
     """Genera evidencia fresca, conserva sólo la política y reaplica el Gate."""
-    result = json.loads(execute_tool(
+    qualification_head = git(repo, env, "rev-parse", "HEAD").decode().strip()
+    raw_result = execute_tool(
         repo, env, "verify_qualification_gate", "generate-private-admission",
         "--revision", revision, "--phase", phase, "--tools-revision", tools_revision,
         "--baseline-package", baseline,
         "--contract", contract, "--source-plan", plan, "--recipe", recipe,
-        "--custody", custody, *extra))
+        "--custody", custody, *extra)
+    result = json.loads(raw_result)
     policy, evidence = evidence_from_authority(result, phase, revision=revision)
+    validate_recipe_authority(
+        result, tools_revision, qualification_head,
+        lambda name: git(repo, env, "cat-file", "blob", f"{qualification_head}:{name}"),
+    )
     evidence_file = save_json(custody / f"{phase}-evidence.json", evidence)
     committed = json.loads(git(repo, env, "cat-file", "blob", f"HEAD:{POLICY.as_posix()}"))
     if {k: v for k, v in policy.items() if k != "admission"} != {
@@ -112,6 +133,7 @@ def stage_authority(repo, env, custody, tools_revision, phase, baseline, contrac
         raise ValueError("Authority cannot admit installation or stable publication")
     if admitted.get("package_authorization_sha256") != digest(contract.read_bytes()):
         raise ValueError("Authority did not pin the exact phase contract")
+    save_bytes(custody / f"{phase}-admission-report.json", raw_result)
     (repo / POLICY).write_text(json.dumps(policy, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     git(repo, env, "add", "--", POLICY)
     if git(repo, env, "diff", "--cached", "--name-only").decode().splitlines() != [POLICY.as_posix()]:

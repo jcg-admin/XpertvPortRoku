@@ -84,6 +84,15 @@ def evaluate(policy, evidence, root, action, *, package_authorization_sha256=Non
 PRIVATE_ACTIONS = ("packaging", "supervised_lab")
 
 
+REVIEWED_RECIPE_FILES = (
+    "build/roku/verify_qualification_gate.py", "build/roku/lab0010_qualification.py",
+    "build/roku/lab0010_source_delta.py", "build/roku-only/qualification_gate.json",
+    "build/roku/embedded_phase_contract.py", "build/roku/embedded_inner_provenance.py",
+    "build/roku/laboratory_profiles.py", "build/roku/lab0011-profile.json",
+    "build/roku/lab0011_qualification.py",
+)
+
+
 def require_reviewed_tooling(git, reviewed_revision, phase):
     """Vincula la ejecución a la revisión confiable elegida fuera del informe."""
     if (not isinstance(reviewed_revision, str) or not OID.fullmatch(reviewed_revision)
@@ -136,15 +145,8 @@ def installed_private_producer(revision, reviewed_revision, phase):
     git("merge-base", "--is-ancestor", revision, reviewed_revision)
     if git("status", "--porcelain=v1", "--untracked-files=all"):
         raise ValueError("Expected a clean qualification authority checkout")
-    checked = (
-        "build/roku/verify_qualification_gate.py", "build/roku/lab0010_qualification.py",
-        "build/roku/lab0010_source_delta.py", "build/roku-only/qualification_gate.json",
-        "build/roku/embedded_phase_contract.py", "build/roku/embedded_inner_provenance.py",
-        "build/roku/laboratory_profiles.py", "build/roku/lab0011-profile.json",
-        "build/roku/lab0011_qualification.py",
-    )
     hashes = {}
-    for name in checked:
+    for name in REVIEWED_RECIPE_FILES:
         path = root / name
         if path.resolve(strict=True) != path or path.read_bytes() != git("cat-file", "blob", f"HEAD:{name}"):
             raise ValueError("Qualification recipe differs from committed bytes: " + name)
