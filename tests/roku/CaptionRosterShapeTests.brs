@@ -70,5 +70,30 @@ sub Main()
     check_value("Unambiguous native choice is sent to Video", "requested", m.video.subtitleTrack)
     check_value("Unconfirmed native choice is reported as requested", "Subtítulos solicitados: Español", m.captionMessage)
     check_value("Native caption selection leaves the playback position intact", 125.0, m.video.position)
+    m.nativeSubTrack = ""
+    m.video.globalCaptionMode = "On"
+    m.video.currentSubtitleTrack = "effective"
+    picks = GetSubChoices()
+    check_value("System selected native track is active without local request", true, picks[2].active)
+    check_value("System caption mode On does not report Off", false, picks[0].active)
+    m.nativeSubTrack = "requested"
+    m.video.globalCaptionMode = "Off"
+    picks = GetSubChoices()
+    check_value("System Off overrides a previous native selection", true, picks[0].active)
+    check_value("Remembered native track is not displayed as active when disabled", false, picks[2].active)
+    m.nativeSubTrack = ""
+    m.video.globalCaptionMode = "Instant replay"
+    picks = GetSubChoices()
+    check_value("Conditional caption mode keeps the system track selected", true, picks[2].active)
+    m.video.globalCaptionMode = "When mute"
+    picks = GetSubChoices()
+    check_value("Mute caption mode keeps the system track selected", true, picks[2].active)
+    m.vodSubs = [{url:"https://synthetic.invalid/captions.srt",lang:"es"}]
+    m.subLangIdx = 0
+    m.nativeSubTrack = "requested"
+    m.video.globalCaptionMode = "On"
+    picks = GetSubChoices()
+    check_value("External overlay keeps its own selection", true, picks[1].active)
+    check_value("External overlay does not also mark a native track", false, picks[3].active)
     print "FAILURES="; m.failures.ToStr()
 end sub

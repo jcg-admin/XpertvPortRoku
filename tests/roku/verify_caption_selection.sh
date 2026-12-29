@@ -13,6 +13,6 @@ printf 'title=Caption Selection Fixture\nmajor_version=1\n' >"$work/manifest"
     "$base/xupertv-lib/src/components/VideoPlayer/subtitles/CaptionTrackSelection.brs" \
     "$base/tests/roku/CaptionRosterShapeTests.brs" >"$work/results"
 cat "$work/results"
-test "$(grep -c '^PASS ' "$work/results")" -eq 15
+test "$(grep -c '^PASS ' "$work/results")" -eq 23
 ! grep -q '^FAIL ' "$work/results"
 grep -Eq '^FAILURES= *0$' "$work/results"
