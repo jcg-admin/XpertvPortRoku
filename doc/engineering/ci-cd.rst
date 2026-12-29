@@ -312,6 +312,129 @@ operativa única y no se retiran por parecer temporales. Las ramas
 permanentes tampoco se retiran; después de cada PR sólo se elimina
 la rama temporal una vez verificada su preservación e integración.
 
+Publicador permanente de workflows: diseño de alcance mínimo
+--------------------------------------------------------------
+
+La tarea P0 secure-workflow-publication pertenece al criterio existente
+de preflight/publicación y no sustituye el receptor ordinario. El
+diseño usa sólo GitHub y sus runners hospedados. El token ordinario
+de Actions permanece limitado: no se le agregan permisos de
+Workflows ni acceso a una clave. La App dedicada prevista se instala sólo
+en jcg-admin/XpertvPortRoku y no en upstream ni en todas las
+instalaciones/repositorios de una cuenta.
+
+Permisos mínimos y autoridad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Contents: lectura/escritura; Workflows: lectura/escritura para
+  actualizar referencias con cambios bajo .github/workflows/.
+  Metadata: lectura del repositorio. Pull requests: escritura sólo
+  si el publicador también crea o modifica el PR; si lo abre el
+  conector ya autorizado, el token de publicación no necesita ese
+  permiso. No otorgar Administration, Secrets, Actions write,
+  repositorios adicionales ni permisos de organización.
+* La cuenta propietaria crea e instala la App privada. En Settings,
+  limitar la instalación al fork. El ambiente de Actions de
+  publicación debe permitir sólo la rama confiable exacta, no
+  cualquier rama protegida, PR, fork o tag. Proteger dicha rama
+  contra escritura directa y exigir revisión de cambios al
+  publicador; impedir bypass de protecciones. Si Dirección exige
+  aprobación del ambiente, la ejecuta el revisor autorizado; no se
+  usa para sustituir la autorización de distribución o instalación.
+* Para una App personal, custodiar la clave privada exclusivamente
+  como secreto del ambiente protegido; ID de App/instalación son
+  configuración no secreta cuando aplique. No incrustar la clave,
+  token o PAT en Git, logs, artifact, bundle, argumentos de CI o
+  conversación. Generar la credencial de instalación en el job
+  confiable, sólo para el repositorio y permisos requeridos, con
+  caducidad de una hora; revocar al concluir o fallar. La App y su
+  clave se revocan/rotan ante exposición. Los permisos YAML de
+  GITHUB_TOKEN no limitan el token de la App: limitar su concesión
+  explícitamente.
+* La federación OIDC de GitHub Apps se documenta como opción en
+  vista previa para Apps privadas propiedad de una organización.
+  No se presupone aplicable a la cuenta personal del fork. Si futura
+  organización y política verificadas lo admiten, restringir emisor,
+  repositorio, workflow, rama y evento; no habilitar OIDC ni
+  migrar la cuenta sin decisión separada.
+
+Primera etapa: carril protegido
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La receta local propuesta para la primera etapa usa
+.github/workflows/dot-workflow-publication.yml y una rama dedicada
+ci/workflow-publication, evento push sólo en ese repositorio/ref.
+La variable XPR_WORKFLOW_PUBLISHER_SHA debe contener el commit
+confiable completo revisado externamente; el run debe coincidir
+con esa identidad antes de acceder al ambiente workflow-publication.
+El secreto XPR_DOT_GIT_CI se reserva al paso final de publicación.
+No se concede a verify ni al checkout recibido; stage vuelve a
+cotejar artefacto, merge determinista y gate G02. Una credencial
+restringida de transición, si Dirección la configura desde la
+interfaz segura, no equivale todavía a la emisión automática
+de tokens de una App. El paso hacia la App sustituye dicha
+credencial por el token de instalación de corta vida; no requiere
+un servicio adicional.
+
+La receta no puede publicarse a sí misma sin el permiso que
+precisamente falta. El propietario debe realizar una sola
+incorporación revisada del archivo de workflow confiable y
+configurar protección de esa rama y ambiente, con SHA verificado,
+antes de añadir el secreto. No debe introducir secretos en una
+rama de PR, en el receptor ordinario ni en un workflow no revisado.
+No se automatiza ni elude esta incorporación inicial. Estado
+actual del bootstrap, configuración de secreto, autorización
+efectiva, App broker y prueba hospedada: pendiente.
+
+Contrato del publicador y riesgos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El componente de verificación sin secretos coteja alcance público,
+SHA-256 del bundle, todo el historial, commit/árbol, raíz y padres,
+Git Gate y fsck, rutas autorizadas y referencia original. No ejecutar
+scripts, hooks, herramientas o workflows del contenido recibido
+con credenciales de escritura. El publicador consume sólo la
+identidad de entrega verificada bajo una política/receta confiable;
+admite destino de rama temporal específico y exige ancla remota
+exacta. Un cambio en el ancla, árbol, datos, permisos o manifiesto
+detiene el procesamiento. No acepta force push, squash/rebase que
+sustituya OID, ni escribe directamente ramas permanentes.
+
+Separar el job que valida del que obtiene token, y comprobar de
+nuevo los datos antes del único efecto remoto. Usar una referencia
+de controlador protegida revisada, no checkout de un PR ni
+script del payload. Evitar ejecución de artefactos recibidos
+incluso tras autenticación. Rechazar rutas divergentes, secret/ID
+ausente, token de otro repo o permisos adicionales, y registrar
+sólo identidades públicas/resultados depurados. Revocar el token
+al terminar y conservar retorno verificable del servidor. El
+contenido recibido inicia su CI pública posterior sin el secreto
+del publicador. La PR conserva controles y protección del destino;
+retirar rama temporal sólo tras verificar OID alcanzable.
+
+Definition of Done: contrato y pruebas locales (incluidos negativos),
+revisión independiente, bootstrap autorizado de la receta confiable,
+configuración efectiva de App/secreto/ambiente, prueba hospedada
+controlada con publicación verificada, PR/CI y registro de OID
+originales. Un PASS local no implica permisos efectivos,
+publicación o CI hospedada. Al planificar, los tres últimos
+controles siguen NOT_RUN; la ejecución no modifica configuración
+de GitHub ni expone secretos. Mantener alternativa de recuperación
+Git Bash anterior hasta verificar el nuevo mecanismo.
+
+Fuentes oficiales consultadas el 29 de diciembre de 2026:
+
+* Permisos de archivos y Workflows:
+  https://docs.github.com/en/rest/repos/contents
+* Token de instalación y alcance:
+  https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app
+* Protección de ambientes:
+  https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+* Federación OIDC y disponibilidad:
+  https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps
+* Ejecución de CI por eventos:
+  https://docs.github.com/en/actions/concepts/security/github_token
+
 Trabajo concurrente
 -------------------
 
