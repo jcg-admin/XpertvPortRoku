@@ -88,6 +88,7 @@ function v4a09() as Object
 end function
 function v4a10() as Boolean
     reg = v4a09()
+    if reg = invalid then return false
     if reg.Exists("pin_hash") and reg.Exists("pin_salt") then return true
     if reg.Exists("adult_pin")
         oldPin = reg.Read("adult_pin")
@@ -103,17 +104,37 @@ function v4a11(pin as String) as Boolean
     if salt = "" then return false
     hash = v4a08("jglcustoms|pin|v2|" + salt + "|" + pin)
     if hash = "" then return false
-    reg = v4a09()
-    reg.Write("pin_salt", salt)
-    reg.Write("pin_hash", hash)
-    reg.Write("pin_version", "2")
-    if not reg.Flush() then return false
-    if reg.Exists("adult_pin")
-        reg.Delete("adult_pin")
-        reg.Flush()
-    end if
-    return true
+    return PersistParentalPin(v4a09(), salt, hash)
 end function
+function PersistParentalPin(reg as Dynamic, salt as String, hash as String) as Boolean
+    if reg = invalid then return false
+    fields = ["pin_salt", "pin_hash", "pin_version", "adult_pin"]
+    previous = {}
+    for each key in fields
+        if reg.Exists(key) then previous[key] = reg.Read(key)
+    end for
+    saved = reg.Write("pin_salt", salt)
+    if saved then saved = reg.Write("pin_hash", hash)
+    if saved then saved = reg.Write("pin_version", "2")
+    if saved and reg.Exists("adult_pin") then saved = reg.Delete("adult_pin")
+    if saved then saved = reg.Flush()
+    if saved then return true
+    ' No confirmar una escritura parcial. Restaurar la configuración anterior.
+    RestoreParentalPinFields(reg, fields, previous)
+    return false
+end function
+sub RestoreParentalPinFields(reg as Object, fields as Object, previous as Object)
+    restored = true
+    for each key in fields
+        if previous.DoesExist(key)
+            if not reg.Write(key, previous[key]) then restored = false
+        else if reg.Exists(key)
+            if not reg.Delete(key) then restored = false
+        end if
+    end for
+    ' Nunca confirmar una restauración parcial en almacenamiento persistente.
+    if restored then reg.Flush()
+end sub
 function v4a12(pin as String) as Boolean
     if not v4a10() then return false
     reg = v4a09()

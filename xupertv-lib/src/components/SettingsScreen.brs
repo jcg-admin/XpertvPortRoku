@@ -125,14 +125,15 @@ end sub
 sub OnConfirmChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.confirmDlg = invalid or not dlg.isSameNode(m.confirmDlg) then return
-    if event.GetData() = 1
-        if m.confirmAction = "favorites"
-            ClearLocalFavorites()
-        else
-            ClearLocalHistory()
-        end if
-    end if
+    action = m.confirmAction
+    accepted = event.GetData() = 1
     CloseConfirm(dlg)
+    if m.top.visible <> true or not accepted then return
+    if action = "favorites"
+        ClearLocalFavorites()
+    else if action = "history"
+        ClearLocalHistory()
+    end if
 end sub
 sub OnConfirmClosed(event as Object)
     dlg = event.GetRoSGNode()
@@ -140,10 +141,11 @@ sub OnConfirmClosed(event as Object)
     CloseConfirm(dlg)
 end sub
 sub CloseConfirm(dlg as Object)
-    dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
     m.confirmDlg = invalid
     m.confirmAction = ""
-    m.top.SetFocus(true)
+    dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
+    dlg.close = true
+    if m.top.visible = true then m.top.SetFocus(true)
 end sub
 sub ClearLocalHistory()
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -194,7 +196,8 @@ end sub
 sub OnSettingsPinButton(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
-    if event.GetData() <> 0
+    if event.GetData() <> 0 or m.top.visible <> true
+        m.firstPin = ""
         CloseSettingsPin(dlg)
         return
     end if
@@ -236,6 +239,7 @@ sub OnSettingsPinButton(event as Object)
             m.status.color = "0x34D399FF" : m.status.text = "PIN +18 guardado correctamente."
             RefreshParentalOptions()
         else
+            m.firstPin = ""
             m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo guardar el PIN."
         end if
     end if
@@ -247,31 +251,55 @@ end sub
 sub OnSettingsPinClosed(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
+    m.firstPin = ""
     CloseSettingsPin(dlg)
 end sub
 sub CloseSettingsPin(dlg as Object)
-    if m.pinResetTimer <> invalid then m.pinResetTimer.control = "stop"
-    m.pinResetTimer = invalid : m.pinResetDlg = invalid
+    m.pinDlg = invalid
+    m.pinStage = ""
+    RetireSettingsPinReset()
     dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
-    dlg.close = true : m.pinDlg = invalid : m.top.SetFocus(true)
+    dlg.close = true
+    if m.top.visible = true then m.top.SetFocus(true)
+end sub
+sub RetireSettingsPinReset()
+    timer = m.pinResetTimer
+    m.pinResetTimer = invalid
+    m.pinResetDlg = invalid
+    m.pinResetMessage = ""
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
 end sub
 sub SettingsPinScheduleReset(dlg as Object, message as String)
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
-    if m.pinResetTimer <> invalid then m.pinResetTimer.control = "stop"
-    m.pinResetDlg = dlg : m.pinResetMessage = message
+    RetireSettingsPinReset()
     timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid
+        dlg.message = message
+        return
+    end if
     timer.duration = 0.05 : timer.repeat = false
-    timer.ObserveField("fire", "OnSettingsPinResetFire")
+    if not timer.ObserveField("fire", "OnSettingsPinResetFire")
+        timer.UnobserveField("fire")
+        dlg.message = message
+        return
+    end if
+    m.pinResetDlg = dlg : m.pinResetMessage = message
     m.pinResetTimer = timer
     timer.control = "start"
 end sub
 sub OnSettingsPinResetFire(event as Object)
     timer = event.GetRoSGNode()
-    if timer <> invalid then timer.UnobserveField("fire")
-    m.pinResetTimer = invalid
-    dlg = m.pinResetDlg : m.pinResetDlg = invalid
+    if timer = invalid or m.pinResetTimer = invalid then return
+    if not timer.IsSameNode(m.pinResetTimer) then return
+    dlg = m.pinResetDlg
+    message = m.pinResetMessage
+    RetireSettingsPinReset()
+    if m.top.visible <> true then return
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
-    dlg.message = m.pinResetMessage
+    dlg.message = message
     dlg.messageColor = "0xFF5A6EFF"
     dlg.pin = ""
     dlg.pinPadFocused = true
