@@ -386,6 +386,34 @@ No se automatiza ni elude esta incorporación inicial. Estado
 actual del bootstrap, configuración de secreto, autorización
 efectiva, App broker y prueba hospedada: pendiente.
 
+Verificación local de la primera etapa
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El candidato de fuentes sin workflow 2af228c638522ab86f2f61967c75d170392b0900
+preserva las pruebas y el controlador separado ec29fde4515ec81111ff86cdbc2376ac3b02e68a
+conserva el commit YAML 4d1929a5. Se verificaron los controles
+locales del publicador/definición (7/7), recuperación (9/9) y flujo
+de ramas (14/14). Las credenciales de prueba son simuladas.
+Dos clones limpios reprodujeron, con el carrier exacto y los OID
+originales, el mismo merge d9812d1e72a2b9d925e8bc50d70d603b42d48f95
+y árbol 8527bb918ed381a21296106c8197162035ec0148; G01, G02 y
+fsck estricto pasaron sin push. Una prueba local separada del
+merge d2270aaa356dddd30a7247c87d68c47bf987befb (mismo árbol)
+aprobó la campaña experimental, incluidas doce integraciones
+reales del ejecutor en host; no acredita el run hospedado ni
+otra población de pruebas. La ejecución completa del CLI
+sin secreto encontró un impedimento DNS del carrier público
+después de limpiar el entorno. No se concede ejecución hosted
+verify ni stage; ambas permanecen NOT_RUN.
+
+El controlador nuevo requiere el bootstrap descrito, protección
+efectiva y pin externo revisado. Si develop avanzó tras el PR de
+fuentes sin workflow, conciliar el corte exacto preservando el
+controlador original como ancestro, revisar el SHA resultante y
+sólo entonces configurarlo. No usar un OID ajeno ni ampliar
+permisos por esta prueba local. Falta además implementar y
+verificar la obtención y revocación automática del token App.
+
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -147,3 +147,16 @@ Linux con procfs obtuvo RED de cinco PASS y tres fallos esperados,
 GREEN 8/8 y cero handles retenidos. No equivale a ejecución Windows
 nativa, WinForms, producto PE ni reproducción en Roku.
 Bridge continúa independiente y opcional.
+
+Retiro de escaneo de disponibilidad
+----------------------------------
+
+La verificación completa de framing TS del segmento inicial se
+acota además por propietario y plazo de sesión. La lectura por
+bloques completos comprueba esos predicados antes de abrir, durante
+el escaneo y antes de publicar disponibilidad; conserva el
+rechazo de corrupción tardía y libera el archivo al retirarse
+el productor. En 7c9dd931e957793375941c467aa67fd68730d888, RED
+39 PASS/3 fallos previstos y GREEN 42/42 con archivos reales
+.NET 8/Linux. No acredita Windows nativo, PE ni Installer.
+Bridge permanece opcional y no satisface el criterio de autonomía.
