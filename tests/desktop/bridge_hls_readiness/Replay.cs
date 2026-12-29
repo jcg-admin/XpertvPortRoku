@@ -20,6 +20,34 @@ internal static partial class Replay
         Console.WriteLine((passed ? "PASS " : "FAIL ") + label);
     }
 
+    private static void CheckCondition(string label, bool valid)
+    {
+        if (!valid) failures++;
+        Console.WriteLine((valid ? "PASS " : "FAIL ") + label);
+    }
+
+    private static void CheckOwnedReadiness(string playlist, string path)
+    {
+        byte[] data = new byte[188 * 1024];
+        for (int offset = 0; offset < data.Length; offset += 188) data[offset] = 0x47;
+        File.WriteAllBytes(path, data);
+        MethodInfo method = typeof(BridgeHlsReadiness).GetMethod("IsReadable", BindingFlags.NonPublic | BindingFlags.Static);
+        Func<Func<bool>, bool> inspect = current => (bool)method.Invoke(null,
+            method.GetParameters().Length == 2 ? new object[] { playlist, path } :
+            new object[] { playlist, path, current });
+        int checks = 0;
+        CheckCondition("Retired readiness owner cannot read a complete segment", !inspect(() => { checks++; return false; }) && checks == 1);
+        checks = 0;
+        CheckCondition("Retirement during a large packet scan cannot publish readiness", !inspect(() => ++checks < 3) && checks == 3);
+        checks = 0;
+        CheckCondition("Current owner validates all packet blocks", inspect(() => { checks++; return true; }) && checks >= 6);
+        data[188 * 900] = 0;
+        File.WriteAllBytes(path, data);
+        CheckCondition("Corruption in a later packet block is still rejected", !inspect(() => true));
+        using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            CheckCondition("Retirement and framing checks release segment handles", true);
+    }
+
     private static void CheckPublication(string playlist)
     {
         string path = Path.GetTempFileName();
@@ -67,6 +95,7 @@ internal static partial class Replay
             File.WriteAllBytes(path, shortSegment);
             using (var partial = File.OpenWrite(path)) partial.SetLength(shortSegment.Length - 1);
             VerifySegment("Reject a short TS with a partial packet", playlist, path, false);
+            CheckOwnedReadiness(playlist, path);
             File.Delete(path);
             VerifySegment("Missing segment is not ready", playlist, path, false);
         }
