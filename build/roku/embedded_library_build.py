@@ -70,12 +70,15 @@ def read_document(path, maximum):
 
 def custody_path(output):
     """Impide reutilizar un destino o apuntar al árbol de trabajo."""
+    if os.name != "posix":
+        raise ValueError("Verified POSIX custody is required until native ACL checks are available")
     if (not output.is_absolute() or output.name != "xupertv-lib.zip"
-            or output.drive.startswith("\\\\") or ".." in output.parts
+            or ".." in output.parts
             or not output.parent.is_dir() or output.parent.resolve(strict=True) != output.parent
             or output.parent.is_relative_to(ROOT) or output.exists() or output.is_symlink()):
         raise ValueError("Require a new xupertv-lib.zip in direct private custody outside the checkout")
-    if output.parent.stat().st_mode & 0o077 and os.name == "posix":
+    directory = output.parent.stat()
+    if directory.st_uid != os.geteuid() or directory.st_mode & 0o077:
         raise ValueError("Use a private custody directory accessible only to its owner")
     return output
 
