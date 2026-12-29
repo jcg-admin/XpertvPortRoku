@@ -146,6 +146,8 @@ printf '%s\n' 'Directed Roku Portal search observer retirement'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" retirement-green
 run_directed run_catalog_poster_shape episode-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
+"$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-green
+"$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-malformed-green
 run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids season-order-green
 printf '%s\n' 'Directed Roku grouped recommendations'
@@ -156,6 +158,8 @@ run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
 run_directed run_audio_menu_format green
 run_directed run_caption_roster green
+run_directed run_codec_identity green
+run_directed run_avc_capability_evidence green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
