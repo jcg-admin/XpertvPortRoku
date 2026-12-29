@@ -13,7 +13,16 @@ APP_FILES = frozenset({
     "manifest", "NOTICE.txt", "source/Main.brs", "images/icon_focus_hd.png",
     "images/icon_side_hd.png", "images/splash_fhd.jpg", "images/splash_hd.jpg",
 })
+VIDEO_BRIDGE = "components/VideoPlayer/bridge"
+BRIDGE_TASK = VIDEO_BRIDGE + "/BridgeTask.brs"
+BRIDGE_XML = VIDEO_BRIDGE + "/BridgeTask.xml"
 COMPONENT_LOCATIONS = {
+    "source/VideoBridgeFactory.brs": VIDEO_BRIDGE + "/VideoBridgeFactory.brs",
+    "components/bridge/BridgeTask.brs": BRIDGE_TASK,
+    "components/bridge/BridgeTask.xml": BRIDGE_XML,
+    "components/Tasks/BridgeTask.brs": BRIDGE_TASK,
+    "components/Tasks/BridgeTask.xml": BRIDGE_XML,
+    "components/Tasks/PortalRequestTask.brs": "components/portal/PortalRequestTask.brs",
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",

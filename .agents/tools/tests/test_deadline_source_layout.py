@@ -10,6 +10,9 @@ import unittest
 
 from desktop_layout_fixtures import remove_staged, stage_bridge
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from roku.source_locator import BRIDGE_TASK, current_product
+
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = "xupertv-roku/installer/XuperTvBridge.cs"
 STANDALONE = "xupertv-desktop/bridge/XuperTvBridge.cs"
@@ -43,13 +46,20 @@ fi
         self.sdk.write_text(runner)
         self.sdk.chmod(0o755)
         for path in (".agents/tools/deadline.py", ".agents/tools/project_management_source_paths.py",
-                     ".agents/tools/desktop_source_layout.py", "xupertv-roku/components/bridge/BridgeTask.brs"):
+                     ".agents/tools/desktop_source_layout.py", ".agents/tools/roku/source_locator.py",
+                     "build/roku-only/semantic/runtime_source_moves.json",
+                     "build/roku-only/semantic/component_names.json",
+                     "build/roku-only/semantic/source_names.json"):
             self.copy(path, path)
+        source = current_product(ROOT, BRIDGE_TASK).relative_to(ROOT)
+        self.copy(source, "xupertv-roku/components/bridge/BridgeTask.brs")
+        self.bridge = source
 
     def copy(self, path, target):
         dest = self.lab / target
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, dest)
+        return dest
 
     def replay(self, label):
         trace = self.lab / label
@@ -62,10 +72,22 @@ fi
         old, old_trace = self.replay("legacy.cs")
         self.assertEqual(old.returncode, 0, old.stderr)
         remove_staged(staged)
+        shutil.rmtree(self.lab / "xupertv-roku")
+        (self.lab / "xupertv-app/src").mkdir(parents=True)
+        (self.lab / "xupertv-app/src/manifest").touch()
+        self.copy(self.bridge, f"xupertv-lib/src/{BRIDGE_TASK}")
         stage_bridge(self.lab, STANDALONE)
         new, new_trace = self.replay("standalone.cs")
         self.assertEqual(new.returncode, 0, new.stderr)
         self.assertEqual(old_trace.read_bytes(), new_trace.read_bytes())
+
+    def test_duplicate_roku_task_does_not_reach_the_compiler(self):
+        stage_bridge(self.lab, STANDALONE)
+        self.copy(self.bridge, f"xupertv-roku/{BRIDGE_TASK}")
+        duplicate, trace = self.replay("duplicate-roku.cs")
+        self.assertNotEqual(duplicate.returncode, 0)
+        self.assertIn("ambiguous product source", duplicate.stderr)
+        self.assertFalse(trace.exists())
 
     def test_duplicate_sources_do_not_reach_the_compiler(self):
         stage_bridge(self.lab, LEGACY)
