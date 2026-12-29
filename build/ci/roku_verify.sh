@@ -91,6 +91,14 @@ brs_cli=$tools/brs/node_modules/brs/bin/cli.js
 # El host se comprueba por objetos Git, no mediante el árbol plano transitorio.
 "$node" build/roku-only/node/run_embedded_library_bootstrap.mjs "$brs_cli" green --revision "$revision"
 printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
+# Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
+portal_source=$work/portal
+mkdir -p "$portal_source/components" "$portal_source/source"
+for member in components/MainScene.brs source/ChannelUtilities.brs; do
+    git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
+done
+"$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
+printf '%s\n' 'Directed Roku Portal activation checks passed (separate library cohort)'
 # Esta cohorte dirigida se informa aparte del replay general.
 run_directed() {
     printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
