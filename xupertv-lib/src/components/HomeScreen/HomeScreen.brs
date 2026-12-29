@@ -1016,6 +1016,8 @@ sub RenderHeader()
     m.titleAccent.visible = true
     m.sectionSub.visible = true
     m.sectionSub.translation = [0, 98]
+    m.sectionSub.width = 1200
+    m.sectionSub.height = 30
     m.catRow.translation = [40, 160]
     m.gridArea.translation = [40, 250]
     if nav.id = "home"
@@ -1029,11 +1031,14 @@ sub RenderHeader()
         if nav.id = "favs"
             m.eyebrow.visible = true
             m.eyebrow.text = "MIS CANALES FAVORITOS"
-            m.sectionSub.translation = [0, 40]
         else
             m.eyebrow.visible = false
-            m.sectionSub.translation = [0, 16]
         end if
+        ' Debajo del resumen y a la izquierda de la lista de canales.
+        m.sectionSub.translation = [0, 88]
+        m.sectionSub.width = 1044
+        m.sectionSub.height = 26
+        m.sectionSub.visible = m.gridState <> "loading" or m.uiNotice <> ""
         m.sectionTitle.visible = false
         m.titleAccent.visible = false
         m.catRow.translation = [20, 110]
@@ -1563,6 +1568,7 @@ sub RenderGrid()
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
+        if livePreviewLoading then m.activeLiveLoadingView = stateView
         stateView.CallFunc("PresentCatalogState", {
             state: m.gridState
             isLive: IsLiveSection(nav.id)
@@ -1595,6 +1601,9 @@ sub RenderGrid()
     end if
 end sub
 sub ClearGridArea()
+    loadingView = m.activeLiveLoadingView
+    m.activeLiveLoadingView = invalid
+    if loadingView <> invalid then loadingView.CallFunc("PresentCatalogState", {state:"clear"})
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = ""

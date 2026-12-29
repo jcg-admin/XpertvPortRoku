@@ -1,12 +1,41 @@
 sub PresentCatalogState(model as Object)
+    if m.liveLoadingIndicator <> invalid
+        m.liveLoadingIndicator.control = "stop"
+        m.liveLoadingIndicator = invalid
+    end if
     m.top.RemoveChildren(m.top.GetChildren(-1, 0))
     if model.state = "loading"
-        MakeCatalogLoadingState(model)
+        if model.isLive = true
+            MakeLiveCatalogLoadingState()
+        else
+            MakeCatalogLoadingState(model)
+        end if
     else if model.state = "empty"
         MakeCatalogEmptyState(model)
     else if model.state = "error"
         MakeCatalogErrorState(model)
     end if
+end sub
+
+sub MakeLiveCatalogLoadingState()
+    ' Vivo tiene su propio viewport, sin las tarjetas del catálogo en y=0.
+    panel = m.top.CreateChild("Group")
+    panel.translation = [40, 146]
+    background = panel.CreateChild("Rectangle")
+    background.width = 1044
+    background.height = 108
+    background.color = THEME_SURFACE()
+    m.liveLoadingIndicator = panel.CreateChild("LoadingIndicator")
+    m.liveLoadingIndicator.translation = [24, 24]
+    m.liveLoadingIndicator.control = "start"
+    label = panel.CreateChild("Label")
+    label.text = "Cargando canales…"
+    label.translation = [104, 26]
+    label.width = 880
+    label.height = 56
+    label.vertAlign = "center"
+    label.color = THEME_TEXT()
+    label.font = ThemeFont(19, true)
 end sub
 
 sub MakeCatalogLoadingState(model as Object)
