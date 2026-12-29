@@ -26,7 +26,7 @@ function Hardware_Mark(value as Dynamic) as String
     return "✕"
 end function
 function Hardware_CodecLabel(raw as Dynamic) as String
-    value = LCase(SafeStr(raw)).Replace("_", " ").Replace("-", " ")
+    value = LCase(SafeStr(raw).Trim()).Replace("_", " ").Replace("-", " ")
     if value = "" or value = "unknown" or value = "none" then return ""
     if Instr(1, value, ",") > 0
         family = ""
@@ -39,14 +39,35 @@ function Hardware_CodecLabel(raw as Dynamic) as String
         end for
         return family
     end if
-    if value.Trim().Replace(" ", "") = "mpeg4part10" then return "H.264/AVC"
-    if Instr(1, value, "hevc") > 0 or Instr(1, value, "h265") > 0 or Instr(1, value, "h.265") > 0 or Instr(1, value, "hvc1") > 0 or Instr(1, value, "hev1") > 0 then return "H.265/HEVC"
-    if Instr(1, value, "avc") > 0 or Instr(1, value, "h264") > 0 or Instr(1, value, "h.264") > 0 or Instr(1, value, "mpeg4 10") > 0 or Instr(1, value, "mpeg4 15") > 0 then return "H.264/AVC"
-    if Instr(1, value, "mpeg2") > 0 or Instr(1, value, "mpeg 2") > 0 then return "MPEG-2"
-    av1Entry = value.Trim()
-    if Instr(1, value, "av1") > 0 or av1Entry = "av01" or Left(av1Entry, 5) = "av01." then return "AV1"
-    if Instr(1, value, "vp9") > 0 then return "VP9"
-    if Instr(1, value, "mpeg4 2") > 0 or Instr(1, value, "mpeg 4 part 2") > 0 then return "MPEG-4 Part 2"
+    ' Los nombres de Video y las etiquetas del proveedor no equivalen
+    ' a una búsqueda de subcadenas: "not_hevc" no identifica una familia.
+    aliases = {
+        hevc: "H.265/HEVC", "hevc b": "H.265/HEVC", h265: "H.265/HEVC",
+        "h.265": "H.265/HEVC", "h.265/hevc": "H.265/HEVC", "h265/hevc": "H.265/HEVC",
+        hvc1: "H.265/HEVC", hev1: "H.265/HEVC",
+        avc: "H.264/AVC", h264: "H.264/AVC", "h.264": "H.264/AVC",
+        "h.264/avc": "H.264/AVC", "h264/avc": "H.264/AVC", avc1: "H.264/AVC", avc3: "H.264/AVC",
+        "mpeg4 avc": "H.264/AVC", "mpeg4 10": "H.264/AVC", "mpeg4 10b": "H.264/AVC", "mpeg4 15": "H.264/AVC",
+        "mpeg4part10": "H.264/AVC", "mpeg4 part 10": "H.264/AVC", "mpeg 4 part 10": "H.264/AVC",
+        mpeg2: "MPEG-2", "mpeg 2": "MPEG-2", "mpeg 2 part 2": "MPEG-2",
+        av1: "AV1", av01: "AV1", vp9: "VP9", vp09: "VP9",
+        "mpeg4 2": "MPEG-4 Part 2", "mpeg4 part 2": "MPEG-4 Part 2", "mpeg 4 part 2": "MPEG-4 Part 2"
+    }
+    if aliases.DoesExist(value) then return aliases[value]
+    entry = Left(value, 5)
+    if entry = "avc1." or entry = "avc3."
+        entryRx = CreateObject("roRegex", "^avc[13]\.[0-9a-f]{6}$", "")
+        if entryRx.IsMatch(value) then return "H.264/AVC"
+    else if entry = "hvc1." or entry = "hev1."
+        entryRx = CreateObject("roRegex", "^(?:hvc1|hev1)\.[abc]?[0-9]+\.[0-9a-f]+\.[lh][0-9]+(?:\.[0-9a-f]+)*$", "")
+        if entryRx.IsMatch(value) then return "H.265/HEVC"
+    else if entry = "av01."
+        entryRx = CreateObject("roRegex", "^av01\.[0-2]\.[0-9]{2}[mh]\.[0-9]{2}(?:\.[0-9]+)*$", "")
+        if entryRx.IsMatch(value) then return "AV1"
+    else if entry = "vp09."
+        entryRx = CreateObject("roRegex", "^vp09\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]{2})*$", "")
+        if entryRx.IsMatch(value) then return "VP9"
+    end if
     return ""
 end function
 function Hardware_CodecFromMetadata(data as Dynamic) as String
@@ -93,6 +114,21 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
             if model = "3900X" or model = "3900RW" then return false
             if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
         end for
+    end if
+    if codecLabel = "H.264/AVC"
+        ' La consulta genérica de familia no acredita una resolución UHD.
+        if height > 1080
+            if family = false then return false
+            return invalid
+        end if
+        profile = invalid
+        if height = 720 then profile = info.avc720
+        if height = 1080 then profile = info.avc1080
+        ' Las consultas HD son de perfil High. Una contradicción con la
+        ' familia sólo acredita incertidumbre, no la capacidad del flujo.
+        if profile = false and family = true then return invalid
+        if profile = true and family = false then return invalid
+        return family
     end if
     if codecLabel <> "H.265/HEVC" then return family
     if height = 1080
