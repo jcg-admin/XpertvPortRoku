@@ -22,6 +22,8 @@ if (app.includes("sub SuspendCatalogForSettings(")) {
     code.push(match[0]);
   }
 }
+const settingsOwner = app.match(/^function ResolveHomeSignalOwner\([^\n]*\)[\s\S]*?^end function/im);
+if (settingsOwner) code.push(settingsOwner[0]);
 const base = new URL("../../tests/roku/", import.meta.url);
 const work = mkdtempSync(join(tmpdir(), "xpr-search-focus-"));
 try {

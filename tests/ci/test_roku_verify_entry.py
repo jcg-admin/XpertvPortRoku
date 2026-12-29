@@ -26,7 +26,9 @@ RUNNERS = (
     ("run_episode_observer_owner.mjs", "green"),
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_caption_roster.mjs", "green"),
+    ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
+    ("run_search_result_owner.mjs", "retirement-green"),
 )
 
 

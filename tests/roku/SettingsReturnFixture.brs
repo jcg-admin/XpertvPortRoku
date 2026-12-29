@@ -27,7 +27,7 @@ sub RunReturnCheck(owner as Integer, section as String)
     m.items = ["synthetic-row"]
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.itemTask = {control:"RUN"}
-    m.searchTask = {control:"RUN"}
+    m.searchTask = {control:"RUN", UnobserveField:UnobserveSearchField}
     priorCatalog = m.itemTask
     priorSearch = m.searchTask
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
@@ -53,6 +53,8 @@ sub Main()
     print "FAILURES="; m.failures
 end sub
 
+sub UnobserveSearchField(field as String)
+end sub
 function ObserveSearchField(field as String, callback as String) as Boolean
     return true
 end function
@@ -65,7 +67,7 @@ end function
 function Api_OpTask(operation as String, arguments as Object) as Object
     if operation <> "search" then stop
     m.searchStarts.Push(arguments.value)
-    return {serial:m.searchStarts.Count(), ObserveField:ObserveSearchField, IsSameNode:SameSearchTask}
+    return {serial:m.searchStarts.Count(), ObserveField:ObserveSearchField, UnobserveField:UnobserveSearchField, IsSameNode:SameSearchTask}
 end function
 function Api_ParseOp(raw as String) as Dynamic
     m.parsedSearchResponses += 1
