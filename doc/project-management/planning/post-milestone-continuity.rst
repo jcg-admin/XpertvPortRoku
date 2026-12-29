@@ -260,3 +260,24 @@ individualizado. La campaña anterior permanece PARTIAL. Construir
 un laboratorio nuevo sólo tras demostrar incremento funcional,
 identidad de fuentes y herramientas y admisión del corte exacto;
 no repetir paquetes ni modificar artefactos históricos.
+
+Conciliación de ramas de recepción
+---------------------------------
+
+En la auditoría, trece referencias de bundles en once commits del
+transportador se cotejaron con los destinos: doce ya integradas
+en sus respectivas genealogías y el incremento de workflow
+6a335cbd todavía separado. El transportador y el controlador tienen
+historia operativa propia; no se fusionan a ciegas ni se retiran
+mientras conserven objetos únicos o sirvan para ingreso confiable.
+
+La ejecución hospedada 52637897799 concluyó con éxito sus dos
+etapas de verificación y retiro. Una nueva consulta remota confirmó
+la ausencia de las siete referencias redundantes tras preservar
+todos sus OID por ascendencia. En ese punto se anunciaron seis
+referencias: develop, test, main y la línea experimental sin
+cambios, más las dos referencias operativas de ingreso. No se
+eliminaron objetos únicos. Esta comprobación es una observación
+del punto de control, no garantía de una lista remota invariante:
+cada nuevo incremento vuelve a demostrar preservación antes de
+retirar su referencia temporal.

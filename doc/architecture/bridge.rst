@@ -134,3 +134,16 @@ nativo ni reproducción Roku.
 El resultado es posterior a la congelación del corte productivo
 a96de4d9 de LAB-0011; no forma parte de ese paquete ni altera
 su admisión. Bridge permanece opcional.
+
+Propiedad de lectura de playlists compartidas
+-------------------------------------------
+
+El incremento 12550b942d723ab09768192bd71fc8f3018b2e64 aplica la
+comprobación de dueño tanto al leer la playlist para disponibilidad
+como al entregarla por HLS. Una sesión retirada antes de abrir o
+durante la lectura abandona el recurso; la vigente conserva los
+bytes UTF-8 completos. El arnés de fragmentos productivos .NET 8
+Linux con procfs obtuvo RED de cinco PASS y tres fallos esperados,
+GREEN 8/8 y cero handles retenidos. No equivale a ejecución Windows
+nativa, WinForms, producto PE ni reproducción en Roku.
+Bridge continúa independiente y opcional.
