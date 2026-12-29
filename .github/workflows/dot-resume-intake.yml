@@ -1,0 +1,36 @@
+name: Receive reviewed XPR resumption
+on:
+  push:
+    branches: [intake/dot/resume-verified-source]
+permissions: {}
+concurrency:
+  group: xpr-resume-verified-source
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/resume-verified-source'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: sh build/ci/resume_intake.sh verify
+  stage:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/resume-verified-source'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: sh build/ci/resume_intake.sh stage
+        env:
+          XPR_INTAKE_TOKEN: ${{ github.token }}
