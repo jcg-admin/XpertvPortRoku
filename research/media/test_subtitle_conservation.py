@@ -80,3 +80,63 @@ class SubtitleConservationTest(unittest.TestCase):
         self.assertEqual(observe(probe, ts), {},
                          "Review TS capability if subtitle streams are now recognized")
         print("SUBTITLES: Matroska PASS; MPEG-TS copy not recognized as subtitles")
+
+
+def timestamp(milliseconds, separator):
+    seconds, fraction = divmod(milliseconds, 1000)
+    minutes, second = divmod(seconds, 60)
+    hours, minute = divmod(minutes, 60)
+    return f"{hours:02d}:{minute:02d}:{second:02d}{separator}{fraction:03d}"
+
+
+class SustainedSubtitleConservationTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                         "requires installed FFmpeg and FFprobe")
+    def test_cues_span_sustained_mkv(self):
+        for seconds in (300, 600):
+            with self.subTest(seconds=seconds), tempfile.TemporaryDirectory() as directory:
+                self.replay(Path(directory), seconds)
+
+    def replay(self, work, seconds):
+        ffmpeg, probe = shutil.which("ffmpeg"), shutil.which("ffprobe")
+        srt, vtt = work / "english.srt", work / "spanish.vtt"
+        expected = {}
+        for path, language, separator, offset in (
+            (srt, "eng", ",", 100), (vtt, "spa", ".", 300),
+        ):
+            parts = ["WEBVTT\n\n"] if language == "spa" else []
+            expected[language] = []
+            for index, second in enumerate(range(seconds), 1):
+                start = 1000 * second + offset
+                end = start + 500
+                index_line = f"{index}\n" if language == "eng" else ""
+                parts.append(f"{index_line}{timestamp(start, separator)} --> "
+                             f"{timestamp(end, separator)}\n{language} cue {index}\n\n")
+                expected[language].append((Fraction(start, 1000), Fraction(1, 2)))
+            path.write_text("".join(parts), encoding="utf-8")
+        source, output, selected = (work / name for name in
+                                    ("source.mkv", "output.mkv", "selected.mkv"))
+        invoke(ffmpeg, "-f", "lavfi", "-i", f"color=s=64x64:r=2:d={seconds}",
+               "-i", srt, "-i", vtt, "-map", "0:v", "-map", "1:s", "-map", "2:s",
+               "-c:v", "libx265", "-threads", "2",
+               "-x265-params", "pools=none:frame-threads=1:log-level=error",
+               "-c:s", "copy", "-metadata:s:s:0", "language=eng",
+               "-metadata:s:s:1", "language=spa", source)
+        original = observe(probe, source)
+        self.assertEqual(set(original), set(expected))
+        self.assertEqual({lang: codec for lang, (codec, _) in original.items()},
+                         {"eng": "subrip", "spa": "webvtt"})
+        for language, checks in expected.items():
+            cues = original[language][1]
+            self.assertEqual([cue[:2] for cue in cues], checks)
+            self.assertEqual(len({cue[2] for cue in cues}), seconds)
+        invoke(ffmpeg, "-i", source, "-map", "0", "-c:v", "libx264",
+               "-threads", "2", "-c:s", "copy", output)
+        self.assertEqual(observe(probe, output), original)
+        invoke(ffmpeg, "-i", output, "-map", "0:v", "-map", "0:s:m:language:spa",
+               "-c", "copy", selected)
+        self.assertEqual(observe(probe, selected), {"spa": original["spa"]})
+        size = sum(path.stat().st_size for path in work.iterdir())
+        self.assertLess(size, 1 << 28)
+        print(f"SUBTITLES: {seconds}s, {seconds} cue payloads per language, "
+              f"Spanish selection PASS, temp bytes={size}")
