@@ -57,4 +57,6 @@ fi
 "$tool" --norc -s sh "$root/build/ci/verify.sh" "$root/build/ci/lab.sh" \
     "$root/build/ci/lint.sh" "$root/build/ci/python_path.sh" \
     "$root/build/ci/branch_flow.sh" "$root/build/ci/verify_event.sh" \
-    "$root/build/ci/release.sh" "$root/build/ci/roku_verify.sh" "$root/build/roku/plan_package.sh"
+    "$root/build/ci/release.sh" "$root/build/ci/roku_verify.sh" "$root/build/roku/plan_package.sh" \
+    "$root/build/ci/media_experiment_ci.sh" "$root/build/ci/media_experiment_verify.sh" \
+    "$root/research/media/scenegraph/run_lifecycle.sh"
