@@ -7,6 +7,9 @@ sub Main()
         intent = BeginEngineJob(state, request.job_id)
     else if request.action = "cancel"
         intent = CancelEngineJob(state, request.job_id, request.generation)
+    else if request.action = "recover"
+        intent = RecoverEngineJob(state, request.job_id, request.generation)
+        if intent <> invalid then intent[1].action = "recover-start"
     else if request.action = "release"
         intent = ReleaseEngineJob(state, request.job_id, request.generation)
     else if request.action = "event"

@@ -40,7 +40,7 @@ class FileSession:
 class FixtureWorker:
     """Gestiona un solo proceso propio mediante PID retenido en Popen."""
 
-    def __init__(self, root, intent, *, paced):
+    def __init__(self, root, intent, *, paced, predecessor=None):
         self.request = parse_request(dict(version=1, output=OUTPUT, fixture_id="lavfi-local",
                                           job_id=intent["job_id"], audio_ids=["tone"],
                                           subtitle_ids=[]))
@@ -48,7 +48,14 @@ class FixtureWorker:
         self.generation = intent["generation"]
         if type(self.generation) is not int or self.generation < 1:
             raise ValueError("Invalid worker generation")
-        self.require_intent(intent, "start")
+        recovering = intent.get("action") == "recover-start"
+        self.require_intent(intent, "recover-start" if recovering else "start")
+        if recovering and (
+            predecessor is None or not predecessor.released or predecessor.job_id != self.job_id
+            or predecessor.generation + 1 != self.generation
+            or predecessor.output.parent != root
+        ):
+            raise ValueError("Recovery requires the released predecessor")
         self.output = root / f"attempt-{self.generation}.mp4"
         self.released = False
         self.settled = False
@@ -114,6 +121,7 @@ class FixtureWorker:
             raise ValueError("Worker is not releasable")
         self.stop()
         self.released = True
+        return self.event("released")
 
     def __enter__(self):
         return self

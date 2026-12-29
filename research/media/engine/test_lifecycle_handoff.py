@@ -82,4 +82,6 @@ class LifecycleHandoffTests(unittest.TestCase):
             release, restart = self.session.step("recover")["intent"]
             with self.assertRaisesRegex(ValueError, "released predecessor"):
                 FixtureWorker(self.session.root, restart, paced=False, predecessor=old)
+            with self.assertRaisesRegex(ValueError, "released predecessor"):
+                FixtureWorker(self.session.root, restart, paced=False)
             old.release(release)
