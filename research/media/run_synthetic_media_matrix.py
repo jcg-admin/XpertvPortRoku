@@ -1,0 +1,141 @@
+"""Mide conversiones sintéticas en Linux, sin fuentes externas ni dispositivos."""
+
+import argparse
+from fractions import Fraction
+import json
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+
+
+CASES = tuple(
+    (width, height, fps, pixel)
+    for width, height in ((854, 480), (1280, 720), (1920, 1080))
+    for fps in (30, 60) for pixel in ("yuv420p", "yuv420p10le")
+)
+
+
+def check_timeline(instants, rate, expected_frames):
+    """Compara cada PTS de salida con la cadencia CFR, tolerando 1 ms."""
+    points = [Fraction(stamp) for stamp in instants]
+    if len(points) != expected_frames or not points:
+        raise ValueError("Unexpected decoded frame count")
+    start = points[0]
+    if any(abs(pts - start - Fraction(index, rate)) > Fraction(1, 1000)
+           for index, pts in enumerate(points)):
+        raise ValueError("Unexpected decoded frame timeline")
+    return points[-1] - start
+
+
+def check_tracks(streams, video_codec):
+    """Exige pistas por tipo, formato e idioma reportados por el demuxer."""
+    observed = [(track["codec_type"], track["codec_name"],
+                 track.get("tags", {}).get("language", "")) for track in streams]
+    expected = [("video", video_codec, ""), ("audio", "aac", "eng"),
+                ("audio", "aac", "spa"), ("subtitle", "webvtt", "spa")]
+    if observed != expected:
+        raise ValueError("Unexpected video, audio or subtitle roster")
+
+
+def invoke(executable, *args):
+    return subprocess.run([executable, *map(str, args)], check=True, capture_output=True,
+                          stdin=subprocess.DEVNULL, timeout=240).stdout
+
+
+def conversion(ffmpeg, ffprobe, case, seconds, work):
+    width, height, fps, pixel = case
+    source, output = work / "source.mkv", work / "output.mkv"
+    cue = work / "caption.vtt"
+    duration = min(seconds, 2)
+    cue.write_text(f"WEBVTT\n\n00:00:00.100 --> 00:00:0{duration}.000\nPrueba de subtítulo\n",
+                   encoding="utf-8")
+    common = ("-nostdin", "-v", "error", "-xerror", "-y", "-filter_threads", "1")
+    invoke(ffmpeg, *common,
+           "-f", "lavfi", "-i", f"testsrc2=size={width}x{height}:rate={fps}:duration={seconds}",
+           "-f", "lavfi", "-i", f"sine=frequency=440:sample_rate=48000:duration={seconds}",
+           "-f", "lavfi", "-i", f"sine=frequency=660:sample_rate=48000:duration={seconds}",
+           "-i", cue, "-map", "0:v:0", "-map", "1:a:0", "-map", "2:a:0", "-map", "3:s:0",
+           "-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", pixel,
+           "-x265-params", "pools=2:frame-threads=2:log-level=error",
+           "-c:a", "aac", "-c:s", "copy", "-metadata:s:a:0", "language=eng",
+           "-metadata:s:a:1", "language=spa", "-metadata:s:s:0", "language=spa", source)
+    stream_info = ("-v", "error", "-show_streams", "-of", "json")
+    streams = json.loads(invoke(ffprobe, *stream_info, source))["streams"]
+    check_tracks(streams, "hevc")
+    advertised = "Main 10" if pixel.endswith("10le") else "Main"
+    if (streams[0]["width"], streams[0]["height"], streams[0]["profile"],
+            streams[0]["pix_fmt"]) != (width, height, advertised, pixel):
+        raise ValueError("Unexpected HEVC profile or geometry")
+    started = time.monotonic()
+    measured = subprocess.run([ffmpeg, "-nostdin", "-v", "info", "-nostats", "-xerror", "-y",
+           "-benchmark", "-threads", "2", "-i", str(source), "-map", "0",
+           "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
+           "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-c:a", "copy",
+           "-c:s", "copy", "-g", str(fps * 2), "-sc_threshold", "0", str(output)],
+           check=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
+    elapsed = time.monotonic() - started
+    check_tracks(json.loads(invoke(ffprobe, *stream_info, output))["streams"], "h264")
+    report = measured.stderr.decode("utf-8")
+    usage = re.search(r"utime=([0-9.]+)s stime=([0-9.]+)s", report)
+    rss = re.search(r"maxrss=(\d+)\s*(?:KiB|kB)", report)
+    if not usage or not rss:
+        raise ValueError("FFmpeg did not report conversion CPU and peak RSS")
+    for path in (source, output):
+        result = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
+                                   "-show_frames", "-show_entries",
+                                   "frame=best_effort_timestamp_time", "-of", "json", path))
+        check_timeline([frame["best_effort_timestamp_time"] for frame in result["frames"]],
+                       fps, fps * seconds)
+    invoke(ffmpeg, *common, "-threads", "2", "-i", output, "-map", "0:v", "-map",
+           "0:a", "-f", "null", "-")
+    segments = 0
+    if seconds >= 60:
+        invoke(ffmpeg, *common, "-i", output, "-map", "0:v:0", "-map", "0:a", "-c", "copy",
+               "-f", "segment", "-segment_time", 2, work / "segment-%03d.ts")
+        paths = sorted(work.glob("segment-*.ts"))
+        points = []
+        for path in paths:
+            observed = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
+                                         "-show_frames", "-show_entries",
+                                         "frame=best_effort_timestamp_time", "-of", "json", path))
+            frames = observed["frames"]
+            if not frames:
+                raise ValueError("Missing video frames in segment")
+            points.extend(frame["best_effort_timestamp_time"] for frame in frames)
+        if len(paths) != seconds // 2:
+            raise ValueError("Unexpected segment count")
+        check_timeline(points, fps, fps * seconds)
+        segments = len(paths)
+    return dict(width=width, height=height, fps=fps, profile=advertised,
+                frames=fps * seconds, media_seconds=seconds, wall_seconds=round(elapsed, 4),
+                speed_ratio=round(seconds / elapsed, 3),
+                conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
+                ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, av_decode="PASS",
+                decoded_video_pts="PASS", muxed_tracks="PASS")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--seconds", type=int, choices=(2, 60), required=True)
+    cli.add_argument("--case-index", type=int, choices=range(len(CASES)))
+    args = cli.parse_args()
+    ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
+    if platform.system() != "Linux" or not ffmpeg or not ffprobe:
+        cli.error("Expected Linux with FFmpeg and FFprobe available")
+    cases = CASES if args.case_index is None else (CASES[args.case_index],)
+    rows = []
+    for case in cases:
+        with tempfile.TemporaryDirectory(prefix="xpr-synthetic-media-") as directory:
+            rows.append(conversion(ffmpeg, ffprobe, case, args.seconds, Path(directory)))
+    print(json.dumps(dict(scope="generic_linux_software", architecture=platform.machine(),
+                          ffmpeg=invoke(ffmpeg, "-version").decode().splitlines()[0],
+                          subtitle_rendering="NOT_RUN", audio_sync="NOT_RUN",
+                          physical_playback="NOT_RUN", cases=rows), indent=2))
+
+
+if __name__ == "__main__":
+    main()
