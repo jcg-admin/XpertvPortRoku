@@ -1527,7 +1527,12 @@ function RenewTerminalVodRenderer() as Boolean
     return true
 end function
 
-sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
+sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
+    if fmt = ""
+        ' El contexto explícito del llamador prevalece; sólo una ruta MPD cambia el valor Live.
+        fmt = "hls"
+        if isLive and StreamFormatForUrl(url, "") = "dash" then fmt = "dash"
+    end if
     m.liveSourceObservedLoad = false
     RetireVodWatchdog()
     m.vodRetryProgress = invalid

@@ -25,6 +25,7 @@ assert.equal(renewal.split(factory).length, 2);
 const setup = readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8").split("sub Main()");
 assert.equal(setup.length, 2);
 const probeSource = read("components/VideoPlayer/vod/VodSourceProbe.brs");
+const liveDash = phase.startsWith("live-dash-");
 const denial = phase.startsWith("denial-");
 const cross = phase.startsWith("cross-");
 const deadline = phase.startsWith("deadline-");
@@ -41,6 +42,8 @@ const crossReady = cross && withVariantRecovery;
 const recovery = cross || withVariantRecovery ? read("components/VideoPlayer/vod/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckLiveDashRecovery() as Boolean\nreturn ${liveDash}\nend function`,
+  ...(liveDash ? [routine(read("components/VideoPlayer/hls/LiveManifestTransport.brs"), "RetireProxyForVod")] : []),
   `function CheckProbeDenial() as Boolean\nreturn ${denial}\nend function`,
   ...(probeSource.includes("sub FailVodProbeAccess(") ? [routine(probeSource, "FailVodProbeAccess")] : []),
   `function CheckFallbackFormatOwner() as Boolean\nreturn ${phase.startsWith("fallback-format-")}\nend function`,
@@ -109,6 +112,7 @@ try {
   if (phase.startsWith("probe-format-")) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS");
   if (phase.startsWith("fallback-format-")) expected.push("PASS", phase.endsWith("-red") ? "FAIL" : "PASS");
   if (denial) expected.push(...Array(4).fill(phase === "denial-red" ? "FAIL" : "PASS"));
+  if (liveDash) expected.push(phase === "live-dash-red" ? "FAIL" : "PASS", "PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

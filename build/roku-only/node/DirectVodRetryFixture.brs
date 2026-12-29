@@ -36,6 +36,7 @@ sub Main()
     check_value("An explicit HTTPS TS route goes to Video directly without an inherited map", true, m.video.content.streamformat = "ts" and m.video.content.url = m.vodUrls[1] and m.vodDirectHeaders = invalid and m.tsProxyTask = invalid and m.playingBridge <> true and m.video.control = "play")
     CheckAlternateNativeRoute("https://fixture.invalid/movie.ts", "ts")
     CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
+    if CheckLiveDashRecovery() then CheckExplicitLiveDashAlternate()
     if CheckProbeDenial() then CheckOwnedProbeDenials()
     if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
     if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
@@ -440,4 +441,21 @@ sub CheckOwnedProbeDenials()
         terminal = m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1
         check_value("Owned denial closes without another stream: " + caseName, true, fixedDetail and clean and terminal)
     end for
+end sub
+
+
+sub CheckExplicitLiveDashAlternate()
+    SetupRenderer("error")
+    m.osdMode = "live"
+    m.liveGen = 9
+    m.playStartedAt = 0
+    m.acceptLiveVideoEvents = true
+    nextUrl = "https://fixture.invalid/backup.MPD?part=.m3u8"
+    m.liveBackupUrls = [nextUrl]
+    m.liveBackupHeaders = [{testContext:"alternate"}]
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("An explicit MPD alternate stays DASH in Video", "dash", m.video.content.streamformat)
+    check_value("The selected alternate preserves its exact route and consumes one attempt", true, m.video.content.url = nextUrl and m.liveBackupUrls.Count() = 0 and m.playWrites = 1)
+    PlayUrl(nextUrl, invalid, true, "hls")
+    check_value("An explicit format from its owner does not get overridden", "hls", m.video.content.streamformat)
 end sub
