@@ -1123,7 +1123,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-lib/src/source/SceneOverlayNavigation.brs en el corte vigente.",
       "done": "La navegación conserva foco y selección vigentes sin arrancar otra fuente ni volver a solicitar credenciales.",
       "test": "Secuencia Home→detalle→Video→Atrás y Home→Ajustes→Home; retirar diálogos y eventos tardíos.",
-      "residual": "Falta recorrido completo de foco real al volver de Ajustes o del nodo Video. El recorrido nativo y el foco siguen pendientes. No acredita foco al volver de Ajustes en dispositivo. POST 420e92af5635dcf07695ea2bf56babdddd3d7a13: overlay propietario vigente; RED 10 PASS/11 fallos previstos, GREEN 21/21; controles separados de regreso Ajustes 32, aislamiento 3, foco 3. La regresión 362 y compilación app/lib y plana pasaron; no se acredita Roku físico. PRE LAB-0011 desde 13f1514c: Ajustes parcial; no se probaron persistencia, restauración ni aplicación efectiva. Reserva: Ciclo de vida de preferencias y foco. PR18 ya protege callbacks tardíos de overlays. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable. POST 64bf1432a09940e6ab6dea230c5034ec098f6182 y f331f2c3: separar salida de video, interfaz Roku, capacidad máxima documentada de familia (no SKU regional) y consultas HEVC 4K Main/Main10 con desconocido explícito. RED conducta 11 fallos y geometría 3 fallos, GREEN 11/11 y 3/3; controles vecinos de conexión/codec/storage/audio/foco separados. No confirma resolución física ni decode.",
+      "residual": "Falta recorrido completo de foco real al volver de Ajustes o del nodo Video. El recorrido nativo y el foco siguen pendientes. No acredita foco al volver de Ajustes en dispositivo. POST 420e92af5635dcf07695ea2bf56babdddd3d7a13: overlay propietario vigente; RED 10 PASS/11 fallos previstos, GREEN 21/21; controles separados de regreso Ajustes 32, aislamiento 3, foco 3. La regresión 362 y compilación app/lib y plana pasaron; no se acredita Roku físico. PRE LAB-0011 desde 13f1514c: Ajustes parcial; no se probaron persistencia, restauración ni aplicación efectiva. Reserva: Ciclo de vida de preferencias y foco. PR18 ya protege callbacks tardíos de overlays. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable. POST 64bf1432a09940e6ab6dea230c5034ec098f6182 y f331f2c3: separar salida de video, interfaz Roku, capacidad máxima documentada de familia (no SKU regional) y consultas HEVC 4K Main/Main10 con desconocido explícito. RED conducta 11 fallos y geometría 3 fallos, GREEN 11/11 y 3/3; controles vecinos de conexión/codec/storage/audio/foco separados. No confirma resolución física ni decode. POST 917ee25d43e0396f491b01ab9c18cc38404615c8: Settings/PIN y confirmaciones pertenecen a la vista vigente; RED 7 PASS/11 fallos esperados, GREEN 18/18. Persistencia de registro: RED 4 PASS/9 fallos esperados, GREEN 13/13 (escritura/borrado/flush, rollback del estado previo, restauración incompleta no confirma cambio). Ambos arneses se incorporan a CI. Son dobles; persistencia y operación destructiva física NOT_RUN.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
@@ -1134,7 +1134,8 @@
         "build/roku-only/node/video_layout_module.after.log",
         "tests/roku/SettingsReturnFixture.brs",
         "doc/quality/recovery-verification.rst",
-        "xupertv-lib/src/components/SettingsScreen.brs"
+        "xupertv-lib/src/components/SettingsScreen.brs",
+        "xupertv-lib/src/source/ProtocolAndParentalControls.brs"
       ],
       "context": "xupertv-lib/src/source/SceneOverlayNavigation.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Roku App / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Ciclo de vida de preferencias y foco. PR18 ya protege callbacks tardíos de overlays. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1147,22 +1148,24 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "architecture",
       "priority": "P0",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en doc/architecture/current-flows-persistence-and-operations.rst en el corte vigente.",
       "done": "Diferenciar configuración propia, historial/favoritos y caché recreable, sin cambiar esquema ni semántica legacy.",
       "test": "BrightScript con almacenamiento doble: claves existentes, escritura fallida, datos incompletos y recuperación.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE LAB-0011 desde 13f1514c: Ajustes incumpleto; estado efectivo de preferencias sin evidencia. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE LAB-0011 desde 13f1514c: Ajustes incumpleto; estado efectivo de preferencias sin evidencia. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable. POST 917ee25d43e0396f491b01ab9c18cc38404615c8: Settings/PIN y confirmaciones pertenecen a la vista vigente; RED 7 PASS/11 fallos esperados, GREEN 18/18. Persistencia de registro: RED 4 PASS/9 fallos esperados, GREEN 13/13 (escritura/borrado/flush, rollback del estado previo, restauración incompleta no confirma cambio). Ambos arneses se incorporan a CI. Son dobles; persistencia y operación destructiva física NOT_RUN.",
       "acceptance": "not_granted",
       "evidence": [
-        "doc/quality/recovery-verification.rst"
+        "doc/quality/recovery-verification.rst",
+        "xupertv-lib/src/components/SettingsScreen.brs",
+        "xupertv-lib/src/source/ProtocolAndParentalControls.brs"
       ],
       "context": "doc/architecture/current-flows-persistence-and-operations.rst",
-      "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 queued. Responsable: XPR-COORD-01; ejecutor operativo: Roku App / Architecture Engineering; revisión: Quality Engineering independiente. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
+      "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress (avance local parcial). Responsable: XPR-COORD-01; ejecutor operativo: Roku App / Architecture Engineering; revisión: Quality Engineering independiente. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
     },
     {
       "key": "parental-policy-boundary",
@@ -1172,22 +1175,24 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "architecture",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-lib/src/source/ProtocolAndParentalControls.brs en el corte vigente.",
       "done": "La política no realiza IO; preservar claves, comportamiento y datos externos sin variar la activación.",
       "test": "Caracterizar accesos permitidos/bloqueados y cancelaciones sin revelar PIN o datos de proveedor.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE LAB-0011 desde 13f1514c: Control parental y privacidad sin resultados físicos individualizados. Reserva: Diferenciar política, persistencia, confirmación y UI, sin probar operaciones destructivas sin permiso. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE LAB-0011 desde 13f1514c: Control parental y privacidad sin resultados físicos individualizados. Reserva: Diferenciar política, persistencia, confirmación y UI, sin probar operaciones destructivas sin permiso. Calidad independiente; criterios Done y pruebas existentes más matriz LAB-0011. Aceptación no otorgada; no repetir resultados transferidos. LAB-0010 inmutable. POST 917ee25d43e0396f491b01ab9c18cc38404615c8: Settings/PIN y confirmaciones pertenecen a la vista vigente; RED 7 PASS/11 fallos esperados, GREEN 18/18. Persistencia de registro: RED 4 PASS/9 fallos esperados, GREEN 13/13 (escritura/borrado/flush, rollback del estado previo, restauración incompleta no confirma cambio). Ambos arneses se incorporan a CI. Son dobles; persistencia y operación destructiva física NOT_RUN.",
       "acceptance": "not_granted",
       "evidence": [
-        "doc/quality/recovery-verification.rst"
+        "doc/quality/recovery-verification.rst",
+        "xupertv-lib/src/components/SettingsScreen.brs",
+        "xupertv-lib/src/source/ProtocolAndParentalControls.brs"
       ],
       "context": "xupertv-lib/src/source/ProtocolAndParentalControls.brs",
-      "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 queued. Responsable: XPR-COORD-01; ejecutor operativo: Architecture / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Diferenciar política, persistencia, confirmación y UI, sin probar operaciones destructivas sin permiso. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
+      "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress (avance local parcial). Responsable: XPR-COORD-01; ejecutor operativo: Architecture / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Diferenciar política, persistencia, confirmación y UI, sin probar operaciones destructivas sin permiso. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
     },
     {
       "key": "semantic-naming-crosswalk",

@@ -178,3 +178,20 @@ El expediente de LAB-0010 no se modifica. La matriz del sucesor
 planificar y no sustituye la admisión privada. Se preservan C06,
 BLD07, Quality Gate y autorización separada de instalación y
 publicación estable.
+
+Resultados dirigidos de la tanda
+--------------------------------
+
+La conciliación POST conserva el conjunto de 39 actividades:
+31 en avance parcial, cinco en cola, una pendiente de cualificación y
+dos archivadas. Las tareas de almacenamiento y control parental pasan
+de cola a avance parcial al verificarse propiedad y persistencia con
+dobles de registro; no se acreditan cambios efectivos de la página
+completa de Ajustes. El criterio de subtítulos conserva separados
+payload, selección, descarga/lectura y visibilidad física. La
+corrección de Recomendados usa respuestas sintéticas y no demuestra
+que el servicio autorizado haya vuelto a responder. Los casos de
+VOD-002 siguen abiertos hasta observar la etapa exacta del fallo;
+no se atribuye a códec ni a plazo por esta entrega. Las identidades
+y los oráculos RED/GREEN quedan en las filas existentes y las
+compuertas permanecen vigentes.
