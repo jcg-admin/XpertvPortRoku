@@ -238,3 +238,45 @@ El adjunto del arnés externo no pudo materializarse (HTTP 401 en el
 intento previo). El control independiente de Linux quedó en
 ``1c9f1daa``. Recuperar ese adjunto no resolvería el bloqueo principal:
 no hay una vía soportada de ejecución ARM verificada en el dispositivo.
+
+
+Contrato experimental de motor portable
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El spike separa la compilación, emulación, arquitectura portable,
+medición con archivos y acceso soportado al equipo. La indisponibilidad
+del último no bloquea los controles anteriores.
+
+En ``research/media/engine_contract.py`` un cliente sólo identifica
+un fixture autorizado mediante una clave lógica, solicita el perfil
+experimental AVC/AAC/MP4 y enumera identidades de audio y subtítulos.
+No envía URL, acceso al sistema de archivos, encabezados, argumentos de
+ejecución ni instrucciones. Un resultado sólo se considera candidato
+si pertenece al mismo trabajo, está listo, conserva las pistas
+solicitadas y trae una huella más un conteo de cuadros observado. El
+validador no autentica ese resultado ni verifica sus bytes: el emisor se
+deberá cotejar con un observador independiente antes de construir una
+integración. ``stream_observation.py`` compara identidades, formatos,
+idiomas y límites temporales sin depender del orden de las pistas.
+Estos controles no comprueban audio audible, subtítulos visibles,
+sincronía cuadro a cuadro ni una transcodificación real. El perfil
+solicitado expresa un contrato; no implica un motor implementado.
+
+El proceso de datos quedaría separado del cliente: un ejecutor dado
+de alta de forma autorizada resuelve fixtures y produce medios; un
+observador mide los bytes; un adaptador de UI recibe sólo el resultado
+admitido, sin poder lanzar el proceso. Todavía no existe transporte,
+ejecutor de trabajos ni adaptador SceneGraph en este prototipo. En
+particular no se incorporó una dependencia de servicio al Modelo B
+ni se presume acceso a un motor en el Roku.
+
+El control freestanding de ``arm_linux_smoke.sh`` compila C para
+``arm-linux-gnueabihf`` y ``aarch64-linux-gnu``, verifica el campo
+Machine de cada ELF y lo ejecuta con QEMU de espacio de usuario.
+Se corrió con herramientas Debian extraídas en un directorio temporal,
+verificadas contra el índice firmado, sin instalación. Sus dos pasos
+PASS demuestran compilación y emulación de **ese control de C**, no
+compilación de FFmpeg, compatibilidad de libc con Roku OS, aceleración
+ni ejecución física. La observación de controladores de un Linux
+genérico tampoco acredita los de Roku. El método de viabilidad del
+dispositivo mantiene su bloqueo propio, independiente de esta rama.
