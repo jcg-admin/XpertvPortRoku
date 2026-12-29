@@ -113,10 +113,33 @@ de empaquetado, instalación y publicación de productos.
      - Promoción fast-forward al SHA de develop que aprobó CI alojada.
    * - ``main``
      - Código estable aprobado. La promoción queda reservada.
-   * - ``xpr-dot-delivery`` y ``xpr-integration-03651b0d``
-     - Referencias históricas de recepción, sin modificaciones posteriores.
-   * - ``xpr-coord-operational-milestone``
-     - Referencia operativa previa; no se sobrescribe para iniciar develop.
+   * - ``feature/experimental-media-engine``
+     - Investigación aislada; no se integra automáticamente a develop.
+   * - Referencias históricas de recepción
+     - Se preservan por OID en el respaldo de consolidación de ramas;
+       no se mantienen como líneas activas de desarrollo.
+
+Desarrollo basado en una línea de integración
+----------------------------------------------
+
+Develop es la línea de integración continua. Los agentes trabajan en
+worktrees locales y publican cambios funcionales cohesionados en ramas
+temporales de vida corta; no se crea una rama remota por agente ni por
+entrega. PM limita el trabajo en curso y coordina los cambios que
+comparten archivos. Las ramas de trabajo se eliminan al fusionar su PR.
+
+El PR ordinario exige el check verify de GitHub Actions en el corte
+vigente y una base actualizada. Auto-merge conserva el merge commit
+y los OID originales. La publicación ordinaria abre o reutiliza un PR
+mediante el conector autenticado o la entrada POSIX branch_flow.sh pr,
+y habilita auto-merge en ese PR. No se abre un PR por cada commit.
+El procedimiento exige revisión técnica adicional para cambios
+de autorización, seguridad y publicación estable; no se exige una
+adjudicación humana repetitiva de cada incremento ordinario.
+
+Test conserva la promoción verificada y main la publicación estable.
+Canary identifica un pre-release, no una rama permanente. Se conserva
+la evidencia de cualificación física por separado de CI.
 
 No hay una rama de producción adicional: main identifica el código
 estable, los tags identifican versiones y test identifica el corte
@@ -219,8 +242,7 @@ PM y DevOps registran los tiempos de cola, ejecución y perfiles;
 Quality verifica con cambios controlados que un delta documentado
 no puede ocultar un cambio productivo. Los cambios de CI, permisos
 y reglas de integración requieren una revisión técnica específica.
-Antes de habilitar auto-merge, configurar las reglas de develop
-para exigir PR y CI. No se considera integrado un commit por un
+Las reglas de develop exigen PR y CI para habilitar auto-merge. No se considera integrado un commit por un
 preflight local.
 
 Promoción a test
