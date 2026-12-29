@@ -673,3 +673,52 @@ de Linux:
                            Path(work), output_geometry=(854, 480))
    print(json.dumps(result, indent=2))
    PY
+
+Verificación de integridad del ejecutor y medición nativa
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+La revisión del ejecutor local encontró tres límites: un reloj
+duplicado con uno de sus valores inválido podía pasar la validación,
+un archivo QuickTime con pistas idénticas podía ser admitido como MP4
+sólo por el nombre, y la sustitución del directorio de intento por un
+enlace podía producir una confirmación de cancelación después de
+retirar archivos ajenos. Se rechazaron los tres casos en controles
+dirigidos. La retirada del hijo mantiene su plazo y utiliza los
+identificadores de dispositivo e inode del directorio propio y las
+operaciones relativas a su descriptor; una sustitución observada
+impide confirmar la retirada. El entorno del arnés sigue restringido
+a un directorio padre privado de confianza, no a concurrencia
+adversarial de otros procesos del mismo usuario. El perfil MP4
+sintético exige la marca isom y abre exclusivamente con el demuxer
+MOV/MP4, sin protocolos de red ni referencias externas de datos.
+
+Para cualificar el producto físico, la referencia SDK local
+dev-doc-v2.0 documenta mediciones distintas de las del transcodificador:
+
+* Las señales VODStartInitiate/VODStartComplete, generadas por el SO,
+  y playStartInfo/timeToStartStreaming del nodo Video permiten medir
+  inicio; los eventos state y bufferingStatus separan carga y underrun.
+  Los temporizadores de aplicación pueden delimitar solicitudes
+  propias. downloadedSegment proporciona datos de descarga de
+  segmentos (sin registrar su URL).
+* positionInfo informa los tiempos de las últimas muestras de audio y
+  video renderizadas. Sólo se comparan dentro del mismo clip y época;
+  no constituyen medición perceptual ni extracción de muestras crudas.
+  La pista configurada o informada tampoco acredita audibilidad o
+  visibilidad de subtítulos.
+* CanDecodeVideo y CanDecodeAudio informan capacidades de
+  decodificación y deben interpretarse por dispositivo y destino de
+  audio. GetUIResolution no informa la capacidad máxima del decoder.
+* roAppMemoryMonitor permite observar porcentaje del límite,
+  memoria disponible estimada y avisos si el modelo y OS lo
+  soportan. BrightScript Profiler puede medir ejecución de código
+  propio, tiempo de pared, memoria y conteo de llamadas en campañas
+  de desarrollo separadas. No proporciona acceso a fotogramas crudos
+  ni acredita rendimiento de un encoder de hardware.
+
+La referencia no documenta un codificador/transcodificador accesible
+desde un canal normal. Las mediciones de arranque, memoria, bitrate,
+pistas anunciadas y reloj de salida son útiles para la cualificación
+de reproducción nativa con fuentes permitidas, no prueban ejecución
+de FFmpeg en Roku. El arnés experimental sigue independiente, y
+todas las mediciones del dispositivo en esta tarea están NOT_RUN.

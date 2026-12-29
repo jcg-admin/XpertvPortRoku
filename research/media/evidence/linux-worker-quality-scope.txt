@@ -1,0 +1,31 @@
+Base: dd43a97a052e6a01b48549c0b654595b9a19b688.
+Linux x86-64, FFmpeg/FFprobe 7.1.6, Node 22.16.0/brs 0.45.0.
+RED 3 fallas en test_worker_progress: duplicate clock with
+invalid field, y actual QuickTime con pistas idénticas admitido.
+RED 1 falla en test_worker_release: la sustitución del directorio
+por enlace permitía retirar los centinelas ajenos sintéticos sin
+error y confirmar cancelación. Se reprodujo sólo en fixtures locales.
+GREEN 6/6 pruebas dirigidas:
+PYTHONPATH=research/media python3 -B -m unittest discover \
+    -s research/media/engine -p 'test_worker*.py' -v
+Se registra la marca MP4 isom del artefacto generado; se rechaza
+QuickTime qt con mismos flujos, sin abrir protocolos no locales
+ni habilitar referencias externas de datos. Cancelación primero
+reúne su proceso, valida la identidad del directorio y retira por
+descriptor. Frente a sustitución se preservan los centinelas y
+no hay ACK; al restaurar el directorio propio, retiro y ACK válidos.
+El ámbito es el directorio padre privado y confiable de pruebas,
+no un control frente a un actor del mismo UID con acceso al padre.
+
+Referencia privada consultada: dev-doc-v2.0, Measuring app
+performance, BrightScript Profiler, ifAppMemoryMonitor, roTimespan,
+ifDeviceInfo y Video; Playlet VideoPlayer/VideoContentJob como
+referencia de separación de responsabilidades.
+Las capacidades/tiempos y muestras reportadas por el SDK permiten
+instrumentar reproducción nativa y memoria/CPU de BRS; no permiten
+inferir un transcodificador, percepción A/V, aceleración o rendimiento
+equivalente a Linux. Roku físico, ARM y hardware NOT_RUN.
+Verificación completa:
+sh build/ci/media_experiment_verify.sh "$XPR_BRS"
+58 pruebas multimedia, 9 documentales, 26 aserciones BrightScript,
+17 pruebas del ejecutor/integración PASS; código 0.
