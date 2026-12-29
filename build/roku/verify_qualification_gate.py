@@ -140,6 +140,8 @@ def installed_private_producer(revision, reviewed_revision, phase):
         "build/roku/verify_qualification_gate.py", "build/roku/lab0010_qualification.py",
         "build/roku/lab0010_source_delta.py", "build/roku-only/qualification_gate.json",
         "build/roku/embedded_phase_contract.py", "build/roku/embedded_inner_provenance.py",
+        "build/roku/laboratory_profiles.py", "build/roku/lab0011-profile.json",
+        "build/roku/lab0011_qualification.py",
     )
     hashes = {}
     for name in checked:
@@ -147,6 +149,9 @@ def installed_private_producer(revision, reviewed_revision, phase):
         if path.resolve(strict=True) != path or path.read_bytes() != git("cat-file", "blob", f"HEAD:{name}"):
             raise ValueError("Qualification recipe differs from committed bytes: " + name)
         hashes[name] = sha256(path.read_bytes()).hexdigest()
+    from laboratory_profiles import select_laboratory
+    profile = select_laboratory(revision)
+    git("merge-base", "--is-ancestor", profile.red_revision, revision)
     from lab0010_qualification import evidence_run
 
     return evidence_run, {"revision": current, "reviewed_revision": reviewed_revision, "files": hashes}

@@ -93,3 +93,11 @@ class PrivateBuildFlowTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "Pin differs"):
             source_plan(self.repo, {}, self.root, self.root)
         execute.assert_not_called()
+
+    def test_authority_binds_nonhistorical_product_revision(self):
+        report = dict(phase="inner", policy_candidate={"admission": {}},
+                      evidence={"revision": "a" * 40}, applied=False, installed=False, published=False)
+        self.assertEqual(evidence_from_authority(report, "inner", revision="a" * 40),
+                         (report["policy_candidate"], report["evidence"]))
+        with self.assertRaises(ValueError):
+            evidence_from_authority(report, "inner", revision="b" * 40)

@@ -78,7 +78,7 @@ def verify_plan(first, second, candidate):
     return {name: len(members) for name, members in inventories.items()}
 
 
-def verify_delta(root, candidate, node, toolchain):
+def verify_delta(root, candidate, node, toolchain, *, base=RED_BASE):
     if (not OID.fullmatch(candidate) or candidate == "0" * 40
             or not node.is_absolute() or not node.is_file()
             or not toolchain.is_absolute() or not toolchain.is_dir()):
@@ -87,7 +87,8 @@ def verify_delta(root, candidate, node, toolchain):
     if git(root, env, "cat-file", "-t", candidate).strip() != b"commit":
         raise ValueError("Candidate is not an exact local Git commit")
     git(root, env, "merge-base", "--is-ancestor", candidate, "HEAD")
-    base = RED_BASE
+    if not OID.fullmatch(base) or base == candidate:
+        raise ValueError("Expected a distinct exact RED baseline")
     git(root, env, "merge-base", "--is-ancestor", base, candidate)
     product_delta = git(root, env, "diff", "--name-only", base, candidate, "--",
                         "xupertv-app/src", "xupertv-lib/src")
@@ -116,11 +117,12 @@ def verify_delta(root, candidate, node, toolchain):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--red-base", default=RED_BASE)
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--toolchain", required=True, type=Path)
     args = parser.parse_args()
     try:
-        result = verify_delta(ROOT, args.revision, args.node, args.toolchain)
+        result = verify_delta(ROOT, args.revision, args.node, args.toolchain, base=args.red_base)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
