@@ -2386,7 +2386,12 @@ function GetAudioChoices() as Object
     items = []
     at = invalid
     if m.video <> invalid then at = m.video.availableAudioTracks
-    curTrack = GetActiveAudioTrackId()
+    curTrack = ""
+    if m.osdMode = "vod"
+        curTrack = ResolveEffectiveNativeAudioTrack(m.video, false)
+    else
+        curTrack = GetActiveAudioTrackId()
+    end if
     if Type(at) = "roArray"
         varTokens = invalid
         useOrdinalMetadata = false
@@ -2422,7 +2427,7 @@ function GetAudioChoices() as Object
             end if
             idx = idx + 1
         end for
-        if curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
+        if m.osdMode <> "vod" and curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
