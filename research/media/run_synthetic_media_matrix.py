@@ -171,10 +171,25 @@ def output_dimensions(width, height, target):
                    for value in target)):
         raise ValueError("Invalid output geometry: expected positive even dimensions")
     output_width, output_height = target
+    # El raster habitual de 854x480 requiere una SAR distinta de 1:1
+    # para mantener exactamente 16:9. Se coteja después de codificar.
+    widescreen_480 = (output_width, output_height) == (854, 480) and width * 9 == height * 16
     if (output_width > width or output_height > height
-            or width * output_height != height * output_width):
+            or (width * output_height != height * output_width and not widescreen_480)):
         raise ValueError("Invalid output geometry: expected aspect-preserving reduction")
     return output_width, output_height
+
+
+def check_display_aspect(video, expected):
+    """Coteja geometría y proporción de píxel señaladas por el flujo real."""
+    try:
+        sar = video["sample_aspect_ratio"]
+        ratio = Fraction(sar.replace(":", "/"))
+        actual = ratio * Fraction(video["width"], video["height"])
+    except (AttributeError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
+        raise ValueError("Invalid observed display aspect") from error
+    if ratio <= 0 or actual != expected:
+        raise ValueError("Unexpected observed display aspect")
 
 
 def subtitle_packets(ffprobe, path):
@@ -230,6 +245,9 @@ def conversion(ffmpeg, ffprobe, case, seconds, work, *, output_geometry=None):
     converted = json.loads(invoke(ffprobe, *stream_info, output))["streams"]
     check_tracks(converted, "h264")
     check_video_shape(converted[0], output_width, output_height, "yuv420p")
+    expected_aspect = Fraction(width, height)
+    check_display_aspect(streams[0], expected_aspect)
+    check_display_aspect(converted[0], expected_aspect)
     if subtitle_packets(ffprobe, output) != subtitle_packets(ffprobe, source):
         raise ValueError("Observed subtitle payload or timing differs")
     for track, frequency in enumerate((440, 660)):
@@ -267,11 +285,13 @@ def conversion(ffmpeg, ffprobe, case, seconds, work, *, output_geometry=None):
         for path in sorted(work.glob("segment-*.ts")):
             observed = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
                                          "-show_streams", "-show_frames", "-show_entries",
-                                         "frame=best_effort_timestamp_time:stream=codec_name,width,height,pix_fmt",
+                                         "frame=best_effort_timestamp_time:"
+                                         "stream=codec_name,width,height,pix_fmt,sample_aspect_ratio",
                                          "-of", "json", path))
             if [track["codec_name"] for track in observed["streams"]] != ["h264"]:
                 raise ValueError("Expected encoded AVC video in each segment")
             check_video_shape(observed["streams"][0], output_width, output_height, "yuv420p")
+            check_display_aspect(observed["streams"][0], expected_aspect)
             observed_aac.append(observe_segment_aac(ffprobe, path))
             observed_segments.append((path.name, [frame["best_effort_timestamp_time"]
                                                  for frame in observed["frames"]]))
@@ -288,7 +308,9 @@ def conversion(ffmpeg, ffprobe, case, seconds, work, *, output_geometry=None):
             raise ValueError("Missing segment was not detected")
         segments = len(observed_segments)
     return dict(width=width, height=height, output_width=output_width,
-                output_height=output_height, fps=fps, profile=advertised,
+                output_height=output_height,
+                output_sample_aspect_ratio=converted[0]["sample_aspect_ratio"],
+                output_display_aspect="PASS", fps=fps, profile=advertised,
                 frames=fps * seconds, media_seconds=seconds, wall_seconds=round(elapsed, 4),
                 speed_ratio=round(seconds / elapsed, 3),
                 conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
@@ -310,7 +332,11 @@ def main():
     profile.add_argument("--case-index", type=int, choices=range(len(CASES)))
     profile.add_argument("--uhd-to-hd", action="store_true",
                          help="Run the short UHD Main 10 to 1080p AVC profile")
+    cli.add_argument("--uhd-fps", type=int, choices=(30, 60))
+    cli.add_argument("--uhd-target-height", type=int, choices=(480, 720, 1080))
     args = cli.parse_args()
+    if not args.uhd_to_hd and (args.uhd_fps is not None or args.uhd_target_height is not None):
+        cli.error("UHD output options require --uhd-to-hd")
     if args.uhd_to_hd and args.seconds != 2:
         cli.error("The UHD downscale profile is limited to two seconds")
     ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
@@ -319,8 +345,9 @@ def main():
     cases = CASES if args.case_index is None else (CASES[args.case_index],)
     target = None
     if args.uhd_to_hd:
-        cases = ((3840, 2160, 30, "yuv420p10le"),)
-        target = (1920, 1080)
+        cases = ((3840, 2160, args.uhd_fps or 30, "yuv420p10le"),)
+        target_height = args.uhd_target_height or 1080
+        target = {480: (854, 480), 720: (1280, 720), 1080: (1920, 1080)}[target_height]
     rows = []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="xpr-synthetic-media-") as directory:

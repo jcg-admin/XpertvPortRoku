@@ -1,0 +1,48 @@
+Base: b0b1353d76f5486dfd23c635aeaaf739fee270f3.
+Linux x86-64, FFmpeg/FFprobe 7.1.6, software. Host compartido;
+mediciones exploratorias por pasada, no comparación controlada
+ni estimación para hardware de Roku.
+
+RED: conversión 960x540 Main10 a raster 854x480 fue rechazada;
+no existía oráculo de aspecto efectivo. GREEN: SAR 1280:1281,
+aspecto exacto 16:9, 120/120 cuadros. SAR falsa, ampliación y
+geometrías arbitrarias rechazadas. Opciones UHD sólo en perfil
+explícito de dos segundos.
+RED progresivo: primer prototipo HLS con estrategia FPS por defecto
+produjo 181 cuadros, cuatro segmentos (último de 33 ms); se detectó
+por identidad y conteo. GREEN: fps_mode passthrough, 180/180 en
+tres TS completos. RED adicional detectó ausencia de rechazo para
+tags de cifrado e inicialización no soportados; GREEN rechaza ambos
+sin acceso a claves ni URLs. Se decodificaron 60 cuadros y dos
+pistas AAC del primer segmento antes de la salida del proceso.
+Tiempo hasta primera disponibilidad verificada 2.256 s, final
+5.7142 s en campaña local con -re y duración origen 6 s. Residual
+AAC 15 ticks; CPU productor 0.878 s y RSS máximo 42332 KiB. Otra
+corrida cancelada tras primera disponibilidad: 2.265 s; salida y
+recolección del proceso 2.6838 s y liberación del directorio propio.
+No equivale a latencia de red, reproducción ni sincronía perceptual.
+
+Comandos de reproducción:
+python3 -B research/media/run_synthetic_media_matrix.py --seconds 2 \
+  --uhd-to-hd --uhd-fps 60 --uhd-target-height 480
+Repetir con nuevos pares 30/480, 30/720, 60/720 y 60/1080.
+El 30/1080 permanece en el recibo histórico separado; no se repitió.
+python3 -B research/media/progressive_hls.py
+python3 -B -m unittest discover -s research/media -p 'test*.py'
+
+Consulta local: dev-doc-v2.0, ifDeviceInfo.CanDecodeVideo y
+CanDecodeAudio documentan capacidades de reproducción;
+Playlet VideoPlayer/VideoContentJob organiza la selección,
+no implementa un transcodificador nativo. Ninguna referencia de
+SDK revisada documenta una API para producir el AVC recodificado
+desde un canal. No se modifica el aislamiento del sistema.
+Inventario observado del anfitrión: ffmpeg -hwaccels enumeró
+vdpau, cuda, vaapi, qsv, drm, opencl y vulkan; -encoders incluyó
+envoltorios h264_vaapi, h264_qsv, h264_nvenc y h264_v4l2m2m.
+No se observaron nodos /dev/dri/renderD*, /dev/video* o /dev/nvidia*.
+Un backend compilado no acredita dispositivo, formatos admitidos
+ni operación. Aceleración, ARM real, cliente Roku y percepción
+de audio/subtítulos: NOT_RUN. No se tocaron datos externos.
+
+GREEN regression: 57 pruebas multimedia PASS. Control adicional
+de argumentos UHD acotados ejecutado por separado: 1/1 PASS.

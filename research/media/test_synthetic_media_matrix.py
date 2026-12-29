@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 import shutil
 import tempfile
+import subprocess
+import sys
 from unittest.mock import patch
 
 from run_synthetic_media_matrix import CASES, check_timeline, check_tracks, conversion
@@ -86,6 +88,39 @@ class MatrixTest(unittest.TestCase):
                         conversion("ffmpeg", "ffprobe", (320, 180, 30, "yuv420p10le"),
                                    2, Path(directory), output_geometry=size)
                     invoke.assert_not_called()
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                         "requires local FFmpeg/FFprobe")
+    def test_widescreen_480_line_geometry_preserves_widescreen_display(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = conversion(shutil.which("ffmpeg"), shutil.which("ffprobe"),
+                                (960, 540, 60, "yuv420p10le"), 2, Path(directory),
+                                output_geometry=(854, 480))
+            self.assertEqual((result["output_width"], result["output_height"]), (854, 480))
+            self.assertEqual(result["output_sample_aspect_ratio"], "1280:1281")
+            self.assertEqual(result["frames"], 120)
+            self.assertEqual(result["output_display_aspect"], "PASS")
+
+    def test_uhd_options_reject_unbounded_or_ambiguous_execution(self):
+        script = Path(__file__).with_name("run_synthetic_media_matrix.py")
+        for options in (("--seconds", "60", "--uhd-to-hd"),
+                        ("--seconds", "2", "--uhd-fps", "60"),
+                        ("--seconds", "2", "--uhd-target-height", "480"),
+                        ("--seconds", "2", "--uhd-to-hd", "--case-index", "0")):
+            with self.subTest(options=options):
+                result = subprocess.run([sys.executable, "-B", str(script), *options],
+                                        capture_output=True, text=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("error:", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_display_aspect_rejects_false_square_pixel_claim(self):
+        from run_synthetic_media_matrix import check_display_aspect
+        scaled = {"width": 854, "height": 480, "sample_aspect_ratio": "1280:1281"}
+        check_display_aspect(scaled, Fraction(16, 9))
+        for sar in ("1:1", "0:1", "N/A", None):
+            with self.subTest(sar=sar), self.assertRaisesRegex(ValueError, "display aspect"):
+                check_display_aspect(dict(scaled, sample_aspect_ratio=sar), Fraction(16, 9))
 
     def test_av_audio_boundary_shift_or_drift_is_rejected(self):
         from run_synthetic_media_matrix import check_av_bounds
