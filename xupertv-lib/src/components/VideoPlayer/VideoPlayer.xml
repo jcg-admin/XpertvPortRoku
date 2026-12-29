@@ -51,7 +51,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodFallbackSelection.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/VodAudioPreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRouteContext.brs" />
-  <script type="text/brightscript" uri="pkg:/source/VideoBridgeFactory.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/bridge/VideoBridgeFactory.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/subtitles/ApplicationSubtitles.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/hls/LiveManifestTransport.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodPlaybackWatchdog.brs" />
