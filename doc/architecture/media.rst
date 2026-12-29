@@ -231,3 +231,13 @@ selección. Conservar evidencia de campos válidos hermanos y
 anidados, sin imponer compatibilidad cuando un campo es inválido.
 El caso está verificado con fixtures de metadatos sintéticos; no
 modifica permisos del proveedor.
+
+Los aliases de una misma rendición y su metadato anidado deben
+correlacionarse antes de declarar identidad de códec. Datos
+contradictorios permanecen inciertos y no transfieren un rechazo
+general a una fuente potencialmente elegible. Las dimensiones
+y pistas de calidad se interpretan por números completos y
+familias documentadas, no prefijos malformados o texto que niega
+una resolución. La entrega de una variante y la observación
+del renderer se mantienen separadas. Los casos se verifican
+en fixtures productivos, no con una decodificación física.
