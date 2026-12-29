@@ -13,6 +13,7 @@ SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 CHANGELOG = Path("CHANGELOG.rst")
 UNRELEASED = b"Unreleased\n----------\n"
 OID = re.compile(r"[0-9a-f]{40}")
+MAX_CANARY_PLAN_BYTES = 64 * 1024
 
 
 def git(*args):
@@ -87,6 +88,34 @@ def plan(lane, revision, expected=None):
     }
 
 
+def unique_fields(pairs):
+    """Rechaza recibos JSON ambiguos, también en los objetos anidados."""
+    fields = {}
+    for key, value in pairs:
+        require(key not in fields, "Duplicate canary field")
+        fields[key] = value
+    return fields
+
+
+def check_promotion(revision, canary_path):
+    """Coteja el plan revisado con Git; no admite ni publica un release."""
+    regenerated = plan("canary", revision)
+    require(canary_path.is_file(), "Expected a regular canary plan file")
+    with canary_path.open("rb") as stream:
+        raw = stream.read(MAX_CANARY_PLAN_BYTES + 1)
+    require(0 < len(raw) <= MAX_CANARY_PLAN_BYTES, "Invalid canary plan size")
+    observed = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+    # Igualdad JSON tipada: Python considera False == 0.
+    require(json.dumps(observed, sort_keys=True) == json.dumps(regenerated, sort_keys=True),
+            "Canary plan does not match the exact candidate")
+    return {
+        "schema": "xpr_release_promotion_check_v1",
+        "source_plan_matches": True,
+        "canary_plan_sha256": sha256(raw).hexdigest(),
+        "stable_plan": plan("stable", revision, regenerated["version"]),
+    }
+
+
 def prepare(version):
     """Modifica únicamente ambos manifiestos y el changelog revisable."""
     new = version_tuple(version)
@@ -147,13 +176,20 @@ def main():
     planning.add_argument("lane", choices=("canary", "stable"))
     planning.add_argument("revision")
     planning.add_argument("version", nargs="?")
+    promotion = commands.add_parser("check-promotion")
+    promotion.add_argument("revision")
+    promotion.add_argument("canary_plan", type=Path)
     editing = commands.add_parser("prepare")
     editing.add_argument("version")
     args = parser.parse_args()
     try:
-        result = (prepare(args.version) if args.command == "prepare" else
-                  plan(args.lane, args.revision, args.version))
-    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        if args.command == "prepare":
+            result = prepare(args.version)
+        elif args.command == "check-promotion":
+            result = check_promotion(args.revision, args.canary_plan)
+        else:
+            result = plan(args.lane, args.revision, args.version)
+    except (ValueError, OSError, RecursionError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Release plan denied: {error}") from error
     print(json.dumps(result, indent=2, sort_keys=True))
 
