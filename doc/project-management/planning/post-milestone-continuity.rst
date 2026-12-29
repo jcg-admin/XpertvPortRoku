@@ -127,3 +127,21 @@ mantiene como prerrequisito de reutilización. La instalación y la
 cualificación física están separadas, al igual que Windows/net48,
 host Linux, emulación ARM y publicación estable. Ninguna compuerta
 se cierra por esta conciliación.
+
+Resultados parciales del incremento
+----------------------------------
+
+La inspección posterior registra subtítulos nativos, continuación de
+búsqueda filtrada, propiedad de overlays, vencimiento de activación de
+LibraryRoot y procedencia de la admisión privada. Las filas existentes
+del backlog modular contienen los OID y las poblaciones RED/GREEN
+por criterio. Las cinco filas previamente en cola con trabajo ejecutado
+pasan a avance parcial (28 en avance, siete en cola, dos pendientes
+de cualificación y dos archivadas); no se cierra el criterio padre. El siguiente
+trabajo requiere revisión independiente del alcance integrado.
+
+El seguimiento añadió una segunda corrección dirigida de elegibilidad
+de variantes UHD en Express y una corrección independiente de retiro
+de diagnóstico en Bridge opcional; sus pruebas dirigidas no acreditan
+decodificación o WinForms reales. Se preserva la ausencia de aceptación
+funcional y se mantienen C06, BLD07 y Quality Gate vigentes.
