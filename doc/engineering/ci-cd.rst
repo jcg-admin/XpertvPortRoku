@@ -4,9 +4,8 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: flujo activo; la integración ``40f30eeea01987e495c184c5fd2ef2e13bd2ef26``
-   en develop pasó Public verification. La automatización posterior
-   de promociones y releases permanece pendiente.
+:Estado: flujo activo con ``develop`` como línea de integración continua.
+   La automatización completa de promociones y releases sigue pendiente.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
 
@@ -58,6 +57,19 @@ historias no lineales no habilita todos los perfiles de recepción.
 Un PASS de PR o de integración no es admisión de release ni
 prueba física.
 
+Al corte de reanudación, Dirección confirmó la recepción de los 220
+commits únicos inventariados: 170 alcanzables desde ``develop`` en
+``09ce903c3108102ef7f08e338ba379b1ab83350a``, y 50 preservados sólo en
+``feature/experimental-media-engine`` en
+``478574c89a6a0a51e4f090913e2edcfd00d5cd9a``. Son cifras de la cohorte
+inventariada, no de todos los commits alcanzables desde esas puntas.
+El manual con ``5fafffc1`` se integró por separado vía PR #10; no
+se suma al inventario de 220. Su controlador v5, verificado en la
+`recepción 52475371367 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52475371367>`_,
+validó sólo los dos commits de este archivo. No se reactiva ese perfil
+para el flujo ordinario ni se amplía su alcance. No se retransfiere
+la cohorte ni se restauran ramas históricas.
+
 El controlador confiable fija la rama y las huellas del transporte
 y manifiesto revisado; el envío no se autoriza a sí mismo. Se verifica
 el rango entero, incluidos los objetos y blobs modificados, en
@@ -77,11 +89,14 @@ recetas locales de verificación y planes canary/stable siguen
 disponibles sin recepción alojada; un plan no crea tags ni releases.
 La preparación de versión y notas sigue separada del PR de recepción.
 
-Modelo B y LAB se mantienen fuera de este piloto: las evidencias
-privadas, los artefactos y la construcción de distribución no
-ingresan al PR ni al runner público. LAB requiere sus autorizaciones
-de construcción y, por separado, de instalación; no hay OTA ni
-promoción a partir de un PASS documental.
+Modelo B y LAB quedan fuera del receptor histórico: las evidencias
+privadas y los artefactos no ingresan al PR ni al runner público.
+Dirección autoriza las construcciones privadas de desarrollo y
+laboratorio mediante la política automatizada. Esta autorización
+no es una admisión de cualquier insumo: el Quality Gate debe admitir
+la revisión, el perfil y las evidencias exactas. La instalación y la
+publicación estable requieren autorizaciones independientes; no hay
+OTA ni promoción a partir de un PASS documental.
 
 Objetivo y responsabilidades
 -----------------------------
@@ -95,8 +110,10 @@ Build mantiene las recetas; Quality verifica de forma independiente.
 DevOps Engineering mantiene el flujo CI/CD, el alcance de verificación,
 los tiempos de ejecución y la integración de releases
 (``.agents/roles/devops-engineer.md``).
-Dirección conserva la aceptación, las protecciones y las autorizaciones
-de empaquetado, instalación y publicación de productos.
+Dirección conserva la aceptación y las protecciones. La política
+automatizada gobierna el empaquetado privado de desarrollo y laboratorio;
+Dirección conserva la autorización independiente para instalar y para
+publicar estable.
 
 .. list-table::
    :header-rows: 1
@@ -130,9 +147,11 @@ comparten archivos. Las ramas de trabajo se eliminan al fusionar su PR.
 
 El PR ordinario exige el check verify de GitHub Actions en el corte
 vigente y una base actualizada. Auto-merge conserva el merge commit
-y los OID originales. La publicación ordinaria abre o reutiliza un PR
-mediante el conector autenticado o la entrada POSIX branch_flow.sh pr,
-y habilita auto-merge en ese PR. No se abre un PR por cada commit.
+y los OID originales. Antes de abrir un PR, consulta si la rama ya
+tiene uno hacia ``develop`` y reutilízalo. El flujo usa el conector
+autenticado o la entrada POSIX ``branch_flow.sh pr`` para abrirlo.
+Habilitar auto-merge en GitHub es un paso separado mientras la
+receta POSIX no lo automatice. No se abre un PR por cada commit.
 El procedimiento exige revisión técnica adicional para cambios
 de autorización, seguridad y publicación estable; no se exige una
 adjudicación humana repetitiva de cada incremento ordinario.
@@ -200,11 +219,12 @@ el plan y la publicación de su propia rama. Ejemplo::
    sh build/ci/branch_flow.sh pr feature/video-owner "$revision" \
        "Preserve video event ownership"
 
-El subcomando pr usa la API fija del fork y abre únicamente un PR a
-develop con autoría y punta remota exactas. Un revisor independiente debe
-verificar el PR; el operador registra el resultado de CI y la revisión
-antes de integrar a develop. La receta no simula la aprobación del
-servidor; configura revisores y protección de ramas por separado. Si el PR
+El subcomando ``pr`` usa la API fija del fork y abre un PR a
+``develop`` con autoría y punta remota exactas. GitHub ejecuta auto-merge
+sólo al cumplir los checks y las protecciones vigentes. La revisión
+independiente adicional se reserva para cambios de autorización,
+seguridad o publicación estable; no sustituye la CI. La receta no
+simula la aprobación del servidor. Si el PR
 diverge, conciliar en el worktree de integración con commits G01 y
 revalidar el candidato completo; no aceptar un merge sintético ni
 cambiar commits publicados para satisfacer CI. Los commits de autoría mantienen las identidades y el mensaje de G01.
@@ -353,8 +373,9 @@ El contrato debe corresponder a la fase ``inner`` y vincular la revisión
 y las huellas de esos tres insumos: evidencia, plan y receta. No edites
 un contrato para que coincida con una ejecución distinta.
 
-Sólo con admisión específica de Dirección y del Quality Gate para
-``supervised_lab``, en el carril privado y con custodia POSIX aprobada::
+Sólo cuando la política automatizada y el Quality Gate admitan la
+revisión y el contrato interno para ``supervised_lab``, en el carril
+privado y con custodia POSIX aprobada::
 
    XPR_EXECUTION_LANE=private sh build/ci/embedded_library_build.sh \
       build "$revision" "$gate_evidence" "$inner_contract" \
@@ -370,9 +391,10 @@ interno antes de exponerlo sin sobrescribir. El escritor rechaza plataformas
 no POSIX. En Windows sigue pendiente verificar el aislamiento vía
 ACL de NTFS; una verificación de fuentes o simulación no lo habilita.
 
-El Quality Gate actual no admite esta construcción. No materialices
-ni adjudiques contratos mediante el runbook. La receta interna
-no genera el paquete anfitrión ni altera LAB-0004.
+La autorización general de Dirección no reemplaza una admisión positiva
+para esos insumos. Ante decisión ausente o negativa, no ejecutes el
+escritor ni materialices contratos mediante este runbook. La receta
+interna no genera el paquete anfitrión ni altera LAB-0004.
 
 Auditoría de procedencia interna
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -473,16 +495,17 @@ del escritor desde el checkout exacto, sin crear un ZIP::
    sh build/ci/embedded_host_build.sh recipe >"$writer_recipe"
    sha256sum "$writer_recipe"
 
-En la primera fase Dirección debe adjudicar la construcción interna
-y recibir su ZIP y recibo verificados. En la segunda, fija esos bytes
-y la procedencia interna en un contrato exterior distinto, con
+En la primera fase la política debe admitir la construcción interna
+y el resultado debe conservar su ZIP y recibo verificados. En la
+segunda, fija esos bytes y la procedencia interna en un contrato
+exterior distinto, con
 ``inner_authority_commit`` e ``inner_receipt_sha256``. Distingue
 ``recipe_sha256``, que identifica la receta del auditor en la
 revisión de fuentes, de ``writer_recipe_sha256``, que identifica el
 cierre de herramientas del escritor. El cotejo estricto no sustituye
-la adjudicación exterior. Dirección debe aceptar ambas decisiones
-del Quality Gate, ``packaging`` sobre el contrato exterior exacto y
-``supervised_lab``, antes de ejecutar lo siguiente::
+la admisión exterior. Exige ambas decisiones positivas del Quality Gate,
+``packaging`` sobre el contrato exterior exacto y ``supervised_lab``,
+antes de ejecutar lo siguiente::
 
    XPR_EXECUTION_LANE=private sh build/ci/embedded_host_build.sh \
       build "$revision" "$outer_contract" "$source_plan" \
