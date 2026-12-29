@@ -8,9 +8,9 @@ import re
 import subprocess
 
 from embedded_archive_guard import HOST_MEMBERS, MAX_ARCHIVE_BYTES, inspect_inner_library
-from embedded_library import LIBRARY_URI, plan_embedded_library
+from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
 from embedded_phase_contract import MAX_CONTRACT_BYTES, unique_members, verify_embedded_phase
-from embedded_phase_inputs import MAX_OBSERVED_BYTES
+from embedded_phase_inputs import MAX_OBSERVED_BYTES, valid_pin
 from embedded_source_assembly import inventory_bytes
 from prepare_sources import APP_ROOT, COMPOSED_ROOTS, blob, git, require_local_commit, runtime_entries
 from build_candidate import roku_version_text
@@ -29,7 +29,7 @@ def tracked_recipe(revision):
             or not re.fullmatch(rb"100644 blob [a-f0-9]{40}", metadata)):
         raise ValueError("Expected the regular outer verification recipe at the exact revision")
     observed = blob(revision, RECIPE)
-    if observed != Path(__file__).read_bytes():
+    if observed != Path(__file__).read_bytes().replace(b"\r\n", b"\n"):
         raise ValueError("Outer verification recipe differs from the checkout")
     return observed
 
@@ -62,6 +62,32 @@ def read_regular(path, max_bytes):
     return raw
 
 
+def inner_handoff(receipt, approved, *, outer_digest, library_size):
+    """Coteja el recibo interno sin usarlo como autorización exterior."""
+    fields = {
+        "scope", "role", "revision", "recipe_revision", "version", "sha256", "bytes",
+        "members", "recipe_sha256", "contract_sha256", "source_plan_sha256",
+        "archive_verified", "authorization", "runtime", "host_package_generated", "published",
+    }
+    if not isinstance(receipt, dict) or receipt.keys() != fields:
+        raise ValueError("Expected the complete private inner build receipt")
+    producer = receipt["recipe_revision"]
+    if (receipt["scope"] != "roku_private_inner_library_build" or receipt["role"] != LIBRARY_ROLE
+            or receipt["revision"] != approved["revision"] or receipt["version"] != approved["version"]
+            or receipt["sha256"] != approved["library_sha256"]
+            or receipt["source_plan_sha256"] != approved["source_plan_sha256"]
+            or receipt["contract_sha256"] == outer_digest
+            or not all(valid_pin(receipt[key]) for key in ("contract_sha256", "recipe_sha256"))
+            or not isinstance(producer, str) or not re.fullmatch(r"[a-f0-9]{40}", producer)
+            or producer == "0" * 40 or type(receipt["bytes"]) is not int
+            or receipt["bytes"] != library_size or type(receipt["members"]) is not int
+            or receipt["members"] < 1 or receipt["archive_verified"] is not True
+            or receipt["authorization"] != "ADJUDICATED_INNER_ONLY" or receipt["runtime"] != "NOT_RUN"
+            or receipt["host_package_generated"] is not False or receipt["published"] is not False):
+        raise ValueError("Private inner build receipt differs from the pinned outer inputs")
+    return {key: receipt[key] for key in ("role", "revision", "version", "sha256")}
+
+
 def verify_outer_readiness(revision, contract, source_plan, gate_evidence, library_path, receipt_path):
     """Verifica admisión y composición sin generar, reempacar o publicar artefactos."""
     if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
@@ -86,8 +112,10 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
     library = read_regular(library_path, MAX_ARCHIVE_BYTES)
     receipt = json.loads(read_regular(receipt_path, MAX_CONTRACT_BYTES).decode("utf-8"),
                          object_pairs_hook=unique_members)
+    contract_digest = sha256(contract).hexdigest()
+    identity = inner_handoff(receipt, approved, outer_digest=contract_digest, library_size=len(library))
     slot = plan_embedded_library(
-        library, receipt, expected_revision=revision, expected_version=approved["version"],
+        library, identity, expected_revision=revision, expected_version=approved["version"],
         expected_sha256=approved["library_sha256"], app_members=host,
     )
     inspected = inspect_inner_library(
@@ -95,11 +123,13 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
         expected_provider_files=plan["planned_library_provider_files"],
         expected_library_inventory=inventories["xupertv-lib"],
     )
+    if inspected["members"] != receipt["members"]:
+        raise ValueError("Private inner build receipt member count differs")
     return dict(
         scope="roku_embedded_outer_readiness", source_revision=revision, version=approved["version"],
         local_library_uri=slot.uri, library_sha256=inspected["library_sha256"],
         app_inventory=inventory_bytes({**host, slot.member: slot.payload}),
-        contract_sha256=sha256(contract).hexdigest(), source_plan_sha256=sha256(source_plan).hexdigest(),
+        contract_sha256=contract_digest, source_plan_sha256=sha256(source_plan).hexdigest(),
         recipe_sha256=sha256(recipe).hexdigest(), authorization="NOT_CONFERRED",
         package_generated=False, runtime="NOT_RUN",
     )

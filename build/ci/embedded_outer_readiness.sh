@@ -12,4 +12,4 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
 export GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0
 python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
 unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
-exec "$python" -B "$root/build/roku/embedded_outer_readiness.py" "$@"
+exec "$python" -B -E -s "$root/build/roku/embedded_outer_readiness.py" "$@"
