@@ -6,7 +6,11 @@ import xml.etree.ElementTree as ET
 
 from render_assets import ROOT
 
-CHANNEL = ROOT / "xupertv-roku"
+LIBRARY = ROOT / "xupertv-lib/src"
+HOST = ROOT / "xupertv-app/src"
+CHANNEL = LIBRARY if LIBRARY.is_dir() else ROOT / "xupertv-roku"
+OVERLAY = ("components/VideoPlayer/PlaybackStatusOverlay.xml"
+           if CHANNEL == LIBRARY else "components/PlaybackStatusOverlay.xml")
 
 
 def color(values, name):
@@ -49,11 +53,11 @@ class InterfacePaletteTest(unittest.TestCase):
         self.assertGreaterEqual(contrast(color(values, "THEME_TEXT"), color(values, "THEME_ACCENT")), 4.5)
 
     def test_bootstrap_and_status_overlay_follow_the_brand(self):
-        manifest = (CHANNEL / "manifest").read_text(encoding="utf-8")
+        manifest = ((HOST if CHANNEL == LIBRARY else CHANNEL) / "manifest").read_text(encoding="utf-8")
         self.assertIn("splash_color=#081321", manifest.splitlines())
         scene = ET.parse(CHANNEL / "components/MainScene.xml")
         self.assertEqual(scene.find(".//Rectangle[@id='background']").get("color"), "0x081321FF")
-        status = ET.parse(CHANNEL / "components/PlaybackStatusOverlay.xml")
+        status = ET.parse(CHANNEL / OVERLAY)
         border = status.find(".//Rectangle[@height='3']").get("color")
         hint = status.find(".//Label[@id='hintLabel']").get("color")
         self.assertEqual(border, "0x39BBFFFF")

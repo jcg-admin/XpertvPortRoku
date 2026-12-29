@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -22,10 +22,13 @@ const clip = spinnerNode?.match(/clippingRect="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const initialSpinner = spinnerNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const overlayNode = read("components/VideoPlayer/VideoPlayer.xml").match(/<PlaybackStatusOverlay id="playbackStatus"[^>]*>/)?.[0];
 const initialBand = overlayNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
-const band = read("components/PlaybackStatusOverlay.xml").match(/<Rectangle width="(\d+)" height="(\d+)"/);
+const overlayPaths = ["components/VideoPlayer/PlaybackStatusOverlay.xml", "components/PlaybackStatusOverlay.xml"];
+const matchingOverlays = overlayPaths.filter((path) => existsSync(join(source, path)));
+assert.equal(matchingOverlays.length, 1, "Expected one playback overlay definition");
+const overlay = read(matchingOverlays[0]);
+const band = overlay.match(/<Rectangle width="(\d+)" height="(\d+)"/);
 assert.ok(band);
 const phases = phase.startsWith("phases-");
-const overlay = read("components/PlaybackStatusOverlay.xml");
 const hasHintAlias = /<field id="hint"[^>]*alias="hintLabel.text"/.test(overlay) && /<Label id="hintLabel"/.test(overlay);
 const fixture = readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8");
 const menu = phase.startsWith("menu-");
