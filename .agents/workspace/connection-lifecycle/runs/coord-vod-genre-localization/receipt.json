@@ -1,0 +1,29 @@
+{
+  "base": "b78020c11c40e5f09751c2ebfe45a13f26775d3c",
+  "scope": "vod_genre_display_localization",
+  "environment": {"platform":"Linux","node":"22.16.0","brs":"0.45.0"},
+  "reference": {
+    "name":"playlet-0.48.11.tar.gz",
+    "sha256":"02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca",
+    "members":["playlet-lib/src/locale/es_MX/translations.ts","playlet-lib/src/source/utils/LocaleUtils.bs"],
+    "applicability":"Separación de texto visible y datos; no se incorporó código ni traducciones de terceros."
+  },
+  "previous_reference":"Jixen 1.0.0, huella c55d319149feff5540de466db28c1efc77bb7a56d20c6bfb914890aee7ab65e0; la referencia revisada previamente separa tags por coma.",
+  "cohorts":[
+    {"red":"genre-red","pass_red":10,"fail_red":4,"green":"genre-green","pass_green":14,"fail_green":0},
+    {"red":"genre-malformed-red","pass_before_abort":8,"failure":"ToStr is not a function; sin resumen de aserciones terminales","green":"genre-malformed-green","pass_green":11,"fail_green":0}
+  ],
+  "regressions":{"codec-badge":14,"after":8,"display-after":9,"display-provider-synopsis":20},
+  "cohorts_additive":false,
+  "command":"node build/roku-only/node/run_vod_metadata.mjs ABSOLUTE_BRS_CLI PHASE",
+  "acceptance":[
+    "Localizar nombres de géneros conocidos por coincidencia completa; conservar valores desconocidos y el orden.",
+    "No modificar las claves, tags, IDs, catálogos, filtros ni solicitudes del proveedor.",
+    "Omitir formas anidadas inválidas; conservar fallback válido y precedencia de lista vacía explícita.",
+    "No traducir sinopsis, títulos o datos libres mediante inferencias."
+  ],
+  "provider":"NOT_RUN",
+  "windows_native":"NOT_RUN",
+  "roku_physical":"NOT_RUN",
+  "package":"NOT_RUN"
+}

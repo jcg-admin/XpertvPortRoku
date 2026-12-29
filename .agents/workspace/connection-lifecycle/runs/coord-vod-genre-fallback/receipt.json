@@ -1,0 +1,11 @@
+{
+  "base":"2711912ad121d448eb1106ef6764f87c93a4b58b",
+  "scope":"malformed_nonempty_genre_array",
+  "environment":{"platform":"Linux","node":"22.16.0","brs":"0.45.0"},
+  "command":"node build/roku-only/node/run_vod_metadata.mjs ABSOLUTE_BRS_CLI PHASE",
+  "red":{"phase":"genre-malformed-fallback-red","pass":11,"fail":1,"expected_fail":1},
+  "green":{"phase":"genre-malformed-green","pass":12,"fail":0},
+  "regression":{"genre-green":14},
+  "acceptance":"Una lista no vacía con valores malformados no borra género secundario válido; la lista explícitamente vacía conserva su prioridad.",
+  "provider":"NOT_RUN","roku_physical":"NOT_RUN","package":"NOT_RUN"
+}

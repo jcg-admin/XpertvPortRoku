@@ -203,3 +203,81 @@ de encabezados/contadores y tarjetas a escala física, localización
 de todos los metadatos y géneros, preferencias no implementadas o
 no cualificadas, pruebas auditivas, sincronización y visibilidad
 de pistas. No se otorga aceptación funcional por el incremento.
+
+Autonomía multimedia y disciplina de integración
+=================================================
+
+Dirección confirma PR 20, 21 y 22, desarrollo b78020c1 y rama
+experimental b0b1353d. Prioridad P0: reproducción autónoma,
+investigación del motor multimedia local mediante interfaces
+soportadas, correcciones de video/audio/subtítulos y CI/CD.
+Modelo B, Portal/Catálogo/Red, interfaz y preferencias quedan como
+frentes P1; Bridge evoluciona independientemente y sigue opcional.
+No se crean requisitos duplicados: se conservan las 39 actividades
+de producto, seis adicionales sólo en la rama experimental y
+108 tareas históricas, con prioridades y reservas actualizadas.
+
+El criterio de autonomía prohíbe una dependencia operativa
+obligatoria de Windows, Bridge, FFmpeg en computadora externa u
+otro servicio adicional. Preferir decodificación nativa de la
+mejor variante compatible, luego una variante menor cuando proceda;
+la investigación local de fuentes incompatibles distingue
+decodificación, remultiplexación y transcodificación. Una conversión
+Linux a 0.71 veces tiempo real no demuestra reproducción Roku ni
+ABI compatible. La falta de una interfaz soportada debe quedar
+registrada con evidencia y no sustituye el objetivo por dependencia
+externa. Las pruebas físicas del producto no califican el motor.
+
+Definition of Done de cada incremento
+-------------------------------------
+
+Crear rama temporal desde su línea de integración, worktree y reserva
+de archivos; caracterizar RED/GREEN y verificar de forma
+independiente. Presentar un PR hacia su destino correcto y verificar
+el CI al OID exacto. Integrar de manera automatizada sólo al satisfacer
+protecciones y controles. Comprobar que la genealogía y los OID
+originales sean alcanzables desde el destino; actualizar el registro
+canónico. Antes del retiro de referencias temporales, volver a
+consultar el OID remoto, demostrar redundancia por ascendencia y
+preservar objetos únicos. Esta comprobación forma parte de terminado,
+sin force push, sin reescritura y sin incorporar ramas de recepción al
+producto como si fueran fuentes. Si existen genealogías divergentes
+del transportador o controlador, conservarlas y analizar separadamente
+la custodia; no retirar objetos que sólo estén en ellas.
+
+La recepción ordinaria conserva privilegios mínimos; la publicación
+de workflows requiere la credencial con permiso diferenciado. No
+incluir tokens en mensajes, Git ni evidencia; DevOps verificará la
+ruta autorizada con gestor seguro. No inferir éxito hospedado del
+workflow experimental a partir de CI de producto ni del ensayo
+local. El permiso pendiente no bloquea tareas de código independientes.
+
+LAB-0010 y LAB-0011 siguen como referencias inmutables de 2.0.57.
+Distinguirlos por ID, revisión y SHA-256 del recibo privado, no por
+versión solamente. Dirección realiza cualificación de LAB-0011:
+todos sus criterios físicos siguen NOT_RUN en ausencia de retorno
+individualizado. La campaña anterior permanece PARTIAL. Construir
+un laboratorio nuevo sólo tras demostrar incremento funcional,
+identidad de fuentes y herramientas y admisión del corte exacto;
+no repetir paquetes ni modificar artefactos históricos.
+
+Conciliación de ramas de recepción
+---------------------------------
+
+En la auditoría, trece referencias de bundles en once commits del
+transportador se cotejaron con los destinos: doce ya integradas
+en sus respectivas genealogías y el incremento de workflow
+6a335cbd todavía separado. El transportador y el controlador tienen
+historia operativa propia; no se fusionan a ciegas ni se retiran
+mientras conserven objetos únicos o sirvan para ingreso confiable.
+
+La ejecución hospedada 52637897799 concluyó con éxito sus dos
+etapas de verificación y retiro. Una nueva consulta remota confirmó
+la ausencia de las siete referencias redundantes tras preservar
+todos sus OID por ascendencia. En ese punto se anunciaron seis
+referencias: develop, test, main y la línea experimental sin
+cambios, más las dos referencias operativas de ingreso. No se
+eliminaron objetos únicos. Esta comprobación es una observación
+del punto de control, no garantía de una lista remota invariante:
+cada nuevo incremento vuelve a demostrar preservación antes de
+retirar su referencia temporal.

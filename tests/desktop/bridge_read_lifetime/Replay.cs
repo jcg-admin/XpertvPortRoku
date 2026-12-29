@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Reflection;
 
 internal static partial class Replay
 {
@@ -50,10 +51,38 @@ internal static partial class Replay
         for (int i = 0; i < completeSegment.Length; i++)
             if (completeSegment[i] != largeSegment[i]) throw new InvalidOperationException("Segment bytes changed");
         Console.WriteLine("PASS A current owner receives the complete segment across multiple blocks");
+        // El mismo arnés reproduce la interfaz anterior y la nueva.
+        MethodInfo readPlaylist = typeof(Replay).GetMethod("ReadSharedText", BindingFlags.Static | BindingFlags.NonPublic);
+        Func<Func<bool>, string> readOwned = owner => (string)readPlaylist.Invoke(null,
+            readPlaylist.GetParameters().Length == 1 ? new object[] { playlist } : new object[] { playlist, owner });
+        string longPlaylist = "#EXTM3U\n# " + new string('ñ', 200000) + "\n";
+        File.WriteAllText(playlist, longPlaylist, new System.Text.UTF8Encoding(true));
+        int failures = 0;
+        readChecks = 0;
+        if (readOwned(() => { readChecks++; return false; }) != "" || readChecks != 1)
+        {
+            Console.WriteLine("FAIL Retired owner cannot open a playlist");
+            failures++;
+        }
+        else Console.WriteLine("PASS Retired owner cannot open a playlist");
+        readChecks = 0;
+        if (readOwned(() => ++readChecks == 1) != "" || readChecks != 2)
+        {
+            Console.WriteLine("FAIL Retirement during playlist read drops all text");
+            failures++;
+        }
+        else Console.WriteLine("PASS Retirement during playlist read drops all text");
+        readChecks = 0;
+        if (readOwned(() => { readChecks++; return true; }) != longPlaylist || readChecks < 4)
+        {
+            Console.WriteLine("FAIL Current owner reads complete UTF-8 playlist across blocks");
+            failures++;
+        }
+        else Console.WriteLine("PASS Current owner reads complete UTF-8 playlist across blocks");
         int live = 0;
         foreach (string fd in Directory.EnumerateFiles("/proc/self/fd"))
-            if (new FileInfo(fd).LinkTarget == path) live++;
+            if (new FileInfo(fd).LinkTarget == path || new FileInfo(fd).LinkTarget == playlist) live++;
         Console.WriteLine("Fixture handles remaining=" + live);
-        return live == 0 ? 0 : 1;
+        return live == 0 && failures == 0 ? 0 : 1;
     }
 }

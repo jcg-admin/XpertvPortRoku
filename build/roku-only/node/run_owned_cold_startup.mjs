@@ -27,11 +27,13 @@ const keyHandler = scene.match(/^function onKeyEvent\([^\n]*\n[\s\S]*?^end funct
 const libraryRequest = /^sub OnLibraryStartRequested\(/mi.test(scene)
   ? matchSub("OnLibraryStartRequested")
   : "sub OnLibraryStartRequested()\nend sub";
-const files = [activation, keyHandler[0], libraryRequest,
+const wiring = scene.match(/^function WireMainUiObservers\([^\n]*\n[\s\S]*?^end function/m);
+const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0]] : []),
+  "function CheckObserverRejection() as Boolean\nreturn " + (phase === "ack" || phase.startsWith("observers-")) + "\nend function",
   "function CheckLibraryAck() as Boolean\nreturn " + (["ack", "ack-red"].includes(phase)) + "\nend function",
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
-  ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
+  ...["FinishIntro", "TryEnterHome", "ShowHome", ...(scene.includes("sub RetireIntroTimer(") ? ["RetireIntroTimer"] : [])].map(matchSub),
   read("source/AppTitleVersionLabel.brs"),
   "function FixtureManifest() as Object\nreturn {title:" + quote(title) +
     ",major_version:" + quote(major_version) + ",minor_version:" + quote(minor_version) +
@@ -48,11 +50,17 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  if (phase === "ack-red") {
+  if (phase.startsWith("observers-")) {
+    const failures = phase === "observers-red" ? 12 : 0;
+    const passes = 17 - failures;
+    assert.equal(result.stdout.match(/^FAIL \{/gm)?.length ?? 0, failures);
+    assert.equal(result.stdout.match(/^PASS \{/gm)?.length ?? 0, passes);
+    assert.match(result.stdout,new RegExp("FAILURES= " + failures + "\\s*$"));
+  } else if (phase === "ack-red") {
     assert.equal(result.stdout.match(/^FAIL \{/gm)?.length, 5);
     assert.match(result.stdout,/FAILURES= 5\s*$/);
   } else {
-    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 12 : phase === "library" ? 12 : phase === "activation" ? 9 : 5);
+    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 24 : phase === "library" ? 12 : phase === "activation" ? 9 : 5);
     assert.match(result.stdout,/FAILURES= 0\s*$/);
   }
 } finally {

@@ -3,12 +3,8 @@ sub init()
     m.homeScreen  = m.top.FindNode("homeScreen")
     m.debugScreen = m.top.FindNode("debugScreen")
     m.introAudio  = m.top.FindNode("introAudio")
-    if m.debugScreen <> invalid then m.debugScreen.ObserveField("action", "OnDebugAction")
-    m.top.ObserveField("showDebug", "OnShowDebug")
     m.settingsScreen = m.top.FindNode("settingsScreen")
-    if m.settingsScreen <> invalid then m.settingsScreen.ObserveField("action", "OnSettingsAction")
-    m.top.ObserveField("showSettings", "OnShowSettings")
-    m.top.ObserveField("sessionStale", "OnSessionStale")
+    m.uiObserversReady = WireMainUiObservers()
 
     if m.top.deferLibraryActivation <> true
         ActivateMainUi()
@@ -17,8 +13,26 @@ sub init()
         OnLibraryStartRequested()
     end if
 end sub
+function WireMainUiObservers() as Boolean
+    debugReady = true
+    if m.debugScreen <> invalid then debugReady = m.debugScreen.ObserveField("action", "OnDebugAction")
+    showDebugReady = m.top.ObserveField("showDebug", "OnShowDebug")
+    settingsReady = false
+    if m.settingsScreen <> invalid then settingsReady = m.settingsScreen.ObserveField("action", "OnSettingsAction")
+    showSettingsReady = m.top.ObserveField("showSettings", "OnShowSettings")
+    sessionReady = m.top.ObserveField("sessionStale", "OnSessionStale")
+    ready = debugReady and showDebugReady and settingsReady and showSettingsReady and sessionReady
+    if ready then return true
+    ' Retirar sólo los observadores instalados por esta activación fallida.
+    if m.debugScreen <> invalid and debugReady then m.debugScreen.UnobserveField("action")
+    if showDebugReady then m.top.UnobserveField("showDebug")
+    if settingsReady then m.settingsScreen.UnobserveField("action")
+    if showSettingsReady then m.top.UnobserveField("showSettings")
+    if sessionReady then m.top.UnobserveField("sessionStale")
+    return false
+end function
 sub ActivateMainUi()
-    if m.mainUiActivated = true then return
+    if m.mainUiActivated = true or m.uiObserversReady <> true then return
     if m.top.deferLibraryActivation = true
         if m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid then return
     end if
@@ -59,12 +73,30 @@ sub OnLibraryStartRequested()
 end sub
 
 sub PlayStartupIntro()
-    if m.introTimer <> invalid then m.introTimer.control = "stop"
-    m.introTimer = CreateObject("roSGNode", "Timer")
-    m.introTimer.duration = 0.5
-    m.introTimer.repeat   = false
-    m.introTimer.ObserveField("fire", "OnIntroTimeout")
-    m.introTimer.control  = "start"
+    if m.introDone then return
+    RetireIntroTimer()
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid
+        FinishIntro()
+        return
+    end if
+    timer.duration = 0.5
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnIntroTimeout")
+        timer.UnobserveField("fire")
+        FinishIntro()
+        return
+    end if
+    m.introTimer = timer
+    timer.control = "start"
+end sub
+sub RetireIntroTimer()
+    timer = m.introTimer
+    m.introTimer = invalid
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
 end sub
 sub OnIntroAudioState(event as Object)
     st = SafeStr(event.GetData())
@@ -74,15 +106,16 @@ sub OnIntroAudioState(event as Object)
     end if
 end sub
 sub OnIntroTimeout(event as Object)
+    if event = invalid or m.introTimer = invalid then return
+    sender = event.GetRoSGNode()
+    if sender = invalid then return
+    if not m.introTimer.IsSameNode(sender) then return
     FinishIntro()
 end sub
 sub FinishIntro()
     if m.introDone then return
     m.introDone = true
-    if m.introTimer <> invalid
-        m.introTimer.control = "stop"
-        m.introTimer = invalid
-    end if
+    RetireIntroTimer()
     if m.introAudio <> invalid
         m.introAudio.UnobserveField("state")
         m.introAudio.control = "stop"

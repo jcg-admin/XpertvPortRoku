@@ -226,6 +226,92 @@ para consultar CI pública y obligatorio para abrir PR. Limita la
 credencial al fork y a la operación; no la pases en argumentos ni la
 registres. La autenticación del transporte Git se valida por separado.
 
+Recuperación puntual del workflow experimental
+---------------------------------------------
+
+La recepción de código experimental ya publicado no acredita la
+recepción del workflow. El conector rechazó la escritura en
+.github/workflows/ por falta del permiso específico. Se conserva
+el bundle exacto de contingencia, sin reescribir sus commits:
+
+* SHA-256: ffbe0eacfc5a33498c933f2d081597eae0d2f355ef8e65cdae8f6ad9bf4b2091.
+* Prerrequisito: a088929372c2a95ec4d81f2d5ae23acb22d9e6d6.
+* Entrega original: 6a335cbd48765b2a153c24d9344dd2be2b9850da.
+* Ancla experimental observada: b0b1353d76f5486dfd23c635aeaaf739fee270f3.
+
+Desde Git Bash, en el checkout limpio que contiene la receta revisada,
+descarga previamente el bundle original fuera del árbol versionado.
+Usa el gestor de credenciales Git existente, sin copiar tokens a la
+conversación ni guardarlos en scripts. Sustituye la ruta del archivo
+por la ubicación de su descarga; ejecuta un único bloque::
+
+   (
+       set -eu
+
+       snapshot="/d/Proyectos/XpertvPortRoku/snapshot"
+       bundle="$(cygpath -aw "$snapshot/xpr-experimental-ci-6a335cbd-contingency.bundle")"
+
+       python3 -B .agents/tools/publication.py install
+       python3 -B .agents/tools/publication.py check
+
+       anchor=b0b1353d76f5486dfd23c635aeaaf739fee270f3
+       head=$(python3 -B .agents/tools/workflow_recovery.py prepare "$bundle" \
+           --experimental-anchor "$anchor")
+       python3 -B .agents/tools/workflow_recovery.py apply "$head"
+
+       git ls-remote origin refs/heads/feature/experimental-media-continuity
+   )
+
+Actualiza anchor sólo con una punta experimental completa revisada,
+descendiente del ancla histórica indicada.
+
+La preparación verifica el SHA del bundle, su única ref, la topología
+original y G01/G02. Sólo genera un commit de merge de dos padres
+ordenados con el árbol calculado por Git: primero la punta experimental
+observada, luego la entrega original, que conserva sus propios dos
+padres. Si el único conflicto es doc/architecture/media.rst, admite
+la unión de dos sufijos independientemente agregados al mismo
+contenido base; conserva ambos. Ante otros conflictos, ediciones
+del prefijo común o cambio del ancla, se detiene; no hay rebase, squash, escritura en upstream,
+modificación de ramas permanentes ni force push. El modo apply prueba
+primero un push --dry-run, y el pre-push vigente comprueba nuevamente
+el destino permitido, el SHA previo y el rango completo. El dry-run
+no garantiza permiso de modificación de workflows; el push y la
+lectura remota deben confirmar el resultado.
+
+Tras verificar la rama, abre su PR hacia feature/experimental-media-engine
+mediante el conector autorizado. Comprueba la identidad exacta del head,
+CI correspondiente y revisión independiente antes de integrar mediante
+merge. Una recepción exitosa no es una ejecución de CI; mientras no
+exista un run funcional hospedado de ese SHA, su estado es NOT_RUN.
+Si GitHub vuelve a rechazar el permiso de escritura del workflow,
+no se publica por otro carril sin autorización.
+
+La cuenta propietaria del fork autorizado
+https://github.com/jcg-admin/XpertvPortRoku.git debe conceder
+el alcance mínimo de escritura al repositorio: Contents de
+lectura/escritura y Workflows de lectura/escritura, además de
+Pull requests de lectura/escritura si se requiere administrar PR.
+Se recomienda una GitHub App dedicada, limitada al fork, con
+credenciales de instalación de corta vida; esta receta no modifica
+permisos. La credencial HTTPS existente debe cubrir los mismos
+recursos; se usa el gestor seguro de credenciales, sin GitHub CLI
+ni PAT pegados al chat.
+
+El mecanismo de retiro de referencias sólo produce un plan comprobado::
+
+   python3 -B .agents/tools/workflow_recovery.py retirement-plan
+
+La selección contiene siete referencias de recepción ya preservadas
+en develop o en la rama experimental. Se exige cada OID original
+remoto y su ascendencia al destino actual, que debe conservar la
+punta revisada. No borra ninguna rama. Una ref ausente se registra
+ALREADY_RETIRED sólo si el destino sigue preservando su OID; una ref
+modificada o una genealogía no preservada detiene el plan. El carrier del payload y el controlador conservan historia
+operativa única y no se retiran por parecer temporales. Las ramas
+permanentes tampoco se retiran; después de cada PR sólo se elimina
+la rama temporal una vez verificada su preservación e integración.
+
 Trabajo concurrente
 -------------------
 

@@ -1,0 +1,11 @@
+{
+  "base":"72adc13b4fceb8f05c37361bc9c5ecac9c37bb4e",
+  "scope":"native_codec_metadata_shapes",
+  "environment":{"platform":"Linux","node":"22.16.0","brs":"0.45.0"},
+  "command":"node build/roku-only/node/run_codec_identity.mjs LIBRARY_SOURCE ABSOLUTE_BRS_CLI PHASE",
+  "red":{"phase":"malformed-red","pass_before_abort":16,"failure":"ToStr is not a function; no terminal summary"},
+  "green":{"phase":"malformed-green","pass":21,"fail":0},
+  "regressions":{"codec_identity":16,"avc_evidence":11},
+  "acceptance":"Objetos y listas no representan códecs ni contenedores escalares. No bloquear evidencia válida hermana o anidada ni inferir un códec o contenedor.",
+  "provider":"NOT_RUN","roku_physical":"NOT_RUN","windows_native":"NOT_RUN","package":"NOT_RUN"
+}
