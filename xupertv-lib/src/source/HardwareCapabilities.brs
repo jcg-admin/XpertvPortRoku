@@ -81,11 +81,12 @@ end function
 function Hardware_VariantSupported(info as Object, codecLabel as String, height as Dynamic) as Dynamic
     family = Hardware_CodecSupported(info, codecLabel)
     if info = invalid then return family
-    if codecLabel <> "H.265/HEVC" and codecLabel <> "H.264/AVC" then return family
+    if codecLabel = "" then return family
     heightType = Type(height)
     if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
     if height > 1080
-        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3900 y 3930.
+        ' El límite de reproducción documentado no depende del códec declarado.
+        ' La tabla de Roku documenta 1080p como límite del Express 3900 y 3930.
         ' https://developer.roku.com/dev/docs/hardware
         for each value in [info.model, info.modelNumber]
             model = UCase(SafeStr(value).Trim())

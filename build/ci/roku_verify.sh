@@ -137,6 +137,7 @@ printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green
 run_directed run_caption_roster green
+run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
