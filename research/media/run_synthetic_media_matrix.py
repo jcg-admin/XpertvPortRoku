@@ -32,6 +32,17 @@ def check_timeline(instants, rate, expected_frames):
     return points[-1] - start
 
 
+def check_segments(segments, rate, expected_segments, seconds):
+    """Comprueba nombres canónicos y una sola línea temporal de video."""
+    actual_names = [name for name, _ in segments]
+    if actual_names != [f"segment-{index:03d}.ts" for index in range(expected_segments)]:
+        raise ValueError("Missing or unexpected segment identities")
+    if any(not instants for _, instants in segments):
+        raise ValueError("Missing video frames in segment")
+    points = [pts for _, instants in segments for pts in instants]
+    check_timeline(points, rate, seconds * rate)
+
+
 def check_tracks(streams, video_codec):
     """Exige pistas por tipo, formato e idioma reportados por el demuxer."""
     observed = [(track["codec_type"], track["codec_name"],
@@ -121,27 +132,37 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
            "0:a", "-f", "null", "-")
     segments = 0
     if seconds >= 60:
-        invoke(ffmpeg, *common, "-i", output, "-map", "0:v:0", "-map", "0:a", "-c", "copy",
-               "-f", "segment", "-segment_time", 2, work / "segment-%03d.ts")
-        paths = sorted(work.glob("segment-*.ts"))
-        points = []
-        for path in paths:
+        invoke(ffmpeg, *common, "-threads", "2", "-i", source, "-map", "0:v:0",
+               "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
+               "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-g", fps * 2,
+               "-sc_threshold", 0, "-c:a", "copy", "-f", "segment", "-segment_time", 2,
+               work / "segment-%03d.ts")
+        observed_segments = []
+        for path in sorted(work.glob("segment-*.ts")):
             observed = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
-                                         "-show_frames", "-show_entries",
-                                         "frame=best_effort_timestamp_time", "-of", "json", path))
-            frames = observed["frames"]
-            if not frames:
-                raise ValueError("Missing video frames in segment")
-            points.extend(frame["best_effort_timestamp_time"] for frame in frames)
-        if len(paths) != seconds // 2:
-            raise ValueError("Unexpected segment count")
-        check_timeline(points, fps, fps * seconds)
-        segments = len(paths)
+                                         "-show_streams", "-show_frames", "-show_entries",
+                                         "frame=best_effort_timestamp_time:stream=codec_name", "-of", "json", path))
+            if [track["codec_name"] for track in observed["streams"]] != ["h264"]:
+                raise ValueError("Expected encoded AVC video in each segment")
+            observed_segments.append((path.name, [frame["best_effort_timestamp_time"]
+                                                 for frame in observed["frames"]]))
+        check_segments(observed_segments, fps, seconds // 2, seconds)
+        # Control negativo sobre el inventario observado, sin alterar ningún archivo.
+        missing = observed_segments[:1] + observed_segments[2:]
+        try:
+            check_segments(missing, fps, seconds // 2, seconds)
+        except ValueError as error:
+            if str(error) != "Missing or unexpected segment identities":
+                raise
+        else:
+            raise ValueError("Missing segment was not detected")
+        segments = len(observed_segments)
     return dict(width=width, height=height, fps=fps, profile=advertised,
                 frames=fps * seconds, media_seconds=seconds, wall_seconds=round(elapsed, 4),
                 speed_ratio=round(seconds / elapsed, 3),
                 conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
-                ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, av_decode="PASS",
+                ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, ts_missing_segment="REJECTED" if segments else "NOT_RUN",
+                ts_path="HEVC_TO_AVC_SEGMENT_MUX" if segments else "NOT_RUN", av_decode="PASS",
                 decoded_video_pts="PASS", output_video_geometry="PASS",
                 muxed_tracks="PASS", decoded_audio_tones="PASS")
 
