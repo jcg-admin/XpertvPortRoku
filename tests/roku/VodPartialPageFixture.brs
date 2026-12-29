@@ -143,6 +143,7 @@ sub Main()
     CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
     CheckPageObserverFailures()
+    CheckPageLifecycle()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -605,4 +606,28 @@ sub CheckRecommendedPageEnvelope()
     PreparePage()
     OnVodPageResp(EventFor(m.itemTask,{recommendList:[{assetList:[{contentId:"not-for-vod"}]}],totalSize:3}))
     check_value("Grouped home envelope is not accepted in movie or series catalog", true, m.rawItems.Count() = 2 and m.vodPage = 1 and m.vodFailedPage = 2)
+end sub
+
+
+sub CheckPageLifecycle()
+    PreparePage()
+    completed = m.itemTask
+    OnVodPageResp(EventFor(completed, {assetList:[{contentId:"C"}],totalSize:3}))
+    check_value("Successful page releases both callbacks without stopping completed work", true, completed.detached.Count() = 2 and completed.detached[0] = "rawResp" and completed.detached[1] = "error" and completed.control = "RUN" and m.itemTask = invalid)
+    PreparePage()
+    malformed = m.itemTask
+    OnVodPageResp(EventFor(malformed, {assetList:"bad"}))
+    check_value("Malformed page detaches both callbacks and preserves partial results", true, malformed.detached.Count() = 2 and malformed.detached[0] = "rawResp" and malformed.detached[1] = "error" and malformed.control = "RUN" and m.vodFailedPage = 2 and m.items.Count() = 2)
+    PreparePage()
+    failed = m.itemTask
+    OnVodPageError(EventFor(failed, "timeout_20s"))
+    check_value("Terminal transport error detaches callbacks without stopping finished work", true, failed.detached.Count() = 2 and failed.detached[0] = "rawResp" and failed.detached[1] = "error" and failed.control = "RUN" and m.vodFailedPage = 2)
+    PreparePage()
+    replaced = m.itemTask
+    LoadVodPage(3)
+    current = m.itemTask
+    OnVodPageResp(EventFor(replaced, {assetList:[{contentId:"stale"}],totalSize:3}))
+    check_value("Replaced page detaches and stops only old owner", true, replaced.detached.Count() = 2 and replaced.detached[0] = "rawResp" and replaced.detached[1] = "error" and replaced.control = "STOP" and current.detached.Count() = 0 and current.control = "RUN" and m.itemTask.IsSameNode(current))
+    RetireCatalogItemTask()
+    check_value("Catalog retirement detaches and stops active task", true, current.detached.Count() = 2 and current.detached[0] = "rawResp" and current.detached[1] = "error" and current.control = "STOP" and m.itemTask = invalid)
 end sub
