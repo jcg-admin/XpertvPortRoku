@@ -5,6 +5,7 @@ sub init()
     m.avcMark = m.top.FindNode("avcMark")
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
+    m.audioCapability = m.top.FindNode("audioCapability")
     m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
     m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
     m.idx = 0
@@ -39,10 +40,7 @@ sub OnSettingsShown(event as Object)
         m.codec2.color = "0xA4DEFFFF"
         m.codec2.text = guidance.alternativeNote
     end if
-    m.labels[2].text = Tern(v4a10(), "   PIN +18 configurado", "   Configurar PIN +18")
-    m.labels[3].visible = v4a10()
-    m.bgs[3].visible = m.labels[3].visible
-    if not m.labels[3].visible and m.idx = 3 then m.idx = 2
+    m.labels[2].text = Tern(v4a10(), "   Cambiar PIN +18", "   Configurar PIN +18")
     m.status.text = ""
     HighlightSettings()
 end sub
@@ -56,6 +54,11 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
     presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
+    if m.audioCapability <> invalid
+        aac = Hardware_DecodeAudio(deviceInfo, "aac")
+        eac3 = Hardware_DecodeAudio(deviceInfo, "eac3")
+        m.audioCapability.text = "Audio del equipo: AAC " + HardwareSupportStatusText(aac) + " · Dolby Digital Plus " + HardwareSupportStatusText(eac3)
+    end if
 end sub
 function CodecMarkColor(value as Dynamic) as String
     if value = invalid then return "0x94A3B8FF"
@@ -89,7 +92,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     return false
 end function
 sub ActivateSetting()
-    if m.idx = 0
+    if m.top.visible = false then return
+    if m.idx = 3
+        ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
+        m.status.color = "0xA4DEFFFF"
+        m.status.text = "Estado de red de Roku actualizado."
+    else if m.idx = 0
         m.confirmAction = "history"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Borrar historial"
@@ -111,7 +119,7 @@ sub ActivateSetting()
         m.top.GetScene().dialog = dlg
     else if m.idx = 2 and not v4a10()
         OpenPin("create1", "Crear PIN +18", "Escribe un PIN numérico de 4 dígitos.")
-    else
+    else if m.idx = 2
         OpenPin("current", "Cambiar PIN +18", "Escribe el PIN actual.")
     end if
 end sub
@@ -234,10 +242,7 @@ sub OnSettingsPinButton(event as Object)
     end if
 end sub
 sub RefreshParentalOptions()
-    configured = v4a10()
-    m.labels[2].text = Tern(configured, "   PIN +18 configurado", "   Configurar PIN +18")
-    m.labels[3].visible = configured
-    m.bgs[3].visible = configured
+    m.labels[2].text = Tern(v4a10(), "   Cambiar PIN +18", "   Configurar PIN +18")
     HighlightSettings()
 end sub
 sub OnSettingsPinClosed(event as Object)

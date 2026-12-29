@@ -56,6 +56,13 @@ sub OnVodHostPicked(event as Object)
     m.probeTask = invalid
     if deadline <> invalid then RetireVodAlternateProbeDeadline()
     outcome = SafeStr(src.sourceOutcome)
+    src.UnobserveField("okUrl")
+    if outcome = "access_denied"
+        m.vodProbeAlternateIndex = invalid
+        src.control = "STOP"
+        FailVodProbeAccess()
+        return
+    end if
     if deadline <> invalid
         if deadline.index = invalid and deadline.clock.TotalMilliseconds() >= 6000
             FinishInitialVodProbeDeadline(true, outcome)
@@ -65,13 +72,6 @@ sub OnVodHostPicked(event as Object)
     indexOverride = m.vodProbeAlternateIndex
     m.vodProbeAlternateIndex = invalid
     if indexOverride <> invalid
-        if outcome = "access_denied"
-            m.playingVod = false
-            SetVodPlaybackState("PLAYBACK_FAILED")
-            SetPlaybackUiState("error")
-            m.top.state = "error"
-            return
-        end if
         if Type(m.vodUrls) <> "roArray" then return
         if indexOverride < 0 or indexOverride >= m.vodUrls.Count() then return
         alternateFormat = SafeStr(src.observedFormat)
@@ -85,10 +85,8 @@ sub OnVodHostPicked(event as Object)
             return
         end if
     end if
-    if outcome = "non_media" or outcome = "access_denied"
-        if outcome = "non_media"
-            if TryNextVodVariant("hosts_agotados") then return
-        end if
+    if outcome = "non_media"
+        if TryNextVodVariant("hosts_agotados") then return
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("error")
@@ -283,10 +281,7 @@ sub OnVodAlternateProbeDeadline(event as Object)
         return
     end if
     if outcome = "access_denied"
-        m.playingVod = false
-        SetVodPlaybackState("PLAYBACK_FAILED")
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodProbeAccess()
         return
     end if
     ProbeVodAlternateRoute(deadline.index + 1)
@@ -294,7 +289,11 @@ end sub
 
 sub FinishInitialVodProbeDeadline(expired as Boolean, outcome = "" as String)
     ' Una respuesta tardía no aporta formato al arranque.
-    denied = outcome = "access_denied" or outcome = "non_media"
+    if outcome = "access_denied"
+        FailVodProbeAccess()
+        return
+    end if
+    denied = outcome = "non_media"
     if not denied and Type(m.vodUrls) = "roArray"
         for idx = 0 to m.vodUrls.Count() - 1
             url = LCase(SafeStr(m.vodUrls[idx]))
@@ -316,5 +315,16 @@ sub FinishInitialVodProbeDeadline(expired as Boolean, outcome = "" as String)
     else
         SetPlaybackUiState("error")
     end if
+    m.top.state = "error"
+end sub
+
+
+sub FailVodProbeAccess()
+    m.playingVod = false
+    m.top.lastErrorCode = 0
+    m.top.lastErrorMessage = "El servidor no autorizó esta fuente."
+    m.top.lastErrorDetail = "vod_probe_access_denied"
+    SetVodPlaybackState("PLAYBACK_FAILED")
+    SetPlaybackUiState("error")
     m.top.state = "error"
 end sub

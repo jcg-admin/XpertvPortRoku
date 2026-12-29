@@ -11,7 +11,7 @@ const read = name => readFileSync(join(source, "components", name), "utf8");
 const xml = read("VideoPlayer/VideoPlayer.xml");
 assert.match(xml, /<Label id="subShadow" translation="\[142,812\]" width="1636" height="156"/);
 assert.match(xml, /<Poster id="vodCoverFrame"[^>]*translation="\[64,676\]"/);
-const routine = read("ApplicationSubtitles.brs").match(
+const routine = read("VideoPlayer/subtitles/ApplicationSubtitles.brs").match(
   /^sub OnVodOsdVisibilityChanged\([^\r\n]*\)[\s\S]*?^end sub\b/m);
 if (phase === "green") {
   assert.ok(routine);

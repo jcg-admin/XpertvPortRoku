@@ -47,3 +47,14 @@ export function rokuHarnessURL(path, repo, {optional = false, explicit} = {}) {
 export function rokuHarnessLibraryPath(repo) {
   return sourceRoots(repo).at(-1);
 }
+
+// Los arneses conservan ambos cortes, sin preferir uno si están mezclados.
+export function videoBridgeFactory({source, repo, explicit}) {
+  const roots = source ? [resolve(source)] : sourceRoots(repo, explicit);
+  const members = ["source/VideoBridgeFactory.brs", "components/VideoPlayer/bridge/VideoBridgeFactory.brs"];
+  const found = roots.flatMap(root => members.map(member => ({member, path:join(root, member)})))
+    .filter(({path}) => isFile(path));
+  if (found.length === 0) throw new Error("Missing Roku Bridge factory");
+  if (found.length !== 1) throw new Error("Ambiguous Roku Bridge factory");
+  return found[0];
+}

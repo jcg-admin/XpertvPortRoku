@@ -3,12 +3,15 @@
     <interface>
         <field id="librarySignalOwner" type="node" />
         <field id="libraryStatus" type="string" />
+        <field id="bootstrapCode" type="string" />
     </interface>
     <script type="text/brightscript" uri="pkg:/components/BootstrapScene/BootstrapScene.brs" />
     <children>
+        <Rectangle width="1920" height="1080" color="0x081321FF" />
         <Label id="bootstrapError" visible="false" translation="[160, 420]"
                width="1600" height="140" wrap="true" horizAlign="center"
                color="0xA4DEFFFF" font="font:MediumSystemFont" />
         <Timer id="libraryDeadline" duration="6" repeat="false" />
+        <Timer id="activationDeadline" duration="6" repeat="false" />
     </children>
 </component>

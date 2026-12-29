@@ -19,7 +19,7 @@ function BuildPlayerMenuRows() as Object
 
     rows = []
     if m.menuMode = "live"
-        favVal = Tern(m.top.isFavorite = true, "★ En Favoritos", "☆ Agregar")
+        favVal = Tern(m.top.isFavorite = true, "En Favoritos", "Agregar")
         rows.Push({ id: "guide",  label: "Lista de canales",     val: "Abrir guía",     hasSub: false })
         rows.Push({ id: "audio",  label: "Idioma / Audio",       val: audioVal,         hasSub: true })
         rows.Push({ id: "subs",   label: "Subtítulos (CC)",      val: subVal,           hasSub: true })
@@ -28,7 +28,7 @@ function BuildPlayerMenuRows() as Object
         rows.Push({ id: "exit",   label: "Salir de TV en vivo",  val: "Inicio",         hasSub: false })
     else
         isPaused = (m.video <> invalid and m.video.state = "paused")
-        playVal = Tern(isPaused, "▶ Reanudar", "⏸ Pausar")
+        playVal = Tern(isPaused, "Reanudar", "Pausar")
         cfgs = SubSizeConfigs()
         sign = "+"
         if m.subOffset < 0 then sign = ""

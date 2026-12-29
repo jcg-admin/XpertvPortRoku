@@ -1,0 +1,42 @@
+name: Dot intake reviewed documentation
+on:
+  push:
+    branches: [intake/dot/reviewed-runner]
+
+permissions: {}
+
+concurrency:
+  group: xpr-reviewed-caption-guide
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/reviewed-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify reviewed documentation bundle without publishing
+        run: sh build/ci/github_intake_reviewed.sh verify
+
+  promote:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/reviewed-runner'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reverify on a fresh runner and promote only the reviewed documentation commit
+        env:
+          XPR_INTAKE_TOKEN: ${{ github.token }}
+        run: sh build/ci/github_intake_reviewed.sh promote

@@ -609,25 +609,30 @@ sub LoadItemsForCurrentCategory()
     end if
     m.gridState = "loading"
     RenderGrid()
-    m.activeItemCacheKey = cacheKey
-    m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
-    if m.itemTask = invalid
-        m.activeItemCacheKey = invalid
-        if nav.id = "vivo" and m.startupActive = true
-            if TryNextStartupCategory() then return
-            m.startupActive = false
+    candidate = Api_OpTask("channels", { columnId: GetCatId(cat) })
+    if candidate <> invalid
+        responseObserved = candidate.ObserveField("rawResp", "OnItemsResp")
+        errorObserved = candidate.ObserveField("error", "OnItemsError")
+        if responseObserved = true and errorObserved = true
+            m.activeItemCacheKey = cacheKey
+            m.itemTask = candidate
+            candidate.control = "RUN"
+            return
         end if
-        if m.fullPanelWaiting = true
-            m.fullPanelWaiting = false
-            m.fullPanelMode = "categories"
-            RenderFullLivePanel()
-        end if
-        SetGridError("channelList", "operation_unavailable")
-        return
+        candidate.UnobserveField("rawResp")
+        candidate.UnobserveField("error")
+        candidate.control = "STOP"
     end if
-    m.itemTask.ObserveField("rawResp", "OnItemsResp")
-    m.itemTask.ObserveField("error",   "OnItemsError")
-    m.itemTask.control = "RUN"
+    if nav.id = "vivo" and m.startupActive = true
+        if TryNextStartupCategory() then return
+        m.startupActive = false
+    end if
+    if m.fullPanelWaiting = true
+        m.fullPanelWaiting = false
+        m.fullPanelMode = "categories"
+        RenderFullLivePanel()
+    end if
+    SetGridError("channelList", "operation_unavailable")
 end sub
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
@@ -1011,6 +1016,8 @@ sub RenderHeader()
     m.titleAccent.visible = true
     m.sectionSub.visible = true
     m.sectionSub.translation = [0, 98]
+    m.sectionSub.width = 1200
+    m.sectionSub.height = 30
     m.catRow.translation = [40, 160]
     m.gridArea.translation = [40, 250]
     if nav.id = "home"
@@ -1024,11 +1031,14 @@ sub RenderHeader()
         if nav.id = "favs"
             m.eyebrow.visible = true
             m.eyebrow.text = "MIS CANALES FAVORITOS"
-            m.sectionSub.translation = [0, 40]
         else
             m.eyebrow.visible = false
-            m.sectionSub.translation = [0, 16]
         end if
+        ' Debajo del resumen y a la izquierda de la lista de canales.
+        m.sectionSub.translation = [0, 88]
+        m.sectionSub.width = 1044
+        m.sectionSub.height = 26
+        m.sectionSub.visible = m.gridState <> "loading" or m.uiNotice <> ""
         m.sectionTitle.visible = false
         m.titleAccent.visible = false
         m.catRow.translation = [20, 110]
@@ -1558,6 +1568,7 @@ sub RenderGrid()
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
+        if livePreviewLoading then m.activeLiveLoadingView = stateView
         stateView.CallFunc("PresentCatalogState", {
             state: m.gridState
             isLive: IsLiveSection(nav.id)
@@ -1590,6 +1601,9 @@ sub RenderGrid()
     end if
 end sub
 sub ClearGridArea()
+    loadingView = m.activeLiveLoadingView
+    m.activeLiveLoadingView = invalid
+    if loadingView <> invalid then loadingView.CallFunc("PresentCatalogState", {state:"clear"})
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = ""
@@ -2997,14 +3011,21 @@ sub OpenSeries(it as Object)
     m.activeItemCacheKey = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
-    m.itemTask = Api_OpTask("itemData", { contentId: m.seriesContentId })
-    if m.itemTask = invalid
-        SetGridError("itemData", "operation_unavailable") : return
+    candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
+    if candidate <> invalid
+        responseObserved = candidate.ObserveField("rawResp", "OnEpisodesResp")
+        errorObserved = candidate.ObserveField("error", "OnItemsError")
+        if responseObserved = true and errorObserved = true
+            m.episodeErrorSeriesId = m.seriesContentId
+            m.itemTask = candidate
+            candidate.control = "RUN"
+            return
+        end if
+        candidate.UnobserveField("rawResp")
+        candidate.UnobserveField("error")
+        candidate.control = "STOP"
     end if
-    m.episodeErrorSeriesId = m.seriesContentId
-    m.itemTask.ObserveField("rawResp", "OnEpisodesResp")
-    m.itemTask.ObserveField("error",   "OnItemsError")
-    m.itemTask.control = "RUN"
+    SetGridError("itemData", "operation_unavailable")
 end sub
 sub OnEpisodesResp(event as Object)
     sender = event.GetRoSGNode()
@@ -3309,7 +3330,7 @@ sub OnPlayerState(event as Object)
         m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
         detail = m.player.lastErrorDetail
         ClosePlayer()
-        if detail = "vod_4k_not_supported"
+        if detail = "vod_4k_not_supported" or detail = "vod_no_compatible_variant"
             ShowVodPlaybackError(true, detail)
         else
             ShowVodPlaybackError(true)
@@ -3345,7 +3366,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
     m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
     m.vodErrorChoice = 0
-    if formatError and detail = "vod_4k_not_supported" then m.vodErrorChoice = 1
+    if formatError and (detail = "vod_4k_not_supported" or detail = "vod_no_compatible_variant") then m.vodErrorChoice = 1
     if m.vodDetailMode <> ""
         m.vodDetailOverlay.visible = true
         m.content.visible = false

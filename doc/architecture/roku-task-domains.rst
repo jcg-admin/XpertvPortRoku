@@ -99,15 +99,16 @@ resultados al mismo origen en el registro de verificación; esta
 prueba no autoriza construir un ZIP de distribución ni instalar,
 publicar o admitir una versión.
 
-Arquitectura objetivo: biblioteca embebida
------------------------------------------
+Arquitectura objetivo P0: Modelo B, biblioteca embebida
+-------------------------------------------------------
 
-La composición plana anterior se conserva como vía de regresión;
-no satisface la arquitectura objetivo ni acredita el cargador nuevo.
+La composición plana queda limitada a la regresión explícita
+``development-flat-replay``. No satisface Modelo B, no es ruta de
+carga alternativa y no puede entrar al ZIP candidato.
 El objetivo de Dirección mantiene dos construcciones independientes:
 la biblioteca produce un artefacto SceneGraph con su propio manifiesto
 e identidad, y la aplicación anfitriona incorpora esa salida exacta
-como recurso local. Los recibos deben vincular revisión, herramientas,
+una sola vez como recurso local ``pkg:/lib/xupertv-lib.zip``. Los recibos deben vincular revisión, herramientas,
 versiones y SHA-256 tanto del artefacto de biblioteca como del recurso
 embebido en la salida anfitriona. El canal a instalar es sólo el
 anfitrión; no se instala ni se descarga otra aplicación o biblioteca.
@@ -131,6 +132,31 @@ fallbacks remotos de Playlet. La
 describe el ciclo de carga, los componentes con espacio de nombres y
 el manifiesto separado (incluido ``rsg_version=1.3``); su documentación
 de URL no sustituye una prueba del URI embebido en el equipo objetivo.
+
+Adjudicación y evidencia por nivel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Fuentes y CI:** verifica las raíces, manifiestos y configuraciones
+  de ``xupertv-app`` y ``xupertv-lib`` por separado, inventarios y
+  regresiones sobre el mismo OID. Distingue los dobles del runtime:
+  el plan o ZIP sintético sólo verifica los contratos que ejercita.
+* **Artefactos bajo custodia:** previa admisión, verifica el inventario
+  y SHA-256 real de la biblioteca. En el anfitrión, comprueba un único
+  miembro en ``lib/xupertv-lib.zip``, igualdad exacta de bytes, ausencia
+  de fuentes aplanadas de la biblioteca y correspondencia con ambos
+  manifiestos. Identifica por separado ambos builds y sus recibos.
+* **Roku físico:** una aprobación distinta permite instalar un ZIP
+  nuevo, arrancar en frío sin conectividad externa, confirmar la
+  carga local y la activación de ``LibraryRoot``, y probar rechazo
+  acotado de biblioteca ausente, dañada o incompatible. No se
+  intenta un fallback plano ni remoto.
+
+``XPR-ROKU-LAB-0004`` y su expediente histórico son inmutables.
+El nuevo ZIP anfitrión y su evidencia pertenecen a otra revisión
+adjudicada. No se arma ni reemplaza ningún ZIP productivo sin su
+Quality Gate y adjudicación específica de Dirección por fase.
+La admisión de fuentes, el resultado de CI o una autorización
+histórica no conceden permiso de construcción ni instalación.
 
 Una demostración local sólo acredita el contrato que ejecute. La
 verificación del canal instalado requiere, con autorización separada,
@@ -219,9 +245,9 @@ BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
   ``PlaybackTransportControls``, ``VodProgressPresentation`` y
   ``PlaybackMenuRows``.
 
-En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``
-y ``vod/`` agrupan sólo los pares XML/BrightScript de los productores
-de reproducción indicados abajo. No arrastres por proximidad los scripts
+En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``, ``vod/``
+y ``bridge/`` agrupan productores de reproducción. ``bridge/`` reúne
+el par XML/BrightScript del Task y su fábrica exclusiva. No arrastres por proximidad los scripts
 compartidos de ``source/``: sus consumidores no cambian por el traslado
 del XML.
 
@@ -242,10 +268,10 @@ del XML.
        Salida: ``rawResp``, ``error``; ambos notifican aun si se repite
        el valor.
    * - ``BridgeTask``
-     - ``bridge/``
-     - ``VideoBridgeFactory`` crea el nodo para reproducción. La
-       integración con Desktop es opcional; el canal no depende de
-       ella para una fuente compatible.
+     - ``VideoPlayer/bridge/``
+     - ``VideoBridgeFactory`` pertenece a ``VideoPlayer`` y crea el
+       nodo para reproducción. La integración con Desktop es
+       opcional; no se requiere para una fuente compatible.
      - Entrada: ``generation``, ``action``, ``bridgeHost``,
        ``payload``; salida: ``result``.
    * - ``ManifestProxy``
@@ -302,9 +328,68 @@ del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
 es compartido: no se duplica para autenticación, catálogo y reproducción.
 
 El sondeo de códec vive bajo ``HomeScreen/``, no bajo
-``VideoPlayer/``. Portal y Bridge conservan por separado sus
-fronteras ``portal/`` y ``bridge/``; ninguno queda subordinado al
-reproductor.
+``VideoPlayer/``. Portal conserva la frontera compartida ``portal/``.
+El cliente Roku de Bridge pertenece a ``VideoPlayer/bridge/``;
+``xupertv-desktop/bridge/`` permanece como producto separado. La
+agrupación no cambia el nombre SceneGraph ``BridgeTask``, sus campos
+ni su dependencia de ``ChannelUtilities``.
+
+Los perfiles de desarrollo conservan ese cliente; los perfiles
+propios excluyen el Task y mantienen la sustitución de su fábrica
+por la variante sin Bridge. Contrasta los URI activos y el inventario
+de ambos perfiles, compila fuentes y reproduce el replay. Las rutas
+anteriores del Task y de la fábrica se reconocen sólo para proyecciones,
+guardas y pruebas de revisiones históricas exactas; no se reescriben
+manifiestos o recibos registrados. El traslado no acredita empaquetado,
+ejecución de Desktop ni reproducción física.
+
+Criterios del límite de reproducción
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``bb04c2da``, ``VideoPlayer`` decide qué fuente activar y conserva
+el estado de reproducción. Es el único consumidor de ``VideoBridgeFactory``
+y el único XML que inserta ``PlaybackStatusOverlay``. En esa revisión
+el overlay aún está en la raíz de ``components/``; el traslado previsto
+a ``VideoPlayer/`` no cambia su XML ni mueve la política de interfaz.
+
+* **Puente opcional.** La fábrica lee la preferencia mediante
+  ``PcBridge_LoadHost`` y crea ``BridgeTask`` sin decidir la fuente.
+  ``VideoPlayer`` conserva generación, nodo solicitante y par host/SID:
+  valida nodo y generación antes de consumir el resultado; un cierre
+  se dirige al host de la sesión, no a la preferencia actual. El Task
+  recibe entradas, usa un puerto local y devuelve ``result`` con
+  generación y resultado de HTTP. No decide la ruta de reproducción
+  ni toma foco o control de la interfaz.
+* **Overlay.** El contrato sólo proyecta ``message`` y ``hint``,
+  ambos alias de etiquetas. ``PlaybackStatusProjection`` y
+  ``VideoViewportLayout`` son colaboradores del reproductor: éste
+  conserva el modo, el menú y el estado ocupado. El overlay no posee
+  temporizadores, llamadas de red ni la decisión de cancelar VOD.
+* **Extracción pendiente de justificar.** La proyección y el layout
+  repiten la regla de visibilidad por modo y menú; antes de extraer
+  un predicado común, prueba ambas transiciones. El Task repite
+  lanzamiento, espera y cancelación de HTTP con plazos y resultados
+  distintos según acción; un servicio común sólo procede si las
+  pruebas conservan los errores, plazos y retiro de cada solicitud.
+  El protocolo de Desktop y los auxiliares compartidos permanecen
+  fuera de la vista; no se crea un servicio por convenio de carpetas.
+
+La aceptación del límite requiere que la verificación estática
+``build/roku/verify_component_boundaries.py`` se ejecute en
+``build/ci/roku_verify.sh`` sobre el OID exacto. Debe rechazar URI
+productivos obsoletos, ausentes o con mayúsculas distintas; cargas
+de scripts remotas o que crucen proyectos; declaraciones o cargas
+duplicadas; y consumidores ajenos del Task o su fábrica. Las
+excepciones de recursos no ejecutables deben ser explícitas
+(por ejemplo, la imagen de arranque del anfitrión usada por Setup).
+Los localizadores históricos no son una segunda ruta del runtime.
+
+Complementa el resultado estático con compilación app/lib, inventarios
+de desarrollo y perfil propio y replay en el corte exacto. Incluye
+casos de resultado tardío, retiro del dueño y visibilidad al abrir o
+cerrar el menú. Esto verifica fuentes y contratos locales, no la
+resolución nativa de ``pkg:/``, una ejecución de Desktop o Roku, ni
+la aceptación global de la arquitectura.
 
 Auditoría de dependencias SceneGraph
 ------------------------------------
@@ -355,8 +440,9 @@ Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
 ``CatalogPosterArtwork``, ``LiveStartupRecovery`` y
 ``LiveBrowserPresentation``. Están agrupados en
 ``components/HomeScreen/``, junto con ``HomeScreen.xml`` y
-``HomeScreen.brs``. Mantén fuera a ``VideoPlayer``, Portal,
-Bridge y el sondeo de códec. No muevas vistas ni módulos de
+``HomeScreen.brs``. Mantén fuera a ``VideoPlayer`` y Portal; no
+mezcles el cliente de Bridge ni el sondeo de códec con estos
+colaboradores. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
 El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
 agrupan como componentes propios dentro de la pantalla.
@@ -391,8 +477,7 @@ arranque y los consumidores externos a la composición.
   ``SettingsScreen``, los tres scripts propios
   ``SettingsCodecPresentation``, ``SettingsConnectionPresentation``
   y ``SettingsOptionNavigation``. ``VideoPlayer`` carga
-  ``NativeAudioTracks``, ``VideoBridgeFactory``,
-  ``VodAudioPreference``, ``VodFallbackSelection`` y
+  ``NativeAudioTracks``, ``VodAudioPreference``, ``VodFallbackSelection`` y
   ``VodRouteContext``; ``ManifestProxy`` carga
   ``ManifestWindowLayout``, y ``TsAudioProxy`` carga
   ``TsAudioLanguagePolicy`` y ``TsProgramTables``.

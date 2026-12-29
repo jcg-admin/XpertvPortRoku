@@ -1,3 +1,4 @@
+import {videoBridgeFactory} from "./roku_harness_source.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -104,7 +105,12 @@ if (player.includes("Hardware_VariantSupported(")) {
   parts.push(routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"));
 }
 if (player.includes("ReadVideoBridgeHost(")) {
-  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+  parts.push(routine(readFileSync(videoBridgeFactory({source}).path, "utf8"), "ReadVideoBridgeHost"));
+}
+if (phase === "uhd-green") {
+  cases.push(["non-UHD definite rejection", `m.av1 = false
+RouteCase("Known rejected AV1 cannot start without optional Bridge", false, "", [Variant("AV1")], "", 0, 0)
+check_value("Known rejected AV1 identifies exhausted compatible variants", "vod_no_compatible_variant", m.top.lastErrorDetail)`, 6]);
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {

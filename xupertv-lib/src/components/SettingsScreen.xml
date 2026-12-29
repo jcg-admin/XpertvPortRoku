@@ -29,6 +29,9 @@
     <Label id="hevcMark" translation="[500,236]" width="360" height="38">
       <Font role="font" uri="font:BoldSystemFontFile" size="25" />
     </Label>
+    <Label id="audioCapability" translation="[900,236]" width="830" height="38" color="0xA4DEFFFF">
+      <Font role="font" uri="font:SystemFontFile" size="23" />
+    </Label>
     <Label id="codecStatus" translation="[190,288]" width="1540" height="38" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="23" />
     </Label>
@@ -56,8 +59,11 @@
     <Label id="opt2" text="   Configurar PIN +18" translation="[190,652]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
-    <Rectangle id="optBg3" translation="[190,726]" width="1540" height="64" color="0x101F38FF" />
-    <Label id="opt3" text="   Cambiar PIN +18" translation="[190,726]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+    <Label text="ESTADO DE RED" translation="[190,730]" color="0xA4DEFFFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="21" />
+    </Label>
+    <Rectangle id="optBg3" translation="[190,766]" width="1540" height="64" color="0x101F38FF" />
+    <Label id="opt3" text="   Actualizar estado de red de Roku" translation="[190,766]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
 

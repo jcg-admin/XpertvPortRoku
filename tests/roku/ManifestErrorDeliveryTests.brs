@@ -24,7 +24,11 @@ end function
 function EventNode() as Object
     return m.sender
 end function
-sub PlayUrl(url as String, headers as Object)
+sub PlayUrl(url as String, headers as Object, isLive = true as Boolean, format = "hls" as String)
+    m.dashFormat = format
+    m.dashIsLive = isLive
+    m.dashUrl = url
+    m.dashHeaders = headers
     m.calls.Push(url + ":" + headers.fixture)
     m.retiredBeforePlay = m.proxyTask = invalid
 end sub
@@ -71,6 +75,7 @@ sub Main()
     check_value("Duplicate error cannot replay", 1, m.calls.Count())
     CheckInitialOriginRelativePaths()
     if CheckProxyStartup() then CheckNativeWhenProxyUnobserved()
+    if CheckDashStartup() then CheckNativeDashStartup()
     print "FAILURES="; m.failures
 end sub
 
@@ -117,4 +122,14 @@ sub CheckNativeWhenProxyUnobserved()
     m.nextProxy = accepted
     StartLive(sourceUrl, headers)
     check_value("Observed proxy owns startup without direct play", true, m.calls.Count() = 0 and accepted.control = "RUN" and accepted.generation = m.liveGen)
+end sub
+
+sub CheckNativeDashStartup()
+    RetireProxyForVod()
+    m.dashFormat = ""
+    url = "https://fixture.invalid/live.MPD?token=synthetic"
+    headers = {Synthetic:"source", fixture:"primary"}
+    m.nextProxy = {rejected:"", ObserveField:ObserveFixtureProxy, UnobserveField:IgnoreProxyRemoval}
+    StartLive(url, headers)
+    check_value("Explicit live MPD retains URL and headers and bypasses the HLS proxy", true, m.proxyTask = invalid and m.dashFormat = "dash" and m.dashIsLive and m.dashUrl = url and m.dashHeaders.Synthetic = "source")
 end sub

@@ -118,8 +118,7 @@ function VodSecondaryLine(item as Object, data as Dynamic) as String
     year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear", "releaseTime"])
     if Len(year) > 4 and Mid(year, 5, 1) = "-" then year = Left(year, 4)
     genre = VodTextValue(data, item, ["genres", "genre", "genreName", "categoryName", "tags"])
-    duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
-    for each value in [year, genre, duration]
+    for each value in [year, genre]
         if value <> ""
             if out <> "" then out = out + "  ·  "
             out = out + value

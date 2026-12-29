@@ -62,7 +62,11 @@ sub CheckRejectedAudioChoice()
     check_value("Rejected variant does not disable current automatic audio", true, not m.manualAudioSet)
     m.hardwareInfo.av1 = true
     ApplyAudioChoice({kind:"variant",varIdx:1,label:"supported"})
-    check_value("Accepted variant still selects manual audio", true, m.manualAudioSet and m.directCalls = 1 and m.vodVariantIdx = 1)
+    if IsHistoricalAudioVariantCase()
+        check_value("Accepted variant still selects manual audio", true, m.manualAudioSet and m.directCalls = 1 and m.vodVariantIdx = 1)
+    else
+        check_value("Even a supported variant cannot be selected as a native audio track", true, not m.manualAudioSet and m.directCalls = 0 and m.vodVariantIdx = 0)
+    end if
 end sub
 
 sub CheckSwitchFormatOwnership()

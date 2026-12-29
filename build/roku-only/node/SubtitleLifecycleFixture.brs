@@ -89,6 +89,7 @@ sub Main()
     if CheckSubtitleTaskOwnership() then CheckReusedSubtitleUrlOwnership()
     if CheckSubtitleCycle() then CheckMalformedCycleRows()
     if CheckNativeCaptionReset() then CheckReusedVideoCaptionTrack()
+    if CheckCaptionRoster() then CheckNativeAndExternalRoster()
     if CheckCycleOwner() then CheckCaptionModeOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
@@ -193,4 +194,28 @@ sub CheckCaptionModeOwnership()
     check_value("Switching to SRT through transport closes the native caption mode", true, m.srtTask <> invalid and m.subLangIdx = 0 and m.nativeSubTrack = "" and m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off")
     OnTransport({GetData:ReadCycleTransport})
     check_value("Cycling past the SRT still retires its Task", true, m.srtTask = invalid and m.subLangIdx = -1 and not m.subGroup.visible)
+end sub
+
+
+sub CheckNativeAndExternalRoster()
+    ResetSubContent()
+    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off", availableSubtitleTracks:[{TrackName:"cc1",Language:"en"}]}
+    CycleSub()
+    check_value("Caption shortcut selects a native-only track", true, m.nativeSubTrack = "cc1" and m.video.subtitleTrack = "cc1" and m.video.globalCaptionMode = "On")
+    CycleSub()
+    check_value("Cycling a native track turns captions off", true, m.nativeSubTrack = "" and m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off")
+    m.vodSubs = [{lang:"es",url:"cycle.srt"}]
+    m.nextSubtitleTask = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:true}
+    CycleSub()
+    CycleSub()
+    check_value("Cycling moves from external SRT to native captions", true, m.srtTask = invalid and m.nativeSubTrack = "cc1" and m.video.subtitleTrack = "cc1")
+    CycleSub()
+    m.nextSubtitleTask = invalid
+    ApplySubChoice({kind:"srt",idx:0,url:"cycle.srt",label:"Español"})
+    check_value("Failed SRT start is not retained as selected", -1, m.subLangIdx)
+    owned = {url:"cycle.srt", isSameNode:SameTask, UnobserveField:StopObserving}
+    m.subLangIdx = 0
+    m.srtTask = owned
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:owned, cues:[]})
+    check_value("An empty owned SRT is not retained as selected", -1, m.subLangIdx)
 end sub

@@ -11,7 +11,7 @@ AUTHORIZED_BRANCH = "xpr-coord-operational-milestone"
 REMOTE_REF = "refs/heads/" + AUTHORIZED_BRANCH
 # Recepción puntual de Dirección: no habilita otras ramas ni OTA.
 DELIVERY_REF = "refs/heads/xpr-dot-delivery"
-INTEGRATION_REF = "refs/heads/xpr-integration-03651b0d"
+RECOVERED_MERGE = "f36000e5fabbf920e4f7037474808b4661364516"
 DELIVERY_BASE = "623890ec70dc2dcf604168230b5af1a7daca46a6"
 DELIVERY_HEAD = "03651b0db21764c326aec194922f2dd3ca3c9a27"
 PUBLISHED_HEAD = "46e136d836b2ce5bd3f2caeda090f8d4e64839a7"
@@ -183,39 +183,29 @@ def verify_publication_range(git, options, upstream, head):
 
 
 def verify_reception_push(root, source, head, destination, upstream):
-    """Verifica dos altas explícitas; conserva la política normal de G02."""
+    """Verifica sólo el alta de custodia; no recrea la integración antigua."""
     zero = b"0" * 40
     if upstream != zero or head == zero or source not in {destination, head}:
         raise ValueError("Reception permits only explicit branch creation")
     head = head.decode("ascii")
     destination = destination.decode("ascii")
     git, options = publication_commands(root)
-    branch = INTEGRATION_REF.removeprefix("refs/heads/")
-    if (git("branch", "--show-current") != branch
+    branch = git("branch", "--show-current")
+    if (branch != "develop"
             or git("status", "--porcelain=v1", "--untracked-files=all")):
         raise ValueError("Reception requires a clean integration worktree")
     current = git("rev-parse", "--verify", "HEAD")
-    if git("rev-parse", "--verify", INTEGRATION_REF) != current:
-        raise ValueError("Integration branch tip differs from HEAD")
     if git("rev-parse", "--verify", destination) != head:
         raise ValueError("Reception source differs from its local ref")
-    if destination == DELIVERY_REF:
-        if head != DELIVERY_HEAD:
-            raise ValueError("Delivery must preserve the exact recovered commit")
-        base = DELIVERY_BASE
-    elif destination == INTEGRATION_REF:
-        if head != current:
-            raise ValueError("Integration publication must identify HEAD")
-        git("merge-base", "--is-ancestor", DELIVERY_HEAD, head)
-        base = PUBLISHED_HEAD
-    else:
-        raise ValueError("Unknown reception ref")
-    for oid in (base, head, PUBLISHED_HEAD, DELIVERY_HEAD):
+    if destination != DELIVERY_REF or head != DELIVERY_HEAD:
+        raise ValueError("Delivery must preserve the exact recovered commit and ref")
+    for oid in (DELIVERY_BASE, PUBLISHED_HEAD, DELIVERY_HEAD, RECOVERED_MERGE, current):
         if git("cat-file", "-t", oid) != "commit":
             raise ValueError("Reception requires exact local commit objects")
+    git("merge-base", "--is-ancestor", RECOVERED_MERGE, current)
     git("merge-base", "--is-ancestor", PUBLISHED_HEAD, current)
     git("merge-base", "--is-ancestor", DELIVERY_HEAD, current)
-    verify_publication_range(git, options, base, head)
+    verify_publication_range(git, options, DELIVERY_BASE, head)
     if (git("branch", "--show-current") != branch
             or git("rev-parse", "--verify", "HEAD") != current
             or git("rev-parse", "--verify", destination) != head
@@ -232,7 +222,7 @@ def verify_pre_push(root, records):
         raise ValueError("Malformed pre-push records; expected one ref update")
     source, head, destination, upstream = record.groups()
     zero = b"0" * 40
-    if destination in {DELIVERY_REF.encode("ascii"), INTEGRATION_REF.encode("ascii")}:
+    if destination == DELIVERY_REF.encode("ascii"):
         return verify_reception_push(root, source, head, destination, upstream)
     # El flujo nuevo se admite sólo con el punto de entrada explícito.
     if os.environ.get("XPR_BRANCH_FLOW") == "apply":

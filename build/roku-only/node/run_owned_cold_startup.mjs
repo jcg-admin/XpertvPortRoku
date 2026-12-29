@@ -1,9 +1,9 @@
 /** Usa el arranque productivo sin ejecutar la activación ni un instalador. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {join} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 const read = (name) => readFileSync(join(source, name), "utf8");
@@ -24,10 +24,11 @@ const hasActivation = /^sub ActivateMainUi\(/mi.test(scene);
 const activation = hasActivation ? matchSub("ActivateMainUi") :
   "sub ActivateMainUi()\n    InitScene()\nend sub";
 const keyHandler = scene.match(/^function onKeyEvent\([^\n]*\n[\s\S]*?^end function/m);
-const ack = scene.match(/^function ActivateLibraryUi\([^\n]*\n[\s\S]*?^end function/m);
-const files = [activation, keyHandler[0],
-  ack?.[0] ?? "function ActivateLibraryUi() as Boolean\nreturn false\nend function",
-  "function CheckLibraryAck() as Boolean\nreturn " + (phase === "ack") + "\nend function",
+const libraryRequest = /^sub OnLibraryStartRequested\(/mi.test(scene)
+  ? matchSub("OnLibraryStartRequested")
+  : "sub OnLibraryStartRequested()\nend sub";
+const files = [activation, keyHandler[0], libraryRequest,
+  "function CheckLibraryAck() as Boolean\nreturn " + (["ack", "ack-red"].includes(phase)) + "\nend function",
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
@@ -42,13 +43,18 @@ const temp = mkdtempSync(join(tmpdir(),"xpr-owned-cold-startup-"));
 try {
   const script = join(temp,"probe.brs");
   writeFileSync(script,files.join("\n"));
-  const result = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});
+  const result = runDirectedBrs(brs,["-r",temp,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 9 : phase === "library" ? 12 : phase === "activation" ? 9 : 5);
-  assert.match(result.stdout,/FAILURES= 0\s*$/);
+  if (phase === "ack-red") {
+    assert.equal(result.stdout.match(/^FAIL \{/gm)?.length, 5);
+    assert.match(result.stdout,/FAILURES= 5\s*$/);
+  } else {
+    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 12 : phase === "library" ? 12 : phase === "activation" ? 9 : 5);
+    assert.match(result.stdout,/FAILURES= 0\s*$/);
+  }
 } finally {
   rmSync(temp,{recursive:true,force:true});
 }

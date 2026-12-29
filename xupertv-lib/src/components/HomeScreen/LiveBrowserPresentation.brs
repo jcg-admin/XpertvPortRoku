@@ -30,6 +30,17 @@ sub RenderLiveBrowser(target as Object, view as Object)
     art.translation = [307, 149]
     SetupPoster(art, previewArtwork, 430, 290, "scaleToFit")
 
+    if not activePreview
+        idleLabel = preview.CreateChild("Label")
+        idleLabel.text = "Vista previa sin sintonizar"
+        idleLabel.translation = [28, 510]
+        idleLabel.width = 988
+        idleLabel.height = 44
+        idleLabel.horizAlign = "center"
+        idleLabel.color = THEME_MUTED()
+        idleLabel.font = ThemeFont(16, true)
+    end if
+
     shade = preview.CreateChild("Rectangle")
     shade.width = 1044
     shade.height = 208

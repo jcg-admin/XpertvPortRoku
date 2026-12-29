@@ -4,7 +4,8 @@
 CI/CD portable de XPR
 =====================
 
-:Estado: implementación local; activación por Dirección y CI alojada pendientes.
+:Estado: flujo activo; Public verification #3 aprobó el corte publicado
+   ``0dafd2c842a21f559068396d4282ee3add857904``, no sus sucesores.
 :Alcance: código fuente público de jcg-admin/XpertvPortRoku.
 :Base de recepción: 98a92972d45d6b61147c30afd58fcdc67669dd9d.
 
@@ -44,39 +45,38 @@ No hay una rama de producción adicional: main identifica el código
 estable, los tags identifican versiones y test identifica el corte
 de QA. El ambiente privado de LAB no es una rama ni un runner público.
 
-Activación inicial
-------------------
+Verificación inicial del checkout
+---------------------------------
 
-Verifica el bundle y su manifiesto, en un checkout limpio cuya base sea
-el SHA de recepción publicado. Después de aplicar el bundle, usa un
-worktree nuevo para la verificación nativa. Revisa el cambio y configura
-los hooks con el instalador vigente, sin omitirlos::
+Recupera ``develop`` del fork autorizado y verifica el SHA completo
+anunciado. Concilia cualquier avance local mediante Git sin alterar
+los commits originales. Un bundle con manifiesto verificado se usa
+sólo si falta conectividad autenticada. Configura los hooks con
+el instalador vigente, sin omitirlos::
 
    python3 -B .agents/tools/publication.py install
    python3 -B .agents/tools/publication.py check
-   revision=$(git rev-parse HEAD)
-   XPR_EXECUTION_LANE=public sh build/ci/verify.sh \
-       98a92972d45d6b61147c30afd58fcdc67669dd9d
+   anchor=98a92972d45d6b61147c30afd58fcdc67669dd9d
+   git merge-base --is-ancestor "$anchor" HEAD
+   XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$anchor"
 
-El modo plan consulta origin sin escribir. El modo apply es una decisión
-explícita del operador: comprueba Git Gate, integridad, rutas de custodia,
-árbol limpio y ascendencia; ejecuta las pruebas; el hook vuelve a
-comprobar el destino y el antiguo SHA anunciado. Un rechazo conserva
-la rama. Nunca usa force push ni deshabilita hooks. Sólo opera sobre el
-fork de Dirección; autentícate con Git y, para consultas de CI y PR,
-GitHub CLI, mediante las credenciales autorizadas del operador.
+El modo plan consulta origin sin escribir. El modo apply comprueba Git
+Gate, integridad, custodia, árbol limpio y ascendencia con autorización
+por destino; el hook coteja nuevamente el SHA previo anunciado. No
+omite hooks, no fuerza referencias ni escribe en upstream. No se
+presupone autenticación Git ni acceso de escritura.
 
-Después de la revisión técnica y la confirmación de Dirección::
-
-   sh build/ci/branch_flow.sh plan develop "$revision"
-   sh build/ci/branch_flow.sh apply develop "$revision"
-
-La primera publicación exige el ancestro de recepción exacto. El
-script sólo crea develop en ausencia de esa ref o la actualiza por
-avance rápido. No mueve main ni las referencias de recepción. Si un
-objeto remoto necesario no está en el clon, recupera exclusivamente
-su rama con ``git fetch --no-tags origin <rama>`` y repite el plan.
-No se presupone autenticación ni acceso de escritura.
+La ascendencia usa el objeto Git de recepción fijado por OID y la
+punta anunciada de develop; no exige el nombre de la rama histórica
+que publicó esa recepción. Las entradas POSIX y la lógica de Git
+permanecen separadas de la integración REST de GitHub. El requisito
+de portabilidad es utilizar la biblioteca estándar de Python en ese
+adaptador, sin instalar ni exigir GitHub CLI. Para GitLab se sustituye
+la integración REST, no los controles de Git ni las recetas de pruebas.
+El adaptador GitHub lee ``XPR_GITHUB_TOKEN`` del entorno: es opcional
+para consultar CI pública y obligatorio para abrir PR. Limita la
+credencial al fork y a la operación; no la pases en argumentos ni la
+registres. La autenticación del transporte Git se valida por separado.
 
 Trabajo concurrente
 -------------------
@@ -96,14 +96,20 @@ el plan y la publicación de su propia rama. Ejemplo::
        "Preserve video event ownership"
 
 El subcomando pr usa la API fija del fork y abre únicamente un PR a
-develop con autoría y punta remota exactas. El operador debe revisar
-el PR y registrar aceptación del incremento antes de aplicar a
-develop; la receta no simula una aprobación del servidor. Es necesario
-configurar revisores y protección de ramas por separado. Si el PR
+develop con autoría y punta remota exactas. Un revisor independiente debe
+verificar el PR; el operador registra el resultado de CI y la revisión
+antes de integrar a develop. La receta no simula la aprobación del
+servidor; configura revisores y protección de ramas por separado. Si el PR
 diverge, conciliar en el worktree de integración con commits G01 y
 revalidar el candidato completo; no aceptar un merge sintético ni
-cambiar commits publicados para satisfacer CI. No utilizar auto-merge
-de GitHub con mensajes o identidades incompatibles con G01.
+cambiar commits publicados para satisfacer CI. Los commits de autoría mantienen las identidades y el mensaje de G01.
+Se admite el merge automático de GitHub con el mensaje predeterminado
+del PR, autor de XPR y committer de GitHub, exactamente dos padres y
+árbol idéntico al resultado de ``git merge-tree --write-tree``.
+Las reglas del servidor deben exigir PR y CI; el nombre del committer
+no autentica al actor. Squash y rebase no sustituyen los OID originales.
+Los merges con resolución de conflictos se realizan primero en la rama
+de trabajo y se verifican como commits de autoría.
 
 Promoción a test
 ----------------
@@ -156,8 +162,31 @@ El tag propuesto canary-vX.Y.Z-SHA es inmutable, en vez de borrar y
 reutilizar un tag mutable. El tag estable propuesto es vX.Y.Z.
 Un tag existente con otro commit causa rechazo. Ninguna receta de
 este incremento crea tags, releases, ZIP, paquetes firmados, OTA
-o despliegues. El plan stable se ejecutará en el push a main sólo
-cuando se haya autorizado ese destino.
+o despliegues. El plan stable se ejecuta sólo para una revisión
+autorizada en main.
+Un plan generado por CI no crea una release ni concede permisos.
+
+Ensayo reproducible de promoción
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Selecciona la base y el candidato por OID completo en un historial
+Git no superficial. La base debe ser un ancestro estricto del
+candidato. Conserva el borrador y el recibo JSON fuera del checkout;
+el ensayo y su cotejo exigen HEAD exacto y árbol limpio::
+
+   sh build/ci/release.sh draft-changelog "$baseline" "$candidate"        >"$changelog_draft"
+   sh build/ci/release.sh rehearse "$baseline" "$candidate"        >"$rehearsal"
+   sh build/ci/release.sh check-promotion "$candidate" "$rehearsal" "$baseline"
+
+El borrador identifica los commits y asuntos del intervalo, ordenados
+por OID. No modifica ``CHANGELOG.rst`` ni sustituye su revisión manual.
+El ensayo registra el borrador y el plan canary reproducible. El
+cotejo regenera ambos contra Git, exige igualdad JSON tipada y devuelve
+el plan stable propuesto y el SHA-256 del recibo observado. La variante
+anterior, sin argumento de base, sólo coteja el plan canary individual.
+
+Estas comprobaciones no requieren red ni ``gh``. Verifican fuentes e
+identidades, no adjudican QA ni crean una etiqueta, release o artefacto.
 
 QA debe comprobar el artefacto específico de app/lib, el contrato de
 biblioteca embebida y sus huellas, primero en la ejecución privada
@@ -165,8 +194,181 @@ adjudicada y después en el dispositivo autorizado. Sólo un canary
 conforme, con autorización separada, puede promoverse a estable
 usando los mismos bytes; no reconstruir para sustituir la evidencia.
 La receta privada de LAB existente conserva sus dos gates y no se
-usa desde Actions. La integración del constructor inner/outer y la
-publicación real de releases se mantienen como trabajo pendiente.
+usa desde Actions. La verificación fuente de la primera biblioteca integrada en
+``a231213d49e80629c6a859bfaead1862268d95f0`` coteja los insumos
+proyectados desde Git con el inventario del plan. El inventario del
+corte comprende 122 miembros de biblioteca; no acredita un ZIP ni
+la carga en Roku. No existe admisión productiva por este control.
+
+Receta interna supervisada
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Desde un checkout limpio de la revisión exacta de herramientas,
+registra la identidad reproducible de la receta en custodia,
+fuera del checkout. Este paso no escribe un ZIP ni autoriza
+la construcción::
+
+   sh build/ci/embedded_library_build.sh recipe >"$recipe_proof"
+   sha256sum "$recipe_proof"
+
+La revisión productiva debe ser un OID completo disponible localmente
+y ancestro del HEAD de herramientas (puede ser el propio HEAD).
+Conserva por separado el plan de fuentes observado para esa revisión,
+la evidencia exacta del Quality Gate y el contrato interno adjudicado.
+El contrato debe corresponder a la fase ``inner`` y vincular la revisión
+y las huellas de esos tres insumos: evidencia, plan y receta. No edites
+un contrato para que coincida con una ejecución distinta.
+
+Sólo con admisión específica de Dirección y del Quality Gate para
+``supervised_lab``, en el carril privado y con custodia POSIX aprobada::
+
+   XPR_EXECUTION_LANE=private sh build/ci/embedded_library_build.sh \
+      build "$revision" "$gate_evidence" "$inner_contract" \
+      "$source_plan" "$custody/xupertv-lib.zip" >"$build_receipt"
+
+Usa un directorio de custodia existente, absoluto, directo, privado
+(sin permisos para grupo ni otros), fuera del checkout y con destino
+nuevo. El UID efectivo debe ser el propietario del directorio.
+Conserva el recibo junto con la identidad Git, versión, inventario
+y huellas; no subas los insumos ni el ZIP a CI público.
+La receta coteja los insumos adjudicados y vuelve a leer el ZIP
+interno antes de exponerlo sin sobrescribir. El escritor rechaza plataformas
+no POSIX. En Windows sigue pendiente verificar el aislamiento vía
+ACL de NTFS; una verificación de fuentes o simulación no lo habilita.
+
+El Quality Gate actual no admite esta construcción. No materialices
+ni adjudiques contratos mediante el runbook. La receta interna
+no genera el paquete anfitrión ni altera LAB-0004.
+
+Auditoría de procedencia interna
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Antes de la inspección exterior, vuelve a verificar la procedencia
+interna con el OID de admisión histórica confirmado por Dirección,
+seleccionado fuera del recibo y alcanzable desde el HEAD local::
+
+   sh build/ci/embedded_inner_provenance.sh \
+      "$revision" "$inner_admission_revision" "$inner_gate_evidence" \
+      "$inner_contract" "$source_plan" "$recipe_proof" \
+      "$inner_zip" "$build_receipt" >"$inner_provenance"
+
+Conserva la secuencia sin autorreferencia: parte del OID de fuentes
+y de la receta con huellas Git; fija después el contrato interno
+y adjudícalo en una revisión de admisión que descienda de las
+fuentes. El contrato no contiene el OID de ese commit de admisión.
+Después de una construcción autorizada, el recibo identifica la
+revisión de herramientas usada, que en esta auditoría debe coincidir
+con el OID de admisión seleccionado externamente. Sólo entonces se
+pueden fijar los bytes observados de la biblioteca en el contrato
+exterior independiente.
+
+La auditoría reaplica los predicados actuales de ``packaging`` y
+``supervised_lab`` a la política Git retenida en el commit de
+admisión; coteja también receta, contrato, plan, ZIP y recibo.
+Conserva ambos resultados (procedencia interna e inspección
+exterior). El auditor no autentica a Dirección, no adjudica
+permisos y no genera un ZIP.
+
+Inspección exterior sin escritura
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Con insumos previamente adjudicados, coteja la composición propuesta
+del anfitrión y de un ZIP interno existente, sin escribir un paquete::
+
+   sh build/ci/embedded_outer_readiness.sh \
+      "$revision" "$outer_contract" "$source_plan" "$outer_gate_evidence" \
+      "$inner_zip" "$build_receipt" >"$outer_readiness"
+
+Usa el OID completo de la revisión que contiene los insumos
+productivos y la receta de verificación exterior. El contrato
+``outer`` es distinto del contrato ``inner`` y vincula las huellas
+de la receta exterior, el plan de fuentes, su evidencia Gate y
+el ZIP interno exacto. Conserva el JSON fuera del checkout.
+
+Usa el recibo interno completo, no un resumen: ámbito, rol,
+revisión de fuentes, revisión de herramientas, versión, SHA-256,
+tamaño, número de miembros y huellas del contrato, plan interno y
+receta; deben constar el estado de la inspección interna, su
+alcance de autorización, la ausencia de paquete anfitrión y de
+publicación, y ejecución nativa ``NOT_RUN``. El verificador coteja
+el recibo y los bytes observados contra los insumos de la fase
+exterior, valida los inventarios y la URI canónica local y devuelve
+el mapa de miembros con huellas. No concede autorización ni
+demuestra por sí mismo la procedencia histórica de la construcción
+interna: para ese alcance usa la auditoría separada de arriba.
+La construcción exterior real y la carga en Roku permanecen
+``NOT_RUN``; el cotejo no genera ni publica un ZIP.
+
+Cotejo estricto de admisión exterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para revisar conjuntamente la admisión exterior y la procedencia
+interna, usa el cotejo estricto de sólo lectura::
+
+   sh build/ci/embedded_outer_admission.sh \
+      "$revision" "$outer_contract" "$source_plan" "$outer_gate_evidence" \
+      "$inner_zip" "$build_receipt" "$inner_contract" "$recipe_proof" \
+      "$inner_gate_evidence" >"$outer_admission_review"
+
+El cotejo valida el Gate exterior vigente para la revisión exacta y
+el contrato exterior, y reaplica los controles a la política
+histórica del corte de admisión interno. El contrato exterior fija
+``inner_authority_commit`` e ``inner_receipt_sha256``, además de la
+huella de la biblioteca. No acepta un OID histórico indicado
+libremente en la línea de comandos ni permite recurrir al contrato
+exterior anterior sin esos campos. Después del cotejo de procedencia,
+verifica la composición e inventario proyectados del anfitrión con
+la biblioteca observada en la URI local.
+
+El informe no adjudica la autorización efectiva de Dirección ni
+construye, instala o publica un paquete. El escritor exterior
+requiere un paso separado de autorización y, cuando aplique, un
+entorno de ejecución supervisado y aprobado. El cotejo canónico
+contrasta los registros ZIP y rechaza discrepancias aun cuando
+coincidan el contenido y el CRC; no acredita que el ZIP provenga
+de una ejecución autorizada, no ejecuta el paquete y no lo firma.
+
+Escritura exterior supervisada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El escritor exterior se verificó sólo con insumos sintéticos.
+Para preparar una adjudicación real de Modelo B, identifica primero
+la revisión de fuentes y la de herramientas; registra la receta
+del escritor desde el checkout exacto, sin crear un ZIP::
+
+   sh build/ci/embedded_host_build.sh recipe >"$writer_recipe"
+   sha256sum "$writer_recipe"
+
+En la primera fase Dirección debe adjudicar la construcción interna
+y recibir su ZIP y recibo verificados. En la segunda, fija esos bytes
+y la procedencia interna en un contrato exterior distinto, con
+``inner_authority_commit`` e ``inner_receipt_sha256``. Distingue
+``recipe_sha256``, que identifica la receta del auditor en la
+revisión de fuentes, de ``writer_recipe_sha256``, que identifica el
+cierre de herramientas del escritor. El cotejo estricto no sustituye
+la adjudicación exterior. Dirección debe aceptar ambas decisiones
+del Quality Gate, ``packaging`` sobre el contrato exterior exacto y
+``supervised_lab``, antes de ejecutar lo siguiente::
+
+   XPR_EXECUTION_LANE=private sh build/ci/embedded_host_build.sh \
+      build "$revision" "$outer_contract" "$source_plan" \
+      "$outer_gate_evidence" "$inner_zip" "$build_receipt" \
+      "$inner_contract" "$recipe_proof" "$inner_gate_evidence" \
+      "$custody/XuperTV-Roku-$version.zip" >"$host_receipt"
+
+Usa un checkout limpio y custodia POSIX privada fuera del checkout,
+con directorio directo, propiedad del UID efectivo y sin permisos
+para grupo ni otros. El nombre debe coincidir con la versión
+adjudicada y el destino no puede existir. El escritor vuelve a
+verificar la admisión estricta, el ZIP compuesto canónico, los
+inventarios y los bytes de la biblioteca embebida antes de exponer
+el resultado sin sobrescribir. No hay ruta de respaldo a la
+composición plana ni a descargas. Conserva el ZIP y su recibo
+privado junto con los OID, huellas y decisiones que permiten
+adjudicar su construcción. LAB-0004 permanece histórico e
+inmutable: no uses ese paquete ni su aceptación como evidencia del
+modelo embebido. La construcción real, instalación, publicación y
+cualificación física aún no están acreditadas.
 
 Referencia Playlet 0.48.11
 -------------------------

@@ -1,22 +1,22 @@
 """Contrasta el cliente externo y el actual con dos respuestas invertidas."""
 from unittest.mock import patch
 import subprocess
+from roku.source_locator import BRIDGE_TASK, revision_bytes
 import session_stop as stop
 from upstream_review import D, C
 
 
 def external(path, original):
-    return subprocess.check_output(["git", "show", D + ":" + str(path).replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)], text=True, cwd=stop.ROOT)
+    return revision_bytes(stop.ROOT, D, path.relative_to(stop.APP).as_posix()).decode("utf-8")
 
 
 if __name__ == "__main__":
     with patch.object(stop, "read", external):
         stop.client(True)
     stop.client(False)
-    for path in ("components/Tasks/68d2f.brs", "components/Tasks/BridgeTask.brs"):
-        relative = str(stop.APP / path)
-        blobs = [subprocess.check_output(["git", "rev-parse", ref + ":" + (relative.replace("68d2f.brs", "manifest_proxy.brs")
-                                                        if ref == "HEAD" else relative.replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1))],
-                                         cwd=stop.ROOT, text=True).strip() for ref in (C, "HEAD")]
-        assert blobs[0] == blobs[1]
-        print(path, blobs[0])
+    for path in ("components/Tasks/68d2f.brs", BRIDGE_TASK):
+        original, actual = [revision_bytes(stop.ROOT, ref, path) for ref in (C, "HEAD")]
+        assert original == actual
+        oid = subprocess.check_output(
+            ["git", "hash-object", "--stdin"], input=original, cwd=stop.ROOT)
+        print(path, oid.decode("ascii").strip())

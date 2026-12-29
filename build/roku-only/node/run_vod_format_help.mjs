@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "timeout-red", "four-k-help"].includes(phase));
+assert.ok(["green", "timeout-red", "four-k-help", "denial-red", "denial-green"].includes(phase));
 assert.ok(source && brs, "Usage: run_vod_format_help.mjs <source> <brs>");
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const utils = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
@@ -26,15 +26,15 @@ try {
   const program = join(work, "Probe.brs");
   const fixtures = ["VodFormatHelpFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
-  writeFileSync(program, [`function IncludeFourKHelp() as Boolean\nreturn ${phase === "four-k-help"}\nend function`, render[0], safeStr[0], help, component, ...fixtures].join("\n"));
+  writeFileSync(program, [`function IncludeAccessHelp() as Boolean\nreturn ${phase.startsWith("denial-")}\nend function`, `function IncludeFourKHelp() as Boolean\nreturn ${phase === "four-k-help"}\nend function`, render[0], safeStr[0], help, component, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
-    [...Array(9).fill("PASS"), ...Array(3).fill(phase === "timeout-red" ? "FAIL" : "PASS"), ...Array(phase === "four-k-help" ? 2 : 0).fill("PASS")]);
-  assert.match(result.stdout, new RegExp("^FAILURES= " + (phase === "timeout-red" ? 3 : 0) + "\\s*$", "m"));
+    [...Array(9).fill("PASS"), ...Array(3).fill(phase === "timeout-red" ? "FAIL" : "PASS"), ...Array(phase === "four-k-help" ? 3 : 0).fill("PASS"), ...Array(phase.startsWith("denial-") ? 1 : 0).fill(phase === "denial-red" ? "FAIL" : "PASS")]);
+  assert.match(result.stdout, new RegExp("^FAILURES= " + (phase === "timeout-red" ? 3 : phase === "denial-red" ? 1 : 0) + "\\s*$", "m"));
 } finally {
   rmSync(work, {recursive:true, force:true});
 }

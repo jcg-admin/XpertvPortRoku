@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 function routine(data, symbol) {
   const pattern = new RegExp(`^(sub|function) ${symbol}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "gmi");
@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green", "phases-red", "phases-green", "menu-red", "menu-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
+assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green", "phases-red", "phases-green", "menu-red", "menu-green", "foreground-red", "foreground-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/PlaybackStatusProjection.brs");
 const layout = read("components/VideoPlayer/VideoViewportLayout.brs");
@@ -22,18 +22,23 @@ const clip = spinnerNode?.match(/clippingRect="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const initialSpinner = spinnerNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
 const overlayNode = read("components/VideoPlayer/VideoPlayer.xml").match(/<PlaybackStatusOverlay id="playbackStatus"[^>]*>/)?.[0];
 const initialBand = overlayNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
-const band = read("components/PlaybackStatusOverlay.xml").match(/<Rectangle width="(\d+)" height="(\d+)"/);
+const overlayPaths = ["components/VideoPlayer/PlaybackStatusOverlay.xml", "components/PlaybackStatusOverlay.xml"];
+const matchingOverlays = overlayPaths.filter((path) => existsSync(join(source, path)));
+assert.equal(matchingOverlays.length, 1, "Expected one playback overlay definition");
+const overlay = read(matchingOverlays[0]);
+const band = overlay.match(/<Rectangle width="(\d+)" height="(\d+)"/);
 assert.ok(band);
 const phases = phase.startsWith("phases-");
-const overlay = read("components/PlaybackStatusOverlay.xml");
 const hasHintAlias = /<field id="hint"[^>]*alias="hintLabel.text"/.test(overlay) && /<Label id="hintLabel"/.test(overlay);
 const fixture = readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8");
 const menu = phase.startsWith("menu-");
-const playerMenu = phases || menu ? read("components/VideoPlayer/VideoPlayer.brs") : "";
+const foreground = phase.startsWith("foreground-");
+const playerMenu = phases || menu || foreground ? read("components/VideoPlayer/VideoPlayer.brs") : "";
 const parts = [
-  ...(phases || menu ? [routine(playerMenu, "OpenPlayerMenu"), routine(playerMenu, "ClosePlayerMenu"),
+  ...(phases || menu || foreground ? [routine(playerMenu, "OpenPlayerMenu"), routine(playerMenu, "ClosePlayerMenu"),
     "sub RenderPlayerMenu()\nend sub", "sub RetireOsdTimer()\nend sub",
     "function Tern(condition as Boolean, yes as String, no as String) as String\nif condition then return yes\nreturn no\nend function"] : []),
+  `function CheckForegroundOwner() as Boolean\nreturn ${foreground}\nend function`,
   `function CheckMenuOverlay() as Boolean\nreturn ${menu}\nend function`,
   `function CheckExpandedPhases() as Boolean\nreturn ${phases}\nend function`,
   `function HasOverlayHintField() as Boolean\nreturn ${hasHintAlias}\nend function`,
@@ -44,15 +49,16 @@ const parts = [
   `function BandSize() as Object\nreturn [${band[1]},${band[2]}]\nend function`,
   routine(player, "OnStatusMessage"),
   routine(player, "SetPlaybackUiState"),
+  ...(player.includes("sub RefreshPlaybackForeground(") ? [routine(player, "RefreshPlaybackForeground")] : []),
   ...["OnDisplayMode", "ApplyScreenFormat", "ScreenFormats"].map((symbol) => routine(layout, symbol)),
-  phases || menu ? fixture.replace(routine(fixture, "ClosePlayerMenu"), "") : fixture,
+  phases || menu || foreground ? fixture.replace(routine(fixture, "ClosePlayerMenu"), "") : fixture,
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-playback-status-projection-"));
 try {
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
@@ -64,6 +70,8 @@ try {
   if (phases) expected.push(...(phase === "phases-red"
     ? ["PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] : Array(9).fill("PASS")));
   if (menu) expected.push(...(phase === "menu-red" ? ["FAIL","FAIL","FAIL","PASS","FAIL","PASS"] : Array(6).fill("PASS")));
+  if (foreground) expected.push(...(phase === "foreground-red"
+    ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((state) => state === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);

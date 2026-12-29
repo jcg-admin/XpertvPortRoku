@@ -1,43 +1,52 @@
 """Ejecuta RunBridgeTask con transporte y reloj simulados en brs."""
 import json
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-from roku.source_locator import current
-
-from project_management_source_paths import HISTORICAL_APP
+from roku.source_locator import BRIDGE_TASK, current_product, revision_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = Path("xupertv-roku")
-TASK = APP / "components/bridge/BridgeTask.brs"
-BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
+TASK = APP / BRIDGE_TASK
+BASELINE = "69f16dbf8b92c69e951904a8552827864980c98d"
+BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"
 CASES = [
-    ("stop", False, 200, {"ok": True}, "async_fallo"),
+    ("stop", False, 200, {"ok": True}, "async_request_failed"),
     ("stop", True, 0, {}, "timeout"),
-    ("stop", True, -1, {}, "evento_inesperado"),
+    ("stop", True, -1, {}, "unexpected_event"),
     ("stop", True, 500, {"ok": True}, "http_500"),
-    ("stop", True, 200, {"ok": False}, "respuesta_invalida"),
-    ("stop", True, 200, [], "respuesta_invalida"),
+    ("stop", True, 200, {"ok": False}, "invalid_response"),
+    ("stop", True, 200, [], "invalid_response"),
     ("stop", True, 200, {"ok": True}, "ok"),
     ("ping", True, 200, {"ok": True}, "ok"),
     ("ping", True, 0, {}, "timeout"),
     ("ping", True, 503, {}, "offline"),
     ("session", True, 200, {"ok": True, "playUrl": "fixture"}, "ok"),
-    ("session", True, 200, {"ok": True}, "transcode_fallo"),
+    ("session", True, 200, {"ok": True}, "transcode_failed"),
     ("session", True, 0, {}, "timeout"),
-    ("session", False, 0, {}, "async_fallo"),
-    ("other", True, 0, {}, "accion_desconocida"),
+    ("session", False, 0, {}, "async_request_failed"),
+    ("other", True, 0, {}, "unknown_action"),
 ]
 
 
-def simulate(source):
+BASELINE_ERRORS = {
+    "async_request_failed": "async_fallo",
+    "unexpected_event": "evento_inesperado",
+    "invalid_response": "respuesta_invalida",
+    "transcode_failed": "transcode_fallo",
+    "unknown_action": "accion_desconocida",
+}
+
+
+def simulate(source, historical=False):
     code = source[source.index("sub RunBridgeTask"):]
     code = code.replace('CreateObject("roUrlTransfer")', 'm.fake')
     code = code.replace('CreateObject("roMessagePort")', '0')
     code = code.replace('wait(', 'MockWait(').replace('type(msg)', 'msg.kind')
     code = code.replace('msg.GetResponseCode()', 'msg.code').replace('msg.GetString()', 'msg.body')
-    safe = current(ROOT / APP, "source/d29a3.brs").read_text().split("function SafeStr(", 1)[1]
+    safe = current_product(ROOT, "source/d29a3.brs").read_text(encoding="utf-8").split("function SafeStr(", 1)[1]
     code += "\nfunction SafeStr(" + safe.split("end function", 1)[0] + "end function\n"
     code += """
 function MockWait(ms, port)
@@ -82,6 +91,8 @@ sub Main()
     failures = []
     for i, (case, line) in enumerate(zip(CASES, lines.splitlines(), strict=True)):
         action, send, status, _, expected = case
+        if historical:
+            expected = BASELINE_ERRORS.get(expected, expected)
         data = json.loads(line)
         result = data["result"]
         actual = "ok" if result["ok"] else result["error"]
@@ -93,9 +104,10 @@ sub Main()
 
 
 if __name__ == "__main__":
-    old = subprocess.check_output(["git", "show", "69f16db:" + str(TASK).replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT, text=True)
-    for label, source, expected in [("69f16db", old, list(range(6))), ("actual", (ROOT/TASK).read_text(), [])]:
-        failed = simulate(source)
+    old = revision_bytes(ROOT, BASELINE, BRIDGE_TASK).decode("utf-8")
+    current = current_product(ROOT, BRIDGE_TASK).read_text(encoding="utf-8")
+    for label, source, expected in [("69f16db", old, list(range(6))), ("actual", current, [])]:
+        failed = simulate(source, historical=label == "69f16db")
         print(label, len(CASES), "casos, índices fallidos", failed)
         if failed != expected:
             raise AssertionError(failed)

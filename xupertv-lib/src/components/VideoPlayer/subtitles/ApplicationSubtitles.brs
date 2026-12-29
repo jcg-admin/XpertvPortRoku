@@ -4,27 +4,19 @@ sub CycleSub()
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
     if m.video = invalid then return
-    if Type(m.vodSubs) <> "roArray" then
+    choices = GetSubChoices()
+    if choices.Count() <= 1
         FlashAV("Sin subtítulos")
         return
     end if
-    if m.vodSubs.Count() = 0
-        FlashAV("Sin subtítulos")
-        return
-    end if
-    for index = m.subLangIdx + 1 to m.vodSubs.Count() - 1
-        track = m.vodSubs[index]
-        if Type(track) = "roAssociativeArray"
-            url = CaptionFieldText(track.url)
-            if url <> ""
-                ApplySubChoice({kind:"srt", idx:index, url:url, label:LangName(CaptionFieldText(track.lang))})
-                return
-            end if
+    nextIndex = 1
+    for index = 1 to choices.Count() - 1
+        if choices[index].active = true
+            nextIndex = (index + 1) mod choices.Count()
+            exit for
         end if
     end for
-    m.subLangIdx = -1
-    SubOff()
-    FlashAV("Subtítulos: Off")
+    ApplySubChoice(choices[nextIndex])
 end sub
 function CreateSubtitleCache() as Object
     cache = {}
@@ -70,11 +62,13 @@ sub LoadSub(url as String)
     end if
     task = CreateObject("roSGNode", "SubtitleTask")
     if task = invalid
+        m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
         return
     end if
     task.url = url
     if not task.ObserveField("cues", "OnSrtParsed")
+        m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
         return
     end if
@@ -94,7 +88,14 @@ sub OnSrtParsed(event as Object)
     m.subCues = cues
     m.subCueIdx = 0
     if cues.Count() = 0
-        FlashAV("Subtítulo vacío")
+        m.subLangIdx = -1
+        notice = "Subtítulo vacío"
+        resultCode = src.resultCode
+        if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
+        if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
+        if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
+        if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
+        FlashAV(notice)
         m.subGroup.visible = false
         return
     end if

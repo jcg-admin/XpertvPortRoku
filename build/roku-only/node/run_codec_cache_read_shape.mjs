@@ -13,14 +13,16 @@ const source = read("roku:/source/HardwareCapabilities.brs");
 const blocks = ["CodecCache_Load", "CodecCache_CodeToLabel", "Hardware_CodecLabel"].map((name) => {
   const found = source.match(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function", "m"))?.[0];
   assert.ok(found, name);
-  return found.replace('ReadAsciiFile("pkg:/rsc/vod_codecs.json")', "FixtureSeed()")
+  return found.replace('ReadAsciiFile(', 'FixtureSeed(')
     .replace('CreateObject("roRegistrySection", "xuper_vod_codecs")', "FixtureRegistry()");
 });
+const util = read("roku:/source/ChannelUtilities.brs");
+const uri = util.match(/^function PackagedResourceUri\([^\n]*\n[\s\S]*?^end function/m)?.[0];
 const lab = mkdtempSync(join(tmpdir(), "xpr-codec-cache-read-shape-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Codec cache read shape\nmajor_version=1\n");
   const script = join(lab, "Probe.brs");
-  writeFileSync(script, [...blocks, read("tests/roku/CodecCacheReadShapeTests.brs"), read("tests/roku/check_value.brs")].join("\n"));
+  writeFileSync(script, [...blocks, ...(uri ? [uri] : []), read("tests/roku/CodecCacheReadShapeTests.brs"), read("tests/roku/check_value.brs")].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   console.log(result.stdout.trim());
@@ -33,7 +35,7 @@ try {
   } else {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
-    assert.deepEqual(rows, Array(4).fill("PASS"));
+    assert.deepEqual(rows, Array(5).fill("PASS"));
     assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
   }
 } finally {

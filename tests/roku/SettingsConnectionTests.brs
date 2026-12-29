@@ -44,6 +44,9 @@ sub HighlightSettings()
 end sub
 sub RefreshBridgeLabel()
 end sub
+sub OpenPin(stage as String, title as String, message as String)
+    m.pinRequested = true
+end sub
 sub Main()
     m.failures = 0
     m.diagnostic = {text:""}
@@ -109,6 +112,22 @@ sub Main()
         OnSettingsShown({GetData:FixtureVisibility,shown:true})
         check_value("An unavailable Internet sample is not a failed connection", "Red local: con enlace. Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
         check_value("Local observations do not imply DNS or content status", "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.", m.observability.text)
+    end if
+    if m.checkRefresh
+        m.top.visible = true
+        m.device = device
+        device.online = true
+        m.idx = 3
+        m.pinRequested = false
+        ActivateSetting()
+        check_value("Refresh reads current cached Roku connection", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
+        check_value("Connection refresh does not open PIN dialog", false, m.pinRequested)
+        check_value("Connection refresh leaves focus on its option", 3, m.idx)
+        check_value("Refresh describes the source of the result", "Estado de red de Roku actualizado.", m.status.text)
+        countBefore = device.samples
+        m.top.visible = false
+        ActivateSetting()
+        check_value("Hidden Settings cannot refresh from a stale activation", countBefore, device.samples)
     end if
     print "FAILURES=";m.failures
 end sub

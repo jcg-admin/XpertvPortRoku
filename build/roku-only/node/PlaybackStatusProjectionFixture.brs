@@ -47,6 +47,7 @@ sub Main()
     if CheckBounds() then CheckFullscreenBufferingLayout()
     if CheckExpandedPhases() then CheckPlaybackPhases()
     if CheckMenuOverlay() then CheckMenuOwnsForeground()
+    if CheckForegroundOwner() then CheckBothStatusLayersHonorMenu()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -120,4 +121,24 @@ sub CheckMenuOwnsForeground()
     check_value("A terminal status does not cover options before they close", true, not m.spinner.visible and not m.playbackStatus.visible)
     ClosePlayerMenu()
     check_value("Closing after timeout restores only the terminal message", true, not m.spinner.visible and m.spinner.control = "stop" and m.playbackStatus.visible and m.playbackStatus.message = "Tiempo de espera agotado")
+end sub
+
+
+sub CheckBothStatusLayersHonorMenu()
+    m.osdMode = "vod"
+    m.top.displayMode = "fullscreen"
+    m.top.statusMessage = "Aviso actual desde el catálogo"
+    m.liveStatusLabel = {}
+    m.menuOpen = false
+    SetPlaybackUiState("none")
+    OpenPlayerMenu("vod")
+    check_value("Opening options hides the secondary notice too", false, m.liveStatus.visible)
+    OnStatusMessage({GetData:ModeNotice, mode:m.top.statusMessage})
+    check_value("A current notice cannot cover the open options", false, m.liveStatus.visible)
+    OnDisplayMode({GetData:ModeNotice, mode:"fullscreen"})
+    check_value("Viewport reconciliation cannot expose a notice over options", false, m.liveStatus.visible)
+    ClosePlayerMenu()
+    check_value("Closing options restores an eligible secondary notice", true, m.liveStatus.visible)
+    SetPlaybackUiState("error")
+    check_value("Primary terminal status has priority over the notice", true, m.playbackStatus.visible and not m.liveStatus.visible)
 end sub

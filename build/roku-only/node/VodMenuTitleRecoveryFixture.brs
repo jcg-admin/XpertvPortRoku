@@ -58,6 +58,7 @@ sub CharacterizeNewVodTitle()
     for i = 0 to m.vodVariants.Count() - 1
         if m.vodVariants[i].mediaCode = "alternate-variant" then target = i : exit for
     end for
+    oldIndex = m.vodVariantIdx
     ApplyAudioChoice({ kind:"variant", varIdx:target, label:"fixture" })
-    check_value("Manual choice uses the new title's alternate", true, m.directCalls = 2 and m.top.vodContentId = "new-title" and m.manualAudioSet and m.vodVariants[m.vodVariantIdx].mediaCode = "alternate-variant")
+    check_value("Audio picks cannot open another rendition of the new title", true, m.directCalls = 1 and m.top.vodContentId = "new-title" and not m.manualAudioSet and m.vodVariantIdx = oldIndex)
 end sub

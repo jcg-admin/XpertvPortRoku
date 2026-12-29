@@ -8,8 +8,18 @@ sub RenewFailed(why as String)
         if m.retryDelay > 60 then m.retryDelay = 60
     end if
     detail = "Sin conexion."
-    if why = "http_401" or why = "http_403"
-        detail = "El servicio no permitió el acceso."
+    terminal = false
+    if why = "portal_config_unavailable"
+        detail = "No se pudo leer la configuración local del Portal. (PORTAL-001)"
+        terminal = true
+    else if why = "portal_activation_unavailable" or why = "missing_url"
+        detail = "No se pudo preparar la activación del Portal. (PORTAL-002)"
+        terminal = true
+    else if why = "http_401" or why = "http_403"
+        detail = "El servicio no permitió el acceso. (PORTAL-003)"
+        terminal = true
+    else if why = "portal_registration_response_invalid" or why = "portal_activation_response_invalid"
+        detail = "El Portal no confirmó la activación. (PORTAL-004)"
     else if why = "non_json_response" or why = "invalid_response"
         detail = "La respuesta del servicio no es válida."
     else if why = "portal_observer_unavailable"
@@ -24,6 +34,12 @@ sub RenewFailed(why as String)
     if previousTimer <> invalid
         previousTimer.UnobserveField("fire")
         previousTimer.control = "stop"
+    end if
+    if terminal
+        m.retryDelay = 0
+        m.setupScreen.status = detail
+        m.setupScreen.busy = false
+        return
     end if
     ' Cada programación tiene un dueño distinto, aunque quede un evento en cola.
     timer = CreateObject("roSGNode", "Timer")

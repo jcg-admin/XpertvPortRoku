@@ -29,7 +29,7 @@ function v4a21_activeKv() as String
 end function
 function v4a21() as Dynamic
     if m.kitCache <> invalid and m.kitCache._source = "pkg" then return m.kitCache
-    pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(v4a19())))
+    pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(PackagedResourceUri(v4a19()))))
     if pkgKit = invalid then return invalid
     pkgKit._source = "pkg"
     m.kitCache = pkgKit

@@ -81,11 +81,42 @@ case $(uname -s) in
         ;;
     *) work_native=$work ;;
 esac
+"$python" -B build/roku/verify_component_boundaries.py --revision "$revision"
 "$python" -B build/roku/prepare_sources.py --revision "$revision" \
     --profile development-flat-replay --proof "$work_native/source-receipt.json" "$work_native/source"
 "$node" build/roku/compile_sources.mjs --independent-revision "$revision" \
     --toolchain "$tools/bsc"
 "$node" build/roku/compile_sources.mjs --source "$work_native/source" --toolchain "$tools/bsc"
+brs_cli=$tools/brs/node_modules/brs/bin/cli.js
+# El host se comprueba por objetos Git, no mediante el árbol plano transitorio.
+"$node" build/roku-only/node/run_embedded_library_bootstrap.mjs "$brs_cli" green --revision "$revision"
+printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
+# Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
+portal_source=$work/portal
+mkdir -p "$portal_source/components" "$portal_source/source"
+for member in components/MainScene.brs components/PortalRetrySchedule.brs \
+    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs manifest; do
+    git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
+done
+"$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
+printf '%s\n' 'Directed Roku Portal activation checks passed (separate library cohort)'
+"$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" ack
+printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
+"$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
+"$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
+"$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/PortalRetrySchedule.brs" access-green
+printf '%s\n' 'Directed Roku Portal resource and access checks passed (separate library cohort)'
+# Esta cohorte dirigida se informa aparte del replay general.
+run_directed() {
+    printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
+    "$node" "build/roku-only/node/$1.mjs" "$work_native/source" "$brs_cli" "$2"
+}
+run_directed run_live_item_observer_owner green
+run_directed run_playback_status_projection foreground-green
+run_directed run_live_vod_recovery_scope green
+run_directed run_vod_first_error green
+run_directed run_episode_observer_owner green
+printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \
     bash tests/roku/replay_sessions.sh

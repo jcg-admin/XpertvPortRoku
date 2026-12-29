@@ -88,5 +88,17 @@ sub Main()
             check_value("Setup clears activity when no retry can be scheduled", true, m.retryTimer = invalid and m.setupScreen.busy = false)
         end for
     end if
+    if m.checkAccess
+        previous = m.retryTimer
+        for each code in ["portal_config_unavailable", "portal_activation_unavailable", "http_401", "http_403"]
+            m.setupScreen.busy = true
+            RenewFailed(code)
+            check_value("Non-transient access failure clears timer and busy: " + code, true, m.retryTimer = invalid and m.setupScreen.busy = false and Instr(1, m.setupScreen.status, "Reintentando en") = 0)
+        end for
+        OnRetryTick({timer:previous, GetRoSGNode:EventSource})
+        check_value("Retired retry cannot restart denied access", 1, m.started)
+        RenewFailed("transport_error")
+        check_value("Transport failure remains recoverable", true, m.retryTimer <> invalid and Instr(1, m.setupScreen.status, "Reintentando en") > 0)
+    end if
     print "FAILURES=";m.failures
 end sub

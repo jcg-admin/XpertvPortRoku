@@ -1,3 +1,4 @@
+import {videoBridgeFactory} from "./roku_harness_source.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -22,6 +23,7 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "ApplyAudioChoice", "CurPos"].map((name) => routine(player, name));
+parts.push(`function IsHistoricalAudioVariantCase() as Boolean\nreturn ${phase === "audio-red"}\nend function`);
 const cases = [
   ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
   ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 3, true],
@@ -45,7 +47,7 @@ if (player.includes("Hardware_VariantSupported(")) {
   parts.push(routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"));
 }
 if (player.includes("ReadVideoBridgeHost(")) {
-  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+  parts.push(routine(readFileSync(videoBridgeFactory({source}).path, "utf8"), "ReadVideoBridgeHost"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {

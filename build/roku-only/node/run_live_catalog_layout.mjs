@@ -1,0 +1,37 @@
+/** Verifica decisiones de presentación de Vivo sin simular un dispositivo. */
+import assert from "node:assert/strict";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {runDirectedBrs} from "./directed_brs.mjs";
+
+const [source, brs] = process.argv.slice(2);
+assert.ok(source && brs, "Usage: run_live_catalog_layout.mjs SOURCE BRS");
+const read = path => readFileSync(join(source, path), "utf8");
+const home = read("components/HomeScreen/HomeScreen.brs");
+const routines = ["RenderHeader", "ClearGridArea", "IsLiveSection", "IsVodSection"].map(name => {
+  const match = home.match(new RegExp(
+    "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+  assert.ok(match, name);
+  return match[0];
+});
+const theme = read("source/VisualTheme.brs")
+  .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
+const names = ["components/HomeScreen/LiveBrowserPresentation.brs",
+  "components/HomeScreen/CatalogStateView/CatalogStateView.brs"];
+const fixture = path => readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8");
+const work = mkdtempSync(join(tmpdir(), "xpr-live-catalog-layout-"));
+try {
+  const program = join(work, "Probe.brs");
+  writeFileSync(program, [...routines, theme, ...names.map(read), fixture("LiveCatalogLayoutFixture.brs"),
+    fixture("check_value.brs")].join("\n"));
+  const result = runDirectedBrs(brs, ["-r", work, program], {encoding: "utf8", timeout: 15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(9).fill("PASS"));
+  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+} finally {
+  rmSync(work, {recursive: true, force: true});
+}

@@ -65,16 +65,26 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
             "components/MainScene.brs": b"shared script",
             "components/DebugScreen.xml": b"developer XML",
             "components/DebugScreen.brs": b"developer script",
-            "components/bridge/BridgeTask.xml": b"Bridge",
+            "components/VideoPlayer/bridge/BridgeTask.xml": b"Bridge",
+            "components/VideoPlayer/bridge/VideoBridgeFactory.brs": b"Desktop factory",
             "installer/publisher.py": b"custody only",
             "rsc/vod_codecs.json": b"{}",
         }
         entries = [(prefix + name, b"100644", b"blob") for name in tree]
         entries.append(("xupertv-app/src/source/Main.brs", b"100644", b"blob"))
-        with patch("embedded_source_assembly.blob", side_effect=lambda _, path: tree[path.removeprefix(prefix)]):
+        def read_blob(_, path):
+            if path == "build/roku-only/profiles/VideoBridgeFactory.brs":
+                return b"Disabled factory"
+            return tree[path.removeprefix(prefix)]
+
+        with patch("embedded_source_assembly.blob", side_effect=read_blob), patch(
+            "prepare_sources.blob", side_effect=read_blob
+        ):
             result = project_library_sources(self.revision, reversed(entries))
         self.assertEqual(list(result), ["components/LibraryRoot.xml", "components/MainScene.brs",
+                                       "components/VideoPlayer/bridge/VideoBridgeFactory.brs",
                                        "manifest", "rsc/vod_codecs.json"])
+        self.assertEqual(result["components/VideoPlayer/bridge/VideoBridgeFactory.brs"], b"Disabled factory")
         self.assertEqual(result["components/MainScene.brs"], tree["components/MainScene.brs"])
         self.assertNotIn(b"DebugScreen", result["components/LibraryRoot.xml"])
         self.assertIn(b'<Label id="kept"', result["components/LibraryRoot.xml"])
@@ -111,3 +121,81 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         ):
             with self.subTest(data=data, identity=identity), self.assertRaises(ValueError):
                 plan(data, report, identity)
+
+    def test_reconciles_projected_sources_against_an_exact_plan(self):
+        from unittest.mock import patch
+        from embedded_source_assembly import inventory_bytes, verify_projected_library
+
+        files = {
+            "manifest": b"major_version=2\nminor_version=0\nbuild_version=57\n",
+            "components/LibraryRoot.xml": b"<fixture/>",
+            "components/MainScene.brs": b"fixture script",
+        }
+        inventory = inventory_bytes(files)
+        provider = {
+            "xupertv-lib/src/manifest": inventory["manifest"]["sha256"],
+            "xupertv-lib/src/components/LibraryRoot.xml":
+                inventory["components/LibraryRoot.xml"]["sha256"],
+        }
+        plan = dict(scope="roku_embedded_source_assembly_simulation",
+                    source_revision=self.revision, version=self.version,
+                    planned_source_inventories={"xupertv-lib": inventory},
+                    planned_library_provider_files=provider)
+        with patch("embedded_source_assembly.runtime_entries", return_value=(None, [])), patch(
+            "embedded_source_assembly.project_library_sources", return_value=files,
+        ) as project:
+            result = verify_projected_library(self.revision, plan)
+            self.assertEqual(result["library_members"], 3)
+            self.assertEqual(result["authorization"], "NOT_CONFERRED")
+            self.assertEqual(result["runtime"], "NOT_RUN")
+            project.assert_called_once_with(self.revision, [])
+            for bad_plan in (
+                {**plan, "source_revision": "2" * 40},
+                {**plan, "version": "2.0.56"},
+                {**plan, "planned_library_provider_files": {}},
+                {**plan, "planned_source_inventories": {"xupertv-lib": {}}},
+            ):
+                with self.subTest(bad_plan=bad_plan), self.assertRaises(ValueError):
+                    verify_projected_library(self.revision, bad_plan)
+            changed = {**files, "components/MainScene.brs": b"fixture altered"}
+            project.return_value = changed
+            with self.assertRaisesRegex(ValueError, "inventory differs"):
+                verify_projected_library(self.revision, plan)
+
+    def test_compiles_only_verified_projection_and_cleans_workspace(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from embedded_source_assembly import compile_projected_library
+
+        receipt = {
+            "scope": "bright_script_source_compile", "compile": "PASS",
+            "compile_input_sha256": "a" * 64, "compile_input_files": 1,
+            "package_generated": False, "staging_written": False,
+            "deploy": False, "physical": "NOT_RUN",
+        }
+        comparison = {"library_members": 2, "authorization": "NOT_CONFERRED"}
+        sources = {"manifest": b"fixture", "components/a.brs": b"sub Main()\nend sub\n"}
+        staged = []
+
+        def fake_compile(command, **kwargs):
+            path = Path(command[command.index("--source") + 1])
+            staged.append(path)
+            self.assertEqual({file.relative_to(path).as_posix(): file.read_bytes()
+                              for file in path.rglob("*") if file.is_file()}, sources)
+            return SimpleNamespace(stdout=json.dumps(receipt).encode())
+
+        with TemporaryDirectory() as directory:
+            node = Path(directory) / "fixture-node"
+            node.touch()
+            with patch("embedded_source_assembly._verified_projected_library",
+                       return_value=(comparison, sources)) as verify, patch(
+                           "embedded_source_assembly.subprocess.run", side_effect=fake_compile,
+                       ):
+                report = compile_projected_library(self.revision, {}, node, Path(directory))
+                verify.assert_called_once_with(self.revision, {})
+                self.assertFalse(staged[0].exists())
+                self.assertEqual(report["projected_compile"]["compile_input_files"], 1)
+                self.assertEqual(report["authorization"], "NOT_CONFERRED")

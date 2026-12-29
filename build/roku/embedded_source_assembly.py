@@ -12,7 +12,7 @@ from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
 from library_provider import MANIFEST_PATH, ROOT_PATH
 from embedded_source_preflight import prove_embedded_sources, require_host_entry_mode
 from prepare_sources import (
-    APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, compose_owned_profile,
+    APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, bridge_factory_member, compose_owned_profile,
     remember_portable_member, runtime_entries, sha,
 )
 from build_candidate import roku_version_text
@@ -57,6 +57,7 @@ def inventory_bytes(members):
 def project_library_sources(revision, entries):
     """Proyecta sólo las fuentes de la biblioteca bajo la política propia."""
     members, portable = {}, {}
+    names = []
     wrapper = "components/MainScene.xml"
     wrapper_bytes = None
     reserved = {name.casefold(): name for name in NESTED_REQUIRED | NESTED_BLOCKED | {wrapper}}
@@ -65,6 +66,7 @@ def project_library_sources(revision, entries):
         if not path.startswith(LIB_ROOT + "/"):
             continue
         name = path.removeprefix(LIB_ROOT + "/")
+        names.append(name)
         folded = name.casefold()
         if folded in app_only or (folded in reserved and reserved[folded] != name):
             raise ValueError("Misplaced or incorrectly cased embedded library member")
@@ -84,7 +86,7 @@ def project_library_sources(revision, entries):
         raise ValueError("Missing required embedded library source inputs")
 
     # Reutiliza exactamente el filtro owned de XML y el factory sin Bridge.
-    factory = "source/VideoBridgeFactory.brs"
+    factory = bridge_factory_member(names)
     transformed = {NESTED_ROOT}
     if factory in members:
         transformed.add(factory)
@@ -98,6 +100,64 @@ def project_library_sources(revision, entries):
         for name in transformed:
             members[name] = (root / name).read_bytes()
     return dict(sorted(members.items()))
+
+
+def _verified_projected_library(revision, plan):
+    """Coteja un plan de fuentes con la biblioteca proyectada del Git exacto."""
+    if (not isinstance(plan, dict) or plan.get("scope") != "roku_embedded_source_assembly_simulation"
+            or plan.get("source_revision") != revision):
+        raise ValueError("Projected library plan scope or revision differs")
+    inventories = plan.get("planned_source_inventories")
+    if not isinstance(inventories, dict) or not isinstance(inventories.get("xupertv-lib"), dict):
+        raise ValueError("Missing projected library source inventory")
+    _, entries = runtime_entries(revision)
+    members = project_library_sources(revision, entries)
+    observed = inventory_bytes(members)
+    if inventories["xupertv-lib"] != observed:
+        raise ValueError("Projected library source inventory differs")
+    provider = {MANIFEST_PATH: observed["manifest"]["sha256"],
+                ROOT_PATH: observed[NESTED_ROOT]["sha256"]}
+    if plan.get("planned_library_provider_files") != provider:
+        raise ValueError("Projected library provider files differ")
+    version = roku_version_text(members["manifest"].decode("utf-8"))
+    if plan.get("version") != version:
+        raise ValueError("Projected library version differs")
+    report = dict(scope="roku_projected_library_source_match", source_revision=revision,
+                  version=version, library_members=len(observed), package_generated=False,
+                  authorization="NOT_CONFERRED", runtime="NOT_RUN")
+    return report, members
+
+
+def verify_projected_library(revision, plan):
+    """Devuelve evidencia de correspondencia sin exponer los bytes proyectados."""
+    report, _ = _verified_projected_library(revision, plan)
+    return report
+
+
+def compile_projected_library(revision, plan, node, toolchain):
+    """Compila sólo la proyección verificada en un directorio temporal privado."""
+    if not node.is_absolute() or not node.is_file():
+        raise ValueError("Pass the absolute path to the pinned Node executable")
+    report, members = _verified_projected_library(revision, plan)
+    compiler = ROOT / "build/roku/compile_sources.mjs"
+    with TemporaryDirectory(prefix="xpr-verified-library-compile-") as directory:
+        source = Path(directory)
+        for name, data in members.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as output:
+                output.write(data)
+        process = subprocess.run(
+            [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), "--source", directory],
+            cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
+            env=source_node_environment(),
+        )
+    receipt = json.loads(process.stdout)
+    if (receipt.get("scope") != "bright_script_source_compile" or receipt.get("compile") != "PASS"
+            or receipt.get("physical") != "NOT_RUN"
+            or any(receipt.get(flag) is not False for flag in ("package_generated", "staging_written", "deploy"))):
+        raise ValueError("Projected library compile receipt exceeds source-only scope")
+    return {**report, "scope": "roku_projected_library_source_compile", "projected_compile": receipt}
 
 
 def simulate_assembly(revision, node, toolchain, *, bootstrap_identity=False):

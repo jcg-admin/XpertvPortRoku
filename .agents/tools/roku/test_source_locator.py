@@ -1,4 +1,5 @@
 """Comprueba la procedencia de los scripts de pruebas Roku."""
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,8 @@ from pathlib import Path
 from source_locator import current_product
 
 
+VIDEO_BRIDGE = "components/VideoPlayer/bridge"
+BRIDGE_TASKS = ("BridgeTask.xml", "BridgeTask.brs")
 PRODUCT = "components/HomeScreen/HomeScreen.brs"
 LEGACY = "components/17c82.brs"
 
@@ -40,6 +43,32 @@ class SourceLocatorTests(unittest.TestCase):
         self.put(f"xupertv-lib/src/{PRODUCT}")
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             current_product(self.repo, PRODUCT)
+
+    def test_bridge_task_resolves_historical_and_current_exactly_once(self):
+        for name in BRIDGE_TASKS:
+            with self.subTest(name=name):
+                path = self.put(f"xupertv-roku/components/Tasks/{name}")
+                self.assertEqual(current_product(self.repo, f"{VIDEO_BRIDGE}/{name}"), path)
+                path.unlink()
+        # El helper de pruebas prepara directamente la raíz del layout vigente.
+        shutil.rmtree(self.repo / "xupertv-roku")
+        self.put("xupertv-app/src/manifest")
+        for name in BRIDGE_TASKS:
+            with self.subTest(name=name):
+                path = self.put(f"xupertv-lib/src/{VIDEO_BRIDGE}/{name}")
+                self.assertEqual(current_product(self.repo, f"components/bridge/{name}"), path)
+        self.put(f"xupertv-lib/src/components/bridge/{BRIDGE_TASKS[0]}")
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            current_product(self.repo, f"{VIDEO_BRIDGE}/{BRIDGE_TASKS[0]}")
+
+    def test_bridge_factory_refuses_two_equivalent_sources(self):
+        self.put("xupertv-app/src/manifest")
+        path = self.put(f"xupertv-lib/src/{VIDEO_BRIDGE}/VideoBridgeFactory.brs")
+        prior = "source/VideoBridgeFactory.brs"
+        self.assertEqual(current_product(self.repo, prior), path)
+        self.put(f"xupertv-lib/src/{prior}")
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            current_product(self.repo, prior)
 
     def test_layout_refuses_partial_and_mixed_sources(self):
         self.put("xupertv-app/src/manifest")

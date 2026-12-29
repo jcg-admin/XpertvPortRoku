@@ -32,7 +32,9 @@ sub VerifyCodecBadgeClaims()
     m.top = {hardwareInfo: {avc:true, hevc:false}}
     m.vodDetailMode = "movie"
     m.tagText = []
-    AddVodTechnicalTags({}, {codec:"H.264/AVC",audio:"AAC",duration:"01:52:00"}, invalid, 0, 0)
+    item = {codec:"H.264/AVC", audio:"AAC", duration:"01:52:00", year:"2024", genres:["Drama", "Comedia"]}
+    AddVodTechnicalTags({}, item, invalid, 0, 0)
+    check_value("Detail does not repeat duration from technical badges", "2024  ·  Drama · Comedia", VodSecondaryLine(item, invalid))
     check_value("An AVC declaration does not promise that playback works", "H.264/AVC · Códec indicado", m.tagText[0])
     check_value("Audio and duration stay visible as details", "AAC:01:52:00", m.tagText[1] + ":" + m.tagText[2])
     m.tagText = []

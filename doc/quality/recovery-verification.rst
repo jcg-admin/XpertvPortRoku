@@ -745,32 +745,58 @@ si el estado previo no se recuperó. No borres datos o sesiones para
 forzar la restauración. El retorno restablece una referencia controlada;
 no borra resultados ni convierte esa referencia en un producto aprobado.
 
-Arranque sin Internet del futuro perfil embebido
-------------------------------------------------
+Cualificación física de arranque embebido
+-----------------------------------------
 
+LAB-0007 es el siguiente objetivo de cualificación física del arranque
+de Modelo B. No se traslada aceptación de LAB-0005 ni de LAB-0006.
+En LAB-0006 se observó la carga de la biblioteca y la creación de
+``LibraryRoot``, pero ``ActivateLibraryUi`` no confirmó un valor
+booleano y se reportó ``BOOT-006``. Estos hechos no acreditan la
+activación ni la aparición de la interfaz. La prueba física de
+LAB-0007 queda ``NOT_RUN`` hasta contar con evidencia propia.
 Esta matriz complementa, no sustituye, las compuertas de construcción e
 instalación anteriores y el contrato de
 :doc:`/architecture/roku-task-domains`. Sólo se ejecuta tras admitir la
-revisión y el perfil exactos, verificar la huella del anfitrión y de la
-biblioteca incluida, y recibir autorización expresa para instalar en el
-equipo con un respaldo de retorno verificado. Cualquier variante negativa
+revisión y el perfil exactos, construir bajo las adjudicaciones interna
+y exterior, verificar la huella del anfitrión y de la biblioteca incluida
+y recibir autorización expresa para instalar. Conserva LAB-0004 como
+referencia de retorno manual, previa verificación de su huella y
+autorización del retorno. No modifiques su expediente ni atribuyas
+aceptación de LAB-0007 a ese antecedente. Cualquier variante negativa
 instalable requiere también su propia admisión; no alterar el ZIP
 autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
 
 #. **Control positivo.** Instalar solamente el anfitrión autorizado.
-   Mantener acceso local al equipo si hace falta para la consola, pero
-   desconectar la salida a Internet y mantener Bridge apagado. Arrancar
-   desde el canal cerrado y registrar si la biblioteca embebida llega a
+   Usar manualmente Development Application Installer por la LAN,
+   sin OTA. Cerrar el canal tras la instalación y, antes de iniciar la
+   observación, bloquear Internet para el Roku sin interrumpir la LAN
+   necesaria para la consola. Mantener Bridge apagado y registrar
+   ambas condiciones. Reiniciar el Roku, abrir el canal desde Home y
+   registrar si la biblioteca embebida llega a
    ``ready``, si se crea y activa exactamente un ``LibraryRoot`` y si
-   aparece la vista inicial. Registrar esos hechos por separado:
+   aparece la vista inicial. En el corte ``74f6e75c``, el anfitrión
+   observa el estado de activación publicado por la biblioteca mediante
+   campos SceneGraph, no por el retorno de ``ActivateLibraryUi``;
+   además arma el plazo del cargador antes de asignar el URI.
+   Registrar esos hechos por separado:
    ``ready`` por sí solo no acredita creación, activación ni interfaz.
+   Después vuelve a Home y reabre el canal sin reinstalar, con la
+   misma condición de red. Registra por separado el arranque frío y
+   la reapertura, cualquier aviso local y la presencia de una ruta
+   alternativa plana o remota. No des por observado un evento que
+   la consola u otra evidencia no permitan distinguir.
 #. **Controles negativos.** Con variantes admitidas por separado,
    verificar ausencia del recurso embebido y versión incompatible.
    En cada caso registrar el aviso local, ausencia de activación y
    ausencia de retorno a la escena plana o a una descarga alterna.
    Si el rechazo ocurre antes de que Roku inicie el canal, reportarlo
    como rechazo de instalación, no como aviso observado en pantalla.
-   El arranque anterior sólo sirve de caracterización independiente.
+   Distinguir rechazo de activación (``BOOT-006``), vencimiento del
+   plazo de activación (``BOOT-007``) y error de configuración
+   (``BOOT-008``). No atribuir el diagnóstico histórico de LAB-0006
+   a la nueva implementación. El arranque anterior sólo sirve de
+   caracterización independiente.
 #. **Evidencia.** Por caso, conservar revisión, perfil, huellas, modelo,
    versión y compilación de Roku OS, condiciones de red y Bridge,
    estados, conteo de creación/activación y tiempo transcurrido.
@@ -783,9 +809,149 @@ autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
    silenciosa no se interpreta como aprobación.
 
 La referencia Playlet 0.48.11 usa un URI ``pkg:/lib/...`` en
-``playlet-app/src/manifest``; no se adoptan sus alternativas remotas
-ni el registro de URLs. Esta matriz verifica únicamente que el arranque
+``playlet-app/src/manifest``; su composición se revisa en
+``playlet-app/src/components/BootstrapScene/BootstrapScene.bs``
+y en la escena principal de ``playlet-lib/src/components/``.
+XPR conserva la carga local y verifica por separado la activación
+confirmada por la biblioteca; no adopta las alternativas remotas ni
+el registro de URLs. Esta matriz verifica únicamente que el arranque
 no necesita Internet ni Bridge. Autenticación Portal, catálogo y
 reproducción en vivo o VOD con un proveedor son casos separados, con
 conectividad y autorización propias. Están fuera de este resultado aun
 si el arranque sin Internet se verifica.
+
+Seguimiento de observaciones de LAB-0009
+---------------------------------------
+
+El catálogo fue accesible. Vivo mostró 1034 elementos y una región
+de reproducción vacía antes de sintonizar; esto no confirma una falla
+de sintonización. Se observó un marcador superpuesto al encabezado y
+una insignia HEVC incompatible seguida del reintento genérico
+``VOD-005``. Dirección reportó que seleccionar inglés conservó el
+audio original, que los subtítulos no aparecieron y que Ajustes
+estaba incompleto. No se cuenta con observación visual de Ajustes.
+
+Matriz de seguimiento priorizada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **P0 · Live Engineering.** Separar carga, selección y sintonización
+  explícita. Verificar en frío con Bridge apagado que una selección no
+  confirmada no se confunda con un error y que, al confirmar un canal
+  autorizado, se observe inicio de imagen, audio y avance o un error
+  específico con fin de carga.
+* **P0 · Detalle y Media Engineering.** Reproducir HEVC incompatible
+  sin alternativa y con alternativa compatible. Distinguir ese caso
+  del transporte, mostrar aviso específico y no ofrecer un reintento
+  genérico ``VOD-005`` para la incompatibilidad confirmada.
+* **P0 · Audio Engineering.** Cambiar del audio original a inglés y
+  regresar. Comparar la pista solicitada con la informada por el
+  reproductor y el sonido audible confirmado; verificar que no se
+  muestre una pista como activa si el cambio no se aplicó.
+* **P0 · Subtítulos Engineering.** Probar una pista disponible en una
+  escena con intervalos conocidos. Confirmar texto visible y
+  sincronía, apagado y recuperación tras cambio de fuente; no
+  acreditar visibilidad por la sola presencia de una pista.
+* **P1 · Detalle y SceneGraph Engineering.** Reproducir el marcador
+  en carga y al resolver el contenido; verificar que no cubra el
+  encabezado ni bloquee navegación, foco o cancelación.
+* **P1 · Settings Engineering.** Inventariar las opciones y estados
+  observables contra el alcance vigente, reproducir cuáles faltan y
+  comprobar acceso, foco y persistencia aplicable. El reporte por
+  sí solo aún no identifica opciones defectuosas.
+* **Quality Engineering.** Reproducir las fallas con controles sobre
+  código productivo; registrar aparte dobles, integración y Roku
+  físico. Para cada caso conservar revisión, condiciones depuradas,
+  resultado y evidencia observable. Los criterios de corrección
+  anteriores siguen pendientes de comprobación y aceptación; no se
+  acredita construcción ni se requiere publicar evidencia privada.
+
+Seguimiento físico de LAB-0009
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Esta observación corresponde a LAB-0009, no a LAB-0008 ni a las
+pruebas de corrección sobre fuentes. El equipo observado fue un Roku
+3900RW con Roku OS 16.0.4, no el 3930 referido en pruebas anteriores.
+La interfaz mostró 720p; ese dato no determina la capacidad máxima
+de decodificación del equipo. Se mostró un aviso de H.265 no
+compatible y el intento VOD quedó bloqueado; el aviso no demuestra
+que todas las fuentes disponibles sean incompatibles.
+
+* **Media y Detalle (P0):** confirmar la variante seleccionada, su
+  compatibilidad real y si el proveedor autorizado ofrece una
+  alternativa reproducible. Separar incompatibilidad de transporte.
+* **Audio (P0):** el OSD presentó filas de audio como opciones de
+  calidad y mostró español e inglés. Dirección reportó que no
+  escuchó un cambio. Verificar nombres de pista, selección efectiva
+  y sonido audible; el idioma mostrado no acredita el recibido.
+* **Subtítulos y SceneGraph (P0):** el OSD mostró cuadros en lugar de
+  caracteres, incluso en la opción de subtítulos. Dirección reportó
+  que no aparecieron subtítulos. Verificar glifos del menú y, por
+  separado, texto sincronizado de una pista conocida y disponible.
+* **Calidad:** mantener por separado los resultados físicos de cada
+  laboratorio, testimonios y pruebas sobre fuentes. No trasladar
+  aceptación a otro corte ni marcar estas correcciones como aceptadas
+  sin evidencia específica.
+
+Selección efectiva de subtítulos nativos
+---------------------------------------
+
+Con brs verificado, ejecuta
+``sh tests/roku/verify_caption_selection.sh /ruta/absoluta/brs``
+sobre las fuentes productivas. El fixture distingue una pista solicitada
+de ``currentSubtitleTrack``, descarta identidades duplicadas y revalida
+la pista vigente antes de aplicar la selección. El doble conserva la
+posición anterior; no valida que los subtítulos sean visibles en Roku.
+
+El RED detectó tres expectativas incumplidas. El GREEN terminó con 15
+controles dirigidos y 362 regresiones de reproducción en el árbol
+transitorio de caracterización. El Modelo B y LAB-0009 no se modificaron;
+la cualificación física requiere un corte y autorización posteriores.
+
+LAB-0010: preparación de la campaña física
+-----------------------------------------
+
+Dirección conserva la adjudicación. Esta planificación toma como
+referencia de fuentes ``66626460`` y excluye el frente experimental
+de procesamiento multimedia. Build prepara sólo el cotejo preliminar
+de receta, revisión exacta e inventarios Modelo B; no emite contrato
+ni ZIP. Coordinación y Análisis registran criterios, recursos, riesgos,
+alcance y resultado por caso; Calidad revisa de manera independiente.
+Construcción, instalación y cualificación siguen ``NOT_RUN``.
+
+Antes de ejecutar, acordar dispositivos HD y 4K, versión del sistema,
+medios sintéticos o autorizados, casos repetibles y presupuesto nativo
+de arranque, reanudación y cambio de pista. El presupuesto sigue sin
+adjudicar: no trasladar a Roku los tiempos de host, dobles ni
+emulación. Registrar detección de capacidades por dispositivo, sin
+inferirlas de la resolución mostrada en Ajustes. Conservar SHA e
+inventarios del paquete anfitrión y de la biblioteca sólo cuando
+existan y se hayan adjudicado. Ejecutar únicamente después de obtener
+las autorizaciones separadas correspondientes.
+
+* **Roku y Media (P0):** arranque frío y reapertura de Modelo B;
+  distinguir carga, activación y vista usable. Bridge apagado.
+  Verificar imagen, audio y avance en Vivo tras sintonización y en
+  película y episodio. Anotar contenedor, códecs, resolución y
+  variante observados. Probar alternativa compatible y ausencia de
+  alternativa para HEVC/4K; separar incompatibilidad de transporte.
+* **Audio y Subtítulos (P0):** distinguir calidad de idioma. Cambiar
+  audio, confirmar pista efectiva y oír el cambio; activar y apagar
+  subtítulos, comprobar texto sincronizado y volver a comprobarlo
+  tras una transición de fuente. La etiqueta no acredita sonido ni
+  la lista de pistas acredita texto visible.
+* **Video y SceneGraph (P0):** cambiar calidad conservando posición
+  según el caso, verificar avance posterior, cancelar un intento y
+  comprobar que un evento previo no modifica el actual. Validar
+  foco al abrir y cerrar menús, glifos, guía Vivo sin resintonización
+  involuntaria y ausencia de carga indefinida.
+* **Calidad (P0):** anotar resultado, modelo, versión del sistema,
+  condiciones de red y Bridge, tiempos y evidencia depurada por caso.
+  Separar pruebas físicas HD/4K, dobles e integración. Un caso
+  ejecutado sin evidencia suficiente queda en revisión; uno no
+  ejecutado permanece ``NOT_RUN``.
+
+LAB-0009 permanece como referencia de retorno, no como evidencia de
+aceptación de LAB-0010. Si Dirección autoriza la reversión, verificar
+primero la huella custodiada y usar el procedimiento manual anterior.
+No modificar su expediente ni incorporar fotos, credenciales ni
+datos del proveedor a Git.

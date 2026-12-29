@@ -63,6 +63,15 @@ class Publication(unittest.TestCase):
         self.assertEqual(result.returncode == 0, accepted, result.stderr)
         return result
 
+    def test_legacy_pr_entry_point_requires_work_branch_flow(self):
+        result = subprocess.run(
+            [sys.executable, "-B", ".agents/tools/publication.py", "pr",
+             "refactor/portable-publication", "Review fixture"],
+            cwd=self.root, env=self.env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("build/ci/branch_flow.sh pr", result.stderr)
+        self.assertIn("develop", result.stderr)
+
     def test_index_mode_required(self):
         self.git("update-index", "--chmod=-x", ".githooks/pre-push")
         result = self.check_policy(False)

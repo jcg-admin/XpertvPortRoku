@@ -25,5 +25,11 @@ sub Main()
         check_value("Known AVC and HEVC above the Express limit are skipped", 2, FindNextDirectVodVariant(mixed, -1, express))
         check_value("Unknown rendition metadata remains eligible", 0, FindNextDirectVodVariant([{codec:"", height:2160}], -1, express))
         check_value("An unrelated model retains its reported AVC capability", 1, FindNextDirectVodVariant(mixed, 0, {model:"3940X", avc:true}))
+        if CheckGilbertHeight()
+            check_value("Gilbert excludes UHD candidates and keeps delivered AVC HD", 2, FindNextDirectVodVariant(mixed, -1, {modelNumber:"3900RW", hevc:true, avc:true, hevcMain4k:true, hevcMain10:true}))
+            check_value("3900X excludes HEVC 4K without decoder evidence", false, Hardware_VariantSupported({model:"3900X"}, hevc, 2160))
+            check_value("Gilbert does not infer HEVC HD support from the resolution limit", invalid, Hardware_VariantSupported({model:"3900RW"}, hevc, 1080))
+            check_value("Gilbert keeps explicit absence of HEVC HD support", false, Hardware_VariantSupported({model:"3900RW", hevc:false}, hevc, 1080))
+        end if
     end if
 end sub

@@ -7,6 +7,14 @@ function Hardware_Decode(di as Object, spec as Object) as Dynamic
     if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
     return decision
 end function
+function Hardware_DecodeAudio(di as Object, codec as String) as Dynamic
+    if di = invalid or codec = "" then return invalid
+    answer = di.CanDecodeAudio({ "codec": codec })
+    if Type(answer) <> "roAssociativeArray" then return invalid
+    decisionType = Type(answer.result)
+    if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
+    return answer.result
+end function
 function HardwareSupportStatusText(value as Dynamic) as String
     if value = invalid then return "No determinado"
     if value = true then return "Sí"
@@ -77,10 +85,11 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
     heightType = Type(height)
     if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
     if height > 1080
-        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3930.
+        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3900 y 3930.
         ' https://developer.roku.com/dev/docs/hardware
         for each value in [info.model, info.modelNumber]
             model = UCase(SafeStr(value).Trim())
+            if model = "3900X" or model = "3900RW" then return false
             if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
         end for
     end if
@@ -218,7 +227,7 @@ function CodecCache_LabelToCode(label as String) as String
 end function
 function CodecCache_Load() as Object
     out = {}
-    rawStatic = ReadAsciiFile("pkg:/rsc/vod_codecs.json")
+    rawStatic = ReadAsciiFile(PackagedResourceUri("pkg:/rsc/vod_codecs.json"))
     if rawStatic <> ""
         staticMap = ParseJSON(rawStatic)
         if staticMap <> invalid

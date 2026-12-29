@@ -31,7 +31,7 @@ def require_roku_gate(evidence, revision, digest):
         raise ValueError("Owned Roku requires Quality Gate evidence")
     gate = ROOT / "build/roku/verify_qualification_gate.py"
     result = subprocess.run(
-        [sys.executable, "-B", str(gate), str(evidence),
+        [sys.executable, "-B", "-E", "-s", str(gate), str(evidence),
          "--revision", revision, "--action", "packaging", "--package-authorization-sha256", digest],
         capture_output=True, text=True, check=False,
     )

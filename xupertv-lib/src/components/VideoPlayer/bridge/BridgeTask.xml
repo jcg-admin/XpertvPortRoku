@@ -8,5 +8,5 @@
     <field id="result"     type="assocarray" alwaysNotify="true" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
-  <script type="text/brightscript" uri="pkg:/components/bridge/BridgeTask.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/bridge/BridgeTask.brs" />
 </component>

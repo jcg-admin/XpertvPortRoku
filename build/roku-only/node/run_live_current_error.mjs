@@ -28,6 +28,7 @@ const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") :
 const trans = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
 const assertDetachment = ["red-detach", "green"].includes(phase);
 const parts = [`function CheckBackupObserverRetirement() as Boolean\nreturn ${assertDetachment}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
+  ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("LiveCurrentErrorFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {

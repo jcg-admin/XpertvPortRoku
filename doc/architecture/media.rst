@@ -41,3 +41,105 @@ La fuente Bridge de inc-0018 usa FFmpeg para sondeo stderr y transcodificación 
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D03-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Spike técnico: códecs dentro del canal Roku
+------------------------------------------
+
+La tarea ``native-media-viability-spike`` evalúa un canal XPR normal, sin
+modificar el sistema operativo ni depender de Windows, Bridge o FFmpeg
+durante la operación. El Modelo B sigue siendo la aplicación anfitriona
+más una biblioteca SceneGraph embebida dentro de un solo instalable. No
+es un mecanismo para cargar ejecutables nativos.
+
+Resultado del reconocimiento
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* ``roDeviceInfo.CanDecodeVideo()`` y ``CanDecodeAudio()`` consultan un
+  formato específico. No entregan un decodificador programable, cuadros
+  sin comprimir, PCM de la pista de Video ni la salida de un codificador.
+  La capacidad de audio puede variar con la salida y no equivale a audio
+  audible o a una pista disponible. Véase `ifDeviceInfo
+  <https://developer.roku.com/dev/docs/ifdeviceinfo>`_.
+* `SceneGraph Video <https://developer.roku.com/dev/docs/video>`_ admite
+  fuentes ya codificadas mediante ContentNode y permite observar estado,
+  posición y pistas. Distingue la pista solicitada de la efectiva. La
+  especificación de reproducción `Playing Videos
+  <https://developer.roku.com/dev/docs/playing-videos>`_ requiere preparar
+  los archivos en un formato que ya acepte el reproductor.
+* `ComponentLibrary <https://developer.roku.com/dev/docs/componentlibrary>`_
+  define distribución y alcance de componentes SceneGraph, no carga de
+  bibliotecas C nativas. En el SDK público examinado no se identificó
+  una API de encoder de video/audio, una interfaz de muestras crudas de
+  Video para recodificación, ni un mecanismo documentado para lanzar un
+  binario externo desde un canal. Esto no afirma que el silicio carezca
+  de bloques de codificación.
+* Las bibliotecas C/C++ de códecs o FFmpeg necesitarían una ABI y un
+  cargador soportados, acceso a las muestras y revisión de licencias,
+  avisos y posibles patentes. Incluir los archivos en un ZIP no
+  satisface ninguna de esas condiciones. Una implementación en el
+  lenguaje del SDK podría demostrar una etapa aislada, pero no se
+  aprueba como motor si no puede reconstruir, codificar y entregar una
+  salida sincronizada en tiempo real.
+* El SDK local ``dev-doc-v2.0.tar.gz`` y las muestras de Video/Dolby
+  corresponden a APIs de reproducción y diagnóstico. En Playlet
+  0.48.11, ``DashManifest.bs`` construye un manifiesto a partir de
+  representaciones que ya están codificadas; no transcodifica. Cambiar
+  manifiesto o contenedor no convierte HEVC en AVC.
+
+Decisión: **viabilidad no demostrada; no incorporar transcodificación
+al producto con las API públicas documentadas en este corte.** Mantener
+reproducción directa y selección de variantes compatibles. No usar un
+jailbreak como dependencia ni como sustituto del requisito. Reabrir
+sólo ante una API soportada para muestras, codificación y salida, o
+evidencia reproducible de una implementación dentro del entorno
+oficial. No se generó ni instaló un paquete para este spike.
+
+Protocolo físico y umbrales propuestos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Usar medios sintéticos o propios y localmente autorizados, con
+   inventario exacto codec/perfil/nivel/resolución/frecuencia/contenedor,
+   huella, dos idiomas distinguibles y subtítulos de referencia.
+   Conservar versión exacta de código, firmware, modelo y modo de salida;
+   no guardar IP, identificadores ni credenciales. No reutilizar
+   aceptaciones entre revisiones.
+2. Control positivo de DirectPlay: Roku Express 3900RW con AVC 720p30
+   y 1080p30; Roku 4K con AVC de control y HEVC 2160p30/60 sólo donde el
+   modelo y la consulta de formato lo permitan. Probar HLS y DASH por
+   separado cuando exista una fuente compatible. HEVC 4K en el
+   Express es una prueba negativa de selección, no una meta física de
+   decodificación para ese modelo. Revisar la diferencia de interfaz y
+   salida de video con las `especificaciones de hardware
+   <https://developer.roku.com/dev/docs/hardware>`_.
+3. En el mismo dispositivo, firmware y fuente: 30 s de línea base;
+   cinco arranques fríos y cinco calientes; tres corridas de cinco
+   minutos y una de quince minutos. Capturar tiempo al primer cuadro,
+   continuidad de posición e imagen, interrupciones, duración de
+   rebuffer y pico/tendencia de CPU, memoria residente y gráfica.
+   Distinguir FPS de interfaz del Video observado: `Roku Resource Monitor
+   <https://developer.roku.com/dev/docs/resource-monitor>`_ reporta
+   métricas de aplicación, no rendimiento del encoder. Medir, cuando
+   aplique, con y sin perfilado para no confundir su coste.
+4. Verificar A/V con destello y pulso coincidentes en medio sintético,
+   tanto al inicio como al cambiar pista, buscar o reanudar. Propuesta
+   para evaluar: desfase absoluto de hasta 100 ms (medir y documentar
+   la resolución del instrumento), sin deriva creciente; audio en
+   el idioma realmente escuchado y texto de la pista visible, no sólo
+   filas activas en la interfaz. Distinguir pérdida de cuadros, errores
+   y falta de acceso.
+5. No ejecutar una PoC de transcodificación sin la interfaz soportada
+   del paso anterior. Si se habilita, retener evidencia independiente
+   de que la entrada es HEVC y la salida decodificable es AVC; comprobar
+   perfil, duración, marcas de tiempo, cuadros y pistas/subtítulos.
+   Propuesta para aprobar rendimiento: producir al menos un segundo
+   de salida por segundo real sostenido sin retroceso de búfer, sin
+   pérdida de cuadros atribuible al motor ni crecimiento continuo de
+   memoria, y preservar el límite de sincronización acordado. Medir
+   latencia de arranque y compararla con la línea base antes de
+   acordar un límite de producto.
+
+Estado de ejecución: revisión documental realizada; controles HD,
+4K y transcodificación física **NOT_RUN**. Reproducción de un medio
+ya preparado no demuestra codificación. El resultado del spike no
+adjudica C06, BLD07 ni Quality Gate.

@@ -1,0 +1,114 @@
+"""Verifica dependencias SceneGraph contra objetos Git de prueba."""
+
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import prepare_sources
+from verify_component_boundaries import verify_component_boundaries
+
+
+class ComponentBoundaryTest(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory(prefix="xpr-component-boundaries-")
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        env = patch.object(prepare_sources, "ROOT", self.root)
+        env.start()
+        self.addCleanup(env.stop)
+        self.git("init", "-q")
+        self.write("xupertv-app/src/source/Main.brs", b"sub Main()\nend sub")
+        self.write("xupertv-app/src/images/splash_hd.jpg", b"Synthetic splash")
+        self.write("xupertv-lib/src/images/jglcustoms_logo.png", b"Synthetic library logo")
+        self.xml("xupertv-app/src/components/BootstrapScene.xml", "BootstrapScene", "Scene",
+                 "pkg:/source/Main.brs")
+        self.player = "xupertv-lib/src/components/VideoPlayer/VideoPlayer.xml"
+        self.bridge = "components/VideoPlayer/bridge/"
+        self.factory = self.bridge + "VideoBridgeFactory.brs"
+        self.task = self.bridge + "BridgeTask.brs"
+        self.task_xml = "xupertv-lib/src/" + self.bridge + "BridgeTask.xml"
+        for member in (self.factory, self.task):
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory)
+        self.xml(self.task_xml, "BridgeTask", "Task", "pkg:/" + self.task)
+        self.write("xupertv-lib/src/components/SetupScreen.xml",
+                   b'<component name="SetupScreen" extends="Group"><children>'
+                   b'<Poster uri="pkg:/images/jglcustoms_logo.png"/></children></component>')
+        self.head = self.commit("Create fixture layout")
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+             "-c", "core.hooksPath=/dev/null", *args], cwd=self.root, text=True,
+            stderr=subprocess.PIPE,
+        ).strip()
+
+    def write(self, member, data):
+        path = self.root / member
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def xml(self, path, name, base, *uris):
+        scripts = "".join(f'<script uri="{uri}"/>' for uri in uris)
+        self.write(path, f'<component name="{name}" extends="{base}">{scripts}</component>'.encode())
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("commit", "-qm", message)
+        return self.git("rev-parse", "HEAD")
+
+    def test_accepts_declared_ownership_from_git_not_worktree(self):
+        self.xml(self.player, "VideoPlayer", "Group", "https://example.invalid/factory.brs")
+        proof = verify_component_boundaries(self.head)
+        self.assertEqual(proof["source_revision"], self.head)
+        self.assertEqual(proof["bridge_boundary"], "PASS")
+        self.assertEqual(proof["declared_host_assets"], 0)
+        self.assertEqual(proof["runtime"], "NOT_RUN")
+
+    def test_setup_cannot_borrow_the_host_splash(self):
+        self.write("xupertv-lib/src/components/SetupScreen.xml",
+                   b'<component name="SetupScreen" extends="Group"><children>'
+                   b'<Poster uri="pkg:/images/splash_hd.jpg"/></children></component>')
+        with self.assertRaisesRegex(ValueError, "Missing local project resource"):
+            verify_component_boundaries(self.commit("Borrow the host splash from setup"))
+
+    def test_rejects_remote_missing_and_cross_project_scripts(self):
+        for uri in ("https://example.invalid/factory.brs", "pkg:/components/bridge/BridgeTask.brs",
+                    "pkg:/source/Main.brs", "pkg:/../source/Main.brs"):
+            with self.subTest(uri=uri):
+                self.xml(self.player, "VideoPlayer", "Group", uri)
+                with self.assertRaisesRegex(ValueError, "local|project|portable"):
+                    verify_component_boundaries(self.commit("Introduce invalid dependency"))
+
+    def test_rejects_factory_consumer_and_duplicate_component(self):
+        path = "xupertv-lib/src/components/Unrelated.xml"
+        self.xml(path, "Unrelated", "Group", "pkg:/" + self.factory)
+        with self.assertRaisesRegex(ValueError, "factory consumer"):
+            verify_component_boundaries(self.commit("Import the private factory"))
+        self.xml(path, "videoplayer", "Group")
+        with self.assertRaisesRegex(ValueError, "Duplicate SceneGraph component"):
+            verify_component_boundaries(self.commit("Duplicate the player type"))
+
+    def test_rejects_duplicate_script_and_undeclared_host_asset(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.factory)
+        with self.assertRaisesRegex(ValueError, "Duplicate local script"):
+            verify_component_boundaries(self.commit("Duplicate the factory include"))
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory)
+        self.write("xupertv-lib/src/components/Unrelated.xml",
+                   b'<component name="Unrelated" extends="Group"><children>'
+                   b'<Poster uri="pkg:/images/splash_hd.jpg"/></children></component>')
+        with self.assertRaisesRegex(ValueError, "Missing local project resource"):
+            verify_component_boundaries(self.commit("Borrow an undeclared host asset"))
+
+    def test_rejects_obsolete_bridge_paths_and_incomplete_task_pair(self):
+        old = "xupertv-lib/src/components/bridge/BridgeTask.brs"
+        self.write(old, b"duplicated obsolete task")
+        with self.assertRaisesRegex(ValueError, "Obsolete Bridge"):
+            verify_component_boundaries(self.commit("Restore obsolete task path"))
+        (self.root / old).unlink()
+        (self.root / ("xupertv-lib/src/" + self.task)).unlink()
+        with self.assertRaisesRegex(ValueError, "Missing.*Bridge"):
+            verify_component_boundaries(self.commit("Remove co-located task script"))

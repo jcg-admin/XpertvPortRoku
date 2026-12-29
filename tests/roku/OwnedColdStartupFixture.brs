@@ -5,7 +5,7 @@ sub FocusFixture(focused as Boolean)
     m.focused = focused
 end sub
 function FixtureScreen() as Object
-    return {visible:false,busy:false,start:false,ObserveField:ObserveFixture,SetFocus:FocusFixture}
+    return {visible:false,busy:false,start:false,focused:false,ObserveField:ObserveFixture,SetFocus:FocusFixture}
 end function
 function FixtureLookup(name as String) as Dynamic
     return m.nodes[name]
@@ -33,12 +33,18 @@ sub ResetStartup(cached as Boolean)
     m.introStarts = 0
     m.authReads = 0
     m.mainUiActivated = false
+    m.libraryUiInitialized = false
+    m.libraryActivationStarted = false
     GetGlobalAA().startupObservations = []
-    m.top = {nodes:{}, FindNode:FixtureLookup, ObserveField:ObserveFixture}
+    m.top = {nodes:{}, FindNode:FixtureLookup, ObserveField:ObserveFixture, GetParent:FixtureParent, libraryStartRequested:false, libraryActivationStatus:"idle", attached:true}
     for each name in ["setupScreen","homeScreen","settingsScreen"]
         m.top.nodes[name] = FixtureScreen()
     end for
 end sub
+function FixtureParent() as Dynamic
+    if m.attached then return {id:"host"}
+    return invalid
+end function
 sub Main()
     m.failures = 0
     ResetStartup(false)
@@ -72,17 +78,33 @@ sub Main()
     if CheckLibraryAck()
         ResetStartup(false)
         InitScene()
-        check_value("Legacy automatic scene does not admit host activation", false, ActivateLibraryUi())
+        m.top.libraryStartRequested = true
+        OnLibraryStartRequested()
+        check_value("Legacy scene does not publish a library acknowledgement", "idle", m.top.libraryActivationStatus)
         ResetStartup(false)
         m.top.deferLibraryActivation = true
+        m.top.libraryStartRequested = true
+        OnLibraryStartRequested()
+        check_value("Request before Init remains pending", "idle", m.top.libraryActivationStatus)
         InitScene()
-        check_value("Inert compatible library acknowledges startup entry", true, ActivateLibraryUi())
-        check_value("Library does not acknowledge subsequent activation", false, ActivateLibraryUi())
+        check_value("Initialized attached library consumes pending request", "ready", m.top.libraryActivationStatus)
+        check_value("Library acknowledges after UI focus and intro setup", true, m.setupScreen.focused and m.introStarts = 1)
+        OnLibraryStartRequested()
+        check_value("Duplicate request preserves ready without starting twice", true, m.introStarts = 1 and m.top.libraryActivationStatus = "ready")
         ResetStartup(false)
         m.top.deferLibraryActivation = true
         m.top.nodes.Delete("settingsScreen")
         InitScene()
-        check_value("Incomplete library refuses host activation", false, ActivateLibraryUi())
+        m.top.libraryStartRequested = true
+        OnLibraryStartRequested()
+        check_value("Incomplete library refuses without authentication", true, m.top.libraryActivationStatus = "failed" and m.authReads = 0)
+        ResetStartup(false)
+        m.top.deferLibraryActivation = true
+        m.top.attached = false
+        InitScene()
+        m.top.libraryStartRequested = true
+        OnLibraryStartRequested()
+        check_value("Detached library refuses without authentication", true, m.top.libraryActivationStatus = "failed" and m.authReads = 0)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

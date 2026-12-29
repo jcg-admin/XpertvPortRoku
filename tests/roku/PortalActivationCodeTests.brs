@@ -39,7 +39,7 @@ function v4a34() as Object
 end function
 
 function v4a21() as Dynamic
-    m.unexpectedProfileRead = true
+    if m.missingKit = true then return invalid
     return {}
 end function
 
@@ -107,6 +107,11 @@ sub Main()
     check_value("Missing optional code retains the existing default", true, m.completed and m.session.portalCode = "masnew")
 
     RunActivation({portalCode:"direct-code"})
-    check_value("Missing user still rejects activation", true, not m.completed and m.failure = "active sin userId")
+    check_value("Missing user still rejects activation", true, not m.completed and m.failure = "portal_activation_response_invalid")
+    m.operations = []
+    m.failure = invalid
+    m.missingKit = true
+    RegisterAccount()
+    check_value("Missing bundled kit blocks account requests before transport", true, m.failure = "portal_config_unavailable" and m.operations.Count() = 0 and not m.renewing)
     print "FAILURES=";m.failures
 end sub

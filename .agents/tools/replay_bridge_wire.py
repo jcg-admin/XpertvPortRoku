@@ -8,9 +8,33 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from project_management_source_paths import worktree_roots
+from roku.source_locator import BRIDGE_XML, current
+
 ROOT = Path(__file__).resolve().parents[2]
-CHANNEL = ROOT / "xupertv-roku"
 TESTS = ROOT / "tests/roku"
+
+
+def replay_channel(root, staged):
+    """Exige una sola raíz de paquete; no mezcla anfitrión y biblioteca físicos."""
+    if staged is None:
+        roots = worktree_roots(root)
+        if len(roots) != 1:
+            raise ValueError("Supply --source with the explicit staged Roku source")
+        staged = root / roots[0]
+    if not all((staged / name).is_dir() for name in ("source", "components")) \
+            or not (staged / "manifest").is_file():
+        raise ValueError("Expected one complete channel source")
+    return staged
+
+
+def bridge_scripts(channel):
+    """El XML conserva sus rutas pkg exactas, sin reparar declaraciones rotas."""
+    source = current(channel, BRIDGE_XML)
+    scripts = re.findall(r'uri="pkg:/([^"]+\.brs)"', source.read_text(encoding="utf-8"))
+    if not scripts:
+        raise ValueError("No BridgeTask declarations")
+    return tuple(channel / name for name in scripts)
 
 
 def http_frame(data):
@@ -45,7 +69,10 @@ def main():
     parser.add_argument("brs", type=Path)
     parser.add_argument("wire", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--source", type=Path, help="One staged Roku source root")
     args = parser.parse_args()
+    channel = replay_channel(ROOT, args.source)
+    scripts = bridge_scripts(channel)
     args.output.mkdir()
     frames = {}
     hashes = {}
@@ -68,11 +95,7 @@ def main():
     host = args.output / "bridge"
     host.mkdir()
     (host / "bridge_wire_fixture.json").write_text(json.dumps(frames), encoding="utf-8")
-    source = CHANNEL / "components/bridge/BridgeTask.xml"
-    scripts = re.findall(r'uri="pkg:/([^"]+\.brs)"', source.read_text(encoding="utf-8"))
-    if not scripts:
-        raise ValueError("No BridgeTask declarations")
-    rows = execute(args.brs, host, [*(CHANNEL / s for s in scripts),
+    rows = execute(args.brs, host, [*scripts,
                    TESTS / "check_value.brs", TESTS / "bridge_transport.brs"],
                    args.output / "bridge.log", 35)
     results = [line.removeprefix("SESSION_RESULTS ") for line in rows if line.startswith("SESSION_RESULTS ")]
@@ -81,8 +104,8 @@ def main():
     player = args.output / "player"
     player.mkdir()
     for folder in ("components", "source"):
-        shutil.copytree(CHANNEL / folder, player / folder)
-    for source in (CHANNEL / "manifest", TESTS / "check_value.brs", TESTS / "player_events.brs"):
+        shutil.copytree(channel / folder, player / folder)
+    for source in (channel / "manifest", TESTS / "check_value.brs", TESTS / "player_events.brs"):
         shutil.copy2(source, player / source.name)
     shutil.copy2(TESTS / "session_delivery.brs", player / "active_cases.brs")
     (player / "session_results.json").write_text(results[0], encoding="utf-8")

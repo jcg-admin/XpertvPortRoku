@@ -26,12 +26,22 @@ FUTURE_OVERLAYS = tuple("build/roku-only/future-" + name + "-overlay.patch" for 
 ))
 FUTURE_FORBIDDEN = re.compile(rb"XPR_(?:NATIVE|LAB)_|Xpr(?:Live|ObserveLaunch|ArmLive|AttachLive)|LAB[ _-]+C06", re.I)
 
+BRIDGE_TASK_STEMS = (
+    "components/Tasks/BridgeTask", "components/bridge/BridgeTask",
+    "components/VideoPlayer/bridge/BridgeTask",
+)
+BRIDGE_TASK_MEMBERS = frozenset(
+    stem + extension for stem in BRIDGE_TASK_STEMS for extension in (".brs", ".xml")
+)
+BRIDGE_FACTORY_MEMBERS = frozenset({
+    "source/VideoBridgeFactory.brs", "components/VideoPlayer/bridge/VideoBridgeFactory.brs",
+})
+
+
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
-    "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
-    "components/bridge/BridgeTask.brs", "components/bridge/BridgeTask.xml",
     "components/Tasks/OtaKitTask.brs", "components/Tasks/OtaKitTask.xml",
-}
+} | BRIDGE_TASK_MEMBERS
 ALLOWED = {
     "source": {".brs"}, "components": {".brs", ".xml"}, "images": {".png", ".jpg"},
     "rsc": {".dat", ".json", ".mp3"},

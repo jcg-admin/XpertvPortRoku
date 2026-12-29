@@ -6,11 +6,11 @@
   </interface>
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
-    <Poster id="splashPoster"
-      uri="pkg:/images/splash_hd.jpg"
-      width="1920" height="1080"
-      loadWidth="1280" loadHeight="720"
-      loadDisplayMode="scaleToZoom" />
+    <Poster id="setupBrand"
+      uri="pkg:/images/jglcustoms_logo.png"
+      width="890" height="308"
+      translation="[515,343]"
+      loadDisplayMode="scaleToFit" />
     <Group id="busyGroup" visible="false">
       <Rectangle width="900" height="84" translation="[510, 944]" color="0x101F38D9" />
       <BusySpinner id="setupSpinner" translation="[544, 962]" />

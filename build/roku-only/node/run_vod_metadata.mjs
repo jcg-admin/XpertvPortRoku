@@ -25,6 +25,7 @@ if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
 }
 if (phase === "codec-badge") {
+  program.push(routine(projection, "VodSecondaryLine"));
   program.push(routine(home + ".brs", "AddVodTechnicalTags"));
   program.push(routine("roku:/source/HardwareCapabilities.brs", "Hardware_CodecSupported"));
   program.push("function CheckCodecBadges() as Boolean\nreturn true\nend function");
@@ -42,7 +43,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(phase === "codec-badge" ? 13 : 8).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(phase === "codec-badge" ? 14 : 8).fill("PASS"));
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

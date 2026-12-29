@@ -25,7 +25,7 @@ function NativeAudioRosterHasIdentities(tracks as Object) as Boolean
     return true
 end function
 
-function ResolveEffectiveNativeAudioTrack(video as Dynamic) as String
+function ResolveEffectiveNativeAudioTrack(video as Dynamic, allowRequested = true as Boolean) as String
     if video = invalid then return ""
     if video.HasField("currentAudioTrack")
         cat = video.currentAudioTrack
@@ -37,7 +37,7 @@ function ResolveEffectiveNativeAudioTrack(video as Dynamic) as String
         if tid <> "" then return tid
     end if
     ' Si Roku aún no informó la pista reproducida, conservar la selección.
-    if video.HasField("audioTrack")
+    if allowRequested and video.HasField("audioTrack")
         atId = NativeAudioFieldText(video.audioTrack)
         if atId <> "" then return atId
     end if

@@ -4,7 +4,7 @@ end sub
 sub RunSrt()
     url = m.top.url
     if url = invalid or url = "" then
-        m.top.cues = []
+        CompleteSubtitleTask("missing_source", [])
         return
     end if
     tmp = "tmp:/srt_" + Str(Rnd(2147483647)).Trim() + ".srt"
@@ -19,7 +19,10 @@ sub RunSrt()
     DeleteFile(tmp)
     if ok <> 200
         ' Sin una primera descarga válida no reinterpretar otra respuesta.
-        m.top.cues = []
+        resultCode = "http_error"
+        if ok <= 0 then resultCode = "transport_error"
+        if ok = 401 or ok = 403 then resultCode = "access_denied"
+        CompleteSubtitleTask(resultCode, [])
         return
     end if
     if loaded
@@ -28,10 +31,17 @@ sub RunSrt()
         text = xfer.GetToString()
     end if
     if text = invalid or text = "" then
-        m.top.cues = []
+        CompleteSubtitleTask("no_cues", [])
         return
     end if
-    m.top.cues = ParseSrt(text)
+    cues = ParseSrt(text)
+    resultCode = "ready"
+    if cues.Count() = 0 then resultCode = "no_cues"
+    CompleteSubtitleTask(resultCode, cues)
+end sub
+sub CompleteSubtitleTask(resultCode as String, cues as Object)
+    m.top.resultCode = resultCode
+    m.top.cues = cues
 end sub
 function BytesToUtf8(ba as Object) as String
     n = ba.Count()

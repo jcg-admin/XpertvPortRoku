@@ -20,6 +20,12 @@ class LibraryRootLayoutTest(unittest.TestCase):
         self.assertEqual(fields[0].attrib, {
             "id": "deferLibraryActivation", "type": "boolean", "value": "true",
         })
-        self.assertEqual([node.attrib for node in signals[1:]], [node.attrib for node in fields[1:]])
-        self.assertEqual([node.attrib for node in library.findall("./interface/function")],
-                         [{"name": "ActivateLibraryUi"}])
+        self.assertEqual([node.attrib for node in signals[1:]], [node.attrib for node in fields[3:]])
+        self.assertEqual(fields[1].attrib, {
+            "id": "libraryStartRequested", "type": "boolean", "value": "false",
+            "onChange": "OnLibraryStartRequested",
+        })
+        self.assertEqual(fields[2].attrib, {
+            "id": "libraryActivationStatus", "type": "string", "value": "idle",
+        })
+        self.assertEqual(library.findall("./interface/function"), [])

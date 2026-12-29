@@ -1,9 +1,9 @@
 /** Ejecuta las etapas de activación productivas con un Portal y nodos dobles. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
@@ -23,15 +23,15 @@ try {
     ...["PortalActivationCodeTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
   ].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
+  const result = runDirectedBrs(interpreter, ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(7).fill("PASS");
+  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(8).fill("PASS");
   assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "2" : "0") + "\\s*$", "m"));
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

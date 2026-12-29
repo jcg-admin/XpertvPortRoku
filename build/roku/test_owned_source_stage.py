@@ -461,6 +461,45 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertNotIn("CreateObject", factory)
             self.assertIn("CreateObject", self.files["source/VideoBridgeFactory.brs"].decode())
 
+    def test_colocated_bridge_is_disabled_only_in_owned_projection(self):
+        factory = "components/VideoPlayer/bridge/VideoBridgeFactory.brs"
+        task = "components/VideoPlayer/bridge/BridgeTask"
+        self.files[factory] = b'CreateObject("roSGNode", "BridgeTask")'
+        for suffix in (".brs", ".xml"):
+            self.files[task + suffix] = b"development Bridge"
+        self.files["components/VideoPlayer/VideoPlayer.xml"] = (
+            f'<component><script uri="pkg:/{factory}"/></component>'.encode()
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "owned"
+            owned = self.prepare(output)
+            self.assertIn(b"return invalid", (output / factory).read_bytes())
+            self.assertNotIn(task + ".brs", owned["files"])
+            self.assertNotIn(task + ".xml", owned["files"])
+            output = Path(tmp) / "development"
+            development = self.prepare(output, development=True)
+            self.assertEqual((output / factory).read_bytes(), self.files[factory])
+            self.assertTrue({task + suffix for suffix in (".brs", ".xml")} <= development["files"].keys())
+
+    def test_ambiguous_bridge_owners_fail_before_profile_omits_anything(self):
+        variants = (
+            ("factory", {"source/VideoBridgeFactory.brs": b"old",
+                         "components/VideoPlayer/bridge/VideoBridgeFactory.brs": b"new"}),
+            ("task", {"components/bridge/BridgeTask.brs": b"old",
+                      "components/VideoPlayer/bridge/BridgeTask.xml": b"new"}),
+            ("casing", {"components/VideoPlayer/bridge/bridgetask.xml": b"wrong"}),
+        )
+        original = dict(self.files)
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, paths in variants:
+                self.files = {**original, **paths}
+                for development in (False, True):
+                    with self.subTest(label=label, development=development):
+                        output = Path(tmp) / f"{label}-{development}"
+                        with self.assertRaisesRegex(ValueError, "Ambiguous or misplaced Bridge"):
+                            self.prepare(output, development=development)
+                        self.assertFalse(output.exists())
+
     def test_transport_must_be_the_owned_task_component(self):
         path = "components/Tasks/PortalRequestTask.xml"
         self.files[path] = self.files[path].replace(b'extends="Task"', b'extends="Group"')
