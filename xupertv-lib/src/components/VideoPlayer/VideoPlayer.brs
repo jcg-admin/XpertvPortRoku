@@ -3008,7 +3008,7 @@ sub RenderPlayerMenu()
         rlbl.color = "0xFFFFFFFF"
 
         valTxt = SafeStr(r.val)
-        if r.hasSub = true then valTxt = valTxt + "  ▸"
+        if r.hasSub = true then valTxt = valTxt + "  >"
         rval = m.playerMenu.CreateChild("Label")
         rval.translation = [PANEL_X + 372, ry]
         rval.width = MAIN_W - 418 : rval.height = ROW_H
@@ -3021,7 +3021,7 @@ sub RenderPlayerMenu()
     hint = m.playerMenu.CreateChild("Label")
     hint.translation = [PANEL_X + 34, PANEL_Y + PANEL_H - 44]
     hint.width = MAIN_W - 68 : hint.height = 28
-    hint.text = Tern(hasSub, "▲▼ Elegir opción   ·   OK Aplicar   ·   ◀ / Atrás Volver", "▲▼ Elegir   ·   ◀▶ Cambiar rápido   ·   OK Lista   ·   Atrás Cerrar")
+    hint.text = Tern(hasSub, "Arriba/Abajo Elegir   ·   OK Aplicar   ·   Atrás Volver", "Arriba/Abajo Elegir   ·   Izquierda/Derecha Cambiar   ·   OK Lista   ·   Atrás Cerrar")
     hint.font = FormatMenuText("", 18, false)
     hint.color = THEME_MUTED()
 
@@ -3095,9 +3095,9 @@ sub RenderPlayerMenu()
             sbg.uri = "pkg:/images/ui/pill_white.9.png"
             sbg.translation = [SUB_X + 24, sy]
             sbg.width = SUB_W - 48 : sbg.height = ROW_H
-            sbg.blendColor = Tern(sfoc, "0x174D76FF", Tern(sact, "0x174D76E8", "0x101F38D8"))
+            sbg.blendColor = Tern(sfoc, "0x174D76FF", "0x101F38D8")
 
-            prefix = Tern(sact, "✓  ", "    ")
+            prefix = Tern(sact, "Activa: ", "")
             slbl = m.playerMenu.CreateChild("Label")
             slbl.translation = [SUB_X + 40, sy]
             slbl.width = SUB_W - 80 : slbl.height = ROW_H
