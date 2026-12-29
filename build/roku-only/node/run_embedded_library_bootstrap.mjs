@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 
 const [interpreter, phase = "green", ...gitTarget] = process.argv.slice(2);
-assert.ok(interpreter && ["red", "green", "message-red", "owner-red"].includes(phase), "Pass the pinned brs interpreter");
+assert.ok(interpreter && ["red", "green", "message-red", "owner-red", "diagnostics-red"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
 const revision = gitTarget[1];
@@ -33,6 +33,7 @@ try {
   assert.match(xml, /<Timer id="libraryDeadline" duration="6" repeat="false"/);
   let script = readHostSource(".brs");
   if (phase === "green") {
+    assert.match(xml, /<field id="bootstrapCode" type="string"\/>/);
     assert.match(xml, /<Label id="bootstrapError" visible="false"/);
     assert.doesNotMatch(script, /\bSetFocus\s*\(/i);
   }
@@ -50,25 +51,38 @@ try {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
-  const marks = result.stdout.trim().split(/\r?\n/);
+  const lines = result.stdout.trim().split(/\r?\n/);
+  const marks = lines.filter(line => !line.startsWith("[XPR_BOOTSTRAP] "));
   const expected = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout", "failure"].flatMap(caseName =>
-    [caseName + "-local", caseName, caseName + "-activation", caseName + "-retired", caseName + "-detach", caseName + "-message"]);
-  expected.push("observer", "observer-detach", "observer-message", "timer", "timer-detach", "timer-message", "no-loader", "no-loader-detach", "no-loader-message");
+    [caseName + "-local", caseName, caseName + "-activation", caseName + "-retired", caseName + "-detach", caseName + "-message", caseName + "-code"]);
+  expected.push("observer", "observer-detach", "observer-message", "observer-code", "timer", "timer-detach", "timer-message", "timer-code",
+    "no-loader", "no-loader-detach", "no-loader-message", "no-loader-code");
   for (const label of ["foreign-loader", "foreign-timer"]) {
     expected.push(label + "-local", label + "-owner", label,
-      label + "-activation", label + "-retired", label + "-detach", label + "-message");
+      label + "-activation", label + "-retired", label + "-detach", label + "-message", label + "-code");
   }
   const ownerFailures = new Set(["foreign-loader-owner", "foreign-timer-owner", "foreign-timer",
     "foreign-timer-activation", "foreign-timer-detach", "foreign-timer-message"]);
   const legacyDetachPasses = ["ready-detach", "timer-detach", "no-loader-detach",
     "foreign-loader-detach", "foreign-timer-detach"];
   const expectedFailure = (label) => {
-    if (phase !== "green" && ownerFailures.has(label)) return true;
+    if (phase !== "green" && label.endsWith("-code")) return true;
+    if (!["green", "diagnostics-red"].includes(phase) && ownerFailures.has(label)) return true;
     if (phase === "red" && label.endsWith("-detach") && !legacyDetachPasses.includes(label)) return true;
     return phase === "message-red" && label.endsWith("-message") &&
       !["ready-message", "foreign-loader-message"].includes(label);
   };
   assert.deepEqual(marks, expected.map(label => (expectedFailure(label) ? "FAIL " : "PASS ") + label));
+  const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
+  const codes = ["000", "005", "006", "006", "006", "004", "003", "002", "001", "002", "000", "000"];
+  if (phase === "green") {
+    assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
+    diagnostics.forEach((line, index) => {
+      assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]
+        + " load=(none|loading|ready|failed|unknown)$"));
+    });
+    assert.equal(diagnostics[5], "[XPR_BOOTSTRAP] code=BOOT-004 load=loading");
+  }
   console.log(marks.join("\n"));
 } finally {
   rmSync(work, { recursive: true, force: true });

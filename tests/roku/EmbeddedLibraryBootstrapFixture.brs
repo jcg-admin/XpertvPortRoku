@@ -25,7 +25,7 @@ sub TestBootstrap(scenario as String)
     m.errorLabel = { visible: false, text: "" }
     m.deadline = { role: "deadline", IsSameNode: FixtureSameNode, control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
-    m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
+    m.top = { librarySignalOwner: invalid, libraryStatus: "", bootstrapCode: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
     scene = m
     m.top.scene = scene
     m.loader.scene = scene
@@ -36,6 +36,7 @@ sub TestBootstrap(scenario as String)
         if scenario = "observer" then VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
         if scenario <> "observer" then VerifyBootstrap(m.loaderRemoves = 0, scenario + "-detach")
         VerifyBootstrapError(scenario)
+        VerifyBootstrapCode(scenario)
         return
     end if
     VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
@@ -48,6 +49,7 @@ sub TestBootstrap(scenario as String)
         VerifyBootstrap(m.libraryPending and m.top.libraryStatus = "loading" and m.loaderRemoves = 0, scenario + "-owner")
     end if
     if scenario = "timeout"
+        m.loader.loadStatus = "loading"
         OnLibraryTimeout(MakeFixtureEvent(m.deadline))
     else if scenario = "failure"
         m.loader.loadStatus = "failed"
@@ -76,6 +78,7 @@ sub TestBootstrap(scenario as String)
         VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
     end if
     VerifyBootstrapError(scenario)
+    VerifyBootstrapCode(scenario)
 end sub
 
 function BootstrapShouldSucceed(scenario as String) as Boolean
@@ -99,8 +102,30 @@ sub VerifyBootstrapError(scenario as String)
     if BootstrapShouldSucceed(scenario)
         VerifyBootstrap(not m.errorLabel.visible, scenario + "-message")
     else
-        VerifyBootstrap(m.errorLabel.visible and m.errorLabel.text = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.", scenario + "-message")
+        VerifyBootstrap(m.errorLabel.visible and Left(m.errorLabel.text, Len("No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.")) = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.", scenario + "-message")
     end if
+end sub
+
+
+sub VerifyBootstrapCode(scenario as String)
+    code = "BOOT-006"
+    if BootstrapShouldSucceed(scenario)
+        code = "BOOT-000"
+    else if scenario = "timer"
+        code = "BOOT-001"
+    else if scenario = "observer" or scenario = "no-loader"
+        code = "BOOT-002"
+    else if scenario = "failure"
+        code = "BOOT-003"
+    else if scenario = "timeout"
+        m.loader.loadStatus = "loading"
+        code = "BOOT-004"
+    else if scenario = "invalid-child"
+        code = "BOOT-005"
+    end if
+    suffix = "(" + code + ")"
+    visibleCode = BootstrapShouldSucceed(scenario) or Right(m.errorLabel.text, Len(suffix)) = suffix
+    VerifyBootstrap(m.top.bootstrapCode = code and visibleCode, scenario + "-code")
 end sub
 
 function FixtureObserve(field as String, callback as String) as Boolean
