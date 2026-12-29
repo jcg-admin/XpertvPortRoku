@@ -23,9 +23,9 @@ MARKER_SHA256 = sha256(FIXTURE_PAYLOAD).hexdigest()
 MAX_CONTRACT_BYTES = 64 * 1024
 
 
-def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gate_evidence: Path,
-                          observed_source_plan: bytes, observed_recipe: bytes) -> None:
-    """Comprueba contrato y fase sin abrir destino, retornar un token ni construir."""
+def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
+                           observed_source_plan: bytes, observed_recipe: bytes) -> dict:
+    """Comprueba estructura e identidades sin conferir una admisión."""
     if expected_phase not in PHASES or not re.fullmatch(r"[0-9a-f]{40}", revision) or revision == "0" * 40:
         raise ValueError("Invalid embedded build phase or exact revision")
     if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_CONTRACT_BYTES:
@@ -44,4 +44,12 @@ def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gat
                 or record["library_sha256"] == MARKER_SHA256):
             raise ValueError("Embedded outer phase requires a pinned non-marker library SHA")
     verify_observed_inputs(observed_source_plan, observed_recipe, record, pairs_hook=unique_members)
+    return record
+
+
+def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gate_evidence: Path,
+                          observed_source_plan: bytes, observed_recipe: bytes) -> None:
+    """Comprueba contrato y fase sin abrir destino, retornar un token ni construir."""
+    read_embedded_contract(raw, expected_phase=expected_phase, revision=revision,
+                           observed_source_plan=observed_source_plan, observed_recipe=observed_recipe)
     require_roku_gate(gate_evidence, revision, sha256(raw).hexdigest())
