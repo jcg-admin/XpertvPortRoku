@@ -10,14 +10,14 @@ sub Main()
     m.failures = 0
     event = {GetData: ShowSignal}
     m.top = {showDebug: true}
-    m.homeScreen = {}
+    m.homeScreen = {visible:true}
     m.debugScreen = invalid
     m.overlayCalls = 0
     OnShowDebug(event)
     check_value("Absent diagnostic view does not intercept navigation", 0, m.overlayCalls)
     check_value("Absent diagnostic view clears the delegated request", false, m.top.showDebug)
     m.previousCalls = m.overlayCalls
-    m.debugScreen = {}
+    m.debugScreen = {visible:false}
     m.top.showDebug = true
     OnShowDebug(event)
     check_value("Present diagnostic view retains navigation", 1, m.overlayCalls - m.previousCalls)

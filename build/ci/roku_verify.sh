@@ -126,6 +126,8 @@ run_directed() {
     printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
     "$node" "build/roku-only/node/$1.mjs" "$work_native/source" "$brs_cli" "$2"
 }
+# Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
+run_directed run_scene_overlay_navigation green
 run_directed run_live_item_observer_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
