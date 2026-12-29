@@ -24,7 +24,7 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        lab-policy-result-doc:refs/heads/develop:refs/heads/docs/lab0010-qualified-record) ;;
+        sprint-goal:refs/heads/develop:refs/heads/refactor/sprint-goal-increment) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
@@ -55,9 +55,21 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
         actual=$(g ls-remote "$url" "$stage")
         case "$actual" in
           "$head$tab$stage") ;;
-          '') encoded=$(printf 'x-access-token:%s' "$token" | base64 | tr -d '\n')
+          '') mkdir -p "$work/push-hooks"
+              cat > "$work/push-hooks/pre-push" <<'HOOK'
+#!/bin/sh
+set -eu
+read -r local_ref local_oid remote_ref remote_oid
+[ "$local_oid" = "$XPR_EXPECTED_STAGE_HEAD" ] &&
+[ "$remote_ref" = "$XPR_EXPECTED_STAGE_REF" ] &&
+[ "$remote_oid" = 0000000000000000000000000000000000000000 ] &&
+! read -r extra
+HOOK
+              chmod 700 "$work/push-hooks/pre-push"
+              encoded=$(printf 'x-access-token:%s' "$token" | base64 | tr -d '\n')
+              XPR_EXPECTED_STAGE_HEAD="$head" XPR_EXPECTED_STAGE_REF="$stage" \
               GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/jcg-admin/XpertvPortRoku.git.extraHeader \
-              GIT_CONFIG_VALUE_0="Authorization: Basic $encoded" g -c http.followRedirects=false \
+              GIT_CONFIG_VALUE_0="Authorization: Basic $encoded" g -c http.followRedirects=false -c core.hooksPath="$work/push-hooks" \
                   push --porcelain "$url" "$head:$stage"
               unset encoded ;;
           *) fail 'Staging destination already differs' ;;
