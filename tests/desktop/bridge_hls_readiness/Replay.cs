@@ -27,11 +27,21 @@ internal static partial class Replay
         {
             VerifySegment("Empty first segment is not ready", playlist, path, false);
             byte[] payload = new byte[2256];
-            payload[0] = 0x47;
+            for (int i = 0; i < payload.Length; i += 188) payload[i] = 0x47;
             File.WriteAllBytes(path, payload);
             using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                 VerifySegment("Locked nonempty segment is not ready", playlist, path, false);
             VerifySegment("Transient lock release allows admission", playlist, path, true);
+            foreach (int offset in new[] { 0, 188 * 6, payload.Length - 188 })
+            {
+                payload[offset] = 0;
+                File.WriteAllBytes(path, payload);
+                VerifySegment("Reject large TS corrupt sync at offset " + offset, playlist, path, false);
+                payload[offset] = 0x47;
+            }
+            File.WriteAllBytes(path, payload);
+            using (var partial = File.OpenWrite(path)) partial.SetLength(payload.Length - 1);
+            VerifySegment("Reject large TS with incomplete final packet", playlist, path, false);
             byte[] shortSegment = new byte[188 * 8];
             File.WriteAllBytes(path, shortSegment);
             VerifySegment("Short unframed data does not indicate readiness", playlist, path, false);
