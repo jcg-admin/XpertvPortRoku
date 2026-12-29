@@ -1,0 +1,13 @@
+{
+  "base":"c14eb327b7c6a9557f15e1636d171c4c395c88f3",
+  "scope":"lab_0010_detail_badge_geometry",
+  "environment":{"platform":"Linux","node":"22.16.0","brs":"0.45.0"},
+  "command":"node build/roku-only/node/run_vod_badge_layout.mjs ABSOLUTE_BRS_CLI PHASE",
+  "red":{"phase":"bounded-red","pass":10,"fail":4,"expected_fail":4},
+  "green":{"phase":"bounded-green","pass":14,"fail":0},
+  "legacy_after":{"pass":8,"fail":0},
+  "acceptance":"Los cuatro distintivos de la ficha de película y serie conservan texto y no se solapan ni superan la coordenada 1750; etiquetas largas usan elipsis. El resultado sólo acredita geometría sintética.",
+  "roku_physical":"NOT_RUN",
+  "provider":"NOT_RUN",
+  "package":"NOT_RUN"
+}

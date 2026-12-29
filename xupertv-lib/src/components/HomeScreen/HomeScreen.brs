@@ -2346,16 +2346,16 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     if codec <> ""
         supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
         if supported = false
-            x = AddVodTag(root, codec + " · No admitido en este Roku", x, y, "0x45121CFF", "0xFF6B7DFF")
+            x = AddVodTag(root, codec + " · No admitido en este Roku", x, y, "0x45121CFF", "0xFF6B7DFF", 430)
         else
-            x = AddVodTag(root, codec + " · Códec indicado", x, y, "0x174D76EA", "0xA4DEFFFF")
+            x = AddVodTag(root, codec + " · Códec indicado", x, y, "0x174D76EA", "0xA4DEFFFF", 430)
         end if
     else if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
-        x = AddVodTag(root, "Verificando códec...", x, y, "0x101F38E8", "0x9CA3B8FF")
+        x = AddVodTag(root, "Verificando códec...", x, y, "0x101F38E8", "0x9CA3B8FF", 430)
     end if
-    x = AddVodTag(root, resolution, x, y)
-    x = AddVodTag(root, audio, x, y)
-    x = AddVodTag(root, duration, x, y)
+    x = AddVodTag(root, resolution, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
+    x = AddVodTag(root, audio, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
+    x = AddVodTag(root, duration, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
 end sub
 function EpisodeSeasonKey(ep as Object) as String
     return VodTextValue(ep, invalid, ["seasonNumber", "season", "seasonNum", "seasonNo", "seriesNo"])
