@@ -1,6 +1,8 @@
 """Pruebas sin FFmpeg para el oráculo de la matriz sintética."""
 
 from fractions import Fraction
+import math
+import struct
 import unittest
 
 from run_synthetic_media_matrix import CASES, check_timeline, check_tracks
@@ -30,3 +32,19 @@ class MatrixTest(unittest.TestCase):
         tracks[2]["tags"]["language"] = "eng"
         with self.assertRaises(ValueError):
             check_tracks(tracks, "h264")
+
+    def test_output_geometry_and_pixel_format_are_observed(self):
+        from run_synthetic_media_matrix import check_video_shape
+        video = {"width": 1280, "height": 720, "pix_fmt": "yuv420p"}
+        check_video_shape(video, 1280, 720, "yuv420p")
+        for other in (dict(video, height=480), dict(video, pix_fmt="yuv420p10le")):
+            with self.assertRaises(ValueError):
+                check_video_shape(other, 1280, 720, "yuv420p")
+
+    def test_swapped_asymmetric_tone_is_detected_after_decode(self):
+        from run_synthetic_media_matrix import check_tone
+        tone = b"".join(struct.pack("<h", int(2000 * math.sin(2 * math.pi * 660 * i / 48000)))
+                        for i in range(48000))
+        check_tone(tone, 660)
+        with self.assertRaises(ValueError):
+            check_tone(tone, 440)
