@@ -17,10 +17,12 @@ sub Main()
     TestBootstrap("request-rejected")
     TestBootstrap("activation-timer")
     TestBootstrap("sync-ready")
+    TestBootstrap("global-unavailable")
 end sub
 
 sub TestBootstrap(scenario as String)
     m.mode = scenario
+    m.global = {fixtureUnavailable:scenario = "global-unavailable", HasField:FixtureGlobalHasField, AddFields:FixtureGlobalAddFields, SetField:FixtureGlobalSetField}
     m.creates = 0
     m.calls = 0
     m.removes = 0
@@ -42,7 +44,7 @@ sub TestBootstrap(scenario as String)
     m.deadline.scene = scene
     m.activation.scene = scene
     Init()
-    if scenario = "observer" or scenario = "timer" or scenario = "no-loader"
+    if scenario = "observer" or scenario = "timer" or scenario = "no-loader" or scenario = "global-unavailable"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
         if scenario = "observer" then VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
         if scenario <> "observer" then VerifyBootstrap(m.loaderRemoves = 0, scenario + "-detach")
@@ -53,7 +55,7 @@ sub TestBootstrap(scenario as String)
     if scenario = "sync-ready"
         VerifyBootstrap(m.top.libraryStatus = "activating" and m.libraryPending and m.deadline.control = "stop" and m.activation.control = "start", scenario + "-local")
     else
-        VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
+        VerifyBootstrap(m.loader.observed and m.global.xprEmbeddedLibrary = true and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
     end if
     if scenario = "foreign-loader"
         m.loader.loadStatus = "ready"
@@ -163,6 +165,8 @@ sub VerifyBootstrapCode(scenario as String)
         code = "BOOT-007"
     else if scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer"
         code = "BOOT-008"
+    else if scenario = "global-unavailable"
+        code = "BOOT-009"
     end if
     suffix = "(" + code + ")"
     visibleCode = BootstrapShouldSucceed(scenario) or Right(m.errorLabel.text, Len(suffix)) = suffix
@@ -198,7 +202,7 @@ end function
 
 function FixtureCreate(kind as String) as Dynamic
     if kind = "ComponentLibrary"
-        if m.scene.mode = "no-loader" then return invalid
+        if m.scene.mode = "no-loader" or m.scene.global.xprEmbeddedLibrary <> true then return invalid
         return m.scene.loader
     end if
     if kind <> "XuperTVLib:LibraryRoot" then return invalid
@@ -246,3 +250,20 @@ sub FixtureAfterLibraryUri()
     m.loader.loadStatus = "ready"
     OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
 end sub
+
+
+function FixtureGlobalHasField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+
+function FixtureGlobalAddFields(fields as Object) as Boolean
+    if m.fixtureUnavailable then return false
+    m.Append(fields)
+    return true
+end function
+
+function FixtureGlobalSetField(field as String, value as Boolean) as Boolean
+    if m.fixtureUnavailable then return false
+    m[field] = value
+    return true
+end function

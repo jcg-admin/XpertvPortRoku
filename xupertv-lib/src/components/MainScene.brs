@@ -205,11 +205,15 @@ sub OnSessionStale(event as Object)
 end sub
 sub RegisterAccount()
     m.renewing = true
+    if v4a21() = invalid
+        RenewFailed("portal_config_unavailable")
+        return
+    end if
     v4a27()
     m.fp = v4a34()
     t = Api_OpTask("snToken", m.fp)
     if t = invalid
-        RenewFailed("sin plantilla de alta")
+        RenewFailed("portal_activation_unavailable")
         return
     end if
     if m.regTask <> invalid then m.regTask.control = "STOP"
@@ -234,7 +238,7 @@ sub OnRenewSnToken(event as Object)
     source.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     if data = invalid or not IsValidStr(data.snToken)
-        RenewFailed("snToken sin token")
+        RenewFailed("portal_registration_response_invalid")
         return
     end if
     if IsValidStr(data.sn)
@@ -246,7 +250,7 @@ sub OnRenewSnToken(event as Object)
     m.newSnToken = data.snToken
     t = Api_OpTask("active", { snToken: m.newSnToken, sn: m.newSn })
     if t = invalid
-        RenewFailed("sin plantilla de activacion")
+        RenewFailed("portal_activation_unavailable")
         return
     end if
     if m.actTask <> invalid then m.actTask.control = "STOP"
@@ -272,7 +276,7 @@ sub OnRenewActive(event as Object)
     source.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     if Type(data) <> "roAssociativeArray" or not IsValidStr(data.userId) or data.userId.Trim() = ""
-        RenewFailed("active sin userId")
+        RenewFailed("portal_activation_response_invalid")
         return
     end if
     portalCode = "masnew"

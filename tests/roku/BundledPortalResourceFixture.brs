@@ -23,6 +23,7 @@ end function
 function FixtureRead(path as String) as String
     m.fileReads.Push(path)
     if path = "pkg:/fixture.dat" then return m.bundled
+    if path = "libpkg:/fixture.dat" then return m.library
     if path = "tmp:/fixture.dat" then return "legacy"
     return ""
 end function
@@ -41,6 +42,10 @@ end function
 function CoerceInteger(value as Dynamic) as Integer
     return value
 end function
+function FixtureGlobalHasField(key as String) as Boolean
+    return key = "xprEmbeddedLibrary"
+end function
+
 sub SetupResource(manualUpdate as Boolean)
     m.preferences = {unrelated:"session-preserved"}
     if manualUpdate
@@ -54,6 +59,8 @@ sub SetupResource(manualUpdate as Boolean)
     m.kitCache = invalid
     m.kitCacheGen = ""
     m.bundled = "bundled"
+    m.library = ""
+    m.global = invalid
 end sub
 sub Main()
     m.failures = 0
@@ -74,5 +81,23 @@ sub Main()
     check_value("Missing bundled resource never falls back to legacy", true, v4a21() = invalid)
     check_value("Missing bundled resource touches no legacy path", "pkg:/fixture.dat", m.fileReads.Join(","))
     check_value("Missing bundled resource leaves registry untouched", 0, m.registry.preferenceWrites)
+    SetupResource(false)
+    m.global = {xprEmbeddedLibrary:true, HasField:FixtureGlobalHasField}
+    m.bundled = ""
+    m.library = "bundled"
+    resource = v4a21()
+    check_value("Embedded app reads the kit from its own library", true, resource <> invalid)
+    check_value("Embedded app uses only the library namespace", "libpkg:/fixture.dat", m.fileReads.Join(","))
+    if resource <> invalid then resource = v4a21()
+    check_value("Repeated access uses the validated cache", "libpkg:/fixture.dat", m.fileReads.Join(","))
+    SetupResource(true)
+    m.global = {xprEmbeddedLibrary:true, HasField:FixtureGlobalHasField}
+    check_value("Missing embedded kit never borrows host or OTA bytes", true, v4a21() = invalid)
+    check_value("Failed embedded read does not probe another namespace", "libpkg:/fixture.dat", m.fileReads.Join(","))
+    SetupResource(true)
+    m.global = {xprEmbeddedLibrary:true, HasField:FixtureGlobalHasField}
+    m.library = "invalid"
+    check_value("Malformed embedded bytes do not fall through to host", true, v4a21() = invalid and m.kitCache = invalid)
+    check_value("Malformed embedded kit was read only from the library", "libpkg:/fixture.dat", m.fileReads.Join(","))
     print "FAILURES="; m.failures.ToStr()
 end sub

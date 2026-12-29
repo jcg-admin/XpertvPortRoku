@@ -103,7 +103,7 @@ sub Main()
     m.regTask = old
     ShowSetup()
     check_value("Unavailable replacement still stops and detaches old registration", true, old.control = "STOP" and m.regTask = invalid and old.observers.Count() = 0)
-    check_value("Failed new setup schedules a fresh five-second retry", true, m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    check_value("Unavailable task is diagnosed without scheduling", true, m.retryTimer = invalid and Instr(1, m.setupScreen.status, "PORTAL-002") > 0)
 
     ResetSetup()
     old = FixtureNode("start", {fire:"OnRetryTick"})
@@ -149,7 +149,9 @@ sub CheckSetupBackoffReset()
     m.retryDelay = 60
     RenewFailed("timeout_11s")
     retiring = m.retryTimer
+    m.nextTask = FixtureNode("", {})
     ShowSetup()
+    OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
     replacement = m.retryTimer
     check_value("Setup restart abandons old backoff and starts at five seconds", true, retiring.duration = 60 and retiring.control = "stop" and replacement.duration = 5 and not replacement.IsSameNode(retiring))
     m.nextTask = FixtureNode("", {})
@@ -168,7 +170,12 @@ sub CheckSetupFailureDiagnosis()
         prefix = "Sin conexion."
         if status = "http_401" or status = "http_403" then prefix = "El servicio no permitió el acceso."
         if status = "http_503" then prefix = "El servicio devolvió un error HTTP."
-        check_value("Owned setup failure preserves diagnosis and retry: " + status, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+        blocked = status = "http_401" or status = "http_403"
+        if blocked
+            check_value("Owned access refusal ends retries: " + status, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer = invalid and not m.setupScreen.busy)
+        else
+            check_value("Owned setup failure preserves diagnosis and retry: " + status, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+        end if
     end for
 end sub
 
@@ -198,7 +205,7 @@ sub CheckHandoffObservers()
     m.nextTask = invalid
     OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:"synthetic-token", GetData:FixtureEventData})
     check_value("Registration detaches before allocating activation", 0, m.observersAtHandoff)
-    check_value("Unavailable activation does not retain registration observers", true, registration.observers.Count() = 0 and m.retryTimer <> invalid and m.regTask = invalid)
+    check_value("Unavailable activation does not retain registration observers", true, registration.observers.Count() = 0 and m.retryTimer = invalid and m.regTask = invalid and Instr(1, m.setupScreen.status, "PORTAL-002") > 0)
 end sub
 
 sub CheckEnvelopeDiagnosis()

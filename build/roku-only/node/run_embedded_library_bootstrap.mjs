@@ -63,10 +63,10 @@ try {
     const marks = lines.filter(line => !line.startsWith("[XPR_BOOTSTRAP] "));
     const cases = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout",
       "failure", "observer", "timer", "no-loader", "foreign-loader", "foreign-timer", "async-ack",
-      "foreign-root", "ack-observer", "request-rejected", "activation-timer", "sync-ready"];
+      "foreign-root", "ack-observer", "request-rejected", "activation-timer", "sync-ready", "global-unavailable"];
     const normal = ["activation", "retired", "detach", "message", "code"];
     const expected = cases.flatMap(name => {
-      if (["observer", "timer", "no-loader"].includes(name)) {
+      if (["observer", "timer", "no-loader", "global-unavailable"].includes(name)) {
         return [name, ...["detach", "message", "code"].map(s => name + "-" + s)];
       }
       const waits = ["async-ack", "foreign-root", "sync-ready", "wrong-type", "missing-ack"].includes(name);
@@ -83,7 +83,7 @@ try {
       assert.deepEqual(marks, expected.map(label => "PASS " + label));
       const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
       const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
-        "000", "000", "000", "000", "008", "008", "008", "000"];
+        "000", "000", "000", "000", "008", "008", "008", "000", "009"];
       assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
       diagnostics.forEach((line, index) => {
         assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]

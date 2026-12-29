@@ -218,7 +218,7 @@ function CodecCache_LabelToCode(label as String) as String
 end function
 function CodecCache_Load() as Object
     out = {}
-    rawStatic = ReadAsciiFile("pkg:/rsc/vod_codecs.json")
+    rawStatic = ReadAsciiFile(PackagedResourceUri("pkg:/rsc/vod_codecs.json"))
     if rawStatic <> ""
         staticMap = ParseJSON(rawStatic)
         if staticMap <> invalid

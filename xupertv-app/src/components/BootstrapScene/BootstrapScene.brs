@@ -1,6 +1,8 @@
 sub Init()
     m.top.librarySignalOwner = invalid
     m.libraryRoot = invalid
+    m.libraryLoader = invalid
+    m.libraryDeadline = invalid
     m.activationDeadline = invalid
     m.libraryActivationObserved = false
     m.bootstrapError = m.top.FindNode("bootstrapError")
@@ -8,6 +10,10 @@ sub Init()
     m.libraryPending = true
     m.top.libraryStatus = "loading"
     m.top.bootstrapCode = ""
+    if not DeclareEmbeddedResourceScope()
+        FinishLibraryStartup(false, "BOOT-009")
+        return
+    end if
     m.libraryDeadline = m.top.FindNode("libraryDeadline")
     if m.libraryDeadline = invalid or not m.libraryDeadline.ObserveField("fire", "OnLibraryTimeout")
         FinishLibraryStartup(false, "BOOT-001")
@@ -24,6 +30,14 @@ sub Init()
     if not m.libraryPending then return
     m.libraryLoader.uri = "pkg:/lib/xupertv-lib.zip"
 end sub
+
+function DeclareEmbeddedResourceScope() as Boolean
+    if m.global = invalid then return false
+    if m.global.HasField("xprEmbeddedLibrary")
+        return m.global.SetField("xprEmbeddedLibrary", true)
+    end if
+    return m.global.AddFields({xprEmbeddedLibrary: true})
+end function
 
 sub OnLibraryLoadStatus(event as Object)
     if m.top.libraryStatus <> "loading" then return

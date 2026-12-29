@@ -39,3 +39,12 @@ function HevcDetalle() as String
     if b <> invalid and b.Result = true then out = out + "si" else out = out + "no"
     return out
 end function
+
+
+function PackagedResourceUri(uri as String) as String
+    ' El identificador lo declara el anfitrión antes de cargar la biblioteca.
+    if m.global = invalid then return uri
+    if not m.global.HasField("xprEmbeddedLibrary") then return uri
+    if m.global.xprEmbeddedLibrary <> true or Left(uri, 5) <> "pkg:/" then return uri
+    return "libpkg:" + Mid(uri, 5)
+end function

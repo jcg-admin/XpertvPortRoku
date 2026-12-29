@@ -86,6 +86,6 @@ sub Main()
     ResetActivationOwner()
     OnRenewActive(MakeActivationEvent(m.candidate,{}))
     check_value("Invalid payload still releases both observers before parsing", true, m.noObserversAtParse and m.clearedBeforeDetach and m.candidate.detached.Count() = 2)
-    check_value("Invalid activation preserves recovery and never persists", true, m.failure = "active sin userId" and m.persisted.Count() = 0 and m.homeStarts = 0 and m.actTask = invalid)
+    check_value("Invalid activation preserves recovery and never persists", true, m.failure = "portal_activation_response_invalid" and m.persisted.Count() = 0 and m.homeStarts = 0 and m.actTask = invalid)
     print "FAILURES="; m.failures.ToStr()
 end sub
