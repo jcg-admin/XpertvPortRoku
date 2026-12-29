@@ -49,6 +49,17 @@ class DotReceptionTest(unittest.TestCase):
         gate = self.verify(target.INTEGRATION_REF, self.INTEGRATION)
         gate.assert_called_once_with(self.git, {}, target.PUBLISHED_HEAD, self.INTEGRATION)
 
+    def test_delivery_uses_checkout_and_immutable_recovered_merge(self):
+        self.branch = "develop"
+        gate = self.verify(target.DELIVERY_REF, target.DELIVERY_HEAD)
+        gate.assert_called_once_with(self.git, {}, target.DELIVERY_BASE,
+                                     target.DELIVERY_HEAD)
+        recovered = "f36000e5fabbf920e4f7037474808b4661364516"
+        self.assertIn(("merge-base", "--is-ancestor", recovered,
+                       self.INTEGRATION), self.calls)
+        self.assertNotIn(("rev-parse", "--verify", target.INTEGRATION_REF),
+                         self.calls)
+
     def test_rejects_updates_deletion_wrong_tip_and_unknown_branch(self):
         for ref, head, upstream in (
             (target.DELIVERY_REF, target.DELIVERY_HEAD, "b" * 40),
