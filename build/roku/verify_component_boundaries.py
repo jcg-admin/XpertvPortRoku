@@ -21,7 +21,6 @@ OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_
 
 # Excepción de fuentes existente, sólo para el recurso visual de arranque.
 # Validar su procedencia no prueba que libpkg/pkg se resuelvan en Roku físico.
-HOST_ASSETS = {("components/SetupScreen.xml", "images/splash_hd.jpg")}
 
 
 def pkg_member(uri):
@@ -108,10 +107,6 @@ def verify_component_boundaries(revision):
                         member = pkg_member(uri)
                         counts["pkg_assets"] += 1
                         if regular(table, member):
-                            continue
-                        if (owner == LIB_ROOT and (name, member) in HOST_ASSETS
-                                and regular(tables[APP_ROOT], member)):
-                            counts["declared_host_assets"] += 1
                             continue
                         raise ValueError(f"Missing local project resource: {owner}/{name} -> {member}")
                     if key == "uri" and uri and not uri.startswith(("font:", "theme:")):

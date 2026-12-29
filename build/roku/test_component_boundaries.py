@@ -21,6 +21,7 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.git("init", "-q")
         self.write("xupertv-app/src/source/Main.brs", b"sub Main()\nend sub")
         self.write("xupertv-app/src/images/splash_hd.jpg", b"Synthetic splash")
+        self.write("xupertv-lib/src/images/jglcustoms_logo.png", b"Synthetic library logo")
         self.xml("xupertv-app/src/components/BootstrapScene.xml", "BootstrapScene", "Scene",
                  "pkg:/source/Main.brs")
         self.player = "xupertv-lib/src/components/VideoPlayer/VideoPlayer.xml"
@@ -34,7 +35,7 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.xml(self.task_xml, "BridgeTask", "Task", "pkg:/" + self.task)
         self.write("xupertv-lib/src/components/SetupScreen.xml",
                    b'<component name="SetupScreen" extends="Group"><children>'
-                   b'<Poster uri="pkg:/images/splash_hd.jpg"/></children></component>')
+                   b'<Poster uri="pkg:/images/jglcustoms_logo.png"/></children></component>')
         self.head = self.commit("Create fixture layout")
 
     def git(self, *args):
@@ -63,8 +64,15 @@ class ComponentBoundaryTest(unittest.TestCase):
         proof = verify_component_boundaries(self.head)
         self.assertEqual(proof["source_revision"], self.head)
         self.assertEqual(proof["bridge_boundary"], "PASS")
-        self.assertEqual(proof["declared_host_assets"], 1)
+        self.assertEqual(proof["declared_host_assets"], 0)
         self.assertEqual(proof["runtime"], "NOT_RUN")
+
+    def test_setup_cannot_borrow_the_host_splash(self):
+        self.write("xupertv-lib/src/components/SetupScreen.xml",
+                   b'<component name="SetupScreen" extends="Group"><children>'
+                   b'<Poster uri="pkg:/images/splash_hd.jpg"/></children></component>')
+        with self.assertRaisesRegex(ValueError, "Missing local project resource"):
+            verify_component_boundaries(self.commit("Borrow the host splash from setup"))
 
     def test_rejects_remote_missing_and_cross_project_scripts(self):
         for uri in ("https://example.invalid/factory.brs", "pkg:/components/bridge/BridgeTask.brs",
