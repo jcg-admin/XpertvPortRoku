@@ -605,3 +605,71 @@ aceleración efectiva, ARM físico y Roku siguen NOT_RUN. No se
 alteró el aislamiento de Roku ni se procesó contenido protegido.
 Los resultados están en research/media/evidence/ y su alcance es
 independiente del producto y de LAB.
+
+Telemetría de duración extendida y verificación del resultado
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+En el ejecutor de fixtures de Linux, la lectura inicial de progreso
+dejaba de notificar por completo al superar 64 KiB acumulados de
+registros FFmpeg. La lectura ahora toma sólo una cola acotada de
+64 KiB, exige dos terminaciones cuando el comienzo pudo quedar
+cortado, utiliza un registro terminado y rechaza relojes duplicados
+o ambiguos. No adopta archivos indirectos ni especiales. El adaptador
+conserva la propiedad del trabajo y el progreso monótono, sin
+convertirlo en confirmación de resultado.
+
+Un recibo listo requiere observar los 20 cuadros por segundo,
+dimensiones 160x90, AVC de ocho bits y duración esperada del fixture,
+junto con una pista AAC mono a 44100 Hz de la duración correspondiente
+y un tono de 440 Hz comprobado en PCM decodificado. Los casos negativos
+con archivos AVC/AAC realmente decodificables pero de otras dimensiones,
+duración o tono ya no se anuncian listos. El rechazo retira los
+recursos del proceso propio como antes; no adopta un archivo simbólico
+como resultado. Estas comprobaciones verifican un fixture local
+específico, no autenticación de un productor externo ni recepción
+de multimedia del proveedor.
+
+Con un origen sintético de 120 segundos, FFmpeg produjo 241061 bytes
+de registros de progreso. El lector de cola de 65536 bytes recuperó
+el último registro continuo a 119816667 microsegundos, sin leer
+el archivo completo. Este ensayo no modifica los tiempos de Roku,
+no mide red, aceleración o rendimiento físico, y mantiene separado
+el contrato de reproducción del proceso experimental de laboratorio.
+
+Campaña sostenida HD con reducción
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Se caracterizó una combinación distinta de las campañas anteriores:
+HEVC Main 10 de 1280x720 a 30 FPS, 60 segundos, reducido a AVC
+854x480 de ocho bits con SAR 1280:1281. En el anfitrión Linux
+x86-64 se observaron 1800/1800 cuadros, dos pistas AAC por tonos,
+extremos A/V dentro de la tolerancia de 25 ms y contenido y reloj
+de WebVTT conservados en MKV. Los 30 segmentos TS mantuvieron la
+geometría y proporción efectiva de salida, continuidad de video y
+ambas pistas AAC, con residual máximo de 15 ticks a 90 kHz. Se
+rechazaron por separado un segmento faltante y una unidad AAC omitida.
+
+La conversión MKV empleó 7.8481 s de pared, 24.413 s de CPU y
+101560 KiB de RSS máximo; su velocidad de 7.645 veces tiempo real
+en el anfitrión compartido no representa la codificación TS ni
+la latencia progresiva, ARM físico o Roku. Los subtítulos sólo
+quedaron acreditados por paquetes en MKV; su renderizado, audio
+audible, sincronía perceptual y dispositivo físico siguen NOT_RUN.
+El recibo está en research/media/evidence/linux-sustained-main10-720-to-480.json.
+
+Preparación reproducible del resultado, con FFmpeg y FFprobe locales
+de Linux:
+
+.. code-block:: sh
+
+   PYTHONPATH=research/media python3 -B - <<'PY'
+   from pathlib import Path
+   from tempfile import TemporaryDirectory
+   from run_synthetic_media_matrix import conversion
+   import json
+   with TemporaryDirectory(prefix="xpr-sustained-hd-") as work:
+       result = conversion("ffmpeg", "ffprobe",
+                           (1280, 720, 30, "yuv420p10le"), 60,
+                           Path(work), output_geometry=(854, 480))
+   print(json.dumps(result, indent=2))
+   PY
