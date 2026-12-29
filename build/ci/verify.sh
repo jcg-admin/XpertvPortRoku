@@ -60,6 +60,17 @@ unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
 git diff --check "$base..$head"
 git fsck --strict --no-dangling
 "$python" -B .agents/tools/git_gate.py "$base..$head"
+case "${XPR_CI_PROFILE:-full}" in
+    documentation)
+        "$python" -B build/ci/verification_scope.py --base "$base" --head "$head" \
+            --target "${XPR_CI_TARGET:-}" --check-documents
+        "$python" -B .agents/tools/verify.py --check structure --check resources
+        printf '%s\n' 'Documentation verification complete; product tests NOT_RUN'
+        exit 0
+        ;;
+    full) ;;
+    *) printf '%s\n' 'Unsupported CI profile' >&2; exit 2 ;;
+esac
 "$python" -B -m unittest discover -s .agents/tools/tests -p "test_git*.py"
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles.py
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles_publish.py

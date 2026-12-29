@@ -58,7 +58,35 @@ jobs:
           ref: ${{ steps.source.outputs.commit }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Select verification profile
+        id: profile
+        shell: sh
+        env:
+          SOURCE_EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PUSH_TARGET: ${{ github.ref_name }}
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEW_TARGET: ${{ github.event.pull_request.base.ref }}
+          EXACT_HEAD: ${{ steps.source.outputs.commit }}
+        run: |
+          set -eu
+          case "$SOURCE_EVENT" in
+            push)
+              target=$PUSH_TARGET
+              profile=$(python3 -B build/ci/verification_scope.py \
+                --base "$PUSH_BASE" --head "$EXACT_HEAD" --target "$target")
+              ;;
+            pull_request)
+              target=$REVIEW_TARGET
+              profile=$(python3 -B build/ci/verification_scope.py \
+                --base "$REVIEW_BASE" --head "$EXACT_HEAD" --target "$target" --review)
+              ;;
+            *) exit 2 ;;
+          esac
+          case "$profile" in full|documentation) ;; *) exit 2 ;; esac
+          printf 'name=%s\ntarget=%s\n' "$profile" "$target" >> "$GITHUB_OUTPUT"
       - name: Check POSIX shell
+        if: steps.profile.outputs.name == 'full'
         shell: sh
         run: |
           set -eu
@@ -73,6 +101,8 @@ jobs:
         env:
           XPR_EXECUTION_LANE: public
           INTEGRATION_BASE: ${{ github.event.before }}
+          XPR_CI_PROFILE: ${{ steps.profile.outputs.name }}
+          XPR_CI_TARGET: ${{ steps.profile.outputs.target }}
           SOURCE_REF: ${{ github.ref }}
         run: sh build/ci/verify_event.sh "$SOURCE_REF" "$INTEGRATION_BASE"
       - name: Verify the authoring head and the lab input plan
@@ -81,14 +111,22 @@ jobs:
           XPR_EXECUTION_LANE: public
           REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
           REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
+          XPR_CI_PROFILE: ${{ steps.profile.outputs.name }}
+          XPR_CI_TARGET: ${{ steps.profile.outputs.target }}
         run: sh build/ci/verify.sh "$REVIEW_BASE" "$REVIEW_HEAD"
       - name: Set up pinned Node for synthetic Roku tests
+        if: steps.profile.outputs.name == 'full'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22.16.0'
+          cache: npm
+          cache-dependency-path: |
+            build/toolchain/brs/package-lock.json
+            build/toolchain/bsc/package-lock.json
       - name: Compile app and library and replay Roku sessions
+        if: steps.profile.outputs.name == 'full'
         shell: sh
-        run: sh build/ci/roku_verify.sh --restore
+        run: XPR_NPM_CACHE_DIR="$HOME/.npm" sh build/ci/roku_verify.sh --restore
       - name: Plan canary without publishing
         if: github.event_name == 'push' && github.ref == 'refs/heads/test'
         shell: sh
