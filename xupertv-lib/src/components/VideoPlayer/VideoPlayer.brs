@@ -2661,8 +2661,18 @@ sub ApplyAudioChoice(it as Object)
     end if
     if it.kind = "native" and SafeStr(it.trackId) <> ""
         m.manualAudioSet = true
-        m.video.audioTrack = SafeStr(it.trackId)
-        FlashAV("Audio: " + SafeStr(it.label))
+        requested = SafeStr(it.trackId)
+        m.video.audioTrack = requested
+        prefix = "Audio: "
+        if m.osdMode = "vod"
+            ' audioTrack es la solicitud; sólo currentAudioTrack acredita la pista efectiva.
+            effective = m.video.currentAudioTrack
+            fieldType = Type(effective)
+            if (fieldType <> "String" and fieldType <> "roString") or effective <> requested
+                prefix = "Audio solicitado: "
+            end if
+        end if
+        FlashAV(prefix + SafeStr(it.label))
     else if it.kind = "tsidx" and it.idx <> invalid and m.tsSelectable = true
         m.manualAudioSet = true
         m.vodTargetAudioIdx = it.idx
