@@ -789,3 +789,19 @@ no necesita Internet ni Bridge. Autenticación Portal, catálogo y
 reproducción en vivo o VOD con un proveedor son casos separados, con
 conectividad y autorización propias. Están fuera de este resultado aun
 si el arranque sin Internet se verifica.
+
+Selección y visibilidad de subtítulos
+------------------------------------
+
+Una prueba sobre fuentes puede comprobar qué pista solicita el
+reproductor y cómo reacciona cuando no recibe confirmación. No
+acredita que el dispositivo dibuje el texto ni que esté sincronizado.
+
+Para verificarlo en Roku, usa un medio autorizado con una pista
+conocida y un intervalo de referencia. Registra revisión exacta,
+modelo y versión del sistema, pista solicitada, pista confirmada
+y si el texto se vio en el intervalo previsto. Si el equipo no
+confirma la selección o no aparece el texto, conserva ambos
+estados por separado; no marques la selección como efectiva por
+la sola presencia de la opción en el menú. No incluyas títulos,
+URL ni credenciales en el informe.
