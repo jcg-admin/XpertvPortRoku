@@ -816,6 +816,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodObservedRouteFormat = invalid
     retiringProbe = m.probeTask
     m.probeTask = invalid
     m.vodProbeAlternateIndex = invalid
@@ -2169,6 +2170,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodObservedRouteFormat = invalid
         retiringProbe = m.probeTask
         m.probeTask = invalid
         m.vodProbeAlternateIndex = invalid
