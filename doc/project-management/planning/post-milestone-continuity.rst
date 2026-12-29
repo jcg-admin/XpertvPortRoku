@@ -135,6 +135,13 @@ La inspección posterior registra subtítulos nativos, continuación de
 búsqueda filtrada, propiedad de overlays, vencimiento de activación de
 LibraryRoot y procedencia de la admisión privada. Las filas existentes
 del backlog modular contienen los OID y las poblaciones RED/GREEN
-por criterio. Las tres filas previamente en cola con trabajo ejecutado
-pasan a avance parcial; no se cierra el criterio padre. El siguiente
+por criterio. Las cuatro filas previamente en cola con trabajo ejecutado
+pasan a avance parcial (27 en avance, ocho en cola, dos pendientes
+de cualificación y dos archivadas); no se cierra el criterio padre. El siguiente
 trabajo requiere revisión independiente del alcance integrado.
+
+El seguimiento añadió una segunda corrección dirigida de elegibilidad
+de variantes UHD en Express y una corrección independiente de retiro
+de diagnóstico en Bridge opcional; sus pruebas dirigidas no acreditan
+decodificación o WinForms reales. Se preserva la ausencia de aceptación
+funcional y se mantienen C06, BLD07 y Quality Gate vigentes.
