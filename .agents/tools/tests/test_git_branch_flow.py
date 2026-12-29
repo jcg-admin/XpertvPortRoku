@@ -1,5 +1,6 @@
 """Comprueba límites de publicación y promoción sin tocar GitHub."""
 
+import io
 import json
 import os
 from pathlib import Path
@@ -7,9 +8,11 @@ import subprocess
 import sys
 import unittest
 from unittest.mock import patch, Mock
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import branch_flow as flow
+import github_rest as rest
 import integrate_bundles_publish as publish
 
 HEAD = "a" * 40
@@ -19,7 +22,7 @@ FEATURE = "refs/heads/feature/video-owner"
 
 class BranchFlowTests(unittest.TestCase):
     def setUp(self):
-        self.remote = {flow.INTEGRATION: flow.BOOTSTRAP_BASE}
+        self.remote = {}
         self.head = HEAD
         self.dirty = False
         self.divergent = set()
@@ -48,10 +51,15 @@ class BranchFlowTests(unittest.TestCase):
     def base(self, ref, previous=flow.ZERO):
         return flow.flow_base(self.git, ref, HEAD, previous, self.hosted)
 
-    def test_create_develop_only_from_published_integration(self):
+    def test_create_develop_only_from_pinned_commit_without_historical_ref(self):
         self.assertEqual(self.base(flow.DEVELOP), flow.BOOTSTRAP_BASE)
         self.hosted.assert_not_called()
         self.assertIn(("merge-base", "--is-ancestor", flow.BOOTSTRAP_BASE, HEAD), self.calls)
+        self.assertNotIn(("ls-remote", "origin", "refs/heads/xpr-integration-03651b0d"),
+                         self.calls)
+        self.divergent.add((flow.BOOTSTRAP_BASE, HEAD))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.base(flow.DEVELOP)
 
     def test_update_develop_checks_previous_remote_ancestor(self):
         self.remote[flow.DEVELOP] = PREVIOUS
@@ -78,7 +86,7 @@ class BranchFlowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact published develop"):
             self.base(flow.TEST)
 
-    def test_rejects_dirty_changed_anchor_stale_and_unsupported_refs(self):
+    def test_rejects_dirty_stale_and_unsupported_refs(self):
         for ref in ("refs/heads/main", "refs/heads/work", "refs/tags/v2.0.57",
                     "refs/heads/xpr-dot-delivery", "refs/heads/feature/../wrong"):
             with self.subTest(ref=ref), self.assertRaises(ValueError):
@@ -87,10 +95,6 @@ class BranchFlowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "clean"):
             self.base(flow.DEVELOP)
         self.dirty = False
-        self.remote[flow.INTEGRATION] = PREVIOUS
-        with self.assertRaisesRegex(ValueError, "anchor"):
-            self.base(flow.DEVELOP)
-        self.remote[flow.INTEGRATION] = flow.BOOTSTRAP_BASE
         self.remote[flow.DEVELOP] = PREVIOUS
         with self.assertRaisesRegex(ValueError, "changed"):
             self.base(flow.DEVELOP)
@@ -117,15 +121,51 @@ class BranchFlowTests(unittest.TestCase):
                     {**valid, "path": ".github/workflows/other.yml"},
                     {**valid, "event": "pull_request"}):
             with self.subTest(run=run), patch.object(
-                subprocess, "check_output", return_value=json.dumps(
-                    {"workflow_runs": [] if run is None else [run]})
+                flow, "github_api", return_value={
+                    "workflow_runs": [] if run is None else [run]}
             ), self.assertRaises(ValueError):
                 flow.hosted_develop_pass(HEAD)
-        with patch.object(subprocess, "check_output", return_value=json.dumps(
-            {"workflow_runs": [valid]}
-        )) as api:
+        with patch.object(flow, "github_api", return_value={"workflow_runs": [valid]}) as api:
             flow.hosted_develop_pass(HEAD)
-            self.assertIn("head_sha=" + HEAD, api.call_args.args[0][-1])
+            self.assertIn("head_sha=" + HEAD, api.call_args.args[0])
+
+    def test_rest_post_requires_token_before_network(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(rest, "build_opener") as opener:
+            with self.assertRaisesRegex(ValueError, "XPR_GITHUB_TOKEN"):
+                flow.github_api("/pulls", {"head": "feature/one"})
+            opener.assert_not_called()
+
+    def test_rest_targets_only_fixed_repository_and_sends_json(self):
+        response = io.BytesIO(b'{"number":1}')
+        with patch.dict(os.environ, {"XPR_GITHUB_TOKEN": "fixture-token"}, clear=True), \
+                patch.object(rest, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            self.assertEqual(flow.github_api("/pulls", {"head": "feature/one"}), {"number": 1})
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url,
+                             "https://api.github.com/repos/jcg-admin/XpertvPortRoku/pulls")
+            self.assertEqual(request.get_method(), "POST")
+            self.assertEqual(json.loads(request.data), {"head": "feature/one"})
+            self.assertEqual(request.unredirected_hdrs["Authorization"], "Bearer fixture-token")
+            self.assertNotIn("Authorization", request.headers)
+            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"], 15)
+
+    def test_rest_denial_does_not_expose_response_body(self):
+        with patch.dict(os.environ, {"XPR_GITHUB_TOKEN": "fixture-token"}, clear=True), \
+                patch.object(rest, "build_opener") as opener:
+            opener.return_value.open.side_effect = HTTPError(
+                rest.API_ROOT, 403, "private response text", {}, None)
+            with self.assertRaisesRegex(ValueError, r"\(HTTP 403\)") as error:
+                rest.github_api("/pulls", {"head": "feature/one"})
+            self.assertNotIn("private response text", str(error.exception))
+            self.assertIsNone(opener.call_args.args[0].redirect_request(
+                None, None, 302, "Found", {}, "https://example.invalid/"))
+
+    def test_rest_refuses_arbitrary_endpoints_before_network(self):
+        with patch.object(rest, "build_opener") as opener:
+            with self.assertRaisesRegex(ValueError, "Unsupported"):
+                rest.github_api("/../another-repository/pulls", {"head": "feature/one"})
+            opener.assert_not_called()
 
     def test_private_path_blocks_flow_before_publication_gate(self):
         def history(*args):

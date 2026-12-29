@@ -9,9 +9,10 @@ import subprocess
 import sys
 
 import integrate_bundles_publish as publication_range
+from github_rest import REPO, github_api
 
+# Corte de admisión registrado; los nombres históricos no son autoridad.
 BOOTSTRAP_BASE = "98a92972d45d6b61147c30afd58fcdc67669dd9d"
-INTEGRATION = "refs/heads/xpr-integration-03651b0d"
 DEVELOP = "refs/heads/develop"
 TEST = "refs/heads/test"
 ZERO = "0" * 40
@@ -66,17 +67,13 @@ def clean_head(git, head):
 
 def hosted_develop_pass(head):
     """Usa el último run del workflow exacto y del push exacto de develop."""
-    from publication import REPO
-
+    require(exact_oid(head), "Expected an exact develop commit ID")
     endpoint = (
-        f"repos/{REPO}/actions/workflows/verify.yml/runs"
+        "/actions/workflows/verify.yml/runs"
         f"?branch=develop&event=push&head_sha={head}&per_page=1"
     )
-    raw = subprocess.check_output(
-        ["gh", "api", "--hostname", "github.com", endpoint], text=True,
-        env={**os.environ, "GH_PROMPT_DISABLED": "1"},
-    )
-    runs = json.loads(raw)["workflow_runs"]
+    runs = github_api(endpoint)["workflow_runs"]
+    require(isinstance(runs, list), "Unexpected hosted workflow response")
     require(len(runs) == 1, "No hosted develop verification for this commit")
     run = runs[0]
     require(run["head_sha"] == head and run["head_branch"] == "develop"
@@ -87,14 +84,17 @@ def hosted_develop_pass(head):
             "Hosted develop verification is not successful for this commit")
 
 
+def verify_anchor(git, head):
+    """Exige el objeto ancla exacto y su ascendencia, sin una ref remota."""
+    local_commit(git, BOOTSTRAP_BASE)
+    git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, head)
+
+
 def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
     """Valida el destino y el origen exactos, sin actualizar referencias."""
     require(allowed_ref(destination), "Destination is not an admitted flow branch")
     clean_head(git, head)
-    local_commit(git, BOOTSTRAP_BASE)
-    require(remote_tip(git, INTEGRATION) == BOOTSTRAP_BASE,
-            "The published integration anchor has changed")
-    git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, head)
+    verify_anchor(git, head)
     require(remote_tip(git, destination) == upstream,
             "The destination changed; recompute the plan")
     if upstream != ZERO:
@@ -144,8 +144,7 @@ def verify_flow_push(root, source, head, destination, upstream):
     verify_flow_range(git, options, base, source_oid)
     clean_head(git, source_oid)
     require(remote_tip(git, target) == previous, "Destination changed during verification")
-    require(remote_tip(git, INTEGRATION) == BOOTSTRAP_BASE,
-            "Integration anchor changed during verification")
+    verify_anchor(git, source_oid)
     if target == TEST:
         require(remote_tip(git, DEVELOP) == source_oid,
                 "Develop changed during verification")
@@ -153,7 +152,7 @@ def verify_flow_push(root, source, head, destination, upstream):
 
 def main():
     """Puntos de entrada para la receta POSIX; jamás publica ramas directamente."""
-    from publication import REPO, audit
+    from publication import audit
 
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="action", required=True)
@@ -174,8 +173,7 @@ def main():
     ref = "refs/heads/" + args.branch
     require(allowed_ref(ref), "Destination is not an admitted flow branch")
     clean_head(git, args.head)
-    require(remote_tip(git, INTEGRATION) == BOOTSTRAP_BASE,
-            "The published integration anchor has changed")
+    verify_anchor(git, args.head)
     if args.action == "confirm":
         require(remote_tip(git, ref) == args.head, "Publication not confirmed")
         print(args.head)
@@ -188,13 +186,11 @@ def main():
         git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, develop)
         git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, args.head)
         require(develop != args.head, "No change to review")
-        subprocess.run(
-            ["gh", "api", "--hostname", "github.com", "--method", "POST",
-             f"repos/{REPO}/pulls", "-f", "base=develop",
-             "-f", f"head={args.branch}", "-f", f"title={args.title}",
-             "-f", f"body=Review exact commit {args.head}. No release authorization."],
-            check=True,
-        )
+        pull_request = github_api("/pulls", {
+            "base": "develop", "head": args.branch, "title": args.title,
+            "body": f"Review exact commit {args.head}. No release authorization.",
+        })
+        print(json.dumps(pull_request))
         return
     previous = remote_tip(git, ref)
     base = flow_base(git, ref, args.head, previous)
