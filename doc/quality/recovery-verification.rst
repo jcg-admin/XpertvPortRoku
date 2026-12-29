@@ -748,8 +748,13 @@ no borra resultados ni convierte esa referencia en un producto aprobado.
 Cualificación física de arranque embebido
 -----------------------------------------
 
-LAB-0005 es el objetivo para cualificar el arranque de Modelo B. La
-construcción, instalación y ejecución física aún están ``NOT_RUN``.
+LAB-0007 es el siguiente objetivo de cualificación física del arranque
+de Modelo B. No se traslada aceptación de LAB-0005 ni de LAB-0006.
+En LAB-0006 se observó la carga de la biblioteca y la creación de
+``LibraryRoot``, pero ``ActivateLibraryUi`` no confirmó un valor
+booleano y se reportó ``BOOT-006``. Estos hechos no acreditan la
+activación ni la aparición de la interfaz. La prueba física de
+LAB-0007 queda ``NOT_RUN`` hasta contar con evidencia propia.
 Esta matriz complementa, no sustituye, las compuertas de construcción e
 instalación anteriores y el contrato de
 :doc:`/architecture/roku-task-domains`. Sólo se ejecuta tras admitir la
@@ -758,7 +763,7 @@ y exterior, verificar la huella del anfitrión y de la biblioteca incluida
 y recibir autorización expresa para instalar. Conserva LAB-0004 como
 referencia de retorno manual, previa verificación de su huella y
 autorización del retorno. No modifiques su expediente ni atribuyas
-aceptación de LAB-0005 a ese antecedente. Cualquier variante negativa
+aceptación de LAB-0007 a ese antecedente. Cualquier variante negativa
 instalable requiere también su propia admisión; no alterar el ZIP
 autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
 
@@ -770,7 +775,11 @@ autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
    ambas condiciones. Reiniciar el Roku, abrir el canal desde Home y
    registrar si la biblioteca embebida llega a
    ``ready``, si se crea y activa exactamente un ``LibraryRoot`` y si
-   aparece la vista inicial. Registrar esos hechos por separado:
+   aparece la vista inicial. En el corte ``74f6e75c``, el anfitrión
+   observa el estado de activación publicado por la biblioteca mediante
+   campos SceneGraph, no por el retorno de ``ActivateLibraryUi``;
+   además arma el plazo del cargador antes de asignar el URI.
+   Registrar esos hechos por separado:
    ``ready`` por sí solo no acredita creación, activación ni interfaz.
    Después vuelve a Home y reabre el canal sin reinstalar, con la
    misma condición de red. Registra por separado el arranque frío y
@@ -783,7 +792,11 @@ autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
    ausencia de retorno a la escena plana o a una descarga alterna.
    Si el rechazo ocurre antes de que Roku inicie el canal, reportarlo
    como rechazo de instalación, no como aviso observado en pantalla.
-   El arranque anterior sólo sirve de caracterización independiente.
+   Distinguir rechazo de activación (``BOOT-006``), vencimiento del
+   plazo de activación (``BOOT-007``) y error de configuración
+   (``BOOT-008``). No atribuir el diagnóstico histórico de LAB-0006
+   a la nueva implementación. El arranque anterior sólo sirve de
+   caracterización independiente.
 #. **Evidencia.** Por caso, conservar revisión, perfil, huellas, modelo,
    versión y compilación de Roku OS, condiciones de red y Bridge,
    estados, conteo de creación/activación y tiempo transcurrido.
@@ -796,8 +809,12 @@ autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
    silenciosa no se interpreta como aprobación.
 
 La referencia Playlet 0.48.11 usa un URI ``pkg:/lib/...`` en
-``playlet-app/src/manifest``; no se adoptan sus alternativas remotas
-ni el registro de URLs. Esta matriz verifica únicamente que el arranque
+``playlet-app/src/manifest``; su composición se revisa en
+``playlet-app/src/components/BootstrapScene/BootstrapScene.bs``
+y en la escena principal de ``playlet-lib/src/components/``.
+XPR conserva la carga local y verifica por separado la activación
+confirmada por la biblioteca; no adopta las alternativas remotas ni
+el registro de URLs. Esta matriz verifica únicamente que el arranque
 no necesita Internet ni Bridge. Autenticación Portal, catálogo y
 reproducción en vivo o VOD con un proveedor son casos separados, con
 conectividad y autorización propias. Están fuera de este resultado aun
