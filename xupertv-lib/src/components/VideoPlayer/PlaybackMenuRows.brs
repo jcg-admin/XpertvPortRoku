@@ -12,8 +12,8 @@ function BuildPlayerMenuRows() as Object
     screenVal = fmts[m.screenModeIdx].name
     audioVal = ActiveLabelOf(audioItems, "Por defecto")
     if audioItems.Count() > 1 then audioVal = audioVal + " (" + audioItems.Count().ToStr() + ")"
-    subVal = ActiveLabelOf(subItems, "Apagados")
-    if subItems.Count() > 1 and m.subLangIdx < 0 and SafeStr(m.nativeSubTrack) = ""
+    subVal = ActiveLabelOf(subItems, "Sin selección confirmada")
+    if subItems.Count() > 1 and subItems[0].active = true
         subVal = "Apagados (" + (subItems.Count() - 1).ToStr() + " disp.)"
     end if
 
