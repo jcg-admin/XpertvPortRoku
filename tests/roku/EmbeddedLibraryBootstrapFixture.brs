@@ -18,6 +18,7 @@ sub Main()
     TestBootstrap("activation-timer")
     TestBootstrap("sync-ready")
     TestBootstrap("global-unavailable")
+    if IncludeActivationDeadlineRace() then TestBootstrap("activation-expiry-before-request")
 end sub
 
 sub TestBootstrap(scenario as String)
@@ -97,7 +98,7 @@ sub TestBootstrap(scenario as String)
     if BootstrapShouldSucceed(scenario)
         m.sentinel.role = "updated-exact-root"
         VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
-    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack" or scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer"
+    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack" or scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer" or scenario = "activation-expiry-before-request"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1 and m.removes = 1, scenario)
     else if scenario = "invalid-child"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1, scenario)
@@ -161,7 +162,7 @@ sub VerifyBootstrapCode(scenario as String)
         code = "BOOT-004"
     else if scenario = "invalid-child"
         code = "BOOT-005"
-    else if scenario = "missing-ack" or scenario = "wrong-type"
+    else if scenario = "missing-ack" or scenario = "wrong-type" or scenario = "activation-expiry-before-request"
         code = "BOOT-007"
     else if scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer"
         code = "BOOT-008"
@@ -218,7 +219,9 @@ end function
 
 function FixtureRequest(field as String, requested as Boolean) as Boolean
     m.scene.calls++
-    m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus = "activating" and m.observed and m.scene.activation.control = "start"
+    owner = m.scene.top.librarySignalOwner
+    if owner = invalid then return false
+    m.scene.ownerFirst = owner.role = "exact-root" and m.scene.top.libraryStatus = "activating" and m.observed and m.scene.activation.control = "start"
     if field <> "libraryStartRequested" or not requested or m.scene.mode = "request-rejected" then return false
     m.libraryStartRequested = true
     if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "sync-ready" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" then return true
@@ -267,3 +270,9 @@ function FixtureGlobalSetField(field as String, value as Boolean) as Boolean
     m[field] = value
     return true
 end function
+
+sub FixtureAfterActivationStart()
+    if m.mode = "activation-expiry-before-request" then
+        OnLibraryActivationTimeout(MakeFixtureEvent(m.activation))
+    end if
+end sub
