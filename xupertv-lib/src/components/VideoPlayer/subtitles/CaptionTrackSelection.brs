@@ -4,6 +4,26 @@ function CaptionFieldText(value as Dynamic) as String
     return ""
 end function
 
+function CaptionTrackId(track as Dynamic) as String
+    if Type(track) <> "roAssociativeArray" then return ""
+    trackId = CaptionFieldText(track.TrackName)
+    if trackId = "" then trackId = CaptionFieldText(track.Track)
+    return trackId
+end function
+
+function CaptionIdentityCounts(tracks as Object) as Object
+    counts = CreateObject("roAssociativeArray")
+    counts.SetModeCaseSensitive()
+    for each track in tracks
+        trackId = CaptionTrackId(track)
+        if trackId <> ""
+            if not counts.DoesExist(trackId) then counts[trackId] = 0
+            counts[trackId] += 1
+        end if
+    end for
+    return counts
+end function
+
 function GetSubChoices() as Object
     items = []
     offActive = (m.subLangIdx < 0 and SafeStr(m.nativeSubTrack) = "")
@@ -33,14 +53,12 @@ function GetSubChoices() as Object
     if m.video <> invalid then st = m.video.availableSubtitleTracks
     if Type(st) = "roArray"
         nIdx = 0
-        nativeTrackIds = CreateObject("roAssociativeArray")
-        nativeTrackIds.SetModeCaseSensitive()
+        identityCounts = CaptionIdentityCounts(st)
+        effectiveTrack = CaptionFieldText(m.video.currentSubtitleTrack)
         for each t in st
             if Type(t) = "roAssociativeArray"
-                tid = CaptionFieldText(t.TrackName)
-                if tid = "" then tid = CaptionFieldText(t.Track)
-                if tid <> "" and not nativeTrackIds.DoesExist(tid)
-                    nativeTrackIds[tid] = true
+                tid = CaptionTrackId(t)
+                if tid <> "" and identityCounts[tid] = 1
                     desc = CaptionFieldText(t.Description)
                     if desc = "" then desc = CaptionFieldText(t.Name)
                     lang = CaptionFieldText(t.Language)
@@ -54,7 +72,7 @@ function GetSubChoices() as Object
                         kind: "native",
                         trackId: tid,
                         label: lbl + " (CC)",
-                        active: (m.nativeSubTrack = tid)
+                        active: (m.nativeSubTrack <> "" and effectiveTrack = tid)
                     })
                     nIdx = nIdx + 1
                 end if
@@ -65,7 +83,7 @@ function GetSubChoices() as Object
 end function
 
 sub ApplySubChoice(it as Object)
-    if it = invalid then return
+    if it = invalid or m.video = invalid then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
@@ -96,12 +114,19 @@ sub ApplySubChoice(it as Object)
         m.subLangIdx = it.idx
         FlashAV("Subtítulos: " + SafeStr(it.label))
         LoadSub(SafeStr(it.url))
-    else if it.kind = "native" and SafeStr(it.trackId) <> ""
+    else if it.kind = "native" and CaptionFieldText(it.trackId) <> ""
+        tracks = m.video.availableSubtitleTracks
+        if Type(tracks) <> "roArray" or not m.video.HasField("subtitleTrack") then return
+        requested = CaptionFieldText(it.trackId)
+        counts = CaptionIdentityCounts(tracks)
+        if not counts.DoesExist(requested) or counts[requested] <> 1 then return
         SubOff()
         m.subLangIdx = -1
-        m.nativeSubTrack = SafeStr(it.trackId)
+        m.nativeSubTrack = requested
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "On"
-        if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = m.nativeSubTrack
-        FlashAV("Subtítulos: " + SafeStr(it.label))
+        m.video.subtitleTrack = requested
+        prefix = "Subtítulos: "
+        if CaptionFieldText(m.video.currentSubtitleTrack) <> requested then prefix = "Subtítulos solicitados: "
+        FlashAV(prefix + SafeStr(it.label))
     end if
 end sub
