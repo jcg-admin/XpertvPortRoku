@@ -117,3 +117,20 @@ pueden retirar bytes aceptados por el transporte. El consumidor debe
 rechazar respuestas incompletas y correlacionar vigencia. No se cambia
 el protocolo. Los predicados y el escritor se ejecutaron en .NET 8;
 las secuencias completas de sesión, STOP y HLS permanecen NOT_RUN net48.
+
+Preparación y framing de segmentos HLS
+--------------------------------------
+
+El incremento independiente 69c89571b894ee37d3f00c7d91d430911af51397
+verifica cada paquete TS de 188 bytes y su byte de sincronización
+antes de declarar listo un segmento grande. Rechaza corrupción al
+inicio, en medio o al final y una cola incompleta; la excepción
+para un segmento corto exige una lista finita cerrada. RED: cuatro
+fallos previstos; GREEN: 37/37 casos .NET 8 portables, y 38/38 con
+un segmento sintético FFmpeg real de 37036 bytes. El framing
+verificado no acredita decodificación del payload, WinForms, net48
+nativo ni reproducción Roku.
+
+El resultado es posterior a la congelación del corte productivo
+a96de4d9 de LAB-0011; no forma parte de ese paquete ni altera
+su admisión. Bridge permanece opcional.
