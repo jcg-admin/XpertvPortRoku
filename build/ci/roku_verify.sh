@@ -110,7 +110,8 @@ printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 portal_source=$work/portal
 mkdir -p "$portal_source/components" "$portal_source/source"
 for member in components/MainScene.brs components/PortalRetrySchedule.brs \
-    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs manifest; do
+    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs \
+    source/SceneOverlayNavigation.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
