@@ -151,3 +151,41 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
             project.return_value = changed
             with self.assertRaisesRegex(ValueError, "inventory differs"):
                 verify_projected_library(self.revision, plan)
+
+    def test_compiles_only_verified_projection_and_cleans_workspace(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from embedded_source_assembly import compile_projected_library
+
+        receipt = {
+            "scope": "bright_script_source_compile", "compile": "PASS",
+            "compile_input_sha256": "a" * 64, "compile_input_files": 1,
+            "package_generated": False, "staging_written": False,
+            "deploy": False, "physical": "NOT_RUN",
+        }
+        comparison = {"library_members": 2, "authorization": "NOT_CONFERRED"}
+        sources = {"manifest": b"fixture", "components/a.brs": b"sub Main()\nend sub\n"}
+        staged = []
+
+        def fake_compile(command, **kwargs):
+            path = Path(command[command.index("--source") + 1])
+            staged.append(path)
+            self.assertEqual({str(file.relative_to(path)): file.read_bytes()
+                              for file in path.rglob("*") if file.is_file()}, sources)
+            return SimpleNamespace(stdout=json.dumps(receipt).encode())
+
+        with TemporaryDirectory() as directory:
+            node = Path(directory) / "fixture-node"
+            node.touch()
+            with patch("embedded_source_assembly._verified_projected_library",
+                       return_value=(comparison, sources)) as verify, patch(
+                           "embedded_source_assembly.subprocess.run", side_effect=fake_compile,
+                       ):
+                report = compile_projected_library(self.revision, {}, node, Path(directory))
+                verify.assert_called_once_with(self.revision, {})
+                self.assertFalse(staged[0].exists())
+                self.assertEqual(report["projected_compile"]["compile_input_files"], 1)
+                self.assertEqual(report["authorization"], "NOT_CONFERRED")
