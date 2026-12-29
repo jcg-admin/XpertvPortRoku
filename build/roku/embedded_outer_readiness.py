@@ -103,7 +103,7 @@ def verify_outer_readiness(revision, contract, source_plan, gate_evidence, libra
     receipt = json.loads(read_regular(receipt_path, MAX_CONTRACT_BYTES).decode("utf-8"),
                          object_pairs_hook=unique_members)
     contract_digest = sha256(contract).hexdigest()
-    result = check_outer_composition(revision, approved, plan, library, receipt, contract_digest=contract_digest)
+    result, _ = check_outer_composition(revision, approved, plan, library, receipt, contract_digest=contract_digest)
     return dict(scope="roku_embedded_outer_readiness", **result,
                 source_plan_sha256=sha256(source_plan).hexdigest(),
                 recipe_sha256=sha256(recipe).hexdigest(), authorization="NOT_CONFERRED",
@@ -134,10 +134,11 @@ def check_outer_composition(revision, approved, plan, library, receipt, *, contr
     )
     if inspected["members"] != receipt["members"]:
         raise ValueError("Private inner build receipt member count differs")
-    return dict(source_revision=revision, version=approved["version"],
-                local_library_uri=slot.uri, library_sha256=inspected["library_sha256"],
-                app_inventory=inventory_bytes({**host, slot.member: slot.payload}),
-                contract_sha256=contract_digest)
+    members = {**host, slot.member: slot.payload}
+    report = dict(source_revision=revision, version=approved["version"],
+                  local_library_uri=slot.uri, library_sha256=inspected["library_sha256"],
+                  app_inventory=inventory_bytes(members), contract_sha256=contract_digest)
+    return report, members
 
 
 def main():

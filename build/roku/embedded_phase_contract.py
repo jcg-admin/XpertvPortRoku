@@ -26,7 +26,8 @@ MAX_CONTRACT_BYTES = 64 * 1024
 
 def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
                            observed_source_plan: bytes, observed_recipe: bytes,
-                           require_inner_provenance: bool = False) -> dict:
+                           require_inner_provenance: bool = False,
+                           observed_writer_recipe: bytes | None = None) -> dict:
     """Comprueba estructura e identidades sin conferir una admisión."""
     if expected_phase not in PHASES or not re.fullmatch(r"[0-9a-f]{40}", revision) or revision == "0" * 40:
         raise ValueError("Invalid embedded build phase or exact revision")
@@ -41,6 +42,10 @@ def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
         if expected_phase != "outer":
             raise ValueError("Historical provenance applies only to the outer phase")
         fields |= OUTER_PROVENANCE_FIELDS
+    if observed_writer_recipe is not None:
+        if not require_inner_provenance:
+            raise ValueError("Writer recipe requires strict outer provenance")
+        fields |= {"writer_recipe_sha256"}
     if (record.keys() != fields or not isinstance(record["version"], str)
             or not VERSION.fullmatch(record["version"])
             or any(not valid_pin(record[field]) for field in ("source_plan_sha256", "recipe_sha256"))):
@@ -54,6 +59,11 @@ def read_embedded_contract(raw: bytes, *, expected_phase: str, revision: str,
         if (not isinstance(authority, str) or not re.fullmatch(r"[a-f0-9]{40}", authority)
                 or authority == "0" * 40 or not valid_pin(record["inner_receipt_sha256"])):
             raise ValueError("Invalid pinned historical inner provenance fields")
+    if observed_writer_recipe is not None:
+        if (not valid_pin(record["writer_recipe_sha256"]) or not observed_writer_recipe
+                or len(observed_writer_recipe) > MAX_CONTRACT_BYTES
+                or sha256(observed_writer_recipe).hexdigest() != record["writer_recipe_sha256"]):
+            raise ValueError("Observed writer recipe pin differs")
     verify_observed_inputs(observed_source_plan, observed_recipe, record, pairs_hook=unique_members)
     return record
 

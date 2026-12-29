@@ -21,11 +21,14 @@ VERIFIER = "build/roku/embedded_outer_admission.py"
 @unittest.skipUnless(os.name == "posix" and shutil.which("sh") and shutil.which("git"),
                      "Requires POSIX fixture Git")
 class EmbeddedOuterAdmissionTest(unittest.TestCase):
-    def setUp(self):
+    def setUp(self, *, historical_tooling=False):
         inner = fixture.EmbeddedLibraryBuildTest()
         inner.setUp()
         self.addCleanup(inner.doCleanups)
         self.inner = inner
+        if historical_tooling:
+            path = inner.repo / "build/roku/embedded_library_build.py"
+            path.write_bytes(path.read_bytes() + b"\n# Prior synthetic tooling version.\n")
         for name in (ENTRY, VERIFIER, "build/roku/embedded_outer_readiness.py",
                      "build/roku/embedded_inner_provenance.py", "build/roku/embedded_zip_canonical.py",
                      "build/roku/recipe_identity.py"):
