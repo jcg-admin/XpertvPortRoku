@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -108,3 +109,26 @@ class LifecycleHandoffTests(unittest.TestCase):
                 else:
                     self.assertEqual(entry.read_bytes(), b"preexisting")
                 entry.unlink()
+
+    def test_real_progress_is_owned_and_below_ready(self):
+        start = self.session.step("start")["intent"]
+        with FixtureWorker(self.session.root, start, paced=True) as worker:
+            deadline = time.monotonic() + 5
+            previous = 0
+            while time.monotonic() < deadline:
+                event = worker.progress()
+                if event is None:
+                    time.sleep(0.05)
+                    continue
+                self.assertGreater(event["progress"], previous)
+                self.assertLess(event["progress"], 100)
+                self.assertFalse(self.session.event(dict(event, generation=2))["consumed"])
+                self.assertTrue(self.session.event(event)["consumed"])
+                self.assertFalse(self.session.event(event)["consumed"])
+                previous = event["progress"]
+                if previous >= 2:
+                    break
+            self.assertGreaterEqual(previous, 2)
+            self.assertEqual(self.session.state["phase"], "running")
+            worker.cancel(self.session.step("cancel")["intent"])
+            self.assertIsNone(worker.progress())
