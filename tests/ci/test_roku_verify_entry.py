@@ -18,11 +18,13 @@ PORTAL_PREFLIGHTS = [
     "run_portal_retry_rearm.mjs access-green",
 ]
 RUNNERS = (
+    ("run_scene_overlay_navigation.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
+    ("run_search_result_owner.mjs", "blocked-later-page-green"),
 )
 
 
@@ -82,6 +84,11 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_bundled_portal_resource.mjs|build/roku-only/node/run_portal_activation_code.mjs|build/roku-only/node/run_portal_retry_rearm.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -e "$3" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_search_result_owner.mjs)
+    [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
+        [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_*.mjs)
