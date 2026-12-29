@@ -149,6 +149,45 @@ internal sealed partial class Replay
         return failures;
     }
 
+    private static int CheckDisposedLog()
+    {
+        int failures = 0;
+        var disposed = new Replay { IsDisposed = true };
+        disposed.Log("disposed");
+        bool ignored = disposed.txtLog.TextLength == 0;
+        Console.WriteLine((ignored ? "PASS " : "FAIL ") + "Disposed form ignores direct log");
+        if (!ignored) failures++;
+
+        var queued = new Replay { InvokeRequired = true };
+        queued.Log("queued");
+        queued.IsDisposed = true;
+        queued.posted.Dequeue()();
+        ignored = queued.txtLog.TextLength == 0;
+        Console.WriteLine((ignored ? "PASS " : "FAIL ") + "Queued diagnostic cannot write after disposal");
+        if (!ignored) failures++;
+
+        var closing = new Replay { InvokeRequired = true };
+        closing.BeforePost = () =>
+        {
+            closing.Disposing = true;
+            throw new InvalidOperationException("Fixture invocation handle closed");
+        };
+        bool escaped = false;
+        try { closing.Log("closing"); }
+        catch (InvalidOperationException) { escaped = true; }
+        bool suppressed = !escaped && closing.posted.Count == 0 && closing.txtLog.TextLength == 0;
+        Console.WriteLine((suppressed ? "PASS " : "FAIL ") + "Diagnostic closing race does not interrupt worker");
+        if (!suppressed) failures++;
+
+        var active = new Replay { InvokeRequired = true };
+        active.BeforePost = () => { throw new InvalidOperationException("Fixture unrelated dispatcher error"); };
+        escaped = false;
+        try { active.Log("active"); }
+        catch (InvalidOperationException) { escaped = true; }
+        Check(escaped && active.posted.Count == 0, "An unrelated active diagnostic error still propagates");
+        return failures;
+    }
+
     private static int Main()
     {
         Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
@@ -256,6 +295,6 @@ internal sealed partial class Replay
         Check(other.lblPortStatus.Text.EndsWith("estado no disponible"),
             "Unavailable inventory is not reported as closed");
         CheckLoopbackPort();
-        return CheckDisposedStreamLabel() == 0 ? 0 : 1;
+        return CheckDisposedStreamLabel() + CheckDisposedLog() == 0 ? 0 : 1;
     }
 }
