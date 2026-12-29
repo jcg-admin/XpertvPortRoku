@@ -294,6 +294,33 @@ El escritor exterior sigue pendiente. La construcción
 exterior y la carga en Roku permanecen ``NOT_RUN``; el cotejo no
 genera ni publica un ZIP.
 
+Cotejo estricto de admisión exterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para revisar conjuntamente la admisión exterior y la procedencia
+interna, usa el cotejo estricto de sólo lectura::
+
+   sh build/ci/embedded_outer_admission.sh \
+      "$revision" "$outer_contract" "$source_plan" "$outer_gate_evidence" \
+      "$inner_zip" "$build_receipt" "$inner_contract" "$recipe_proof" \
+      "$inner_gate_evidence" >"$outer_admission_review"
+
+El cotejo valida el Gate exterior vigente para la revisión exacta y
+el contrato exterior, y reaplica los controles a la política
+histórica del corte de admisión interno. El contrato exterior fija
+``inner_authority_commit`` e ``inner_receipt_sha256``, además de la
+huella de la biblioteca. No acepta un OID histórico indicado
+libremente en la línea de comandos ni permite recurrir al contrato
+exterior anterior sin esos campos. Después del cotejo de procedencia,
+verifica la composición e inventario proyectados del anfitrión con
+la biblioteca observada en la URI local.
+
+El informe no adjudica la autorización efectiva de Dirección ni
+construye, instala o publica un paquete. El escritor exterior
+requiere un paso separado de autorización y, cuando aplique, un
+entorno de ejecución supervisado y aprobado. La aplicación de
+reglas adicionales de representación canónica sigue pendiente.
+
 Referencia Playlet 0.48.11
 -------------------------
 
