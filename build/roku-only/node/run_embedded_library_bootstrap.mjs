@@ -3,18 +3,35 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+import { runDirectedBrs } from "./directed_brs.mjs";
 
-const [interpreter, phase = "green"] = process.argv.slice(2);
+const [interpreter, phase = "green", ...gitTarget] = process.argv.slice(2);
 assert.ok(interpreter && ["red", "green", "message-red", "owner-red"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
+const revision = gitTarget[1];
+assert.ok(gitTarget.length === 0 || (gitTarget.length === 2 &&
+  gitTarget[0] === "--revision" && /^[a-f0-9]{40}$/.test(revision)), "Expected an exact Git revision");
+
+function readHostSource(extension) {
+  const path = source + extension;
+  if (!revision) return readFileSync(new URL(path, root), "utf8");
+  const blob = spawnSync("git", ["cat-file", "blob", revision + ":" + path], {
+    cwd: root, encoding: "utf8", timeout: 10000,
+  });
+  assert.ifError(blob.error);
+  assert.equal(blob.status, 0, blob.stderr);
+  assert.equal(blob.stderr, "");
+  return blob.stdout;
+}
+
 const work = mkdtempSync(join(tmpdir(), "xpr-library-callbacks-"));
 try {
-  const xml = readFileSync(new URL(source + ".xml", root), "utf8");
+  const xml = readHostSource(".xml");
   assert.match(xml, /<field id="librarySignalOwner" type="node"/);
   assert.match(xml, /<Timer id="libraryDeadline" duration="6" repeat="false"/);
-  let script = readFileSync(new URL(source + ".brs", root), "utf8");
+  let script = readHostSource(".brs");
   if (phase === "green") {
     assert.match(xml, /<Label id="bootstrapError" visible="false"/);
     assert.doesNotMatch(script, /\bSetFocus\s*\(/i);
@@ -27,7 +44,7 @@ try {
   }
   const fixture = readFileSync(new URL("tests/roku/EmbeddedLibraryBootstrapFixture.brs", root), "utf8");
   writeFileSync(program, [script, fixture].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", work, program], {
+  const result = runDirectedBrs(interpreter, ["-r", work, program], {
     encoding: "utf8", timeout: 10000,
   });
   assert.ifError(result.error);

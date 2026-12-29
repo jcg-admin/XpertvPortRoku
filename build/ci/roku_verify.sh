@@ -87,8 +87,11 @@ esac
 "$node" build/roku/compile_sources.mjs --independent-revision "$revision" \
     --toolchain "$tools/bsc"
 "$node" build/roku/compile_sources.mjs --source "$work_native/source" --toolchain "$tools/bsc"
-# Esta cohorte dirigida se informa aparte del replay general.
 brs_cli=$tools/brs/node_modules/brs/bin/cli.js
+# El host se comprueba por objetos Git, no mediante el árbol plano transitorio.
+"$node" build/roku-only/node/run_embedded_library_bootstrap.mjs "$brs_cli" green --revision "$revision"
+printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
+# Esta cohorte dirigida se informa aparte del replay general.
 run_directed() {
     printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"
     "$node" "build/roku-only/node/$1.mjs" "$work_native/source" "$brs_cli" "$2"
