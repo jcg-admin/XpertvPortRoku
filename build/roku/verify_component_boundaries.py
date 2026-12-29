@@ -1,0 +1,143 @@
+"""Verifica dependencias estáticas SceneGraph desde un corte Git dividido."""
+
+import argparse
+import json
+from pathlib import PurePosixPath
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+
+from prepare_sources import (
+    APP_ROOT, COMPOSED_ROOTS, LIB_ROOT, blob, require_local_commit, runtime_entries,
+    BRIDGE_FACTORY_MEMBERS, BRIDGE_TASK_MEMBERS,
+)
+
+VIDEO_PLAYER = "components/VideoPlayer/VideoPlayer.xml"
+BRIDGE_ROOT = "components/VideoPlayer/bridge"
+BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
+FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
+BRIDGE_FILES = {BRIDGE_TASK + ".brs", BRIDGE_TASK + ".xml", FACTORY}
+OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_FILES
+
+# Excepción de fuentes existente, sólo para el recurso visual de arranque.
+# Validar su procedencia no prueba que libpkg/pkg se resuelvan en Roku físico.
+HOST_ASSETS = {("components/SetupScreen.xml", "images/splash_hd.jpg")}
+
+
+def pkg_member(uri):
+    if not uri.startswith("pkg:/"):
+        raise ValueError("Expected a local pkg:/ dependency")
+    member = uri.removeprefix("pkg:/")
+    if (not re.fullmatch(r"[a-zA-Z0-9_. /-]+", member)
+            or any(not part or part in (".", "..") or part.endswith((" ", "."))
+                   for part in member.split("/"))):
+        raise ValueError("Expected a portable package-relative dependency")
+    return member
+
+
+def regular(table, name):
+    return table.get(name) == (b"100644", b"blob")
+
+
+def verify_component_boundaries(revision):
+    """Prueba propiedad de scripts y recursos declarados, no semántica runtime."""
+    if not re.fullmatch(r"[0-9a-f]{40}", revision) or revision == "0" * 40:
+        raise ValueError("Expected a full Git commit")
+    require_local_commit(revision)
+    roots, entries = runtime_entries(revision)
+    if roots != COMPOSED_ROOTS:
+        raise ValueError("Expected the exact split application and library")
+    tables = {owner: {} for owner in roots}
+    for path, mode, kind in entries:
+        owner = next(owner for owner in roots if path.startswith(owner + "/"))
+        name = path.removeprefix(owner + "/")
+        if name in tables[owner]:
+            raise ValueError(f"Duplicate component source path: {name}")
+        tables[owner][name] = (mode, kind)
+    obsolete = {name.casefold() for name in OBSOLETE_BRIDGE_FILES}
+    bridge_names = {name.rsplit("/", 1)[-1].casefold() for name in BRIDGE_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if name.casefold() in obsolete:
+                raise ValueError(f"Obsolete Bridge member: {owner}/{name}")
+            if (name.rsplit("/", 1)[-1].casefold() in bridge_names
+                    and (owner != LIB_ROOT or name not in BRIDGE_FILES)):
+                raise ValueError(f"Misplaced or duplicate Bridge member: {owner}/{name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in BRIDGE_FILES | {VIDEO_PLAYER}):
+        raise ValueError("Missing regular co-located Bridge or VideoPlayer member")
+
+    consumers = {FACTORY: [], BRIDGE_TASK + ".brs": []}
+    counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
+    for owner, table in tables.items():
+        component_names = {}
+        for name in sorted(table):
+            if not name.startswith("components/") or PurePosixPath(name).suffix.lower() != ".xml":
+                continue
+            if not regular(table, name):
+                raise ValueError(f"Expected regular XML component: {owner}/{name}")
+            node = ET.fromstring(blob(revision, owner + "/" + name))
+            component_name = node.get("name", "")
+            if node.tag != "component" or not component_name:
+                raise ValueError(f"Expected a named SceneGraph component: {owner}/{name}")
+            folded = component_name.casefold()
+            if folded in component_names:
+                raise ValueError(f"Duplicate SceneGraph component in {owner}: {component_name}")
+            component_names[folded] = name
+            if owner == LIB_ROOT and (
+                (name == BRIDGE_TASK + ".xml" and (component_name != "BridgeTask" or node.get("extends") != "Task"))
+                or (name == VIDEO_PLAYER and component_name != "VideoPlayer")
+            ):
+                raise ValueError(f"Invalid co-located Bridge component declaration: {name}")
+            counts["component_xml"] += 1
+            scripts = set()
+            for child in node.iter():
+                if child.tag == "script":
+                    member = pkg_member(child.get("uri", ""))
+                    if not member.endswith(".brs") or not regular(table, member):
+                        raise ValueError(f"Missing local project script: {owner}/{name} -> {member}")
+                    if member in scripts:
+                        raise ValueError(f"Duplicate local script dependency in {owner}/{name}: {member}")
+                    scripts.add(member)
+                    counts["pkg_scripts"] += 1
+                    if member in consumers:
+                        consumers[member].append((owner, name))
+                for key, uri in child.attrib.items():
+                    if child.tag == "script" and key == "uri":
+                        continue
+                    if uri.startswith("pkg:"):
+                        member = pkg_member(uri)
+                        counts["pkg_assets"] += 1
+                        if regular(table, member):
+                            continue
+                        if (owner == LIB_ROOT and (name, member) in HOST_ASSETS
+                                and regular(tables[APP_ROOT], member)):
+                            counts["declared_host_assets"] += 1
+                            continue
+                        raise ValueError(f"Missing local project resource: {owner}/{name} -> {member}")
+                    if key == "uri" and uri and not uri.startswith(("font:", "theme:")):
+                        raise ValueError(f"Expected local static component URI in {owner}/{name}")
+    if consumers[FACTORY] != [(LIB_ROOT, VIDEO_PLAYER)]:
+        raise ValueError("Expected only the VideoPlayer XML Bridge factory consumer")
+    if consumers[BRIDGE_TASK + ".brs"] != [(LIB_ROOT, BRIDGE_TASK + ".xml")]:
+        raise ValueError("Expected only the BridgeTask XML task script consumer")
+    return {
+        "source_revision": revision,
+        "bridge_boundary": "PASS",
+        **counts,
+        "runtime": "NOT_RUN",
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    try:
+        report = verify_component_boundaries(args.revision)
+    except (ValueError, OSError, ET.ParseError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"SceneGraph boundary denied: {error}") from error
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

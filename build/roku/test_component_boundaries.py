@@ -83,6 +83,18 @@ class ComponentBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate SceneGraph component"):
             verify_component_boundaries(self.commit("Duplicate the player type"))
 
+    def test_rejects_duplicate_script_and_undeclared_host_asset(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.factory)
+        with self.assertRaisesRegex(ValueError, "Duplicate local script"):
+            verify_component_boundaries(self.commit("Duplicate the factory include"))
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory)
+        self.write("xupertv-lib/src/components/Unrelated.xml",
+                   b'<component name="Unrelated" extends="Group"><children>'
+                   b'<Poster uri="pkg:/images/splash_hd.jpg"/></children></component>')
+        with self.assertRaisesRegex(ValueError, "Missing local project resource"):
+            verify_component_boundaries(self.commit("Borrow an undeclared host asset"))
+
     def test_rejects_obsolete_bridge_paths_and_incomplete_task_pair(self):
         old = "xupertv-lib/src/components/bridge/BridgeTask.brs"
         self.write(old, b"duplicated obsolete task")

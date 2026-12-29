@@ -81,6 +81,7 @@ case $(uname -s) in
         ;;
     *) work_native=$work ;;
 esac
+"$python" -B build/roku/verify_component_boundaries.py --revision "$revision"
 "$python" -B build/roku/prepare_sources.py --revision "$revision" \
     --profile development-flat-replay --proof "$work_native/source-receipt.json" "$work_native/source"
 "$node" build/roku/compile_sources.mjs --independent-revision "$revision" \
