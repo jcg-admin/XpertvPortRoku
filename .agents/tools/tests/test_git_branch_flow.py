@@ -51,6 +51,16 @@ class BranchFlowTests(unittest.TestCase):
     def base(self, ref, previous=flow.ZERO):
         return flow.flow_base(self.git, ref, HEAD, previous, self.hosted)
 
+    def test_workflow_controller_is_only_exact_ci_branch_and_create_once(self):
+        self.assertTrue(flow.allowed_ref(flow.WORKFLOW_CONTROLLER))
+        self.assertFalse(flow.allowed_ref("refs/heads/ci/other"))
+        self.remote[flow.DEVELOP] = PREVIOUS
+        self.assertEqual(flow.flow_base(self.git, flow.WORKFLOW_CONTROLLER, HEAD,
+                                        flow.ZERO, self.hosted), PREVIOUS)
+        self.remote[flow.WORKFLOW_CONTROLLER] = PREVIOUS
+        with self.assertRaisesRegex(ValueError, "initial publication"):
+            flow.flow_base(self.git, flow.WORKFLOW_CONTROLLER, HEAD, PREVIOUS, self.hosted)
+
     def test_create_develop_only_from_pinned_commit_without_historical_ref(self):
         self.assertEqual(self.base(flow.DEVELOP), flow.BOOTSTRAP_BASE)
         self.hosted.assert_not_called()
