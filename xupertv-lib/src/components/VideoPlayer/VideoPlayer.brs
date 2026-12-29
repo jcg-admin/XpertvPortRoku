@@ -535,7 +535,7 @@ function VodTrackNumber(src as Object, keys as Object) as Float
         s = SafeStr(src[k]).Trim()
         if s <> ""
             n = Val(s)
-            if n > 0 then return n
+            if n > 0 then return n + 0.0
         end if
     end for
     return 0.0
