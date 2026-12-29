@@ -160,3 +160,11 @@ el productor. En 7c9dd931e957793375941c467aa67fd68730d888, RED
 39 PASS/3 fallos previstos y GREEN 42/42 con archivos reales
 .NET 8/Linux. No acredita Windows nativo, PE ni Installer.
 Bridge permanece opcional y no satisface el criterio de autonomía.
+
+Verificación adicional sólo del arnés: 39c4c926f748c0d9389369e7b39eb835f31908d6.
+La base 081206b0 no compilaba por extracción obsoleta del plazo
+(CS0103/CS0139); no se cuenta como un RED de comportamiento de
+producción. Restituir el reloj controlado y contexto del bucle
+permitió 16/16 pruebas portables, incluidas aceptación a 9ms
+antes del plazo de 10ms y rechazo a 10ms sin inspección. No se
+alteró la fuente productiva ni se ejecutó Windows nativo.
