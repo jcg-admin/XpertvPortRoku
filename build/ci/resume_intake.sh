@@ -24,7 +24,7 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        lab11-post-freeze:refs/heads/develop:refs/heads/fix/bridge-lab11-post-freeze) ;;
+        autonomy-progressive:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-autonomy-progressive) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
