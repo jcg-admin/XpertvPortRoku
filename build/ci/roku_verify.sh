@@ -97,6 +97,7 @@ run_directed run_live_item_observer_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
+run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \

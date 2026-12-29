@@ -14,6 +14,7 @@ RUNNERS = (
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
+    ("run_episode_observer_owner.mjs", "green"),
 )
 
 
@@ -92,8 +93,8 @@ fi
         self.assertIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_directed_failure_stops_before_general_replay(self):
-        result = self.run_verification(fail_runner=RUNNERS[1][0])
+        result = self.run_verification(fail_runner=RUNNERS[-1][0])
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
-                         [f"{name} {phase}" for name, phase in RUNNERS[:2]])
+                         [f"{name} {phase}" for name, phase in RUNNERS])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
