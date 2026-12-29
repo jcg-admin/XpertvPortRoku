@@ -59,12 +59,30 @@ sub OnLibraryStartRequested()
 end sub
 
 sub PlayStartupIntro()
-    if m.introTimer <> invalid then m.introTimer.control = "stop"
-    m.introTimer = CreateObject("roSGNode", "Timer")
-    m.introTimer.duration = 0.5
-    m.introTimer.repeat   = false
-    m.introTimer.ObserveField("fire", "OnIntroTimeout")
-    m.introTimer.control  = "start"
+    if m.introDone then return
+    RetireIntroTimer()
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid
+        FinishIntro()
+        return
+    end if
+    timer.duration = 0.5
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnIntroTimeout")
+        timer.UnobserveField("fire")
+        FinishIntro()
+        return
+    end if
+    m.introTimer = timer
+    timer.control = "start"
+end sub
+sub RetireIntroTimer()
+    timer = m.introTimer
+    m.introTimer = invalid
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
 end sub
 sub OnIntroAudioState(event as Object)
     st = SafeStr(event.GetData())
@@ -74,15 +92,16 @@ sub OnIntroAudioState(event as Object)
     end if
 end sub
 sub OnIntroTimeout(event as Object)
+    if event = invalid or m.introTimer = invalid then return
+    sender = event.GetRoSGNode()
+    if sender = invalid then return
+    if not m.introTimer.IsSameNode(sender) then return
     FinishIntro()
 end sub
 sub FinishIntro()
     if m.introDone then return
     m.introDone = true
-    if m.introTimer <> invalid
-        m.introTimer.control = "stop"
-        m.introTimer = invalid
-    end if
+    RetireIntroTimer()
     if m.introAudio <> invalid
         m.introAudio.UnobserveField("state")
         m.introAudio.control = "stop"

@@ -128,6 +128,7 @@ run_directed() {
 }
 # Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
 run_directed run_scene_overlay_navigation green
+run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_preference_lifecycle green
 run_directed run_parental_pin_persistence green
