@@ -189,3 +189,38 @@ intento recuperado. No prolonga el plazo individual, no reemplaza
 un seek manual pendiente ni exige Bridge. Es un oráculo sintético
 de ownership y transición, no prueba de la causa de VOD-002 en
 LAB-0010 ni de la recuperación perceptible en Roku.
+
+Decisión de autonomía y límites de evidencia
+-------------------------------------------
+
+El objetivo P0 es operación multimedia autónoma en Roku. Bridge
+permanece un complemento independiente, no una condición de selección
+de fuente ni un criterio de cumplimiento. La estrategia primero
+evalúa una variante reproducible por los decodificadores nativos,
+después una variante disponible de resolución inferior y sólo ante
+ausencia de alternativa investiga procesamiento local soportado.
+Remultiplexar preserva el códec, decodificar alimenta el renderer y
+transcodificar exige una cadena de decodificación, escala cuando
+corresponda, codificación y multiplexación. No se intercambian estas
+capacidades por el solo nombre del contenedor. Si no existe interfaz
+oficial de codificación o ejecución nativa, registrar el impedimento
+sin sustituir el objetivo por un servicio externo obligatorio.
+
+El corte experimental 4K→1080 acredita conversión HEVC Main 10
+por software y 0.71 veces tiempo real en Linux x86-64, no
+reproducción sostenida en Roku. El ensayo de 30/60 FPS,
+1080/720/480, memoria, latencia y continuidad segmentada se
+registra por configuración y entorno; compilación cruzada o QEMU
+no certifican ABI Roku ni aceleración por hardware. El motor no
+forma parte de LAB-0010 o LAB-0011; resultados del producto y
+del experimento no se transfieren.
+
+La identificación productiva usa aliases y valores exactos documentados,
+incluidas entradas de sample-entry acotadas, no coincidencias por
+subcadena. Una familia desconocida no se convierte en códec confirmado.
+El resultado general de decodificación AVC no implica confirmación
+UHD; consultar la variante y preservar incertidumbre cuando las
+observaciones son contradictorias, sin ocultar límites conocidos
+del equipo o un rechazo explícito. El fallback a una alternativa
+compatible se prueba con datos controlados, no con una cualificación
+física de la fuente.
