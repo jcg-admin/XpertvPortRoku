@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after", "codec-badge", "genre-red", "genre-green", "genre-malformed-red", "genre-malformed-green"].includes(phase));
+assert.ok(["before", "after", "codec-badge", "genre-red", "genre-green", "genre-malformed-red", "genre-malformed-fallback-red", "genre-malformed-green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
 const home = "roku:/components/HomeScreen/HomeScreen";
@@ -58,7 +58,7 @@ try {
   } else {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
-    assert.deepEqual(outcomes, phase === "genre-red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","PASS","FAIL"] : Array(phase === "codec-badge" || genre ? 14 : malformed ? 11 : 8).fill("PASS"));
+    assert.deepEqual(outcomes, phase === "genre-red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","PASS","FAIL"] : phase === "genre-malformed-fallback-red" ? [...Array(11).fill("PASS"), "FAIL"] : Array(phase === "codec-badge" || genre ? 14 : malformed ? 12 : 8).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive: true, force: true});

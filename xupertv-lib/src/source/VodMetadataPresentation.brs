@@ -152,7 +152,11 @@ function VodDisplayGenres(primary as Dynamic, secondary as Dynamic) as String
             for each key in ["genres", "genre", "genreName", "categoryName", "tags"]
                 value = source[key]
                 kind = LCase(Type(value))
-                if kind = "roarray" then return JoinVodGenres(value)
+                if kind = "roarray"
+                    if value.Count() = 0 then return ""
+                    projected = JoinVodGenres(value)
+                    if projected <> "" then return projected
+                end if
                 if (kind = "string" or kind = "rostring") and value.Trim() <> "" then return JoinVodGenres([value])
             end for
         end if

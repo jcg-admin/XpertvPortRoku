@@ -67,4 +67,5 @@ sub VerifyMalformedGenre()
     check_value("Malformed genre object cannot erase a usable catalog fallback", "Acción", VodSecondaryLine({genre:"Action"}, {genre:{unknown:true}}))
     check_value("Malformed nested rows are ignored without inventing labels", "Comedia · Unmapped", VodSecondaryLine({}, {genres:[{}, "Comedy", [], "Unmapped"]}))
     check_value("Explicit empty list retains priority over a lower-priority alias", "", VodSecondaryLine({genre:"ignored"}, {genres:[]}))
+    check_value("Nonempty malformed-only array must not mask usable catalog genre", "Acción", VodSecondaryLine({genre:"Action"}, {genres:[{}, [], invalid]}))
 end sub
