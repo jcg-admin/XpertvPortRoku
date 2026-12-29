@@ -35,6 +35,7 @@ sub Main()
     if CheckBlankCue() then CheckBlankSanitizedCue()
     if CheckLegacyLineEndings() then CheckSubtitleLineEndingForms()
     if CheckSubtitleBom() then CheckLeadingSubtitleBom()
+    if CheckCaptionHandoff() then CheckExclusiveCaptionEnd()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -122,4 +123,25 @@ sub CheckLeadingSubtitleBom()
     check_value("Leading BOM cannot hide the first unnumbered subtitle", true, restored)
     cues = ParseSrt(first + lf + lf + bom + second)
     check_value("An embedded BOM is not treated as a file signature", 1, cues.Count())
+end sub
+
+sub CheckExclusiveCaptionEnd()
+    lf = Chr(10)
+    first = "00:00:00,000 --> 00:00:02,000" + lf + "Primero"
+    second = "00:00:02,000 --> 00:00:03,000" + lf + "Siguiente"
+    m.subCues = ParseSrt(first + lf + lf + second)
+    m.subLangIdx = 0
+    m.subCueIdx = 0
+    m.subOffset = 0
+    m.subLabel = {text:""}
+    m.subShadow = {text:""}
+
+    RenderSubAt(1.99)
+    check_value("The previous cue is visible before the handoff", "Primero", m.subLabel.text)
+    RenderSubAt(2.0)
+    check_value("A contiguous cue starts at the shared boundary", "Siguiente", m.subLabel.text)
+    RenderSubAt(3.0)
+    check_value("The expired caption shadow clears at the end", "", m.subShadow.text)
+    RenderSubAt(1.5)
+    check_value("A rewind restores the earlier caption", "Primero", m.subLabel.text)
 end sub
