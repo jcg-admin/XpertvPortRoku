@@ -1,0 +1,45 @@
+/** Comprueba selección, propiedad y entrega de subtítulos con dobles Task. */
+import assert from "node:assert/strict";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+import {fileURLToPath} from "node:url";
+import {runDirectedBrs} from "./directed_brs.mjs";
+
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+const tests = fileURLToPath(new URL("../../../tests/roku/", import.meta.url));
+const work = mkdtempSync(join(tmpdir(), "xpr-subtitle-selection-"));
+try {
+  writeFileSync(join(work, "manifest"), "title=Subtitle Selection Fixture\nmajor_version=1\n");
+  const owner = resolve(source, "components/VideoPlayer/subtitles");
+  const application = readFileSync(join(owner, "ApplicationSubtitles.brs"), "utf8");
+  const constructor = 'CreateObject("roSGNode", "SubtitleTask")';
+  assert.equal(application.split(constructor).length, 2);
+  const harness = join(work, "ApplicationSubtitles.brs");
+  writeFileSync(harness, application.replace(constructor, "FixtureTask()"));
+  const files = [harness, join(owner, "CaptionTrackSelection.brs"),
+    resolve(source, "source/ChannelUtilities.brs"), join(tests, "SubtitleSelectionTests.brs"),
+    join(tests, "check_value.brs")];
+  const run = runDirectedBrs(brs, ["-r", work, ...files], {encoding:"utf8", timeout:15000});
+  assert.ifError(run.error);
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stderr, "");
+  process.stdout.write(run.stdout);
+  const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
+    ([, status, row]) => [status, JSON.parse(row).label]);
+  const expected = phase === "red" ? [
+    "Identical language labels distinguish independent external tracks",
+    "Subtitle request reports loading rather than claiming display",
+    "Pending selection is distinguished from an active cue roster",
+    "A denied completion cannot publish otherwise valid captions",
+    "Denied completion reports a sanitized error and refresh",
+    "Owned successful completion becomes ready with actual overlay text",
+    "Refresh reflects ready selection without changing playback position",
+  ] : [];
+  assert.equal(outcomes.length, 9);
+  assert.deepEqual(outcomes.filter(([status]) => status === "FAIL").map(([, label]) => label), expected);
+  assert.match(run.stdout, new RegExp("FAILURES= *" + expected.length + "\\s*$"));
+} finally {
+  rmSync(work, {recursive:true, force:true});
+}

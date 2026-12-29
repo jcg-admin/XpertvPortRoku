@@ -3071,7 +3071,7 @@ sub RenderPlayerMenu()
             si = m.menuSubItems[j]
             sy = PANEL_Y + 114 + (j - startS) * ROW_STEP
             sfoc = (j = m.menuSubCursor)
-            sact = (si.active = true)
+            sact = (si.active = true and si.pending <> true)
             if sfoc
                 srRing = m.playerMenu.CreateChild("Poster")
                 srRing.uri = "pkg:/images/ui/pill_white.9.png"

@@ -58,6 +58,7 @@ sub LoadSub(url as String)
         m.subCues = cached
         m.subGroup.visible = true
         RenderSubAt(SubtitlePosition())
+        FlashAV("Subtítulos preparados")
         return
     end if
     task = CreateObject("roSGNode", "SubtitleTask")
@@ -83,24 +84,29 @@ sub OnSrtParsed(event as Object)
     m.srtTask = invalid
     src.UnobserveField("cues")
     cues = event.GetData()
-    if cues = invalid then cues = []
+    ' La propiedad del nodo no convierte un resultado fallido en éxito.
+    if Type(cues) <> "roArray" then cues = []
+    resultCode = src.resultCode
+    if resultCode <> invalid and resultCode <> "" and resultCode <> "ready" then cues = []
     if cues.Count() > 0 then m.subCache[src.url] = cues
     m.subCues = cues
     m.subCueIdx = 0
     if cues.Count() = 0
         m.subLangIdx = -1
         notice = "Subtítulo vacío"
-        resultCode = src.resultCode
         if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
         if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
         if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
         if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
         FlashAV(notice)
         m.subGroup.visible = false
+        if m.menuOpen = true then RenderPlayerMenu()
         return
     end if
     m.subGroup.visible = true
     RenderSubAt(SubtitlePosition())
+    FlashAV("Subtítulos preparados")
+    if m.menuOpen = true then RenderPlayerMenu()
 end sub
 function SubtitlePosition() as Dynamic
     position = m.video.position
