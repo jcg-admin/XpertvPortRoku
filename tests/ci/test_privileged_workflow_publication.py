@@ -54,3 +54,36 @@ class PrivilegedPublicationTest(unittest.TestCase):
             self.assertNotIn("synthetic-secret", " ".join(actual))
             self.assertEqual(run.call_args_list[1].kwargs["env"]["XPR_DOT_GIT_CI"], "synthetic-secret")
             self.assertFalse(Path(run.call_args_list[1].kwargs["env"]["GIT_ASKPASS"]).exists())
+
+    def test_dry_run_rejection_stops_and_anchor_movement_stops(self):
+        import subprocess
+        for dry_run_fails in (True, False):
+            with self.subTest(dry_run_fails=dry_run_fails), \
+                    patch.object(publisher, "validate_target", return_value=publisher.ANCHOR), \
+                    patch.object(publisher, "verify_flow_range"), \
+                    patch.object(publisher, "remote_tip", side_effect=[
+                        publisher.ZERO, publisher.ZERO, "b" * 40]), \
+                    patch.object(publisher.subprocess, "run",
+                                 side_effect=subprocess.CalledProcessError(1, "git") if dry_run_fails else None) as run:
+                with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                    publisher.publish(Path("."), Mock(), {"env": {}}, self.oid, self.oid, "synthetic")
+            self.assertEqual(run.call_count, 1)
+            self.assertIn("--dry-run", run.call_args.args[0])
+
+    def test_askpass_refuses_other_repository_and_host(self):
+        import subprocess
+        with TemporaryDirectory() as directory:
+            script = Path(directory) / "askpass"
+            script.write_text(publisher.ASKPASS, encoding="utf-8")
+            script.chmod(0o700)
+            env = {"XPR_DOT_GIT_CI": "synthetic"}
+            prompts = [
+                ("Username for 'https://github.com/jcg-admin/XpertvPortRoku.git': ", b"x-access-token\n"),
+                ("Password for 'https://x-access-token@github.com/jcg-admin/XpertvPortRoku.git': ", b"synthetic\n"),
+                ("Password for 'https://x-access-token@github.com/other/repo.git': ", b""),
+                ("Password for 'https://x-access-token@github.com.example.invalid/jcg-admin/XpertvPortRoku.git': ", b""),
+            ]
+            for prompt, expected in prompts:
+                result = subprocess.run(["sh", str(script), prompt], env=env, capture_output=True)
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(result.returncode, 0 if expected else 1)

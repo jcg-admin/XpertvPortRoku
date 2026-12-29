@@ -175,6 +175,9 @@ def prepare(root, git, options, bundle, anchor):
     verify_flow_range(git, options, PREREQUISITE, WORKFLOW)
     previous = remote_tip(git, TARGET)
     if previous != ZERO:
+        # Un runner nuevo puede no tener todavía este objeto. No se hace checkout.
+        git("fetch", "--no-tags", "--no-recurse-submodules", "origin", TARGET)
+        require(git("rev-parse", "FETCH_HEAD") == previous, "Recovery target changed while fetching")
         require(validate_target(git, previous, options) == anchor, "Existing recovery anchor differs")
         verify_flow_range(git, options, anchor, previous)
         return previous

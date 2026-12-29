@@ -27,8 +27,8 @@ MERGE_DATE = "@1798587629 +0000"
 MAX_BUNDLE = 32 * 1024 * 1024
 ASKPASS = """#!/bin/sh
 case "$1" in
-  *Username*https://github.com*) printf '%s\\n' x-access-token ;;
-  *Password*https://x-access-token@github.com*) printf '%s\\n' "$XPR_DOT_GIT_CI" ;;
+  "Username for 'https://github.com/jcg-admin/XpertvPortRoku.git': ") printf '%s\\n' x-access-token ;;
+  "Password for 'https://x-access-token@github.com/jcg-admin/XpertvPortRoku.git': ") printf '%s\\n' "$XPR_DOT_GIT_CI" ;;
   *) exit 1 ;;
 esac
 """
@@ -97,7 +97,8 @@ def publish(root, git, options, head, expected, secret):
         env = dict(options["env"], XPR_BRANCH_FLOW="workflow-recovery",
                    GIT_ASKPASS=str(askpass), XPR_DOT_GIT_CI=secret,
                    GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
-        args = ["git", "-c", "credential.helper=", "-c", "http.followRedirects=false",
+        args = ["git", "-c", "credential.helper=", "-c", "credential.useHttpPath=true",
+                "-c", "http.followRedirects=false",
                 "-c", "push.followTags=false", "-c", "push.recurseSubmodules=no",
                 "push", "--porcelain"]
         tail = ["origin", head + ":" + TARGET]
@@ -138,6 +139,10 @@ def main():
         push = git("remote", "get-url", "--push", "--all", "origin")
         require(fetch == push and fetch in (URL, URL[:-4]), "Unexpected controller remote")
         require(git("remote") == "origin", "Controller must have only the authorized remote")
+        # La receta no confía en headers persistentes de checkout anteriores.
+        headers = subprocess.run(["git", "config", "--local", "--get-regexp", r"^http\..*extraheader$"],
+                                 cwd=ROOT, env=options["env"], capture_output=True)
+        require(headers.returncode == 1, "Unexpected persisted HTTP credential configuration")
         git("remote", "set-url", "origin", URL)
         require(git("rev-parse", "HEAD") == controller, "Controller checkout differs")
         if git("rev-parse", "--is-shallow-repository") == "true":
