@@ -891,3 +891,18 @@ que todas las fuentes disponibles sean incompatibles.
   laboratorio, testimonios y pruebas sobre fuentes. No trasladar
   aceptación a otro corte ni marcar estas correcciones como aceptadas
   sin evidencia específica.
+
+Selección efectiva de subtítulos nativos
+---------------------------------------
+
+Con brs verificado, ejecuta
+``sh tests/roku/verify_caption_selection.sh /ruta/absoluta/brs``
+sobre las fuentes productivas. El fixture distingue una pista solicitada
+de ``currentSubtitleTrack``, descarta identidades duplicadas y revalida
+la pista vigente antes de aplicar la selección. El doble conserva la
+posición anterior; no valida que los subtítulos sean visibles en Roku.
+
+El RED detectó tres expectativas incumplidas. El GREEN terminó con 15
+controles dirigidos y 362 regresiones de reproducción en el árbol
+transitorio de caracterización. El Modelo B y LAB-0009 no se modificaron;
+la cualificación física requiere un corte y autorización posteriores.
