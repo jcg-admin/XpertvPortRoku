@@ -192,10 +192,48 @@ usa desde Actions. La verificación fuente de la primera biblioteca integrada en
 ``a231213d49e80629c6a859bfaead1862268d95f0`` coteja los insumos
 proyectados desde Git con el inventario del plan. El inventario del
 corte comprende 122 miembros de biblioteca; no acredita un ZIP ni
-la carga en Roku. Sigue pendiente el lanzador confiable que vincule
-la receta ejecutada a sus bytes adjudicados. No existe admisión
-productiva por este control. La integración inner/outer y la
-publicación real de releases siguen pendientes.
+la carga en Roku. No existe admisión productiva por este control.
+
+Receta interna supervisada
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Desde un checkout limpio de la revisión exacta de herramientas,
+registra la identidad reproducible de la receta en custodia,
+fuera del checkout. Este paso no escribe un ZIP ni autoriza
+la construcción::
+
+   sh build/ci/embedded_library_build.sh recipe >"$recipe_proof"
+   sha256sum "$recipe_proof"
+
+La revisión productiva debe ser un OID completo disponible localmente
+y ancestro del HEAD de herramientas (puede ser el propio HEAD).
+Conserva por separado el plan de fuentes observado para esa revisión,
+la evidencia exacta del Quality Gate y el contrato interno adjudicado.
+El contrato debe corresponder a la fase ``inner`` y vincular la revisión
+y las huellas de esos tres insumos: evidencia, plan y receta. No edites
+un contrato para que coincida con una ejecución distinta.
+
+Sólo con admisión específica de Dirección y del Quality Gate para
+``supervised_lab``, en el carril privado y con custodia POSIX aprobada::
+
+   XPR_EXECUTION_LANE=private sh build/ci/embedded_library_build.sh \
+      build "$revision" "$gate_evidence" "$inner_contract" \
+      "$source_plan" "$custody/xupertv-lib.zip" >"$build_receipt"
+
+Usa un directorio de custodia existente, absoluto, directo, privado
+(sin permisos para grupo ni otros), fuera del checkout y con destino
+nuevo. Conserva el recibo junto con la identidad Git, versión,
+inventario y huellas; no subas los insumos ni el ZIP a CI público.
+La receta coteja los insumos adjudicados y vuelve a leer el ZIP
+interno antes de exponerlo sin sobrescribir. El escritor se mantiene
+denegado operativamente en Windows hasta verificar aislamiento
+mediante ACL; una verificación de fuentes o simulación no lo habilita.
+
+El Quality Gate actual no admite esta construcción. No materialices
+ni adjudiques contratos mediante el runbook. La fase exterior
+conserva inspección del paquete sin escritor; su construcción,
+carga en Roku y publicación no están acreditadas (``NOT_RUN``).
+La receta interna no genera el paquete anfitrión ni altera LAB-0004.
 
 Referencia Playlet 0.48.11
 -------------------------
