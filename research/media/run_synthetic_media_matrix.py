@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import re
 import shutil
+from struct import iter_unpack
 import subprocess
 import tempfile
 import time
@@ -39,6 +40,26 @@ def check_tracks(streams, video_codec):
                 ("audio", "aac", "spa"), ("subtitle", "webvtt", "spa")]
     if observed != expected:
         raise ValueError("Unexpected video, audio or subtitle roster")
+
+
+def check_video_shape(video, width, height, pixel):
+    """Compara formato y dimensiones reportados de la salida."""
+    if (video["width"], video["height"], video["pix_fmt"]) != (width, height, pixel):
+        raise ValueError("Unexpected observed video geometry or pixel format")
+
+
+def check_tone(pcm, frequency):
+    """Distingue tonos de fixture en un intervalo mono PCM de un segundo."""
+    if len(pcm) != 48000 * 2:
+        raise ValueError("Expected one second of mono PCM")
+    previous = 0
+    crossings = 0
+    for (sample,) in iter_unpack("<h", pcm):
+        if previous <= 0 < sample:
+            crossings += 1
+        previous = sample
+    if abs(crossings - frequency) > 5:
+        raise ValueError("Observed audio tone differs")
 
 
 def invoke(executable, *args):
@@ -78,7 +99,13 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
            "-c:s", "copy", "-g", str(fps * 2), "-sc_threshold", "0", str(output)],
            check=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
     elapsed = time.monotonic() - started
-    check_tracks(json.loads(invoke(ffprobe, *stream_info, output))["streams"], "h264")
+    converted = json.loads(invoke(ffprobe, *stream_info, output))["streams"]
+    check_tracks(converted, "h264")
+    check_video_shape(converted[0], width, height, "yuv420p")
+    for track, frequency in enumerate((440, 660)):
+        pcm = invoke(ffmpeg, *common, "-ss", "0.5", "-i", output, "-map", f"0:a:{track}",
+                     "-t", "1", "-ac", "1", "-ar", "48000", "-f", "s16le", "pipe:1")
+        check_tone(pcm, frequency)
     report = measured.stderr.decode("utf-8")
     usage = re.search(r"utime=([0-9.]+)s stime=([0-9.]+)s", report)
     rss = re.search(r"maxrss=(\d+)\s*(?:KiB|kB)", report)
@@ -115,7 +142,8 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
                 speed_ratio=round(seconds / elapsed, 3),
                 conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
                 ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, av_decode="PASS",
-                decoded_video_pts="PASS", muxed_tracks="PASS")
+                decoded_video_pts="PASS", output_video_geometry="PASS",
+                muxed_tracks="PASS", decoded_audio_tones="PASS")
 
 
 def main():
