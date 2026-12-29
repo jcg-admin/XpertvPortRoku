@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 MANIFESTS = ("xupertv-app/src/manifest", "xupertv-lib/src/manifest")
 VERSION_KEYS = (b"major_version", b"minor_version", b"build_version")
@@ -137,6 +138,49 @@ def check_promotion(revision, canary_path, baseline=None):
     }
 
 
+def review(baseline, candidate, evidence):
+    """Vincula el ensayo local a la verificación pública de test, no al Gate."""
+    matched = check_promotion(candidate, evidence, baseline)
+    workflow = ".github/workflows/verify.yml"
+    workflow_sha256 = sha256(git("cat-file", "blob", f"{candidate}:{workflow}")).hexdigest()
+    tools = Path(__file__).resolve().parents[2] / ".agents/tools"
+    sys.path.insert(0, str(tools))
+    try:
+        from github_rest import REPO, TEST_REF, github_api
+    finally:
+        sys.path.pop(0)
+
+    def require_test_tip():
+        ref = github_api(TEST_REF)
+        target = ref.get("object")
+        require(ref.get("ref") == "refs/heads/test"
+                and isinstance(target, dict) and target.get("type") == "commit"
+                and target.get("sha") == candidate,
+                "Published test does not identify the exact candidate")
+
+    require_test_tip()
+    endpoint = ("/actions/workflows/verify.yml/runs?branch=test&event=push"
+                f"&head_sha={candidate}&per_page=1")
+    runs = github_api(endpoint).get("workflow_runs")
+    require(isinstance(runs, list) and len(runs) == 1 and isinstance(runs[0], dict),
+            "Expected the latest exact hosted test push")
+    run = runs[0]
+    repositories = (run.get("repository"), run.get("head_repository"))
+    require(all(isinstance(repo, dict) and repo.get("full_name") == REPO for repo in repositories)
+            and all(type(run.get(key)) is int and run[key] > 0 for key in ("id", "run_attempt"))
+            and run.get("head_branch") == "test" and run.get("head_sha") == candidate
+            and run.get("event") == "push" and run.get("path") == workflow
+            and run.get("status") == "completed" and run.get("conclusion") == "success",
+            "Latest exact hosted test push is not successful")
+    require_test_tip()
+    clean_revision(candidate)
+    return dict(matched, schema="xpr_release_hosted_review_v1", hosted_verification={
+        "repository": REPO, "ref": "refs/heads/test", "event": "push",
+        "candidate": candidate, "workflow": workflow, "workflow_sha256": workflow_sha256,
+        "run_id": run["id"], "run_attempt": run["run_attempt"], "conclusion": "success",
+    })
+
+
 def exact_commit(revision):
     if not OID.fullmatch(revision) or revision == "0" * 40:
         return False
@@ -262,6 +306,10 @@ def main():
     promotion.add_argument("revision")
     promotion.add_argument("canary_plan", type=Path)
     promotion.add_argument("baseline", nargs="?")
+    review_command = commands.add_parser("review")
+    review_command.add_argument("baseline")
+    review_command.add_argument("candidate")
+    review_command.add_argument("rehearsal", type=Path)
     drafting = commands.add_parser("draft-changelog")
     drafting.add_argument("baseline")
     drafting.add_argument("candidate")
@@ -276,6 +324,8 @@ def main():
             result = prepare(args.version)
         elif args.command == "check-promotion":
             result = check_promotion(args.revision, args.canary_plan, args.baseline)
+        elif args.command == "review":
+            result = review(args.baseline, args.candidate, args.rehearsal)
         elif args.command == "draft-changelog":
             result = draft_changelog(args.baseline, args.candidate)
         elif args.command == "rehearse":

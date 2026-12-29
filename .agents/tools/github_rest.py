@@ -9,9 +9,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 REPO = "jcg-admin/XpertvPortRoku"
 API_ROOT = "https://api.github.com/repos/" + REPO
 RUNS = re.compile(
-    r"/actions/workflows/verify\.yml/runs\?branch=develop&event=push"
+    r"/actions/workflows/verify\.yml/runs\?branch=(?:develop|test)&event=push"
     r"&head_sha=[0-9a-f]{40}&per_page=1"
 )
+TEST_REF = "/git/ref/heads/test"
 MAX_RESPONSE_BYTES = 1024 * 1024
 
 
@@ -25,7 +26,7 @@ class NoRedirect(HTTPRedirectHandler):
 def github_api(endpoint, payload=None):
     """Consulta el workflow público o abre un PR con un token explícito."""
     writing = endpoint == "/pulls" and isinstance(payload, dict)
-    reading = payload is None and RUNS.fullmatch(endpoint) is not None
+    reading = payload is None and (endpoint == TEST_REF or RUNS.fullmatch(endpoint))
     if not (writing or reading):
         raise ValueError("Unsupported GitHub repository API operation")
     token = os.environ.get("XPR_GITHUB_TOKEN", "")

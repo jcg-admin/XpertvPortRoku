@@ -3,13 +3,22 @@
 from hashlib import sha256
 import json
 import os
+import sys
 from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "build/ci"))
+sys.path.insert(0, str(ROOT / ".agents/tools"))
+import github_rest
+import release_plan
+
+WORKFLOW = ".github/workflows/verify.yml"
+TEST_REF = "/git/ref/heads/test"
 MANIFESTS = ("xupertv-app/src/manifest", "xupertv-lib/src/manifest")
 
 
@@ -209,6 +218,113 @@ class ReleaseFlowTest(unittest.TestCase):
         bare_check = self.run_release("check-promotion", candidate, str(evidence))
         self.assertNotEqual(bare_check.returncode, 0)
         self.assertIn("Canary plan does not match", bare_check.stderr)
+
+    def hosted_fixture(self):
+        baseline = self.head
+        workflow = self.root / WORKFLOW
+        workflow.parent.mkdir(parents=True)
+        workflow.write_bytes(b"name: Fixture public verification\n")
+        self.git("add", WORKFLOW)
+        self.git("commit", "-qm", "Review exact candidate")
+        candidate = self.git("rev-parse", "HEAD")
+        temporary = TemporaryDirectory(prefix="hosted rehearsal ")
+        self.addCleanup(temporary.cleanup)
+        evidence = Path(temporary.name) / "review.json"
+        result = self.run_release("rehearse", baseline, candidate)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        evidence.write_bytes(result.stdout.encode("utf-8"))
+        ref = {"ref": "refs/heads/test",
+               "object": {"type": "commit", "sha": candidate}}
+        repository = {"full_name": "jcg-admin/XpertvPortRoku"}
+        run = {
+            "id": 17, "run_attempt": 2, "head_branch": "test",
+            "head_sha": candidate, "event": "push",
+            "status": "completed", "conclusion": "success", "path": WORKFLOW,
+            "repository": repository, "head_repository": repository,
+        }
+        changes = self.git("status", "--porcelain")
+        previous = Path.cwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, previous)
+        return baseline, candidate, evidence, ref, run, changes
+
+    def test_hosted_review_binds_exact_test_push_to_rehearsal(self):
+        baseline, candidate, evidence, ref, run, changes = self.hosted_fixture()
+        with patch.object(github_rest, "github_api",
+                          side_effect=[ref, {"workflow_runs": [run]}, ref]) as api:
+            verdict = release_plan.review(baseline, candidate, evidence)
+        endpoint = ("/actions/workflows/verify.yml/runs?branch=test&event=push"
+                    f"&head_sha={candidate}&per_page=1")
+        self.assertEqual([call.args for call in api.call_args_list],
+                         [(TEST_REF,), (endpoint,), (TEST_REF,)])
+        self.assertEqual(verdict["rehearsal_sha256"], sha256(evidence.read_bytes()).hexdigest())
+        self.assertEqual(verdict["hosted_verification"]["run_id"], 17)
+        self.assertEqual(verdict["hosted_verification"]["run_attempt"], 2)
+        self.assertEqual(verdict["hosted_verification"]["candidate"], candidate)
+        self.assertEqual(verdict["hosted_verification"]["workflow_sha256"],
+                         sha256((self.root / WORKFLOW).read_bytes()).hexdigest())
+        self.assertEqual(verdict["stable_plan"]["publication"], "NOT_AUTHORIZED")
+        self.assertEqual(verdict["stable_plan"]["qualification"], "NOT_EVALUATED")
+        self.assertEqual(verdict["stable_plan"]["product_build"], "NOT_RUN")
+        self.assertEqual(self.git("tag", "--list"), "")
+        self.assertEqual(self.git("status", "--porcelain"), changes)
+
+    def test_hosted_review_rejects_unrelated_or_failed_latest_run(self):
+        baseline, candidate, evidence, ref, run, _ = self.hosted_fixture()
+        variants = [[], [run, run], [None]]
+        for key, invalid in (
+            ("id", True), ("run_attempt", 0), ("status", "in_progress"),
+            ("conclusion", "cancelled"), ("head_branch", "develop"),
+            ("event", "pull_request"), ("head_sha", baseline), ("path", "wrong.yml"),
+            ("repository", {"full_name": "other/XpertvPortRoku"}),
+            ("head_repository", {"full_name": "other/XpertvPortRoku"}),
+        ):
+            variants.append([run | {key: invalid}])
+        for observed in variants:
+            with self.subTest(observed=observed), patch.object(
+                    github_rest, "github_api",
+                    side_effect=[ref, {"workflow_runs": observed}, ref]) as api:
+                with self.assertRaises(ValueError):
+                    release_plan.review(baseline, candidate, evidence)
+                self.assertEqual(api.call_count, 2)
+
+    def test_hosted_review_rejects_moving_test_and_tampered_evidence(self):
+        baseline, candidate, evidence, ref, run, _ = self.hosted_fixture()
+        mismatch = ref | {"object": {"type": "commit", "sha": baseline}}
+        for responses in ([mismatch], [ref, {"workflow_runs": [run]}, mismatch]):
+            with self.subTest(responses=responses), patch.object(
+                    github_rest, "github_api", side_effect=responses) as api:
+                with self.assertRaisesRegex(ValueError, "test does not identify"):
+                    release_plan.review(baseline, candidate, evidence)
+                self.assertEqual(api.call_count, len(responses))
+        evidence.write_bytes(evidence.read_bytes().replace(
+            b"Review exact candidate", b"Injected notes"))
+        with patch.object(github_rest, "github_api") as api:
+            with self.assertRaisesRegex(ValueError, "Rehearsal does not match"):
+                release_plan.review(baseline, candidate, evidence)
+            api.assert_not_called()
+
+    def test_hosted_rest_reads_only_a_fixed_repository(self):
+        candidate = "a" * 40
+        paths = (TEST_REF,
+                 "/actions/workflows/verify.yml/runs?branch=test&event=push"
+                 f"&head_sha={candidate}&per_page=1")
+        with patch.dict(os.environ, {"XPR_GITHUB_TOKEN": ""}), patch.object(
+                github_rest, "build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b"{}"
+            for endpoint in paths:
+                self.assertEqual(github_rest.github_api(endpoint), {})
+                request = opener.return_value.open.call_args.args[0]
+                self.assertEqual(request.get_method(), "GET")
+                self.assertEqual(request.full_url, github_rest.API_ROOT + endpoint)
+                self.assertIsNone(request.get_header("Authorization"))
+            opener.reset_mock()
+            for endpoint in ("/git/ref/heads/main", paths[1].replace("push", "pull_request"),
+                             paths[1].replace("per_page=1", "per_page=2")):
+                with self.assertRaises(ValueError):
+                    github_rest.github_api(endpoint)
+            opener.assert_not_called()
 
     def test_rejects_mismatch_existing_tag_and_dirty_checkout(self):
         self.assertNotEqual(self.run_release("plan", "stable", self.head, "2.0.58").returncode, 0)
