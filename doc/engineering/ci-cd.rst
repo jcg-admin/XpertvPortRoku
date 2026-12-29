@@ -85,8 +85,9 @@ Los agentes recuperan develop, crean worktrees separados y reservan
 rutas en el backlog. Después de un incremento G01, cada dueño ejecuta
 el plan y la publicación de su propia rama. Ejemplo::
 
-   git fetch --no-tags origin develop
+   git fetch --no-tags origin refs/heads/develop:refs/remotes/origin/develop
    git worktree add -b feature/video-owner ../xpr-video origin/develop
+   cd ../xpr-video
    # Implementar, verificar y crear los commits G01 en ese worktree.
    revision=$(git rev-parse HEAD)
    sh build/ci/branch_flow.sh plan feature/video-owner "$revision"
@@ -110,7 +111,10 @@ Promoción a test
 El último run del workflow ``verify.yml`` de tipo push debe estar
 completado y exitoso para el SHA exacto publicado en develop.
 Una aprobación de PR o un resultado anterior no es suficiente.
-La API de GitHub se consulta de nuevo en el hook. En una copia limpia
+La API de GitHub se consulta de nuevo en el hook; develop se coteja
+otra vez antes de escribir test. Las dos refs no forman una transacción
+atómica: si develop avanza después, test conserva el SHA ya verificado.
+En una copia limpia
 del candidato, con los objetos remotos correspondientes disponibles::
 
    revision=$(git rev-parse HEAD)

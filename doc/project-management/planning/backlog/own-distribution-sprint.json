@@ -287,7 +287,7 @@
         {
           "id": "PORTABLE-PUBLIC-CI-PRIVATE-LAB",
           "state": "in_progress",
-          "done": "Versionar guardas POSIX y GitHub de sólo lectura, separar custodia privada del laboratorio y ejecutar hosted CI y Git Bash nativo antes de automatizar más recetas. RED en Git Bash nativo sobre ad4905ad antes de las guardas; corrección validada con doble Windows y ejecución Linux, pendiente revalidación nativa posterior. PRE: Build Engineering prepara ramas develop/test y trabajo con G02, PR y promoción por SHA; Quality reproduce casos negativos, ShellCheck y CI pública. Project Manager y BA conservan este criterio y decisión. POST: recetas versionadas; activación, CI alojada y Git Bash del nuevo corte pendientes. Canary/release: sólo plan y versión, sin paquete, OTA ni promoción main. Ver doc/engineering/ci-cd.rst."
+          "done": "Versionar guardas POSIX y GitHub de sólo lectura, separar custodia privada del laboratorio y ejecutar hosted CI y Git Bash nativo antes de automatizar más recetas. RED en Git Bash nativo sobre ad4905ad antes de las guardas; corrección validada con doble Windows y ejecución Linux, pendiente revalidación nativa posterior. PRE: Build Engineering prepara ramas develop/test y trabajo con G02, PR y promoción por SHA; Quality reproduce casos negativos, ShellCheck y CI pública. Project Manager y BA conservan este criterio y decisión. POST: recetas versionadas y preflight Linux; compila app/lib por separado y replay sintético con Node/npm y locks exactos. Activación, CI alojada y Git Bash del nuevo corte pendientes. Canary/release: sólo plan y versión, sin paquete, OTA ni promoción main. Ver doc/engineering/ci-cd.rst."
         }
       ]
     },

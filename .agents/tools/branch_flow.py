@@ -144,6 +144,11 @@ def verify_flow_push(root, source, head, destination, upstream):
     verify_flow_range(git, options, base, source_oid)
     clean_head(git, source_oid)
     require(remote_tip(git, target) == previous, "Destination changed during verification")
+    require(remote_tip(git, INTEGRATION) == BOOTSTRAP_BASE,
+            "Integration anchor changed during verification")
+    if target == TEST:
+        require(remote_tip(git, DEVELOP) == source_oid,
+                "Develop changed during verification")
 
 
 def main():

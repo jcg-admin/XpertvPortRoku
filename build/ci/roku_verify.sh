@@ -12,7 +12,8 @@ cd "$root"
 unset NODE_OPTIONS NODE_PATH GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE \
     GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_NAMESPACE
 export GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0
-[ -z "$(git status --porcelain=v1 --untracked-files=all)" ] ||
+checkout_status=$(git status --porcelain=v1 --untracked-files=all)
+[ -z "$checkout_status" ] ||
     { printf '%s\n' 'Expected a clean checkout' >&2; exit 2; }
 revision=$(git rev-parse --verify HEAD)
 node=${XPR_NODE_EXE:-$(command -v node)}
