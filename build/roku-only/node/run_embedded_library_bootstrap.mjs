@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 
 const [interpreter, phase = "green", ...gitTarget] = process.argv.slice(2);
-assert.ok(interpreter && ["green", "handoff-red"].includes(phase), "Pass the pinned brs interpreter");
+assert.ok(interpreter && ["green", "handoff-red", "timing-red"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
 const revision = gitTarget[1];
@@ -42,6 +42,10 @@ try {
     script += "\nsub OnLibraryActivationStatus(event as Object)\nend sub"
       + "\nsub OnLibraryActivationTimeout(event as Object)\nend sub\n";
   }
+  // Simula una notificación entregada al asignar la URI, antes de continuar Init.
+  const uriAssignment = /^([ \t]*m\.libraryLoader\.uri = "pkg:\/lib\/xupertv-lib\.zip")$/m;
+  assert.match(script, uriAssignment);
+  script = script.replace(uriAssignment, '$1\n    FixtureAfterLibraryUri()');
   const program = join(work, "bootstrap.brs");
   const fixture = readFileSync(new URL("tests/roku/EmbeddedLibraryBootstrapFixture.brs", root), "utf8");
   writeFileSync(program, [script, fixture].join("\n"));
@@ -49,41 +53,46 @@ try {
     encoding: "utf8", timeout: 10000,
   });
   assert.ifError(result.error);
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stderr, "");
-  const lines = result.stdout.trim().split(/\r?\n/);
-  const marks = lines.filter(line => !line.startsWith("[XPR_BOOTSTRAP] "));
-  const cases = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout",
-    "failure", "observer", "timer", "no-loader", "foreign-loader", "foreign-timer", "async-ack",
-    "foreign-root", "ack-observer", "request-rejected", "activation-timer"];
-  const normal = ["activation", "retired", "detach", "message", "code"];
-  const expected = cases.flatMap(name => {
-    if (["observer", "timer", "no-loader"].includes(name)) {
-      return [name, ...["detach", "message", "code"].map(s => name + "-" + s)];
-    }
-    const waits = ["async-ack", "foreign-root", "wrong-type", "missing-ack"].includes(name);
-    const owns = ["foreign-loader", "foreign-timer", "async-ack", "foreign-root"].includes(name);
-    return [name + "-local", ...(waits ? [name + "-waiting"] : []),
-      ...(owns ? [name + "-owner"] : []), name, ...normal.map(s => name + "-" + s)];
-  });
-  assert.deepEqual(marks.map(line => line.replace(/^(PASS|FAIL) /, "")), expected);
-  if (phase === "handoff-red") {
-    for (const name of ["ready", "async-ack-waiting", "foreign-root-owner", "wrong-type-waiting", "ack-observer-code"]) {
-      assert.ok(marks.includes("FAIL " + name), name);
-    }
+  if (phase === "timing-red") {
+    assert.match(result.stderr, /invalid|non-iterable/i);
+    console.log(result.stderr.trim());
   } else {
-    assert.deepEqual(marks, expected.map(label => "PASS " + label));
-    const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
-    const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
-      "000", "000", "000", "000", "008", "008", "008"];
-    assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
-    diagnostics.forEach((line, index) => {
-      assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]
-        + " load=(none|loading|ready|failed|unknown)$"));
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr, "");
+    const lines = result.stdout.trim().split(/\r?\n/);
+    const marks = lines.filter(line => !line.startsWith("[XPR_BOOTSTRAP] "));
+    const cases = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout",
+      "failure", "observer", "timer", "no-loader", "foreign-loader", "foreign-timer", "async-ack",
+      "foreign-root", "ack-observer", "request-rejected", "activation-timer", "sync-ready"];
+    const normal = ["activation", "retired", "detach", "message", "code"];
+    const expected = cases.flatMap(name => {
+      if (["observer", "timer", "no-loader"].includes(name)) {
+        return [name, ...["detach", "message", "code"].map(s => name + "-" + s)];
+      }
+      const waits = ["async-ack", "foreign-root", "sync-ready", "wrong-type", "missing-ack"].includes(name);
+      const owns = ["foreign-loader", "foreign-timer", "async-ack", "foreign-root", "sync-ready"].includes(name);
+      return [name + "-local", ...(waits ? [name + "-waiting"] : []),
+        ...(owns ? [name + "-owner"] : []), name, ...normal.map(s => name + "-" + s)];
     });
-    assert.equal(diagnostics[5], "[XPR_BOOTSTRAP] code=BOOT-004 load=loading");
+    assert.deepEqual(marks.map(line => line.replace(/^(PASS|FAIL) /, "")), expected);
+    if (phase === "handoff-red") {
+      for (const name of ["ready", "async-ack-waiting", "foreign-root-owner", "wrong-type-waiting", "ack-observer-code"]) {
+        assert.ok(marks.includes("FAIL " + name), name);
+      }
+    } else {
+      assert.deepEqual(marks, expected.map(label => "PASS " + label));
+      const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
+      const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
+        "000", "000", "000", "000", "008", "008", "008", "000"];
+      assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
+      diagnostics.forEach((line, index) => {
+        assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]
+          + " load=(none|loading|ready|failed|unknown)$"));
+      });
+      assert.equal(diagnostics[5], "[XPR_BOOTSTRAP] code=BOOT-004 load=loading");
+    }
+    console.log(marks.join("\n"));
   }
-  console.log(marks.join("\n"));
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

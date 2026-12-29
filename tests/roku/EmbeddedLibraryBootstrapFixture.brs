@@ -16,6 +16,7 @@ sub Main()
     TestBootstrap("ack-observer")
     TestBootstrap("request-rejected")
     TestBootstrap("activation-timer")
+    TestBootstrap("sync-ready")
 end sub
 
 sub TestBootstrap(scenario as String)
@@ -49,7 +50,11 @@ sub TestBootstrap(scenario as String)
         VerifyBootstrapCode(scenario)
         return
     end if
-    VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
+    if scenario = "sync-ready"
+        VerifyBootstrap(m.top.libraryStatus = "activating" and m.libraryPending and m.deadline.control = "stop" and m.activation.control = "start", scenario + "-local")
+    else
+        VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
+    end if
     if scenario = "foreign-loader"
         m.loader.loadStatus = "ready"
         OnLibraryLoadStatus(MakeFixtureEvent({role:"old-loader"}))
@@ -67,7 +72,7 @@ sub TestBootstrap(scenario as String)
     end if
     m.loader.loadStatus = "ready"
     OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
-    if scenario = "async-ack" or scenario = "foreign-root"
+    if scenario = "async-ack" or scenario = "foreign-root" or scenario = "sync-ready"
         VerifyBootstrap(m.top.libraryStatus = "activating" and m.activation.control = "start" and m.sentinel.observed, scenario + "-waiting")
         foreign = { role: "retired-root", libraryActivationStatus: "ready" }
         OnLibraryActivationStatus(MakeFixtureEvent(foreign))
@@ -110,7 +115,7 @@ sub TestBootstrap(scenario as String)
 end sub
 
 function BootstrapShouldSucceed(scenario as String) as Boolean
-    return scenario = "ready" or scenario = "foreign-loader" or scenario = "foreign-timer" or scenario = "async-ack" or scenario = "foreign-root"
+    return scenario = "ready" or scenario = "foreign-loader" or scenario = "foreign-timer" or scenario = "async-ack" or scenario = "foreign-root" or scenario = "sync-ready"
 end function
 
 function FixtureSameNode(other as Dynamic) as Boolean
@@ -212,7 +217,7 @@ function FixtureRequest(field as String, requested as Boolean) as Boolean
     m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus = "activating" and m.observed and m.scene.activation.control = "start"
     if field <> "libraryStartRequested" or not requested or m.scene.mode = "request-rejected" then return false
     m.libraryStartRequested = true
-    if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" then return true
+    if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "sync-ready" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" then return true
     m.libraryActivationStatus = "ready"
     if m.scene.mode = "refused" then m.libraryActivationStatus = "failed"
     OnLibraryActivationStatus(MakeFixtureEvent(m.scene.sentinel))
@@ -233,4 +238,11 @@ sub VerifyBootstrap(condition as Boolean, label as String)
     else
         print "FAIL " + label
     end if
+end sub
+
+
+sub FixtureAfterLibraryUri()
+    if m.mode <> "sync-ready" then return
+    m.loader.loadStatus = "ready"
+    OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
 end sub

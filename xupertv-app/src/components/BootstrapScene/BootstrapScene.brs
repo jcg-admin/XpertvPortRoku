@@ -20,8 +20,9 @@ sub Init()
         return
     end if
 
+    m.libraryDeadline.control = "start"
+    if not m.libraryPending then return
     m.libraryLoader.uri = "pkg:/lib/xupertv-lib.zip"
-    if m.libraryPending then m.libraryDeadline.control = "start"
 end sub
 
 sub OnLibraryLoadStatus(event as Object)
