@@ -51,7 +51,7 @@ function BuildPlayerMenuRows() as Object
         rows.Push({ id: "screen",    label: "Formato de pantalla", val: screenVal, hasSub: true })
         rows.Push({ id: "exit",      label: "Salir del video",     val: "Volver",  hasSub: false })
         episode = m.top.episodeNavigation
-        if Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
+        if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
             if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,direction:"previous"}})
             if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,direction:"next"}})
         end if
