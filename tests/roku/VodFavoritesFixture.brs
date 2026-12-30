@@ -868,7 +868,30 @@ sub ExerciseOverviewFavoriteOptions()
     dlg=m.vodFavoriteDialog
     if dlg<>invalid then SelectFavoriteAction(dlg,1)
     check_value("Removing favorite recomposes remaining genuine Live row",true,dlg<>invalid and FavoriteVodRows("movie").Count()=0 and IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent-live")
+    m.top.scene.dialog=invalid
     if IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 then HandleRemoteKey("options")
     check_value("Explicit Live context option toggles actual favorite without tuning",true,m.favs.a<>invalid and m.tunes=0 and IsHomeShelf("overview"))
     check_value("No contextual option starts playback or requests remote catalog",true,m.tunes=0 and m.remotePages=0)
+    if not CheckOverviewFavoriteOptionsExtended() then return
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    m.homeOverview=invalid
+    LoadCategoriesForSection()
+    m.top.scene.dialog=invalid
+    HandleRemoteKey("options")
+    dlg=m.vodFavoriteDialog
+    if dlg<>invalid then OnVodFavoriteChoice({node:dlg,GetRoSGNode:EventNode,GetField:OverviewDialogClosed})
+    check_value("Back close restores favorite overview without mutation",true,dlg<>invalid and IsHomeShelf("overview") and m.reg.data.favoritesScopedV1=original)
+    m.top.scene.dialog=invalid
+    HandleRemoteKey("options")
+    fresh=m.vodFavoriteDialog
+    if dlg<>invalid then SelectFavoriteAction(dlg,1)
+    check_value("Retired dialog cannot consume or restore a replacement",true,fresh<>invalid and m.vodFavoriteDialog<>invalid and m.vodFavoriteDialog.serial=fresh.serial and m.homeOverviewReturn<>invalid and m.reg.data.favoritesScopedV1=original)
+    m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    if fresh<>invalid then SelectFavoriteAction(fresh,1)
+    check_value("Changed scope rejects old favorite action and abandons return",true,m.vodFavoriteDialog=invalid and m.homeOverviewReturn=invalid and IsHomeShelf("overview") and m.items.Count()=0 and m.reg.data.favoritesScopedV1=original)
 end sub
+
+function OverviewDialogClosed() as String
+    return "wasClosed"
+end function

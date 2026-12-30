@@ -32,6 +32,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
     `function IncludeOverviewOptions() as Boolean\nreturn ${overviewOptions}\nend function`,
+    `function IncludeOverviewOptionsExtended() as Boolean\nreturn ${mode==="overview-options-green"}\nend function`,
     `function IncludeLegacyDescriptor() as Boolean\nreturn ${legacy}\nend function`,
     `function IncludeOverviewReturn() as Boolean\nreturn ${overviewReturn}\nend function`,
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
@@ -50,7 +51,7 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="overview-options-red"?1:overviewOptions?4:mode==="legacy-descriptor-red"?1:legacy?7:removal?20:overviewReturn?3:21);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="overview-options-red"?1:overviewOptions?7:mode==="legacy-descriptor-red"?1:legacy?7:removal?20:overviewReturn?3:21);
   if(mode==="overview-options-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,3);
   else if(mode==="legacy-descriptor-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
   else assert.doesNotMatch(result.stdout,/^FAIL /m);

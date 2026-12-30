@@ -416,4 +416,17 @@ sub CheckOverviewContinueOptions()
     if dlg<>invalid then OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
     check_value("Confirmed progress removal recomposes remaining real recent row",true,dlg<>invalid and m.reg.data.watchProgress="[]" and IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent")
     check_value("Overview option mutation cannot remove history or favorites or start playback",true,m.reg.data.historyScopedV1="history-unchanged" and m.reg.data.favoritesScopedV1="favorites-unchanged" and m.started=invalid and m.remotePages=0)
+    if not IncludeOverviewOptionsExtended() then return
+    m.reg.data.watchProgress=original
+    m.homeOverview=invalid
+    LoadCategoriesForSection()
+    dlg=OpenRemoveFixture()
+    if dlg<>invalid then OnHomeContinueOptions(RemoveEvent(dlg,"wasClosed",invalid))
+    check_value("Back closes Continue dialog and restores original focus",true,dlg<>invalid and IsHomeShelf("overview") and m.homeOverview.rowIndex=0 and m.reg.data.watchProgress=original)
+    fresh=OpenRemoveFixture()
+    if dlg<>invalid then OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Late closed dialog cannot consume or restore newer owner",true,fresh<>invalid and m.homeContinueDialog<>invalid and m.homeContinueDialog.serial=fresh.serial and m.homeOverviewReturn<>invalid and m.reg.data.watchProgress=original)
+    m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    if fresh<>invalid then OnHomeContinueOptions(RemoveEvent(fresh,"buttonSelected",1))
+    check_value("Changed scope rejects progress mutation and discards return",true,m.homeContinueDialog=invalid and m.homeOverviewReturn=invalid and IsHomeShelf("overview") and m.items.Count()=0 and m.reg.data.watchProgress=original)
 end sub
