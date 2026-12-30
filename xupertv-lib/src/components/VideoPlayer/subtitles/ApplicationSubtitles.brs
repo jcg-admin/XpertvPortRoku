@@ -59,18 +59,21 @@ sub LoadSub(url as String)
         m.subGroup.visible = true
         RenderSubAt(SubtitlePosition())
         FlashAV("Subtítulos preparados")
+        if m.menuOpen = true then RenderPlayerMenu()
         return
     end if
     task = CreateObject("roSGNode", "SubtitleTask")
     if task = invalid
         m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
+        if m.menuOpen = true then RenderPlayerMenu()
         return
     end if
     task.url = url
     if not task.ObserveField("cues", "OnSrtParsed")
         m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
+        if m.menuOpen = true then RenderPlayerMenu()
         return
     end if
     m.srtTask = task
