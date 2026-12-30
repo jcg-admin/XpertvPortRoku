@@ -36,3 +36,25 @@ Perspectiva del problema: el usuario solicita contenidos y reproducción; los se
 No se acredita un túnel genérico ni acceso a servicios reales. La vista de componentes existente se conserva en :doc:`/project-management/succession/baseline`.
 
 Fuente PlantUML candidata: ``diagrams/system-context.puml``. Render pendiente; no se declara SVG generado.
+
+Frontera actual del canal (Modelo B)
+-----------------------------------
+
+En ``bb6163d95589e973b64990cfd47fb166c1a6cde4``, el código anfitrión
+vive en ``xupertv-app/src``; ``BootstrapScene`` carga una
+``ComponentLibrary`` desde ``pkg:/lib/xupertv-lib.zip`` y activa
+``LibraryRoot``, cuyo código pertenece a ``xupertv-lib/src``.
+Anfitrión y biblioteca son una frontera de composición dentro de un
+solo canal instalable; la biblioteca no es un servicio remoto.
+
+El Portal y los orígenes de medios permanecen fuera de esa frontera.
+Bridge es complementario para rutas no nativas, no una dependencia
+del recorrido autónomo compatible. El motor experimental de
+``research/media`` se evalúa en Linux y no integra el canal ni
+sustituye la capacidad de decodificación observada en Roku.
+
+El modelo plano de desarrollo conserva una entrada MainScene para
+reproducción sintética de escenarios; no demuestra la carga local de
+ComponentLibrary en el dispositivo. El modelo histórico anterior y su
+diagrama se conservan como evidencia, no como descripción exclusiva
+del producto vigente.
