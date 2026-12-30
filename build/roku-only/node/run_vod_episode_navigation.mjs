@@ -11,7 +11,7 @@ const code=["BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","Ap
   assert.ok(match,name);
   return match[0].replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeNextDialog()").replace('CreateObject("roSGNode", "Timer")', "FakeNextTimer()");
 });
-if(phase==="near-end-green") code.push(readFileSync(join(source,"components/HomeScreen/HomeVodNearEndNotice.brs"),"utf8"));
+if(home.includes("VodNearEndWasCancelled(")) code.push(readFileSync(join(source,"components/HomeScreen/HomeVodNearEndNotice.brs"),"utf8"));
 code.push(`function CheckNearEndCancel() as Boolean\nreturn ${phase.startsWith("near-end-")}\nend function`,
   `function CheckNearEndHome() as Boolean\nreturn ${phase==="near-end-green"}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));

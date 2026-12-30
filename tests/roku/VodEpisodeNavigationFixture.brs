@@ -126,6 +126,7 @@ end sub
 sub PrepareAutoFixture()
     m.vodNearEndCancelled=invalid
     m.vodNearEndPanel=invalid
+    m.vodNearEndScene=invalid
     m.fixtureScope = "account-a" : m.vodPlaybackScope = m.fixtureScope
     m.NAV = [{id:"series"}] : m.navIdx = 0
     m.switchingLive = false
@@ -468,6 +469,10 @@ sub PrepareNearEndHome()
     m.player.displayMode="fullscreen"
     m.player.menuOpen=false
     m.player.nearEndPacket={epoch:7,contentId:"b",seriesId:"season",targetId:"c",targetSeriesId:"season",direction:"next",pending:false,remainingSeconds:9,generation:4,attempt:5}
+    m.top.scene.serial=88
+    m.top.scene.IsSameNode=NodeMatches
+    m.top.scene.ObserveField=ObserveFakeDialog
+    m.top.scene.UnobserveField=UnobserveFakeDialog
     m.vodNearEndObserver=true
     m.vodNearEndPanel={visible:false}
     m.vodNearEndTitle={text:""}
@@ -525,6 +530,6 @@ sub CheckHomeNoticeActions()
     PrepareNearEndHome()
     NotifyNearEnd(m.player)
     m.top.scene.dialog={}
-    NotifyNearEnd(m.player)
+    OnHomeNearEndDialogChanged({owner:m.top.scene,GetRoSGNode:EventOwner})
     check_value("Scene modal retires notice",false,m.vodNearEndPanel.visible)
 end sub

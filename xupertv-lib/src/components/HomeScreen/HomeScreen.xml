@@ -37,6 +37,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveRemoteNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchCatalog.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeContinueWatching.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeVodNearEndNotice.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodMetadataCache.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HistoryDescriptor.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodFavorites.brs" />
@@ -118,6 +119,21 @@
     </Group>
 
     <VideoPlayer id="player" visible="false" />
+    <Group id="vodNearEndPanel" translation="[1260,150]" visible="false">
+      <Rectangle width="560" height="176" color="0x081321ED" />
+      <Rectangle width="560" height="3" color="0x39BBFFFF" />
+      <Label id="vodNearEndTitle" translation="[20,10]" width="520" height="38" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="27" />
+      </Label>
+      <Label id="vodNearEndCountdown" translation="[20,48]" width="520" height="32" color="0xA4DEFFFF" />
+      <Label id="vodNearEndPlay" text="Reproducir ahora" translation="[20,84]" width="268" height="44" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="23" />
+      </Label>
+      <Label id="vodNearEndCancel" text="Cancelar" translation="[322,84]" width="208" height="44" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="23" />
+      </Label>
+      <Label id="vodNearEndHint" translation="[20,132]" width="520" height="32" color="0xA4DEFFFF" />
+    </Group>
 
     <Group id="rail">
       <Rectangle id="railBg" width="300" height="1080" color="0x081321FF" />
