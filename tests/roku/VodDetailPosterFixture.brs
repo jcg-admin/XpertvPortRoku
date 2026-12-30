@@ -80,5 +80,125 @@ sub Main()
     tile = NewPoster("grid")
     SetupPoster(tile, {posterUrl:catalog}, 160, 240, "scaleToFill")
     check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
+    if IncludeArtworkReuse() then CheckDetailArtworkReuse()
     print "FAILURES="; m.failures
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return m.artworkScope
+end function
+function ThemeFont(size as Integer,bold as Boolean) as String
+    return ""
+end function
+function THEME_BG() as String
+    return "0x081321FF"
+end function
+function THEME_TEXT() as String
+    return "0xFFFFFFFF"
+end function
+function THEME_MUTED() as String
+    return "0xA4DEFFFF"
+end function
+sub RenderVodPlayableDetail(g as Object)
+    if m.vodRetainedDetail = invalid then RenderVodDetailArtwork(g,ResolveVodDetailLayout(m.vodDetailItem,m.vodDetailData,false))
+end sub
+sub RenderVodSeriesDetail(g as Object)
+    RenderVodDetailArtwork(g,ResolveVodDetailLayout(m.vodDetailSeries,m.vodDetailData,true))
+end sub
+sub RenderVodMiniBackdrop(g as Object,rect as Object)
+end sub
+sub RenderVodErrorPanel(g as Object)
+end sub
+function ArtworkGroupChild(kind as String) as Object
+    m.serial++
+    if kind = "Poster"
+        node = NewPoster("child-" + m.serial.ToStr())
+    else
+        node = {}
+    end if
+    m.children.Push(node)
+    return node
+end function
+function ArtworkGroupChildren(count as Integer,start as Integer) as Object
+    return m.children
+end function
+sub ArtworkGroupRemove(nodes as Object)
+    m.children = []
+end sub
+function ArtworkGroupAppend(node as Object) as Boolean
+    if m.rejectAppend = true then return false
+    m.children.Push(node)
+    m.appends++
+    return true
+end function
+function NewArtworkGroup() as Object
+    return {children:[],serial:0,appends:0,visible:true,CreateChild:ArtworkGroupChild,GetChildren:ArtworkGroupChildren,RemoveChildren:ArtworkGroupRemove,AppendChild:ArtworkGroupAppend}
+end function
+sub CheckDetailArtworkReuse()
+    m.artworkScope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.vodDetailOverlay = NewArtworkGroup()
+    m.vodDetailMode = "movie"
+    m.vodDetailItem = {contentId:"movie",posterUrl:"https://fixture.invalid/art.jpg"}
+    m.vodDetailData = invalid
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
+    RenderVodDetail()
+    first = m.vodDetailPoster
+    RenderVodDetail()
+    check_value("Repainting current detail retains the original loading poster owner", true, m.vodDetailPoster.IsSameNode(first) and first.observed = "OnPosterLoadStatus" and first.spinner.visible)
+    OnPosterLoadStatus(PosterStatus(first,"ready"))
+    RenderVodDetail()
+    check_value("Ready poster retains its node and stopped spinner after repaint", true, m.vodDetailPoster.IsSameNode(first) and not first.spinner.visible and first.uri = "https://fixture.invalid/art.jpg")
+    m.vodDetailItem.contentId = "other"
+    RenderVodDetail()
+    second = m.vodDetailPoster
+    check_value("Same artwork URI in a different title cannot reuse old owner", true, not second.IsSameNode(first) and first.observed = invalid)
+    m.artworkScope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    RenderVodDetail()
+    third = m.vodDetailPoster
+    check_value("Provider scope change retires prior pending poster", true, not third.IsSameNode(second) and second.observed = invalid and second.uri = "" and not second.spinner.visible)
+    m.workingImageHosts = [] : m.workingImageHostSet = {}
+    OnPosterLoadStatus(PosterStatus(second,"ready"))
+    check_value("Stale previous scope callback cannot mark a host ready", 0, m.workingImageHosts.Count())
+    m.vodDetailItem.contentVersion = "revision"
+    RenderVodDetail()
+    fourth = m.vodDetailPoster
+    check_value("Content version change owns a fresh poster even for same URI", true, not fourth.IsSameNode(third) and third.observed = invalid)
+    m.vodDetailItem.backdropUrl = "https://fixture.invalid/art.jpg"
+    RenderVodDetail()
+    fifth = m.vodDetailPoster
+    check_value("New panoramic geometry creates correctly scaled native owner", true, not fifth.IsSameNode(fourth) and fifth.loadWidth = 400 and fifth.loadHeight = 225 and fifth.loadDisplayMode = "scaleToFit")
+    m.vodDetailOverlay.rejectAppend = true
+    RenderVodDetail()
+    sixth = m.vodDetailPoster
+    check_value("Failed native reattachment safely creates a fresh owned poster", true, not sixth.IsSameNode(fifth) and fifth.observed = invalid and fifth.uri = "")
+    m.vodDetailOverlay.rejectAppend = false
+    m.vodDetailItem = {contentId:"signed",posterUrl:"https://fixture.invalid/art.jpg?signature=fixture"}
+    RenderVodDetail()
+    signed = m.vodDetailPoster
+    RenderVodDetail()
+    check_value("Signed art follows ordinary loading and has no reuse key", true, not m.vodDetailPoster.IsSameNode(signed) and m.vodDetailPosterKey = invalid and signed.observed = invalid)
+    m.vodDetailMode = "episode"
+    m.vodDetailItem = {contentId:"same-child",posterUrl:"https://fixture.invalid/art.jpg"}
+    m.vodDetailSeasons = [{seasonId:"season-a"},{seasonId:"season-b"}]
+    m.vodDetailSeasonIdx = 0
+    RenderVodDetail()
+    episode = m.vodDetailPoster
+    m.vodDetailSeasonIdx = 1
+    RenderVodDetail()
+    otherEpisode = m.vodDetailPoster
+    check_value("Same child and URL in another season cannot reuse ownership", true, not otherEpisode.IsSameNode(episode) and episode.observed = invalid)
+    OnPosterLoadStatus(PosterStatus(otherEpisode,"failed"))
+    OnPosterLoadStatus(PosterStatus(otherEpisode,"failed"))
+    RenderVodDetail()
+    check_value("Exhausted safe artwork remains a terminal placeholder on repaint", true, m.vodDetailPoster.IsSameNode(otherEpisode) and otherEpisode.uri = "" and otherEpisode.label.visible and not otherEpisode.spinner.visible and otherEpisode.observed = invalid)
+    RetireVodDetailPoster()
+    RenderVodDetail()
+    check_value("Explicit new detail lifecycle can request fresh artwork", true, not m.vodDetailPoster.IsSameNode(otherEpisode) and m.vodDetailPoster.spinner.visible)
+    m.vodDetailItem = {contentId:"case",posterUrl:"https://fixture.invalid/Art.jpg",showPosterUrl:"https://fixture.invalid/art.jpg"}
+    RenderVodDetail()
+    check_value("Case-distinct URI paths survive fallback deduplication", true, m.vodDetailPoster.fallbackUrls.Count() = 2 and m.vodDetailPoster.fallbackUrls[0] <> m.vodDetailPoster.fallbackUrls[1])
+    m.vodRetainedDetail = {phase:"paused",previewRect:[104,92,400,225]}
+    retired = m.vodDetailPoster
+    RenderVodDetail()
+    check_value("Mini playback retires the prior artwork owner and reuse key", true, m.vodDetailPoster = invalid and m.vodDetailPosterKey = invalid and retired.uri = "" and retired.observed = invalid and not retired.spinner.visible)
 end sub

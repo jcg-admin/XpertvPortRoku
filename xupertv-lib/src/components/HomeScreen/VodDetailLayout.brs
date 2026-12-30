@@ -43,7 +43,14 @@ sub RenderVodDetailArtwork(g as Object, layout as Object)
     surface.width = layout.width
     surface.height = layout.height
     surface.color = "0x081321FF"
+    if m.vodDetailPoster <> invalid
+        retained = ReattachVodDetailPoster(g,layout)
+        if retained <> invalid then return
+        RetireVodDetailPoster()
+    end if
     poster = g.CreateChild("Poster")
+    if poster = invalid then return
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, layout.item, layout.detail, layout.width, layout.height)
+    if m.vodDetailPoster <> invalid and poster.uri <> "" then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
 end sub
