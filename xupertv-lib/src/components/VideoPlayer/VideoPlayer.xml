@@ -30,6 +30,8 @@
     <field id="lastErrorDetail" type="string" />
     <field id="vodPlaybackState" type="string" />
     <field id="menuOpen"         type="boolean" value="false" />
+    <field id="episodeNavigation" type="assocarray" />
+    <field id="episodeAction" type="assocarray" alwaysNotify="true" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
     <function name="CommitVodReturnProgress" />
