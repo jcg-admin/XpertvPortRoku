@@ -1,0 +1,14 @@
+.. _xpr-dec-0002:
+
+======================================
+Condición de activación del publicador
+======================================
+
+:Versión: 1.0.0
+:Estado: registro operativo; sin promoción institucional.
+:Identificador: XPR-DEC-0002
+
+Dirección informó que ejecutó la configuración de ruleset, pin y ambiente workflow-publication restringido a la rama exacta, con bypass de administradores deshabilitado. Se conserva el controlador y su ancla; la activación de stage queda condicionada a una revisión independiente de la carrera en el controlador congelado. No se concede autorización de publicación, construcción ni instalación.
+
+**Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
+:doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.

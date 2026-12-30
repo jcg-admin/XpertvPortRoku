@@ -12,3 +12,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
    :maxdepth: 1
 
    /project-management/registers/actions/xpr-act-0001-recover-desktop-delta
+   /project-management/registers/actions/xpr-act-0002-review-publisher-race

@@ -1,0 +1,14 @@
+.. _xpr-rsk-0002:
+
+==========================================
+Referencia concurrente durante publicación
+==========================================
+
+:Versión: 1.0.0
+:Estado: registro operativo; sin promoción institucional.
+:Identificador: XPR-RSK-0002
+
+Riesgo P0 abierto: entre comprobar un destino inexistente y publicar, otro actor podría crear la referencia; el publicador congelado debe caracterizarse antes de habilitar stage. Resultado local del adaptador c5c52cfb no acredita el controlador vigente ni permisos alojados. Mitigación: acción :ref:`xpr-act-0002`, no emitir credencial y no modificar referencia. Dueño: Security/DevOps; revisión Quality.
+
+**Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
+:doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
