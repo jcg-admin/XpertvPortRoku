@@ -826,7 +826,8 @@ sub TryStartVod()
         FailVodPortalSelection()
         return
     end if
-    ' Ordenar ascendente por score (menor = mas compatible y mejor pista)
+    ' La capacidad nativa precede a la preferencia de calidad y al score.
+    qualityPreference = VodQualityPreference()
     n = playable.Count()
     for i = 0 to n - 2
         for j = i + 1 to n - 1
@@ -834,7 +835,11 @@ sub TryStartVod()
             rightSupport = Hardware_VariantSupported(m.hardwareInfo, SafeStr(playable[j].codec), playable[j].height)
             nativePriority = (rightSupport = true and leftSupport <> true)
             unknownPriority = (rightSupport = invalid and leftSupport = false)
-            if nativePriority or unknownPriority or (leftSupport = rightSupport and playable[j].score < playable[i].score)
+            leftRank = VodQualityPreferenceRank(qualityPreference, playable[i].height)
+            rightRank = VodQualityPreferenceRank(qualityPreference, playable[j].height)
+            preferredQuality = rightRank < leftRank
+            preferredScore = rightRank = leftRank and playable[j].score < playable[i].score
+            if nativePriority or unknownPriority or (leftSupport = rightSupport and (preferredQuality or preferredScore))
                 tmp = playable[i]
                 playable[i] = playable[j]
                 playable[j] = tmp

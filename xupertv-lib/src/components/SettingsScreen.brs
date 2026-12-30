@@ -7,9 +7,9 @@ sub init()
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5"), m.top.FindNode("opt6"), m.top.FindNode("opt7"), m.top.FindNode("opt8"), m.top.FindNode("opt9"), m.top.FindNode("opt10")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5"), m.top.FindNode("optBg6"), m.top.FindNode("optBg7"), m.top.FindNode("optBg8"), m.top.FindNode("optBg9"), m.top.FindNode("optBg10")]
-    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5"), m.top.FindNode("optFrame6"), m.top.FindNode("optFrame7"), m.top.FindNode("optFrame8"), m.top.FindNode("optFrame9"), m.top.FindNode("optFrame10")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5"), m.top.FindNode("opt6"), m.top.FindNode("opt7"), m.top.FindNode("opt8"), m.top.FindNode("opt9"), m.top.FindNode("opt10"), m.top.FindNode("opt11")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5"), m.top.FindNode("optBg6"), m.top.FindNode("optBg7"), m.top.FindNode("optBg8"), m.top.FindNode("optBg9"), m.top.FindNode("optBg10"), m.top.FindNode("optBg11")]
+    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5"), m.top.FindNode("optFrame6"), m.top.FindNode("optFrame7"), m.top.FindNode("optFrame8"), m.top.FindNode("optFrame9"), m.top.FindNode("optFrame10"), m.top.FindNode("optFrame11")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
@@ -61,6 +61,7 @@ sub OnSettingsShown(event as Object)
     if m.labels.Count() > 6 then m.labels[6].text = SettingsSeekIntervalLabel(SeekIntervalPreference())
     if m.labels.Count() > 9 then UpdateSubtitlePresentationLabels()
     if m.labels.Count() > 10 then m.labels[10].text = SettingsScreenModeLabel(ScreenModePreference())
+    if m.labels.Count() > 11 then m.labels[11].text = SettingsVodQualityLabel(VodQualityPreference())
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
@@ -104,7 +105,7 @@ sub HighlightSettings()
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and (i = 4 or i = 6)) or (m.categoryIdx = 1 and (i = 5 or (i >= 7 and i <= 9))) or (m.categoryIdx = 2 and i = 10)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and (i = 4 or i = 6 or i = 11)) or (m.categoryIdx = 1 and (i = 5 or (i >= 7 and i <= 9))) or (m.categoryIdx = 2 and i = 10)
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
@@ -171,7 +172,9 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 10
+    if m.idx = 11
+        ActivateVodQualitySetting()
+    else if m.idx = 10
         ActivateScreenModeSetting()
     else if m.idx >= 7 and m.idx <= 9
         ActivateSubtitlePresentationSetting()
@@ -567,4 +570,28 @@ sub ActivateScreenModeSetting()
         m.status.text = "No se pudo confirmar el formato de pantalla."
     end if
     m.labels[10].text = SettingsScreenModeLabel(ScreenModePreference())
+end sub
+
+function SettingsVodQualityLabel(mode as String) as String
+    title = "Automática"
+    if mode <> "automatic" then title = mode + "p"
+    return "Calidad inicial VOD: " + title
+end function
+
+sub ActivateVodQualitySetting()
+    if m.top.visible = false or m.categoryIdx <> 0 then return
+    modes = VodQualityModes()
+    current = VodQualityPreference()
+    nextMode = "automatic"
+    for index = 0 to modes.Count() - 1
+        if modes[index] = current then nextMode = modes[(index + 1) mod modes.Count()]
+    end for
+    if SaveVodQualityPreference(nextMode)
+        m.status.color = "0xA4DEFFFF"
+        m.status.text = "Preferencia guardada; sujeta a variantes y capacidad de Roku."
+    else
+        m.status.color = "0xFF5A6EFF"
+        m.status.text = "No se pudo confirmar la calidad preferida."
+    end if
+    m.labels[11].text = SettingsVodQualityLabel(VodQualityPreference())
 end sub

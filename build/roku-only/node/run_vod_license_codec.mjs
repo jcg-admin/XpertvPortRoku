@@ -32,6 +32,7 @@ if (player.includes("Hardware_VariantSupported(")) {
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(readFileSync(videoBridgeFactory({source}).path, "utf8"), "ReadVideoBridgeHost"));
 }
+if (player.includes("VodQualityPreference()")) parts.push(readFileSync(join(source, "source/VodQualityPreference.brs"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   const file = join(dir, "probe.brs");
