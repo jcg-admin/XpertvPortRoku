@@ -2153,8 +2153,10 @@ sub OnPosition(event as Object)
             ' Los campos del próximo título pueden adelantarse al cambio de Video.
             rendererOwnsTitle = m.rendererVodTitle = invalid or (title = SafeStr(m.rendererVodTitle) and series = SafeStr(m.rendererVodSeries))
             if rendererOwnsTitle
-                m.vodRetryProgress = { contentId:title, seriesId:series,
+                sample = { contentId:title, seriesId:series,
                     generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
+                m.vodRetryProgress = sample
+                if m.video.state = "playing" then ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
             end if
         end if
     end if

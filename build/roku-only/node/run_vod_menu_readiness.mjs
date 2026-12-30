@@ -103,6 +103,7 @@ parts.push(`function CheckCaptionSourceOwner() as Boolean\nreturn ${captionOwner
 parts.push(`function CheckManualTrackOwnership() as Boolean\nreturn ${trackOwner}\nend function`);
 parts.push(`function CheckPendingBridgeCaptions() as Boolean\nreturn ${caption}\nend function`);
 parts.push(`function CheckVodProbeStop() as Boolean\nreturn ${probeStop}\nend function`);
+parts.push("sub ObserveVodWatchProgress(progress as Object, now as Integer)\nend sub");
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-menu-readiness-"));
 try {
   const entry = join(dir, "Probe.brs");
