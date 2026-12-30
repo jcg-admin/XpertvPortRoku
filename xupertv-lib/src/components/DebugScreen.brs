@@ -2,14 +2,21 @@ sub init()
     m.info    = m.top.FindNode("dbgInfo")
     m.items   = [m.top.FindNode("dbgOpt0"), m.top.FindNode("dbgOpt1"), m.top.FindNode("dbgOpt2")]
     m.bgs     = [m.top.FindNode("dbgBg0"),  m.top.FindNode("dbgBg1"),  m.top.FindNode("dbgBg2")]
+    m.frames  = [m.top.FindNode("dbgFrame0"), m.top.FindNode("dbgFrame1"), m.top.FindNode("dbgFrame2")]
     m.note    = m.top.FindNode("dbgNote")
+    m.confirmWipe = false
+    m.wipeConfirmArmed = false
     m.idx     = 0
     m.top.ObserveField("visible", "OnShown")
 end sub
 sub OnShown(event as Object)
-    if event.GetData() <> true then return
+    if event.GetData() <> true or not m.top.visible
+        CancelDebugReset()
+        Highlight()
+        return
+    end if
     m.idx = 0
-    m.note.text = ""
+    CancelDebugReset()
     Fill()
     Highlight()
 end sub
@@ -36,23 +43,38 @@ sub Fill()
 end sub
 sub Highlight()
     for i = 0 to m.items.Count() - 1
-        sel = (i = m.idx)
+        sel = m.top.visible and (i = m.idx)
+        m.frames[i].visible = sel
         m.bgs[i].color = Tern(sel, THEME_ACCENT(), ThemeSecondarySurfaceColor())
         m.items[i].color = THEME_TEXT()
     end for
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if not press then return false
+    if not m.top.visible then return false
+    if not press
+        if key = "OK" and m.confirmWipe then m.wipeConfirmArmed = true
+        return false
+    end if
     if key = "up"
-        if m.idx > 0 then m.idx = m.idx - 1
+        if m.idx > 0
+            CancelDebugReset()
+            m.idx = m.idx - 1
+        end if
         Highlight()
         return true
     else if key = "down"
-        if m.idx < m.items.Count() - 1 then m.idx = m.idx + 1
+        if m.idx < m.items.Count() - 1
+            CancelDebugReset()
+            m.idx = m.idx + 1
+        end if
         Highlight()
         return true
     else if key = "back"
-        m.top.action = "close"
+        if m.confirmWipe
+            CancelDebugReset()
+        else
+            m.top.action = "close"
+        end if
         return true
     else if key = "OK"
         Activate()
@@ -61,13 +83,27 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     return false
 end function
 sub Activate()
+    if not m.top.visible then return
     if m.idx = 0
-        m.note.text = "Renovando cuenta..."
+        m.note.text = "Renovando sesión técnica..."
         m.top.action = "renew"
     else if m.idx = 1
-        m.note.text = "Creando una cuenta nueva..."
+        if not m.confirmWipe
+            m.confirmWipe = true
+            m.wipeConfirmArmed = false
+            m.note.text = "Se restablecerá la sesión técnica del proveedor. OK confirmar · Atrás cancelar"
+            return
+        end if
+        if not m.wipeConfirmArmed then return
+        CancelDebugReset()
         m.top.action = "wipe"
     else
         m.top.action = "close"
     end if
+end sub
+
+sub CancelDebugReset()
+    m.confirmWipe = false
+    m.wipeConfirmArmed = false
+    m.note.text = ""
 end sub
