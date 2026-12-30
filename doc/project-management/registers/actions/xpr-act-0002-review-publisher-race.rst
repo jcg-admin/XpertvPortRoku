@@ -23,3 +23,8 @@ POST: PR #25 integrado en f8ccce6612d6661e1969bae09db5e59d33e89320;
 verify-experiment (52716941219) y verify/cleanup (52717303258)
 SUCCESS, referencia remota observada y orden de padres comprobado.
 PR #28 continúa bajo su propio contrato, sin otorgar aceptación.
+
+POST: PR #28 integrado en 1fe67699, el conflicto inicial no
+alteró 65166f0d; recepción conciliada 52718211958, verificación
+experimental 52718420380 y limpiezas 52718754332/52718997880
+SUCCESS. Preserva el original; no amplía el acceso privilegiado.

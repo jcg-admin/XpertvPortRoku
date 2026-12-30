@@ -1229,3 +1229,26 @@ media.rst preservando las dos extensiones. La ejecución hospedada
 develop ni cualificación Roku. PR #28 queda como dependencia
 siguiente; su disposición se registra sólo al verificar su
 propio corte. No se reabre el publicador ni se altera su controlador.
+
+Conciliación final del PR #28 (30 de diciembre de 2026)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La etapa de recepción del head original 65166f0d rechazó el
+conflicto contra la base experimental nueva; se preservó el OID
+sin alterar la referencia mediante fuerza ni sustituir el original.
+Se creó la conciliación separada
+be025f251390bb040515f313c9dff9aec3615707, padres en orden
+65166f0d590b7b3073b189b92d7131f766d0392a y
+f8ccce6612d6661e1969bae09db5e59d33e89320. El carril distinto de
+recepción 52718211958 verificó verify/stage SUCCESS. Se conservó
+el rechazo anterior como evidencia de la compuerta.
+
+PR #28 se integró con merge
+1fe67699ac5d828365cd5da1108f0329c3a84635, padres f8ccce66 y
+be025f25 en ese orden. Git confirma que 65166f0d sigue siendo
+ancestro de 1fe67699. CI 52718420380 verify-experiment SUCCESS;
+limpiezas 52718754332 y 52718997880 verify/cleanup SUCCESS.
+Los cuatro resultados hospedados fueron comprobados mediante
+el conector. Se cierra la recuperación puntual #25/#28 sin
+extender privilegios, cambiar el controlador ni adjudicar App
+permanente. La línea experimental no se integra al producto.
