@@ -1305,7 +1305,19 @@ las huellas anteriores para validar otro ZIP.
        dueño antes de expirar, sin nuevo intento. Comprobar que un
        temporizador retirado no activa el sucesor; repetir en modo
        manual y desactivado. No adjudicar por simulación la precisión
-       temporal del equipo. Cruce de temporada sigue pendiente.
+       temporal del equipo. En temporadas adyacentes ya cargadas,
+       probar anterior en el primer episodio y siguiente en el último,
+       con padre+hijo inequívocos: una sola transición al destino
+       permitido exacto y progreso por temporada. Destino ambiguo,
+       ausente o restringido no debe iniciar otro intento. Por separado,
+       cuando se conoce la temporada adyacente aún no cargada, confirmar
+       el destino y observar una única solicitud de detalle del dueño;
+       al responder, comprobar identidad padre/hijo, orden y modo
+       vigentes antes de iniciar. Cancelar durante la espera o sustituir
+       cuenta/título: retirar la petición; ningún aviso tardío inicia
+       reproducción ni cambia progreso. Si el dato es inválido o no
+       hay hijo permitido, no inventar un destino. No atribuir el
+       PASS sintético a respuesta real de proveedor ni a Roku.
      - Preferencia/modo antes/después de reabrir, opción focal, tiempo
        observado de expiración/cancelación, posición final, número de
        transiciones y destino por alias.
@@ -1314,8 +1326,12 @@ las huellas anteriores para validar otro ZIP.
      - Recorrer temporadas horizontalmente: las flechas cambian foco,
        OK confirma una temporada y sólo entonces solicita sus filas.
        Volver a un resultado VOD validado por la misma cuenta, columna
-       y género dentro de 120 s; verificar contenido, foco y estado,
-       no inferir ahorro sin observar la petición. Variar más de cuatro
+       y género dentro de 120 s; verificar contenido, foco y estado:
+       elegir una tarjeta única, desplazar filas y regresar, comprobar
+       identidad y offset dentro de la ventana. Con ID duplicado o
+       ausente, foco inicial en la primera fila válida; nunca inferir
+       identidad por posición anterior. No inferir ahorro sin observar
+       la petición. Variar más de cuatro
        contextos o 128 filas y dejar expirar el lapso; la caché no debe
        sustituir una petición/reintento vigente ni cruzar cuentas.
      - Alias de temporada y página, foco, número de solicitudes
