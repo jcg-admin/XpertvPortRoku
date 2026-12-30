@@ -1,3 +1,5 @@
+import {liveCatalogCacheFunctions} from "./node/live_catalog_cache_fixture.mjs";
+import {dirname} from "node:path";
 /** Reproduce los callbacks productivos de categoría con eventos simulados. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -32,8 +34,9 @@ try {
   const checkStartup = emptyCache || ["startup-task-red", "empty-envelope-red", "startup-malformed-red", "green"].includes(phase);
   const checkEnvelope = emptyCache || ["startup-task-red", "empty-envelope-red", "green"].includes(phase);
   const checkStartupTask = emptyCache || ["startup-task-red", "green"].includes(phase);
-  writeFileSync(script,[...bodies, `function IncludeEmptyCacheCase() as Boolean\nreturn ${emptyCache}\nend function`, `function IncludeStartupTaskCase() as Boolean\nreturn ${checkStartupTask}\nend function`, `function IncludeEmptyEnvelopeCase() as Boolean\nreturn ${checkEnvelope}\nend function`, `function IncludeStartupMalformedCase() as Boolean\nreturn ${checkStartup}\nend function`, `function CheckUnavailableStart() as Boolean\nreturn ${checkStart}\nend function`, `function CheckMalformedRecovery() as Boolean\nreturn ${checkRecovery}\nend function`, ...["LiveCategoryOwnerFixture.brs","check_value.brs"]
-    .map(name=>readFileSync(new URL(name,tests),"utf8"))].join("\n"));
+  const fixtureBlocks=[...bodies, `function IncludeEmptyCacheCase() as Boolean\nreturn ${emptyCache}\nend function`, `function IncludeStartupTaskCase() as Boolean\nreturn ${checkStartupTask}\nend function`, `function IncludeEmptyEnvelopeCase() as Boolean\nreturn ${checkEnvelope}\nend function`, `function IncludeStartupMalformedCase() as Boolean\nreturn ${checkStartup}\nend function`, `function CheckUnavailableStart() as Boolean\nreturn ${checkStart}\nend function`, `function CheckMalformedRecovery() as Boolean\nreturn ${checkRecovery}\nend function`, ...["LiveCategoryOwnerFixture.brs","check_value.brs"]
+    .map(name=>readFileSync(new URL(name,tests),"utf8"))];
+  writeFileSync(script,[...fixtureBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),fixtureBlocks)].join("\n"));
   const outcome = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});
   assert.equal(outcome.status,0,outcome.stderr);
   assert.equal(outcome.stderr,"");

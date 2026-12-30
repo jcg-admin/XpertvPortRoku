@@ -406,7 +406,8 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         LoadItemsForCurrentCategory()
         return
     end if
-    cachedCategories = m.catCache[nav.id]
+    cachedCategories = invalid
+    if not retrying then cachedCategories = ReadLiveCatalogCacheEntry(m.catCache, nav.id, "categories", CreateObject("roDateTime").AsSeconds())
     canReuseCategories = cachedCategories <> invalid
     if canReuseCategories and nav.id = "vivo"
         ' Favoritos es local; no sustituye un catálogo remoto vacío al regresar.
@@ -484,7 +485,7 @@ sub OnCategoriesResp(event as Object)
     end if
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCacheOrder = StoreCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4)
+    m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -974,8 +975,10 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
         return
     end if
     cacheKey = nav.id + ":" + GetCatId(cat).ToStr()
-    if m.itemCache[cacheKey] <> invalid and m.itemCache[cacheKey].Count() > 0
-        m.items = m.itemCache[cacheKey]
+    cachedItems = invalid
+    if allowReuse then cachedItems = ReadLiveCatalogCacheEntry(m.itemCache, cacheKey, "items", CreateObject("roDateTime").AsSeconds())
+    if cachedItems <> invalid and cachedItems.Count() > 0
+        m.items = cachedItems
         m.gridIdx = 0
         m.rowOffset = 0
         m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
@@ -1014,6 +1017,46 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     end if
     SetGridError("channelList", "operation_unavailable")
 end sub
+function ReadLiveCatalogCacheEntry(cache as Object, key as String, kind as String, now as Integer) as Dynamic
+    if cache[key] = invalid then return invalid
+    stamp = invalid
+    if m.liveCatalogCacheStamps <> invalid then stamp = m.liveCatalogCacheStamps[kind + ":" + key]
+    scope = CurrentWatchScope()
+    valid = false
+    if stamp <> invalid
+        if IsWatchScope(scope) and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
+    end if
+    if not valid
+        cache.Delete(key)
+        if m.liveCatalogCacheStamps <> invalid then m.liveCatalogCacheStamps.Delete(kind + ":" + key)
+        return invalid
+    end if
+    return ParseJson(FormatJson(cache[key]))
+end function
+
+function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as String, rows as Object, limit as Integer, kind as String, now as Integer) as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return order
+    if rows.Count() > 512 then return order
+    projected = []
+    for each row in rows
+        item = VodCacheMetadataRow(row,false)
+        if item = invalid or item.Count() = 0 then return order
+        projected.Push(item)
+    end for
+    if Len(FormatJson(projected)) > 131072 then return order
+    if m.liveCatalogCacheStamps = invalid then m.liveCatalogCacheStamps = {}
+    order = StoreCatalogCacheEntry(cache, order, key, projected, limit)
+    prefix = kind + ":"
+    for each stampKey in m.liveCatalogCacheStamps.Keys()
+        if Left(stampKey,Len(prefix)) = prefix
+            if cache[Mid(stampKey,Len(prefix)+1)] = invalid then m.liveCatalogCacheStamps.Delete(stampKey)
+        end if
+    end for
+    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,at:now}
+    return order
+end function
+
 function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key as String, rows as Object, limit as Integer) as Object
     ' FIFO por última incorporación. Un reemplazo entra al final y nunca
     ' se elimina a sí mismo; los resultados visibles siguen en m.items.
@@ -1091,7 +1134,7 @@ sub OnItemsResp(event as Object)
     end if
     m.items     = items
     if cacheKey <> invalid and cacheKey <> ""
-        m.itemCacheOrder = StoreCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12)
+        m.itemCacheOrder = RememberLiveCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12, "items", CreateObject("roDateTime").AsSeconds())
     end if
     m.gridIdx   = 0
     m.rowOffset = 0
@@ -6253,6 +6296,7 @@ sub RetireCatalogContext()
     m.codecGridAttempted = {}
     m.catCache = {}
     m.itemCache = {}
+    m.liveCatalogCacheStamps = invalid
     m.catCacheOrder = []
     m.itemCacheOrder = []
     m.vodPageCache = invalid

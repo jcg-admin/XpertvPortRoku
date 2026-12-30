@@ -69,5 +69,9 @@ sub Main()
     m.itemCache = {}
     Deliver(17, {channelList:[{id:17}]})
     check_value("External account clear never resurrects stale cache", true, m.itemCache.Count() = 1 and m.itemCache["vivo:17"][0].id = 17)
+    Deliver(18,{channelList:[{id:18,channelCode:"channel-live",name:"Canal visible",posterUrl:"https://fixture.invalid/live.png",url:"https://fixture.invalid/private.m3u8",license:{token:"private-marker"},restricted:"1"}]})
+    retained = m.itemCache["vivo:18"]
+    check_value("Live retention excludes playback and license payloads",true,Instr(1,FormatJson(retained),"private-marker")=0 and Instr(1,FormatJson(retained),"private.m3u8")=0)
+    check_value("Live retention preserves tune identity, restrictions and public artwork", true, retained[0].channelCode="channel-live" and retained[0].restricted="1" and retained[0].posterUrl="https://fixture.invalid/live.png" and m.items[0].url<>invalid)
     print "FAILURES="; m.failures.ToStr()
 end sub

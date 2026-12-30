@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -27,7 +28,7 @@ code.push(`function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith(
  `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`,
  `function CheckVodPreservation() as Boolean\nreturn ${phase.startsWith("preservation-")}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
-try{const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
+try{code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
 assert.equal(r.stdout.match(/^PASS /gm)?.length,phase==="live-descriptor-green"?33:phase==="live-descriptor-red"?25:phase.startsWith("preservation-")?49:34);
