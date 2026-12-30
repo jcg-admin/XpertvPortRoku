@@ -24,7 +24,7 @@ const blocks = [
   ...routines("SearchCatalog", ["RunSearch", "RetireSearchTask", "OnSearchResp",
     "TakeOwnedSearchTask", "AppendSearchRows", "OnSearchErr", ...optional]),
   ...routines("HomeScreen", ["CycleVodFilter", "ApplyVodFilter", "EnsureRowVisible",
-    "MaybeLoadMoreVod", "IsVodSection", "SetGridError", "Move", "IsLiveSection"]),
+    "MaybeLoadMoreVod", "IsVodSection", "SetGridError", "Move", "IsLiveSection", "HasVodSeasonRestrictionShape"]),
 ];
 const temp = mkdtempSync(join(tmpdir(), "xpr-search-filter-"));
 try {
