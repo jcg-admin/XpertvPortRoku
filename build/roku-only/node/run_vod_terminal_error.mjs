@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -51,6 +52,7 @@ const parts = [
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-terminal-"));
 try {
   const program = join(dir, "probe.brs");
+  if (retry) parts.push(...catalogRowContextSupport(source,parts));
   writeFileSync(program, parts.join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);

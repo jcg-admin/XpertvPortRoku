@@ -4301,7 +4301,7 @@ sub EnterVodSeasonEpisodes()
 end sub
 
 function IsAvailableVodSeasonRow(row as Object) as Boolean
-    return HasVodSeasonRestrictionShape(row) and not IsLocked(row)
+    return VodCatalogRowContextAllowed(row) and not IsLocked(row)
 end function
 
 sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
@@ -4338,7 +4338,7 @@ sub ApplyVodSeasonData(season as Object, seasonId as String, data as Dynamic, ca
             if admittedScope and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 OrderVisibleVodEpisodes(episodes)
-                if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
+                if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, VodCatalogRowContextAllowed)
                     trace.result = "accepted"
                     RememberVodMetadataCache(cacheKey, ad)
                     trace.admitted = episodes.Count()

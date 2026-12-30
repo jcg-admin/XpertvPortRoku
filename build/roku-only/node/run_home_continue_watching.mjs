@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -39,6 +40,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
   parts.push(...liveCatalogCacheFunctions(source,parts));
+  parts.push(...catalogRowContextSupport(source,parts));
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");

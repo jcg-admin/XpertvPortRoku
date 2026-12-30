@@ -57,7 +57,7 @@ function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dyna
     return previousTotal
 end function
 
-function IsMergeableVodRow(row as Dynamic) as Boolean
+function VodCatalogRowContextAllowed(row as Dynamic) as Boolean
     if not HasVodSeasonRestrictionShape(row) then return false
     ' El proveedor no requiere marcadores locales. Si una fila los declara,
     ' no mostrarla ni combinarla bajo un contexto distinto o no comprobado.
@@ -72,6 +72,11 @@ function IsMergeableVodRow(row as Dynamic) as Boolean
         end for
         if CurrentWatchScope() <> scope then return false
     end if
+    return true
+end function
+
+function IsMergeableVodRow(row as Dynamic) as Boolean
+    if not VodCatalogRowContextAllowed(row) then return false
     identityType = Type(row.contentId)
     return identityType <> "roAssociativeArray" and identityType <> "roArray"
 end function
