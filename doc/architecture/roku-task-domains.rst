@@ -503,7 +503,14 @@ arranque y los consumidores externos a la composición.
   transporte/resultado de operaciones a distintos dueños; el estado
   y la persistencia de sesión no son privados del consumidor que los
   consulta. Estos cuatro colaboradores pertenecen a PortalService,
-  conservando las importaciones de cada consumidor. El auxiliar
+  conservando las importaciones de cada consumidor. En particular,
+  el estado y la identidad se ubican en ``source/PortalService/``
+  para continuar visibles al contrato global de persistencia de
+  reproducción. Moverlos al ámbito exclusivo de componentes
+  produjo siete referencias BS1140 no resueltas en
+  ``WatchPersistenceContext``; la agrupación bajo el dominio fuente
+  preserva la dirección de esa dependencia sin trasladar ni duplicar
+  el servicio de persistencia. El auxiliar
   puro ``PortalValueFormatting`` se mantiene en ``source/``:
   la coerción también participa en selección de códec.
   ``PortalRetrySchedule`` permanece con la coordinación de escena

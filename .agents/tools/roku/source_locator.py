@@ -27,8 +27,10 @@ COMPONENT_LOCATIONS = {
     "components/portal/PortalRequestTask.brs": "components/PortalService/PortalRequestTask.brs",
     "components/portal/PortalRequestTask.xml": "components/PortalService/PortalRequestTask.xml",
     **{f"source/{name}.brs": f"components/PortalService/{name}.brs"
-       for name in ("PortalApi", "PortalRouting", "PortalIdentityHelpers", "PortalSessionState",
-                    "PortalAttemptBudget", "PortalRequestCandidates", "PortalResponsePolicy")},
+       for name in ("PortalApi", "PortalRouting", "PortalAttemptBudget",
+                    "PortalRequestCandidates", "PortalResponsePolicy")},
+    **{f"source/{name}.brs": f"source/PortalService/{name}.brs"
+       for name in ("PortalSessionState", "PortalIdentityHelpers")},
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",
