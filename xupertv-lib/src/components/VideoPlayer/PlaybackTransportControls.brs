@@ -84,6 +84,51 @@ sub SeekBy(secs as Integer)
     m.vodAltProbeProgress = invalid
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
+    if m.vodSeekBubble <> invalid then StartVodSeekIntent(posn, target)
     m.video.seek = target
     ' La barra lee la posicion observada por Video, no el destino solicitado.
+end sub
+
+sub StartVodSeekIntent(origin as Dynamic, target as Dynamic)
+    ClearVodSeekIntent()
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.menuOpen = true then return
+    if m.video = invalid or m.video.content = invalid or m.video.position = invalid then return
+    if m.video.state <> "playing" and m.video.state <> "paused" and m.video.state <> "buffering" then return
+    if m.vodDuration = invalid or m.vodDuration <= 0 then return
+    if target < 0 or target > m.vodDuration then return
+    if m.vodSeekLbl = invalid then return
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return
+    timer.duration = 3.0
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnVodSeekIntentExpiry") then return
+    m.vodSeekTimer = timer
+    m.vodSeekIntent = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial,
+        origin:origin, target:target}
+    centerX = 428 + Int(1112 * target / m.vodDuration)
+    bubbleX = centerX - 110
+    if bubbleX < 428 then bubbleX = 428
+    if bubbleX > 1320 then bubbleX = 1320
+    m.vodSeekBubble.translation = [bubbleX, 738]
+    m.vodSeekLbl.text = "Destino " + FmtTime(Int(target))
+    m.vodSeekBubble.visible = true
+    timer.control = "start"
+end sub
+
+sub ClearVodSeekIntent()
+    retiring = m.vodSeekTimer
+    m.vodSeekIntent = invalid
+    m.vodSeekTimer = invalid
+    if m.vodSeekBubble <> invalid then m.vodSeekBubble.visible = false
+    if retiring <> invalid
+        retiring.UnobserveField("fire")
+        retiring.control = "stop"
+    end if
+end sub
+
+sub OnVodSeekIntentExpiry(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.vodSeekTimer = invalid then return
+    if not timer.IsSameNode(m.vodSeekTimer) then return
+    ClearVodSeekIntent()
 end sub
