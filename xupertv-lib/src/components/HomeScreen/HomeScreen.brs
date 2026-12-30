@@ -1963,24 +1963,18 @@ sub ApplyTileCodecBadge(bg as Object, lbl as Object, codecText as String)
         lbl.visible = false
         return
     end if
-    hevcSupported = (m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = true)
+    ' La etiqueta declara un códec, no una reproducción ni resolución comprobada.
+    bg.blendColor = "0x081321EB"
+    lbl.color = "0xE4E7EDFF"
     if codecText = "H.264/AVC"
-        bg.blendColor = "0x0A3628EB"
-        lbl.color = "0x34D399FF"
-        lbl.text = "H.264 ✓"
+        lbl.text = "H.264"
     else if codecText = "H.265/HEVC"
-        if hevcSupported
-            bg.blendColor = "0x0A3628EB"
-            lbl.color = "0x34D399FF"
-            lbl.text = "HEVC ✓"
-        else
+        lbl.text = "HEVC"
+        if m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = false
             bg.blendColor = "0x45121CEB"
             lbl.color = "0xFF6B7DFF"
-            lbl.text = "HEVC · 4K"
         end if
     else
-        bg.blendColor = "0x081321EB"
-        lbl.color = "0xE4E7EDFF"
         lbl.text = codecText.Replace("H.264/", "").Replace("H.265/", "")
     end if
     bg.visible = true
@@ -2587,13 +2581,10 @@ end sub
 sub RenderVodPlayableDetail(g as Object)
     item = m.vodDetailItem
     data = m.vodDetailData
-    pRing = g.CreateChild("Poster")
-    pRing.uri = "pkg:/images/ui/card_white.9.png"
-    pRing.translation = [97, 85] : pRing.width = 414 : pRing.height = 614 : pRing.blendColor = "0x39BBFFFF"
     posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFDD"
+    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
     pBg = g.CreateChild("Rectangle")
-    pBg.translation = [103, 91] : pBg.width = 402 : pBg.height = 602 : pBg.color = "0x081321FF"
+    pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, item, data, 400, 600)
@@ -2663,13 +2654,10 @@ end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
     data = m.vodDetailData
-    pRing = g.CreateChild("Poster")
-    pRing.uri = "pkg:/images/ui/card_white.9.png"
-    pRing.translation = [97, 85] : pRing.width = 274 : pRing.height = 404 : pRing.blendColor = "0x39BBFFFF"
     posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x39BBFFDD"
+    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x39BBFFFF"
     pBg = g.CreateChild("Rectangle")
-    pBg.translation = [103, 91] : pBg.width = 262 : pBg.height = 392 : pBg.color = "0x081321FF"
+    pBg.translation = [104, 92] : pBg.width = 260 : pBg.height = 390 : pBg.color = "0x081321FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, item, data, 260, 390)
