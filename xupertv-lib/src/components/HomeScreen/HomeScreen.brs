@@ -2548,6 +2548,7 @@ end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
     if m.player <> invalid and m.player.visible
+        RetireVodDetailPoster()
         m.vodSynopsisExpanded = false
         m.vodSynopsisReader = invalid
         g.visible = false
