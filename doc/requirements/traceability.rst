@@ -255,7 +255,7 @@ una alternativa soportada.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 50d07861 navegación manual; 416b25e8 auto-next tras fin nativo propio, misma temporada: Home 19/19, progreso 43/43 y terminal 17/17 separados. Configuración y aviso cancelable previo al avance, además de cruce de temporada, siguen pendientes.
+     - 50d07861 manual; 416b25e8 fin propio misma temporada, sucedido por 86c1af89 oferta opt-in apagada por defecto, Cancelar primero, confirmación explícita del destino vigente. Home 31/31, Ajustes 11/11, preferencia 8/8 separados. Cuenta regresiva automática y cruce de temporada pendientes; físico NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -280,17 +280,17 @@ una alternativa soportada.
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
      - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - 96f64476 último canal confirmado por cuenta verificada, restaura sólo cuenta vigente y bloquea escritura obsoleta: 13/13, vecinos 10/15/25. Conserva legado; no acredita la restauración en Roku físico.
    * - SET-01 / P1
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - 5f979047 borrado explícito sólo de cuenta verificada vigente 13/13, preserva otras cuentas y legado. 86c1af89 preferencia de oferta episódica apagada por defecto, Ajustes 11/11 y preferencia 8/8. Verificación física pendiente.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
      - Internet informado y confirmaciones existentes. Diagnóstico por etapa autorizado, limpiar caché no borra progreso/favoritos.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - El borrado explícito de datos por cuenta (5f979047, 13/13) conserva otros contextos y claves legadas. No equivale a verificar diagnóstico de conectividad, borrado exclusivo de caché ni ejecución física.
    * - SEC-01 / P0
      - existente válido local, cobertura parcial
      - parental-policy-boundary / Security/Portal
@@ -300,7 +300,7 @@ una alternativa soportada.
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 construcción privada verificada y congelada; PR33–37 integrados. CI pública local PASS en candidato anterior 77a3d560; comprobación combinada/hosted de 24085b76 pendiente. LAB-0013 no seleccionado; físico NOT_RUN.
+     - LAB-0012 congelado; PR33–37 integrados. CI pública local y Roku PASS en ffdee3c3 (replay 362/362); no se transfieren al corte 830bb7c8. Verificación combinada actual, hosted y físico pendientes. LAB-0013 no seleccionado.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -379,3 +379,21 @@ visual física de XPR. El aviso configurable y cancelable de siguiente
 episodio sigue pendiente de verificación propia; el auto-next de
 misma temporada previamente comprobado no acredita ese criterio.
 No se generó paquete ni se seleccionó LAB-0013; aceptación pendiente.
+
+En el corte 830bb7c89011b0a3332e07d5f2ee76f7f44b8c9e, la
+restauración del último canal Live queda vinculada a una cuenta
+verificada (96f64476, 13/13 dirigidos; vecinos 10/15/25). El borrado
+explícito de Ajustes sólo actúa sobre la cuenta vigente verificada y
+preserva otros contextos y claves legadas (5f979047, 13/13).
+La oferta del siguiente episodio (86c1af89) sucede al avance directo
+del corte anterior: preferencia apagada por defecto, diálogo propio
+con Cancelar primero y confirmación explícita tras verificar cuenta,
+título y destino de la misma temporada. Home 31/31, Ajustes 11/11,
+preferencia 8/8, poblaciones no aditivas. La cuenta regresiva automática
+y el cruce de temporadas siguen pendientes.
+
+CI pública local y Roku del corte ffdee3c3531381c51b4f66b07b7c2e127b6ba449
+terminaron PASS, incluido replay 362/362; no acreditan la revisión
+combinada 830bb7c8. Verificación actual y hosted pendientes; marco
+visible, superposición y foco del mini en dispositivo siguen NOT_RUN.
+No se selecciona LAB-0013 ni se otorga aceptación física.
