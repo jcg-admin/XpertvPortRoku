@@ -7,6 +7,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,mode]=process.argv.slice(2);
 const removal=mode==="remove-progress";
+const overviewReturn=mode==="overview-return";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","CloseVodDetail","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
 const extras=["HomeContinueWatchingRows","IsHomeShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem","HomeRecentWatchingRows","LoadHomeRecentShelf","IsCurrentHomeRecentItem","OpenHomeRecentItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem"];
@@ -20,12 +21,16 @@ const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgres
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 if(removal) routines.push("HandleRemoteKey","IsSeries");
+const overview=join(source,"components/HomeScreen/HomeOverview.brs");
+const favoriteSource=readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8");
 const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
     ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
+    `function IncludeOverviewReturn() as Boolean\nreturn ${overviewReturn}\nend function`,
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
-    ...(removal?["VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8"),name)):[]),
+    ...["FavoriteVodRows","VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(favoriteSource,name)),
+    ...(existsSync(overview)?[readFileSync(overview,"utf8")]:[]),
     readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
     ...(removal?[
         extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),
@@ -38,6 +43,6 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:21);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:overviewReturn?3:21);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}
