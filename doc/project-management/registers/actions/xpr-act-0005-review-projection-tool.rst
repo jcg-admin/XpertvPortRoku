@@ -24,3 +24,8 @@ integración. Destino: rama documental revisada bajo Coordinación;
 no autoriza publicación, empaque o ejecución física.
 
 Estado al corte: revisión en curso; falta salida comprobada del proyector. No se declara PASS, cierre ni mejora de cobertura.
+
+Avance sobre d62cba7f: el modelo produjo 63 hojas y 11902 filas,
+320 rutas auditadas, 493 unidades y 233 pendientes; persiste la
+limitación de ancestro no disponible. Escritor y verificación de
+libro pendientes; no se cierra ACT0005 ni se publican resultados.

@@ -29,3 +29,10 @@ Relevo: revisión exacta, conteo, hallazgos priorizados, propietario,
 evidencia y limitaciones; destino Coordinación, no publicación. No
 interrumpir ACT0005 que está ejecutando la proyección de d62cba7f,
 ni cambiar la condición protegida de :ref:`xpr-dec-0002`.
+
+Avance parcial: primer inventario de 320 rutas, 35 cambiadas respecto
+a bb6163d, 640 referencias internas sin faltantes ni duplicados
+detectados; seis revisiones manuales y revisión profunda en curso.
+Hallazgos por adjudicar: perfil de receta Build, separación de
+registro de ejecución histórico/actual y antecedente de cartera de
+bundles. Prioridad P1/P2; no cerrar hasta revisar el informe final.
