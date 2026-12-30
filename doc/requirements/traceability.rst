@@ -357,15 +357,15 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - Shelf Continuar viendo con progreso admitido, favoritos tipados y descriptor mínimo previos. 184d8d36 retiro explícito único progreso sin historial/favoritos (20/20, misma población RES-01). Restan filas adicionales honestas, presentación integral y navegación física; NOT_RUN.
-     - HomeScreen, HomeContinueWatching, HistoryDescriptor, VodFavorites. b141818e/c2eb40e2 → PR40; 55b06677/40797f95 → PR43; 184d8d36 → cuarto local.
+     - Shelf Continuar viendo con progreso admitido, favoritos tipados y descriptor mínimo previos. 184d8d36 retiro explícito único progreso sin historial/favoritos (20/20, misma población RES-01). Restan filas adicionales honestas, presentación integral y navegación física; NOT_RUN. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34.
+     - HomeScreen, HomeContinueWatching, HistoryDescriptor, VodFavorites. b141818e/c2eb40e2 → PR40; 55b06677/40797f95 → PR43; 184d8d36 → cuarto local. VodFavorites 95da3dce → séptimo local.
      - Shelf13 y retirar20 (misma población RES-01), no Inicio cinematográfico completo. Library/Catalog: filas reales honestas, progreso y retorno por identidad, nuevos datos permitidos; físico NOT_RUN.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
      - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
-     - Último canal por contexto técnico 2921d4f5 13/13 y vecinos10/15/25 integrados, run_last_live_scope, run_live_item_observer_owner. Falta vista previa/composición completa y búsqueda canal, imagen/sonido/avance y foco; c2eb40e2 local elimina sintonía automática al entrar en Favoritos; aún falta acreditar imagen/sonido/avance y mando físico NOT_RUN.
-     - HomeScreen, LiveBrowserPresentation, LiveRemoteNavigation, LiveStartupRecovery, VodFavorites. 2921d4f5/c2eb40e2 → PR40.
+     - Último canal por contexto técnico 2921d4f5 13/13 y vecinos10/15/25 integrados, run_last_live_scope, run_live_item_observer_owner. Falta vista previa/composición completa y búsqueda canal, imagen/sonido/avance y foco; c2eb40e2 local elimina sintonía automática al entrar en Favoritos; aún falta acreditar imagen/sonido/avance y mando físico NOT_RUN. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33.
+     - HomeScreen, LiveBrowserPresentation, LiveRemoteNavigation, LiveStartupRecovery, VodFavorites. 2921d4f5/c2eb40e2 → PR40. LiveFavorites d4c33539 → séptimo local.
      - run_last_live_scope, run_live_preview_owner; preview1044×588, metadatos208 alto, lista x1108; sin imagen/sintonía medida. Catalog/SceneGraph/Network: lista, búsqueda/navegación sin sintonía accidental, último canal, favorito e imagen/sonido/avance. Físico NOT_RUN.
    * - SET-01 / P1
      - parcial
@@ -385,15 +385,15 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; faltan negativos específicos Live/VOD, correcciones en curso sin resultado adjudicado. No cierre SEC-01.
-     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01.
+     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6.
      - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; reinspección de base y hosted en curso. Séptimo 5e4a7ab2 local, nueva verificación combinada pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto 7fae8cfb y séptimo 5e4a7ab2 aún locales al registro.
+     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 abierto con head7fae8cfb, base142c8db0 y 12 commits; CI hospedada pendiente. Séptimo 59e105e6 local, nueva verificación combinada pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 abierto, no integrado; séptimo 59e105e6 local, incluye 9a2983e6 y modo dirigido separado.
      - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
@@ -1001,7 +1001,8 @@ PR 45 integrado en develop 142c8db0, CI hospedada 52701955563
 PASS y 16 commits. En el quinto corte se registraron 116
 dirigidos, replay362/362 y CI local402; sexto 7fae8cfb tiene
 tree idéntico a 636ae4a2, 119 dirigidos, replay y CI anterior402.
-Reinspección de base y hosted del sexto en curso. Séptimo
+PR 46 abierto: base142c8db0, head7fae8cfb, 12 commits,
+verificación hospedada pendiente. Séptimo
 5e4a7ab2 integra las siguientes poblaciones locales sin transferir
 a este corte la verificación hospedada previa.
 
@@ -1022,6 +1023,16 @@ dueño actual, fallo de asignación termina en estado estático.
 18/18 dirigidos y 205 vecinos separados. No es caché de bytes,
 medición de red ni validación visual física. QA SEC-01 registró
 209 controles previos, sin negativos específicos de Live/VOD;
-correcciones en curso, sin cierre ni aprobación física.
+población previa al endurecimiento de favoritos. d4c33539
+proyecta un descriptor Live mínimo, valida restricción,
+conserva legado opaco y grupos ajenos sin exponer datos de
+transporte y solicita licencia vigente al sintonizar. RED25P2F
+a GREEN33/33. 95da3dce acota texto de presentación VOD,
+rechaza rutas y caracteres de control y admite arte sólo con
+autoridad y ruta válidas; conserva fallback de título válido.
+RED26P8F a GREEN34/34. Merge9a2983e6 conserva ambas fases
+ejecutadas; 59e105e6 registra el modo Live independiente en
+el CI dirigido. No implica ejecución de CI completo ni
+aceptación SEC-01; revisión transversal, red y físico pendientes.
 Proveedor, dispositivo, audio y subtítulos reales NOT_RUN.
 LAB-0013 no seleccionado; RTM VISTA PREVIA, sin regeneración.
