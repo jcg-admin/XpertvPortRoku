@@ -31,6 +31,8 @@
     <field id="vodPlaybackState" type="string" />
     <field id="menuOpen"         type="boolean" value="false" />
     <field id="episodeNavigation" type="assocarray" />
+    <field id="vodNextEpisodeNotice" type="assocarray" />
+    <function name="GetVodNextEpisodeNotice" />
     <field id="episodeAction" type="assocarray" alwaysNotify="true" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
@@ -63,6 +65,7 @@
   <script type="text/brightscript" uri="pkg:/source/NativeAudioTracks.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodFallbackSelection.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/VodAudioPreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRouteContext.brs" />
@@ -82,6 +85,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VodControlFocus.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodNearEndNotice.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRetainedPause.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackMenuRows.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer.brs" />

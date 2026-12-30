@@ -123,6 +123,17 @@ sub init()
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
     m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
     m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
+    m.vodNearEndPanel = m.top.FindNode("vodNearEndPanel")
+    m.vodNearEndTitle = m.top.FindNode("vodNearEndTitle")
+    m.vodNearEndCountdown = m.top.FindNode("vodNearEndCountdown")
+    m.vodNearEndPlay = m.top.FindNode("vodNearEndPlay")
+    m.vodNearEndCancel = m.top.FindNode("vodNearEndCancel")
+    m.vodNearEndHint = m.top.FindNode("vodNearEndHint")
+    m.vodNearEndFocus = -1
+    if m.vodNearEndPanel <> invalid and m.vodNearEndTitle <> invalid and m.vodNearEndCountdown <> invalid and m.vodNearEndPlay <> invalid and m.vodNearEndCancel <> invalid and m.vodNearEndHint <> invalid
+        m.vodNearEndObserver = m.player.ObserveField("vodNextEpisodeNotice", "OnVodNearEndNotice")
+        if not m.player.ObserveField("menuOpen", "OnVodNearEndNotice") then m.vodNearEndObserver = false
+    end if
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -4092,6 +4103,8 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
@@ -4260,6 +4273,7 @@ sub OnPlayerState(event as Object)
     if sender = invalid or m.player = invalid then return
     if not sender.IsSameNode(m.player) then return
     state = event.GetData()
+    if m.vodNearEndPanel <> invalid and state <> "playing" and state = m.player.state then ClearHomeVodNearEndNotice()
     if m.vodRetainedDetail <> invalid and m.player.displayMode = "vod-mini"
         owner = m.vodRetainedDetail
         if owner.phase = "paused"
@@ -4330,7 +4344,9 @@ sub OnPlayerState(event as Object)
         if not m.switchingLive
             if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope() and VodNextEpisodeOfferEnabled()
                 navigation = m.player.episodeNavigation
-                if Type(navigation) = "roAssociativeArray" and (navigation.nextPending = true or (navigation.nextId <> invalid and navigation.nextId <> ""))
+                cancelledNearEnd = false
+                if m.vodNearEndCancelled <> invalid then cancelledNearEnd = VodNearEndWasCancelled(navigation)
+                if not cancelledNearEnd and Type(navigation) = "roAssociativeArray" and (navigation.nextPending = true or (navigation.nextId <> invalid and navigation.nextId <> ""))
                     completion = m.player.CallFunc("TakeVodCompletedEpisode")
                     if completion <> invalid
                         if OfferVodNextEpisode(completion) then return
@@ -4361,6 +4377,8 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
@@ -5461,6 +5479,9 @@ function HandleRemoteKey(key as String) as Boolean
         if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
     if m.player.visible
+        if m.vodNearEndPanel <> invalid
+            if HandleVodNearEndKey(key) then return true
+        end if
         if m.player.menuOpen = true
             return m.player.CallFunc("HandleMenuKey", key)
         end if
@@ -6145,6 +6166,8 @@ sub RetirePinContext()
 end sub
 
 sub RetirePlaybackContext()
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     ' Retirar antes de instalar otro contexto o volver a mostrar Home.
     RetireCatalogContext()
     RetirePinContext()

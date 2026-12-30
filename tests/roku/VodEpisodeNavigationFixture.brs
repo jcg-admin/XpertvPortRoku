@@ -30,6 +30,7 @@ function EventPayload() as Dynamic
     return m.payload
 end function
 function RecordPlayerCall(method as String, title = "" as String, series = "" as String) as Dynamic
+    if method = "GetVodNextEpisodeNotice" then return m.nearEndPacket
     if method = "CommitVodReturnProgress" then m.saved = [title,series]
     if method = "TakeVodCompletedEpisode"
         receipt = m.receipt
@@ -123,6 +124,9 @@ sub NotifyNextChoice(dialog as Dynamic, selected as Dynamic, field as String)
     OnVodNextEpisodeChoice({owner:dialog,payload:selected,field:field,GetRoSGNode:EventOwner,GetData:EventPayload,GetField:EventField})
 end sub
 sub PrepareAutoFixture()
+    m.vodNearEndCancelled=invalid
+    m.vodNearEndPanel=invalid
+    m.vodNearEndScene=invalid
     m.fixtureScope = "account-a" : m.vodPlaybackScope = m.fixtureScope
     m.NAV = [{id:"series"}] : m.navIdx = 0
     m.switchingLive = false
@@ -449,4 +453,83 @@ sub Main()
     check_value("An ambiguous neighboring chapter is never selected", invalid, result)
     result = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[0], "a", "season", -1, ValidEpisode, AllowedEpisode)
     check_value("Beginning of a season has no fake previous episode", invalid, result)
+    if CheckNearEndCancel() then
+        PrepareAutoFixture()
+        m.offerMode="auto"
+        m.vodNearEndCancelled={scope:m.vodPlaybackScope,epoch:7,contentId:"b",seriesId:"season"}
+        NotifyTerminal("finished",m.player)
+        check_value("Explicit near-end cancel suppresses exact terminal automatic offer",true,m.vodNextEpisodeTimer=invalid and m.vodDetailWarning=invalid and m.closes=1)
+    end if
+    if CheckNearEndHome() then CheckHomeNoticeActions()
+end sub
+
+sub PrepareNearEndHome()
+    PrepareAutoFixture()
+    m.player.state="playing"
+    m.player.displayMode="fullscreen"
+    m.player.menuOpen=false
+    m.player.nearEndPacket={epoch:7,contentId:"b",seriesId:"season",targetId:"c",targetSeriesId:"season",direction:"next",pending:false,remainingSeconds:9,generation:4,attempt:5}
+    m.top.scene.serial=88
+    m.top.scene.IsSameNode=NodeMatches
+    m.top.scene.ObserveField=ObserveFakeDialog
+    m.top.scene.UnobserveField=UnobserveFakeDialog
+    m.vodNearEndObserver=true
+    m.vodNearEndPanel={visible:false}
+    m.vodNearEndTitle={text:""}
+    m.vodNearEndCountdown={text:""}
+    m.vodNearEndPlay={color:""}
+    m.vodNearEndCancel={color:""}
+    m.vodNearEndHint={text:""}
+    m.vodNearEndOwner=invalid
+    m.vodNearEndFocus=-1
+end sub
+sub NotifyNearEnd(owner as Object)
+    OnVodNearEndNotice({owner:owner,GetRoSGNode:EventOwner})
+end sub
+sub CheckHomeNoticeActions()
+    PrepareNearEndHome()
+    NotifyNearEnd(m.player)
+    check_value("Current notice displays without taking remote control focus",true,m.vodNearEndPanel.visible and m.vodNearEndFocus=-1 and m.vodNearEndCountdown.text="Quedan 9 s")
+    check_value("Horizontal seek remains available before opting into notice",false,HandleVodNearEndKey("left"))
+    NotifyNearEnd(m.player)
+    HandleVodNearEndKey("up")
+    check_value("Up explicitly selects the notice action",0,m.vodNearEndFocus)
+    HandleVodNearEndKey("OK")
+    check_value("Play now navigates only to admitted child and saves old progress",true,m.started.id="c" and m.player.saved[0]="b" and not m.vodNearEndPanel.visible)
+    PrepareNearEndHome()
+    NotifyNearEnd(m.player)
+    HandleVodNearEndKey("up")
+    HandleVodNearEndKey("right")
+    HandleVodNearEndKey("OK")
+    check_value("Cancel hides notice and does not start playback",true,m.started=invalid and not m.vodNearEndPanel.visible and m.vodNearEndCancelled.epoch=7)
+    NotifyNearEnd(m.player)
+    check_value("Canceled notice cannot reopen for the same episode",false,m.vodNearEndPanel.visible)
+    m.player.state="finished"
+    m.offerMode="auto"
+    NotifyTerminal("finished",m.player)
+    check_value("Actual UI cancel suppresses terminal automatic offer",true,m.vodNextEpisodeTimer=invalid and m.closes=1 and m.started=invalid)
+    PrepareNearEndHome()
+    NotifyNearEnd(m.player)
+    HandleVodNearEndKey("up")
+    m.vodDetailSeasons[0].episodes[2].isLock=true
+    HandleVodNearEndKey("OK")
+    check_value("Newly restricted next destination cannot start",true,m.started=invalid and not m.vodNearEndPanel.visible)
+    PrepareNearEndHome()
+    NotifyNearEnd({serial:2,IsSameNode:NodeMatches})
+    check_value("Retired player cannot show current Home notice",false,m.vodNearEndPanel.visible)
+    NotifyNearEnd(m.player)
+    HandleVodNearEndKey("up")
+    m.fixtureScope="changed"
+    HandleVodNearEndKey("OK")
+    check_value("Scope change revokes selected action",true,m.started=invalid and not m.vodNearEndPanel.visible)
+    PrepareNearEndHome()
+    NotifyNearEnd(m.player)
+    m.player.menuOpen=true
+    NotifyNearEnd(m.player)
+    check_value("Open player menu retires notice",false,m.vodNearEndPanel.visible)
+    PrepareNearEndHome()
+    NotifyNearEnd(m.player)
+    m.top.scene.dialog={}
+    OnHomeNearEndDialogChanged({owner:m.top.scene,GetRoSGNode:EventOwner})
+    check_value("Scene modal retires notice",false,m.vodNearEndPanel.visible)
 end sub
