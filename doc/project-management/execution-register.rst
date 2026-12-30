@@ -45,8 +45,10 @@ Asignaciones vigentes por alcance
 
 La autoridad para la siguiente etapa protegida es :ref:`xpr-dec-0002`;
 el cumplimiento local de la revisión de carrera está en
-:ref:`xpr-act-0002`. Stage permanece pendiente de aprobación y ejecución,
-sin aceptación. Las asignaciones explícitas de la ronda se consultan
+:ref:`xpr-act-0002`. Stage estuvo pendiente en el corte anterior; posteriormente Dirección
+informó aprobación, recuperación e integración de PR #41. CI alojada
+52709920481 PASS sobre 96570e55; punta experimental 708996ac.
+No constituye aceptación del producto. Las asignaciones explícitas de la ronda se consultan
 en :ref:`xpr-act-0003` (BA), :ref:`xpr-act-0004` (Architecture),
 :ref:`xpr-act-0005` (Quality), :ref:`xpr-act-0006` (Product) y
 :ref:`xpr-act-0007` (Video/Audio). La auditoría complementaria, el
@@ -55,3 +57,18 @@ caso Search y la corrección documental están en :ref:`xpr-act-0008`,
 pendiente de un libro reconstruido y verificado. El registro conserva los responsables,
 rutas, criterios y límites; no se reemplaza el catálogo histórico de
 tareas ni se suma evidencia de cohortes distintas.
+
+
+Relevo operativo de Dirección
+-----------------------------
+
+Al 30 de diciembre, Coordinación recibe autorización acotada para
+conciliar PR #25 y, después, PR #28. PM/BA conservan
+``secure-workflow-publication`` como clave canónica y controlan la
+dependencia y avance; Architecture revisa la conservación de ambas
+extensiones de media.rst; DevOps/Security fijan base/head exactos y
+verifican la genealogía sin excepciones generales; Quality revisa
+independientemente los controles y CI del corte; Documentation
+registra la integración y retiro sólo tras evidencia. No se abren
+actividades duplicadas. En este corte la conciliación está en proceso,
+no se adjudica el producto ni se modifica LAB-0013.

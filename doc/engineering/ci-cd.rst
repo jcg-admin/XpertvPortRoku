@@ -153,8 +153,14 @@ vigente y una base actualizada. Auto-merge conserva el merge commit
 y los OID originales. Antes de abrir un PR, consulta si la rama ya
 tiene uno hacia ``develop`` y reutilízalo. El flujo usa el conector
 autenticado o la entrada POSIX ``branch_flow.sh pr`` para abrirlo.
-Habilitar auto-merge en GitHub es un paso separado mientras la
-receta POSIX no lo automatice. No se abre un PR por cada commit.
+Dirección verificó que el repositorio tiene auto-merge, merge commits
+y eliminación automática de ramas habilitados; squash/rebase no están
+habilitados. La configuración no inscribe un PR automáticamente.
+El conector autenticado admite habilitar auto-merge por número de PR
+con método merge; cotejar antes head y base exactos, revisión y checks
+exigidos por las protecciones. Si CI ya aprobó, preferir merge explícito
+con head esperado. Confirmar después el OID integrado y la ascendencia.
+La receta POSIX no inscribe por sí sola un PR. No se abre un PR por cada commit.
 El procedimiento exige revisión técnica adicional para cambios
 de autorización, seguridad y publicación estable; no se exige una
 adjudicación humana repetitiva de cada incremento ordinario.
@@ -453,6 +459,43 @@ hasta recuperar el workflow original. Los resultados locales del
 motor (58 pruebas de medios, nueve documentales, 26 aserciones
 BRS y 17 integraciones Linux) no acreditan CI hospedada de esa
 rama ni Roku físico.
+
+Disposición posterior de la recuperación (30 de diciembre de 2026)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección informó la protección y configuración del publicador, la
+aprobación de stage, la recuperación y corrección del workflow y la
+integración manual del PR #41. Se comprobó remotamente la referencia
+experimental en ``708996ac8baa3ea83e4ad1a54757d0fe314dea0e``,
+la corrección ``96570e55bce96cf66ec9ed5d61fbb0daba994a9c``
+y el run `52709920481 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52709920481>`_
+con éxito sobre ese head. Se preservan el workflow original
+``6a335cbd48765b2a153c24d9344dd2be2b9850da``, el OID de
+recuperación ``d9812d1e72a2b9d925e8bc50d70d603b42d48f95``
+y el controlador congelado. No se infiere revisión independiente de
+todos los controles administrativos ni una App permanente habilitada.
+
+Dirección libera PR #25 y #28 a Coordinación: primero conciliar #25
+contra la punta experimental publicada, preservar ambas extensiones
+documentales de media.rst y verificar el candidato exacto; después
+conciliar #28 conforme a su dependencia y la base resultante. El
+candidato local de Dirección ``981eebcf792d84889366a94fc1f6f79956464e00``
+no se publicó y no es una adjudicación. No intervenir en el publicador
+protegido por esta autorización. Los dos PR siguen en conciliación
+en este corte documental.
+
+Git Gate de develop ya admite el merge alojado de dos padres con
+identidades/formato esperados y árbol reproducible exactamente por Git;
+no autentica un actor por su nombre ni admitirá un conflicto resuelto
+como si fuera un merge hospedado limpio. El merge histórico #41 es
+reproducible y pasa ese control. El carril experimental conserva su
+Gate estricto anterior: fijar su base ancestral publicada exacta
+antes de evaluar el rango de autoría; el #41 histórico pertenece a
+esa base, no a los nuevos commits. La conciliación de conflictos se
+crea con identidades G01, sin excepción general, y se verifican
+ascendencia, diff, fsck, Git Gate y CI del head exacto. No es necesario
+reescribir la genealogía ni modificar el Gate. El cierre y retiro de
+referencias requieren evidencia propia de cada PR.
 
 Secuencia de comprobación y credencial
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

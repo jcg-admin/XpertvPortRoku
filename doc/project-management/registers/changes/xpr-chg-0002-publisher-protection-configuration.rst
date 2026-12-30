@@ -12,3 +12,5 @@ Configuración de protección, variable de pin y ambiente exacto ejecutada segú
 
 **Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
+
+POST 30 de diciembre: Dirección informa conclusión de la configuración, aprobación protegida y recuperación del workflow. Verificados PR #41, punta 708996ac y CI 52709920481 PASS sobre 96570e55. No afirmar revisión independiente de cada configuración ni broker App permanente; el publicador congelado conserva su identidad.

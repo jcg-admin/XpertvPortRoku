@@ -14,3 +14,5 @@ Impedimento actual: verify PASS en 52642030623, job 162959767284; stage 16295992
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
 
 POST: revisión independiente satisfecha; impedimento activo ahora es credencial/aprobación de stage por Dirección bajo ancla congelada y relectura posterior. No constan ejecución ni publicación.
+
+POST 30 de diciembre: el impedimento administrativo puntual queda resuelto por Dirección según su informe; PR #41 y CI experimental 52709920481 sobre 96570e55 verificados. La publicación puntual se distingue de la App permanente aún pendiente. El nuevo trabajo de conciliación #25/#28 queda en proceso, no bloquea la ingeniería productiva.
