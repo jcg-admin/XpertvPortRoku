@@ -196,7 +196,24 @@ sub OnCaptionProjectionChanged(event as Object)
     end if
     if field = "globalcaptionmode" and (m.video.globalCaptionMode = "On" or m.video.globalCaptionMode = "Instant replay" or m.video.globalCaptionMode = "When mute") then m.captionOffRequested = false
     if m.nativeCaptionPreference <> invalid
-        if field = "currentsubtitletrack" then ConfirmNativeCaptionPreference()
+        if field = "currentsubtitletrack"
+            preference = m.nativeCaptionPreference
+            if preference.confirmed = true and OwnsNativeCaptionPreference(preference) and preference.attempt = m.audioMenuPlaybackSerial
+                requested = CaptionFieldText(m.video.subtitleTrack)
+                current = CaptionFieldText(m.video.currentSubtitleTrack)
+                if requested <> "" and requested = current and requested <> preference.trackId
+                    tracks = m.video.availableSubtitleTracks
+                    if Type(tracks) = "roArray"
+                        counts = CaptionIdentityCounts(tracks)
+                        if counts.DoesExist(requested) and counts[requested] = 1
+                            if m.nativeSubTrack = preference.trackId then m.nativeSubTrack = ""
+                            m.nativeCaptionPreference = invalid
+                        end if
+                    end if
+                end if
+            end if
+            if m.nativeCaptionPreference <> invalid then ConfirmNativeCaptionPreference()
+        end if
         if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid
         if field = "availablesubtitletracks" and hasEpoch then RestoreNativeCaptionPreference()
     end if

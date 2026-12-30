@@ -7,13 +7,13 @@ import {fileURLToPath} from "node:url";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "restore-red", "restore-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "restore-red", "restore-green", "override-red", "override-green"].includes(phase));
 const tests = fileURLToPath(new URL("../../../tests/roku/", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "xpr-caption-roster-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Caption Selection Fixture\nmajor_version=1\n");
   const phaseFile = join(work, "CaptionRestorePhase.brs");
-  writeFileSync(phaseFile, `function CheckCaptionRestore() as Boolean\nreturn ${phase.startsWith("restore-")}\nend function\nfunction CheckCaptionRemember() as Boolean\nreturn ${phase === "restore-green"}\nend function\n`);
+  writeFileSync(phaseFile, `function CheckCaptionRestore() as Boolean\nreturn ${phase.startsWith("restore-")}\nend function\nfunction CheckCaptionRemember() as Boolean\nreturn ${phase === "restore-green"}\nend function\nfunction CheckCaptionOverride() as Boolean\nreturn ${phase.startsWith("override-")}\nend function\n`);
   const files = [
     phaseFile, join(tests, "check_value.brs"),
     resolve(source, "source/ChannelUtilities.brs"),
@@ -27,7 +27,7 @@ try {
   process.stdout.write(run.stdout);
   const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, status, row]) => [status, JSON.parse(row).label]);
-  assert.equal(outcomes.length, phase === "restore-green" ? 38 : phase === "restore-red" ? 31 : 28);
+  assert.equal(outcomes.length, phase === "restore-green" ? 38 : phase === "restore-red" ? 31 : phase.startsWith("override-") ? 33 : 28);
   const expected = phase === "red" ? [
     "System selected native track is active without local request",
     "System caption mode On does not report Off",
@@ -36,7 +36,7 @@ try {
     "Conditional caption mode keeps the system track selected",
     "Mute caption mode keeps the system track selected",
     "External overlay does not also mark a native track",
-  ] : phase === "restore-red" ? ["Owned effective caption confirms selected language even with menu closed","Confirmed caption is restored on successor without changing conditional mode","System Off revokes restoration without writing another track"] : [];
+  ] : phase === "restore-red" ? ["Owned effective caption confirms selected language even with menu closed","Confirmed caption is restored on successor without changing conditional mode","System Off revokes restoration without writing another track"] : phase === "override-red" ? ["New matching requested and effective caption revokes app ownership","Superseded caption preference cannot overwrite next owned source or mode"] : [];
   assert.deepEqual(outcomes.filter(([status]) => status === "FAIL").map(([, label]) => label), expected);
   assert.match(run.stdout, new RegExp("FAILURES= *" + expected.length + "\\s*$"));
 } finally {

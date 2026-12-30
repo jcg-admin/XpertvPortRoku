@@ -98,6 +98,7 @@ sub Main()
     CheckCaptionProjectionNotices()
     if CheckCaptionRestore() then CheckCaptionLanguageRestore()
     if CheckCaptionRemember() then CheckCaptionRememberedRequest()
+    if CheckCaptionOverride() then CheckNativeCaptionOverride()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -232,4 +233,34 @@ sub CheckCaptionRememberedRequest()
     m.video.currentSubtitleTrack = "reused"
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","reused",14))
     check_value("Reused caption ID with changed language cannot confirm old request", false, m.nativeCaptionPreference.confirmed)
+end sub
+
+sub CheckNativeCaptionOverride()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 20
+    m.subLangIdx = -1 : m.menuOpen = false
+    m.currentSubtitleTrackHasNoticeEpoch = true : m.availableSubtitleTracksHasNoticeEpoch = true
+    m.video = {identity:"current",IsSameNode:SameCaptionVideo,HasField:CaptionFixtureHasField,
+        content:{},playbackNoticeEpoch:20,globalCaptionMode:"When mute",subtitleTrack:"eng",currentSubtitleTrack:"eng",
+        availableSubtitleTracks:[{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]}
+    m.nativeSubTrack = "eng"
+    RememberNativeCaptionRequest("eng")
+    m.video.currentSubtitleTrack = "spa"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","spa",20))
+    check_value("Caption fallback mismatch does not discard manually confirmed language", true, m.nativeCaptionPreference <> invalid and m.nativeCaptionPreference.confirmed)
+    m.video.subtitleTrack = "spa"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","spa",19))
+    check_value("Retired epoch cannot revoke current caption preference", true, m.nativeCaptionPreference <> invalid)
+    m.video.availableSubtitleTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"},{Track:"spa",Language:"por"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","spa",20))
+    check_value("Ambiguous requested ID cannot revoke caption preference", true, m.nativeCaptionPreference <> invalid)
+    m.video.availableSubtitleTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","spa",20))
+    check_value("New matching requested and effective caption revokes app ownership", true, m.nativeCaptionPreference = invalid and m.nativeSubTrack = "")
+    m.audioMenuPlaybackSerial = 21 : m.video.playbackNoticeEpoch = 21
+    m.video.subtitleTrack = "new-spa" : m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",21))
+    check_value("Superseded caption preference cannot overwrite next owned source or mode", true, m.video.subtitleTrack = "new-spa" and m.video.globalCaptionMode = "When mute")
 end sub
