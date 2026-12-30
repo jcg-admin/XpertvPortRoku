@@ -1419,3 +1419,36 @@ siguen bajo el carril ya autorizado y su revisión independiente.
 Este incremento no modifica rulesets, configuración remota,
 workflows ni el publicador, y no acredita ejecución hospedada
 del comando de integración automática.
+
+Incidente de integración del PR #58
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Registro de discrepancia histórica, pendiente de adjudicación de
+Dirección. El run 52801249455 aprobó el head de autoría
+284b0cf4932b528e0b8a9e513adeb3afa79c9e0f antes del merge.
+GitHub creó el commit firmado
+56b162a6e74d121a8870551f2ec3a0976bbed418, con padres ordenados
+d265d0c8a3217d7d841b363bbcd1c53f110f117e y
+284b0cf4932b528e0b8a9e513adeb3afa79c9e0f, y árbol
+9ab202d815c239c5bc7111e8a9b22dc59280b07d. La firma fue
+reportada válida por GitHub y se verificó igualdad exacta del
+árbol con el head de autoría. Esto acredita integridad y
+preservación de genealogía, no conformidad con Git Gate.
+
+El run posterior 52801953267 falló en la verificación del corte
+integrado. El mensaje personalizado «Integrate verified ordinary
+PR tools» no coincide con el formato hospedado reconocido
+«Merge pull request #N from jcg-admin/<rama>»; por ello Git Gate
+aplica la política de autores ordinarios y reporta literalmente
+«Autor incorrecto | Committer incorrecto». El mismo rechazo
+se reprodujo localmente sobre el OID exacto. Los pasos Roku
+posteriores quedaron omitidos en esa ejecución, no PASS.
+
+No se cambia el commit firmado, no se reescribe historial, no
+se reduce el control ni se omite una ejecución fallida. No
+promover ni admitir un corte que requiera ese control mientras
+la discrepancia no haya sido adjudicada por Dirección. En los
+merges futuros autorizados, conservar el formato predeterminado
+de GitHub admitido por Git Gate, sin personalizar el título ni
+eludir su verificación. Validar siempre el resultado post-merge
+por separado; la CI de autoría no lo sustituye.
