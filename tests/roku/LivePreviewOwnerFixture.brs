@@ -48,6 +48,7 @@ sub Main()
     CheckLiveEmptyAndError()
     CheckBackFromRetainedLiveStatus()
     CheckLiveCategorySearch()
+    if IncludeLiveDialogOwnership() then CheckLiveDialogOwnership()
     CheckLiveSearchRestoredFocus()
     print "FAILURES="; m.failures
 end sub
@@ -265,7 +266,7 @@ sub CheckLiveCategorySearch()
     dlg = m.liveSearchDialog.node
     dlg.text = "CAND"
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Accepted local query preserves full catalog and selects sole match", true,m.items.Count() = 2 and m.gridIdx = 1 and m.region = "grid" and m.liveSearch.query = "CAND")
     check_value("Local filter leaves playing channel and prior tuning untouched", true,m.player.channelCode = "active" and m.opened.Count() = 0 and m.top.focus)
     HandleRemoteKey("down")
@@ -278,7 +279,7 @@ sub CheckLiveCategorySearch()
     check_value("Reopening keyboard retains prior query", "CAND",dlg.text)
     dlg.text = "ignored"
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Cancel preserves accepted query and active preview", true,m.liveSearch.query = "CAND" and m.player.channelCode = "active")
     HandleRemoteKey("back")
     check_value("Back restores original list selection without retuning", true,m.region = "grid" and m.gridIdx = 0 and m.liveSearch.query = "" and m.items.Count() = 2 and m.player.channelCode = "active")
@@ -289,7 +290,7 @@ sub CheckLiveCategorySearch()
     dlg.text = "foreign"
     m.catIdx = 1
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Late keyboard result cannot replace another category search", true,m.liveSearch.query = "missing" and not LiveCategorySearchActive() and m.player.channelCode = "active")
     m.catIdx = 0
     HandleRemoteKey("OK")
@@ -302,11 +303,11 @@ sub CheckLiveCategorySearch()
     newDlg = m.liveSearchDialog.node
     check_value("Replacement scope search has no inherited text", true,newDlg.text = "" and oldDlg.close = true and oldDlg.detached = 2)
     OnLiveCategorySearchButton({node:oldDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Old dialog callbacks never accept or retire the replacement owner", true,m.liveSearchDialog.node.IsSameNode(newDlg) and not m.liveSearchDialog.accepted and not newDlg.close)
     newDlg.text = "active"
     OnLiveCategorySearchButton({node:newDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("New scope keyboard admits only new text and restores input focus", true,m.liveSearchDialog = invalid and m.liveSearch.query = "active" and m.gridIdx = 0 and m.top.focus and newDlg.detached = 2)
 end sub
 
@@ -359,8 +360,34 @@ sub CheckLiveSearchRestoredFocus()
     if dialogOpened
         dlg = m.liveSearchDialog.node
         OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
-        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     end if
     HandleRemoteKey("down")
     check_value("Down from reconciled search focus selects first match only", true,m.gridIdx = 1 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
+end sub
+
+function LiveSearchClosedValue() as Boolean
+    return m.closed
+end function
+
+sub CheckLiveDialogOwnership()
+    m.testScope = invalid
+    PreparePreview(false)
+    m.region = "grid" : m.gridIdx = 0
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false,globalScene:{}}
+    HandleRemoteKey("up")
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:false,GetData:LiveSearchClosedValue})
+    check_value("Nonterminal keyboard notification cannot retire the active owner",true,m.liveSearchDialog <> invalid and dlg.detached = 0 and not m.top.focus)
+    ' Reopen only if the defective implementation prematurely retired it.
+    if m.liveSearchDialog = invalid then HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "candidate"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    replacement = MakeLiveSearchKeyboard()
+    m.top.globalScene.dialog = replacement
+    m.top.focus = false
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
+    check_value("Replaced keyboard cannot steal focus or commit stale filter",true,m.liveSearchDialog = invalid and m.top.globalScene.dialog.IsSameNode(replacement) and not m.top.focus and not LiveCategorySearchActive())
 end sub
