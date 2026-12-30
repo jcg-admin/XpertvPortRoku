@@ -84,6 +84,10 @@ function HandleFullLiveKey(key as String) as Boolean
                 cur = m.items[m.gridIdx]
                 if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                     added = ToggleFavItem(cur)
+                    if added = invalid
+                        ShowFavToast("No se pudo guardar Favoritos")
+                        return true
+                    end if
                     m.player.isFavorite = added
                     m.player.poke = true
                     ShowFavToast(Tern(added, "Agregado a Favoritos: " + SafeStr(cur.name), "Quitado de Favoritos: " + SafeStr(cur.name)))
@@ -148,6 +152,10 @@ function HandleFullLiveKey(key as String) as Boolean
                 cur = m.items[m.fullPanelCursor]
                 if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                     added = ToggleFavItem(cur)
+                    if added = invalid
+                        ShowFavToast("No se pudo guardar Favoritos")
+                        return true
+                    end if
                     if SafeStr(m.player.channelCode) = SafeStr(cur.channelCode) then m.player.isFavorite = added
                     ShowFavToast(Tern(added, "Agregado a Favoritos: " + SafeStr(cur.name), "Quitado de Favoritos: " + SafeStr(cur.name)))
                     if m.NAV[m.navIdx].id = "favs" or (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx]))

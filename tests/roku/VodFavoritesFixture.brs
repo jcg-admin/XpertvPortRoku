@@ -21,10 +21,17 @@ function RegistryWrite(key as String,value as String) as Boolean
     return true
 end function
 function RegistryFlush() as Boolean
-    return true
+    return m.rejectFlush <> true
 end function
 function FixtureRegistry() as Object
     return m.reg
+end function
+function CoerceInteger(value as Dynamic) as Integer
+    if value = invalid then return 0
+    return Val(SafeStr(value))
+end function
+function IsViewingFavorites(section as String) as Boolean
+    return section = "favs"
 end function
 function IsFavCat(item as Object) as Boolean
     return item.isFavCat = true
@@ -125,12 +132,19 @@ sub Main()
     m.navIdx = 1 : m.region = "grid" : m.catIdx = 0 : m.gridIdx = 0
     m.vodDetailMode = ""
     m.player.visible = false
-    m.categories = [{name:"Todas"}] : m.items = [{contentId:"new",name:"New movie"}] : m.gridState = "ready"
+    m.categories = [{name:"Todas"}] : m.items = [{contentId:"new",name:"New movie",_historyScope:m.scope,sourceUrl:"private-route",headers:{authorization:"private"},posterUrl:"https://fixture.invalid/art?private=1"}] : m.gridState = "ready"
     if m.vodFavList <> invalid then HandleRemoteKey("options")
     dialog = m.vodFavoriteDialog
     check_value("Favorite requires explicit cancel-first dialog", true,dialog <> invalid and dialog.buttons[0] = "Cancelar")
     SelectFavoriteAction(dialog)
     check_value("Explicit favorite persists VOD without touching channel list", true,m.vodFavList <> invalid and m.vodFavList.Count() = 3 and m.favList.Count() = 1)
+    groups = ParseJson(m.reg.data.favoritesScopedV1)
+    stored = invalid
+    for each row in groups[0].vodItems
+        if row.contentId = "new" then stored = row : exit for
+    end for
+    check_value("Typed descriptor omits redundant scope and private route fields", true,stored <> invalid and stored._historyScope = invalid and stored.sourceUrl = invalid and stored.headers = invalid and stored.posterUrl = invalid)
+
     m.top.scene.dialog = invalid
     m.items = [{contentId:"cancelled",name:"Cancel"}]
     ShowVodFavoriteOptions()
@@ -160,6 +174,28 @@ sub Main()
     check_value("Live save retains same scoped movie and series collection", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 3)
     FavLoad(true)
     check_value("Cold re-entry restores VOD exact kinds", true,m.vodFavList <> invalid and m.vodFavList.Count() = 3)
+    m.NAV = [{id:"vivo",label:"TV en vivo"}] : m.navIdx = 0 : m.catIdx = 0
+    m.categories = [{id:10,name:"Canales"}] : m.gridIdx = 0 : m.region = "grid" : m.gridState = "ready"
+    m.items = [{channelCode:"candidate",name:"Candidate"}]
+    m.player = {visible:true,channelCode:"candidate",isFavorite:false}
+    m.reg.reject = true
+    ToggleFav()
+    check_value("Live write failure cannot optimistically add a favorite", true,m.favList.Count() = 1 and m.favs.candidate = invalid and m.player.isFavorite = false and m.notice = "No se pudo guardar Favoritos")
+    m.reg.reject = false
+    m.items = [{channelCode:"same",name:"Channel"}]
+    m.player.channelCode = "same" : m.player.isFavorite = true
+    before = m.reg.data.favoritesScopedV1
+    m.reg.rejectFlush = true
+    ToggleFav()
+    check_value("Live flush failure preserves row indicator and original bytes", true,m.favList.Count() = 1 and m.favs.same <> invalid and m.player.isFavorite = true and m.reg.data.favoritesScopedV1 = before)
+    m.reg.rejectFlush = false
+    m.scope = other
+    outcome = ToggleFavItem({channelCode:"new-live",name:"Not owned"})
+    check_value("Stale technical scope cannot mutate live collection", true,outcome = invalid and m.favList.Count() = 1 and m.favs["new-live"] = invalid)
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.items = [{channelCode:"same",name:"Channel"}]
+    ToggleFav()
+    check_value("Successful live removal preserves typed VOD collection", true,m.favList.Count() = 0 and m.player.isFavorite = false and ParseJson(m.reg.data.favoritesScopedV1)[0].vodItems.Count() = 3)
     m.scope = other
     FavLoad(true)
     check_value("Other technical context cannot load prior VOD favorites", true,m.vodFavList <> invalid and m.vodFavList.Count() = 0 and m.favList.Count() = 1)

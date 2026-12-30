@@ -2,6 +2,8 @@ function VodFavoriteKind(item as Object) as String
     if item._historySeriesMode = true then return ""
     if not IsAvailableVodSeasonRow(item) then return ""
     if HomeHistoryVodContentId(item) = "" or VodFavoriteLabel(item) = "" then return ""
+    if item.programType <> invalid and Type(item.programType) <> "String" and Type(item.programType) <> "roString" then return ""
+    if item._searchResultKind <> invalid and Type(item._searchResultKind) <> "String" and Type(item._searchResultKind) <> "roString" then return ""
     if IsSeries(item) then return "series"
     return "movie"
 end function
@@ -18,8 +20,11 @@ sub LoadVodFavoriteRows(rows as Object)
             kind = VodFavoriteKind(item)
             key = VodFavoriteKey(item)
             if key <> "" and kind = item._vodFavKind and m.vodFavs[key] = invalid and (item._historyScope = invalid or item._historyScope = CurrentWatchScope())
-                m.vodFavList.Push(item)
-                m.vodFavs[key] = item
+                descriptor = ProjectVodFavoriteDescriptor(item, kind)
+                if descriptor <> invalid
+                    m.vodFavList.Push(descriptor)
+                    m.vodFavs[key] = descriptor
+                end if
             end if
         end if
     end for
@@ -64,18 +69,15 @@ function ToggleVodFavorite(item as Object) as String
                     removed = true
                 else if not seen.DoesExist(rowKey)
                     seen[rowKey] = true
-                    replacement.Push(row)
+                    descriptor = ProjectVodFavoriteDescriptor(row, row._vodFavKind)
+                    if descriptor <> invalid then replacement.Push(descriptor)
                 end if
             end if
         end if
     end for
     if not removed
-        copy = ParseJson(FormatJson(item))
+        copy = ProjectVodFavoriteDescriptor(item, kind)
         if copy = invalid then return "error"
-        copy._vodFavKind = kind
-        copy.name = VodFavoriteLabel(item)
-        copy.Delete("_homeContinueScope")
-        copy.Delete("_homeWatchPosition")
         replacement.Unshift(copy)
     end if
     out = [{scope:scope,items:live,vodItems:replacement}]
@@ -84,11 +86,16 @@ function ToggleVodFavorite(item as Object) as String
     end for
     encoded = FormatJson(out)
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return "error"
-    original = "[]"
-    if reg.Exists("favoritesScopedV1") then original = reg.Read("favoritesScopedV1")
+    existed = reg.Exists("favoritesScopedV1")
+    original = ""
+    if existed then original = reg.Read("favoritesScopedV1")
     if not reg.Write("favoritesScopedV1", encoded) then return "error"
     if not reg.Flush()
-        reg.Write("favoritesScopedV1", original)
+        if existed
+            reg.Write("favoritesScopedV1", original)
+        else
+            reg.Delete("favoritesScopedV1")
+        end if
         reg.Flush()
         return "error"
     end if
@@ -110,4 +117,42 @@ function VodFavoriteLabel(item as Object) as String
         end if
     end for
     return ""
+end function
+
+
+function ProjectVodFavoriteDescriptor(item as Object, kind as String) as Dynamic
+    id = HomeHistoryVodContentId(item)
+    name = VodFavoriteLabel(item)
+    if id = "" or name = "" or VodFavoriteKind(item) <> kind then return invalid
+    ' Identidad y clasificación necesarias para pedir una ficha vigente.
+    ' El grupo externo ya vincula el contexto; no persistir rutas ni licencias.
+    descriptor = {contentId:id,name:name,_vodFavKind:kind}
+    programType = item.programType
+    if Type(programType) = "String" or Type(programType) = "roString"
+        if Len(programType) <= 32 then descriptor.programType = programType
+    end if
+    if item._searchResultKind = "seriesList" or item._searchResultKind = "resourceList" then descriptor._searchResultKind = item._searchResultKind
+    kindType = LCase(Type(item.type))
+    if kindType = "string" or kindType = "rostring" or kindType = "integer" or kindType = "roint"
+        typeValue = SafeStr(item.type)
+        if typeValue = "0" or typeValue = "1" then descriptor.type = typeValue
+    end if
+    ' Una portada sin parámetros ni credenciales puede acompañar al título.
+    ' Las demás se recuperan al solicitar la ficha; nunca copiar URLs de video.
+    for each field in ["posterUrl","showIconUrl","showPosterUrl","coverUrl","imageUrl"]
+        url = item[field]
+        if Type(url) = "String" or Type(url) = "roString"
+            if Len(url) <= 512 and (Left(LCase(url),8) = "https://" or Left(LCase(url),7) = "http://")
+                plain = Instr(1,url,"?") = 0 and Instr(1,url,"#") = 0 and Instr(1,url,"@") = 0 and Instr(1,url," ") = 0
+                for i = 1 to Len(url)
+                    if Asc(Mid(url,i,1)) < 32 then plain = false : exit for
+                end for
+                if plain
+                    descriptor.posterUrl = url
+                    exit for
+                end if
+            end if
+        end if
+    end for
+    return descriptor
 end function

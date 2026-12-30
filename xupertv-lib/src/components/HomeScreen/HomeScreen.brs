@@ -1275,14 +1275,16 @@ sub FavLoad(reload = false as Boolean)
     m.favoritesScope = scope
     m.favoritesPersistenceSuspended = false
 end sub
-sub FavSave()
-    if m.favoritesPersistenceSuspended = true then return
+function FavSave(candidate = invalid as Dynamic) as Boolean
+    if m.favoritesPersistenceSuspended = true then return false
     scope = m.favoritesScope
-    if not IsWatchScope(scope) or CurrentWatchScope() <> scope then return
+    if not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
+    if candidate = invalid then candidate = m.favList
+    if Type(candidate) <> "roArray" then return false
     reg = CreateObject("roRegistrySection", "jglcustoms")
     groups = ReadFavoriteGroups(reg)
-    if groups = invalid then return
-    entry = {scope:scope, items:m.favList}
+    if groups = invalid then return false
+    entry = {scope:scope, items:candidate}
     out = [entry]
     for each group in groups
         if group.scope <> scope
@@ -1292,10 +1294,23 @@ sub FavSave()
         end if
     end for
     encoded = FormatJson(out)
-    ' No sobrescribir favoritos heredados ni desalojar otra cuenta por espacio.
-    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
-    if reg.Write("favoritesScopedV1", encoded) then reg.Flush()
-end sub
+    ' No desplazar otra cuenta ni confirmar el cambio antes del guardado.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return false
+    existed = reg.Exists("favoritesScopedV1")
+    original = ""
+    if existed then original = reg.Read("favoritesScopedV1")
+    if not reg.Write("favoritesScopedV1", encoded) then return false
+    if not reg.Flush()
+        if existed
+            reg.Write("favoritesScopedV1", original)
+        else
+            reg.Delete("favoritesScopedV1")
+        end if
+        reg.Flush()
+        return false
+    end if
+    return CurrentWatchScope() = scope
+end function
 
 function FavItems() as Object
     if m.favoritesPersistenceSuspended = true then return []
@@ -1381,22 +1396,25 @@ sub OnFavToastHide(event as Object)
         m.player.statusMessage = ""
     end if
 end sub
-function ToggleFavItem(it as Object) as Boolean
-    if m.favoritesPersistenceSuspended = true then return false
-    if it = invalid or IsLocked(it) then return false
+function ToggleFavItem(it as Object) as Dynamic
+    scope = CurrentWatchScope()
+    if m.favoritesPersistenceSuspended = true or not IsWatchScope(scope) or m.favoritesScope <> scope then return invalid
+    if it = invalid or IsLocked(it) or not HasValidCatalogIdentity(it) then return invalid
+    if it._historyScope <> invalid and it._historyScope <> scope then return invalid
     code = ItemCode(it)
-    if code = "" then return false
-    added = false
-    if m.favs[code] <> invalid
-        m.favs.Delete(code)
-        filtered = []
-        for each existing in m.favList
-            if ItemCode(existing) <> code then filtered.Push(existing)
-        end for
-        m.favList = filtered
-    else
-        copy = ParseJSON(FormatJson(it))
-        if copy = invalid then return false
+    if code = "" or m.favList = invalid then return invalid
+    candidate = []
+    removed = false
+    for each existing in m.favList
+        if ItemCode(existing) = code
+            removed = true
+        else
+            candidate.Push(existing)
+        end if
+    end for
+    if not removed
+        copy = ParseJson(FormatJson(it))
+        if copy = invalid then return invalid
         if copy._favColumnId = invalid or CoerceInteger(copy._favColumnId) <= 0
             colId = 76182
             catNm = "TV en vivo"
@@ -1409,13 +1427,18 @@ function ToggleFavItem(it as Object) as Boolean
             copy["_favColumnId"] = colId
             copy["_favCategoryName"] = catNm
         end if
-        m.favList.Unshift(copy)
-        m.favs[code] = copy
-        added = true
+        candidate.Unshift(copy)
     end if
-    FavSave()
+    if not FavSave(candidate) then return invalid
+    if CurrentWatchScope() <> scope then return invalid
+    m.favList = candidate
+    m.favs = {}
+    m.favs.SetModeCaseSensitive()
+    for each row in candidate
+        m.favs[ItemCode(row)] = row
+    end for
     RefreshFavCategoryLabel()
-    return added
+    return not removed
 end function
 function HasValidCatalogIdentity(item as Object) as Boolean
     for each field in ["channelCode", "contentId", "id"]
@@ -4676,6 +4699,10 @@ sub ToggleFav()
     if IsLocked(it) then return
     if ItemCode(it) = "" then return
     added = ToggleFavItem(it)
+    if added = invalid
+        ShowUiNotice("No se pudo guardar Favoritos")
+        return
+    end if
     if m.player.visible and SafeStr(m.player.channelCode) <> "" and SafeStr(m.player.channelCode) = SafeStr(it.channelCode)
         m.player.isFavorite = added
     end if
@@ -5287,6 +5314,10 @@ sub OnPlayerMenuAction(event as Object)
             cur = m.items[m.gridIdx]
             if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                 added = ToggleFavItem(cur)
+                if added = invalid
+                    ShowFavToast("No se pudo guardar Favoritos")
+                    return
+                end if
                 m.player.isFavorite = added
                 ShowFavToast(Tern(added, "Agregado a Favoritos: " + SafeStr(cur.name), "Quitado de Favoritos: " + SafeStr(cur.name)))
             end if
