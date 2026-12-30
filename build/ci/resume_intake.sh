@@ -24,10 +24,10 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        experimental-segment-contract:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-segment-contract) ;;
+        ordinary-pr-integration:refs/heads/develop:refs/heads/feature/ordinary-pr-integration) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
-    [ "$base" = 1fe67699ac5d828365cd5da1108f0329c3a84635 ] || fail "Exact reviewed base differs"
+    [ "$base" = d265d0c8a3217d7d841b363bbcd1c53f110f117e ] || fail "Exact reviewed base differs"
     case "$head:$sha:$carrier:$size:$commits" in *PENDING*) fail "Reviewed payload identity is pending" ;; esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
     g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor:refs/anchors/$lane"
