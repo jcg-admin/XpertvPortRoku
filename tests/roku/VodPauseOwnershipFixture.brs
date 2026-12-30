@@ -38,6 +38,10 @@ sub ArrangePause()
     m.osd={visible:false}
     m.osdMode="vod"
     m.vodSourceInstalled=true
+    m.vodIgnoreTerminal=false
+    m.playingVod=false
+    m.playingBridge=false
+    m.bridgeUsed=false
     m.vodPlaybackState="PLAYBACK_PLAYING"
     m.vodGen=5
     m.audioMenuPlaybackSerial=6
