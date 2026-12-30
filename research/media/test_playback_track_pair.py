@@ -1,5 +1,6 @@
 """Comprueba selecciones independientes de audio y texto en un MKV sintético."""
 
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -7,6 +8,7 @@ import unittest
 
 from run_synthetic_media_matrix import check_tone
 from test_subtitle_conservation import invoke, observe
+from track_selection import select_track_maps
 
 
 class PlaybackTrackPairTest(unittest.TestCase):
@@ -30,9 +32,11 @@ class PlaybackTrackPairTest(unittest.TestCase):
                    "-metadata:s:a:1", "language=spa", "-metadata:s:s:0", "language=eng",
                    "-metadata:s:s:1", "language=spa", source)
             expected_subtitle = {"spa": observe(probe, source)["spa"]}
+            inventory = json.loads(invoke(probe, "-show_streams", "-of", "json", source))["streams"]
             for audio, output in (("eng", correct), ("spa", crossed)):
+                audio_map, subtitle_map = select_track_maps(inventory, audio, "spa")
                 invoke(ffmpeg, "-copyts", "-i", source, "-map", "0:v:0", "-map",
-                       f"0:a:m:language:{audio}", "-map", "0:s:m:language:spa",
+                       audio_map, "-map", subtitle_map,
                        "-c", "copy", output)
                 self.assertEqual(observe(probe, output), expected_subtitle)
 
