@@ -50,6 +50,11 @@ end sub
 sub Main()
     m.failures = 0
     m.requests = []
+    if IncludeHorizontalRail()
+        CheckHorizontalRail()
+        print "FAILURES="; m.failures
+        return
+    end if
     m.vodDetailItem = {contentId:"series-root",posterUrl:"series-art"}
     m.vodDetailSeries = m.vodDetailItem
     m.vodDetailMode = "series"
@@ -65,11 +70,11 @@ sub Main()
     OnVodDetailResp(Reply(m.detailTask, listing))
     check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
     check_value("Only the eligible embedded chapter stays available without a request", true, m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]" and m.vodDetailSeasons[0].episodes[0].posterUrl = "episode-art")
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     retired = m.detailTask
     check_value("Selecting a season requests its ID, not a chapter ID", true, retired <> invalid and m.requests.Peek() = "season-two")
-    HandleVodDetailKey("left")
+    HandleVodDetailKey("up")
     if retired <> invalid then OnVodDetailResp(Reply(retired,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"stale"}]}}))
     check_value("Cancel releases the transfer and its late response cannot publish", true, retired <> invalid and retired.control = "STOP" and m.detailTask = invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
     HandleVodDetailKey("OK")
@@ -93,7 +98,7 @@ sub Main()
         HandleVodDetailKey("OK")
         check_value("Reopening the loaded season reuses its cached chapters", true, m.requests.Count() = requestCount and m.vodDetailRegion = "episodes")
         HandleVodDetailKey("left")
-        HandleVodDetailKey("down")
+        HandleVodDetailKey("right")
         HandleVodDetailKey("OK")
         closing = m.detailTask
         HandleVodDetailKey("back")
@@ -134,16 +139,16 @@ sub CheckSeasonEpisodeFocus()
     HandleVodDetailKey("OK")
     HandleVodDetailKey("down")
     HandleVodDetailKey("left")
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     check_value("A second season uses its own focus, even with an overlapping episode ID", true, m.vodDetailEpisodeIdx = 0 and m.vodDetailSeasons[1].episodes[m.vodDetailEpisodeIdx].contentId = "chapter-other")
     HandleVodDetailKey("left")
-    HandleVodDetailKey("up")
+    HandleVodDetailKey("left")
     HandleVodDetailKey("OK")
     check_value("Returning to a cached season remembers the selected episode", true, m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[0].episodes[m.vodDetailEpisodeIdx].contentId = "chapter-chosen")
     HandleVodDetailKey("left")
     m.vodDetailSeasons[0].episodes = [third, shared, selected]
-    HandleVodDetailKey("right")
+    HandleVodDetailKey("down")
     check_value("Focus resolves the episode by ID rather than old index or title", true, m.vodDetailEpisodeIdx = 2 and m.vodDetailRegion = "episodes" and m.requests.Count() = count)
 end sub
 
@@ -161,7 +166,7 @@ sub CheckDuplicateSeasonDirectory()
     OnVodDetailResp(Reply(firstOwner, listing))
     for each season in m.vodDetailSeasons
         if season.seasonId = "selected-season" then exit for
-        HandleVodDetailKey("down")
+        HandleVodDetailKey("right")
     end for
     active = m.vodDetailSeasons[m.vodDetailSeasonIdx]
     check_value("Duplicate entries for one season ID do not split its loaded episodes", true, m.vodDetailSeasons.Count() = 2 and active.seasonId = "selected-season" and active.loaded = true)
@@ -184,11 +189,11 @@ sub CheckEmptySeasonFocus()
     OnVodDetailResp(Reply(m.detailTask, {assetData:{contentId:"empty-season",simpleProgramList:[]}}))
     check_value("An empty season response leaves focus on the season row", "seasons", m.vodDetailRegion)
     count = m.requests.Count()
-    HandleVodDetailKey("right")
-    check_value("Confirming the cached empty season keeps focus without another request", true, m.vodDetailRegion = "seasons" and m.requests.Count() = count)
     HandleVodDetailKey("down")
+    check_value("Confirming the cached empty season keeps focus without another request", true, m.vodDetailRegion = "seasons" and m.requests.Count() = count)
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    check_value("Down and OK can enter the adjacent season without pressing Left first", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "episodes")
+    check_value("Right and OK can enter the adjacent season without pressing Left first", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "episodes")
 end sub
 
 sub CheckMalformedSeasonCanRetry()
@@ -211,7 +216,7 @@ sub CheckMalformedSeasonCanRetry()
     end if
     check_value("Only the retry publishes its eligible chapter and enters episodes", true, m.vodDetailRegion = "episodes" and m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "recovered")
     m.vodDetailRegion = "seasons"
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"blocked",isLock:true}]}}))
     check_value("A correctly restricted episode stays hidden and does not force retry", true, m.vodDetailSeasons[1].loaded and not m.vodDetailSeasons[1].failed and m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
@@ -230,12 +235,12 @@ sub CheckEpisodeArtworkFallback()
     OnVodDetailResp(Reply(m.detailTask, {assetData:{posterUrl:"title-art",simpleProgramList:[{contentId:"artless",seasonNumber:1},{contentId:"specific",seasonNumber:1,posterUrl:"chapter-art"},{contentId:"blocked",seasonNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"art-title",seasonNumber:1},{contentId:"art-season",seasonNumber:2},{contentId:"no-art-season",seasonNumber:3}]}}))
     check_value("Missing chapter artwork inherits owned title detail artwork", "title-art", m.vodDetailSeasons[0].episodes[0].posterUrl)
     check_value("Chapter own artwork and restrictions remain authoritative", true, m.vodDetailSeasons[0].episodes.Count() = 2 and m.vodDetailSeasons[0].episodes[1].posterUrl = "chapter-art")
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"art-season",posterUrl:"season-art",simpleProgramList:[{contentId:"season-chapter"}]}}))
     check_value("Remote season art precedes title fallback", "season-art", m.vodDetailSeasons[1].episodes[0].posterUrl)
     HandleVodDetailKey("left")
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"no-art-season",simpleProgramList:[{contentId:"another-chapter"}]}}))
     check_value("Remote season without artwork inherits retained title detail", "title-art", m.vodDetailSeasons[2].episodes[0].posterUrl)
@@ -282,7 +287,7 @@ sub CheckEpisodeOrder()
         ids.Push(ep.contentId)
     end for
     check_value("Embedded chapters sort by numeric number with stable equal and unknown order", "two,same-number,ten,unknown", ids.Join(","))
-    HandleVodDetailKey("down")
+    HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
     OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second-season",simpleProgramList:[{contentId:"later",seriesNumber:10},{contentId:"earlier",episodeNumber:3}]}}))
     ids = []
@@ -296,4 +301,29 @@ sub CheckEpisodeOrder()
 end sub
 
 sub RetireVodDetailPoster()
+end sub
+
+sub CheckHorizontalRail()
+    m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailLoading = false : m.vodErrorActive = false
+    m.vodDetailSeries = {contentId:"root"}
+    m.vodDetailSeasons = [{seasonId:"first",loaded:true,episodes:[{contentId:"a"}]}, {seasonId:"second",loaded:false,episodes:[]}, {seasonId:"third",loaded:true,episodes:[{contentId:"c"}]}]
+    HandleVodDetailKey("right")
+    check_value("Right changes selected season without loading it", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "seasons" and m.requests.Count() = 0)
+    HandleVodDetailKey("down")
+    request = m.detailTask
+    correct = false
+    if request <> invalid then correct = m.requests.Peek() = "second"
+    check_value("Down loads the selected season ID", true, correct)
+    HandleVodDetailKey("right")
+    check_value("Moving right cancels the old request", true, m.detailTask = invalid and m.vodDetailSeasonIdx = 2)
+    if request <> invalid then OnVodDetailResp(Reply(request,{assetData:{simpleProgramList:[{contentId:"late"}]}}))
+    check_value("The retired response cannot populate a different season", true, m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailSeasons[2].episodes.Count() = 1)
+    HandleVodDetailKey("OK")
+    check_value("OK enters the cached selected season", true, m.vodDetailSeasonIdx = 2 and m.vodDetailRegion = "episodes")
+    HandleVodDetailKey("up")
+    check_value("Up from first chapter returns to the season rail", "seasons", m.vodDetailRegion)
+    HandleVodDetailKey("right")
+    check_value("The rail does not wrap beyond its final season", 2, m.vodDetailSeasonIdx)
 end sub
