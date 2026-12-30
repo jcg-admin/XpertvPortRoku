@@ -1905,3 +1905,27 @@ unidades pendientes (197 revisión semántica y 36 conciliación),
 antecedentes, denominadores y estado de aceptación. No se
 regenera otro libro sin un cambio material; véase
 :doc:`/project-management/execution-register`.
+
+Corrección posterior a LAB-0013: inventario nativo tardío
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sobre el corte babff5d9 se reprodujeron dos fallas por el orden
+de avisos asíncronos, sin modificar el laboratorio admitido:
+
+* AUD-02: 7a505ebb RED 12 PASS/2 FAIL a 3447d155 GREEN 14/14.
+* SUB-02: 4ce5093e RED 38 PASS/2 FAIL a 149dc666 GREEN 40/40.
+
+Los arneses run_audio_tracks_owner y run_caption_roster
+ejecutan funciones productivas; comprueban propiedad del
+intento, rechazo de epoch, ID o idioma ambiguo, solicitud
+sustituida y restauración de alternativa única. Para CC
+comprueban además Off/overlay y modo condicional conservado.
+Quality reprodujo los cuatro cortes independientes con Node
+22.16.0 y BRS 0.45; las compilaciones independientes de app
+y biblioteca (BSC 0.73.9, 9/153 entradas) pasaron. Las
+poblaciones vecinas no se suman a estos controles.
+
+Estas correcciones no atribuyen audio audible ni subtítulos
+visibles/sincronizados a pruebas sintéticas. Los oráculos de
+AUD-01/02 y SUB-01/02 continúan pendientes por dispositivo.
+No se reconstruye LAB-0013 ni se adjudica otro laboratorio.
