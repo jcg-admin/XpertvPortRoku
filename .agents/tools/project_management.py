@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 
 import execution_register
 import planning_control
+from project_management_text_continuation import project_workbook_model, validate_projection
 import project_management_reconciliation
 import project_management_reproduced
 import project_management_populations
@@ -775,7 +776,9 @@ def main():
     parser.add_argument("--review-queue", type=Path)
     args = parser.parse_args()
     model = build(ROOT)
-    args.output.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n")
+    projected = project_workbook_model(model)
+    validate_projection(projected)
+    args.output.write_text(json.dumps(projected, ensure_ascii=False, indent=2) + "\n")
     if args.summary:
         args.summary.write_text(json.dumps(model["summary"], ensure_ascii=False, indent=2) + "\n")
     if args.review_queue:
