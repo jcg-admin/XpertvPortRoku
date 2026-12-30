@@ -25,6 +25,7 @@ function CreateSubtitleCache() as Object
     return cache
 end function
 sub ResetSubContent()
+    m.captionOffRequested = false
     retiringNativeTrack = m.nativeSubTrack
     m.nativeSubTrack = ""
     ' Revoca sólo la pista que este título seleccionó en Video.

@@ -28,6 +28,7 @@ function GetSubChoices() as Object
     items = []
     ' El modo del Video refleja también las elecciones del sistema Roku.
     ' Un modo condicional selecciona pista, pero no acredita que sea visible.
+    mode = ""
     nativeEnabled = SafeStr(m.nativeSubTrack) <> ""
     if m.video <> invalid
         mode = CaptionFieldText(m.video.globalCaptionMode)
@@ -36,7 +37,12 @@ function GetSubChoices() as Object
     end if
     nativeEnabled = m.subLangIdx < 0 and nativeEnabled
     offActive = (m.subLangIdx < 0 and not nativeEnabled)
-    items.Push({ kind: "off", label: "Apagados (Off)", active: offActive })
+    offConfirmed = m.subLangIdx < 0 and mode = "Off"
+    offRequested = offActive and m.captionOffRequested = true
+    offLabel = "Apagados (Off)"
+    if m.osdMode = "vod" and not offConfirmed then offLabel = "Apagar subtítulos"
+    items.Push({ kind: "off", label: offLabel, active: offActive,
+        offConfirmed: offConfirmed, offRequested: offRequested })
     if m.osdMode = "vod"
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
@@ -122,6 +128,7 @@ sub ApplySubChoice(it as Object)
         if current.url = "" or current.url <> it.url then return
     end if
     if it.kind = "off"
+        m.captionOffRequested = true
         m.nativeCaptionPreference = invalid
         m.subLangIdx = -1
         m.nativeSubTrack = ""
@@ -130,6 +137,7 @@ sub ApplySubChoice(it as Object)
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         FlashAV("Subtítulos: Apagados")
     else if it.kind = "srt"
+        m.captionOffRequested = false
         m.nativeCaptionPreference = invalid
         m.nativeSubTrack = ""
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
@@ -145,6 +153,7 @@ sub ApplySubChoice(it as Object)
         if not counts.DoesExist(requested) or counts[requested] <> 1 then return
         SubOff()
         m.subLangIdx = -1
+        m.captionOffRequested = false
         m.nativeSubTrack = requested
         if m.osdMode = "vod" and m.top <> invalid then RememberNativeCaptionRequest(requested)
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "On"
@@ -185,6 +194,7 @@ sub OnCaptionProjectionChanged(event as Object)
     if field <> "availablesubtitletracks"
         if CaptionFieldText(event.GetData()) <> CaptionFieldText(m.video[field]) then return
     end if
+    if field = "globalcaptionmode" and (m.video.globalCaptionMode = "On" or m.video.globalCaptionMode = "Instant replay" or m.video.globalCaptionMode = "When mute") then m.captionOffRequested = false
     if m.nativeCaptionPreference <> invalid
         if field = "currentsubtitletrack" then ConfirmNativeCaptionPreference()
         if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid

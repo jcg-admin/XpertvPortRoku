@@ -83,7 +83,7 @@ sub CheckTrackPanelFocus()
     m.menuSubCursor = 0
     m.rows = [{id:"audio",hasSub:true},{id:"subs",hasSub:true}]
     m.audioChoices = [{kind:"native",trackId:"spa",label:"Español",active:true},{kind:"native",trackId:"eng",label:"Inglés"}]
-    m.captionChoices = [{kind:"off",trackId:"off",label:"Apagados",active:true},{kind:"srt",trackId:"srt",label:"SRT"}]
+    m.captionChoices = [{kind:"off",trackId:"off",label:"Apagados",active:true,offConfirmed:true},{kind:"srt",trackId:"srt",label:"SRT"}]
     m.video = {content:{}}
     m.appliedMode = ""
     m.menuAudioDirty = false
