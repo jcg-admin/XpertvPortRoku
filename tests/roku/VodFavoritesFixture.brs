@@ -139,6 +139,11 @@ sub Main()
         print "FAILURES="; m.failures
         return
     end if
+    if CheckOverviewFavoriteOptions()
+        ExerciseOverviewFavoriteOptions()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckOverviewSingle()
         ExerciseOverviewSingle()
         print "FAILURES=";m.failures
@@ -837,4 +842,33 @@ sub ExerciseOverviewSingle()
     m.fixtureHistory=[] : m.player.visible=false : m.homeOverviewReturn=invalid : m.remotePages=0
     LoadCategoriesForSection()
     check_value("No genuine rows still falls back to real exploration",true,IsHomeShelf("explore") and m.remotePages=1)
+end sub
+
+sub ExerciseOverviewFavoriteOptions()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope
+    original=FormatJson([{scope:scope,items:[],vodItems:[{contentId:"movie",name:"Real movie",_vodFavKind:"movie"}]}])
+    m.reg={data:{favoritesScopedV1:original},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush,reject:false,mutatingRejects:0,flushes:0}
+    FavLoad(true)
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""} : m.vodDetailMode=""
+    m.top={visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7}]
+    m.fixtureProgress=[]
+    LoadCategoriesForSection()
+    HandleRemoteKey("options")
+    dlg=m.vodFavoriteDialog
+    check_value("Options on overview favorite opens existing cancel-first action",true,dlg<>invalid and dlg.buttons[0]="Cancelar" and dlg.buttons[1]="Quitar de Favoritos")
+    if dlg<>invalid then SelectFavoriteAction(dlg,0)
+    check_value("Canceled favorite returns exact overview card without writing",true,dlg<>invalid and IsHomeShelf("overview") and m.homeOverview.rowIndex=0 and m.reg.data.favoritesScopedV1=original)
+    m.top.scene.dialog=invalid
+    HandleRemoteKey("options")
+    dlg=m.vodFavoriteDialog
+    if dlg<>invalid then SelectFavoriteAction(dlg,1)
+    check_value("Removing favorite recomposes remaining genuine Live row",true,dlg<>invalid and FavoriteVodRows("movie").Count()=0 and IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent-live")
+    if IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 then HandleRemoteKey("options")
+    check_value("Explicit Live context option toggles actual favorite without tuning",true,m.favs.a<>invalid and m.tunes=0 and IsHomeShelf("overview"))
+    check_value("No contextual option starts playback or requests remote catalog",true,m.tunes=0 and m.remotePages=0)
 end sub

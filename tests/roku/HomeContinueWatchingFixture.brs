@@ -57,6 +57,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
 end sub
 sub Main()
     m.failures = 0
+    if IncludeOverviewOptions()
+        CheckOverviewContinueOptions()
+        return
+    end if
     if IncludeLegacyDescriptor()
         CheckLegacyContinueDescriptor()
         return
@@ -390,4 +394,26 @@ sub CheckLegacyContinueDescriptor()
     rows=HomeContinueWatchingRows()
     check_value("A real title alias remains usable when name is absent",true,rows.Count()=1 and rows[0].name="Title only")
 
+end sub
+
+sub CheckOverviewContinueOptions()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope
+    m.history=[{_historyScope:scope,_historyKind:"vod",contentId:"episode",name:"Episode",_historySeriesMode:true,_historySeriesContentId:"season"},{_historyScope:scope,_historyKind:"vod",contentId:"movie",name:"Movie"}]
+    original=FormatJson([{scope:scope,contentId:"episode",seriesId:"season",position:42}])
+    m.reg={data:{watchProgress:original,historyScopedV1:"history-unchanged",favoritesScopedV1:"favorites-unchanged"},Exists:RemoveRegistryExists,Read:RemoveRegistryRead,Write:RemoveRegistryWrite,Flush:RemoveRegistryFlush}
+    m.NAV=[{id:"home",vodCol:76177,label:"Inicio"}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.remotePages=0 : m.vodFilter="all"
+    m.player={visible:false} : m.vodDetailMode=""
+    m.scene={dialog:invalid} : m.top={visible:true,GetScene:RemoveFixtureScene,scene:m.scene}
+    LoadCategoriesForSection()
+    dlg=OpenRemoveFixture()
+    check_value("Options on visible Continue overview opens existing cancel-first prompt",true,dlg<>invalid and dlg.buttons[0]="Cancelar" and dlg.buttons[1]="Quitar progreso")
+    if dlg<>invalid then OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",0))
+    check_value("Cancel restores exact overview focus and preserves progress",true,dlg<>invalid and IsHomeShelf("overview") and m.homeOverview.rowIndex=0 and m.homeOverview.cardIndex=0 and m.reg.data.watchProgress=original)
+    dlg=OpenRemoveFixture()
+    if dlg<>invalid then OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Confirmed progress removal recomposes remaining real recent row",true,dlg<>invalid and m.reg.data.watchProgress="[]" and IsHomeShelf("overview") and m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent")
+    check_value("Overview option mutation cannot remove history or favorites or start playback",true,m.reg.data.historyScopedV1="history-unchanged" and m.reg.data.favoritesScopedV1="favorites-unchanged" and m.started=invalid and m.remotePages=0)
 end sub
