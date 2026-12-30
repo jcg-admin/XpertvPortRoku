@@ -1390,7 +1390,10 @@ sub SavePendingLive()
     m.liveSessionChannelId = record.channelId
     m.liveSessionCatId = record.categoryId
     m.savedLiveCatIdx = m.catIdx
-    if sig = m.lastSavedSignature then return
+    if sig = m.lastSavedSignature
+        if Type(data.historyItem) = "roAssociativeArray" and SafeStr(data.historyItem.channelCode) = record.channelCode then HistoryAdd(data.historyItem,"live",true)
+        return
+    end if
     reg = CreateObject("roRegistrySection", "jglcustoms")
     rows = ReadLastLiveRows(reg)
     if rows = invalid then return
@@ -1409,6 +1412,7 @@ sub SavePendingLive()
     if not reg.Flush() then return
     m.lastSavedSignature = sig
     m.startupRecord = record
+    if Type(data.historyItem) = "roAssociativeArray" and SafeStr(data.historyItem.channelCode) = record.channelCode then HistoryAdd(data.historyItem,"live",true)
 end sub
 function ReadFavoriteGroups(reg as Object) as Dynamic
     if reg = invalid then return invalid
@@ -1684,7 +1688,7 @@ function HistoryItems() as Object
     if CurrentWatchScope() <> scope then return []
     return safe
 end function
-sub HistoryAdd(it as Object, kind as String)
+sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return
     if kind <> "live" and kind <> "vod" then return
@@ -1695,6 +1699,7 @@ sub HistoryAdd(it as Object, kind as String)
     end if
     copy = ProjectHistoryDescriptor(it, kind, scope)
     if copy = invalid then return
+    if kind = "live" and confirmed then copy._historyLiveConfirmed = true
     key = ItemCode(copy)
     if kind = "vod" then key = SafeStr(copy.contentId)
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -1714,6 +1719,7 @@ sub HistoryAdd(it as Object, kind as String)
             if kind = "vod" then oldKey = SafeStr(old.contentId)
             sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
             if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
+            if sameEntry and kind = "live" and not confirmed and old._historyLiveConfirmed = true then return
             if not sameEntry and ownCount < 10
                 out.Push(old)
                 ownCount++
@@ -1726,7 +1732,24 @@ sub HistoryAdd(it as Object, kind as String)
     encoded = FormatJson(out)
     ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
-    if reg.Write("historyScopedV1", encoded) then reg.Flush()
+    if kind = "live" and confirmed
+        existed = reg.Exists("historyScopedV1")
+        prior = ""
+        if existed then prior = reg.Read("historyScopedV1")
+        if not reg.Write("historyScopedV1",encoded) then return
+        if reg.Flush()
+            m.homeRecentLiveStorageUncertain = false
+        else
+            m.homeRecentLiveStorageUncertain = true
+            if existed
+                if reg.Write("historyScopedV1",prior) then reg.Flush()
+            else
+                if reg.Delete("historyScopedV1") then reg.Flush()
+            end if
+        end if
+    else
+        if reg.Write("historyScopedV1", encoded) then reg.Flush()
+    end if
 end sub
 
 sub RenderRail()
@@ -4633,6 +4656,7 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.livePreviewOwner = {item:it, protected:protected, columnId:columnId, categoryName:catName}
     m.player.channelCode = it.channelCode
     it["_historyColumnId"] = columnId
+    if m.pendingLiveSave <> invalid then m.pendingLiveSave.historyItem = it
     HistoryAdd(it, "live")
     if fullscreen then m.player.poke = true
 end sub

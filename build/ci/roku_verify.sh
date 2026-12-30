@@ -170,6 +170,7 @@ run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
 run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green
+run_directed run_live_last_channel_owner history-green
 run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
