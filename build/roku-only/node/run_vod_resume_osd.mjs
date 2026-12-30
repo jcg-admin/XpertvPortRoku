@@ -42,6 +42,17 @@ try {
   if (checkMenu) expected.push(...(phase === "menu-layer-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS"] : Array(5).fill("PASS")));
   if (liveNavigation) expected.push(...(phase === "live-navigation-red" ? ["FAIL","PASS","FAIL","PASS","FAIL"] : Array(5).fill("PASS")));
   assert.deepEqual(outcomes, expected);
+  if (phase === "green") {
+    const xml = readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml"),"utf8");
+    assert.match(xml,/<field id="liveNavigationAvailable" type="boolean" value="false" onChange="OnLiveNavigationAvailable"/);
+    const group = xml.match(/<Group id="liveNavigationHints" visible="false">[\s\S]*?<\/Group>/)?.[0];
+    assert.ok(group);
+    assert.match(group,/Arriba\/Abajo: Canal/);
+    assert.match(group,/Izquierda: Lista/);
+    assert.match(group,/pkg:\/images\/ui\/list\.png/);
+    assert.match(xml,/OK: Menú/);
+    assert.match(xml,/Atrás: Volver/);
+  }
   assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : phase === "menu-layer-red" ? /FAILURES= 4\s*$/ : phase === "live-navigation-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, {recursive:true, force:true});
