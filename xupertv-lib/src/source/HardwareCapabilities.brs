@@ -5,6 +5,12 @@ function Hardware_Decode(di as Object, spec as Object) as Dynamic
     decision = answer.result
     decisionType = Type(decision)
     if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
+    ' El SDK devuelve result=false y updated cuando propone otro formato.
+    ' Un resultado positivo que declara cambios no confirma la consulta exacta.
+    if decision = true and answer.DoesExist("updated")
+        if Type(answer.updated) <> "String" and Type(answer.updated) <> "roString" then return invalid
+        if answer.updated.Trim() <> "" then return invalid
+    end if
     return decision
 end function
 function Hardware_DecodeAudio(di as Object, codec as String) as Dynamic
@@ -154,6 +160,8 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
         mainProfile = info.hevcMain4k
         mainTenProfile = info.hevcMain10
     else
+        ' Una consulta de familia no prueba resoluciones UHD sin sondeo específico.
+        if height > 1080 and family <> false then return invalid
         return family
     end if
     ' Sin perfil de la fuente, no decidir con respuestas contradictorias.
@@ -232,8 +240,23 @@ function Hardware_Detect() as Object
     end if
     os = di.GetOSVersion()
     osText = "No determinado"
-    if os <> invalid
-        osText = SafeStr(os.major) + "." + SafeStr(os.minor) + "." + SafeStr(os.revision) + " build " + SafeStr(os.build)
+    if Type(os) = "roAssociativeArray"
+        complete = true
+        for each key in ["major","minor","revision","build"]
+            part = os[key]
+            if Type(part) <> "String" and Type(part) <> "roString"
+                complete = false
+                exit for
+            end if
+            if Len(part) = 0
+                complete = false
+                exit for
+            end if
+            for index = 1 to Len(part)
+                if Instr(1,"0123456789",Mid(part,index,1)) = 0 then complete = false
+            end for
+        end for
+        if complete then osText = os.major + "." + os.minor + "." + os.revision + " build " + os.build
     end if
     return {
         model: model, modelName: modelName, modelNumber: modelNumber,
