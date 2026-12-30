@@ -63,6 +63,12 @@ sub Main()
     m.started = invalid
     OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
     check_value("Duplicate action is retired before new playback", true, m.started = invalid)
+    m.player.vodContentId = "c" : m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodEpisodeNavigationEpoch = 8
+    m.player.episodeNavigation = BuildVodEpisodeNavigation("c","season",8)
+    previousAction = {epoch:8,contentId:"c",seriesId:"season",targetId:"b",direction:"previous"}
+    OnVodEpisodeAction({owner:m.player,payload:previousAction,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Manual previous saves the current episode and starts its distinct predecessor", true, m.started.id = "b" and m.started.parent = "season" and m.player.saved[0] = "c" and m.vodDetailEpisodeIdx = 1)
     m.vodDetailSeasons[0].episodes[1].isLock = true
     result = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[0], "c", "season", -1, ValidEpisode, AllowedEpisode)
     check_value("A protected neighboring chapter is never selected", invalid, result)
