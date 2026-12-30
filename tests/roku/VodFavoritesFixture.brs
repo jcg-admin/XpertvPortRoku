@@ -171,7 +171,7 @@ sub Main()
     m.reg.reject = false
     FavSave()
     groups = ParseJson(m.reg.data.favoritesScopedV1)
-    check_value("Live save retains same scoped movie and series collection", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 3)
+    check_value("Live save retains scoped VOD collection including hidden locked row", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 4)
     FavLoad(true)
     check_value("Cold re-entry restores VOD exact kinds", true,m.vodFavList <> invalid and m.vodFavList.Count() = 3)
     m.NAV = [{id:"vivo",label:"TV en vivo"}] : m.navIdx = 0 : m.catIdx = 0
@@ -195,7 +195,7 @@ sub Main()
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.items = [{channelCode:"same",name:"Channel"}]
     ToggleFav()
-    check_value("Successful live removal preserves typed VOD collection", true,m.favList.Count() = 0 and m.player.isFavorite = false and ParseJson(m.reg.data.favoritesScopedV1)[0].vodItems.Count() = 3)
+    check_value("Successful live removal preserves all private VOD rows", true,m.favList.Count() = 0 and m.player.isFavorite = false and ParseJson(m.reg.data.favoritesScopedV1)[0].vodItems.Count() = 4)
     m.scope = other
     FavLoad(true)
     check_value("Other technical context cannot load prior VOD favorites", true,m.vodFavList <> invalid and m.vodFavList.Count() = 0 and m.favList.Count() = 1)
@@ -204,6 +204,7 @@ sub Main()
         ExerciseLiveDescriptor(other)
     else
         ExerciseVodDescriptor(other)
+        if CheckVodPreservation() then ExerciseVodPreservation(other)
     end if
 end sub
 
@@ -272,4 +273,54 @@ sub ExerciseVodDescriptor(other as String)
     check_value("Valid image survives actual scoped persistence", "added", ToggleVodFavorite({contentId:"safe-art",name:"Safe art",posterUrl:"https://fixture.invalid/cover.jpeg"}))
     FavLoad(true)
     check_value("Cold reload preserves valid image only", "https://fixture.invalid/cover.jpeg", m.vodFavList[0].posterUrl)
+end sub
+
+
+sub ExerciseVodPreservation(other as String)
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    publicRow={contentId:"admitted",name:"Public",_vodFavKind:"movie",opaque:"retain"}
+    locked={contentId:"admitted",name:"Locked duplicate",_vodFavKind:"movie",isLock:true,opaque:"retain"}
+    unknown={contentId:"unknown",name:"Unknown restriction",_vodFavKind:"movie",restricted:"unknown"}
+    wrongScope={contentId:"wrong",name:"Conflicting scope",_vodFavKind:"movie",_historyScope:m.scope,_homeContinueScope:other}
+    wrongKind={contentId:"wrong-kind",name:"Wrong kind",_vodFavKind:"series"}
+    hiddenKind={contentId:"wrong-history",name:"Wrong history",_vodFavKind:"movie",_historyKind:"live"}
+    opaque={legacy:"retain",nested:{version:2}}
+    foreign={contentId:"foreign",name:"Foreign",_vodFavKind:"movie"}
+    rows=[publicRow,locked,unknown,wrongScope,wrongKind,hiddenKind,opaque,"legacy-row"]
+    original=FormatJson([{scope:m.scope,items:[],vodItems:rows},{scope:other,items:[],vodItems:[foreign]}])
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    check_value("Only admitted VOD rows are projected",true,m.vodFavList.Count()=1 and m.vodFavList[0].contentId="admitted" and m.vodFavList[0].opaque=invalid)
+    check_value("Cold projection never rewrites raw rows",original,m.reg.data.favoritesScopedV1)
+    check_value("Unknown restriction cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",restricted:"unknown"}))
+    check_value("Malformed lock flag cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",isLock:"false"}))
+    check_value("Conflicting continue scope cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_historyScope:m.scope,_homeContinueScope:other}))
+    check_value("Conflicting history kind cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_historyKind:"live"}))
+    check_value("Contradictory typed kind cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_vodFavKind:"series"}))
+    check_value("Malformed continue scope cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_homeContinueScope:[m.scope]}))
+    check_value("Rejected toggles preserve raw registry",original,m.reg.data.favoritesScopedV1)
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    outcome=ToggleVodFavorite({contentId:"new",name:"New",restricted:0,isLock:false,sourceUrl:"fixture-private"})
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Explicit safe addition retains every raw prior row",true,outcome="added" and groups[0].vodItems.Count()=9)
+    if groups[0].vodItems.Count()=9
+        retained=[]
+        for i=1 to groups[0].vodItems.Count()-1
+            retained.Push(groups[0].vodItems[i])
+        end for
+        check_value("Raw previous row values and order are preserved",FormatJson(rows),FormatJson(retained))
+    else
+        check_value("Raw previous row values and order are preserved",true,false)
+    end if
+    check_value("New descriptor excludes private route",true,groups[0].vodItems[0].sourceUrl=invalid)
+    outcome=ToggleVodFavorite({contentId:"admitted",name:"Public"})
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Explicit removal preserves opaque same-id locked duplicate",true,outcome="removed" and groups[0].vodItems.Count()=8 and m.vodFavList.Count()=1 and m.vodFavList[0].contentId="new")
+    found=false
+    for each row in groups[0].vodItems
+        if FormatJson(row)=FormatJson(locked) then found=true
+    end for
+    check_value("Locked duplicate remains untouched and hidden",true,found)
+    check_value("Other scope remains intact",FormatJson([foreign]),FormatJson(groups[1].vodItems))
 end sub
