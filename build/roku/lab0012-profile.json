@@ -1,7 +1,7 @@
 {
   "schema": "xpr_reviewed_laboratory_v1",
   "laboratory": "LAB-0012",
-  "source_revision": "6b3aed475f0a566c281fae41bcc8e7aaf527516d",
+  "source_revision": "2629b7a427c972ae896fead63403c9171c53f213",
   "red_revision": "f36c305d0d18d4f6afeda8dc38d9d9bdbb17c658",
   "functional_recipe": "native-playback-continuity-v1",
   "baseline_sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95"
