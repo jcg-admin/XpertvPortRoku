@@ -4,7 +4,8 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-const [source, brs] = process.argv.slice(2);
+const [source, brs, mode] = process.argv.slice(2);
+const reuse = mode === "reuse";
 assert.ok(source && brs, "Usage: run_vod_detail_poster.mjs <source> <brs>");
 const read = path => readFileSync(join(source, path), "utf8");
 const artwork = read("components/HomeScreen/CatalogPosterArtwork.brs");
@@ -37,13 +38,15 @@ try {
   const script = join(work, "Probe.brs");
   const fixtures = ["VodDetailPosterFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
-  writeFileSync(script, [artwork, safeStr[0], ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
+  const extract = (code,name) => code.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"))[0];
+  const reuseParts = reuse ? [extract(home,"RenderVodDetail"),read("components/HomeScreen/VodDetailLayout.brs"),extract(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),extract(read("source/WatchPersistenceContext.brs"),"WatchContextId"),extract(read("components/HomeScreen/VodMetadataCache.brs"),"VodCacheArtwork")] : [];
+  writeFileSync(script, [artwork, safeStr[0], `function IncludeArtworkReuse() as Boolean\nreturn ${reuse}\nend function`, ...reuseParts, ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(13).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(reuse ? 27 : 13).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

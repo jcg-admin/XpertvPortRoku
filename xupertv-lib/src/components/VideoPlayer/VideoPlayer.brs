@@ -46,7 +46,7 @@ sub init()
     m.subCache    = CreateSubtitleCache()
     m.subLangIdx  = -1        ' -1 = apagado
     m.subCueIdx   = 0         ' cursor: última cue mostrada
-    m.subOffset   = 2.0
+    m.subOffset   = SubtitleOffsetPreference()
     m.nativeSubTrack = ""
     m.srtTask     = invalid
     m.slbTask    = invalid
@@ -108,7 +108,7 @@ sub init()
     m.menuSubtitleDirty = false
     m.audioMenuPlaybackSerial = 0
     m.screenModeIdx = LoadPlayerPrefInt("screen_mode", 0, 0, 4)
-    m.subSizeIdx    = LoadPlayerPrefInt("sub_size", 1, 0, 2)
+    m.subSizeIdx    = SubtitleSizePreference()
     m.hardwareInfo = Hardware_Detect()
     ObserveVideoRenderer(m.video)
     m.top.ObserveField("channelCode",  "OnChannelCodeSet")
@@ -278,6 +278,7 @@ sub OnVodContentSet(event as Object)
     RetireProxyForVod()
     ClosePlayerMenu()
     ResetSubContent()
+    if m.subLabel <> invalid and m.subShadow <> invalid then LoadLocalSubtitlePresentationPreferences()
     m.vodGen = m.vodGen + 1
     RetireVodSelection()
     m.vodVariants = []
@@ -2404,14 +2405,47 @@ end function
 
 sub ApplySubSize()
     if m.subLabel = invalid or m.subShadow = invalid then return
-    cfgs = SubSizeConfigs()
-    if m.subSizeIdx = invalid or m.subSizeIdx < 0 or m.subSizeIdx >= cfgs.Count() then m.subSizeIdx = 1
-    px = cfgs[m.subSizeIdx].px
-    f = CreateObject("roSGNode", "Font")
-    f.uri = "font:BoldSystemFontFile"
-    f.size = px
-    m.subLabel.font = f
-    m.subShadow.font = f
+    if m.subSizeIdx = invalid or m.subSizeIdx < 0 or m.subSizeIdx > 2 then m.subSizeIdx = 1
+    font = CreateLocalSubtitleFont(m.subSizeIdx)
+    if font = invalid then return
+    m.subLabel.font = font
+    m.subShadow.font = font
+end sub
+
+function CreateLocalSubtitleFont(index as Integer) as Dynamic
+    configs = SubSizeConfigs()
+    if index < 0 or index >= configs.Count() then return invalid
+    font = CreateObject("roSGNode", "Font")
+    if font = invalid then return invalid
+    font.uri = "font:BoldSystemFontFile"
+    font.size = configs[index].px
+    return font
+end function
+
+sub SetLocalSubtitleSize(index as Dynamic)
+    kind = Type(index)
+    if kind <> "Integer" and kind <> "roInt" then return
+    if m.subLabel = invalid or m.subShadow = invalid then return
+    font = CreateLocalSubtitleFont(index)
+    if font = invalid
+        FlashAV("No se pudo aplicar el tamaño de subtítulos")
+        return
+    end if
+    if not SaveSubtitleSizePreference(index)
+        FlashAV("No se pudo guardar el tamaño de subtítulos")
+        return
+    end if
+    m.subSizeIdx = index
+    m.subLabel.font = font
+    m.subShadow.font = font
+    configs = SubSizeConfigs()
+    FlashAV("Tamaño subtítulos locales: " + configs[index].name)
+end sub
+
+sub LoadLocalSubtitlePresentationPreferences()
+    m.subOffset = SubtitleOffsetPreference()
+    m.subSizeIdx = SubtitleSizePreference()
+    ApplySubSize()
 end sub
 
 function OpenPlayerMenu(mode = "" as String) as Boolean
@@ -2589,19 +2623,34 @@ function GetAudioChoices() as Object
         if Type(tsList) = "roArray" and tsList.Count() > 1
             curTsIdx = m.tsActiveAudioIdx
             tsItems = []
+            pidCounts = {}
+            for each track in tsList
+                if Type(track) = "roAssociativeArray"
+                    pid = NativeAudioFieldText(track.pid)
+                    if pid <> ""
+                        if not pidCounts.DoesExist(pid) then pidCounts[pid] = 0
+                        pidCounts[pid] += 1
+                    end if
+                end if
+            end for
             for ti = 0 to tsList.Count() - 1
                 tk = tsList[ti]
-                tLang = SafeStr(tk.lang)
-                tLbl = SingleLangName(tLang)
-                if tLbl = "" or tLbl = "Idioma" then tLbl = "Audio " + (ti + 1).ToStr()
-                tsItems.Push({
-                    kind: "tsidx",
-                    idx: ti,
-                    label: tLbl + " (Pista " + (ti + 1).ToStr() + ")",
-                    active: (ti = curTsIdx)
-                })
+                if Type(tk) = "roAssociativeArray"
+                    pid = NativeAudioFieldText(tk.pid)
+                    if pid = "" or pidCounts[pid] = 1
+                        tLang = NativeAudioFieldText(tk.lang)
+                        tLbl = SingleLangName(tLang)
+                        if tLbl = "" or tLbl = "Idioma" or LCase(tLang.Trim()) = "und" then tLbl = "Audio " + (ti + 1).ToStr()
+                        tsItems.Push({
+                            kind: "tsidx",
+                            idx: ti,
+                            label: tLbl + " (Pista " + (ti + 1).ToStr() + ")",
+                            active: (ti = curTsIdx)
+                        })
+                    end if
+                end if
             end for
-            return tsItems
+            if tsItems.Count() > 0 then return tsItems
         end if
     end if
     if items.Count() = 0
@@ -2880,6 +2929,18 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
             if idxType <> "Integer" and idxType <> "roInt" then return
             if Type(m.tsAudioTracks) <> "roArray" then return
             if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
+            chosenTrack = m.tsAudioTracks[it.idx]
+            if Type(chosenTrack) <> "roAssociativeArray" then return
+            chosenPid = NativeAudioFieldText(chosenTrack.pid)
+            if chosenPid <> ""
+                matches = 0
+                for each track in m.tsAudioTracks
+                    if Type(track) = "roAssociativeArray"
+                        if NativeAudioFieldText(track.pid) = chosenPid then matches += 1
+                    end if
+                end for
+                if matches <> 1 then return
+            end if
             if m.video <> invalid and m.video.state = "paused" and not resumeApproved
                 pid = SafeStr(m.tsAudioTracks[it.idx].pid)
                 if pid = ""
@@ -2901,7 +2962,7 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
         if resumePos > 3 then m.pendingVodSeek = resumePos
         m.preserveSubsOnPlay = true
         if dispatch <> invalid then dispatch.accepted = true
-        FlashAV("Audio: " + SafeStr(it.label))
+        FlashAV("Audio solicitado: " + SafeStr(it.label))
         PlayVodUrlAt(m.vodUrlIdx)
     else
         FlashAV("Audio único disponible")
@@ -2931,15 +2992,9 @@ sub ApplySubItemChoice(subMode as String, it as Object)
         if it.kind = "sync"
             NudgeSub(it.delta)
         else if it.kind = "syncReset"
-            m.subOffset = 0.0
-            RenderSubAt(SubtitlePosition())
-            FlashAV("Sub sync: 0.0s")
+            SetLocalSubtitleOffset(0.0)
         else if it.kind = "subsize"
-            m.subSizeIdx = it.idx
-            SavePlayerPrefInt("sub_size", m.subSizeIdx)
-            ApplySubSize()
-            cfgs = SubSizeConfigs()
-            FlashAV("Tamaño subtítulos: " + cfgs[m.subSizeIdx].name)
+            SetLocalSubtitleSize(it.idx)
         end if
     end if
 end sub
@@ -3314,7 +3369,7 @@ sub RenderPlayerMenu()
         subTitleMap = {
             audio: "IDIOMA / AUDIO",
             subs: "SUBTÍTULOS",
-            subcfg: "SYNC Y TAMAÑO SUBTÍTULOS",
+            subcfg: "SYNC Y TAMAÑO LOCAL",
             screen: "FORMATO DE PANTALLA",
             quality: "CALIDAD DE VIDEO"
         }

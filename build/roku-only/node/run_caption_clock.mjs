@@ -27,6 +27,10 @@ const parts = [`function CheckUnknownClock() as Boolean\nreturn ${phase !== "red
   readFileSync(new URL("caption_clock_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 parts.push(routine(subtitles, "SubtitlePosition"));
+if (subtitles.includes("sub SetLocalSubtitleOffset(")) {
+  parts.push(routine(subtitles, "SetLocalSubtitleOffset"));
+  parts.push('function SaveSubtitleOffsetPreference(offset as Float) as Boolean\nreturn true\nend function');
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-caption-clock-"));
 try {
   const program = join(dir, "probe.brs");

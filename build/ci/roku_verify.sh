@@ -139,6 +139,7 @@ run_directed run_shared_visual_widgets green
 run_directed run_settings_storage_diagnostic green
 run_directed run_settings_audio_preference green
 run_directed run_settings_seek_preference green
+run_directed run_settings_subtitle_presentation green
 run_directed run_home_header_geometry green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
@@ -224,6 +225,7 @@ run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
+run_directed run_vod_detail_poster reuse
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
@@ -245,6 +247,7 @@ run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
 run_directed run_audio_tracks_owner restore-green
 run_directed run_audio_language_preference green
+run_directed run_dynamic_audio_inventory green
 run_directed run_vod_ts_audio_preference green
 run_directed run_native_audio_preference_entry green
 run_directed run_ts_audio_roster anchor-green
@@ -268,6 +271,7 @@ run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green
 run_directed run_player_options badge-green
 run_directed run_caption_off_badge green
+run_directed run_subtitle_presentation_preferences green
 run_directed run_player_options episode-action
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \

@@ -12,7 +12,7 @@ function extract(code, name) {
   return value[0];
 }
 const settings = read("SettingsScreen.xml");
-for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 7]]) {
+for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 10]]) {
   for (let i = 0; i < total; i++) {
     const bg = settings.match(new RegExp(`<Rectangle id="${background}${i}" translation="([^"]+)" width="(\\d+)" height="(\\d+)"`));
     const focus = settings.match(new RegExp(`<FocusFrame id="${frame}${i}" translation="([^"]+)" frameWidth="(\\d+)" frameHeight="(\\d+)" visible="false"`));
@@ -27,6 +27,16 @@ const playAction = [4,6].map(i => {
 });
 assert.ok(playAction[0][0] + playAction[0][1] < playAction[1][0]);
 assert.ok(180 + playAction[1][0] + playAction[1][1] < 786, "Playback actions overlap common status");
+const audioActions = [5,7,8,9].map(i => {
+  const match = settings.match(new RegExp(`<Rectangle id="optBg${i}" translation="(\\[[^"]+\\])" width="(\\d+)" height="(\\d+)"`));
+  assert.ok(match);
+  return [JSON.parse(match[1])[1], Number(match[3])];
+});
+for (let i=1; i<audioActions.length; i++) {
+  assert.ok(audioActions[i-1][0] + audioActions[i-1][1] < audioActions[i][0]);
+}
+assert.ok(180 + audioActions.at(-1)[0] + audioActions.at(-1)[1] < 786,
+  "External subtitle actions overlap common status");
 const temp = mkdtempSync(join(tmpdir(), "xpr-shared-widget-"));
 try {
   const program = join(temp, "Probe.brs");

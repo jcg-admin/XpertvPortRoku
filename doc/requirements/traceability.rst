@@ -294,30 +294,30 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - 92f32def restauración efectiva15/15 y entrada manual productiva4/4; 99e64201 preferencia real automática/español/inglés, solicitud única con idioma comprobado; 80e1602c seis guardas TS, sin forzar ordinal. Audio oído/posición/fallo físicos NOT_RUN. b8fc556d separa idioma, foco y marca de pista nativa efectiva/pendiente/no disponible, 17/17 panel local; no prueba audibilidad.
-     - NativeAudioPreference, VodAudioPreference, VideoPlayer, PlaybackMenuRows. 99e64201/aa92961f/80e1602c → PR40; b8fc556d → PR42.
-     - Panel dos columnas/insignias17, no audibilidad. Audio: enumerar todos idiomas/pistas reales (preferencia no filtro), confirmar activa y minuto al cambiar película multitrack. LAB0011 FAIL; posterior NOT_RUN.
+     - 92f32def restauración efectiva15/15 y entrada manual productiva4/4; 99e64201 preferencia real automática/español/inglés, solicitud única con idioma comprobado; 80e1602c seis guardas TS, sin forzar ordinal. Audio oído/posición/fallo físicos NOT_RUN. b8fc556d separa idioma, foco y marca de pista nativa efectiva/pendiente/no disponible, 17/17 panel local; no prueba audibilidad. 6d896120 conserva inventario dinámico explícito de cuatro idiomas, desconocidos y duplicados, 18/18; preferencia no filtra inventario, TS solicitud no activa.
+     - NativeAudioPreference, VodAudioPreference, VideoPlayer, PlaybackMenuRows. 99e64201/aa92961f/80e1602c → PR40; b8fc556d → PR42. 6d896120 → quinto local.
+     - Panel dos columnas/insignias17, no audibilidad. Audio: enumerar todos idiomas/pistas reales (preferencia no filtro), confirmar activa y minuto al cambiar película multitrack. LAB0011 FAIL; posterior NOT_RUN. Audio: probar todas las pistas ofrecidas y cambio efectivo audible; nuevo panel/inventario sintético no prueba película real.
    * - AUD-02 / P0
      - parcial
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - Misma frontera nativa y preferencia, 80e1602c respeta elección explícita y usa heurística TS sólo modo automático (6). No duplica pruebas de película como serie; idioma real y audibilidad por episodio, cambio variante y recuperación físicos NOT_RUN. Panel de b8fc556d distingue estado efectivo y elección sin inferir pista activa por foco; misma población 17/17, no sumarla.
-     - NativeAudioPreference, TsAudioPlayback, VideoPlayer, PlaybackMenuRows. 80e1602c/ba9c4f75 → PR40, b8fc556d → PR42.
-     - Misma proyección del panel, no nueva población ni sonido en serie. Audio/Media: episodio multitrack, cambio efectivo por ID/idioma cualquiera y recuperación de fallo. Físico NOT_RUN.
+     - Misma frontera nativa y preferencia, 80e1602c respeta elección explícita y usa heurística TS sólo modo automático (6). No duplica pruebas de película como serie; idioma real y audibilidad por episodio, cambio variante y recuperación físicos NOT_RUN. Panel de b8fc556d distingue estado efectivo y elección sin inferir pista activa por foco; misma población 17/17, no sumarla. 6d896120 preserva pistas extranjeras/desconocidas, rechaza PID TS conocido ambiguo y separa SOLICITADO de activo, misma población18/18.
+     - NativeAudioPreference, TsAudioPlayback, VideoPlayer, PlaybackMenuRows. 80e1602c/ba9c4f75 → PR40, b8fc556d → PR42. 6d896120 → quinto local.
+     - Misma proyección del panel, no nueva población ni sonido en serie. Audio/Media: episodio multitrack, cambio efectivo por ID/idioma cualquiera y recuperación de fallo. Físico NOT_RUN. Audio/Media: verificar reproducción efectiva por idioma/episodio; preferencia Español/Inglés no limita inventario.
    * - SUB-01 / P0
      - parcial
      - subtitle-position-boundary / Audio
      - LAB0011 subtítulos no visibles; arneses SRT/UTF8. Cues visibles, sincronizados y ajustables; apagar sin residuos.
-     - 089ab233: b653646a restaura selección nativa confirmada sin modificar modo global; seguimiento integrado local ba9c4f75 captions38/38, roster observer64 distintos. Off/SRT retiran preferencia; tamaño/offset, glifos y audibilidad/visibilidad físicos NOT_RUN. b8fc556d distingue SRT elegido y nativo activo; ec287174 APAGADOS sólo con Off observado, SOLICITADO si no confirmado (5/5), 17/17 panel compartido; no acredita glifos.
-     - ApplicationSubtitles, CaptionTrackSelection, SubtitleTask, VideoPlayer. ba9c4f75/b653646a → PR40; b8fc556d/ec287174 → PR42.
-     - Insignias y modo Off observado (5/5 ec287174), no glifos. Subtitle: verificar cadena descubrimiento/descarga/cues, tamaño y desactivar en película/serie. LAB0011 FAIL; posterior NOT_RUN.
+     - 089ab233: b653646a restaura selección nativa confirmada sin modificar modo global; seguimiento integrado local ba9c4f75 captions38/38, roster observer64 distintos. Off/SRT retiran preferencia; tamaño/offset, glifos y audibilidad/visibilidad físicos NOT_RUN. b8fc556d distingue SRT elegido y nativo activo; ec287174 APAGADOS sólo con Off observado, SOLICITADO si no confirmado (5/5), 17/17 panel compartido; no acredita glifos. 36f0fb1a aplica preferencias locales de tamaño SRT y offset medio segundo, ±30 s, 12/12; mantiene modo CC nativo intacto.
+     - ApplicationSubtitles, CaptionTrackSelection, SubtitleTask, VideoPlayer. ba9c4f75/b653646a → PR40; b8fc556d/ec287174 → PR42. SubtitlePresentationPreferences y ApplicationSubtitles; 36f0fb1a/8608f37a → quinto local.
+     - Insignias y modo Off observado (5/5 ec287174), no glifos. Subtitle: verificar cadena descubrimiento/descarga/cues, tamaño y desactivar en película/serie. LAB0011 FAIL; posterior NOT_RUN. Settings externa aplica tamaño/sync sólo SRT, sin prueba glifos; Subtitle: comprobar legibilidad y tiempo real.
    * - SUB-02 / P0
      - parcial
      - subtitle-position-boundary / Audio/Video
      - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
-     - 7a387d35 conserva cues pero suprime texto con reloj retirado, pending clock13/13; a2fe5ac0 registra/retira observador roster en 089ab233, 64 distintos. Reloj/selección nativos con dobles, no sincronía real; zona segura y dispositivo NOT_RUN. El panel conserva textos y foco separados de insignias efectivas; no acreditar sincronía por presentación local.
-     - ApplicationSubtitles, CaptionTrackSelection, VodWatchProgress, VideoPlayer. 7a387d35/a2fe5ac0 → PR40; ec287174 → PR42.
-     - run_caption_clock/roster/estado panel sintéticos; no zona segura/sincronía física. Subtitle/Video: recorrido seek, cambio pista/episodio, OSD y limpieza sin duplicación. Físico NOT_RUN.
+     - 7a387d35 conserva cues pero suprime texto con reloj retirado, pending clock13/13; a2fe5ac0 registra/retira observador roster en 089ab233, 64 distintos. Reloj/selección nativos con dobles, no sincronía real; zona segura y dispositivo NOT_RUN. El panel conserva textos y foco separados de insignias efectivas; no acreditar sincronía por presentación local. 36f0fb1a aplica ambas fuentes locales de texto y reproyecta reloj observado sólo al guardar correctamente, sin seek ni tocar modo CC global.
+     - ApplicationSubtitles, CaptionTrackSelection, VodWatchProgress, VideoPlayer. 7a387d35/a2fe5ac0 → PR40; ec287174 → PR42. 36f0fb1a → quinto local.
+     - run_caption_clock/roster/estado panel sintéticos; no zona segura/sincronía física. Subtitle/Video: recorrido seek, cambio pista/episodio, OSD y limpieza sin duplicación. Físico NOT_RUN. Verificar zona segura, tiempo y subtítulos en cambios reales; no acreditar sincronía perceptual por reloj simulado.
    * - SER-01 / P0
      - parcial
      - catalog-presentation-transform / Catalog
@@ -336,16 +336,16 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
-     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN.
-     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43.
-     - run_grid_artwork_state14, spinner viewport; no visual integral de todas portadas/logos/backdrops. Catalog/SceneGraph: carga/ausente/error, preservación foco y concurrencia. Físico NOT_RUN.
+     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN. bd00fa90 reutiliza un Poster nativo dueño idéntico y conserva estado/observador sin reasignar URI, 27/27; reemplaza cambios de dueño/arte/geometría y retiro.
+     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43. CatalogPosterArtwork/VodDetailLayout bd00fa90 → quinto local.
+     - run_grid_artwork_state14, spinner viewport; no visual integral de todas portadas/logos/backdrops. Catalog/SceneGraph: carga/ausente/error, preservación foco y concurrencia. Físico NOT_RUN. Fixture reuse27; sin medir carga real ni latencia.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física.
-     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43.
-     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física. bd00fa90 reutiliza Poster de ficha por identidad técnica, versión/geometría/candidatos de arte seguros; 27/27, no caché de bytes/HTTP.
+     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43. bd00fa90 → quinto local.
+     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN. Medir memoria/red/carga, no inferir reutilización de descarga sólo por preservar el nodo.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -371,9 +371,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
-     - Preferencia de audio previa; 3e16b9af conecta intervalo de seek 10/15/30/60 con preferencia real leída por transporte y confirma readback (11/11), sidebar17/17, widgets7/7, audio10/10 separados. Restan reanudar, calidad, subtítulos/tamaño/offset, pantalla y caché; físico NOT_RUN.
-     - SettingsScreen, AudioLanguagePreference, SeekIntervalPreference, SettingsStoragePresentation. 00ebf11c/99e64201 → PR40; 3e16b9af → PR43.
-     - Sidebar17, widgets7, audio10 y seek11; XML sidebar450×744, panel1304×744, foco418×72; no pantalla física. SceneGraph/Library: preferencias restantes, almacenamiento y regreso con datos reales/controles funcionales. Físico NOT_RUN.
+     - Preferencia de audio previa; 3e16b9af conecta intervalo de seek 10/15/30/60 con preferencia real leída por transporte y confirma readback (11/11), sidebar17/17, widgets7/7, audio10/10 separados. Restan reanudar, calidad, subtítulos/tamaño/offset, pantalla y caché; físico NOT_RUN. 8608f37a/dafd9d42 enlazan ajustes tamaño/offset SRT con lectura confirmada y foco rectangular; 15/21/11/10/7 separados.
+     - SettingsScreen, AudioLanguagePreference, SeekIntervalPreference, SettingsStoragePresentation. 00ebf11c/99e64201 → PR40; 3e16b9af → PR43. SubtitlePresentationPreferences, SettingsScreen; 8608f37a/dafd9d42 → quinto local.
+     - Sidebar17, widgets7, audio10 y seek11; XML sidebar450×744, panel1304×744, foco418×72; no pantalla física. SceneGraph/Library: preferencias restantes, almacenamiento y regreso con datos reales/controles funcionales. Físico NOT_RUN. Restan reanudar, calidad, pantalla, caché/diagnóstico integral; preferencias SRT externas no modifican OS nativo.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
@@ -392,9 +392,9 @@ decisiones independientes y todavía no otorgadas.
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado, PR37–40/42/43 integrados; PR43 merge e5d51fe8 y árbol exacto9935, CI hospedada PASS. 9d373b48 integra localmente tres frentes P0 con resultados dirigidos y compilación separada; combinado/hosted exactos pendientes, no aprobación integral. RTM VISTA PREVIA y LAB-0013 no seleccionado.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), cuarto 9d373b48 local.
-     - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes.
+     - LAB-0012 congelado, PR37–40/42/43 integrados; PR43 merge e5d51fe8 y árbol exacto9935, CI hospedada PASS. 9d373b48 integra localmente tres frentes P0 con resultados dirigidos y compilación separada; combinado/hosted exactos pendientes, no aprobación integral. RTM VISTA PREVIA y LAB-0013 no seleccionado. Cuarto fc816728 CI local exacta PASS, sin PR hospedado abierto al registro. Quinto 9c80adce local, fcc9ca78 QA de alcance169; full exacto pendiente.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), cuarto 9d373b48 local; candidato fc816728 CI local exacta PASS, sin hosted al registro; quinto 9c80adce local. fc816728 cuarto local; 9c80adce quinto local.
+     - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -910,3 +910,45 @@ reservado a Dirección. El registro acumulativo futuro se incorpora
 sólo tras su despacho definitivo; esta auditoría no altera dichas
 referencias ni adjudica acciones administrativas. No se regenera
 el libro por este ajuste narrativo; RTM VISTA PREVIA.
+
+Quinto incremento: presentación, inventario y reutilización
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local 9c80adcecc76698c0905c59e5d79ff44a341b741. El
+cuarto candidato fc816728 pasó CI exacta local; no se había abierto
+su PR hospedado al registrar este resultado. Este quinto corte
+no hereda conformidad combinada ni hosted.
+
+36f0fb1a implementa tamaño y sincronización persistibles para
+subtítulos SRT dibujados por la aplicación, índices de tamaño
+0–2 y offset de -30 a +30 segundos en pasos de 0.5 s. Aplica
+ambas fuentes locales y reproyecta el reloj observado sólo tras
+guardado correcto, recarga en nuevo título sin seek ni modificar
+modo global CC del OS: 12/12 dirigidos. Ajustes 8608f37a y
+geometría de acción dafd9d42 exponen los controles reales,
+verifican readback, foco y tope sin wrap: 15/15, sidebar21/21,
+seek11/11, audio10/10, widgets7/7 separados, no suma global.
+Native captions conservan comportamiento del OS; legibilidad,
+glifos y sincronía física NOT_RUN.
+
+6d896120 mantiene inventario dinámico nativo de las pistas
+disponibles, incluida la muestra de cuatro idiomas más
+desconocidos y duplicados; el modo preferido no filtra
+inventario. Rechaza PID TS conocido ambiguo y rotula cambio
+de ruta como SOLICITADO, no reproducción efectiva. 18/18
+dirigidos sobre el inventario/entrada; ninguna pista se acredita
+audible por etiqueta o preferencia.
+
+bd00fa90 conserva un único Poster nativo de ficha si contexto,
+título, temporada, versión, geometría y candidatos seguros de
+arte permanecen idénticos, sin escribir otra vez su URI y
+conservando estado/observador. Identidad opaca o cambiada,
+fallo de adjunción y retiro reemplazan el dueño; el marcador
+agotado permanece hasta nuevo ciclo explícito. 27/27 dirigidos.
+No es una caché binaria de imágenes ni se observó HTTP,
+descarga, memoria o latencia real. Calidad reprodujo 169
+aserciones dirigidas en fcc9ca78, corte anterior al inventario
+dinámico; su población no sustituye el CI combinado de 9c80adce.
+Proveedor, interacción/imagen/audio/subtítulos físicos NOT_RUN.
+LAB-0013 no seleccionado y RTM VISTA PREVIA; no cambio de
+reservas administrativas.
