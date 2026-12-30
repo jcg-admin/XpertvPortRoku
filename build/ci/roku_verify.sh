@@ -135,6 +135,9 @@ run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_sidebar green
 run_directed run_settings_preference_lifecycle green
+run_directed run_settings_storage green
+run_directed run_favorite_scope green
+run_directed run_favorite_storage green
 run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
 run_directed run_live_last_channel_owner green

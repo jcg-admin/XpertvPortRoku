@@ -1,11 +1,14 @@
 /** Ejecuta los borrados productivos con resultados de registro controlados. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [interpreter, file, phase] = process.argv.slice(2);
+const [input, second, phase] = process.argv.slice(2);
+const staged = statSync(input).isDirectory();
+const interpreter = staged ? second : input;
+const file = staged ? join(input, "components/SettingsScreen.brs") : second;
 assert.ok(["red", "green"].includes(phase));
 const code = readFileSync(file, "utf8");
 function routine(name) {
@@ -23,7 +26,7 @@ try {
     writeFileSync(join(root, "manifest"), "title=Settings storage tests\nmajor_version=1\n");
     writeFileSync(program, [...parts, ...["SettingsStorageTests.brs", "check_value.brs"].map(
         name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))].join("\n"));
-    const result = spawnSync(resolve(interpreter), ["-r", root, program], { encoding: "utf8", timeout: 15000 });
+    const result = runDirectedBrs(interpreter, ["-r", root, program], { encoding: "utf8", timeout: 15000 });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");

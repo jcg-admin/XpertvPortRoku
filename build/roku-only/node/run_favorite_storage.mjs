@@ -1,6 +1,6 @@
 /** Verifica la restauración real de favoritos con un registro sintético. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -31,7 +31,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-favorite-storage-"));
 try {
   const probe = join(lab, "Probe.brs");
   writeFileSync(probe, code.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", lab, probe], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", lab, probe], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
