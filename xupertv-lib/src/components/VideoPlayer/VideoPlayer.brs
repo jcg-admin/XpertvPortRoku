@@ -1483,10 +1483,12 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
     if requireState and observesState <> true then return false
     m.videoStateHasNoticeEpoch = stateWithEpoch
     m.audioTracksHaveNoticeEpoch = false
+    m.currentAudioTrackHasNoticeEpoch = false
     m.audioFormatHasNoticeEpoch = false
     m.videoFormatHasNoticeEpoch = false
     m.positionHasNoticeEpoch = false
     if hasEpoch
+        m.currentAudioTrackHasNoticeEpoch = renderer.ObserveField("currentAudioTrack", "OnCurrentAudioTrack", ["playbackNoticeEpoch"])
         m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
         m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
         m.audioFormatHasNoticeEpoch = renderer.ObserveField("audioFormat", "OnAudioFormat", ["playbackNoticeEpoch"])
@@ -1495,6 +1497,7 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
     if m.positionHasNoticeEpoch <> true then renderer.ObserveField("position", "OnPosition")
     if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
     if m.audioFormatHasNoticeEpoch <> true then renderer.ObserveField("audioFormat", "OnAudioFormat")
+    if m.currentAudioTrackHasNoticeEpoch <> true then renderer.ObserveField("currentAudioTrack", "OnCurrentAudioTrack")
     if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
     return observesState = true
 end function
@@ -1520,11 +1523,11 @@ function RenewTerminalVodRenderer() as Boolean
     ' La sustitución sólo toma posesión si puede informar su estado.
     if not ObserveVideoRenderer(replacement, true) then return false
     m.video = invalid
-    for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
+    for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack"]
         previous.UnobserveField(field)
     end for
     if not m.videoFrame.ReplaceChild(replacement, index)
-        for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
+        for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack"]
             replacement.UnobserveField(field)
         end for
         m.video = previous
@@ -1625,7 +1628,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.currentAudioTrackHasNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
