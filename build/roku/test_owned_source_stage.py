@@ -525,9 +525,8 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Private literal"):
                 self.prepare(Path(tmp) / "unexpected")
 
-    def move_fixture_transport(self):
+    def move_fixture_transport(self, new="components/portal/PortalRequestTask"):
         old = "components/Tasks/PortalRequestTask"
-        new = "components/portal/PortalRequestTask"
         for suffix in (".brs", ".xml"):
             self.files[new + suffix] = self.files.pop(old + suffix).replace(
                 old.encode(), new.encode())
@@ -543,6 +542,17 @@ class OwnedSourceStageTest(unittest.TestCase):
         self.assertIn("components/playback/audio/TsAudioProxy.brs", report["files"])
         self.assertFalse(any(name.startswith("components/bridge/") for name in report["files"]))
         self.assertFalse(report["package_generated"])
+
+    def test_current_portal_service_transport_stages(self):
+        new = "components/PortalService/PortalRequestTask"
+        self.move_fixture_transport(new)
+        with tempfile.TemporaryDirectory() as tmp:
+            report = self.prepare(Path(tmp) / "stage")
+            self.assertIn(new + ".xml", report["files"])
+            self.assertIn(new + ".brs", report["files"])
+            self.files["components/portal/PortalRequestTask.brs"] = self.files[new + ".brs"]
+            with self.assertRaisesRegex(ValueError, "Ambiguous owned product transport"):
+                self.prepare(Path(tmp) / "duplicate")
 
     def test_mixed_or_duplicate_transport_paths_are_rejected(self):
         old = "components/Tasks/PortalRequestTask"

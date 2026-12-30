@@ -6,7 +6,7 @@
   Anota revisión, responsable, pruebas y rutas exclusivas. Punto de partida:
   `xupertv-lib/src/components/PortalRetrySchedule.brs`; no reserva por sí solo ese archivo ni sus consumidores.
 - **Procedimientos:** [network-recovery](../../skills/network-recovery/SKILL.md), [behavioral-characterization](../../skills/behavioral-characterization/SKILL.md).
-- **Referencia/verificación:** `xupertv-lib/src/components/portal/PortalRequestTask.brs`. Identifica los casos dirigidos y
+- **Referencia/verificación:** `xupertv-lib/src/components/PortalService/PortalRequestTask.brs`. Identifica los casos dirigidos y
   registra revisión, entorno, comando, resultado y límites.
 - **Criterio de entrega:** Conservar presupuesto, cancelación y contrato autorizado; no introducir acceso, destinos, cambios de autenticación o criptografía.
 - **Límites comunes:** aplica el [índice](../README.md).

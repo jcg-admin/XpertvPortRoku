@@ -1,3 +1,4 @@
+import {readPortalSource} from "./portal_source_locator.mjs";
 /** Ejecuta el propietario productivo de sesión con un registro y global dobles. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -6,7 +7,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
 assert.ok(["red","green","reset-red","reset-green"].includes(phase));
-const original=readFileSync(join(source,"source/PortalSessionState.brs"),"utf8");
+const original=readPortalSource(source, "PortalSessionState.brs");
 const routine=(name,required=true)=>{
   const match=original.match(new RegExp("^(function|sub) "+name+"\\([^\\n]*[\\s\\S]*?^end \\1","m"));
   if(required) assert.ok(match,name);
