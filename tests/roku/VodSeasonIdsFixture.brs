@@ -50,6 +50,11 @@ end sub
 sub Main()
     m.failures = 0
     m.requests = []
+    if IncludeDetailCoalescing()
+        CheckDetailCoalescing()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeMetadataCache()
         CheckMetadataCache()
         print "FAILURES="; m.failures
@@ -418,4 +423,53 @@ sub CheckMetadataCache()
     CloseVodDetail()
     OpenVodDetail({contentId:"movie-1"})
     check_value("Oversized field is not retained", true, m.detailTask <> invalid)
+end sub
+
+sub CheckDetailCoalescing()
+    m.testScope="v1:"+String(64,"a")
+    m.NAV=[{id:"vod"}] : m.navIdx=0 : m.catIdx=2
+    m.content={} : m.rail={} : m.top={SetFocus:SetFocus}
+    m.vodDetailOverlay={GetChildren:Children,RemoveChildren:RemoveChildren}
+    movie={contentId:"same",programType:"movie",contentVersion:"v1"}
+    OpenVodDetail(movie)
+    first=m.detailTask
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"movie",contentVersion:"v1"})
+    check_value("Duplicate opening retains the exact existing request",true,m.requests.Count()=count and first.IsSameNode(m.detailTask) and first.control="RUN")
+    old=m.detailTask
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"movie",contentVersion:"v2"})
+    check_value("Changed version retires and opens a fresh request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
+    latest=m.detailTask
+    OnVodDetailResp(Reply(old,{assetData:{description:"Stale"}}))
+    check_value("Retired version cannot consume its successor",true,m.detailTask.IsSameNode(latest) and m.vodDetailData=invalid)
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
+    check_value("Same title ID with a distinct detail kind is not coalesced",true,m.requests.Count()=count+1 and m.vodDetailReqType="0")
+    old=m.detailTask
+    m.testScope="v1:"+String(64,"b")
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
+    check_value("Changed technical context cannot reuse prior request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
+    old=m.detailTask
+    CloseVodDetail()
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
+    check_value("Closing and reopening explicitly starts a new request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
+    old=m.detailTask
+    count=m.requests.Count()
+    OnVodDetailError(Reply(old,invalid))
+    check_value("Owned error still admits the existing explicit retry",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
+    retry=m.detailTask
+    count=m.requests.Count()
+    OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
+    check_value("Duplicate opening cannot displace the active error retry",true,m.requests.Count()=count and retry.IsSameNode(m.detailTask))
+    old=m.detailTask
+    OnVodDetailResp(Reply(old,{assetData:{contentId:"same",sameSeasonSeriesList:[{contentId:"same",seasonNumber:1},{contentId:"second",seasonNumber:2}]}}))
+    m.vodDetailSeasonIdx=1
+    EnterVodSeasonEpisodes()
+    season=m.detailTask
+    check_value("Season owns a different request from primary detail",true,season<>invalid and m.vodSeasonRequest<>invalid)
+    OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
+    check_value("Primary detail opening retires rather than coalesces season task",true,season.control="STOP" and m.vodSeasonRequest=invalid)
 end sub

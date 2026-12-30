@@ -3069,12 +3069,25 @@ sub RetireVodDetailTask()
     task = m.detailTask
     m.detailTask = invalid
     m.vodDetailTaskScope = invalid
+    m.vodDetailTaskKey = invalid
     if task = invalid then return
     task.UnobserveField("rawResp")
     task.UnobserveField("error")
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    selectedMode = Tern(IsSeries(item), "series", "movie")
+    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then selectedMode = "movie"
+    selectedType = Tern(selectedMode = "series", "0", "1")
+    if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
+        if selectedMode = "series" then selectedType = "0" else selectedType = SafeStr(item.type)
+    end if
+    requestKey = VodDetailOpenRequestKey(item,selectedMode,selectedType)
+    if requestKey <> invalid and requestKey = m.vodDetailTaskKey and m.vodDetailTaskScope = CurrentWatchScope()
+        if m.detailTask <> invalid and m.vodDetailLoading = true and m.vodSeasonRequest = invalid and m.vodEpisodeSeasonRequest = invalid and m.vodRetainedDetail = invalid and m.vodErrorActive <> true
+            if m.vodDetailOverlay <> invalid and m.vodDetailOverlay.visible = true then return
+        end if
+    end if
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
@@ -3094,12 +3107,8 @@ sub OpenVodDetail(item as Object)
     m.vodDetailEpisodeIdx = 0
     m.vodDetailRetried = false
     m.vodDetailTypeFlipped = false
-    m.vodDetailMode = Tern(IsSeries(item), "series", "movie")
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then m.vodDetailMode = "movie"
-    m.vodDetailReqType = Tern(m.vodDetailMode = "series", "0", "1")
-    if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
-        if m.vodDetailMode = "series" then m.vodDetailReqType = "0" else m.vodDetailReqType = SafeStr(item.type)
-    end if
+    m.vodDetailMode = selectedMode
+    m.vodDetailReqType = selectedType
     if m.vodDetailMode = "series" then m.vodDetailSeries = item
     m.vodDetailRegion = Tern(m.vodDetailMode = "series", "seasons", "play")
     m.vodDetailLoading = true
@@ -3114,14 +3123,18 @@ sub OpenVodDetail(item as Object)
         ApplyVodDetailData(cached, invalid, true)
         return
     end if
-    if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType) then return
+    if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType, requestKey) then return
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
-function StartVodDetailRequest(contentId as String, itemType as String) as Boolean
+function StartVodDetailRequest(contentId as String, itemType as String, requestKey = invalid as Dynamic) as Boolean
     m.vodDetailTaskScope = CurrentWatchScope()
+    m.vodDetailTaskKey = requestKey
     m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
-    if m.detailTask = invalid then return false
+    if m.detailTask = invalid
+        RetireVodDetailTask()
+        return false
+    end if
     responseObserved = m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
     errorObserved = m.detailTask.ObserveField("error", "OnVodDetailError")
     if responseObserved <> true or errorObserved <> true
@@ -3163,7 +3176,8 @@ sub OnVodDetailResp(event as Object)
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
         m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType)
+        retryKey = VodDetailOpenRequestKey(m.vodDetailItem,m.vodDetailMode,m.vodDetailReqType)
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType,retryKey)
             trace.result = "retry"
             LogVodDetailTrace(trace, invalid)
             return
@@ -3220,7 +3234,8 @@ sub OnVodDetailError(event as Object)
     trace = {stage:"detail", result:"request_error", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType))
+        retryKey = VodDetailOpenRequestKey(m.vodDetailItem,m.vodDetailMode,SafeStr(m.vodDetailReqType))
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType),retryKey)
             trace.result = "retry"
             LogVodDetailTrace(trace, invalid)
             return
