@@ -31,11 +31,15 @@ sub ContinueLiveStartup()
 end sub
 sub ContinueLiveResume()
 end sub
-sub ArmCategory()
+sub ArmCategory(preserveCache = false as Boolean)
     m.parses = 0
     m.error = ""
     m.focus = 0
-    m.itemCache = {}
+    if not preserveCache
+        m.itemCache = {}
+        m.itemCacheOrder = []
+        m.liveCatalogCacheStamps = invalid
+    end if
     m.activeItemCacheKey = "test:1"
     m.itemTask = {id:"owned", IsSameNode:SameNode}
     m.items = [{id:"previous"}]
@@ -72,9 +76,17 @@ sub Main()
     check_value("Explicitly empty result remains cacheable", true, CacheIsEmptyList())
     check_value("Explicitly empty result is not an error", "", m.error)
     ArmCategory()
+    Deliver({channelList:[{id:"cached"}]})
+    retained = FormatJson(m.itemCache["test:1"])
+    ArmCategory(true)
     Deliver({})
-    check_value("Absent aliases still mean cacheable empty result", true, CacheIsEmptyList())
-    check_value("Absent aliases still are not an error", "", m.error)
+    check_value("Absent aliases report invalid list", "channelList:invalid_list", m.error)
+    check_value("Absent aliases preserve valid cached rows", true, not CacheIsEmptyList() and retained = FormatJson(m.itemCache["test:1"]))
+    check_value("Absent aliases preserve visible rows and focus", true, CurrentRow() = "previous" and m.focus = 0)
+    ArmCategory(true)
+    Deliver({list:[]})
+    check_value("Explicit empty list replaces retained cache", true, CacheIsEmptyList())
+    check_value("Explicit empty list clears visible rows without error", true, m.items.Count() = 0 and m.error = "")
     ArmCategory()
     Deliver({channelList:[{id:"first"}], list:[{id:"second"}]})
     check_value("First valid nonempty alias still wins", "first", CurrentRow())
