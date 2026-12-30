@@ -2,8 +2,10 @@
 
 from copy import deepcopy
 import hashlib
+import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -131,6 +133,45 @@ class SuccessorCandidateTest(unittest.TestCase):
     def test_allows_unique_exact_relocation(self):
         self.commit(b"Other\nNew\nOne\nThree\n")
         self.assertEqual(self.check([self.candidate]), ["XPR-KU-00001"])
+
+    def test_cli_validates_explicit_input_without_changing_registry(self):
+        tools = self.root / ".agents/tools"
+        tools.mkdir(parents=True)
+        for name in (
+            "planning_control.py", "project_management_reconciliation.py",
+            "project_management_semantic_review.py",
+        ):
+            shutil.copyfile(Path(review.__file__).parent / name, tools / name)
+        index = self.root / "doc/knowledge-base/index.json"
+        index.parent.mkdir()
+        index.write_text(json.dumps({
+            "units": [dict(unit, id=key) for key, unit in self.units.items()],
+        }))
+        self.git("add", str(index))
+        self.git("commit", "-qm", "Synthetic immutable index")
+        before = index.read_bytes()
+        dirty = self.git("status", "--short")
+
+        def cli(payload):
+            return subprocess.run(
+                [sys.executable, "-B", str(tools / "planning_control.py"),
+                 "check-successor-candidates"],
+                input=payload, text=True, capture_output=True, check=False,
+            )
+
+        valid = cli(json.dumps([self.candidate]))
+        self.assertEqual(valid.returncode, 0, valid.stderr)
+        self.assertEqual(json.loads(valid.stdout), {
+            "candidate_identity_verified": ["XPR-KU-00001"],
+        })
+        invalid = deepcopy(self.candidate)
+        invalid["successor"]["sha256"] = "0" * 64
+        for payload in ("", json.dumps([invalid]), '[{"unit":"a","unit":"b"}]'):
+            result = cli(payload)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+        self.assertEqual(index.read_bytes(), before)
+        self.assertEqual(self.git("status", "--short"), dirty)
 
     def test_rejects_two_units_claiming_same_successor(self):
         self.units["XPR-KU-00002"] = deepcopy(self.units["XPR-KU-00001"])
