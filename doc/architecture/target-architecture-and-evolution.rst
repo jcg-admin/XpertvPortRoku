@@ -4,14 +4,16 @@
 Evolución arquitectónica candidata
 ==================================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Estado: Antecedentes candidatos y frontera de distribución vigente;
+         no constituye aceptación física de producto.
+:Base histórica: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
 Esta página conserva diferencias candidatas de las revisiones que
-identifica; no es el AS-IS actualizado ni el diseño TO-BE Roku-only.
-El diseño futuro queda separado hasta conciliar el baseline en
-:doc:`as-is-code-baseline`.
+identifica. La propuesta histórica no se traslada al AS-IS por
+analogía. El alcance vigente se distingue a continuación del baseline
+histórico de :doc:`as-is-code-baseline`; el Modelo B ya no es sólo
+una posibilidad futura.
 
 Alcance vigente de distribución
 -------------------------------
@@ -23,6 +25,33 @@ el funcionamiento autónomo. El Installer Desktop y OTA se conservan sólo
 como antecedentes y no son obligaciones de entrega. Este alcance no acepta
 los candidatos históricos de abajo. Consulta :doc:`/engineering/build`
 para las puertas de construcción y cualificación.
+
+Modelo B materializado
+~~~~~~~~~~~~~~~~~~~~~~
+
+En la revisión pública ``b0e795fb116aea3a925568d4cae37710772b8616``,
+la aplicación anfitriona y la biblioteca funcional poseen manifiestos
+propios en ``xupertv-app/src/`` y ``xupertv-lib/src/``. La biblioteca
+provee ``XuperTVLib``. El anfitrión crea ``BootstrapScene``, cuyo
+``ComponentLibrary`` carga exclusivamente ``pkg:/lib/xupertv-lib.zip``.
+Tras observar ``loadStatus=ready`` crea ``XuperTVLib:LibraryRoot``
+y solicita su activación; existen plazos y validación del dueño de
+los eventos. No es una descarga obligatoria ni una composición plana.
+
+La receta interna ``build/ci/embedded_library_build.sh`` genera y
+coteja el archivo independiente bajo la admisión supervisada exacta.
+La receta exterior ``build/ci/embedded_host_build.sh`` verifica el
+contrato exterior, la procedencia y los bytes de la biblioteca interna,
+compone el anfitrión y vuelve a inspeccionar los inventarios y el ZIP
+canónico antes de exponer un único instalable. El contrato exterior no
+se concede a sí mismo por el resultado interno. La verificación de
+fuentes y la proyección plana de caracterización no son estas fases.
+El manual :doc:`/engineering/ci-cd` conserva las recetas y resultados
+privados por corte: no se deduce ejecución en dispositivo, instalación
+o publicación estable de la implementación de las recetas ni del ZIP.
+
+Candidatos históricos
+---------------------
 
 .. list-table::
    :header-rows: 1
@@ -50,7 +79,13 @@ para las puertas de construcción y cualificación.
      - Candidato experimental W03 inc-0013
      - Parche de tres fuentes no aplicado; esquema de permisos pendiente
 
-Se conservan las fuentes y pruebas originales. Dirección debe adjudicar cualquier objetivo, integración o promoción. Véase :doc:`/quality/qualification-register`.
+Se conservan las fuentes y pruebas originales. La propuesta histórica
+reservaba a Dirección toda adjudicación de objetivo, integración o
+promoción; esta reserva no describe la integración continua vigente.
+Los controles actuales de integración y las admisiones privadas se
+rigen por :doc:`/engineering/ci-cd`; instalación física y promoción
+estable conservan sus autorizaciones independientes. Véase
+:doc:`/quality/qualification-register`.
 
 Fuentes PlantUML candidatas: ``diagrams/ts-inventory-candidate.puml`` y ``diagrams/legacy-admission-candidate.puml``. Render pendiente; no sustituyen las figuras históricas.
 
@@ -62,8 +97,9 @@ que se documenta; no se extrapola su cualificación al AS-IS actual.
 Fronteras de la refactorización Roku
 -----------------------------------
 
-Esta sección toma como punto de inspección local
-``d3b2a314a1a1c7da3c710245981a27cb159142fb``. Los nombres de la
+Esta sección histórica toma como punto de inspección local
+``d3b2a314a1a1c7da3c710245981a27cb159142fb``. Los nombres de rutas
+reflejan esa revisión, no el árbol actual de la biblioteca. Los nombres de la
 primera columna describen responsabilidades. No prescriben archivos nuevos
 ni sustituyen las interfaces que ya funcionan.
 
@@ -83,7 +119,7 @@ código, dependencias, direcciones ni recursos de los clientes de referencia.
    :widths: auto
 
    * - Responsabilidad
-     - Dueño actual en Roku
+     - Dueño en el corte histórico
      - Frontera que se debe preservar o verificar
    * - ``ProviderConfig``
      - ``PortalSessionState.brs`` carga la configuración;
