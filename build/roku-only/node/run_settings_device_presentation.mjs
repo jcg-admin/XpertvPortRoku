@@ -51,7 +51,7 @@ try {
   const optionWidths = [0,1,2,3].map(index => attributes("opt" + index).width);
   const layout = [
     Number(info.height) >= 90,
-    Number(audio.width) >= 1400,
+    Number(audio.width) >= (xml.includes('id="categoryPanel1"') ? 1200 : 1400),
     new Set(optionWidths).size === 1,
   ];
   assert.deepEqual(layout, Array(3).fill(phase === "green"));

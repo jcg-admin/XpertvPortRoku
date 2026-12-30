@@ -9,6 +9,17 @@ sub init()
     m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
     m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
     m.idx = 0
+    m.categoryIdx = 0
+    m.settingsInActions = false
+    m.categoryLabels = []
+    m.categoryBgs = []
+    m.categoryPanels = []
+    for i = 0 to 7
+        suffix = i.ToStr()
+        m.categoryLabels.Push(m.top.FindNode("category" + suffix))
+        m.categoryBgs.Push(m.top.FindNode("categoryBg" + suffix))
+        m.categoryPanels.Push(m.top.FindNode("categoryPanel" + suffix))
+    end for
     m.confirmAction = ""
     m.pinDlg = invalid
     m.pinStage = ""
@@ -41,6 +52,7 @@ sub OnSettingsShown(event as Object)
     end if
     m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
     m.status.text = ""
+    m.settingsInActions = false
     HighlightSettings()
 end sub
 sub ShowConnectionSnapshot(deviceInfo as Object)
@@ -65,13 +77,59 @@ function CodecMarkColor(value as Dynamic) as String
     return "0xFF5A6EFF"
 end function
 sub HighlightSettings()
+    ' El menú lateral sólo selecciona una página; entrar al área de acciones requiere otra tecla.
+    for i = 0 to m.categoryLabels.Count() - 1
+        selected = i = m.categoryIdx
+        m.categoryPanels[i].visible = selected
+        m.categoryBgs[i].color = Tern(selected and not m.settingsInActions, THEME_ACCENT(), Tern(selected, "0x142A46FF", "0x101F38FF"))
+        m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
+    end for
     for i = 0 to m.labels.Count() - 1
-        active = (i = m.idx and m.labels[i].visible)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3)
+        m.labels[i].visible = included
+        m.bgs[i].visible = included
+        active = m.settingsInActions and i = m.idx and included
         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x101F38FF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
+    if not press then return false
+    if m.settingsInActions
+        if key = "left" or key = "back"
+            m.settingsInActions = false
+            HighlightSettings()
+            return true
+        end if
+        if key = "up" or key = "down" or key = "OK" then return HandleSettingsActionKey(key, press)
+        return false
+    end if
+    if key = "back"
+        m.top.action = "close"
+        return true
+    end if
+    if key = "up" or key = "down"
+        nextCategory = m.categoryIdx + 1
+        if key = "up" then nextCategory = m.categoryIdx - 1
+        if nextCategory >= 0 and nextCategory < m.categoryLabels.Count()
+            m.categoryIdx = nextCategory
+            m.status.text = ""
+            HighlightSettings()
+        end if
+        return true
+    end if
+    if key = "right" or key = "OK"
+        first = NextVisibleSettingsOption(m.labels, -1, 1)
+        if first >= 0
+            m.idx = first
+            m.settingsInActions = true
+            HighlightSettings()
+        end if
+        return true
+    end if
+    return false
+end function
+function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
     if not press then return false
     if key = "back"
         m.top.action = "close"

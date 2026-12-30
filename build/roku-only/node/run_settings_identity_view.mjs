@@ -11,7 +11,11 @@ const fixture = (name) => readFileSync(new URL("../../../tests/roku/" + name, im
 const xml = read("components/SettingsScreen.xml");
 const settings = read("components/SettingsScreen.brs");
 const reused = /<AppIdentityLabel id="appVersion"/.test(xml);
-assert.match(xml, /id="appVersion" translation="\[830,965\]" width="900" horizAlign="right" color="0xA4DEFFB3"/);
+if (xml.includes('id="categoryPanel7"')) {
+  assert.match(xml, /id="appVersion" translation="\[1300,950\]" width="548" horizAlign="right" color="0xA4DEFFB3"/);
+} else {
+  assert.match(xml, /id="appVersion" translation="\[830,965\]" width="900" horizAlign="right" color="0xA4DEFFB3"/);
+}
 const routine = (code, name) => {
   const match = code.match(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub", "m"));
   assert.ok(match, name);
