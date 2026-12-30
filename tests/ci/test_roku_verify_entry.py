@@ -33,6 +33,7 @@ RUNNERS = (
     ("run_settings_vod_quality.mjs", "green"),
     ("run_settings_vod_resume.mjs", "green"),
     ("run_temporary_cache_action.mjs", "green"),
+    ("run_settings_runtime_observation.mjs", "green"),
     ("run_debug_screen_interaction.mjs", "green"),
     ("run_home_header_geometry.mjs", "green"),
     ("run_live_catalog_layout.mjs", "green"),
