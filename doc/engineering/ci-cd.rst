@@ -376,15 +376,15 @@ de tokens de una App. El paso hacia la App sustituye dicha
 credencial por el token de instalación de corta vida; no requiere
 un servicio adicional.
 
-La receta no puede publicarse a sí misma sin el permiso que
-precisamente falta. El propietario debe realizar una sola
-incorporación revisada del archivo de workflow confiable y
-configurar protección de esa rama y ambiente, con SHA verificado,
-antes de añadir el secreto. No debe introducir secretos en una
-rama de PR, en el receptor ordinario ni en un workflow no revisado.
-No se automatiza ni elude esta incorporación inicial. Estado
-actual del bootstrap, configuración de secreto, autorización
-efectiva, App broker y prueba hospedada: pendiente.
+La receta no puede publicarse a sí misma sin el permiso diferenciado.
+La incorporación inicial del contenido revisado ya se realizó por
+el conector autorizado en ci/workflow-publication. El propietario
+aún debe comprobar la protección de esa rama y ambiente,
+configurar el SHA revisado y sólo entonces añadir el secreto.
+No debe introducir secretos en una rama de PR, en el receptor
+ordinario ni en un workflow no revisado. El bootstrap de contenido
+no concede permiso a una credencial ni habilita por sí mismo el
+broker de App.
 
 Verificación local de la primera etapa
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -406,13 +406,53 @@ sin secreto encontró un impedimento DNS del carrier público
 después de limpiar el entorno. No se concede ejecución hosted
 verify ni stage; ambas permanecen NOT_RUN.
 
-El controlador nuevo requiere el bootstrap descrito, protección
-efectiva y pin externo revisado. Si develop avanzó tras el PR de
-fuentes sin workflow, conciliar el corte exacto preservando el
-controlador original como ancestro, revisar el SHA resultante y
-sólo entonces configurarlo. No usar un OID ajeno ni ampliar
-permisos por esta prueba local. Falta además implementar y
-verificar la obtención y revocación automática del token App.
+Resultado de incorporación del controlador
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR 26 se integró en develop 731ed10afe4ee6194844340b1b00a73f212b2f4b
+con CI hospedada 52641798346 satisfactoria. El incremento de guardas
+de materialización c1649cc72a4f0dcaf166f1d90d55d524a11a10b2
+reprodujo tres fallos RED de siete y terminó 7/7 GREEN; el
+integrado local aprobó 362 regresiones Roku y 171 controles Build/Roku.
+El conector publicó el controlador operacional
+b061eb749d34ef4e95df8b91e0d95ecf10352cbf en la rama dedicada,
+padre c1649cc72a4f0dcaf166f1d90d55d524a11a10b2, árbol
+1fbcf5358ec02d5d09f79146d50f8313ac4f93db idéntico al merge
+revisado. La consulta independiente del servidor confirmó sus bytes:
+
+* Workflow SHA-256: 085d0c0b5726d9ef96a2896ce74091401c5a1e4a00a99af30825e6b9b44b1e91
+* Prueba de definición SHA-256:
+  bf6987c5a2c7510aafd7cd03d5ae1697b00aed585f394fa581c5a1dc4ee641d7
+
+No se sustituyó el historial de fuentes del producto. El controlador
+de autoría ec29fde4515ec81111ff86cdbc2376ac3b02e68a (incluye
+4d1929a5) permanece preservado en el bundle de contingencia del
+controlador, 2942 bytes, SHA-256
+f7351d4dbf53c13d68a1fb7e91b3eb433805ec1a41ed61fa960fb0f608e548c5.
+No es una transferencia rutinaria a la rama productiva.
+
+La primera ejecución hospedada 52642030623 del controlador
+la rechazó intencionalmente verify por falta del pin externo;
+stage quedó omitido. No se utilizó secreto ni credencial de
+escritura. La siguiente acción reservada a Dirección es verificar
+protecciones de ci/workflow-publication y workflow-publication,
+configurar la variable XPR_WORKFLOW_PUBLISHER_SHA con el OID
+operacional completo b061eb749d34ef4e95df8b91e0d95ecf10352cbf,
+y proporcionar la credencial XPR_DOT_GIT_CI con alcance mínimo
+mediante la interfaz de secretos del ambiente protegido. Después
+de verificar estas condiciones se vuelve a ejecutar el workflow
+completo. Si cambian los bytes o el OID del controlador, detener
+y revisar un nuevo pin; no reusar la autorización por nombre de
+rama. La publicación autenticada, PR y CI experimental funcional
+siguen pendientes. Falta además implementar y verificar la
+obtención y revocación automática del token App.
+
+El PR experimental de continuación 25 permanece en borrador
+con head 90d900d9; su ancla permanente 3db25ca2 se conserva
+hasta recuperar el workflow original. Los resultados locales del
+motor (58 pruebas de medios, nueve documentales, 26 aserciones
+BRS y 17 integraciones Linux) no acreditan CI hospedada de esa
+rama ni Roku físico.
 
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
