@@ -133,6 +133,7 @@ RUNNERS = (
     ("run_player_menu_rows.mjs", "episode-navigation"),
     ("run_player_options.mjs", "panel-green"),
     ("run_player_options.mjs", "badge-green"),
+    ("run_caption_off_badge.mjs", "green"),
     ("run_player_options.mjs", "episode-action"),
 )
 
