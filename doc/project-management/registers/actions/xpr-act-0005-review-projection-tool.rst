@@ -5,7 +5,7 @@ Verificar proyección de gestión
 ===============================
 
 :Versión: 1.0.0
-:Estado: PRE operativo; sin aceptación.
+:Estado: salida local completada en cf84a08a; RTM en vista previa.
 :Identificador: XPR-ACT-0005
 
 Responsable: XPR-COORD-01. Ejecutor: Quality, activate_media. Revisor: PM/BA independiente.
@@ -52,3 +52,5 @@ recalculador locales disponibles y modelo actual. Relevo: mbox,
 SHA, libro/recibo privado si válido y limitaciones.
 
 POST técnico aislado a1cb69396: verificador estricto PASS, 64 hojas (incluye Text Continuations), 122862 celdas de datos, 166 fórmulas, cero errores; dos continuaciones lógicas reconstruidas exactas. Modelo 11904 filas, las 11902 originales y dos derivadas, sin cambiar denominadores. Ancestro continúa no disponible; el libro del último corte integrado debe regenerarse y verificarse antes de entrega. No se otorga aceptación ni se publica el libro de prueba.
+
+RESULTADO efectivo en cf84a08a9944dae62dd4f6b1f13e9626c8939ab3: modelo, escritor, LibreOffice y verificador estricto independientes terminaron con código 0. Libro: 64 hojas, 11914 filas, 122957 celdas de datos, 166 fórmulas, cero errores; dos continuaciones lógicas completas verificadas. 325 rutas, 493 unidades, 233 pendientes; cohorte histórica con 232 pendientes. No está disponible el ancestro requerido: vista previa exclusivamente, no aceptación del RTM. Original SHA-256 76f4504e80dcf61637f3ba60d6b07d28f3a0639c37b21202fb479b8d811060aa; recálculo SHA-256 6c7f820719a3b97069f12d967e6e55898aaf244df298acd01a376556c9e880ad; recibo SHA-256 297ea2e726e075d2cee5b2cc91c15b3e5069695c97c8296a8e95d6b414fbe083. Entrega privada en Library/Roku/evidence, relectura literal confirmada y adjunto entregado a Dirección. Se completa la salida local de ACT0005 para esa revisión, sin promover RTM. Este registro es posterior al artefacto y no pretende regenerarlo en su propio commit.
