@@ -42,8 +42,9 @@ try {
             ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","IsHomeShelf",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
-                "IsLocked"].map(name=>routine(home,name)
+                "IsLocked","EpisodeNumberText"].map(name=>routine(home,name)
                 .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()")),
+            readFileSync(join(source,"source/VodMetadataPresentation.brs"),"utf8"),
             readFileSync(listPath,"utf8").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"NewListDialog()"),
             existing.slice(0,existing.indexOf("sub Main()")).replace('series = "" as Dynamic) as Dynamic','series = "" as Dynamic, episodeList = invalid as Dynamic) as Dynamic'),fixture("OwnedSeasonListHomeFixture.brs")]);
         if(phase==="episode-number-red") { assert.equal(lifecycle.length,20); assert.equal(lifecycle.filter(row=>row==="FAIL").length,3); }

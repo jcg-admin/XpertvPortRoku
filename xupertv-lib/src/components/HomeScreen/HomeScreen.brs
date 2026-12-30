@@ -3658,8 +3658,8 @@ sub RenderVodPlayableDetail(g as Object)
             selectedSeason = VodVisibleNumber(SafeStr(m.vodDetailSeasons[m.vodDetailSeasonIdx].key))
             if m.vodDetailSeries <> invalid then seriesHeading = VodSeriesHeading(m.vodDetailSeries, m.vodDetailSeriesData)
         end if
-        if number = "" and m.vodDetailEpisodeIdx <> invalid and m.vodDetailSeasons.Count() > 0 then number = (m.vodDetailEpisodeIdx + 1).ToStr()
-        if number <> "" then fallback = "Episodio " + number
+        fallback = "Episodio"
+        if number <> "" then fallback = fallback + " " + number
     end if
     title.text = VodDetailTitle(item, data, fallback, seriesHeading, selectedSeason, declaredEpisode) : title.font = ThemeFont(36, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
@@ -3835,8 +3835,8 @@ sub RenderVodSeriesDetail(g as Object)
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
         if epName = ""
-            if epNo = "" then epNo = (i + 1).ToStr()
-            epName = "Episodio " + epNo
+            epName = "Episodio"
+            if epNo <> "" then epName = epName + " " + epNo
         else if epNo <> ""
             epName = "E" + epNo + "  ·  " + epName
         end if
