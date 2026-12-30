@@ -1,11 +1,13 @@
 function v4a26() as Boolean
-    return m.priorSession <> invalid
+    return m.session <> invalid or m.priorSession <> invalid
 end function
 function v4a25() as Object
+    if m.session <> invalid then return m.session
     if m.priorSession <> invalid then return m.priorSession
     return {}
 end function
 function FixtureMigrationRegistry() as Dynamic
+    m.migrationRequests++
     ' Simula imposibilidad de almacenamiento después de renovar la sesión.
     return invalid
 end function
@@ -65,9 +67,11 @@ function v4a21_activeKv() as String
     return "test"
 end function
 
-sub v4a23(session as Object)
+function v4a23(session as Object) as Boolean
+    if m.rejectSessionSave = true then return false
     m.session = session
-end sub
+    return true
+end function
 
 sub RenewFailed(reason as String)
     m.failure = reason
@@ -84,6 +88,7 @@ end sub
 sub RunActivation(data as Object)
     m.operations = []
     m.session = invalid
+    m.migrationRequests = 0
     m.failure = invalid
     m.regTask = invalid
     m.actTask = invalid
@@ -132,6 +137,16 @@ sub Main()
         m.priorSession = m.session
         check_value("Renewal-provided binding stays readable with rotated identity",oldScope,CurrentWatchScope())
         m.priorSession = invalid
+
+        m.rejectSessionSave = true
+        RunActivation({userId:"new",portalCode:"direct-code"})
+        check_value("Rejected technical session save cannot advance Home",true,not m.authDone and not m.enteredHome and m.failure = "portal_session_storage_unavailable")
+        m.priorSession = {portalCode:"direct-code",userId:"old",watchScope:oldScope}
+        RunActivation({userId:"new",portalCode:"direct-code"})
+        check_value("Rejected session storage must not migrate watch rows",0,m.migrationRequests)
+        check_value("Rejected activation keeps previous technical session",true,not m.authDone and m.session=invalid and v4a25().watchScope=oldScope)
+        m.priorSession = invalid
+        m.rejectSessionSave = false
     end if
     m.operations = []
     m.failure = invalid

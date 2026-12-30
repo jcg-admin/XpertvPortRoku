@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "storage-red", "green"].includes(phase));
 const scene = readFileSync(join(sourceRoot, "components", "MainScene.brs"), "utf8");
 const utilities = readFileSync(join(sourceRoot, "source", "ChannelUtilities.brs"), "utf8");
 const extract = (body, kind, name) =>
@@ -51,9 +51,19 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?13:scopeEnabled?11:8).fill("PASS");
-  assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
+  if (phase === "storage-red") {
+    const marks = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+    assert.equal(marks.length,16);
+    assert.deepEqual(marks.filter(([,state])=>state==="FAIL").map(([, ,row])=>JSON.parse(row).label),[
+      "Rejected technical session save cannot advance Home",
+      "Rejected session storage must not migrate watch rows",
+      "Rejected activation keeps previous technical session",
+    ]);
+  } else {
+    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?16:scopeEnabled?11:8).fill("PASS");
+    assert.deepEqual(outcomes, expected);
+    assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
+  }
 } finally {
   rmSync(root, { recursive: true, force: true });
 }
