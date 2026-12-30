@@ -29,6 +29,7 @@ sub CheckMenuConfirmation()
     rows = GetAudioChoices()
     check_value("Live preserves its legacy selected-track fallback", true, not rows[0].active and rows[1].active)
     if CheckAudioRoutes() then CheckOwnedAudioRouteInventory()
+    if CheckAudioRoutes() then CheckDuplicateNativeRows()
 end sub
 
 function NativeAudioFixtureField(field as String) as Boolean
@@ -83,4 +84,20 @@ end sub
 sub SwitchVodVariantByIndex(index as Integer, label as Dynamic)
     m.routeWrites++
     m.vodVariantIdx = index
+end sub
+
+sub CheckDuplicateNativeRows()
+    m.osdMode = "vod"
+    m.tsSelectable = false
+    m.video = {HasField:NativeAudioFixtureField, currentAudioTrack:"shared"}
+    m.video.availableAudioTracks = [{Track:"shared",Language:"spa"},{Track:"shared",Language:"eng"},{Track:"unique",Language:"fra"}]
+    rows = GetAudioChoices()
+    check_value("Ambiguous native track ID does not advertise an active or selectable row", true, rows.Count() = 1 and rows[0].trackId = "unique" and not rows[0].active)
+    m.video.currentAudioTrack = "unique"
+    rows = GetAudioChoices()
+    found = false
+    for each row in rows
+        if row.trackId = "unique" and row.active then found = true
+    end for
+    check_value("A uniquely observed VOD track stays active", true, found)
 end sub

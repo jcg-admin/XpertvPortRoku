@@ -2413,6 +2413,17 @@ function GetAudioChoices() as Object
         curTrack = GetActiveAudioTrackId()
     end if
     if Type(at) = "roArray"
+        identityCounts = CreateObject("roAssociativeArray")
+        identityCounts.SetModeCaseSensitive()
+        if m.osdMode = "vod"
+            for each track in at
+                trackId = NativeAudioTrackId(track)
+                if trackId <> ""
+                    if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
+                    identityCounts[trackId] += 1
+                end if
+            end for
+        end if
         varTokens = invalid
         useOrdinalMetadata = false
         matchedAny = false
@@ -2420,7 +2431,7 @@ function GetAudioChoices() as Object
         for each t in at
             tid = NativeAudioTrackId(t)
             ' El ciclo rápido debe avanzar a una identidad distinta y seleccionable.
-            duplicate = false
+            duplicate = identityCounts.DoesExist(tid) and identityCounts[tid] > 1
             for each choice in items
                 if choice.trackId = tid then duplicate = true : exit for
             end for

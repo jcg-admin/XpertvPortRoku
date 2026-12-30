@@ -33,7 +33,7 @@ try {
   assert.deepEqual(observed, phase === "red"
     ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : [...Array(5).fill("PASS"), ...(ownership ? (phase === "ownership-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")) : []), ...(menu ? (phase === "menu-red"
       ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")) : []), ...(route ? (phase === "route-red"
-      ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")) : [])]);
+      ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")) : []), ...(route ? ["PASS", "PASS"] : [])]);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
