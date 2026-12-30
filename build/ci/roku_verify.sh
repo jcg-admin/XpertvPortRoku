@@ -147,6 +147,8 @@ run_directed run_settings_storage green
 run_directed run_favorite_scope green
 run_directed run_favorite_storage green
 run_directed run_vod_favorites green
+run_directed run_vod_favorites live-descriptor-green
+run_directed run_vod_favorites preservation-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
@@ -174,6 +176,7 @@ run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
+run_directed run_retained_viewport_lifecycle green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
@@ -187,6 +190,7 @@ run_directed run_portal_stored_session allocation
 run_directed run_home_continue_watching green
 run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
+run_directed run_search_navigation_restore inflight
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
@@ -198,6 +202,8 @@ printf '%s\n' 'Directed Roku registration response ownership'
     "$work_native/source/components/MainScene.brs" setup-keys
 "$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
     "$work_native/source/components/MainScene.brs" terminal-denial
+"$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
+    "$work_native/source/components/MainScene.brs" backoff-cycle-green
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green
@@ -229,6 +235,7 @@ run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
 run_directed run_vod_detail_poster deadline
+run_directed run_episode_artwork_state green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
@@ -249,6 +256,7 @@ run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
 run_directed run_audio_tracks_owner restore-green
+run_directed run_audio_tracks_owner override-green
 run_directed run_audio_language_preference green
 run_directed run_dynamic_audio_inventory green
 run_directed run_vod_ts_audio_preference green
@@ -259,6 +267,7 @@ run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
+run_directed run_caption_roster override-green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
 run_directed run_codec_metadata_conflict green

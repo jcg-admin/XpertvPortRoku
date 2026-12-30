@@ -127,7 +127,7 @@ sub RecoveryWatch(kind as String, seconds as Integer)
 end sub
 sub HistoryAdd(item as Object, kind as String)
 end sub
-function FavSave(candidate = invalid as Dynamic) as Boolean
+function FavSave(candidate = invalid as Dynamic, removedCode = invalid as Dynamic) as Boolean
     return true
 end function
 sub RefreshFavCategoryLabel()

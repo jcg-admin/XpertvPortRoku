@@ -24,6 +24,8 @@ const parts=[...routines.map(name=>extract(home,name)),readFileSync(join(source,
     extract(scope,"IsWatchScope"),
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
     ...(removal?["VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8"),name)):[]),
+    ...(removal?[extract(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),"HistoryDescriptorText"),
+        extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),
     ...(removal?["ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),
     ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>{let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");if(removal)fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m,"");return fixture;})];
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));

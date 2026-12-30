@@ -1,11 +1,36 @@
 function VodFavoriteKind(item as Object) as String
-    if item._historySeriesMode = true then return ""
-    if not IsAvailableVodSeasonRow(item) then return ""
+    if not LiveFavoriteRestrictionAllowed(item) then return ""
+    if item._historySeriesMode <> invalid
+        modeType = LCase(Type(item._historySeriesMode))
+        if modeType <> "boolean" and modeType <> "roboolean" then return ""
+        if item._historySeriesMode then return ""
+    end if
+    if item._historyKind <> invalid
+        kindType = LCase(Type(item._historyKind))
+        if kindType <> "string" and kindType <> "rostring" then return ""
+        if item._historyKind <> "vod" then return ""
+    end if
+    if item._historyScope <> invalid or item._homeContinueScope <> invalid
+        scope = CurrentWatchScope()
+        if not IsWatchScope(scope) then return ""
+        for each field in ["_historyScope","_homeContinueScope"]
+            owner = item[field]
+            if owner <> invalid
+                if not IsWatchScope(owner) or owner <> scope then return ""
+            end if
+        end for
+    end if
     if HomeHistoryVodContentId(item) = "" or VodFavoriteLabel(item) = "" then return ""
     if item.programType <> invalid and Type(item.programType) <> "String" and Type(item.programType) <> "roString" then return ""
     if item._searchResultKind <> invalid and Type(item._searchResultKind) <> "String" and Type(item._searchResultKind) <> "roString" then return ""
-    if IsSeries(item) then return "series"
-    return "movie"
+    kind = "movie"
+    if IsSeries(item) then kind = "series"
+    if item._vodFavKind <> invalid
+        kindType = LCase(Type(item._vodFavKind))
+        if kindType <> "string" and kindType <> "rostring" then return ""
+        if item._vodFavKind <> kind then return ""
+    end if
+    return kind
 end function
 
 function VodFavoriteKey(item as Object) as String
@@ -42,7 +67,6 @@ end function
 function ToggleVodFavorite(item as Object) as String
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) or m.favoritesPersistenceSuspended = true or m.favoritesScope <> scope then return "error"
-    if item._historyScope <> invalid and item._historyScope <> scope then return "error"
     kind = VodFavoriteKind(item)
     key = VodFavoriteKey(item)
     if key = "" then return "error"
@@ -58,22 +82,21 @@ function ToggleVodFavorite(item as Object) as String
         end if
     end for
     replacement = []
-    seen = {}
-    seen.SetModeCaseSensitive()
     removed = false
     for each row in rows
+        keep = true
         if Type(row) = "roAssociativeArray"
             rowKey = VodFavoriteKey(row)
-            if rowKey <> "" and row._vodFavKind = VodFavoriteKind(row) and (row._historyScope = invalid or row._historyScope = scope)
-                if rowKey = key and row._vodFavKind = kind
+            if rowKey <> "" and rowKey = key and row._vodFavKind = kind
+                if ProjectVodFavoriteDescriptor(row,kind) <> invalid
+                    keep = false
                     removed = true
-                else if not seen.DoesExist(rowKey)
-                    seen[rowKey] = true
-                    descriptor = ProjectVodFavoriteDescriptor(row, row._vodFavKind)
-                    if descriptor <> invalid then replacement.Push(descriptor)
                 end if
             end if
         end if
+        ' Las filas privadas históricas se conservan; sólo se elimina
+        ' la identidad admitida que el usuario seleccionó explícitamente.
+        if keep then replacement.Push(row)
     end for
     if not removed
         copy = ProjectVodFavoriteDescriptor(item, kind)
@@ -110,8 +133,8 @@ end function
 
 function VodFavoriteLabel(item as Object) as String
     for each field in ["name", "title"]
-        value = item[field]
-        if Type(value) = "String" or Type(value) = "roString"
+        value = HistoryDescriptorText(item[field],512)
+        if value <> invalid
             text = value.Trim()
             if text <> "" and text <> HomeHistoryVodContentId(item) then return text
         end if
@@ -127,10 +150,8 @@ function ProjectVodFavoriteDescriptor(item as Object, kind as String) as Dynamic
     ' Identidad y clasificación necesarias para pedir una ficha vigente.
     ' El grupo externo ya vincula el contexto; no persistir rutas ni licencias.
     descriptor = {contentId:id,name:name,_vodFavKind:kind}
-    programType = item.programType
-    if Type(programType) = "String" or Type(programType) = "roString"
-        if Len(programType) <= 32 then descriptor.programType = programType
-    end if
+    programType = HistoryDescriptorText(item.programType,32)
+    if programType <> invalid then descriptor.programType = programType
     if item._searchResultKind = "seriesList" or item._searchResultKind = "resourceList" then descriptor._searchResultKind = item._searchResultKind
     kindType = LCase(Type(item.type))
     if kindType = "string" or kindType = "rostring" or kindType = "integer" or kindType = "roint"
@@ -141,18 +162,27 @@ function ProjectVodFavoriteDescriptor(item as Object, kind as String) as Dynamic
     ' Las demás se recuperan al solicitar la ficha; nunca copiar URLs de video.
     for each field in ["posterUrl","showIconUrl","showPosterUrl","coverUrl","imageUrl"]
         url = item[field]
-        if Type(url) = "String" or Type(url) = "roString"
-            if Len(url) <= 512 and (Left(LCase(url),8) = "https://" or Left(LCase(url),7) = "http://")
-                plain = Instr(1,url,"?") = 0 and Instr(1,url,"#") = 0 and Instr(1,url,"@") = 0 and Instr(1,url," ") = 0
-                for i = 1 to Len(url)
-                    if Asc(Mid(url,i,1)) < 32 then plain = false : exit for
-                end for
-                if plain
-                    descriptor.posterUrl = url
-                    exit for
-                end if
-            end if
+        if IsVodFavoriteArtwork(url)
+            descriptor.posterUrl = url
+            exit for
         end if
     end for
     return descriptor
+end function
+
+
+function IsVodFavoriteArtwork(value as Dynamic) as Boolean
+    if not VodCacheArtwork(value) then return false
+    if value = "" then return false
+    ' La portada necesita autoridad y ruta, no sólo una extensión aparente.
+    authorityStart = 8
+    if Left(LCase(value),8) = "https://" then authorityStart = 9
+    pathStart = Instr(authorityStart,value,"/")
+    if pathStart <= authorityStart or pathStart = Len(value) then return false
+    if Instr(authorityStart,value,"://") > 0 then return false
+    for i = 1 to Len(value)
+        octet = Asc(Mid(value,i,1))
+        if octet < 32 or octet = 127 then return false
+    end for
+    return true
 end function

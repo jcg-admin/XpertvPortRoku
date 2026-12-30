@@ -24,6 +24,17 @@ function TakeOwnedSearchTask(event as Object) as Boolean
 end function
 sub RunSearch(term as String, preserveType = false as Boolean)
     if m.NAV[m.navIdx].id <> "search" then return
+    scope = CurrentWatchScope()
+    ' Sólo reutilizar el mismo trabajo pendiente; un reintento explícito,
+    ' otra página, consulta o contexto conserva la ruta de reemplazo.
+    if not preserveType and scope <> invalid and m.searchViewScopeBound = true and m.searchTask <> invalid
+        if m.searchViewScope = scope and m.searchQuery = term and m.searchPage = 0 and m.searchPendingPage = 1
+            m.lastSearch = term
+            m.region = "grid"
+            RenderHeader() : RenderRail() : RenderCategories() : RenderGrid()
+            return
+        end if
+    end if
     retainedType = "all"
     if preserveType and m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and m.searchQuery = term
         if m.searchTypeFilter = "movies" or m.searchTypeFilter = "series" then retainedType = m.searchTypeFilter

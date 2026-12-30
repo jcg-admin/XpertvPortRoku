@@ -171,7 +171,7 @@ sub Main()
     m.reg.reject = false
     FavSave()
     groups = ParseJson(m.reg.data.favoritesScopedV1)
-    check_value("Live save retains same scoped movie and series collection", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 3)
+    check_value("Live save retains scoped VOD collection including hidden locked row", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 4)
     FavLoad(true)
     check_value("Cold re-entry restores VOD exact kinds", true,m.vodFavList <> invalid and m.vodFavList.Count() = 3)
     m.NAV = [{id:"vivo",label:"TV en vivo"}] : m.navIdx = 0 : m.catIdx = 0
@@ -195,9 +195,132 @@ sub Main()
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.items = [{channelCode:"same",name:"Channel"}]
     ToggleFav()
-    check_value("Successful live removal preserves typed VOD collection", true,m.favList.Count() = 0 and m.player.isFavorite = false and ParseJson(m.reg.data.favoritesScopedV1)[0].vodItems.Count() = 3)
+    check_value("Successful live removal preserves all private VOD rows", true,m.favList.Count() = 0 and m.player.isFavorite = false and ParseJson(m.reg.data.favoritesScopedV1)[0].vodItems.Count() = 4)
     m.scope = other
     FavLoad(true)
     check_value("Other technical context cannot load prior VOD favorites", true,m.vodFavList <> invalid and m.vodFavList.Count() = 0 and m.favList.Count() = 1)
     check_value("No VOD or channel starts from favorite list restoration", 0,m.tunes)
+    if CheckLiveDescriptor()
+        ExerciseLiveDescriptor(other)
+    else
+        ExerciseVodDescriptor(other)
+        if CheckVodPreservation() then ExerciseVodPreservation(other)
+    end if
+end sub
+
+sub ExerciseLiveDescriptor(other as String)
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    legacy={channelCode:"old",name:"Old",sourceUrl:"https://fixture.invalid/media?private=1",headers:{authorization:"fixture-private"},posterUrl:"https://fixture.invalid/art.png?private=1"}
+    foreign={channelCode:"foreign",name:"Other",opaque:{legacy:"preserve"}}
+    original=FormatJson([{scope:m.scope,items:[legacy],vodItems:[{contentId:"movie",name:"Movie",_vodFavKind:"movie"}]},{scope:other,items:[foreign]}])
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    check_value("Scoped legacy Live projection does not expose transport or signed artwork",true,m.favList.Count()=1 and m.favList[0].sourceUrl=invalid and m.favList[0].headers=invalid and m.favList[0].posterUrl=invalid)
+    check_value("Reading legacy favorites does not rewrite stored bytes",original,m.reg.data.favoritesScopedV1)
+    newItem={channelCode:"new",id:"api-id",name:"New",sourceUrl:"https://fixture.invalid/media?private=2",headers:{authorization:"fixture-private"},token:"fixture-token",showIconUrl:"https://fixture.invalid/safe.png",posterUrl:"http://fixture.invalid/unsafe.png",nested:{private:"fixture-private"}}
+    m.categories=[{id:10,name:"Canales"}]
+    m.catIdx=0
+    added=ToggleFavItem(newItem)
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    row=groups[0].items[0]
+    check_value("Explicit Live addition persists only safe descriptor fields",true,added=true and row.channelCode="new" and row.id="api-id" and row.sourceUrl=invalid and row.headers=invalid and row.token=invalid and row.nested=invalid and row.posterUrl="https://fixture.invalid/safe.png")
+    check_value("Authorized identity and column survive for a fresh license request",true,row._favColumnId=10 and row._favCategoryName="Canales" and m.favs.new.channelCode="new")
+    check_value("Unrelated legacy and foreign records and VOD stay intact",true,FormatJson(groups[0].items[1])=FormatJson(legacy) and FormatJson(groups[1].items[0])=FormatJson(foreign) and groups[0].vodItems.Count()=1)
+    if CheckLiveDescriptorMalformed()
+        malformed={channelCode:"hidden",name:"Hidden",isLock:{nested:true},opaque:"retain"}
+        groups[0].items.Push(malformed)
+        m.reg.data.favoritesScopedV1=FormatJson(groups)
+        before=m.reg.data.favoritesScopedV1
+        FavLoad(true)
+        check_value("Nested restriction is hidden without rewriting historical bytes",true,m.favs.hidden=invalid and m.reg.data.favoritesScopedV1=before)
+        outcome=ToggleFavItem({channelCode:"blocked",name:"Blocked",restricted:{nested:true}})
+        check_value("Ambiguous parental metadata cannot be newly persisted",true,outcome=invalid and m.reg.data.favoritesScopedV1=before)
+        ToggleFavItem({channelCode:"third",name:"https://fixture.invalid/private?x=1",posterUrl:"https://fixture.invalid/media.mp4"})
+        groups=ParseJson(m.reg.data.favoritesScopedV1)
+        third=groups[0].items[0]
+        check_value("URL label and media-looking artwork never appear in new row",true,third.channelCode="third" and third.name="Canal" and third.posterUrl=invalid)
+        found=false
+        for each row in groups[0].items
+            if Type(row)="roAssociativeArray" and row.channelCode="hidden" then found=FormatJson(row)=FormatJson(malformed)
+        end for
+        check_value("Unrelated write preserves hidden malformed legacy row",true,found)
+        ToggleFavItem({channelCode:"old"})
+        check_value("Explicit removal removes only the admitted old identity",true,m.favs.old=invalid and m.favs.new<>invalid and m.favs.third<>invalid)
+        m.scope=other
+        FavLoad(true)
+        check_value("Foreign context gets only its own safe descriptor",true,m.favList.Count()=1 and m.favList[0].channelCode="foreign" and m.favList[0].opaque=invalid)
+    end if
+end sub
+
+sub ExerciseVodDescriptor(other as String)
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    FavLoad(true)
+    before = m.reg.data.favoritesScopedV1
+    check_value("URL label cannot create a favorite", "error", ToggleVodFavorite({contentId:"url-label",name:"https://fixture.invalid/video.mp4"}))
+    oversized = String(513,"A")
+    check_value("Oversized label cannot create a favorite", "error", ToggleVodFavorite({contentId:"long-label",name:oversized}))
+    check_value("Control in label cannot create a favorite descriptor", invalid, ProjectVodFavoriteDescriptor({contentId:"control-label",name:"Film"+Chr(10)+"Other"}, "movie"))
+    check_value("Rejected labels preserve registry bytes", before,m.reg.data.favoritesScopedV1)
+    descriptor = ProjectVodFavoriteDescriptor({contentId:"safe",name:"https://fixture.invalid/secret",title:"  Real title  ",posterUrl:"https://fixture.invalid/video.m3u8",showIconUrl:"https://fixture.invalid/video.mp4",coverUrl:"https://fixture.invalid/cover.PNG",programType:"https://fixture.invalid"}, "movie")
+    check_value("Unsafe labels fall through to valid trimmed title", "Real title", descriptor.name)
+    check_value("Media URLs never substitute for image artwork", "https://fixture.invalid/cover.PNG", descriptor.posterUrl)
+    check_value("Classification must not persist URL-like metadata", invalid, descriptor.programType)
+    descriptor = ProjectVodFavoriteDescriptor({contentId:"safe",name:"Film",posterUrl:"https:///missing.jpg",showIconUrl:"https://fixture.invalid/"+Chr(1)+"cover.jpg",showPosterUrl:"https://.jpg",coverUrl:"https://fixture.invalid/path.jpg?access=private",imageUrl:"https://fixture.invalid/ok.webp"}, "movie")
+    check_value("Malformed or credential-bearing artwork falls through", "https://fixture.invalid/ok.webp", descriptor.posterUrl)
+    before = m.reg.data.favoritesScopedV1
+    check_value("Foreign scope cannot store projected favorite", "error",ToggleVodFavorite({contentId:"foreign",name:"Foreign",_historyScope:other}))
+    check_value("Foreign scope preserves registry bytes", before,m.reg.data.favoritesScopedV1)
+    check_value("Valid image survives actual scoped persistence", "added", ToggleVodFavorite({contentId:"safe-art",name:"Safe art",posterUrl:"https://fixture.invalid/cover.jpeg"}))
+    FavLoad(true)
+    check_value("Cold reload preserves valid image only", "https://fixture.invalid/cover.jpeg", m.vodFavList[0].posterUrl)
+end sub
+
+
+sub ExerciseVodPreservation(other as String)
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    publicRow={contentId:"admitted",name:"Public",_vodFavKind:"movie",opaque:"retain"}
+    locked={contentId:"admitted",name:"Locked duplicate",_vodFavKind:"movie",isLock:true,opaque:"retain"}
+    unknown={contentId:"unknown",name:"Unknown restriction",_vodFavKind:"movie",restricted:"unknown"}
+    wrongScope={contentId:"wrong",name:"Conflicting scope",_vodFavKind:"movie",_historyScope:m.scope,_homeContinueScope:other}
+    wrongKind={contentId:"wrong-kind",name:"Wrong kind",_vodFavKind:"series"}
+    hiddenKind={contentId:"wrong-history",name:"Wrong history",_vodFavKind:"movie",_historyKind:"live"}
+    opaque={legacy:"retain",nested:{version:2}}
+    foreign={contentId:"foreign",name:"Foreign",_vodFavKind:"movie"}
+    rows=[publicRow,locked,unknown,wrongScope,wrongKind,hiddenKind,opaque,"legacy-row"]
+    original=FormatJson([{scope:m.scope,items:[],vodItems:rows},{scope:other,items:[],vodItems:[foreign]}])
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    check_value("Only admitted VOD rows are projected",true,m.vodFavList.Count()=1 and m.vodFavList[0].contentId="admitted" and m.vodFavList[0].opaque=invalid)
+    check_value("Cold projection never rewrites raw rows",original,m.reg.data.favoritesScopedV1)
+    check_value("Unknown restriction cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",restricted:"unknown"}))
+    check_value("Malformed lock flag cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",isLock:"false"}))
+    check_value("Conflicting continue scope cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_historyScope:m.scope,_homeContinueScope:other}))
+    check_value("Conflicting history kind cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_historyKind:"live"}))
+    check_value("Contradictory typed kind cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_vodFavKind:"series"}))
+    check_value("Malformed continue scope cannot toggle", "error",ToggleVodFavorite({contentId:"new",name:"New",_homeContinueScope:[m.scope]}))
+    check_value("Rejected toggles preserve raw registry",original,m.reg.data.favoritesScopedV1)
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    outcome=ToggleVodFavorite({contentId:"new",name:"New",restricted:0,isLock:false,sourceUrl:"fixture-private"})
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Explicit safe addition retains every raw prior row",true,outcome="added" and groups[0].vodItems.Count()=9)
+    if groups[0].vodItems.Count()=9
+        retained=[]
+        for i=1 to groups[0].vodItems.Count()-1
+            retained.Push(groups[0].vodItems[i])
+        end for
+        check_value("Raw previous row values and order are preserved",FormatJson(rows),FormatJson(retained))
+    else
+        check_value("Raw previous row values and order are preserved",true,false)
+    end if
+    check_value("New descriptor excludes private route",true,groups[0].vodItems[0].sourceUrl=invalid)
+    outcome=ToggleVodFavorite({contentId:"admitted",name:"Public"})
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Explicit removal preserves opaque same-id locked duplicate",true,outcome="removed" and groups[0].vodItems.Count()=8 and m.vodFavList.Count()=1 and m.vodFavList[0].contentId="new")
+    found=false
+    for each row in groups[0].vodItems
+        if FormatJson(row)=FormatJson(locked) then found=true
+    end for
+    check_value("Locked duplicate remains untouched and hidden",true,found)
+    check_value("Other scope remains intact",FormatJson([foreign]),FormatJson(groups[1].vodItems))
 end sub

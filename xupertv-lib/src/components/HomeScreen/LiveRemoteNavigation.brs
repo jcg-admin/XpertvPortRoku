@@ -82,7 +82,7 @@ function HandleFullLiveKey(key as String) as Boolean
         else if key = "options"
             if m.gridState = "ready" and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
                 cur = m.items[m.gridIdx]
-                if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
+                if LiveFavoriteRestrictionAllowed(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                     added = ToggleFavItem(cur)
                     if added = invalid
                         ShowFavToast("No se pudo guardar Favoritos")

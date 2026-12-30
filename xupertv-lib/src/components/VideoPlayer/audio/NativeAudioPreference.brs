@@ -14,7 +14,29 @@ sub OnCurrentAudioTrack(event as Object)
     end if
     ' Un aviso antiguo no confirma la selección vigente; sólo proyectar el Video.
     if event.GetData() <> m.video.currentAudioTrack then return
-    if m.nativeAudioPreference <> invalid then ConfirmNativeAudioPreference()
+    preference = m.nativeAudioPreference
+    if preference <> invalid
+        if preference.confirmed = true and OwnsNativeAudioPreference(preference) and preference.attempt = m.audioMenuPlaybackSerial
+            requested = m.video.audioTrack
+            requestedType = Type(requested)
+            currentType = Type(m.video.currentAudioTrack)
+            if (requestedType = "String" or requestedType = "roString") and (currentType = "String" or currentType = "roString")
+                if requested <> "" and requested = m.video.currentAudioTrack and requested <> preference.trackId
+                    tracks = m.video.availableAudioTracks
+                    count = 0
+                    if Type(tracks) = "roArray"
+                        for each track in tracks
+                            if NativeAudioTrackId(track) = requested then count += 1
+                        end for
+                    end if
+                    ' Una nueva selección observada revoca la anterior;
+                    ' un fallback efectivo sin nueva solicitud no lo hace.
+                    if count = 1 then m.nativeAudioPreference = invalid
+                end if
+            end if
+        end if
+        if m.nativeAudioPreference <> invalid then ConfirmNativeAudioPreference()
+    end if
     if m.menuOpen = true then RenderPlayerMenu()
 end sub
 
