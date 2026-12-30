@@ -2600,12 +2600,18 @@ sub RenderVodPlayableDetail(g as Object)
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
     fallback = "Sin título"
+    seriesHeading = "" : selectedSeason = "" : declaredEpisode = ""
     if m.vodDetailMode = "episode"
         number = VodVisibleNumber(EpisodeNumberText(item), item.contentId)
+        declaredEpisode = number
+        if m.vodDetailSeasons.Count() > 0 and m.vodDetailSeasonIdx >= 0 and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count()
+            selectedSeason = VodVisibleNumber(SafeStr(m.vodDetailSeasons[m.vodDetailSeasonIdx].key))
+            if m.vodDetailSeries <> invalid then seriesHeading = VodSeriesHeading(m.vodDetailSeries, m.vodDetailSeriesData)
+        end if
         if number = "" and m.vodDetailEpisodeIdx <> invalid and m.vodDetailSeasons.Count() > 0 then number = (m.vodDetailEpisodeIdx + 1).ToStr()
         if number <> "" then fallback = "Episodio " + number
     end if
-    title.text = VodDetailTitle(item, data, fallback) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
+    title.text = VodDetailTitle(item, data, fallback, seriesHeading, selectedSeason, declaredEpisode) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
     meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
@@ -2669,7 +2675,7 @@ sub RenderVodSeriesDetail(g as Object)
     SetupVodDetailPoster(poster, item, data, 260, 390)
     title = g.CreateChild("Label")
     title.translation = [410, 96] : title.width = 1340 : title.height = 68
-    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
+    title.text = VodSeriesHeading(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
     meta = g.CreateChild("Label")
     meta.translation = [410, 164] : meta.width = 1340 : meta.height = 34
     meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_ACCENT_LT()
@@ -2761,7 +2767,7 @@ sub RenderVodSeriesDetail(g as Object)
         thumb.translation = [482, y + 6]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
-        epName = VodDetailTitle(ep, invalid, "")
+        epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
         if epName = ""
             if epNo = "" then epNo = (i + 1).ToStr()
             epName = "Episodio " + epNo
