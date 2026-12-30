@@ -208,9 +208,38 @@ sub UpdateClock()
     t.ToLocalTime()
     m.clockLabel.text = FormatClock12h(t)
 end sub
+sub RefreshHistoryScope()
+    if m.NAV = invalid then return
+    if m.NAV[m.navIdx].id <> "history" then return
+    scope = CurrentWatchScope()
+    if scope = m.historyRenderScope then return
+    m.historyRenderScope = scope
+    m.historyScopeNeedsReload = true
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.gridState = "empty"
+    if m.vodDetailMode <> "" then CloseVodDetail(false)
+    if m.player <> invalid and m.player.visible then ClosePlayer(false)
+    m.vodDetailItem = invalid
+    m.vodDetailData = invalid
+    m.vodDetailSeries = invalid
+    m.vodDetailSeriesData = invalid
+    m.lastVodPlaybackItem = invalid
+    m.vodRetrySnapshot = invalid
+    m.vodErrorActive = false
+    m.vodErrorDetail = invalid
+    RenderGrid()
+end sub
 sub OnStart(event as Object)
     if event.GetData() <> true then return
     if m.started
+        if m.historyScopeNeedsReload = true and m.NAV[m.navIdx].id = "history"
+            m.top.sessionRenewed = false
+            LoadCategoriesForSection()
+            return
+        end if
         if m.top.sessionRenewed
             m.top.sessionRenewed = false
             if m.retryColumns = true and m.NAV[m.navIdx].id = "vivo"
@@ -307,6 +336,8 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         return
     end if
     if nav.id = "history"
+        m.historyRenderScope = CurrentWatchScope()
+        m.historyScopeNeedsReload = false
         m.categories = []
         m.rawItems   = HistoryItems()
         ApplyVodFilter(false)
@@ -976,20 +1007,36 @@ function HasValidCatalogIdentity(item as Object) as Boolean
     end for
     return true
 end function
+function ReadRawHistoryRows(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("historyScopedV1") then return []
+    raw = reg.Read("historyScopedV1")
+    if Len(raw) > 32768 then return invalid
+    rows = ParseJSON(raw)
+    if Type(rows) <> "roArray" then return invalid
+    return rows
+end function
 function HistoryItems() as Object
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return []
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("history") then return []
-    items = ParseJSON(reg.Read("history"))
-    if items = invalid or Type(items) <> "roArray" then return []
+    items = ReadRawHistoryRows(reg)
+    if items = invalid then return []
     safe = []
     for each item in items
-        if Type(item) = "roAssociativeArray"
-            if HasValidCatalogIdentity(item) and not IsLocked(item) then safe.Push(item)
+        if Type(item) = "roAssociativeArray" and item._historyScope = scope
+            if HasValidCatalogIdentity(item) and not IsLocked(item)
+                safe.Push(item)
+                if safe.Count() >= 10 then exit for
+            end if
         end if
     end for
     return safe
 end function
 sub HistoryAdd(it as Object, kind as String)
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return
+    if kind <> "live" and kind <> "vod" then return
     if not HasValidCatalogIdentity(it) or IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
@@ -997,21 +1044,35 @@ sub HistoryAdd(it as Object, kind as String)
     copy = ParseJSON(FormatJson(it))
     if copy = invalid then return
     copy["_historyKind"] = kind
+    copy["_historyScope"] = scope
     key = ItemCode(copy)
     if key = "" then key = SafeStr(copy.contentId)
-    out = [copy]
-    history = HistoryItems()
-    for each old in history
-        oldKey = ItemCode(old)
-        if oldKey = "" then oldKey = SafeStr(old.contentId)
-        sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
-        if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
-        if not sameEntry and out.Count() < 10 then out.Push(old)
-    end for
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    reg.Write("history", FormatJson(out))
-    reg.Flush()
+    history = ReadRawHistoryRows(reg)
+    if history = invalid then return
+    out = [copy]
+    ownCount = 1
+    for each old in history
+        if Type(old) = "roAssociativeArray" and old._historyScope = scope and HasValidCatalogIdentity(old) and not IsLocked(old)
+            oldKey = ItemCode(old)
+            if oldKey = "" then oldKey = SafeStr(old.contentId)
+            sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
+            if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
+            if not sameEntry and ownCount < 10
+                out.Push(old)
+                ownCount++
+            end if
+        else
+            ' Las filas ajenas o no vinculadas se conservan sin migrarlas.
+            out.Push(old)
+        end if
+    end for
+    encoded = FormatJson(out)
+    ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
+    if reg.Write("historyScopedV1", encoded) then reg.Flush()
 end sub
+
 sub RenderRail()
     railOn = (m.region = "nav")
     w = RAIL_W_EXPANDED()
@@ -2570,7 +2631,7 @@ sub OnVodDetailError(event as Object)
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
-sub CloseVodDetail()
+sub CloseVodDetail(restoreFocus = true as Boolean)
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
@@ -2589,7 +2650,7 @@ sub CloseVodDetail()
     m.seriesContentId = ""
     m.content.visible = true
     m.rail.visible = true
-    m.top.SetFocus(true)
+    if restoreFocus then m.top.SetFocus(true)
 end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
@@ -4325,6 +4386,11 @@ sub OnPlayerMenuAction(event as Object)
     end if
 end sub
 function HandleRemoteKey(key as String) as Boolean
+    if m.NAV[m.navIdx].id = "history" and m.historyRenderScope <> CurrentWatchScope()
+        RefreshHistoryScope()
+        LoadCategoriesForSection()
+        return true
+    end if
     if m.vodRetainedDetail <> invalid
         if m.vodRetainedDetail.phase = "pending" then return true
     end if

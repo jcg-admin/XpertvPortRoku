@@ -207,7 +207,7 @@ sub CloseConfirm(dlg as Object)
 end sub
 sub ClearLocalHistory()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    keys = ["history", "searchHistory", "lastSearch", "continueWatching", "playbackPositions", "watchProgress"]
+    keys = ["history", "historyScopedV1", "searchHistory", "lastSearch", "continueWatching", "playbackPositions", "watchProgress"]
     if DeleteLocalKeys(reg, keys)
         m.status.color = "0x34D399FF"
         m.status.text = "Historial eliminado correctamente. Tus canales favoritos se mantuvieron intactos."

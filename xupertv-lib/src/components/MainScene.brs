@@ -41,6 +41,7 @@ sub ActivateMainUi()
     m.enteredHome  = false
     m.introTimer   = invalid
     m.authDone     = v4a26()
+    m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
     m.setupScreen.SetFocus(true)
@@ -201,6 +202,7 @@ sub ShowHome()
     m.enteredHome = true
     m.setupScreen.busy    = false
     m.setupScreen.visible = false
+    m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = true
     if SceneHasVisibleOverlay(m.settingsScreen, m.debugScreen)
         ' La renovación no debe reiniciar el catálogo ni quitar el foco modal.
