@@ -783,13 +783,14 @@ sub SavePendingLive()
     m.savedLiveCatIdx = m.catIdx
     if sig = m.lastSavedSignature then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return
     existing = ""
     if reg.Exists("lastLive") then existing = reg.Read("lastLive")
     encoded = FormatJson(data)
     if existing <> encoded
-        reg.Write("lastLive", encoded)
-        reg.Flush()
+        if not reg.Write("lastLive", encoded) then return
     end if
+    if not reg.Flush() then return
     m.lastSavedSignature = sig
     m.startupRecord = data
 end sub
@@ -3407,8 +3408,10 @@ sub OnPlayerState(event as Object)
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
-    liveFull = (IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen and m.player.visible)
-    if liveFull and m.player.stateGeneration <> m.recoveryGeneration then return
+    liveActive = IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible
+    liveFull = liveActive and m.liveFullscreen
+    ' La vista previa también pertenece a una solicitud Live concreta.
+    if (liveActive or m.pendingLiveSave <> invalid) and m.player.stateGeneration <> m.recoveryGeneration then return
     if state = "playing"
         if m.watchTimer <> invalid then m.watchTimer.control = "stop"
         m.watchTimer = invalid
