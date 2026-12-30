@@ -1780,6 +1780,62 @@
       "indexed_sha256": "2dc7e42008f09b95576c181ccc6e503c500d5f601ac152f832730a95b5761724",
       "disposition": "known_test_boundary",
       "basis": "Revisión documental sobre 948ba36c: Replay independiente de transports.py en 561b6bd y c41db008: 428/426 +171/-173; observaciones SHA-256 02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4 coinciden. Q03-04 conserva 129 pares únicos, 12/9 no emparejados y 30/35 ambiguos; 128 pares con línea corroborada según provenance retenido; no se infiere conexión, cancelación ni recurso liberado. No se autoriza regenerar catálogo."
+    },
+    {
+      "unit": "XPR-KU-00065",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "92fefd408deb53ce44fa8b4cb2668db36f1b6ec2e6ed3dafaae39ada054a6c0f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: La matriz histórica research/runs/exec05/desktop.json conserva 18 entradas por C y D, 16 sin título y dos con título; D clasifica eng/American English como spa y deu/Africa como fra, C conserva eng/deu. C 9f85e2c8 ClassifyAudioTrack usa idioma explícito, expresiones con fronteras y prioridad; D 3c40d679 no está materializado y su resultado se conserva sólo como comparación histórica registrada. No se repitió PE/C#/audio oído ni se transfiere a la selección Roku actual."
+    },
+    {
+      "unit": "XPR-KU-00066",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "5934a082700c96af3ad0a4519f00a488362203e07af1d51c2a68062f81456e6a",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 82434d79: Se cotejaron revisions de desktop.json (8656d3b, 9f85e2c8, 3c40d679) y presencia Git local: las dos primeras existen, D falta. El comando desktop_delta.py/cmp exige las tres identidades y herramientas indicadas; no se ejecutó ni se accedió al upstream no autorizado. La receta es reproducibilidad condicionada, no un resultado repetido ni requisito operativo de CI actual."
+    },
+    {
+      "unit": "XPR-KU-00083",
+      "path": "doc/architecture/flows-detail.rst",
+      "indexed_sha256": "efda675739b571139dfef652c1a14f58e3912c466fcd96f0cd910a74ff576bd5",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 82434d79: Cotejo estático de 8656d3b: 29bd4 OnStart/ShowHome y 17c82 OnStart muestran retorno por m.started; OnVodPageError libera carga y MaybeLoadMoreVod incrementa vodPage antes de solicitar. Son las causas documentadas F-01/F-02 en ese corte. Nombres y líneas de R01–R11 son localizadores históricos, no contratos del Modelo B ni prueba de que los defectos persistan; sin sesión real ni aceptación."
+    },
+    {
+      "unit": "XPR-KU-00084",
+      "path": "doc/architecture/groups.rst",
+      "indexed_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: groups.log de EXEC-03 identifica FFmpeg 7.1.5, seis PID, retirada por cancelación/expiración y mapa de seis tonos; agrupación de cuatro omite 900/400 Hz y seis los conserva. Se cotejaron límites 800/2500 ms y oráculo DEFAULT=YES en groups.py; control usa proceso/FIFO Linux. La repetición W02 con mapa explícito no ejecuta el sondeo C#. No se repitió el ensayo ni se acredita sonido, selección HLS o sincronía en Roku/Windows."
+    },
+    {
+      "unit": "XPR-KU-00097",
+      "path": "doc/architecture/media.rst",
+      "indexed_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 82434d79: En 8656d3b, 5ac93 OnSrtParsed guarda por subPendingUrl y asigna subCues sin correlación; 68d2f IngestManifest admite marcas EXT-X sólo antes de primer segmento, conserva AddSeg y RunProxy. Estas ramas sustentan hallazgos M-01 potencial y M-02 estático en el árbol histórico, con límites de brs y ausencia de efecto físico. No equivalen a los nuevos propietarios de CaptionTrackSelection/ManifestProxy ni a una prueba de los defectos actuales."
+    },
+    {
+      "unit": "XPR-KU-00106",
+      "path": "doc/architecture/pipes.rst",
+      "indexed_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: Bitácoras exec03/pipes.log: 25/25 y 513/513 EOF, par CoreCLR pipe2 sin herencia por hijo en ambas muestras, no identidad retroactiva del ciclo antiguo. pipes_encoder_before.log en 497e95b conserva tres hijos lentos y fallback incorrecto con stderr grande; after tiene cero hijos y selección NVENC simulada. Cotejo de slow/normal/verbose y oráculo de pipes_encoder.py; no se reejecutó strace, encoder ni Windows, no prueba eliminación universal de fugas."
+    },
+    {
+      "unit": "XPR-KU-00160",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "b5f0ac2d7f432f53a419f96f2f996cd6efac3c686005deebe5d556a824730347",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: En 69f16db ProbeHlsManifest sale por timeout sin AsyncCancel; ProbeSupportsRange cancela explícitamente. En el CodecProbeTask reorganizado de 82434d79 también se solicita cancelación de manifiesto ante invalid. installer.log conserva response abierta de challenge en el baseline y cierre con dobles en corrección. La revisión estática WS15 no demuestra TLS efectivo ni fuga/túnel; no se ejecutó formulario o equipo."
+    },
+    {
+      "unit": "XPR-KU-00161",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "1952327ba5e0d06da92143f7e63f3e594444152c40bd1cce57f908ca07bfee2a",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: Cotejo probe.log: baseline 69f16db 12/13 (timeout sin cancelación), corrección 13/13; installer.log: doce renglones current ok=True con cero abiertas/pendientes y current=0. Son regresiones históricas acotadas, no una reejecución ni aceptación nativa C05/D05. El censo actual requiere cortes y oráculos propios; el catálogo histórico no se regenera."
     }
   ],
   "bounded_replay": {
