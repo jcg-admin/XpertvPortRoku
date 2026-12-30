@@ -53,19 +53,39 @@ sub NudgeSub(delta as Float)
 end sub
 sub SeekBy(secs as Integer)
     posn = m.video.position
-    if posn = invalid then posn = 0
-    target = posn + secs
+    if posn = invalid then return
+    base = posn
+    prior = invalid
+    now = CreateObject("roDateTime").AsSeconds()
+    if m.vodManualSeek <> invalid
+        pending = m.vodManualSeek
+        current = m.osdMode = "vod" and m.vodSourceInstalled = true and pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial
+        current = current and now >= pending.issuedAt and now - pending.issuedAt < 3
+        arrived = false
+        if Abs(posn - pending.target) <= 2
+            if pending.target > pending.origin and posn > pending.origin then arrived = true
+            if pending.target < pending.origin and posn < pending.origin then arrived = true
+        end if
+        if current and not arrived
+            prior = pending
+            base = pending.target
+        else
+            m.vodManualSeek = invalid
+        end if
+    end if
+    target = base + secs
     if target < 0 then target = 0
     SyncVodDurationFromVideo()
     if m.vodDuration > 0
         lastSafePosition = m.vodDuration - 2
         if lastSafePosition < 0 then lastSafePosition = 0
         ' Un avance al final no debe devolver la reproducción hacia atrás.
-        if secs > 0 and posn >= lastSafePosition then return
+        if secs > 0 and base >= lastSafePosition then return
         if target > lastSafePosition then target = lastSafePosition
     end if
     ' Un destino idéntico no reemplaza la reanudación ni el intento actual.
-    if target = posn then return
+    if target = base then return
+    if target = posn and prior = invalid then return
     m.vodRetrySeek = invalid
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid
         if m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
@@ -85,6 +105,9 @@ sub SeekBy(secs as Integer)
     m.vodAltProbeProgress = invalid
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
+    if m.osdMode = "vod" and m.vodSourceInstalled = true
+        m.vodManualSeek = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, origin:posn, target:target, issuedAt:now}
+    end if
     if m.vodSeekBubble <> invalid then StartVodSeekIntent(posn, target)
     m.video.seek = target
     ' La barra lee la posicion observada por Video, no el destino solicitado.

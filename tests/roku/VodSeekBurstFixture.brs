@@ -82,5 +82,15 @@ sub Main()
     m.audioMenuPlaybackSerial++
     SendSeek("seekfwd")
     check_value("Successor attempt starts from its own observed position",35,m.video.seek)
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    m.vodManualSeek.issuedAt=CreateObject("roDateTime").AsSeconds()-4
+    SendSeek("seekfwd")
+    check_value("Expired target cannot accumulate a later unrelated shortcut",35,m.video.seek)
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    m.vodManualSeek.issuedAt=CreateObject("roDateTime").AsSeconds()-4
+    DeliverPosition(21)
+    check_value("Expiry notice does not fabricate confirmed progress",true,m.vodRetryProgress=invalid and m.vodManualSeek=invalid)
     print "FAILURES=";m.failures
 end sub

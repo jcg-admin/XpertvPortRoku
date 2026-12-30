@@ -248,6 +248,7 @@ sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
     m.vodWatchAttemptScope = CurrentWatchScope()
+    m.vodManualSeek = invalid
     m.vodCompletedEpisode = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
@@ -1565,6 +1566,7 @@ function RenewTerminalVodRenderer() as Boolean
 end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
+    m.vodManualSeek = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     if fmt = ""
@@ -2035,7 +2037,10 @@ sub OnVideoState(event as Object)
     end if
     if state = "playing" or state = "error" or state = "closed" then m.playingVod = false
     if m.osdMode = "vod"
-        if state = "error" or state = "finished" or state = "stopped" or state = "closed" then m.vodRetrySeek = invalid
+        if state = "error" or state = "finished" or state = "stopped" or state = "closed"
+            m.vodRetrySeek = invalid
+            m.vodManualSeek = invalid
+        end if
         if state = "playing"
             SetVodPlaybackState("PLAYBACK_PLAYING")
         else if state = "error"
@@ -2108,6 +2113,26 @@ sub OnPosition(event as Object)
     end if
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
+    manualSeekWasPending = false
+    manualSeekArrival = false
+    if m.vodManualSeek <> invalid
+        pending = m.vodManualSeek
+        if m.osdMode = "vod" and m.vodSourceInstalled = true and pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial
+            manualSeekWasPending = true
+            now = CreateObject("roDateTime").AsSeconds()
+            arrived = false
+            if Abs(posn - pending.target) <= 2
+                if pending.target > pending.origin and posn > pending.origin then arrived = true
+                if pending.target < pending.origin and posn < pending.origin then arrived = true
+            end if
+            ' La llegada o el vencimiento no acreditan avance: la siguiente
+            ' observación vigente puede iniciar la nueva muestra.
+            if arrived and now >= pending.issuedAt and now - pending.issuedAt < 3 then manualSeekArrival = true
+            if arrived or now < pending.issuedAt or now - pending.issuedAt >= 3 then m.vodManualSeek = invalid
+        else
+            m.vodManualSeek = invalid
+        end if
+    end if
     startupSeekBeforeNotice = m.vodStartupSeekAnchor
     resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
     retryWasPending = m.vodRetrySeek <> invalid
@@ -2161,12 +2186,12 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
+    if (not manualSeekWasPending or manualSeekArrival) and m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and m.playingBridge <> true and m.bridgeUsed <> true
             if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid and m.vodStartupRetainedPosition = invalid
                 if m.pendingVodSeek = invalid or m.pendingVodSeek <= 0
                     sample = m.vodAltProbeProgress
-                    if sample = invalid or sample.generation <> m.vodGen or sample.attempt <> m.audioMenuPlaybackSerial
+                    if manualSeekArrival or sample = invalid or sample.generation <> m.vodGen or sample.attempt <> m.audioMenuPlaybackSerial
                         m.vodAltProbeProgress = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:posn}
                     else if posn > sample.position
                         ' Sólo el avance del intento actual cierra el ciclo de rescate.
@@ -2178,7 +2203,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued and not retryWasPending
+    if not manualSeekWasPending and m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued and not retryWasPending
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             title = SafeStr(m.top.vodContentId)
@@ -2233,6 +2258,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodManualSeek = invalid
         m.vodWatchAttemptScope = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
