@@ -1,9 +1,9 @@
 # XpertvPortRoku
 
-Antes de trabajar revisa el tablero en doc/project-management/dashboard-detail.rst
+Antes de trabajar revisa el tablero en [`doc/project-management/dashboard-detail.rst`](doc/project-management/dashboard-detail.rst)
 y el estado Git local. No se requiere conexión con GitHub para la ingeniería
 local de Coordinación. Aplica la autoridad obligatoria de Git en
-doc/standards/governance-detail.rst y la Skill .agents/skills/git-workflow/SKILL.md
+[`doc/standards/governance-detail.rst`](doc/standards/governance-detail.rst) y la Skill .agents/skills/git-workflow/SKILL.md
 a cada incremento, incluidos los de subagentes y herramientas. Usa Tim Pope
 en inglés y las cuatro variables explícitas del documento. No uses
 Conventional Commits, reescritura publicada ni force push.
@@ -12,13 +12,13 @@ Conserva la procedencia Git y los avisos de los ZIP y EXE de referencia.
 No materialices de nuevo las rutas raíz retiradas por Dirección. Usa datos
 sintéticos y evita secretos.
 Documenta en español de México con reStructuredText, Sphinx, Furo y PlantUML
-con SVG. Ejecuta las comprobaciones independientes de doc/quality/recovery-verification.rst. Distingue resultados simulados de pruebas físicas.
+con SVG. Ejecuta las comprobaciones independientes de [`doc/quality/recovery-verification.rst`](doc/quality/recovery-verification.rst). Distingue resultados simulados de pruebas físicas.
 
 Para investigaciones concurrentes delimita archivos compartidos, coordina
 las ediciones y valida cada lote y su combinación. Conserva pruebas de la
-falla y la corrección según L03 en doc/quality/quality-detail.rst.
+falla y la corrección según L03 en [`doc/quality/quality-detail.rst`](doc/quality/quality-detail.rst).
 
-Aplica G02 de doc/project-management/repository-management-detail.rst únicamente
+Aplica G02 de [`doc/project-management/repository-management-detail.rst`](doc/project-management/repository-management-detail.rst) únicamente
 cuando exista una operación de publicación remota autorizada. La ingeniería
 local no requiere origin, fetch, push ni aprobación de publicación.
 

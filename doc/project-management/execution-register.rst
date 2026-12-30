@@ -369,3 +369,52 @@ conciliación. PM/BA mantiene las 27 etiquetas/19 claves y sus
 estados técnicos. Quality conserva la comparación visual y
 funcional física, SEC-01/CAT-02 sus condiciones de cierre y
 QUAL-01 las admisiones exactas; no se cambia LAB-0014.
+
+Despacho del registro acumulativo de LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reanudación sobre develop 00d89a1ef757d3f17b8ef110283b287af847665e
+y línea experimental 789d7596db8f7eff564110c7e63c84dd5824330d.
+Dirección acepta el registro consolidado v0.7.0 como refinamiento
+del alcance vigente. No otorga aceptación ni modifica el corte de
+LAB-0013/0014. Las observaciones físicas se custodian privadamente;
+sólo se trazan localizadores H y verificaciones sanitizadas.
+
+PM y BA conservan el desglose modular existente y la distribución
+20 I-F, tres I-D y cuatro P-R de las 27 etiquetas y 19 claves
+(23 P0 y cuatro P1). Despacho concurrente por capacidad y rutas,
+con revisión de Calidad independiente y base exacta para cada frente:
+
+* UX/UI Design y SceneGraph: scenegraph-navigation-controls,
+  catalog-presentation-transform; tema, foco, iconografía original y
+  viewport. Verificar contraste, geometría, contraste de estados y
+  recuperación de foco. No confundir medición de nodos con pantalla.
+* Architecture: roku-source-organization, catalog-state-boundary;
+  inventario de consumidores, movimiento de componentes cohesionados,
+  imports, contratos SceneGraph, BSC y composición Modelo B.
+* Video y Audio: playback-source-recovery, live-vod-attempt-state,
+  audio-track-ownership, subtitle-position-boundary; propietario y
+  transición efectiva, medios sintéticos y regresiones de sesión.
+* Catalog y Live: catalog-pagination-owner,
+  catalog-presentation-transform; identidad de página, temporadas,
+  búsqueda y retorno. Coordinar exclusión de escrituras compartidas
+  con Architecture y SceneGraph.
+* Settings y Security: storage-preferences-boundary,
+  parental-policy-boundary; verificar lectura, escritura, aislamiento,
+  cancelación y preferencia efectiva. No login ni perfiles nuevos.
+* PM/BA y Documentation: architecture-rtm-boundary; alcance,
+  referencias activas de AGENTS.md, .agents y documentos vigentes,
+  con revisión documental independiente. No rehacer 108 tareas
+  históricas ni adelantar conciliaciones pendientes.
+* DevOps y QA: secure-workflow-publication, media-evidence-freshness;
+  plan de candidato exacto, verificación de genealogía y ramas,
+  sin aplicar promoción a test mientras Gate y autoridad estén
+  pendientes. Motor experimental separado.
+
+Definition of Done: oráculo discriminante RED/GREEN cuando aplique,
+regresión local sobre el corte, revisión independiente, G01, revisión
+del diff, integridad y CI de integración; limitaciones y residual
+documentados. Dirección conserva la aceptación definitiva y la
+cualificación independiente, incluso si todos los controles locales
+aprueban. Véase :doc:`../requirements/traceability` para la
+conciliación de los 38 localizadores.

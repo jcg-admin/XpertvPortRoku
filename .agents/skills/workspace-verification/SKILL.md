@@ -5,7 +5,7 @@ description: Detectar pérdidas al revisar un incremento
 
 # Detectar pérdidas al revisar un incremento
 
-Consulta doc/quality/recovery-verification.rst. Trabaja desde la raíz del repositorio.
+Consulta [`doc/quality/recovery-verification.rst`](../../../doc/quality/recovery-verification.rst). Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

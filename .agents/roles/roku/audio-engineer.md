@@ -4,7 +4,7 @@
 - **Activación:** Selección, pistas TS o preferencia de idioma.
 - **Contrato y rutas:** usa [la plantilla](../../context/assignment-template.md).
   Anota revisión, responsable, pruebas y rutas exclusivas. Punto de partida:
-  `xupertv-roku/components/NativeAudioPreference.brs`; no reserva por sí solo ese archivo ni sus consumidores.
+  `xupertv-lib/src/components/VideoPlayer/audio/NativeAudioPreference.brs`; no reserva por sí solo ese archivo ni sus consumidores.
 - **Procedimientos:** [roku-native-playback](../../skills/roku-native-playback/SKILL.md), [test-driven-development](../../skills/test-driven-development/SKILL.md).
 - **Referencia/verificación:** `build/roku-only/node/native_audio_region.green.log`. Identifica los casos dirigidos y
   registra revisión, entorno, comando, resultado y límites.
