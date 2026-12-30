@@ -54,8 +54,8 @@ Carriles de trabajo y criterios
      - Repetición con Node 22.16.0, npm 10.9.2, brs y BrighterScript; SDK/Roslyn y referencias net48; ILSpy sobre el arnés local. Siguiente paso: conciliar receptores de distribuciones restantes.
      - Ejecución y hashes no sustituyen autorización de consumo, comprobación de firma, licencias ni X02. Cualificación nativa distinta.
    * - Custodia y publicación
-     - Por commit: Git Gate, árbol limpio, bundle con padre conocido, materialización independiente y verificación del archivo.
-     - Se serializa después de cerrar cada lote para representar un corte estable. Library sirve de custodia privada, no de promoción operativa ni push remoto.
+     - Antecedente de entrega: Git Gate, árbol limpio, bundle con padre conocido, materialización independiente y verificación del archivo.
+     - Antes de contar con Git remoto se serializaba cada lote. Hoy Git y PR revisados son el mecanismo ordinario autorizado; el bundle conserva su función de contingencia cuando falta conectividad autenticada. Library no concede promoción.
    * - Riesgos y cualificación física
      - Vigilar falsos verdes por duplicación, datos congelados o compilados; distinguir reinicio del diario de evidencia de continuidad de pista/sesión.
      - Si no hay hardware autorizado se conserva NOT_RUN. No convertir limitaciones locales en bloqueos de ingeniería independiente.
@@ -63,8 +63,10 @@ Carriles de trabajo y criterios
 Responsabilidades recurrentes propuestas
 ----------------------------------------
 
-* En cada incremento: validar poblaciones y Git Gate, publicar sólo
-  bundles confirmados, comprobar huellas y poder recuperar el padre.
+* En cada incremento: validar poblaciones y Git Gate, conservar la
+  identidad y recuperar el padre; usar el PR adjudicado o, si falta
+  conectividad, el bundle de contingencia verificado. No publicar
+  fuera de los carriles revisados.
 * Al cambiar requisitos, tareas, pruebas o evidencias: auditar el
   diferencial de trazabilidad. Registrar denominador y alcance.
 * Al evaluar una dependencia, herramienta o perfil contractual, o recibir
