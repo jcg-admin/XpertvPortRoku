@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
 assert.ok(brs && source && ["namespace-red", "green"].includes(phase));
 const body = readFileSync(source, "utf8");
-const util = readFileSync(join(dirname(source), "ChannelUtilities.brs"), "utf8");
+const sessionDir = dirname(source);
+const sharedSource = basename(sessionDir) === "PortalService" ? dirname(sessionDir) : sessionDir;
+const util = readFileSync(join(sharedSource, "ChannelUtilities.brs"), "utf8");
 function routine(text, name) {
   const match = [...text.matchAll(new RegExp(
     "^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "gmi"))];
