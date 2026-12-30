@@ -191,12 +191,12 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
      - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
-     - PR39; 089ab233 foco/viewport/Settings84, 901cbead45 portable. 685a58ef separa regiones de encabezado Home/Live y añade marco de foco acotado sin cambiar selección. Falta auditoría de todas pantallas/HD/FHD/4K y mando físico NOT_RUN.
+     - PR39; 089ab233 foco/viewport/Settings84, 901cbead45 portable. 685a58ef separa regiones de encabezado Home/Live y añade marco de foco acotado sin cambiar selección. Falta auditoría de todas pantallas/HD/FHD/4K y mando físico NOT_RUN. 5bc53f3c layout de ficha separa regiones de texto, marco y mini; 46/46 sintéticos no acreditan diseño físico completo.
    * - UX-03 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 1a5e03cc y 51bc8571: portada/sinopsis. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
-     - Portada/sinopsis y apertura mini pausada cb55fed8 integradas. run_vod_detail_poster, run_vod_detail_title, run_vod_mini_viewport. Falta ficha cinematográfica inicial panorámica/placeholder, favorito película/serie, acciones contextuales sustentadas y composición completa; frame/z-order físico NOT_RUN.
+     - Portada/sinopsis y mini pausada cb55fed8; 5bc53f3c composición de ficha con arte panorámico explícito del dueño y fallback vertical, regiones independientes y marco rectangular; layout46/46 y poster13/13. Favorito multimedia implementado parcial previo. Falta experiencia integral, imagen/z-order y mando físicos NOT_RUN.
    * - UX-04 / P0
      - parcial, mini retenido implementado
      - live-vod-attempt-state / Video/Architecture
@@ -216,7 +216,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - lab-vod-compatible-startup / Video/Media
      - LAB0011 VOD-002; 8977481d y 83cf08e8 distinguen intención y posición. Seek ambos sentidos y ráfagas, aterrizaje, tolerancia y continuidad observados.
-     - PR39: intención vs posición. c35202a1/d7852b5f en 089ab233 acumulan destinos seek de dueño vigente sin persistir muestras intermedias, 13/13 dirigidos. Falta tolerancia por fuente y avance real, LAB0011 fallo histórico; físico NOT_RUN.
+     - PR39 intención vs posición; 13881426 lee intervalo local 10/15/30/60 s por comando VOD admitido y preserva límites, pausa y propietario, 37/37. Ráfagas13/13, contexto4/4, terminal13/13 separados; tolerancia por medio y avance real físicos NOT_RUN.
    * - VID-03 / P0
      - parcial
      - playback-source-recovery / Video
@@ -266,7 +266,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. Falta fila de episodios panorámica/arte, metadatos y retorno visual de temporada exacta, lista desde reproductor; físico NOT_RUN.
+     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. Falta fila de episodios panorámica/arte, metadatos y retorno visual de temporada exacta, lista desde reproductor; físico NOT_RUN. 34b71755 conserva instantáneas de metadatos de ficha y temporada con readmisión de filas; no media ni URLs de reproducción.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
@@ -281,7 +281,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -301,7 +301,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
-     - 089ab233 Settings84/runner45; 00ebf11c expone preferencia audio aplicada por 99e64201, guarda/verifica valor antes de éxito, automático/español/inglés. Restan preferencias reanudar, intervalo seek, calidad, subtítulos/tamaño/offset, pantalla, caché y experiencia física.
+     - Preferencia de audio previa; 3e16b9af conecta intervalo de seek 10/15/30/60 con preferencia real leída por transporte y confirma readback (11/11), sidebar17/17, widgets7/7, audio10/10 separados. Restan reanudar, calidad, subtítulos/tamaño/offset, pantalla y caché; físico NOT_RUN.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
@@ -316,7 +316,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - PR37–39 integrados 5f79d730; 089ab233 QA58/58 y BSC app9/lib135 PASS. Candidato 608c0af3 preserva árboles de integración corregidos, sin hosted ni verificación combinada nueva. RTM VISTA PREVIA, LAB0013 no seleccionado; gate/físico pendientes.
+     - LAB-0012 congelado, PR37–39 integrados. 4d457629 candidato previo con CI hospedada en curso; eca791e4 integra localmente nuevas pruebas/implementación detalle y seek, no acredita revisión combinada. RTM VISTA PREVIA, LAB-0013 no seleccionado; gate/físico pendientes.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -672,3 +672,45 @@ sin nuevo resultado combinado ni hosted adjudicado al registrar.
 La CI hospedada de 22511b86 continúa aparte. La cualificación
 física de imagen/audio, legibilidad, sincronía y mando queda
 NOT_RUN; RTM VISTA PREVIA y LAB-0013 no seleccionado.
+
+Tercer incremento local de ficha, caché y transporte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En eca791e42f5a4810cd03bd0862d1f864f66ef48a se integran
+34b71755, 5bc53f3c, 13881426 y 3e16b9af. 4d457629 es el
+candidato anterior con CI hospedada en curso; no transferir su
+resultado al corte posterior. Localmente, VodMetadataCache.brs
+es colaborador de HomeScreen: guarda proyección de campos de
+presentación de ficha/temporada por contexto técnico, identidad
+exacta padre/hijo/tipo/versión. Cuatro entradas, expiración 120 s,
+32 768 caracteres por entrada y listas de hasta 128 elementos;
+sólo copias independientes. No cachea licencia, pistas, sesión ni
+URLs de reproducción. Las referencias a arte se admiten con
+límites explícitos de forma sin campos de consulta, fragmentos
+ni credenciales; no se afirma caché de imagen descargada.
+Retiro de dueño, reintento explícito fresco y readmisión de filas
+se conservan. 18/18 dirigidos; vecinos contexto13, arte17,
+directorio15, foco temporada16, orden episodio17, rail7, temporada
+malformada17, orden16 y dueño ficha14/16/16/32/18 separados.
+No se consultó proveedor.
+
+La composición cinematográfica de ficha usa únicamente campos
+panorámicos explícitos del contenido vigente y conserva fallback
+vertical sin inferir relación 16:9 de arte genérico. El marco
+rectangular, texto y regiones del mini retenido permanecen
+separados. 46/46 layout (RED41P5F), 13/13 poster; no acredita
+frame, z-order, tamaño de texto ni diseño de todas las pantallas
+en Roku físico.
+
+SeekIntervalPreference persiste pasos 10, 15 (predeterminado),
+30 y 60 segundos, valida el valor y recupera la representación
+previa ante fallo. El transporte VOD admitido lee el paso en
+cada comando, acota destino, conserva pausa/propiedad y no
+atribuirlo a Live. 37/37 dirigidos, vecinos ráfagas13, contexto4
+y terminal13. Ajustes enlaza la acción al mismo contrato,
+verifica readback antes de éxito: 11/11; sidebar17/17, widgets
+7/7 y preferencia audio10/10 por separado. No se implementan
+perfiles, cuentas ni credenciales; calidad, reanudación y otras
+preferencias aún requieren trabajo. Proveedor, posición real,
+mando, legibilidad, audio y subtítulos físicos NOT_RUN. No se
+selecciona LAB-0013; RTM permanece VISTA PREVIA.
