@@ -121,6 +121,7 @@ RUNNERS = (
     ("run_audio_tracks_owner.mjs", "effective-green"),
     ("run_audio_tracks_owner.mjs", "restore-green"),
     ("run_audio_language_preference.mjs", "green"),
+    ("run_dynamic_audio_inventory.mjs", "green"),
     ("run_vod_ts_audio_preference.mjs", "green"),
     ("run_native_audio_preference_entry.mjs", "green"),
     ("run_ts_audio_roster.mjs", "anchor-green"),
