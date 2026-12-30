@@ -13,6 +13,7 @@ sub Main()
     CheckDetailPosterBorder()
     CheckCatalogCodecBadge()
     CheckSynopsisProvenance()
+    CheckExpandedSynopsis()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data
@@ -23,7 +24,7 @@ sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic,
     check_value(label, expected, FixtureDetailText("title"))
 end sub
 function NewNode(kind as String) as Object
-    node = {kind:kind}
+    node = {kind:kind,focusCount:0,SetFocus:SynopsisFixtureFocus}
     m.children.Push(node)
     return node
 end function
@@ -31,6 +32,7 @@ function EmptyChildren(count as Integer, start as Integer) as Object
     return []
 end function
 sub DropChildren(children as Object)
+    m.children = []
 end sub
 function ThemeFont(size as Integer, bold as Boolean) as String
     return ""
@@ -234,4 +236,59 @@ sub CheckCatalogCodecBadge()
     check_value("Explicit HEVC rejection retains warning color without asserting 4K", true, label.text = "HEVC" and label.color = "0xFF6B7DFF")
     ApplyTileCodecBadge(bg, label, "H.264/AVC")
     check_value("AVC metadata does not claim playback success either", true, label.text = "H.264" and label.color = "0xE4E7EDFF")
+end sub
+
+sub SynopsisFixtureFocus(value as Boolean)
+    if value then m.focusCount += 1
+end sub
+sub PlayVodDetail()
+    m.playRequests += 1
+end sub
+sub CloseVodDetail()
+    m.closeRequests += 1
+end sub
+sub ReturnToVodSeriesDetail()
+end sub
+sub RememberVodEpisodeFocus()
+end sub
+sub CancelVodSeasonRequest()
+end sub
+sub EnterVodSeasonEpisodes()
+end sub
+function HandleVodErrorKey(key as String) as Boolean
+    return true
+end function
+
+sub CheckExpandedSynopsis()
+    series = {name:"Serie",contentId:"series",description:"Texto sintético de sinopsis para comprobar la lectura completa."}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 1
+    m.vodDetailSeasons = [{key:"1",seasonId:"season",episodes:[{contentId:"a"},{contentId:"b"}]}]
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSeasonRequest = invalid
+    m.playRequests = 0 : m.closeRequests = 0 : m.top = {focusCount:0,SetFocus:SynopsisFixtureFocus}
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    hintFound = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "* Leer sinopsis" then hintFound = true
+    end for
+    check_value("Loaded narrative offers an explicit reading shortcut", true, hintFound)
+    HandleVodDetailKey("options")
+    reader = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "ScrollableText" then reader = child
+    end for
+    valid = false
+    if reader <> invalid then valid = reader.text = series.description and reader.focusCount = 1
+    check_value("Expanded synopsis uses full native scrolling text and receives focus", true, valid)
+    handled = HandleVodDetailKey("down")
+    HandleVodDetailKey("play")
+    check_value("Reader never advances chapter selection or opens playback", true, not handled and m.playRequests = 0 and m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx = 1)
+    HandleVodDetailKey("back")
+    check_value("Back closes only the reader and restores exact detail focus", true, m.vodSynopsisExpanded = false and m.closeRequests = 0 and m.top.focusCount = 1 and m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[0].episodes[1].contentId = "b")
+    m.vodDetailSeries.description = ""
+    RenderVodDetail()
+    HandleVodDetailKey("options")
+    check_value("Missing synopsis cannot open an empty reader", true, m.vodSynopsisExpanded = false)
 end sub
