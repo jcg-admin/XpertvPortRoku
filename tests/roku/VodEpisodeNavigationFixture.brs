@@ -227,7 +227,7 @@ sub Main()
         if cause = "stopped" then m.player.state = "stopped"
         if cause = "duplicate" then data.assetData.simpleProgramList.Push({contentId:"c"})
         if cause = "cancel" and m.vodEpisodeSeasonRequest <> invalid
-            OnVodEpisodeSeasonCancel({owner:m.vodEpisodeSeasonRequest.dialog,GetRoSGNode:EventOwner})
+            NotifySeasonCancel(m.vodEpisodeSeasonRequest.dialog,0,"buttonSelected")
         end if
         NotifySeasonResult(task,data)
         check_value("Unloaded season rejects " + cause, true, m.started = invalid and m.vodEpisodeSeasonRequest = invalid)
@@ -362,7 +362,7 @@ sub Main()
         if cause = "protected" then m.vodDetailSeasons[0].episodes[2].isLock = true
         selection = 1 : field = "buttonSelected"
         if cause = "cancel" then selection = 0
-        if cause = "back" then field = "wasClosed"
+        if cause = "back" then field = "wasClosed" : selection = true
         NotifyNextChoice(dialog,selection,field)
         expectedCloses = 1
         if cause = "title" then expectedCloses = 0
@@ -461,6 +461,7 @@ sub Main()
         check_value("Explicit near-end cancel suppresses exact terminal automatic offer",true,m.vodNextEpisodeTimer=invalid and m.vodDetailWarning=invalid and m.closes=1)
     end if
     if CheckNearEndHome() then CheckHomeNoticeActions()
+    if IncludeEpisodeModalCases() then CheckEpisodeModalCases()
 end sub
 
 sub PrepareNearEndHome()
@@ -532,4 +533,30 @@ sub CheckHomeNoticeActions()
     m.top.scene.dialog={}
     OnHomeNearEndDialogChanged({owner:m.top.scene,GetRoSGNode:EventOwner})
     check_value("Scene modal retires notice",false,m.vodNearEndPanel.visible)
+end sub
+
+sub NotifySeasonCancel(dialog as Object,value as Dynamic,field as String)
+    OnVodEpisodeSeasonCancel({owner:dialog,payload:value,field:field,GetRoSGNode:EventOwner,GetData:EventPayload,GetField:EventField})
+end sub
+
+sub CheckEpisodeModalCases()
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    dialog = m.vodDetailWarning
+    NotifyNextChoice(dialog,false,"wasClosed")
+    check_value("Nonterminal closure preserves the next episode prompt",true,m.vodDetailWarning <> invalid and m.closes = 0 and m.started = invalid)
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    dialog = m.vodDetailWarning
+    replacement = FakeNextDialog()
+    m.top.scene.dialog = replacement
+    NotifyNextChoice(dialog,1,"buttonSelected")
+    check_value("Replaced episode prompt cannot authorize playback",true,m.started = invalid and m.top.scene.dialog.IsSameNode(replacement) and m.vodDetailWarning = invalid)
+    PrepareUnloadedSeason(false)
+    dialog = m.vodEpisodeSeasonRequest.dialog
+    task = m.lastTask
+    NotifySeasonCancel(dialog,false,"wasClosed")
+    check_value("Nonterminal season dialog notification cannot cancel the owned transfer",true,m.vodEpisodeSeasonRequest <> invalid and task.control = "RUN")
+    NotifySeasonResult(task,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"valid"}]}})
+    check_value("Owned unloaded-season response still starts exact child after false close",true,m.started <> invalid and m.started.id = "valid" and m.started.parent = "next-season")
 end sub
