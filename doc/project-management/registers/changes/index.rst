@@ -12,3 +12,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
    :maxdepth: 1
 
    /project-management/registers/changes/xpr-chg-0001-modular-knowledge-index
+   /project-management/registers/changes/xpr-chg-0002-publisher-protection-configuration
