@@ -103,9 +103,13 @@ class SourceLocatorTests(unittest.TestCase):
 
     def test_portal_services_resolve_current_and_historical_without_ambiguity(self):
         self.put("xupertv-app/src/manifest")
-        paths = ("components/portal/PortalRequestTask.brs", "source/PortalRouting.brs")
-        for prior in paths:
-            target = "components/PortalService/" + prior.rsplit("/", 1)[1]
+        paths = (
+            ("components/portal/PortalRequestTask.brs", "components/PortalService/PortalRequestTask.brs"),
+            ("source/PortalRouting.brs", "components/PortalService/PortalRouting.brs"),
+            ("source/PortalSessionState.brs", "source/PortalService/PortalSessionState.brs"),
+            ("source/PortalIdentityHelpers.brs", "source/PortalService/PortalIdentityHelpers.brs"),
+        )
+        for prior, target in paths:
             with self.subTest(prior=prior):
                 path = self.put("xupertv-lib/src/" + target)
                 self.assertEqual(current_product(self.repo, prior), path)

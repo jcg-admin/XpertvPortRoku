@@ -261,7 +261,7 @@ class RokuVerifyEntryTest(unittest.TestCase):
                 self.write(self.tools / tool / name, b"{}\n")
         self.write(self.project / "xupertv-lib/src/components/MainScene.brs", b"fixture scene\n")
         self.write(self.project / "xupertv-lib/src/components/PortalRetrySchedule.brs", b"fixture retry\n")
-        self.write(self.project / "xupertv-lib/src/components/PortalService/PortalSessionState.brs", b"fixture state\n")
+        self.write(self.project / "xupertv-lib/src/source/PortalService/PortalSessionState.brs", b"fixture state\n")
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
         self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
         self.write(self.project / "xupertv-lib/src/source/SceneOverlayNavigation.brs", b"fixture overlay owner\n")

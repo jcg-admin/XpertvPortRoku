@@ -11,8 +11,8 @@
   <script type="text/brightscript" uri="pkg:/components/PortalService/PortalRouting.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalValueFormatting.brs" />
   <script type="text/brightscript" uri="pkg:/components/PortalService/PortalApi.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PortalService/PortalSessionState.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PortalService/PortalIdentityHelpers.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalService/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalService/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/CodecProbeTask/CodecProbeTask.brs" />
 </component>

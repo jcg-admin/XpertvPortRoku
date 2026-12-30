@@ -43,11 +43,12 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.portal = "components/PortalService/"
         self.portal_private = ["PortalRequestTask", "PortalResponsePolicy",
                                "PortalAttemptBudget", "PortalRequestCandidates"]
-        self.portal_shared = ["PortalApi", "PortalRouting",
-                              "PortalSessionState", "PortalIdentityHelpers"]
-        for name in self.portal_private + self.portal_shared:
-            self.write("xupertv-lib/src/" + self.portal + name + ".brs",
-                       b"sub Init()\nend sub")
+        self.portal_shared = [self.portal + name + ".brs" for name in ("PortalApi", "PortalRouting")]
+        self.portal_shared += ["source/PortalService/" + name + ".brs" for name in (
+            "PortalSessionState", "PortalIdentityHelpers"
+        )]
+        for member in self.portal_shared + [self.portal + name + ".brs" for name in self.portal_private]:
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         self.xml("xupertv-lib/src/" + self.portal + "PortalRequestTask.xml",
                  "PortalRequestTask", "Task",
                  *("pkg:/" + self.portal + name + ".brs" for name in self.portal_private))
@@ -157,7 +158,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             verify_component_boundaries(self.commit("Reintroduce dispersed routing"))
 
     def test_portal_rejects_missing_service_member(self):
-        (self.root / ("xupertv-lib/src/" + self.portal + "PortalSessionState.brs")).unlink()
+        (self.root / "xupertv-lib/src/source/PortalService/PortalSessionState.brs").unlink()
         with self.assertRaisesRegex(ValueError, "PortalService"):
             verify_component_boundaries(self.commit("Remove session owner"))
 
@@ -176,6 +177,12 @@ class ComponentBoundaryTest(unittest.TestCase):
 
     def test_portal_shared_dependencies_allow_explicit_consumers(self):
         self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
-                 *("pkg:/" + self.portal + name + ".brs" for name in self.portal_shared))
+                 *("pkg:/" + member for member in self.portal_shared))
         proof = verify_component_boundaries(self.commit("Import shared Portal dependencies"))
         self.assertEqual(proof["portal_service_boundary"], "PASS")
+
+    def test_portal_session_stays_in_global_source_scope(self):
+        path = self.root / "xupertv-lib/src/source/PortalService/PortalSessionState.brs"
+        path.rename(self.root / ("xupertv-lib/src/" + self.portal + path.name))
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Hide shared session from source scope"))

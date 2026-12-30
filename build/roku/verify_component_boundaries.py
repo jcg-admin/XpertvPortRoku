@@ -20,8 +20,9 @@ PORTAL_TASK_XML = PORTAL_ROOT + "PortalRequestTask.xml"
 PORTAL_PRIVATE = {PORTAL_ROOT + name + ".brs" for name in (
     "PortalRequestTask", "PortalAttemptBudget", "PortalRequestCandidates", "PortalResponsePolicy"
 )}
-PORTAL_SHARED = {PORTAL_ROOT + name + ".brs" for name in (
-    "PortalApi", "PortalRouting", "PortalIdentityHelpers", "PortalSessionState"
+PORTAL_SHARED = {PORTAL_ROOT + name + ".brs" for name in ("PortalApi", "PortalRouting")}
+PORTAL_SHARED |= {"source/PortalService/" + name + ".brs" for name in (
+    "PortalIdentityHelpers", "PortalSessionState"
 )}
 PORTAL_FILES = PORTAL_PRIVATE | PORTAL_SHARED | {PORTAL_TASK_XML}
 BRIDGE_ROOT = "components/VideoPlayer/bridge"
