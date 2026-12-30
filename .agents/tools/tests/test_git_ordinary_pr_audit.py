@@ -185,6 +185,30 @@ class OrdinaryPullRequestAuditTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.audit()
 
+    def test_experimental_history_and_repository_controls_are_not_ordinary(self):
+        for path in (
+            "research/media/src/experimental_engine.c", ".gitmodules",
+            ".gitattributes", ".gitignore", ".python-version", "global.json",
+            "pyproject.toml", "uv.lock", "tests/ci/test_public_workflow.py",
+            "tests/toolchain/test_environment_profiles.py",
+            "research/evidence/baseline.sha256", "research/runs/lab.log",
+            "research/checksums.sha256", "doc/quality/quality-detail.rst",
+            "doc/quality/qualification-register.rst",
+        ):
+            with self.subTest(path=path):
+                self.changes = [(path,)]
+                with self.assertRaisesRegex(ValueError, "separate scope review"):
+                    self.audit()
+
+    def test_product_source_and_product_regression_remain_ordinary(self):
+        self.changes = [
+            ("xupertv-lib/src/components/Example.brs",),
+            ("tests/roku/run_example.brs",),
+            ("doc/quality/recovery-verification.rst",),
+        ]
+        self.assertEqual(self.audit()["disposition"],
+                         "EXACT_HEAD_MERGE_AFTER_INDEPENDENT_REVIEW")
+
     def test_pending_and_failure_never_authorize_exact_head_merge(self):
         for runs in ([], [{**RUN, "status": "in_progress", "conclusion": None}],
                      [{**RUN, "conclusion": "failure"}]):

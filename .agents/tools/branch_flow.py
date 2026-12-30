@@ -23,9 +23,15 @@ WORK_REF = re.compile(
 ORDINARY_WORK_REF = re.compile(
     r"refs/heads/(?:feature|fix|refactor|docs|qa)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
 )
+# Exige revisión separada de control Git/CI, custodia y el carril experimental.
+# No bloquea las pruebas funcionales del producto ni toda la documentación.
 ORDINARY_SENSITIVE_PATH = re.compile(
-    r"^(?:\.agents/|\.github/|\.githooks/|build/|doc/standards/|"
-    r"doc/project-management/|doc/engineering/ci-cd\.rst$|AGENTS\.md$)",
+    r"^(?:\.agents/|\.github/|\.githooks/|build/|tests/(?:ci|toolchain)/|"
+    r"research/(?:media/|evidence/|runs/|checksums\.sha256$)|doc/standards/|"
+    r"doc/project-management/|doc/engineering/ci-cd\.rst$|"
+    r"doc/quality/(?:quality-detail|qualification-register)\.rst$|"
+    r"(?:AGENTS\.md|\.gitmodules|\.gitattributes|\.gitignore|"
+    r"\.python-version|global\.json|pyproject\.toml|uv\.lock)$)",
     re.IGNORECASE,
 )
 OID = re.compile(r"[0-9a-f]{40}")
