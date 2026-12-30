@@ -37,7 +37,13 @@ end sub
 sub OnSettingsShown(event as Object)
     if event.GetData() <> true or m.top.visible = false
         m.cacheClearScope = invalid
-        if m.confirmAction = "temporaryCache" and m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
+        if m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
+        m.firstPin = ""
+        if m.pinDlg <> invalid
+            CloseSettingsPin(m.pinDlg)
+        else if m.pinResetTimer <> invalid
+            RetireSettingsPinReset()
+        end if
         return
     end if
     m.cacheClearScope = invalid
@@ -183,7 +189,7 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
     return false
 end function
 sub ActivateSetting()
-    if m.top.visible = false then return
+    if m.top.visible = false or m.confirmDlg <> invalid or m.pinDlg <> invalid then return
     if m.idx = 13
         OpenTemporaryCacheConfirmation()
     else if m.idx = 12
@@ -227,28 +233,10 @@ sub ActivateSetting()
             m.status.color = "0xFFC83DFF"
             m.status.text = "No se pudo consultar el estado de red de Roku."
         end if
-    else if m.idx = 0
-        m.confirmScope = CurrentWatchScope()
-        m.confirmAction = "history"
-        dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Borrar historial"
-        dlg.message = "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos."
-        dlg.buttons = ["Cancelar", "Sí, borrar historial"]
-        m.confirmDlg = dlg
-        dlg.ObserveField("buttonSelected", "OnConfirmChoice")
-        dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        m.top.GetScene().dialog = dlg
-    else if m.idx = 1
-        m.confirmScope = CurrentWatchScope()
-        m.confirmAction = "favorites"
-        dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Vaciar favoritos multimedia"
-        dlg.message = "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial."
-        dlg.buttons = ["Cancelar", "Sí, vaciar favoritos"]
-        m.confirmDlg = dlg
-        dlg.ObserveField("buttonSelected", "OnConfirmChoice")
-        dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        m.top.GetScene().dialog = dlg
+    else if m.idx = 0 and m.categoryIdx = 5
+        OpenSettingsConfirmation("history", "Borrar historial", "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos.", "Sí, borrar historial")
+    else if m.idx = 1 and m.categoryIdx = 5
+        OpenSettingsConfirmation("favorites", "Vaciar favoritos multimedia", "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial.", "Sí, vaciar favoritos")
     else if m.idx = 2 and not v4a10()
         OpenPin("create1", "Crear PIN +18", "Escribe un PIN numérico de 4 dígitos.")
     else if m.idx = 2
@@ -499,17 +487,29 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
 end function
 
 sub OpenPin(stage as String, title as String, message as String)
+    if m.top.visible <> true or m.pinDlg <> invalid or m.confirmDlg <> invalid then return
     wait = v4a13()
     if wait > 0
+        m.firstPin = ""
         m.status.color = "0xFF5A6EFF" : m.status.text = "Demasiados intentos. Espera " + wait.ToStr() + " segundos."
         return
     end if
+    scene = m.top.GetScene()
     dlg = CreateObject("roSGNode", "PinDialog")
+    if scene = invalid or dlg = invalid
+        m.firstPin = ""
+        m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo abrir el control parental."
+        return
+    end if
     dlg.title = title : dlg.message = message : dlg.buttons = ["Aceptar", "Cancelar"]
     m.pinStage = stage : m.pinDlg = dlg
-    dlg.ObserveField("buttonSelected", "OnSettingsPinButton")
-    dlg.ObserveField("wasClosed", "OnSettingsPinClosed")
-    m.top.GetScene().dialog = dlg
+    if not dlg.ObserveField("buttonSelected", "OnSettingsPinButton") or not dlg.ObserveField("wasClosed", "OnSettingsPinClosed")
+        m.firstPin = ""
+        CloseSettingsPin(dlg)
+        m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo abrir el control parental."
+        return
+    end if
+    scene.dialog = dlg
 end sub
 sub OnSettingsPinButton(event as Object)
     dlg = event.GetRoSGNode()
@@ -690,27 +690,36 @@ end sub
 
 sub OpenTemporaryCacheConfirmation()
     if m.top.visible <> true or m.categoryIdx <> 4 or m.idx <> 13 or m.confirmDlg <> invalid then return
+    OpenSettingsConfirmation("temporaryCache", "Limpiar caché temporal", "Se eliminarán resultados y detalles guardados para reutilización. Se conservan la vista actual, historial, favoritos, progreso y preferencias.", "Sí, limpiar")
+end sub
+
+sub OpenSettingsConfirmation(action as String, title as String, message as String, confirmLabel as String)
+    if m.top.visible <> true or m.confirmDlg <> invalid or m.pinDlg <> invalid then return
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then ShowTemporaryCacheResult("unavailable") : return
+    scene = m.top.GetScene()
+    m.status.color = "0xFF5A6EFF"
+    if not IsWatchScope(scope) or scene = invalid
+        m.status.text = "No se pudo abrir la confirmación."
+        return
+    end if
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
-    if dlg = invalid then ShowTemporaryCacheResult("unavailable") : return
-    dlg.title = "Limpiar caché temporal"
-    dlg.message = "Se eliminarán resultados y detalles guardados para reutilización. Se conservan la vista actual, historial, favoritos, progreso y preferencias."
-    dlg.buttons = ["Cancelar", "Sí, limpiar"]
+    if dlg = invalid
+        m.status.text = "No se pudo abrir la confirmación."
+        return
+    end if
+    dlg.title = title
+    dlg.message = [message]
+    ' StandardDialog enfoca el primer botón inicialmente; cancelar precede a confirmar.
+    dlg.buttons = ["Cancelar", confirmLabel]
     m.confirmScope = scope
-    m.confirmAction = "temporaryCache"
+    m.confirmAction = action
     m.confirmDlg = dlg
-    if not dlg.ObserveField("buttonSelected", "OnConfirmChoice")
+    if not dlg.ObserveField("buttonSelected", "OnConfirmChoice") or not dlg.ObserveField("wasClosed", "OnConfirmClosed")
         CloseConfirm(dlg)
-        ShowTemporaryCacheResult("unavailable")
+        m.status.text = "No se pudo abrir la confirmación."
         return
     end if
-    if not dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        CloseConfirm(dlg)
-        ShowTemporaryCacheResult("unavailable")
-        return
-    end if
-    m.top.GetScene().dialog = dlg
+    scene.dialog = dlg
 end sub
 
 function TakeTemporaryCacheRequest() as Dynamic

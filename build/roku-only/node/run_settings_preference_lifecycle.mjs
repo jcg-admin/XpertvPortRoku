@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "owner-red"].includes(phase));
 const read = file => readFileSync(join(source, file), "utf8");
 function routine(code, name) {
   const match = code.match(new RegExp("^(sub|function) " + name +
@@ -21,21 +21,16 @@ const work = mkdtempSync(join(tmpdir(),"xpr-settings-preferences-"));
 try {
   const program = join(work,"probe.brs");
   const fixture = name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
-  writeFileSync(program, [
-    ...names.map(name => routine(screen, name)),
-    routine(read("source/ChannelUtilities.brs"), "SafeStr"),
-    routine(read("source/VisualTheme.brs"), "Tern"),
-    routine(read("source/WatchPersistenceContext.brs"), "IsWatchScope"),
-    fixture("SettingsPreferenceLifecycleTests.brs"), fixture("check_value.brs")
-  ].join("\n"));
-  const run = runDirectedBrs(brs, ["-r",work,program], {encoding:"utf8",timeout:15000});
-  assert.ifError(run.error);
-  assert.equal(run.status,0,run.stderr);
-  assert.equal(run.stderr,"");
-  process.stdout.write(run.stdout);
-  const marks = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
-    ([,status,data]) => [status, JSON.parse(data).label]);
-  assert.equal(marks.length,18);
+  const base = [...names.map(name=>routine(screen,name)),routine(read("source/ChannelUtilities.brs"),"SafeStr"),
+    routine(read("source/VisualTheme.brs"),"Tern"),routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope")];
+  function runFixture(parts) {
+    writeFileSync(program,[...parts,fixture("check_value.brs")].join("\n"));
+    const result=runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});
+    assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+    process.stdout.write(result.stdout);
+    return [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(([,state,data])=>[state,JSON.parse(data).label]);
+  }
+  const legacy=fixture("SettingsPreferenceLifecycleTests.brs");
   const red = [
     "Retired timer does not consume the active settings timer",
     "Retired timer leaves the pending settings dialog owned",
@@ -49,8 +44,19 @@ try {
     "Hidden PIN confirmation does not restore hidden focus",
     "Canceled PIN clears provisional PIN",
   ];
-  assert.deepEqual(marks.filter(([status]) => status === "FAIL").map(([,label]) => label),
-    phase === "red" ? red : []);
+  if (phase !== "owner-red") {
+    const marks=runFixture([...base,legacy]);
+    assert.equal(marks.length,18);
+    assert.deepEqual(marks.filter(([status])=>status==="FAIL").map(([,label])=>label),phase==="red"?red:[]);
+  }
+  if (phase !== "red") {
+    const ownerNames=["OnSettingsShown","ActivateSetting","OpenPin"];
+    if(screen.includes("sub OpenSettingsConfirmation(")) ownerNames.push("OpenSettingsConfirmation");
+    const ownerParts=ownerNames.map(name=>routine(screen,name).replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureMessageDialog()").replaceAll('CreateObject("roSGNode", "PinDialog")',"FixtureMessageDialog()"));
+    const marks=runFixture([...base,...ownerParts,legacy.replace("sub Main()", "sub LegacyMain()").replace("sub OpenPin(", "sub LegacyOpenPin("),fixture("SettingsDialogOwnershipTests.brs")]);
+    assert.equal(marks.length,14);
+    assert.equal(marks.filter(([state])=>state==="FAIL").length,phase==="owner-red"?11:0);
+  }
 } finally {
   rmSync(work,{recursive:true,force:true});
 }
