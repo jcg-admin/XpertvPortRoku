@@ -63,7 +63,7 @@ try {
     assert.equal(result.stdout.match(/^FAIL \{/gm)?.length, 5);
     assert.match(result.stdout,/FAILURES= 5\s*$/);
   } else {
-    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 24 : phase === "library" ? 12 : phase === "activation" ? 9 : phase === "scope-recovery" ? 11 : 5);
+    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 24 : phase === "library" ? 12 : phase === "activation" ? 9 : phase === "scope-recovery" ? 14 : 5);
     assert.match(result.stdout,/FAILURES= 0\s*$/);
   }
 } finally {

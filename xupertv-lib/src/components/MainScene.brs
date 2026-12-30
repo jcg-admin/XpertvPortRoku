@@ -42,6 +42,7 @@ sub ActivateMainUi()
     m.introTimer   = invalid
     m.authDone     = v4a26()
     m.startupScopeRecoveryPending = m.authDone
+    if m.authDone then RetryCachedWatchMigration()
     m.homeScreen.CallFunc("RetirePlaybackContext")
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
@@ -371,7 +372,8 @@ sub OnRenewActive(event as Object)
         m.homeScreen.CallFunc("RetirePlaybackContext")
     end if
     id = v4a27()
-    if nextWatchScope <> invalid then MigrateLegacyWatchContext(portalCode, nextWatchScope)
+    pendingWatchMigration = invalid
+    if nextWatchScope <> invalid then pendingWatchMigration = MigrateLegacyWatchContext(portalCode, nextWatchScope)
     v4a23({
         sn:         m.newSn,
         snToken:    m.newSnToken,
@@ -381,6 +383,7 @@ sub OnRenewActive(event as Object)
         userToken:  SafeStr(data.userToken),
         portalCode: portalCode,
         watchScope: nextWatchScope,
+        watchMigrationScope: pendingWatchMigration,
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false
