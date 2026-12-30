@@ -1,3 +1,22 @@
+sub OnCurrentAudioTrack(event as Object)
+    if m.osdMode <> "vod" or m.menuOpen <> true then return
+    state = m.vodPlaybackState
+    if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
+    if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    if m.video = invalid or m.video.content = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.IsSameNode(m.video) then return
+    if m.currentAudioTrackHasNoticeEpoch = true
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
+    end if
+    ' Un aviso antiguo no confirma la selección vigente; sólo proyectar el Video.
+    if event.GetData() <> m.video.currentAudioTrack then return
+    RenderPlayerMenu()
+end sub
+
 sub OnAvailableAudioTracks(event as Object)
     if m.osdMode = "vod"
         state = m.vodPlaybackState

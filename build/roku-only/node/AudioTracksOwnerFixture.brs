@@ -31,6 +31,7 @@ sub Main()
     check_value("Current Video can redraw audio menu", 1, m.redraws)
     if CheckAudioNoticeEpoch() then CheckAudioTracksFromPreviousAttempt()
     if CheckTerminalAudioNotice() then CheckTerminalAudioNoticeOwnership()
+    if CheckEffectiveTrackNotice() then CheckCurrentTrackOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -77,4 +78,38 @@ sub CheckTerminalAudioNoticeOwnership()
         if state = "PLAYBACK_PLAYING" then expected = 1
         check_value("Owned roster may dispatch only during current playback: " + state, true, m.selections = expected and m.redraws = expected)
     end for
+end sub
+
+function EffectiveTrackData() as Object
+    return m.value
+end function
+function EffectiveTrackEvent(node as Object, epoch as Integer, value as String) as Object
+    return {src:node, info:{playbackNoticeEpoch:epoch}, value:value,
+        GetRoSGNode:TracksNode, GetInfo:AudioNoticeInfo, GetData:EffectiveTrackData}
+end function
+
+sub CheckCurrentTrackOwnership()
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.currentAudioTrackHasNoticeEpoch = true
+    m.video.playbackNoticeEpoch = 8
+    m.video.currentAudioTrack = "eng"
+    m.redraws = 0
+    m.selections = 0
+    other = {id:1,IsSameNode:TrackVideoMatches}
+    OnCurrentAudioTrack(EffectiveTrackEvent(other, 8, "eng"))
+    check_value("Retired renderer cannot redraw effective audio", 0, m.redraws)
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 7, "eng"))
+    check_value("Prior source epoch cannot redraw effective audio", 0, m.redraws)
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 8, "spa"))
+    check_value("A superseded effective track notice cannot redraw", 0, m.redraws)
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 8, "eng"))
+    check_value("Current effective audio refreshes menu without selecting a track", true, m.redraws = 1 and m.selections = 0)
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 8, "eng"))
+    check_value("Terminal effective audio cannot redraw menu", 1, m.redraws)
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.menuOpen = false
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 8, "eng"))
+    check_value("Closed menu remains closed", 1, m.redraws)
 end sub
