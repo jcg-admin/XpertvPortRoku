@@ -1509,3 +1509,54 @@ SET-01 preferencia reanudar con lectura efectiva por Video.
 Conservar los criterios de la revisión de P0/P1 anterior y no
 afirmar cierre hasta que el candidato exacto supere verificación
 independiente, CI y sus condiciones de aceptación aplicables.
+
+Cierre de tres brechas locales P1 y verificación por corte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La revisión 5d723d1a54d051d111a37ec5143a0610f6c358b8
+(árbol 291ce82315f572c3a9f09ad7c8910e1390a53fff) obtuvo
+public/Roku local PASS: 143 invocaciones dirigidas, replay
+362/362 y contrato histórico 121/121, poblaciones distintas.
+El candidato combinado posterior 8037d255d5cd0777ddb9609024b1641b05506cba
+(árbol a8470ccadc712883f52b59553f9736e6886e008f) conserva
+las integraciones siguientes. Sus verificaciones completas
+siguen pendientes de recepción; no transferir PASS por ascendencia.
+
+* LIVE-01 / scenegraph-navigation-controls: 241c6d83 materializa
+  búsqueda local en categoría actual por nombre (máximo128
+  caracteres), proyecta índices originales sin sustituir catálogo
+  ni sintonizar por foco; cancelación devuelve identidad/offset,
+  conserva vista previa propietaria. 30ad176d verifica callbacks
+  de teclado retirado al cambiar contexto. 38/38 dirigidos,
+  integración 8037d255. Restan mando, imagen, audio y proveedor real.
+* SET-02 / connectivity-diagnostics-provenance: 8e2b4203 agrega
+  acción de limpieza de caché temporal confirmada, ámbito actual
+  verificado, rechaza dueño de catálogo aún activo. Retira cachés
+  Live/VOD, metadatos y snapshot búsqueda; conserva vista actual,
+  reproductor, caché nativa de arte, sesión técnica, historial,
+  favoritos y preferencias. 24/24 dirigidos reportados; no afirma
+  bytes liberados ni toda la caché de plataforma. Integración
+  59cd6dc2. Restan observaciones reales por etapa Portal/CDN/Video,
+  rendimiento y almacenamiento físico.
+* SET-01 / storage-preferences-boundary y RES-01: 08cc3628
+  persiste preferir Continuar o Desde el principio como primera
+  acción del diálogo obligatorio; no inicia reproducción por
+  cambiar Ajustes ni modifica progreso. 808ba801 verifica readback,
+  rollback/confirmación y orden explícito del diálogo propietario.
+  27/27 y 13/13 controles separados; integración 1e266518.
+  Preferencias funcionales de pantalla y calidad (2679ffd7,
+  424b24d9) y fila vistos recientemente (e1ec1fba) quedan como
+  avances previos, sin repetir poblaciones.
+
+Con 69e3ca43 se registran los carriles de prueba respectivos;
+se conserva el mapa 27/19 y las 23 etiquetas P0 sin aceptación
+integral. PM/BA distinguen tres brechas implementadas localmente
+de las obligaciones físicas y de los fallos de fuente que Quality
+reproduzca sobre el nuevo corte. No se declaran 23 bloqueadores
+del build por falta de aceptación física. QA identifica los
+pendientes ejecutables exactos tras finalizar la campaña
+integrada; las admisiones del Modelo B son independientes de
+la instalación y publicación estable. PR25/28 concluidos en
+rama experimental, no se mezclan resultados con producto ni se
+reabre infraestructura privilegiada. No se selecciona ni emite
+LAB-0013 en este registro.
