@@ -103,6 +103,16 @@ sub Main()
     m.video.state = "error"
     OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"error"})
     check_value("Foreign error with equal data cannot fail current playback", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
+    if CheckFinishedHandoff()
+        m.vodPlaybackState = "PLAYBACK_FINISHED"
+        m.top.state = "loading"
+        m.video.state = "finished"
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"finished"})
+        check_value("Consumed finish cannot publish a second terminal state", "loading", m.top.state)
+        m.video.state = "playing"
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+        check_value("Retired playing cannot reopen a finished generation", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_FINISHED")
+    end if
     if CheckObservedTrace() then CheckOwnedTrace()
     if CheckLegacyVideoTrace() then CheckLegacyOwnedState()
     if CheckAacFormatTrace() then CheckOwnedAacFormats()

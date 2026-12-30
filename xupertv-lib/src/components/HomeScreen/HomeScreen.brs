@@ -3694,7 +3694,18 @@ sub OnPlayerState(event as Object)
             RecoveryQueue("interrupted")
             return
         end if
-        if not m.switchingLive then ClosePlayer()
+        if not m.switchingLive
+            if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope()
+                navigation = m.player.episodeNavigation
+                if Type(navigation) = "roAssociativeArray" and navigation.nextId <> invalid and navigation.nextId <> ""
+                    completion = m.player.CallFunc("TakeVodCompletedEpisode")
+                    if completion <> invalid
+                        if ApplyVodEpisodeNavigation(completion, true) then return
+                    end if
+                end if
+            end if
+            ClosePlayer()
+        end if
     end if
 end sub
 sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
@@ -4357,27 +4368,37 @@ sub OnVodEpisodeAction(event as Object)
     sender = event.GetRoSGNode()
     if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
     if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
-    request = event.GetData()
+    ApplyVodEpisodeNavigation(event.GetData(), false)
+end sub
+
+function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as Boolean
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return false
+    if not m.player.visible then return false
+    if automatic
+        if m.player.state <> "loading" then return false
+        if Type(request) <> "roAssociativeArray" or request.direction <> "next" then return false
+    end if
     navigation = m.player.episodeNavigation
-    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return
-    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return
-    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
-    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return
+    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return false
+    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return false
+    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return false
+    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return false
     current = BuildVodEpisodeNavigation(request.contentId, request.seriesId, request.epoch)
     direction = 0
     if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
     if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
-    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return
+    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return false
     target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return
+    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return false
     m.player.episodeNavigation = {}
-    m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
+    if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
     RetireVodDetailProbe()
     m.vodDetailEpisodeIdx = target.index
     m.vodDetailItem = target.item
     m.vodDetailData = target.item
     StartVodPlayback(target.item, true, request.seriesId)
-end sub
+    return true
+end function
 
 sub OnPlayerMenuAction(event as Object)
     act = SafeStr(event.GetData())

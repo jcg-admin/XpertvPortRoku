@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-uninstalled", "red-resume-bound", "red-renderer", "green", "trace-red", "trace-green", "legacy-red", "legacy-green", "aac-format-red", "aac-format-green"].includes(phase),
+assert.ok(source && brs && ["red", "red-uninstalled", "red-resume-bound", "red-renderer", "green", "trace-red", "trace-green", "legacy-red", "legacy-green", "aac-format-red", "aac-format-green", "finished-handoff"].includes(phase),
   "Usage: node run_playing_notice.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -28,8 +28,9 @@ const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") :
 const legacy = phase.startsWith("legacy-");
 const trace = phase.startsWith("trace-") || legacy;
 const aac = phase.startsWith("aac-format-");
-const profile = trace || aac ? "green" : phase;
-const parts = [`function CheckAacFormatTrace() as Boolean\nreturn ${aac}\nend function`, `function CheckLegacyVideoTrace() as Boolean\nreturn ${legacy}\nend function`, `function CheckObservedTrace() as Boolean\nreturn ${trace}\nend function`, routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
+const handoff = phase === "finished-handoff";
+const profile = trace || aac || handoff ? "green" : phase;
+const parts = [`function CheckFinishedHandoff() as Boolean\nreturn ${handoff}\nend function`, `function CheckAacFormatTrace() as Boolean\nreturn ${aac}\nend function`, `function CheckLegacyVideoTrace() as Boolean\nreturn ${legacy}\nend function`, `function CheckObservedTrace() as Boolean\nreturn ${trace}\nend function`, routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
   ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("PlayingNoticeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
@@ -93,6 +94,7 @@ try {
     (profile === "green" || profile === "red-renderer") ? "PASS" : "FAIL",
     ...Array(2).fill(profile === "green" ? "PASS" : "FAIL"),
   ];
+  if (handoff) expected.push("PASS", "PASS");
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
