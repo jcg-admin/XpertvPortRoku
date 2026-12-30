@@ -733,3 +733,54 @@ promete eliminación de material legado. Conservar poblaciones
 separadas; no acredita privacidad transversal, almacenamiento
 nativo físico, acceso real a proveedor ni aceptación del producto.
 CI combinada/hosted de este corte pendientes; LAB-0013 no seleccionado.
+
+Refinamiento de asignaciones P0 en ejecución
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Base 9935be4be10b0e8973ebb0222d97f2fb8924e498. Las reservas
+generales de Dirección/Project Manager ya constaban antes de la
+ejecución. Este registro precisa criterios durante el trabajo,
+antes de recepción e integración; no se presenta como una
+adjudicación previa retroactiva. Calidad mantuvo NO-GO de
+completitud para los tres casos siguientes. No se agregan IDs,
+se reutilizan las fronteras PBI/tarea del mapa de 27 etiquetas.
+
+* SER-02 (catalog-state-boundary, P0, Video): aviso antes del fin,
+  sólo si posición y duración observadas acreditan los últimos
+  10 s y existe destino admitido. Revisar contrato de propietario
+  entre VideoPlayer (posición/estado) y HomeScreen (diálogo,
+  destino y temporizador). No confundir cuenta de pared tras fin
+  con ventana desde progreso observado. Sin aviso ni avance en
+  modo desactivado, cancelar evita autoavance del mismo episodio;
+  seek fuera del umbral, pausa, error, reemplazo de contexto y
+  eventos retirados no activan destino. Quality reproduce caso
+  dirigido negativo/nominal y vecinos de transporte/episodios.
+* RES-01 (storage-preferences-boundary, P0, Catalog/Library):
+  eliminar progreso mediante acción explícita de título o
+  episodio exacto desde Continuar viendo sin borrar historial,
+  favoritos, otros episodios ni otro contexto técnico. Separar
+  la proyección HomeContinueWatching del consumidor de
+  persistencia; cancelar/no poder guardar conserva estado y
+  selección, respuesta retirada no elimina nuevo contexto.
+  Quality comprueba identidad padre/hijo, reapertura local,
+  cancelación y fallo de escritura con dobles.
+* CAT-03 (catalog-pagination-owner, P0, SceneGraph/Catalog):
+  filtros reales Todos/Películas/Series sobre resultados propios
+  de SearchCatalog, preservando consulta, páginas útiles, foco
+  y desplazamiento al retornar. Separar controles/presentación
+  del dueño del resultado; no crear filtros ficticios, repetir
+  consulta sin necesidad ni saltar reintento parcial. Cambio de
+  consulta/contexto y respuesta retirada no contaminan filas;
+  las restricciones parentales aplican a toda proyección.
+  Quality comprueba entrada D-pad/OK, filtro vacío/mixto, cambio
+  de filtro y resultado parcial con dobles.
+
+Los colaboradores que consumen HomeScreen se integran mediante
+fronteras funcionales expresas; no asumir edición concurrente
+segura del archivo completo. Coordinación resuelve solapes
+antes de integrar; los responsables formales y tareas existentes
+no cambian. Las pruebas dirigidas, regresiones, identidad y
+CI local/hosted se registran después de recibir resultados de
+cada frente. No se requiere perfil, login, sincronización ni
+autenticación propia. Los oráculos físicos son separados y
+todavía NOT_RUN, sin aceptación. LAB-0013 no seleccionado.
