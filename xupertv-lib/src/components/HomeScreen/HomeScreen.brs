@@ -480,6 +480,16 @@ function LiveCategoryArray(value as Dynamic) as Boolean
     end for
     return true
 end function
+function AdmitLiveCatalogRows(value as Dynamic) as Dynamic
+    if not LiveCategoryArray(value) then return invalid
+    rows = []
+    for each row in value
+        if CatalogRowLocalScopeAllowed(row) then rows.Push(row)
+    end for
+    ' Una lista con sólo propietarios contradictorios no es una respuesta vacía.
+    if value.Count() > 0 and rows.Count() = 0 then return invalid
+    return rows
+end function
 sub OnCategoriesResp(event as Object)
     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
     if m.NAV[m.navIdx].id <> "vivo" then return
@@ -497,10 +507,12 @@ sub OnCategoriesResp(event as Object)
         SetGridError("columns", "invalid_response")
         return
     end if
-    hasChildren = LiveCategoryArray(data.childColumnList)
-    hasList = LiveCategoryArray(data.list)
-    if hasChildren then cats = data.childColumnList
-    if hasList and cats.Count() = 0 then cats = data.list
+    childRows = AdmitLiveCatalogRows(data.childColumnList)
+    listRows = AdmitLiveCatalogRows(data.list)
+    hasChildren = childRows <> invalid
+    hasList = listRows <> invalid
+    if hasChildren then cats = childRows
+    if hasList and cats.Count() = 0 then cats = listRows
     if not hasChildren and not hasList
         SetGridError("columns", "invalid_list")
         return
@@ -1288,9 +1300,10 @@ sub OnItemsResp(event as Object)
             candidate = data[key]
             if candidate <> invalid
                 ' Categorías y canales usan registros de catálogo con la misma forma.
-                if LiveCategoryArray(candidate)
+                admitted = AdmitLiveCatalogRows(candidate)
+                if admitted <> invalid
                     foundList = true
-                    items = candidate
+                    items = admitted
                     if items.Count() > 0 then exit for
                 end if
             end if
