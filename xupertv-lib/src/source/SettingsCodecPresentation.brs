@@ -17,27 +17,33 @@ end function
 
 ' La tabla Roku especifica capacidad de familia; no acredita el SKU regional.
 function SettingsDocumentedFamily(info as Object) as String
-    name = LCase(SafeStr(info.modelName).Trim())
+    family = ""
+    for each identifier in [info.model, info.modelNumber]
+        model = UCase(SettingsReportedText(identifier))
+        detected = ""
+        if model = "3940X" then detected = "Familia Express 4K: hasta 4K/60 (ref.)"
+        if model = "3941X" or model = "3940X2" or model = "3941X2" then detected = "Familia Express 4K+: hasta 4K/60 (ref.)"
+        if model = "3900X" or model = "3930X" or model = "3930EU" then detected = "Familia Express: hasta 1080p (ref.)"
+        if detected <> ""
+            if family <> "" and family <> detected then return "Capacidad máxima: no determinada"
+            family = detected
+        end if
+    end for
+    if family <> "" then return family
+    name = LCase(SettingsReportedText(info.modelName))
     if name = "roku express 4k" or name = "express 4k"
         return "Familia Express 4K: hasta 4K/60 (ref.)"
     end if
     if name = "roku express 4k+" or name = "express 4k+"
         return "Familia Express 4K+: hasta 4K/60 (ref.)"
     end if
-    for each identifier in [info.model, info.modelNumber]
-        model = UCase(SafeStr(identifier).Trim())
-        if model = "3940X" or model = "3941X" or model = "3940X2" or model = "3941X2" or model = "3942X2"
-            return "Familia Express 4K: hasta 4K/60 (ref.)"
-        end if
-        if model = "3900X" or model = "3930X" or model = "3930EU"
-            return "Familia Express: hasta 1080p (ref.)"
-        end if
-    end for
+    if name = "roku express" or name = "express" then return "Familia Express: hasta 1080p (ref.)"
     return "Capacidad máxima: no determinada"
 end function
 
 function SettingsReportedText(value as Dynamic) as String
-    text = SafeStr(value).Trim()
+    if Type(value) <> "String" and Type(value) <> "roString" then return "No determinado"
+    text = value.Trim()
     if text = "" then return "No determinado"
     return text
 end function
@@ -53,6 +59,9 @@ function BuildSettingsDevicePresentation(info as Dynamic, graphicsMode as Dynami
     result = result + Chr(10) + "Salida de video actual: " + SettingsReportedText(info.videoMode)
     result = result + "   ·   Interfaz Roku: " + SettingsReportedText(graphicsMode)
     result = result + Chr(10) + SettingsDocumentedFamily(info)
-    result = result + "   ·   HEVC 4K (consulta): Main " + HardwareSupportStatusText(info.hevcMain4k)
-    return result + " · Main 10 " + HardwareSupportStatusText(info.hevcMain10)
+    result += Chr(10) + "HEVC 1080p (consulta): Main " + HardwareSupportStatusText(info.hevcMain1080)
+    result += " · Main 10 " + HardwareSupportStatusText(info.hevcMain10At1080) + " · nivel 4.1"
+    result += Chr(10) + "HEVC 4K (consulta): Main " + HardwareSupportStatusText(info.hevcMain4k)
+    result += " · Main 10 " + HardwareSupportStatusText(info.hevcMain10) + " · nivel 5.1"
+    return result + Chr(10) + "No prueba una fuente concreta ni una reproducción efectiva."
 end function
