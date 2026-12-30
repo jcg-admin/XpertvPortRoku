@@ -10,6 +10,10 @@ sub OnSpinnerSizeChanged()
     poster = m.busySpinner.poster
     if poster = invalid then return
     if size = invalid or size <= 0
+        if m.spinnerCentered = true
+            m.busySpinner.translation = [0, 0]
+            m.spinnerCentered = false
+        end if
         if m.spinnerSizeOverridden = true
             poster.width = m.nativePosterWidth
             poster.height = m.nativePosterHeight
@@ -21,6 +25,18 @@ sub OnSpinnerSizeChanged()
         m.nativePosterWidth = poster.width
         m.nativePosterHeight = poster.height
         m.spinnerSizeOverridden = true
+    end if
+    ' Centrar el nodo interno, no alterar el origen del consumidor ni su foco.
+    width = m.top.centerWidth
+    height = m.top.centerHeight
+    if width <> invalid and height <> invalid and width > 0 and height > 0
+        if size > width then size = width
+        if size > height then size = height
+        m.busySpinner.translation = [(width - size) / 2, (height - size) / 2]
+        m.spinnerCentered = true
+    else if m.spinnerCentered = true
+        m.busySpinner.translation = [0, 0]
+        m.spinnerCentered = false
     end if
     poster.width = size
     poster.height = size

@@ -88,6 +88,23 @@ Comparar la salida contra los archivos PNG bajo
 ``xupertv-lib/src/images/ui/``. El paso usa Inkscape e identidad
 vectorial propia, sin fuentes, descargas ni recursos externos.
 
+Indicador de carga compartido
+----------------------------
+
+`LoadingIndicator.xml <../../xupertv-lib/src/components/LoadingIndicator.xml>`_
+mantiene el contrato original (control y tamaño opcional). Cuando
+un consumidor declara un tamaño positivo y las dos dimensiones locales
+``centerWidth`` y ``centerHeight``, centra el BusySpinner interno por
+geometría del contenedor, limita su tamaño a la dimensión menor y no
+reinicia la animación. El origen del componente padre no cambia; con
+dimensiones cero regresa al tamaño solicitado, y con tamaño cero
+restaura las dimensiones nativas y elimina el desplazamiento previo.
+
+SetupScreen declara como contenedor la franja segura entre el borde
+superior de su panel y el texto de estado. La caracterización comprueba
+reflujo, reducción del contenedor, restauración de dimensiones y
+cancelación del estado de carga mediante dobles BrightScript.
+
 Verificación y alcance
 ----------------------
 
