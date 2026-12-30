@@ -10,7 +10,16 @@ function BuildPlayerMenuRows() as Object
     subItems = GetSubChoices()
     fmts = ScreenFormats()
     screenVal = fmts[m.screenModeIdx].name
-    audioVal = ActiveLabelOf(audioItems, "Por defecto")
+    audioFallback = "Por defecto"
+    if m.menuMode = "vod"
+        for each item in audioItems
+            if item.kind = "native" or item.kind = "tsidx"
+                audioFallback = "Idioma no confirmado"
+                exit for
+            end if
+        end for
+    end if
+    audioVal = ActiveLabelOf(audioItems, audioFallback)
     if audioItems.Count() > 1 then audioVal = audioVal + " (" + audioItems.Count().ToStr() + ")"
     subVal = ActiveLabelOf(subItems, "Sin selección confirmada")
     if subItems.Count() > 1 and subItems[0].active = true
