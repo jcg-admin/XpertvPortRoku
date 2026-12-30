@@ -45,11 +45,18 @@ de los productos.
 Operación vigente
 -----------------
 
-Dirección confirmó la activación del flujo Git y CI alojada:
+Antecedente de activación: Dirección confirmó el flujo Git y CI alojada
+en estas puntas iniciales:
 
 * ``develop`` y ``test``: ``0dafd2c842a21f559068396d4282ee3add857904``.
 * ``main``: ``1c03939ffd9e06398843fd80c1218ef7a98b277f``.
 * Public verification #3: satisfactorio según Dirección.
+
+Relectura remota del 29 de diciembre: develop
+``bb6163d95589e973b64990cfd47fb166c1a6cde4`` y controlador
+``b061eb749d34ef4e95df8b91e0d95ecf10352cbf``. No se
+revalidaron test/main en esta comprobación ni consta promoción.
+Consúltese la condición pendiente al final y :doc:`/engineering/ci-cd`.
 
 .. list-table::
    :header-rows: 1

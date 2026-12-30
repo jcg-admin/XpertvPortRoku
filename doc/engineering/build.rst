@@ -15,17 +15,32 @@ construir el producto, consulta :doc:`/quality/windows-verification`.
 
 Fija el OID completo, versión, herramientas, dependencias y pruebas.
 ``sh build/check_sources.sh`` comprueba la estructura sin compilar.
-``sh build/roku/plan_package.sh plan OID`` sólo prepara e inventaría
-fuentes con ``NOTICE.txt``: emite el recibo JSON y elimina su árbol temporal.
-Si se necesita persistir una preparación, usa
-``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO
-DIRECTORIO`` con destinos nuevos, separados y fuera de ``dist/``.
+
+El Modelo B usa la entrada canónica ``BootstrapScene``: el host
+contiene la biblioteca local embebida, y la admisión interna y la
+exterior requieren sus respectivos contratos y evidencias. La receta
+y sus condiciones están en :doc:`/engineering/ci-cd`; la cualificación
+se registra por separado en :doc:`/quality/qualification-register`.
+La receta plana ``sh build/roku/plan_package.sh plan OID`` y el perfil
+implícito ``owned-roku`` corresponden al contrato histórico plano
+de LAB-0001, no a una preparación del Modelo B. El perfil plano
+rechaza la entrada canónica embebida.
+
+Para reproducir los ensayos locales de la proyección plana desde las
+fuentes actuales, selecciona de forma explícita el perfil de análisis::
+
+   python3 -B build/roku/prepare_sources.py --profile development-flat-replay \
+       --revision OID --proof RECIBO DIRECTORIO
+
+Usa destinos nuevos, directos y separados, fuera de ``dist/``.
+El recibo registra ``source_profile=development-flat-replay``,
+``package_generated=false`` y ``native=NOT_RUN``. Esta proyección
+no es el Modelo B instalable ni una ruta para empaquetarlo.
 ``node build/roku/compile_sources.mjs --toolchain DIRECTORIO`` sólo verifica
-fuentes. El recibo identifica las rutas, bytes y opciones de compilación
-cubiertas mediante SHA-256. Nueve controles locales incluyen el cotejo
-entre árboles sintéticos independientes, cambios de código o recurso y
-renombres con bytes idénticos. Cambiar sólo un recurso fuera de las rutas
-incluidas no cambia el recibo.
+fuentes; el recibo identifica rutas, bytes y opciones mediante SHA-256.
+Los controles locales cotejan árboles sintéticos independientes,
+cambios de código o recurso y renombres con bytes idénticos.
+Cambiar sólo un recurso fuera de las rutas incluidas no cambia el recibo.
 La huella no identifica un paquete ni acredita ejecución nativa.
 
 

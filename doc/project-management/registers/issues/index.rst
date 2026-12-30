@@ -13,3 +13,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 
    /project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable
    /project-management/registers/issues/xpr-iss-0002-publisher-stage-dependent-review
+   /project-management/registers/issues/xpr-iss-0003-workbook-cell-limit
