@@ -7,6 +7,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const [source, brs, mode = "green"] = process.argv.slice(2);
+const composite = mode === "search-composite";
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
@@ -22,6 +23,7 @@ const names = ["OpenVodDetail", "IsSeries", "VodContentVersion", "ApplyVodDetail
 const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
   restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),
+  `function IncludeSearchComposite() as Boolean\nreturn ${composite}\nend function`,
   `function IncludeDetailCoalescing() as Boolean\nreturn ${mode.startsWith("detail-inflight-")}\nend function`,
   `function IncludeMetadataCache() as Boolean\nreturn ${mode.startsWith("metadata-cache")}\nend function`,
   `function IncludeHorizontalRail() as Boolean\nreturn ${mode === "horizontal-rail"}\nend function`,
@@ -42,6 +44,12 @@ const code = [
   ...["VodSeasonIdsFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
 ];
+if (composite) {
+  for (const name of ["Select_","OpenItem","ApplyVodFilter","ItemCode","IsVodSection","IsLiveSection"]) code.push(helper(home,name));
+  const search=read("components/HomeScreen/SearchCatalog.brs");
+  for (const name of ["RunSearch","RetireSearchTask","LoadSearchPage","TakeOwnedSearchTask","OnSearchResp","AppendSearchRows","FinishSearchPageFailure","SearchRowKey","MergeSearchPageRows","RequestMoreSearchResults"]) code.push(helper(search,name));
+  code.push(helper(read("source/VodCatalogPageData.brs"),"IsMergeableVodRow"),helper(read("source/VodCatalogPageData.brs"),"MergeVodPageRows"),readFileSync(new URL("../../../tests/roku/SearchDetailCompositeSupport.brs",import.meta.url),"utf8"));
+}
 const work = mkdtempSync(join(tmpdir(), "xpr-season-ids-"));
 try {
   const file = join(work, "Probe.brs");
@@ -53,7 +61,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, mode === "art-chain-red" ? [...Array(14).fill("PASS"),"FAIL","FAIL","FAIL"] : mode === "art-chain-green" ? Array(17).fill("PASS") : mode === "metadata-cache-red" ? [...Array(18).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-red" ? ["FAIL",...Array(6).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-green" ? Array(10).fill("PASS") : mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 21 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.deepEqual(outcomes, composite ? Array(9).fill("PASS") : mode === "art-chain-red" ? [...Array(14).fill("PASS"),"FAIL","FAIL","FAIL"] : mode === "art-chain-green" ? Array(17).fill("PASS") : mode === "metadata-cache-red" ? [...Array(18).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-red" ? ["FAIL",...Array(6).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-green" ? Array(10).fill("PASS") : mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 21 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
   assert.match(result.stdout, mode === "art-chain-red" ? /^FAILURES= 3\s*$/m : mode === "metadata-cache-red" ? /^FAILURES= 1\s*$/m : mode === "detail-inflight-red" ? /^FAILURES= 2\s*$/m : mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
