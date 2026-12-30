@@ -1,3 +1,9 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+function LiveProviderId() as String
+    return "fixture"
+end function
 function PlayerSame(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -41,7 +47,7 @@ sub ArrangeLiveLast()
     m.startupPlayback = true
     m.registry = {raw:"",writes:0,refuse:false,flushes:0,refuseFlush:false,Exists:LiveRegistryExists,Read:LiveRegistryRead,Write:LiveRegistryWrite,Flush:LiveRegistryFlush}
     m.lastSavedSignature = ""
-    m.pendingLiveSave = {provider:"fixture",categoryId:"7",channelId:"successor",protected:false}
+    m.pendingLiveSave = {scope:CurrentWatchScope(),provider:"fixture",categoryId:"7",channelId:"successor",channelCode:"successor-code",protected:false}
     m.catIdx = 1
 end sub
 sub Main()
@@ -54,7 +60,7 @@ sub Main()
     ArrangeLiveLast()
     m.player.stateGeneration = 3
     OnPlayerState(Notice(m.player,"playing"))
-    check_value("Current embedded notice commits only the pending identity", true, m.registry.writes = 1 and ParseJson(m.registry.raw).channelId = "successor" and m.pendingLiveSave = invalid)
+    check_value("Current embedded notice commits only the pending identity", true, m.registry.writes = 1 and ParseJson(m.registry.raw)[0].channelId = "successor" and m.pendingLiveSave = invalid)
     OnPlayerState(Notice(m.player,"playing"))
     check_value("Repeated confirmation cannot write twice", 1, m.registry.writes)
     ArrangeLiveLast()

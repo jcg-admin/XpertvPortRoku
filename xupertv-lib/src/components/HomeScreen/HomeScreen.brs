@@ -91,7 +91,7 @@ sub init()
     m.itemTask    = invalid
     m.started = false
     m.startupActive = false
-    m.startupRecord = LastLiveLoad()
+    m.startupRecord = invalid
     m.startupTriedCats = {}
     m.startupFallbackUsed = false
     m.startupPlayback = false
@@ -258,6 +258,7 @@ sub OnStart(event as Object)
     end if
     m.started = true
     FavLoad(true)
+    m.startupRecord = LastLiveLoad()
     m.catalogContextNeedsReload = false
     m.top.SetFocus(true)
     m.region = "grid"
@@ -840,13 +841,57 @@ function GetCatId(cat as Object) as Integer
     if cat.columnId <> invalid then return cat.columnId
     return 0
 end function
-function LastLiveLoad() as Dynamic
-    reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("lastLive") then return invalid
-    data = ParseJSON(reg.Read("lastLive"))
-    if data = invalid or Type(data) <> "roAssociativeArray" then return invalid
-    return data
+function ProjectLastLiveRecord(data as Dynamic) as Dynamic
+    if Type(data) <> "roAssociativeArray" then return invalid
+    if not IsWatchScope(data.scope) then return invalid
+    if Type(data.protected) <> "Boolean" and Type(data.protected) <> "roBoolean" then return invalid
+    if data.protected <> false then return invalid
+    if not WatchContextId(data.provider) or not WatchContextId(data.channelId) or not WatchContextId(data.categoryId) or not WatchContextId(data.channelCode) then return invalid
+    record = {scope:data.scope, provider:data.provider, categoryId:data.categoryId, channelId:data.channelId, channelCode:data.channelCode, protected:false}
+    if WatchContextId(data.apiId) then record.apiId = data.apiId
+    name = data.categoryName
+    if Type(name) = "String" or Type(name) = "roString"
+        if Len(name) <= 128
+            plain = true
+            for i = 1 to Len(name)
+                ch = Mid(name,i,1)
+                if Asc(ch) < 32 or Instr(1,":/?&=",ch) > 0 then plain = false
+            end for
+            if plain then record.categoryName = name
+        end if
+    end if
+    return record
 end function
+function ReadLastLiveRows(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("lastLiveScopedV1") then return []
+    raw = reg.Read("lastLiveScopedV1")
+    if Len(raw) > 32768 then return invalid
+    rows = ParseJSON(raw)
+    if Type(rows) <> "roArray" then return invalid
+    seen = {}
+    safe = []
+    for each rawRecord in rows
+        record = ProjectLastLiveRecord(rawRecord)
+        if record = invalid then return invalid
+        if seen.DoesExist(record.scope) then return invalid
+        seen[record.scope] = true
+        safe.Push(record)
+    end for
+    return safe
+end function
+function LastLiveLoad() as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    rows = ReadLastLiveRows(reg)
+    if rows = invalid then return invalid
+    for each record in rows
+        if record.scope = scope and record.provider = LiveProviderId() and CurrentWatchScope() = scope then return record
+    end for
+    return invalid
+end function
+
 function LiveProviderId() as String
     s = v4a25()
     return SafeStr(s.portalCode)
@@ -860,23 +905,32 @@ end function
 sub SavePendingLive()
     data = m.pendingLiveSave
     m.pendingLiveSave = invalid
-    if data = invalid or data.protected = true then return
-    sig = SafeStr(data.provider) + "|" + SafeStr(data.categoryId) + "|" + SafeStr(data.channelId)
-    m.liveSessionChannelId = SafeStr(data.channelId)
-    m.liveSessionCatId = SafeStr(data.categoryId)
+    record = ProjectLastLiveRecord(data)
+    if record = invalid then return
+    if record.scope <> CurrentWatchScope() or record.provider <> LiveProviderId() then return
+    sig = FormatJson(record)
+    m.liveSessionChannelId = record.channelId
+    m.liveSessionCatId = record.categoryId
     m.savedLiveCatIdx = m.catIdx
     if sig = m.lastSavedSignature then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if reg = invalid then return
+    rows = ReadLastLiveRows(reg)
+    if rows = invalid then return
+    out = [record]
+    for each old in rows
+        if old.scope <> record.scope then out.Push(old)
+    end for
+    encoded = FormatJson(out)
+    ' Conserva el registro histórico sin asignarle una cuenta desconocida.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> record.scope then return
     existing = ""
-    if reg.Exists("lastLive") then existing = reg.Read("lastLive")
-    encoded = FormatJson(data)
+    if reg.Exists("lastLiveScopedV1") then existing = reg.Read("lastLiveScopedV1")
     if existing <> encoded
-        if not reg.Write("lastLive", encoded) then return
+        if not reg.Write("lastLiveScopedV1", encoded) then return
     end if
     if not reg.Flush() then return
     m.lastSavedSignature = sig
-    m.startupRecord = data
+    m.startupRecord = record
 end sub
 function ReadFavoriteGroups(reg as Object) as Dynamic
     if reg = invalid then return invalid
@@ -3680,10 +3734,11 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         if IsCatAdult(m.categories[m.catIdx]) then protected = true
     end if
     m.pendingLiveSave = invalid
-    if not protected
+    scope = CurrentWatchScope()
+    if not protected and IsWatchScope(scope)
         saveCatId = Tern(inFavContext, "-99", columnId.ToStr())
         m.pendingLiveSave = {
-            channelId: LiveStableId(it), channelCode: SafeStr(it.channelCode), apiId: SafeStr(it.id),
+            scope:scope, channelId: LiveStableId(it), channelCode: SafeStr(it.channelCode), apiId: SafeStr(it.id),
             categoryId: saveCatId, categoryName: catName, provider: LiveProviderId(), protected: false
         }
     end if

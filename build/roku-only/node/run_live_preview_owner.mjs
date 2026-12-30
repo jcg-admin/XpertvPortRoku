@@ -16,6 +16,8 @@ function routine(name, optional = false, text = home) {
 }
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
+code.push("function CurrentWatchScope() as Dynamic\nreturn invalid\nend function");
+code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
 const xml = read("components/HomeScreen/HomeScreen.xml");
 const registered = xml.includes(`uri="pkg:/${viewModule}"`);
