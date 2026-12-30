@@ -10,6 +10,10 @@ sub ConfigureFixtureError(name as String, code as String, detail as String, choi
     ApplyPlaybackErrorView(root, code, detail, choice)
     m.panel.selectedFill = root.fields.retryFill.color
     if choice = 1 then m.panel.selectedFill = root.fields.backFill.color
+    if IncludeErrorFocus()
+        m.panel.retryFocused = root.fields.retryFocus.visible
+        m.panel.backFocused = root.fields.backFocus.visible
+    end if
 end sub
 function CreateVisual(kind as String) as Object
     if kind <> "PlaybackErrorDialog" then return invalid
@@ -68,6 +72,14 @@ sub Main()
     m.vodErrorDetail = "vod_timeout_initial_probe"
     RenderVodErrorPanel(panel)
     check_value("Initial probe expiry does not blame an alternate source", true, IsDisplayed(panel, "No se pudo comprobar la fuente a tiempo") and IsDisplayed(panel, "VOD-002"))
+    if IncludeErrorFocus()
+        m.vodErrorChoice = 1
+        RenderVodErrorPanel(panel)
+        check_value("Back selection shows only its rectangular focus", true, panel.backFocused and not panel.retryFocused)
+        m.vodErrorChoice = 0
+        RenderVodErrorPanel(panel)
+        check_value("Retry selection retires back focus", true, panel.retryFocused and not panel.backFocused)
+    end if
     if IncludeFourKHelp()
         panel.children = []
         m.vodErrorCode = "VOD-005"

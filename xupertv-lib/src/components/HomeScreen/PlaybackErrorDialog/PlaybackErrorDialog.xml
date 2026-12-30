@@ -41,10 +41,12 @@
       <Font role="font" uri="font:SystemFontFile" size="20" />
     </Label>
     <Rectangle id="retryFill" translation="[430,754]" width="350" height="68" color="0x174D76FF" />
+    <FocusFrame id="retryFocus" translation="[430,754]" frameWidth="350" frameHeight="68" visible="false" />
     <Label text="Reintentar" translation="[430,754]" width="350" height="68" color="0xFFFFFFFF" horizAlign="center" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="25" />
     </Label>
     <Rectangle id="backFill" translation="[810,754]" width="470" height="68" color="0x101F38FF" />
+    <FocusFrame id="backFocus" translation="[810,754]" frameWidth="470" frameHeight="68" visible="false" />
     <Label text="Volver al catálogo" translation="[810,754]" width="470" height="68" color="0xFFFFFFFF" horizAlign="center" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="25" />
     </Label>
