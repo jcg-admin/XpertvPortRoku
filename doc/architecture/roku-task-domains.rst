@@ -130,10 +130,12 @@ Adjudicación y evidencia por nivel
 Los expedientes físicos de LAB-0010 y LAB-0011 tampoco se
 modifican ni trasladan su evidencia a este OID. El retorno de
 LAB-0010 se registra en :doc:`/quality/recovery-verification`.
-Un ZIP anfitrión y su evidencia pertenecen a la revisión adjudicada. No se arma ni reemplaza ningún ZIP productivo sin su
-Quality Gate y adjudicación específica de Dirección por fase.
-La admisión de fuentes, el resultado de CI o una autorización
-histórica no conceden permiso de construcción ni instalación.
+Un ZIP anfitrión y su evidencia pertenecen a la revisión adjudicada.
+La política vigente permite admisión privada automatizada por fase
+cuando se satisfacen todos los controles y la procedencia exacta; no
+requiere una aprobación humana rutinaria ni permite que la CI se
+admita a sí misma. La admisión de fuentes, CI o evidencia histórica
+no conceden permiso de instalación ni promoción estable.
 
 Una demostración local sólo acredita el contrato que ejecute. La
 verificación del canal instalado requiere, con autorización separada,
@@ -182,9 +184,8 @@ escritura identificada, árbol limpio, admisión exterior y
 procedencia interior. La existencia de estas herramientas no activa
 sus fases ni sustituye ``verify_qualification_gate.py``. Un perfil
 desconocido debe rechazarse, no tratarse como ``owned-roku`` ni entrar
-por un empaquetador directo que no compruebe esa admisión. Esto deja
-pendientes la autorización de construcción y, por separado, la de
-instalación y prueba física.
+por un empaquetador directo que no compruebe esa admisión. La admisión de construcción sigue su política privada vigente;
+la instalación, prueba física y promoción estable son independientes.
 
 Transición del punto de entrada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
