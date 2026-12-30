@@ -26,6 +26,8 @@ class TextContinuationTests(unittest.TestCase):
         projected = project_workbook_model(model)
         self.assertEqual(model, original)
         self.assertEqual(projected["summary"], original["summary"])
+        self.assertIn("Text Continuations", projected["sheets"]["Task Board"]["note"])
+        self.assertTrue(projected["sheets"]["Task Board"]["note"].startswith("source"))
         self.assertEqual(len(projected["sheets"]["Task Board"]["rows"]), 2)
         self.assertEqual(projected["sheets"]["Task Board"]["rows"][0][0], "task-a")
         parts = projected["sheets"][CONTINUATION_SHEET]["rows"]

@@ -4,6 +4,7 @@ from copy import deepcopy
 MAX_CELL_UNITS = 32767
 CONTINUATION_SHEET = "Text Continuations"
 FIRST_DATA_ROW = 6
+NOTE_SUFFIX = " | Texto extenso: ver Text Continuations por hoja, fila y campo."
 HEADERS = ["Source sheet", "Source row", "Source column", "Source field",
            "Source ID", "Part", "Text"]
 
@@ -40,6 +41,9 @@ def project_workbook_model(model):
                 records.append([*key, value])
                 parts = split_text(value)
                 result["sheets"][name]["rows"][row_index][column] = parts[0]
+                note = result["sheets"][name].get("note", "")
+                if not note.endswith(NOTE_SUFFIX):
+                    result["sheets"][name]["note"] = note + NOTE_SUFFIX
                 continuations.extend([*key, i, part] for i, part in enumerate(parts[1:], 2))
     if continuations:
         result["logical_long_cells"] = records
