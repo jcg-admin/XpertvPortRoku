@@ -451,3 +451,27 @@ y asigna a DevOps la comprobación de un carril permitido antes
 de intentar una nueva transferencia. Estado del candidato:
 implementación local e integración hospedada pendiente. No se
 promueve a test ni se modifica el NO-GO de LAB-0014.
+
+
+Seguimiento de Dirección: el nuevo candidato local
+eacfc6213b3a92b8734ea89326167f81759f61d9 conserva 103 commits
+alcanzables fuera de la base develop 00d89a1e (incluidos merges).
+La lectura de referencias remotas confirma develop, test, main y
+experimental sin cambio. Se incorporaron localmente el ajuste tardío
+de geometría del indicador, el avance observado tras seek y el
+control de dependencias del arnés de búsqueda. No se confunden
+estas incorporaciones con CI hospedada ni aceptación física.
+DevOps conserva el encargo de comprobar el carril ordinario y
+determinar la intervención mínima; QA conserva los oráculos de
+corte exacto. Sigue pendiente la transferencia, no la autorización
+general del trabajo de ingeniería.
+
+DevOps confirmó que el dry-run HTTPS no interactivo no dispone
+de autenticación efectiva y que los candidatos locales aún no
+son accesibles como objetos GitHub. Dirección sólo tendría que
+usar su sesión Git previamente autenticada para importar y
+publicar una rama temporal con los controles descritos en
+:doc:`../engineering/ci-cd`; el PR y CI posteriores corresponden
+a Coordinación y QA. Esta intervención se propone, no se reporta
+como ejecutada. No se ha intentado escritura remota durante el
+diagnóstico.
