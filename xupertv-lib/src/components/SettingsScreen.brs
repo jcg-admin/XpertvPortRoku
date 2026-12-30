@@ -66,6 +66,7 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
         linked = deviceInfo.GetLinkStatus()
         online = deviceInfo.GetInternetStatus()
     end if
+    m.connectionSnapshotAvailable = linked <> invalid or online <> invalid
     presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
@@ -178,8 +179,13 @@ sub ActivateSetting()
         m.labels[4].text = VodNextEpisodeOfferLabel()
     else if m.idx = 3
         ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
-        m.status.color = "0xA4DEFFFF"
-        m.status.text = "Estado de red de Roku actualizado."
+        if m.connectionSnapshotAvailable
+            m.status.color = "0xA4DEFFFF"
+            m.status.text = "Estado de red de Roku actualizado."
+        else
+            m.status.color = "0xFFC83DFF"
+            m.status.text = "No se pudo consultar el estado de red de Roku."
+        end if
     else if m.idx = 0
         m.confirmScope = CurrentWatchScope()
         m.confirmAction = "history"
