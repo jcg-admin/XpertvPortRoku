@@ -77,6 +77,7 @@ sub Main()
         end for
     end for
     CheckTsInventory()
+    if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
     print "FAILURES=";m.failures
 end sub
 
@@ -98,4 +99,18 @@ sub CheckTsInventory()
     check_value("Manual Japanese TS request preserves index and resume position without claiming current language", true, m.routeWrites = 1 and m.routeIndex = 2 and m.vodTargetAudioIdx = 3 and m.pendingVodSeek = 90 and m.notice = "Audio solicitado: Japonés (Pista 4)")
     ApplyAudioChoice({kind:"tsidx",idx:5,label:"Francés"})
     check_value("Ambiguous TS PID cannot start a manual route", 1, m.routeWrites)
+end sub
+
+sub CheckEqualLanguageInventory()
+    m.tsSelectable = false
+    m.video.availableAudioTracks = [{Track:"spa-a",Language:"spa"},{Track:"spa-b",Language:"spa"},{Track:"eng",Language:"eng"},{Track:"por",Language:"por"}]
+    m.video.currentAudioTrack = "spa-b"
+    rows = GetAudioChoices()
+    check_value("Two distinct Spanish audio tracks retain independent selectable IDs", true, rows.Count() = 4 and rows[0].trackId = "spa-a" and rows[1].trackId = "spa-b" and ActiveInventoryId(rows) = "spa-b")
+    check_value("Equal language track labels are distinguishable without invented locale", true, rows[0].label = "Español · Pista 1" and rows[1].label = "Español · Pista 2")
+    check_value("Recognized English and Portuguese use Spanish display labels", true, rows[2].label = "Inglés" and rows[3].label = "Portugués")
+    ApplyAudioChoice(rows[0])
+    check_value("Track request does not claim effective selection until confirmation", true, m.video.audioTrack = "spa-a" and ActiveInventoryId(GetAudioChoices()) = "spa-b")
+    m.video.currentAudioTrack = "spa-a"
+    check_value("Actual track identity changes active marker", "spa-a", ActiveInventoryId(GetAudioChoices()))
 end sub
