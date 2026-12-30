@@ -36,6 +36,7 @@ class PublishedSegment:
 class ManifestSnapshot:
     segments: tuple[PublishedSegment, ...]
     ended: bool
+    sha256: str
 
     def rows(self):
         return [(segment.path, segment.duration) for segment in self.segments]
@@ -111,7 +112,7 @@ def read_manifest_snapshot(root):
             pending = None
     if pending is not None:
         raise ValueError("incomplete segment entry")
-    return ManifestSnapshot(tuple(segments), ended)
+    return ManifestSnapshot(tuple(segments), ended, hashlib.sha256(content).hexdigest())
 
 
 def completed_segments(root):
