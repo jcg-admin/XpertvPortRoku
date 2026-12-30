@@ -187,6 +187,7 @@ sub init()
     m.workingImageHosts = ["cmscjw.9np35rfp.xyz"]
     m.workingImageHostSet = { "cmscjw.9np35rfp.xyz": true }
     m.deadImageHosts = {}
+    m.deadImageHostOrder = []
     RenderHardwareSummary()
     m.top.ObserveField("start", "OnStart")
     m.top.ObserveField("halt",  "OnHalt")
@@ -2117,6 +2118,7 @@ sub CalculateFullPanelWidth(mode as String)
     m.fullPanelWidthKey = widthKey
 end sub
 sub RenderFullLivePanel()
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     m.liveCatOverlay.RemoveChildren(m.liveCatOverlay.GetChildren(-1, 0))
     if m.fullPanelMode = ""
         m.liveCatOverlay.visible = false
@@ -2211,7 +2213,7 @@ sub RenderFullLivePanel()
         if m.fullPanelMode = "channels"
             logo = row.CreateChild("Poster")
             logo.translation = [14, 9]
-            SetupPoster(logo, entry, 56, 46, "scaleToFit")
+            SetupGridPoster(logo, entry, 56, 46, "scaleToFit", m.liveCatOverlay, true)
             xText = 82
         else if isFavCatRow
             stCat = row.CreateChild("Poster")
@@ -2656,7 +2658,7 @@ sub MakeTileGrid(isPoster as Boolean)
         if isPoster
             SetupGridPoster(img, it, TILE_W(), tileH, "scaleToFill")
         else
-            SetupPoster(img, it, TILE_W(), tileH, "scaleToFit")
+            SetupGridPoster(img, it, TILE_W(), tileH, "scaleToFit")
         end if
 
         codecBg = invalid
@@ -6445,6 +6447,7 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     if m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
     m.searchHistoryRequested = false
     if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
@@ -6560,6 +6563,7 @@ sub RetireCatalogContext()
         m.workingImageHosts = []
         m.workingImageHostSet = {}
         m.deadImageHosts = {}
+        m.deadImageHostOrder = []
         m.navIdx = 0
         m.navCursor = 0
         m.section = "home"

@@ -254,6 +254,7 @@ run_directed run_history_list_identity legacy-restrictions
 run_directed run_history_list_identity restriction-contract
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
+run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green

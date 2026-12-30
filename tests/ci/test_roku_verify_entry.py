@@ -130,6 +130,7 @@ RUNNERS = (
     ("run_history_list_identity.mjs", "restriction-contract"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
+    ("run_live_artwork_ownership.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_context_retirement.mjs", "green"),

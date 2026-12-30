@@ -10,7 +10,10 @@ const read=p=>readFileSync(join(source,p),"utf8");
 const art=read("components/HomeScreen/CatalogPosterArtwork.brs");
 const live=read("components/HomeScreen/LiveBrowserPresentation.brs");
 const owned=live.includes("SetupGridPoster(art, previewArtwork");
-const adapter=`sub SetupLiveProbe(p as Object, item as Object)
+const adapter=`function IncludeOwnedExtras() as Boolean
+    return ${owned}
+end function
+sub SetupLiveProbe(p as Object, item as Object)
 ${owned?'SetupGridPoster(p,item,50,42,"scaleToFit")':'SetupPoster(p,item,50,42,"scaleToFit")'}
 end sub
 sub SendLiveProbe(p as Object, state as String)
@@ -26,5 +29,5 @@ try {
  assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  console.log(result.stdout);
  const outcomes=[...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(x=>x[1]);
- assert.deepEqual(outcomes,phase==="red"?["FAIL","FAIL","FAIL","PASS","FAIL","FAIL"]:Array(6).fill("PASS"));
+ assert.deepEqual(outcomes,phase==="red"?["FAIL","FAIL","FAIL","PASS","FAIL","FAIL"]:Array(13).fill("PASS"));
 }finally{rmSync(temp,{recursive:true,force:true});}

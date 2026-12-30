@@ -84,6 +84,9 @@ end function
 sub SetupPoster(node as Object, item as Dynamic, x as Integer, y as Integer, mode as String)
     if Type(item) = "roAssociativeArray" then node.uri = item.logo else node.uri = item
 end sub
+sub SetupGridPoster(node as Object, item as Dynamic, width as Integer, height as Integer, mode as String)
+    SetupPoster(node,item,width,height,mode)
+end sub
 function FirstImageUrl(item as Object) as String
     return item.logo
 end function

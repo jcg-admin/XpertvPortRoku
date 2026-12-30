@@ -41,5 +41,42 @@ sub Main()
     check_value("Artwork host inventory has a bounded working set",true,m.workingImageHosts.Count() <= 8 and m.workingImageHostSet.Count() <= 8)
     urls = ExpandPosterFallbacks(["https://source.invalid/public/art.png?token=fixture"])
     check_value("A credential-bearing URL is never rewritten to another host",1,urls.Count())
+    if IncludeOwnedExtras()
+        for i = 0 to 11
+            RememberDeadArtworkHost("dead"+i.ToStr()+".invalid")
+        end for
+        check_value("Dead artwork host inventory is also bounded",true,m.deadImageHosts.Count() = 8 and m.deadImageHostOrder.Count() = 8)
+        raw = []
+        for i = 0 to 39
+            raw.Push("https://raw.invalid/public/"+i.ToStr()+".png")
+        end for
+        expanded = ExpandPosterFallbacks(raw)
+        retained = 0
+        for i = 0 to 31
+            for each u in expanded
+                if u = raw[i] then retained++
+            end for
+        end for
+        check_value("Alternate budget preserves first 32 declared unique sources",32,retained)
+        check_value("Fallback list is bounded to 48 distinct candidates",true,expanded.Count() <= 48)
+        posters = []
+        for i = 0 to 99
+            posters.Push({fileUrl:"https://fixture.invalid/art"+i.ToStr()+".png",fileType:"icon"})
+        end for
+        selected = ImageUrlsForItem({posterList:posters})
+        check_value("A long declared image list cannot generate an unbounded set",32,selected.Count())
+        RetireGridPosterArtwork()
+        ResetLiveArtwork()
+        overlay = ArtNode("quick-guide")
+        logo = ArtNode("guide-logo")
+        SetupGridPoster(logo,{posterUrl:"https://fixture.invalid/guide.png"},50,42,"scaleToFit",overlay,true)
+        check_value("Compact logo avoids a clipped busy spinner",true,logo.childCount=0 and m.gridArtworkContent.IsSameNode(overlay))
+        overlay.visible = false
+        OnGridArtworkVisibility(Notice(overlay,false))
+        check_value("Closing full Live guide cancels its regional artwork",true,m.gridArtworkOwners=invalid and logo.observed=invalid and logo.uri="")
+        logo.loadStatus = "ready"
+        OnGridPosterLoadStatus(Notice(logo,"ready"))
+        check_value("A retired full guide callback cannot repopulate hosts",0,m.workingImageHosts.Count())
+    end if
     print "FAILURES=";m.failures
 end sub
