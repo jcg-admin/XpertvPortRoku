@@ -162,6 +162,7 @@ run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
 run_directed run_vod_seek_burst green
 run_directed run_vod_pause_ownership green
+run_directed run_vod_unknown deferred-green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
@@ -246,6 +247,7 @@ run_directed run_vod_track_number green
 run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
+run_directed run_vod_score_capability hevc-conflict-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 run_directed run_player_menu_rows effective-summary-green
