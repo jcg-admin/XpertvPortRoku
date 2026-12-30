@@ -15,6 +15,10 @@ function SettingsScopedEntryCount(reg as Object, key as String, field as String,
                 if found or Type(entry.items) <> "roArray" then return invalid
                 found = true
                 count = entry.items.Count()
+                if entry.DoesExist("vodItems")
+                    if Type(entry.vodItems) <> "roArray" then return invalid
+                    count += entry.vodItems.Count()
+                end if
             else
                 count++
             end if

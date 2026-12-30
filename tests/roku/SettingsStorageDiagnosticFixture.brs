@@ -24,6 +24,16 @@ sub Main()
     registry.keys.favoritesScopedV1 = "[{""scope"":""fixture-scope"",""items"":[]},{""scope"":""fixture-scope"",""items"":[]}]"
     summary = BuildSettingsStoragePresentation(registry,"fixture-scope")
     check_value("Duplicate current groups are not counted twice", "Historial: 2 · Progreso: No determinado · Favoritos: No determinado", summary)
+    registry.keys.watchProgress = "[]"
+    registry.keys.favoritesScopedV1 = "[{""scope"":""fixture-scope"",""items"":[{}],""vodItems"":[{},{""title"":""Private title""}]},{""scope"":""other"",""items"":[{}],""vodItems"":[{},{},{}]}]"
+    summary = BuildSettingsStoragePresentation(registry,"fixture-scope")
+    check_value("Typed favorites count channels and VOD only in the current context", "Historial: 2 · Progreso: 0 · Favoritos: 3", summary)
+    registry.keys.favoritesScopedV1 = "[{""scope"":""fixture-scope"",""items"":[{}],""vodItems"":{}}]"
+    summary = BuildSettingsStoragePresentation(registry,"fixture-scope")
+    check_value("Malformed typed collection cannot report a partial count", "Historial: 2 · Progreso: 0 · Favoritos: No determinado", summary)
+    registry.keys.favoritesScopedV1 = "[{""scope"":""fixture-scope"",""items"":[{}],""vodItems"":null}]"
+    summary = BuildSettingsStoragePresentation(registry,"fixture-scope")
+    check_value("Explicit null typed collection stays unknown", "Historial: 2 · Progreso: 0 · Favoritos: No determinado", summary)
     registry.keys = {}
     summary = BuildSettingsStoragePresentation(registry,"fixture-scope")
     check_value("Absent keys report measured zero for the current context", "Historial: 0 · Progreso: 0 · Favoritos: 0", summary)

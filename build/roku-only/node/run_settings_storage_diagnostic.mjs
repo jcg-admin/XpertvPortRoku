@@ -18,6 +18,6 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 8);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 11);
   assert.match(result.stdout, /FAILURES= 0/);
 } finally { rmSync(temp, {recursive: true, force: true}); }
