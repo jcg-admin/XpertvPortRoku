@@ -19,7 +19,10 @@ function append(path, names) {
     program.push(routine[0]);
   }
 }
-append(screen + ".brs", ["onKeyEvent"]);
+const hasSidebar = read(screen + ".brs").includes("function HandleSettingsActionKey(");
+append(screen + ".brs", [hasSidebar ? "HandleSettingsActionKey" : "onKeyEvent"]);
+// El contrato histórico de opciones permanece en el panel de acciones.
+if (hasSidebar) program[0] = program[0].replace("function HandleSettingsActionKey(", "function onKeyEvent(");
 if (phase === "after") {
   assert.match(read(screen + ".xml"), /uri="pkg:\/source\/SettingsOptionNavigation\.brs"/);
   append("roku:/source/SettingsOptionNavigation.brs", ["NextVisibleSettingsOption"]);
