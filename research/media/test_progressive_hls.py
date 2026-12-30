@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from aac_timeline import check_aac_timeline
 from progressive_hls import (PublicationHistory, completed_segments, observe_segment_aac,
                              observe_segment_video, verify_first_segment, verify_segments)
 
@@ -147,6 +148,31 @@ class ManifestTimelineTest(unittest.TestCase):
         self.assertGreater(max(b - a for a, b in zip(spanish, spanish[1:])), 1920 + 90)
         with self.assertRaisesRegex(ValueError, "discontinuous PTS"):
             verify_first_segment("ffprobe", altered, duration)
+
+    def test_first_segment_rejects_short_contiguous_audio_boundary(self):
+        path, duration = completed_segments(self.root)[0]
+        verify_first_segment("ffprobe", path, duration)
+        for label, trim in (("tail", "atrim=end=0.7"),
+                            ("head", "atrim=start=0.8")):
+            with self.subTest(label=label):
+                altered = self.root / f"audio-trimmed-{label}.ts"
+                subprocess.run([
+                    "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),
+                    "-map", "0:v:0", "-map", "0:a:0", "-map", "0:a:1",
+                    "-c:v", "copy", "-c:a:0", "copy", "-c:a:1", "aac",
+                    "-filter:a:1", trim, str(altered),
+                ], check=True, timeout=20)
+                _, frames = observe_segment_video("ffprobe", altered)
+                tracks = observe_segment_aac("ffprobe", altered)
+                self.assertEqual(len(frames), 60)
+                self.assertEqual({language for _, language in tracks}, {"eng", "spa"})
+                self.assertTrue(all(tracks.values()))
+                self.assertLessEqual(check_aac_timeline(
+                    [tracks], set(tracks), clock_tolerance=90), 90)
+                spanish = next(values for (_, language), values in tracks.items() if language == "spa")
+                self.assertLess(len(spanish) * 1024 / 48000, 1.5)
+                with self.assertRaisesRegex(ValueError, "AAC boundary"):
+                    verify_first_segment("ffprobe", altered, duration)
 
 
 class PublicationHistoryTest(unittest.TestCase):
