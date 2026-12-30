@@ -109,6 +109,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckDirectLiveKeys()
+        ExerciseDirectLiveKeys()
+        print "FAILURES="; m.failures
+        return
+    end if
     if CheckHomeRecentLive()
         ExerciseHomeRecentLive()
         print "FAILURES="; m.failures
@@ -484,4 +489,51 @@ sub ExerciseHomeRecentLive()
     check_value("Projected row excludes transport and retains exact real channel",true,rows.Count()=1 and rows[0].channelCode="actual" and rows[0].channelUrl=invalid)
     m.homeRecentLiveStorageUncertain=true
     check_value("Uncertain storage refuses all recent Live rows",0,HomeRecentLiveRows().Count())
+end sub
+
+function CaptureDirectMenu(name as String, value as Dynamic) as Boolean
+    m.calls.Push(name + ":" + SafeStr(value))
+    return name <> "HandleVodControlKey"
+end function
+function TryReturnVodDetailPaused() as Boolean
+    m.retainedCalls++
+    return false
+end function
+sub ArrangeDirectKeys(section as String)
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope
+    m.NAV=[{id:section,label:section}]
+    m.navIdx=0 : m.categories=[{homeShelf:"recent-live"}] : m.catIdx=0
+    m.homeRecentLiveScope=scope : m.historyRenderScope=scope
+    m.items=[{channelCode:"other",_historyKind:"live"},{channelCode:"owned",_historyKind:"live"}]
+    m.gridIdx=1 : m.rowOffset=0 : m.region="grid" : m.tunes=0
+    m.liveFullscreen=true : m.recoveryGeneration=7
+    m.livePreviewOwner={item:m.items[1],scope:scope,generation:7,directSelection:true}
+    m.player={visible:true,channelCode:"owned",calls:[],CallFunc:CaptureDirectMenu,requestGeneration:7,stateGeneration:7,menuOpen:false}
+    m.vodRetainedPauseObserver=true : m.retainedCalls=0 : m.top={visible:true}
+end sub
+sub ExerciseDirectLiveKeys()
+    ArrangeDirectKeys("home")
+    HandleRemoteKey("OK")
+    check_value("Home direct Live opens its own menu without VOD dispatch",true,m.player.calls.Count()=1 and m.player.calls[0]="OpenPlayerMenu:live-direct")
+    HandleRemoteKey("right")
+    HandleRemoteKey("left")
+    HandleRemoteKey("up")
+    HandleRemoteKey("down")
+    HandleRemoteKey("rewind")
+    HandleRemoteKey("fastforward")
+    check_value("Directional and seek keys preserve selected direct channel",true,m.player.calls.Count()=1 and m.player.transport=invalid and m.tunes=0 and m.gridIdx=1)
+    HandleRemoteKey("back")
+    check_value("Back returns original Home focus without retained VOD pause",true,not m.player.visible and m.retainedCalls=0 and m.gridIdx=1 and m.region="grid")
+    ArrangeDirectKeys("history")
+    HandleRemoteKey("options")
+    check_value("History direct Live opens the same supported menu",true,m.player.calls.Count()=1 and m.player.calls[0]="OpenPlayerMenu:live-direct")
+    ArrangeDirectKeys("home")
+    m.livePreviewOwner.generation=6
+    HandleRemoteKey("OK")
+    check_value("Retired direct ownership does not open VOD or Live menu",0,m.player.calls.Count())
+    ArrangeDirectKeys("home")
+    m.livePreviewOwner.item={channelCode:"wrong"}
+    HandleRemoteKey("OK")
+    check_value("Contradictory channel owner cannot open menu",0,m.player.calls.Count())
 end sub
