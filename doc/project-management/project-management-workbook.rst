@@ -192,3 +192,95 @@ clasificados binarios por Git; no se observó CRLF en índice ni árbol.
 Se difiere versionar atributos y se conserva la configuración local
 documentada para Windows. No se renormalizaron rutas ni se modificaron
 binarios, evidencia histórica o archivos sujetos a hashes.
+
+Auditoría de la cola documental en el corte integrado 080a98a0
+--------------------------------------------------------------
+
+BA ejecutó ``knowledge_inventory``, ``documentary_dispositions`` y
+``review_queue`` de las herramientas canónicas en un checkout separado
+del OID ``080a98a014630ab3cc87fff81982b59bbf11d7de``, sin escritor
+XLSX. Resultado: 325 rutas, 493 unidades, 233 pendientes; 197
+``pending_semantic_review`` y 36 ``pending_revision_reconciliation``.
+La prioridad automática de esa cola es 1 P0, 64 P1, 168 P2; no es una
+matriz de impedimentos funcionales. La única P0 es XPR-KU-00057
+(``doc/architecture/deadline.rst``, preimagen babc36ba, líneas 1–60,
+SHA-256 f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007).
+Describe D05, presupuesto del puente y custodia de sesión, no un
+requisito de decodificación Roku nativa. Revisar con Desktop/Security
+y Quality sin convertir su prioridad documental en impedimento
+automático de Roku autónomo.
+
+La siguiente partición por dependencia material abarca cada una de
+las 233 identidades una sola vez. Se deriva de la misma cola por ruta;
+si una unidad puntual acredita una obligación activa, su revisión
+individual prevalece. No cambia prioridades, identidad, estado ni
+adjudicación de la cola automática; representa orden de revisión y
+responsables sobre el alcance vigente.
+
+.. list-table:: Colas de revisión material
+   :header-rows: 1
+
+   * - Frente
+     - Total (semántica / revisión)
+     - Dependencia y salida
+   * - Producto y diseño activo
+     - 62 (57 / 5)
+     - BA/Architecture y especialidades Roku; Quality independiente.
+       46 arquitectura (excluye el grupo Desktop/Bridge de abajo),
+       11 reach.rst, dos product, dos quality/experiments/lab.rst y
+       probe.rst, una traceability.rst. Revisar obligación por unidad
+       contra los 27 criterios/19 claves; sólo un déficit reproducible
+       de P0 o autorización aplicable bloquea la admisión.
+   * - Procedencia, build y cualificación
+     - 63 (51 / 12)
+     - Build/Quality/BA: 55 engineering en assembly-detail,
+       build-dependencies-detail, build-engineering, build,
+       operational-profiles, provenance, rebuild, source-reconciliation
+       y toolchain; ocho quality en qualification-register,
+       quality-detail y recovery-verification. Priorizar el contrato
+       vigente de composición, procedencia y gate; confirmar que las
+       evidencias históricas no se trasladan a LAB-0013. Una
+       incompatibilidad material del gate bloquea, no el total de
+       revisiones pendientes.
+   * - Gestión, custodia y antecedentes
+     - 69 (55 / 14)
+     - PM/Documentation y Quality: 55 project-management,
+       una standards, 13 engineering restantes tras excluir reach,
+       las nueve fuentes de build/procedencia anteriores y
+       decompilation-detail. Resolver antecedentes y localizar
+       decisiones; no alterar registros históricos.
+       No hay obligación de producto por mera mención.
+   * - Desktop/Bridge opcional e investigación histórica
+     - 39 (34 / 5)
+     - Desktop/Security y Quality: 18 architecture en bridge-flow,
+       bridge, deadline, desktop-delta, desktop y pipes; nueve
+       engineering/decompilation-detail; 12 quality/desktop-check
+       y experiments/windows-hls. Preservar límites y reproducción
+       autorizada; una rama opcional no impide Roku sin Bridge.
+       No instalar, reactivar OTA ni transferir resultados Windows
+       a Roku.
+
+Total: 233 = 62 + 63 + 69 + 39; 197 revisiones semánticas y 36
+reconciliaciones. La salida por ID es fuente y preimagen cotejadas,
+criterio/vínculo individual o exclusión razonada, y revisión
+independiente. No adjudicar por lote, no reescribir autoridad;
+la cola de fuentes permanece recuperable por el control existente
+sin crear otro tablero. PM coordina las reservas de producto y
+procedencia con Quality antes del siguiente gate. Véase
+:doc:`/requirements/traceability` para los frentes funcionales.
+
+Comprobación actual de ascendencia: repositorio no superficial,
+``git cat-file -t 13aae673e58e478e7b4d98e19ac7b72e5c5384dc``
+falla (objeto ausente); ``git merge-base --is-ancestor`` sale 128,
+no 1. No se encontró el OID en ``git rev-list --all`` ni en las
+62 referencias anunciadas por origin al sondeo. El endpoint commit
+del fork autorizado devuelve 422, No commit found. Library devuelve
+recibos que mencionan el SHA; el recibo de 82d69cbe
+``libfile_9aa887b6c2748191885c95622e79a52d`` se releyó y confirma
+required_object_unavailable y los mismos 197/36/233. Es evidencia
+documental de ausencia observada, no un objeto Git ni prueba de
+pérdida universal. El contrato introdujo el SHA en d64f05f9 y
+sigue sin modificación. Se mantiene VISTA PREVIA; una alternativa
+de genealogía exigiría decisión explícita de Dirección. No se
+regenera el Excel ni se declara aceptación, construcción o
+instalación de LAB-0013.
