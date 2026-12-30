@@ -51,6 +51,7 @@ if (app.includes("CurrentVodPageCacheKey(")) {
   blocks.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
 }
 if (app.includes("MergeVodPageRows(")) {
+  blocks.push(extract("HasVodSeasonRestrictionShape"));
   blocks.push(readFileSync(join(dirname(source), "../../source/VodCatalogPageData.brs"), "utf8"));
 }
 if (partialBack || totalContract) {
