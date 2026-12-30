@@ -11,13 +11,13 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
     m.categoryFrames = [{},{},{},{},{},{},{},{}]
-    m.actionFrames = [{},{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -31,6 +31,10 @@ sub Main()
     onKeyEvent("OK",true)
     check_value("Focus moves from category to action rectangle", true, m.categoryFrames[0].visible = false and m.actionFrames[4].visible = true)
     check_value("Playback category enters explicit next episode action", true, m.settingsInActions and m.idx = 4 and m.activations = 0)
+    onKeyEvent("down",true)
+    check_value("Seek interval is the second action in Playback", true, m.idx = 6 and m.actionFrames[6].visible and not m.actionFrames[4].visible)
+    onKeyEvent("down",true)
+    check_value("Seek interval cannot move into the Audio category action", 6, m.idx)
     onKeyEvent("back",true)
     onKeyEvent("down",true)
     onKeyEvent("OK",true)

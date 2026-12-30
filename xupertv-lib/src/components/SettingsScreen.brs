@@ -7,9 +7,9 @@ sub init()
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5")]
-    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5"), m.top.FindNode("opt6")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5"), m.top.FindNode("optBg6")]
+    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5"), m.top.FindNode("optFrame6")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
@@ -58,6 +58,7 @@ sub OnSettingsShown(event as Object)
     m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
     if m.labels.Count() > 4 then m.labels[4].text = VodNextEpisodeOfferLabel()
     if m.labels.Count() > 5 then m.labels[5].text = SettingsAudioLanguageLabel(AudioLanguagePreference())
+    if m.labels.Count() > 6 then m.labels[6].text = SettingsSeekIntervalLabel(SeekIntervalPreference())
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
@@ -101,7 +102,7 @@ sub HighlightSettings()
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and i = 4) or (m.categoryIdx = 1 and i = 5)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and (i = 4 or i = 6)) or (m.categoryIdx = 1 and i = 5)
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
@@ -168,7 +169,9 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 5
+    if m.idx = 6
+        ActivateSeekIntervalSetting()
+    else if m.idx = 5
         ActivateAudioLanguageSetting()
     else if m.idx = 4
         if m.categoryIdx <> 0 then return
@@ -227,6 +230,32 @@ sub ActivateSetting()
         OpenPin("current", "Cambiar PIN +18", "Escribe el PIN actual.")
     end if
 end sub
+function NextSettingsSeekInterval(seconds as Integer) as Integer
+    if seconds = 10 then return 15
+    if seconds = 15 then return 30
+    if seconds = 30 then return 60
+    return 10
+end function
+
+function SettingsSeekIntervalLabel(seconds as Integer) as String
+    return "Intervalo de avance/retroceso: " + seconds.ToStr() + " s · OK: " + NextSettingsSeekInterval(seconds).ToStr() + " s"
+end function
+
+sub ActivateSeekIntervalSetting()
+    if m.top.visible <> true or m.categoryIdx <> 0 or m.idx <> 6 then return
+    nextSeconds = NextSettingsSeekInterval(SeekIntervalPreference())
+    saved = SaveSeekIntervalPreference(nextSeconds)
+    actual = SeekIntervalPreference()
+    m.labels[6].text = SettingsSeekIntervalLabel(actual)
+    if saved and actual = nextSeconds
+        m.status.color = "0xA4DEFFFF"
+        m.status.text = "Intervalo guardado: " + actual.ToStr() + " s. Se aplica a la reproducción compatible."
+    else
+        m.status.color = "0xFF5A6EFF"
+        m.status.text = "No se pudo confirmar el intervalo de avance y retroceso."
+    end if
+end sub
+
 function SettingsAudioLanguageLabel(mode as String) as String
     if mode = "spanish" then return "Audio preferido: Español si disponible · OK: Inglés"
     if mode = "english" then return "Audio preferido: Inglés si disponible · OK: Automático"

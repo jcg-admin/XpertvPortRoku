@@ -18,6 +18,7 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
@@ -36,27 +37,32 @@
       <Label text="Reproducción" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label text="Capacidad de reproducción informada por Roku" translation="[0,90]" width="1210" height="44" color="0xE2E8F0FF" wrap="true">
+      <Label text="Capacidad de reproducción informada por Roku" translation="[0,76]" width="1210" height="44" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
-      <Label id="avcMark" translation="[0,160]" width="480" height="40">
+      <Label id="avcMark" translation="[0,132]" width="480" height="40">
         <Font role="font" uri="font:BoldSystemFontFile" size="25" />
       </Label>
-      <Label id="hevcMark" translation="[510,160]" width="670" height="40">
+      <Label id="hevcMark" translation="[510,132]" width="670" height="40">
         <Font role="font" uri="font:BoldSystemFontFile" size="25" />
       </Label>
-      <Label id="codecStatus" translation="[0,220]" width="1200" height="108" wrap="true">
+      <Label id="codecStatus" translation="[0,184]" width="1200" height="86" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="23" />
       </Label>
-      <Label id="codecStatus2" translation="[0,336]" width="1200" height="108" wrap="true">
+      <Label id="codecStatus2" translation="[0,278]" width="1200" height="86" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="23" />
       </Label>
-      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,456]" width="1200" height="64" color="0xE2E8F0FF" wrap="true">
+      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,374]" width="1200" height="60" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Rectangle id="optBg4" translation="[0,532]" width="1200" height="58" color="0x101F38FF" />
-      <FocusFrame id="optFrame4" translation="[0,532]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt4" text="Siguiente episodio: Desactivado · OK: Preguntar" translation="[24,532]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Rectangle id="optBg4" translation="[0,448]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame4" translation="[0,448]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt4" text="Siguiente episodio: Desactivado · OK: Preguntar" translation="[24,448]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg6" translation="[0,518]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame6" translation="[0,518]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt6" text="Intervalo de avance/retroceso: 15 s · OK: 30 s" translation="[24,518]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
