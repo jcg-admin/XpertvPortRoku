@@ -56,6 +56,9 @@ sub ConfigureFixture(section as String)
     m.NAV = [{id:section}]
     m.navIdx = 0
     m.searchPendingPage = invalid
+    m.searchPage = 0
+    m.searchPageFailed = false
+    m.searchPartialPageAdvanced = false
     m.searchTask = {key:"new", detachedFields:[], control:"RUN", IsSameNode:SearchFixtureMatch, UnobserveField:UnobserveSearchField}
     m.rawItems = [{title:"Fila actual"}]
     m.items = m.rawItems
@@ -130,6 +133,7 @@ sub Main()
     check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
     CheckMalformedSearchIdentities()
     CheckPartialSearchGroups()
+    CheckFirstPagePartialRecovery()
     CheckPartialSearchGrowth()
     CheckSearchObserverFailure()
     CheckRestrictionShapeDuringPaging()
@@ -348,4 +352,28 @@ sub CheckSearchObserverRetirement()
     failed = m.searchTask
     OnSearchErr(ResultEvent(failed, "http_503"))
     check_value("Consumed error detaches both observers, preserving prior results", true, failed.detachedFields.Count() = 2 and m.searchTask = invalid and m.searchPageFailed and m.items.Count() = 1)
+end sub
+
+sub CheckFirstPagePartialRecovery()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    old = m.searchTask
+    OnSearchResp(ResultEvent(old, "malformed_resources_valid_series"))
+    check_value("Incomplete first page retains public row and retry marker", true, m.searchPage = 0 and m.searchPageFailed and m.items.Count() = 1 and Instr(1, SearchPageNotice(), "parciales") > 0)
+    requested = RequestMoreSearchResults()
+    check_value("Explicit demand retries page one without a concurrent request", true, requested and not RequestMoreSearchResults() and m.searchRequests.Count() = 2 and m.searchRequests[1].page = 1)
+    if requested
+        current = m.searchTask
+        OnSearchResp(ResultEvent(old, "duplicate_hits"))
+        check_value("Late incomplete owner does not replace retry", true, m.searchTask <> invalid and m.searchTask.IsSameNode(current) and m.items.Count() = 1)
+        OnSearchErr(ResultEvent(current, "http_503"))
+    else
+        check_value("Late incomplete owner does not replace retry", true, false)
+    end if
+    check_value("Failed first-page retry retains public results", true, m.searchPage = 0 and m.searchPageFailed and m.items.Count() = 1 and m.gridState <> "error")
+    requested = RequestMoreSearchResults()
+    if requested then OnSearchResp(ResultEvent(m.searchTask, "fixed_movie_and_series"))
+    check_value("Repair merges first-page siblings and settles once", true, m.searchPage = 1 and not m.searchPageFailed and m.items.Count() = 2 and m.items[0].contentId = "series-1" and m.gridIdx = 0)
+    requested = RequestMoreSearchResults()
+    check_value("Next demand now advances to page two", true, requested and m.searchRequests.Count() = 4 and m.searchRequests[3].page = 2)
 end sub
