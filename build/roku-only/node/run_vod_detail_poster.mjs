@@ -41,7 +41,7 @@ try {
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
   const extract = (code,name) => code.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"))[0];
   const reuseParts = reuse || deadline ? [extract(home,"RenderVodDetail"),read("components/HomeScreen/VodDetailLayout.brs"),extract(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),extract(read("source/WatchPersistenceContext.brs"),"WatchContextId"),extract(read("components/HomeScreen/VodMetadataCache.brs"),"VodCacheArtwork")] : [];
-  writeFileSync(script, [artwork.replaceAll('CreateObject("roSGNode", "Timer")',"FakeDetailArtworkTimer()"), safeStr[0], `function IncludeArtworkReuse() as Boolean\nreturn ${reuse}\nend function`, `function IncludeArtworkDeadline() as Boolean\nreturn ${deadline}\nend function`, ...reuseParts, ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
+  writeFileSync(script, [artwork.replaceAll('CreateObject("roSGNode", "Timer")',"FakeDetailArtworkTimer()"), safeStr[0], `function RequiresArtworkOwner() as Boolean\nreturn ${artwork.includes("if p.ownedVodDetail <> true then return")}\nend function`, `function IncludeArtworkReuse() as Boolean\nreturn ${reuse}\nend function`, `function IncludeArtworkDeadline() as Boolean\nreturn ${deadline}\nend function`, ...reuseParts, ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

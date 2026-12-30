@@ -211,3 +211,36 @@ function ProjectHomeRecentWatching(history as Object, scope as Dynamic, admitRow
     end for
     return rows
 end function
+
+' La colección sigue usando el historial existente; sólo recibe reproducciones
+' Live confirmadas, nunca los intentos legados ni datos de otro contexto.
+function HomeRecentLiveRows() as Object
+    rows = []
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or m.homeRecentLiveStorageUncertain = true then return rows
+    counts = {}
+    counts.SetModeCaseSensitive()
+    candidates = []
+    for each item in HistoryItems()
+        if Type(item) = "roAssociativeArray" and item._historyScope = scope and item._historyKind = "live"
+            if Type(item._historyLiveConfirmed) = "Boolean" or Type(item._historyLiveConfirmed) = "roBoolean"
+                if item._historyLiveConfirmed and HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item) and not IsLocked(item)
+                    candidate = ProjectHistoryDescriptor(item,"live",scope)
+                    if candidate <> invalid and candidate.channelCode <> invalid and candidate.name <> invalid and candidate._historyColumnId <> invalid
+                        candidate._historyLiveConfirmed = true
+                        code = candidate.channelCode
+                        if counts[code] = invalid then counts[code] = 0
+                        counts[code]++
+                        candidates.Push(candidate)
+                    end if
+                end if
+            end if
+        end if
+    end for
+    for each candidate in candidates
+        if counts[candidate.channelCode] = 1 then rows.Push(candidate)
+        if rows.Count() >= 10 then exit for
+    end for
+    if scope <> CurrentWatchScope() then return []
+    return rows
+end function

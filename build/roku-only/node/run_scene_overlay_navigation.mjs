@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green", "reset-red", "reset-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const name = "SceneOverlayNavigation.brs";
 const scene = read("components/MainScene.brs");
@@ -16,7 +16,9 @@ const routine = (code, symbol) => {
   assert.ok(match, symbol);
   return match[0];
 };
-const bodies = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"].map((symbol) => routine(scene, symbol));
+const symbols = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) symbols.push("RetireOwnedPlaybackContext");
+const bodies = symbols.map((symbol) => routine(scene, symbol));
 if (xml.includes("pkg:/source/" + name)) {
   bodies.push(read("source/" + name));
   assert.doesNotMatch(scene, /m\.(settingsScreen|debugScreen)\.SetFocus\(true\)/);
@@ -28,6 +30,7 @@ try {
   const file = join(sandbox, "Scene.brs");
   writeFileSync(file, [
     ...bodies,
+    "function CheckTechnicalResetFailure() as Boolean\nreturn "+phase.startsWith("reset-")+"\nend function",
     ...["SceneOverlayNavigationTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
   ].join("\n"));
@@ -38,9 +41,14 @@ try {
   process.stdout.write(run.stdout);
   const results = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, status, row]) => [status, JSON.parse(row).label]);
-  assert.equal(results.length, 21);
+  assert.equal(results.length, phase.startsWith("reset-")?26:21);
   const failed = results.filter(([status]) => status === "FAIL").map(([, label]) => label);
-  const expected = phase === "red" ? [
+  const expected = phase === "reset-red"?[
+    "Rejected technical reset keeps the owning Debug visible",
+    "Rejected technical reset does not start Setup",
+    "Rejected technical reset requests a fixed local notice",
+    "Another explicitly confirmed successful reset may enter Setup",
+  ]:phase === "red" ? [
     "Settings owns overlay while competing Debug signal is consumed",
     "Duplicate open does not refocus Settings",
     "Foreign action cannot clear Home history",

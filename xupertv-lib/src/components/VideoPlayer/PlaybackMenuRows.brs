@@ -32,14 +32,14 @@ function BuildPlayerMenuRows() as Object
     end if
 
     rows = []
-    if m.menuMode = "live"
+    if m.menuMode = "live" or m.menuMode = "live-direct"
         favVal = Tern(m.top.isFavorite = true, "En Favoritos", "Agregar")
-        rows.Push({ id: "guide",  label: "Lista de canales",     val: "Abrir guía",     hasSub: false })
+        if m.menuMode = "live" then rows.Push({ id: "guide",  label: "Lista de canales",     val: "Abrir guía",     hasSub: false })
         rows.Push({ id: "audio",  label: "Idioma / Audio",       val: audioVal,         hasSub: true })
         rows.Push({ id: "subs",   label: "Subtítulos (CC)",      val: subVal,           hasSub: true })
         rows.Push({ id: "screen", label: "Formato de pantalla",  val: screenVal,        hasSub: true })
         rows.Push({ id: "fav",    label: "Favorito",             val: favVal,           hasSub: false })
-        rows.Push({ id: "exit",   label: "Salir de TV en vivo",  val: "Inicio",         hasSub: false })
+        rows.Push({ id: "exit",   label: "Salir de TV en vivo",  val: Tern(m.menuMode = "live-direct", "Volver", "Inicio"), hasSub: false })
     else
         isPaused = (m.video <> invalid and m.video.state = "paused")
         playVal = Tern(isPaused, "Reanudar", "Pausar")

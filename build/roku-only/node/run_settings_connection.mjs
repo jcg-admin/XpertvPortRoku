@@ -33,7 +33,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()")),
     ...["SettingsConnectionTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened") + "\n    m.checkLayerSeparation = " + phase.startsWith("layers-") + "\n    m.checkRefresh = " + (phase === "refresh"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened") + "\n    m.checkLayerSeparation = " + phase.startsWith("layers-") + "\n    m.checkRefresh = " + (phase === "refresh") + "\n    m.checkOwnedRuntimeLimits = " + bodies.some(body => /^function SettingsRecentVodCode\(/m.test(body)))),
   ].join("\n"));
   if (phase === "reopened") {
     if (bodies[0].includes("BuildSettingsDevicePresentation(")) {

@@ -121,6 +121,9 @@ printf '%s\n' 'Directed Roku Portal activation checks passed (separate library c
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
 "$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
+for phase in boundary-green signal-owner cooldown-storage-green; do
+    "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"
+done
 "$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/PortalRetrySchedule.brs" access-green
 printf '%s\n' 'Directed Roku Portal resource and access checks passed (separate library cohort)'
 # Esta cohorte dirigida se informa aparte del replay general.
@@ -130,7 +133,9 @@ run_directed() {
 }
 # Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
 run_directed run_scene_overlay_navigation green
+run_directed run_scene_overlay_navigation reset-green
 run_directed run_scene_overlay_resume green
+run_directed run_scene_context_diagnostic green
 run_directed run_catalog_overlay_focus green
 run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
@@ -146,9 +151,11 @@ run_directed run_settings_vod_resume green
 run_directed run_temporary_cache_action green
 run_directed run_settings_runtime_observation green
 run_directed run_debug_screen_interaction green
+run_directed run_debug_screen_interaction reset-green
 run_directed run_home_header_geometry green
 run_directed run_catalog_rail_compact green
 run_directed run_catalog_rail_compact shelf-green
+run_directed run_catalog_rectangular_focus green
 run_directed run_grid_direction after
 run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
@@ -163,12 +170,20 @@ run_directed run_favorite_storage green
 run_directed run_vod_favorites green
 run_directed run_vod_favorites live-descriptor-green
 run_directed run_vod_favorites preservation-green
+run_directed run_vod_favorites home-green
+run_directed run_vod_favorites recent-live-green
+run_directed run_vod_favorites direct-key-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
 run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green
+run_directed run_live_last_channel_owner history-green
+run_directed run_live_last_channel_owner direct-green
+run_directed run_live_recovery_transition direct-green
+run_directed run_live_warm_origin_retry watchdog
 run_directed run_last_live_scope green
+run_directed run_last_live_scope storage-green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
@@ -202,6 +217,8 @@ run_directed run_vod_near_end_notice green
 run_directed run_vod_near_end_notice rebuffer-green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
+run_directed run_portal_session_storage green
+run_directed run_portal_session_storage reset-green
 run_directed run_provider_local_context green
 run_directed run_watch_retention green
 run_directed run_portal_stored_session shape
@@ -252,8 +269,11 @@ run_directed run_history_list_identity scope
 run_directed run_history_list_identity descriptor
 run_directed run_history_list_identity legacy-restrictions
 run_directed run_history_list_identity restriction-contract
+run_directed run_history_list_identity confirmed-live
+run_directed run_history_list_identity confirmed-storage-green
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
+run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green
@@ -270,6 +290,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" identity-green
 run_directed run_subtitle_lifecycle cache-green
+run_directed run_subtitle_lifecycle bounded-cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
 run_directed run_subtitle_lifecycle seek-clock-green
@@ -278,6 +299,8 @@ run_directed run_caption_clock green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green
+run_directed run_subtitle_status body-budget-green
+run_directed run_subtitle_status deadline-green
 run_directed run_audio_menu_format green
 run_directed run_native_audio_request route-green
 run_directed run_native_audio_request menu-green
@@ -313,6 +336,7 @@ run_directed run_vod_score_capability hevc-conflict-green
 run_directed run_initial_native_priority quality-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_menu_rows direct-live-green
 run_directed run_player_menu_rows effective-summary-green
 run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green

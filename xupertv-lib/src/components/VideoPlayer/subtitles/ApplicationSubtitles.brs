@@ -24,6 +24,72 @@ function CreateSubtitleCache() as Object
     cache.SetModeCaseSensitive()
     return cache
 end function
+function SubtitleCacheNow() as Dynamic
+    clock = CreateObject("roDateTime")
+    if clock = invalid then return invalid
+    return clock.AsSeconds()
+end function
+sub RemoveSubtitleCacheEntry(index as Integer)
+    url = m.subCachePolicy.order[index]
+    m.subCache.Delete(url)
+    m.subCachePolicy.entries.Delete(url)
+    m.subCachePolicy.order.Delete(index)
+end sub
+sub PruneSubtitleCache(now as Dynamic)
+    if m.subCachePolicy = invalid
+        m.subCache = CreateSubtitleCache()
+        m.subCachePolicy = {entries:CreateSubtitleCache(), order:[]}
+    end if
+    ' Caducidad perezosa: nunca elimina las cues activas del renderer.
+    for index = m.subCachePolicy.order.Count() - 1 to 0 step -1
+        url = m.subCachePolicy.order[index]
+        entry = m.subCachePolicy.entries[url]
+        expired = true
+        if now <> invalid and entry <> invalid
+            expired = now < entry.at or now - entry.at >= 120
+        end if
+        if expired then RemoveSubtitleCacheEntry(index)
+    end for
+end sub
+function ReadSubtitleCache(url as String, now as Dynamic) as Dynamic
+    PruneSubtitleCache(now)
+    if not m.subCachePolicy.entries.DoesExist(url) then return invalid
+    return m.subCache[url]
+end function
+sub RememberSubtitleCache(url as String, cues as Object, now as Dynamic)
+    PruneSubtitleCache(now)
+    ' Si llega una versión nueva, no conservar la entrada anterior del URL.
+    for index = m.subCachePolicy.order.Count() - 1 to 0 step -1
+        if m.subCachePolicy.order[index] = url then RemoveSubtitleCacheEntry(index)
+    end for
+    if now = invalid or url = "" or Len(url) > 4096 or cues.Count() > 8192 then return
+    textUnits = Len(url)
+    for each cue in cues
+        if Type(cue) <> "roAssociativeArray" then return
+        if Type(cue.t) <> "String" and Type(cue.t) <> "roString" then return
+        textUnits += Len(cue.t)
+        if textUnits > 262144 then return
+    end for
+    ' Controles lógicos de tamaño, no mediciones de memoria del dispositivo.
+    cueCount = cues.Count()
+    totalCues = cueCount
+    totalText = textUnits
+    for each key in m.subCachePolicy.order
+        entry = m.subCachePolicy.entries[key]
+        totalCues += entry.cueCount
+        totalText += entry.textUnits
+    end for
+    while m.subCachePolicy.order.Count() >= 4 or totalCues > 8192 or totalText > 262144
+        if m.subCachePolicy.order.Count() = 0 then return
+        oldest = m.subCachePolicy.entries[m.subCachePolicy.order[0]]
+        totalCues -= oldest.cueCount
+        totalText -= oldest.textUnits
+        RemoveSubtitleCacheEntry(0)
+    end while
+    m.subCache[url] = cues
+    m.subCachePolicy.entries[url] = {at:now, cueCount:cueCount, textUnits:textUnits}
+    m.subCachePolicy.order.Push(url)
+end sub
 sub ResetSubContent()
     m.captionOffRequested = false
     retiringNativeTrack = m.nativeSubTrack
@@ -35,6 +101,7 @@ sub ResetSubContent()
     SubOff()
     m.subLangIdx = -1
     m.subCache = CreateSubtitleCache()
+    m.subCachePolicy = invalid
     m.vodSubs = []
 end sub
 sub SubOff()
@@ -54,7 +121,7 @@ end sub
 sub LoadSub(url as String)
     SubOff()
     if url = "" then return
-    cached = m.subCache[url]
+    cached = ReadSubtitleCache(url, SubtitleCacheNow())
     if cached <> invalid
         m.subCues = cached
         m.subGroup.visible = true
@@ -92,7 +159,7 @@ sub OnSrtParsed(event as Object)
     if Type(cues) <> "roArray" then cues = []
     resultCode = src.resultCode
     if resultCode <> invalid and resultCode <> "" and resultCode <> "ready" then cues = []
-    if cues.Count() > 0 then m.subCache[src.url] = cues
+    if cues.Count() > 0 then RememberSubtitleCache(src.url, cues, SubtitleCacheNow())
     m.subCues = cues
     m.subCueIdx = 0
     if cues.Count() = 0
@@ -100,10 +167,12 @@ sub OnSrtParsed(event as Object)
         notice = "Subtítulo vacío"
         if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
         if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
+        if resultCode = "transport_timeout" then notice = "Se agotó la espera de los subtítulos"
         if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
         if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
         if resultCode = "local_read_error" then notice = "No se pudieron leer los subtítulos descargados"
         if resultCode = "invalid_encoding" then notice = "Codificación de subtítulos no válida"
+        if resultCode = "payload_too_large" then notice = "El subtítulo excede el tamaño admitido"
         m.subLabel.text = ""
         m.subShadow.text = ""
         FlashAV(notice)

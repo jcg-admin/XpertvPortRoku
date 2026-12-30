@@ -1,9 +1,14 @@
 function v4a25() as Object
-    return m.session
+    ' La implementación lee una representación JSON independiente del registro.
+    return ParseJson(FormatJson(m.session))
 end function
-sub v4a23(session as Object)
-    m.session=session
-end sub
+function v4a23(session as Object) as Boolean
+    if m.sessionSaveAttempts = invalid then m.sessionSaveAttempts = 0
+    m.sessionSaveAttempts++
+    if m.rejectSessionSave = true then return false
+    m.session = session
+    return true
+end function
 function v4a26() as Boolean
     return m.authorized
 end function
@@ -236,5 +241,25 @@ sub Main()
     pending = MigrateLegacyWatchContext("provider",first)
     check_value("Unknown global guard type cannot start migration",true,pending=oldScope and m.registry.writeCalls=0 and m.registry.flushCalls=0)
     check_value("Unknown shared guard type denies watch access",invalid,CurrentWatchScope())
+    if CheckMarkerSaveRejection()
+        ResetMigrationAttempt(history,favorites,live,progress)
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        m.session = {portalCode:"provider",userId:"technical-two",watchScope:first,watchMigrationScope:oldScope,watchMigrationBinding:WatchMigrationBinding(oldScope,first)}
+        m.sessionSaveAttempts = 0
+        m.rejectSessionSave = true
+        RetryCachedWatchMigration()
+        check_value("Failed marker save preserves verified predecessor",oldScope,m.session.watchMigrationScope)
+        check_value("Migration with failed marker save keeps moved records",true,ParseJson(m.registry.data.watchProgress)[0].scope=first and ParseJson(m.registry.data.watchProgress)[0].position=42)
+        check_value("Unsettled marker cannot expose obsolete watch scope",invalid,CurrentWatchScope())
+        m.watchStorageUnavailable = false
+        check_value("Unsettled marker denies access across components",invalid,CurrentWatchScope())
+        RetryCachedWatchMigration()
+        check_value("Unsettled marker waits for fresh runtime",1,m.sessionSaveAttempts)
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        m.watchStorageUnavailable = false
+        m.rejectSessionSave = false
+        RetryCachedWatchMigration()
+        check_value("Fresh runtime settles marker without repeating data writes",true,m.session.watchMigrationScope=invalid and CurrentWatchScope()=first and m.registry.writeCalls=4)
+    end if
     print "FAILURES="; m.failures
 end sub

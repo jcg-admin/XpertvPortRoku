@@ -109,6 +109,21 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckDirectLiveKeys()
+        ExerciseDirectLiveKeys()
+        print "FAILURES="; m.failures
+        return
+    end if
+    if CheckHomeRecentLive()
+        ExerciseHomeRecentLive()
+        print "FAILURES="; m.failures
+        return
+    end if
+    if CheckHomeFavoriteShelves()
+        ExerciseHomeFavoriteShelves()
+        print "FAILURES="; m.failures
+        return
+    end if
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     m.reg = {data:{favoritesScopedV1:FormatJson([{scope:m.scope,items:[{channelCode:"same",name:"Channel"}],vodItems:[{contentId:"same",name:"Movie",_vodFavKind:"movie"},{contentId:"same",name:"Series",programType:"teleplay",_vodFavKind:"series"},{contentId:"locked",name:"Locked",isLock:true,_vodFavKind:"movie"}]},{scope:other,items:[{channelCode:"other"}]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
@@ -323,4 +338,202 @@ sub ExerciseVodPreservation(other as String)
     end for
     check_value("Locked duplicate remains untouched and hidden",true,found)
     check_value("Other scope remains intact",FormatJson([foreign]),FormatJson(groups[1].vodItems))
+end sub
+
+
+' Catálogo de prueba: la única petición de exploración queda contada.
+function HomeContinueWatchingRows() as Object
+    return []
+end function
+function RestoreVodPageCache(now as Integer) as Boolean
+    return false
+end function
+sub LoadVodPage(page as Integer)
+    m.remotePages++
+end sub
+function VodCodecForItem(row as Object) as String
+    return ""
+end function
+sub EnsureRowVisible()
+end sub
+
+function FixtureHomeShelfIndex(shelf as String) as Integer
+    for idx = 0 to m.categories.Count()-1
+        if m.categories[idx].homeShelf = shelf then return idx
+    end for
+    return -1
+end function
+sub SelectHomeFavoriteFixtureShelf(shelf as String)
+    idx = FixtureHomeShelfIndex(shelf)
+    if idx < 0
+        ' Permite reproducir la ruta inexistente sin inventar filas productivas.
+        m.categories.Push({name:shelf,homeShelf:shelf,tag:""})
+        idx = m.categories.Count()-1
+    end if
+    m.catIdx = idx
+    LoadItemsForCurrentCategory()
+end sub
+
+sub ExerciseHomeFavoriteShelves()
+    scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope = scope
+    movie = {contentId:"same",name:"Movie",_vodFavKind:"movie"}
+    second = {contentId:"second",name:"Second movie",_vodFavKind:"movie"}
+    series = {contentId:"same",name:"Series",programType:"teleplay",_vodFavKind:"series"}
+    locked = {contentId:"locked",name:"Locked",isLock:true,_vodFavKind:"movie"}
+    foreign = {contentId:"foreign",name:"Other context",_vodFavKind:"movie"}
+    m.reg = {data:{favoritesScopedV1:FormatJson([{scope:scope,items:[{channelCode:"live",name:"Channel"}],vodItems:[movie,second,series,locked]},{scope:other,items:[],vodItems:[foreign]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
+    FavLoad(true)
+    m.NAV = [{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx = 0 : m.catIdx = 0 : m.gridIdx = 0 : m.rowOffset = 0 : m.region = "nav"
+    m.items = [] : m.rawItems = [] : m.vodFilter = "all" : m.remotePages = 0 : m.tunes = 0
+    m.player = {visible:false,channelCode:""}
+    m.top = {visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    LoadCategoriesForSection()
+    check_value("Inicio exposes both real typed VOD favorite shelves",true,FixtureHomeShelfIndex("favorite-movie")>=0 and FixtureHomeShelfIndex("favorite-series")>=0)
+    check_value("Empty Continue still falls back to genuine catalog",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
+    remote = m.remotePages
+    SelectHomeFavoriteFixtureShelf("favorite-movie")
+    check_value("Movie shelf is local and projects only admitted movies",true,m.remotePages=remote and m.items.Count()=2)
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    check_value("Movie shelf never exposes locked or foreign descriptors",true,m.items.Count()=2 and m.items[0].name="Movie" and m.items[1].name="Second movie")
+    remote = m.remotePages
+    SelectHomeFavoriteFixtureShelf("favorite-series")
+    check_value("Series shelf is local and distinguishes the same child ID",true,m.remotePages=remote and m.items.Count()=1 and m.items[0].name="Series")
+    if m.items.Count()<>1 then m.items=FavoriteVodRows("series") : m.rawItems=m.items : m.gridState="ready"
+    OpenItem(0)
+    check_value("Explicit Series choice opens detail instead of tuning",true,m.opened<>invalid and m.opened.name="Series" and m.tunes=0)
+    SelectHomeFavoriteFixtureShelf("favorite-movie")
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.gridIdx=1
+    reordered=m.vodFavList.Shift()
+    m.vodFavList.Push(reordered)
+    LoadItemsForCurrentCategory()
+    chosen=invalid
+    if m.gridIdx>=0 and m.gridIdx<m.items.Count() then chosen=m.items[m.gridIdx]
+    check_value("Returning to the local shelf preserves the selected content ID",true,chosen<>invalid and chosen.contentId="second")
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.gridIdx=0 : m.region="grid"
+    removedId=m.items[0].contentId
+    m.top.scene.dialog=invalid
+    ShowVodFavoriteOptions()
+    dlg=m.vodFavoriteDialog
+    check_value("Home favorite options are explicit and cancel-first",true,dlg<>invalid and dlg.buttons[0]="Cancelar" and dlg.buttons[1]="Quitar de Favoritos")
+    SelectFavoriteAction(dlg,0)
+    check_value("Cancel retains the favorite and no playback begins",true,FavoriteVodRows("movie").Count()=2 and m.tunes=0)
+    m.top.scene.dialog=invalid
+    ShowVodFavoriteOptions()
+    SelectFavoriteAction(m.vodFavoriteDialog)
+    stillVisible=false
+    for each row in m.items
+        if row.contentId=removedId then stillVisible=true
+    end for
+    check_value("Successful removal refreshes the visible Home favorite shelf",true,m.items.Count()=1 and not stillVisible)
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Removal preserves series, Live and foreign context",true,FavoriteVodRows("series").Count()=1 and m.favList.Count()=1 and groups[1].vodItems[0].contentId="foreign")
+    if m.items.Count()<>1 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.scope=other : m.opened=invalid : m.gridIdx=0
+    OpenItem(0)
+    check_value("Local scope switch cannot open the previously visible favorite",invalid,m.opened)
+    check_value("Scope switch refreshes only the current context favorite rows",true,m.items.Count()=1 and m.items[0].contentId="foreign")
+    FavLoad(true)
+    LoadCategoriesForSection()
+    check_value("No empty Series shelf is invented for this context",true,FixtureHomeShelfIndex("favorite-series")<0 and m.tunes=0)
+end sub
+
+function HistoryItems() as Object
+    if m.fixtureHistory = invalid then return []
+    return m.fixtureHistory
+end function
+sub ExerciseHomeRecentLive()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="nav"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""}
+    m.top={visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    m.fixtureHistory=[
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",channelCode:"unconfirmed",name:"Attempt",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"b",name:"Canal B",_historyColumnId:8},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:"true",channelCode:"wrong",name:"Wrong type",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"locked",name:"Locked",_historyColumnId:7,isLock:true},
+       {_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"foreign",name:"Foreign",_historyColumnId:7}]
+    LoadCategoriesForSection()
+    check_value("Home shows real recently viewed channels shelf",true,FixtureHomeShelfIndex("recent-live")>=0)
+    before=m.remotePages
+    SelectHomeFavoriteFixtureShelf("recent-live")
+    check_value("Recent Live shelf is local; no tuning or requests",true,m.remotePages=before and m.tunes=0 and m.items.Count()=2)
+    valid=false
+    if m.items.Count()=2 then valid=m.items[0].channelCode="a" and m.items[1].channelCode="b"
+    check_value("Only confirmed and public current scope channels are shown",true,valid)
+    m.gridIdx=0
+    OpenItem(0)
+    check_value("Explicit selection tunes native route rather than opening VOD",1,m.tunes)
+    m.scope=other
+    OpenItem(0)
+    check_value("Stale previous scope selection does not tune",1,m.tunes)
+    valid=false
+    if m.items.Count()=1 then valid=m.items[0].channelCode="foreign"
+    check_value("New scope reloads only its confirmed channel",true,valid)
+    m.fixtureHistory=[]
+    LoadCategoriesForSection()
+    check_value("No fabricated empty channel shelf is added",true,FixtureHomeShelfIndex("recent-live")<0)
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"One",_historyColumnId:7},{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"Two",_historyColumnId:8}]
+    check_value("Ambiguous confirmed identity cannot be offered",0,HomeRecentLiveRows().Count())
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"actual",name:"Real channel",_historyColumnId:7,channelUrl:"https://fixture.invalid/secret?token=private"}]
+    rows=HomeRecentLiveRows()
+    check_value("Projected row excludes transport and retains exact real channel",true,rows.Count()=1 and rows[0].channelCode="actual" and rows[0].channelUrl=invalid)
+    m.homeRecentLiveStorageUncertain=true
+    check_value("Uncertain storage refuses all recent Live rows",0,HomeRecentLiveRows().Count())
+end sub
+
+function CaptureDirectMenu(name as String, value as Dynamic) as Boolean
+    m.calls.Push(name + ":" + SafeStr(value))
+    return name <> "HandleVodControlKey"
+end function
+function TryReturnVodDetailPaused() as Boolean
+    m.retainedCalls++
+    return false
+end function
+sub ArrangeDirectKeys(section as String)
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope
+    m.NAV=[{id:section,label:section}]
+    m.navIdx=0 : m.categories=[{homeShelf:"recent-live"}] : m.catIdx=0
+    m.homeRecentLiveScope=scope : m.historyRenderScope=scope
+    m.items=[{channelCode:"other",_historyKind:"live"},{channelCode:"owned",_historyKind:"live"}]
+    m.gridIdx=1 : m.rowOffset=0 : m.region="grid" : m.tunes=0
+    m.liveFullscreen=true : m.recoveryGeneration=7
+    m.livePreviewOwner={item:m.items[1],scope:scope,generation:7,directSelection:true}
+    m.player={visible:true,channelCode:"owned",calls:[],CallFunc:CaptureDirectMenu,requestGeneration:7,stateGeneration:7,menuOpen:false}
+    m.vodRetainedPauseObserver=true : m.retainedCalls=0 : m.top={visible:true}
+end sub
+sub ExerciseDirectLiveKeys()
+    ArrangeDirectKeys("home")
+    HandleRemoteKey("OK")
+    check_value("Home direct Live opens its own menu without VOD dispatch",true,m.player.calls.Count()=1 and m.player.calls[0]="OpenPlayerMenu:live-direct")
+    HandleRemoteKey("right")
+    HandleRemoteKey("left")
+    HandleRemoteKey("up")
+    HandleRemoteKey("down")
+    HandleRemoteKey("rewind")
+    HandleRemoteKey("fastforward")
+    check_value("Directional and seek keys preserve selected direct channel",true,m.player.calls.Count()=1 and m.player.transport=invalid and m.tunes=0 and m.gridIdx=1)
+    HandleRemoteKey("back")
+    check_value("Back returns original Home focus without retained VOD pause",true,not m.player.visible and m.retainedCalls=0 and m.gridIdx=1 and m.region="grid")
+    ArrangeDirectKeys("history")
+    HandleRemoteKey("options")
+    check_value("History direct Live opens the same supported menu",true,m.player.calls.Count()=1 and m.player.calls[0]="OpenPlayerMenu:live-direct")
+    ArrangeDirectKeys("home")
+    m.livePreviewOwner.generation=6
+    HandleRemoteKey("OK")
+    check_value("Retired direct ownership does not open VOD or Live menu",0,m.player.calls.Count())
+    ArrangeDirectKeys("home")
+    m.livePreviewOwner.item={channelCode:"wrong"}
+    HandleRemoteKey("OK")
+    check_value("Contradictory channel owner cannot open menu",0,m.player.calls.Count())
 end sub

@@ -9,10 +9,25 @@ function RegistryRead(key as String) as String
 end function
 function RegistryWrite(key as String, value as String) as Boolean
     m.data[key] = value
+    if m.writeRejects <> invalid and m.writeRejects > 0
+        m.writeRejects--
+        return false
+    end if
+    if m.corruptWrite = true
+        m.corruptWrite = false
+        m.data[key] = "[]"
+    end if
     return true
 end function
-sub RegistryFlush()
-end sub
+function RegistryFlush() as Boolean
+    if m.flushes = invalid then m.flushes = 0
+    m.flushes++
+    return m.rejectFlush <> true
+end function
+function RegistryDelete(key as String) as Boolean
+    m.data.Delete(key)
+    return true
+end function
 function FixtureRegistry() as Object
     return m.registry
 end function
@@ -28,7 +43,7 @@ sub Main()
     m.historyScope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.categories = []
     m.catIdx = -1
-    m.registry = {data:{}, Exists:RegistryExists, Read:RegistryRead, Write:RegistryWrite, Flush:RegistryFlush}
+    m.registry = {data:{}, Exists:RegistryExists, Read:RegistryRead, Write:RegistryWrite, Flush:RegistryFlush, Delete:RegistryDelete}
     HistoryAdd({channelCode:"same-id",name:"Live title"}, "live")
     HistoryAdd({contentId:"same-id",name:"Movie title"}, "vod")
     check_value("A movie cannot evict a channel with the same identifier", "vod:Movie title,live:Live title", DescribeHistory())
@@ -78,6 +93,59 @@ sub Main()
         HistoryAdd({contentId:"shared",name:"Unknown parent one",_historySeriesMode:true}, "vod")
         HistoryAdd({contentId:"shared",name:"Unknown parent two",_historySeriesMode:true}, "vod")
         check_value("Unresolved episode parents cannot collapse known or unknown rows", "vod:Unknown parent two,vod:Unknown parent one,vod:Season A revisited,vod:Movie using the same code,vod:Season B chapter", DescribeHistory())
+    end if
+    if IncludeConfirmedLiveHistory()
+        m.registry.data = {}
+        HistoryAdd({channelCode:"a",name:"A",_historyColumnId:7},"live",true)
+        HistoryAdd({channelCode:"b",name:"B",_historyColumnId:8},"live")
+        rows=HistoryItems()
+        check_value("Only actual playback marks a confirmed history descriptor",true,rows[0]._historyLiveConfirmed=invalid and rows[1]._historyLiveConfirmed=true)
+        before=m.registry.data.historyScopedV1
+        HistoryAdd({channelCode:"a",name:"Wrong attempt",_historyColumnId:7},"live")
+        check_value("Failed repeat attempt preserves previously confirmed order",before,m.registry.data.historyScopedV1)
+        HistoryAdd({channelCode:"b",name:"B confirmed",_historyColumnId:8},"live",true)
+        rows=HistoryItems()
+        check_value("Confirmed successor updates history once",true,rows.Count()=2 and rows[0].name="B confirmed" and rows[0]._historyLiveConfirmed=true)
+        HistoryAdd({channelCode:"locked",name:"Protected",_historyColumnId:9,isLock:true},"live",true)
+        check_value("Protected rows cannot become confirmed",2,HistoryItems().Count())
+        before=m.registry.data.historyScopedV1
+        m.registry.rejectFlush=true
+        HistoryAdd({channelCode:"c",name:"C",_historyColumnId:7},"live",true)
+        check_value("Failed flush restores prior bytes and marks storage uncertain",true,before=m.registry.data.historyScopedV1 and m.homeRecentLiveStorageUncertain=true)
+        m.registry.rejectFlush=false
+        HistoryAdd({channelCode:"c",name:"C",_historyColumnId:7},"live",true)
+        check_value("Confirmed retry clears uncertainty",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="c")
+    end if
+    if IncludeConfirmedHistoryStorageCase()
+        m.registry.data = {}
+        m.registry.writeRejects=0
+        HistoryAdd({channelCode:"first",name:"First",_historyColumnId:7},"live",true)
+        prior=m.registry.data.historyScopedV1
+        m.registry.writeRejects=1
+        m.registry.flushes=0
+        HistoryAdd({channelCode:"second",name:"Second",_historyColumnId:7},"live",true)
+        check_value("False Write restores old confirmed bytes",true,m.registry.data.historyScopedV1=prior and m.homeRecentLiveStorageUncertain=true)
+        check_value("Restoration alone attempts one flush",1,m.registry.flushes)
+        m.registry.data={}
+        m.registry.writeRejects=1
+        m.registry.flushes=0
+        HistoryAdd({channelCode:"third",name:"Third",_historyColumnId:7},"live",true)
+        check_value("False initial Write restores absence",true,not m.registry.Exists("historyScopedV1") and m.homeRecentLiveStorageUncertain=true)
+        check_value("Restored absence flushes once",1,m.registry.flushes)
+        m.registry.data.historyScopedV1=prior
+        m.registry.writeRejects=2
+        m.registry.flushes=0
+        HistoryAdd({channelCode:"fourth",name:"Fourth",_historyColumnId:7},"live",true)
+        check_value("Unconfirmed restoration never flushes or clears uncertainty",true,m.registry.flushes=0 and m.homeRecentLiveStorageUncertain=true)
+        m.registry.writeRejects=0
+        m.registry.data.historyScopedV1=prior
+        m.registry.corruptWrite=true
+        m.registry.flushes=0
+        HistoryAdd({channelCode:"fifth",name:"Fifth",_historyColumnId:7},"live",true)
+        check_value("Inconsistent write readback restores old bytes",true,m.registry.data.historyScopedV1=prior and m.homeRecentLiveStorageUncertain=true)
+        check_value("Only restoration is flushed",1,m.registry.flushes)
+        HistoryAdd({channelCode:"sixth",name:"Sixth",_historyColumnId:7},"live",true)
+        check_value("Verified retry clears uncertainty and records exact owner",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="sixth")
     end if
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
     if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()

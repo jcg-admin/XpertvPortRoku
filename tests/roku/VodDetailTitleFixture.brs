@@ -2,6 +2,7 @@ sub Main()
     m.failures = 0
     if IncludeEpisodeCards()
         CheckHorizontalEpisodeCards()
+        print "FAILURES=";m.failures
         return
     end if
     CheckTitle("Movie preserves the selected catalog name", "movie", {name:"Selected"}, {name:"Alternate"}, "Selected")
@@ -9,7 +10,7 @@ sub Main()
     CheckTitle("Owned series details supply a missing catalog title", "series", {contentId:"show",name:"  "}, {contentId:"show",title:"Series title"}, "Series title")
     CheckTitle("Chapter title alias survives missing name", "episode", {title:"Chapter title"}, {}, "Chapter title")
     CheckTitle("A different detail identity cannot name the selected series", "series", {contentId:"series"}, {contentId:"other",name:"Wrong title"}, "Sin título")
-    CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Sin título")
+    CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Episodio")
     CheckEpisodeRowAndDetail()
     CheckEpisodeIdentityLabels()
     CheckTechnicalEpisodePattern()
@@ -21,6 +22,7 @@ sub Main()
     CheckSynopsisProvenance()
     CheckExpandedSynopsis()
     CheckSynopsisReaderOwnership()
+    print "FAILURES=";m.failures
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data
@@ -122,17 +124,17 @@ sub CheckEpisodeIdentityLabels()
     RenderVodDetail()
     found = false : leaked = false
     for each child in m.vodDetailOverlay.children
-        if child.text = "Episodio 1" then found = true
+        if child.text = "Episodio" then found = true
         if Instr(1, SafeStr(child.text), "opaque-") > 0 then leaked = true
     end for
-    check_value("Series list falls back to visible episode ordinal without technical identifiers", true, found and not leaked)
+    check_value("Series list does not invent episode ordinal or leak technical identifiers", true, found and not leaked)
     m.vodDetailOverlay.children = []
     OpenVodEpisodeDetail(episode)
     leaked = false
     for each child in m.vodDetailOverlay.children
         if Instr(1, SafeStr(child.text), "opaque-") > 0 then leaked = true
     end for
-    check_value("Episode detail uses the same fallback, preserving playback parent and child identities", true, not leaked and FixtureDetailText("title") = "Episodio 1" and m.vodEpisodeParentId = "season" and m.vodDetailItem.contentId = "opaque-chapter-id")
+    check_value("Episode detail uses the same fallback, preserving playback parent and child identities", true, not leaked and FixtureDetailText("title") = "Episodio" and m.vodEpisodeParentId = "season" and m.vodDetailItem.contentId = "opaque-chapter-id")
     check_value("Human title alias outranks a technical identifier", "Capítulo real", VodDetailTitle({contentId:"code", name:"code", title:"Capítulo real"}, invalid))
 end sub
 

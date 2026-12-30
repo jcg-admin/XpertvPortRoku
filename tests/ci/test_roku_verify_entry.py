@@ -15,11 +15,16 @@ LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
 PORTAL_PREFLIGHTS = [
     "run_bundled_portal_resource.mjs green",
     "run_portal_activation_code.mjs green",
+    "run_portal_scene_recovery.mjs boundary-green",
+    "run_portal_scene_recovery.mjs signal-owner",
+    "run_portal_scene_recovery.mjs cooldown-storage-green",
     "run_portal_retry_rearm.mjs access-green",
 ]
 RUNNERS = (
     ("run_scene_overlay_navigation.mjs", "green"),
+    ("run_scene_overlay_navigation.mjs", "reset-green"),
     ("run_scene_overlay_resume.mjs", "green"),
+    ("run_scene_context_diagnostic.mjs", "green"),
     ("run_catalog_overlay_focus.mjs", "green"),
     ("run_startup_timer_owner.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
@@ -35,9 +40,11 @@ RUNNERS = (
     ("run_temporary_cache_action.mjs", "green"),
     ("run_settings_runtime_observation.mjs", "green"),
     ("run_debug_screen_interaction.mjs", "green"),
+    ("run_debug_screen_interaction.mjs", "reset-green"),
     ("run_home_header_geometry.mjs", "green"),
     ("run_catalog_rail_compact.mjs", "green"),
     ("run_catalog_rail_compact.mjs", "shelf-green"),
+    ("run_catalog_rectangular_focus.mjs", "green"),
     ("run_grid_direction.mjs", "after"),
     ("run_grid_direction.mjs", "embedded-preview"),
     ("run_live_catalog_layout.mjs", "green"),
@@ -52,12 +59,20 @@ RUNNERS = (
     ("run_vod_favorites.mjs", "green"),
     ("run_vod_favorites.mjs", "live-descriptor-green"),
     ("run_vod_favorites.mjs", "preservation-green"),
+    ("run_vod_favorites.mjs", "home-green"),
+    ("run_vod_favorites.mjs", "recent-live-green"),
+    ("run_vod_favorites.mjs", "direct-key-green"),
     ("run_parental_pin_persistence.mjs", "green"),
     ("run_parental_pin_lock.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_live_channel_schema.mjs", "green"),
     ("run_live_last_channel_owner.mjs", "green"),
+    ("run_live_last_channel_owner.mjs", "history-green"),
+    ("run_live_last_channel_owner.mjs", "direct-green"),
+    ("run_live_recovery_transition.mjs", "direct-green"),
+    ("run_live_warm_origin_retry.mjs", "watchdog"),
     ("run_last_live_scope.mjs", "green"),
+    ("run_last_live_scope.mjs", "storage-green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_spinner_viewport.mjs", "green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
@@ -91,6 +106,8 @@ RUNNERS = (
     ("run_vod_near_end_notice.mjs", "rebuffer-green"),
     ("run_vod_next_episode_preference.mjs", "green"),
     ("run_vod_watch_scope.mjs", "green"),
+    ("run_portal_session_storage.mjs", "green"),
+    ("run_portal_session_storage.mjs", "reset-green"),
     ("run_provider_local_context.mjs", "green"),
     ("run_watch_retention.mjs", "green"),
     ("run_portal_stored_session.mjs", "shape"),
@@ -128,8 +145,11 @@ RUNNERS = (
     ("run_history_list_identity.mjs", "descriptor"),
     ("run_history_list_identity.mjs", "legacy-restrictions"),
     ("run_history_list_identity.mjs", "restriction-contract"),
+    ("run_history_list_identity.mjs", "confirmed-live"),
+    ("run_history_list_identity.mjs", "confirmed-storage-green"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
+    ("run_live_artwork_ownership.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_context_retirement.mjs", "green"),
@@ -141,6 +161,7 @@ RUNNERS = (
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_vod_partial_page.mjs", "identity-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
+    ("run_subtitle_lifecycle.mjs", "bounded-cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),
     ("run_subtitle_lifecycle.mjs", "pending-clock-green"),
     ("run_subtitle_lifecycle.mjs", "seek-clock-green"),
@@ -149,6 +170,8 @@ RUNNERS = (
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
     ("run_subtitle_status.mjs", "encoding-green"),
+    ("run_subtitle_status.mjs", "body-budget-green"),
+    ("run_subtitle_status.mjs", "deadline-green"),
     ("run_audio_menu_format.mjs", "green"),
     ("run_native_audio_request.mjs", "route-green"),
     ("run_native_audio_request.mjs", "menu-green"),
@@ -184,6 +207,7 @@ RUNNERS = (
     ("run_initial_native_priority.mjs", "quality-green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
+    ("run_player_menu_rows.mjs", "direct-live-green"),
     ("run_player_menu_rows.mjs", "effective-summary-green"),
     ("run_player_menu_rows.mjs", "episode-navigation"),
     ("run_player_options.mjs", "panel-green"),
@@ -252,6 +276,11 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_bundled_portal_resource.mjs|build/roku-only/node/run_portal_activation_code.mjs|build/roku-only/node/run_portal_retry_rearm.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -e "$3" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_portal_scene_recovery.mjs)
+    [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -f "$3/fixture-staged" ] || exit 2
+    case "$4" in boundary-green|signal-owner|cooldown-storage-green) ;; *) exit 2 ;; esac
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_portal_setup_ownership.mjs|build/roku-only/node/run_portal_stale_recovery.mjs)

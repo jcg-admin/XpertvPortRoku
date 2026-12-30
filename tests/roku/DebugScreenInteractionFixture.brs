@@ -60,5 +60,16 @@ sub Main()
     check_value("Reopen resets focus and updates data", true,m.idx = 0 and m.frames[0].visible and m.fills = 2)
     onKeyEvent("OK",true)
     check_value("Provider renewal retains its real existing action", "renew",m.top.action)
+    if CheckResetFailureNotice()
+        m.top.action=""
+        onKeyEvent("down",true)
+        onKeyEvent("OK",true)
+        ShowTechnicalResetFailure()
+        check_value("Rejected reset displays fixed local notice without losing focus",true,m.note.text="No se confirmó el restablecimiento de la sesión técnica. No se inició otra activación." and m.idx=1 and m.frames[1].visible and m.top.action="" and not m.confirmWipe and not m.wipeConfirmArmed)
+        m.top.visible=false
+        m.note.text="hidden"
+        ShowTechnicalResetFailure()
+        check_value("Hidden Debug ignores delayed reset failure notice","hidden",m.note.text)
+    end if
     print "FAILURES=";m.failures
 end sub

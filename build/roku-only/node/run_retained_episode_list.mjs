@@ -6,7 +6,7 @@ import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["red","green"].includes(phase));
+assert.ok(["red","green","episode-number-red"].includes(phase));
 const read=name=>readFileSync(join(source,"components",name),"utf8");
 function routine(body,name) {
     const result=body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -33,7 +33,7 @@ try {
         routine(player,"HandleMenuKey"),menuFixture.slice(0,menuFixture.indexOf("sub Main()")),
         fixture("OwnedSeasonListMenuFixture.brs")]);
     assert.deepEqual(menu,phase==="red"?["FAIL","PASS","PASS","PASS","FAIL","PASS"]:Array(8).fill("PASS"));
-    if(phase==="green") {
+    if(phase!=="red") {
         assert.ok(existsSync(listPath));
         assert.match(read("HomeScreen/HomeScreen.xml"),/HomeRetainedEpisodeList\.brs/);
         const existing=fixture("VodRetainedDetailFixture.brs");
@@ -42,10 +42,12 @@ try {
             ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","IsHomeShelf",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
-                "IsLocked"].map(name=>routine(home,name)
+                "IsLocked","EpisodeNumberText"].map(name=>routine(home,name)
                 .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()")),
+            readFileSync(join(source,"source/VodMetadataPresentation.brs"),"utf8"),
             readFileSync(listPath,"utf8").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"NewListDialog()"),
             existing.slice(0,existing.indexOf("sub Main()")).replace('series = "" as Dynamic) as Dynamic','series = "" as Dynamic, episodeList = invalid as Dynamic) as Dynamic'),fixture("OwnedSeasonListHomeFixture.brs")]);
-        assert.deepEqual(lifecycle,Array(16).fill("PASS"));
+        if(phase==="episode-number-red") { assert.equal(lifecycle.length,20); assert.equal(lifecycle.filter(row=>row==="FAIL").length,3); }
+        else assert.deepEqual(lifecycle,Array(20).fill("PASS"));
     }
 } finally {rmSync(root,{recursive:true,force:true});}

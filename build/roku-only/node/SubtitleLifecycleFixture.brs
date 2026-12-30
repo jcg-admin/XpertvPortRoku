@@ -27,6 +27,7 @@ function ObserveFixtureCues(field as String, callback as String) as Boolean
 end function
 sub Main()
     m.failures = 0
+    m.fixtureSubtitleNow = 1000
     m.subLabel = {text: ""}
     m.subShadow = {text: ""}
     m.subGroup = {visible: false}
@@ -104,6 +105,7 @@ sub Main()
     end if
     if CheckPendingCaptionClock() then CheckSubtitleDuringSourceRecovery()
     if CheckSeekCaptionClock() then CheckSubtitleDuringPendingSeek()
+    if CheckBoundedSubtitleCache() then CheckSubtitleCacheBounds()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -244,7 +246,10 @@ sub CheckCacheMenuRefresh()
     m.subLangIdx = 0
     m.video.position = 0.75
     m.nextSubtitleTask = invalid
-    m.subCache["owned.srt"] = [{s:0.5,e:1.0,t:"Cached cue"}]
+    ' Poblar mediante el callback dueño, no saltarse la política de caché.
+    m.menuOpen = false
+    DeliverSubtitleCacheFixture("owned.srt",[{s:0.5,e:1.0,t:"Cached cue"}])
+    m.menuOpen = true
     LoadSub("owned.srt")
     check_value("Cached SRT refreshes an open menu at fractional playhead", true, m.menuRefreshes = 1 and m.subLabel.text = "Cached cue" and m.srtTask = invalid)
     m.menuOpen = false
@@ -338,4 +343,76 @@ sub CheckSubtitleDuringPendingSeek()
     m.video.position = 2.5
     RenderSubAt(SubtitlePosition())
     check_value("Owned replacement renderer displays only its current cue", true, m.subGroup.visible and m.subLabel.text = "New position")
+end sub
+
+
+sub DeliverSubtitleCacheFixture(url as String, cues as Object)
+    m.subLangIdx = 0
+    owned = {url:url,resultCode:"ready",IsSameNode:SameTask,UnobserveField:StopObserving}
+    m.srtTask = owned
+    OnSrtParsed({GetRoSGNode:ReadNode,GetData:ReadCues,node:owned,cues:cues})
+end sub
+
+sub PrepareSubtitleCacheTask()
+    m.nextSubtitleTask = {ObserveField:ObserveFixtureCues,IsSameNode:SameTask,UnobserveField:StopObserving,observeAccepted:true}
+end sub
+
+sub CheckSubtitleCacheBounds()
+    ResetSubContent()
+    m.menuOpen = false : m.osdMode = "" : m.video.position = 0.75
+    m.fixtureSubtitleNow = 1000
+    for index = 0 to 4
+        title = "Track " + index.ToStr()
+        DeliverSubtitleCacheFixture("cache-" + index.ToStr(),[{s:0.5,e:1.0,t:title}])
+    end for
+    check_value("Fifth subtitle evicts oldest complete cached track", true, m.subCache.Count() = 4 and not m.subCache.DoesExist("cache-0"))
+    check_value("Cache eviction does not truncate or hide current cues", true, m.subCues.Count() = 1 and m.subLabel.text = "Track 4" and m.subGroup.visible)
+    PrepareSubtitleCacheTask()
+    LoadSub("cache-0")
+    check_value("Evicted subtitle requires a fresh request", true, m.srtTask <> invalid and m.srtTask.url = "cache-0")
+
+    ResetSubContent()
+    m.fixtureSubtitleNow = 1000
+    DeliverSubtitleCacheFixture("ttl",[{s:0.5,e:1.0,t:"TTL"}])
+    m.fixtureSubtitleNow = 1119
+    PrepareSubtitleCacheTask()
+    LoadSub("ttl")
+    check_value("Fresh exact entry is reusable before its deadline", true, m.srtTask = invalid and m.subLabel.text = "TTL")
+    m.fixtureSubtitleNow = 1120
+    LoadSub("ttl")
+    check_value("Reuse does not extend subtitle entry expiry", true, m.srtTask <> invalid and not m.subCache.DoesExist("ttl"))
+
+    ResetSubContent()
+    m.fixtureSubtitleNow = 1000
+    DeliverSubtitleCacheFixture("clock",[{s:0.5,e:1.0,t:"Clock"}])
+    m.fixtureSubtitleNow = 999
+    PrepareSubtitleCacheTask()
+    LoadSub("clock")
+    check_value("A reversed wall clock cannot extend cached lifetime", true, m.srtTask <> invalid and not m.subCache.DoesExist("clock"))
+
+    ResetSubContent()
+    m.fixtureSubtitleNow = invalid
+    DeliverSubtitleCacheFixture("undated",[{s:0.5,e:1.0,t:"Undated"}])
+    check_value("Unknown clock skips caching without losing active cues", true, m.subCache.Count() = 0 and m.subLabel.text = "Undated")
+
+    ResetSubContent()
+    m.fixtureSubtitleNow = 1000
+    longText = String(140000,"x")
+    DeliverSubtitleCacheFixture("large-a",[{s:0.5,e:1.0,t:longText}])
+    DeliverSubtitleCacheFixture("large-b",[{s:0.5,e:1.0,t:longText}])
+    check_value("Aggregate logical text budget evicts older track", true, m.subCache.Count() = 1 and not m.subCache.DoesExist("large-a") and Len(m.subCues[0].t) = 140000)
+    tooLarge = String(262145,"z")
+    DeliverSubtitleCacheFixture("oversize",[{s:0.5,e:1.0,t:tooLarge}])
+    check_value("Oversized track is not cached and is not silently truncated", true, not m.subCache.DoesExist("oversize") and Len(m.subCues[0].t) = 262145)
+
+    ResetSubContent()
+    m.fixtureSubtitleNow = 1000
+    many = []
+    for index = 0 to 8192
+        many.Push({s:0.5,e:1.0,t:"Cue"})
+    end for
+    DeliverSubtitleCacheFixture("many",many)
+    check_value("Over-budget cues remain complete for the selected overlay", true, not m.subCache.DoesExist("many") and m.subCues.Count() = 8193 and m.subGroup.visible)
+    ResetSubContent()
+    check_value("Title retirement clears cache and active projection", true, m.subCache.Count() = 0 and m.subCues.Count() = 0 and not m.subGroup.visible)
 end sub

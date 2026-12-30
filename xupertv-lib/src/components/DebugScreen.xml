@@ -2,6 +2,7 @@
 <component name="DebugScreen" extends="Group">
   <interface>
     <field id="action" type="string" alwaysNotify="true" />
+    <function name="ShowTechnicalResetFailure" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />

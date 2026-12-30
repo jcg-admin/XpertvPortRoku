@@ -28,43 +28,83 @@ function RewriteUrlHost(url as String, newHost as String) as String
     return Left(u, schemeLen) + newHost + Mid(rest, sp)
 end function
 
+function IsSafeArtworkHost(host as String) as Boolean
+    if host = "" or Len(host) > 253 then return false
+    for each forbidden in ["@","?","#","/"," ",Chr(9),Chr(10),Chr(13)]
+        if Instr(1,host,forbidden) > 0 then return false
+    end for
+    return true
+end function
+
+sub RememberWorkingArtworkHost(host as String)
+    if not IsSafeArtworkHost(host) then return
+    if m.workingImageHosts = invalid or m.workingImageHostSet = invalid then return
+    if m.workingImageHostSet[host] <> invalid then return
+    m.workingImageHostSet[host] = true
+    m.workingImageHosts.Push(host)
+    while m.workingImageHosts.Count() > 8
+        expired = m.workingImageHosts.Shift()
+        m.workingImageHostSet.Delete(expired)
+    end while
+end sub
+
+sub RememberDeadArtworkHost(host as String)
+    if not IsSafeArtworkHost(host) or m.deadImageHosts = invalid then return
+    if m.deadImageHosts[host] <> invalid then return
+    if m.deadImageHostOrder = invalid then m.deadImageHostOrder = []
+    m.deadImageHosts[host] = true
+    m.deadImageHostOrder.Push(host)
+    while m.deadImageHostOrder.Count() > 8
+        expired = m.deadImageHostOrder.Shift()
+        m.deadImageHosts.Delete(expired)
+    end while
+end sub
+
 function ExpandPosterFallbacks(rawUrls as Object) as Object
+    ' Presupuesto aplicativo: hasta 32 fuentes declaradas y 16 alternas.
+    ' Las rutas firmadas u opacas se conservan en su host original.
     out = []
     seen = {}
     seen.SetModeCaseSensitive()
+    originals = []
+    originalSet = {}
+    originalSet.SetModeCaseSensitive()
     if rawUrls = invalid then return out
+    scanned = 0
     for each raw in rawUrls
+        scanned++
         u = SafeStr(raw).Trim()
-        if u <> ""
-            h = UrlHost(u)
-            isDead = (h <> "" and m.deadImageHosts <> invalid and m.deadImageHosts[h] <> invalid)
-            hasPublicPath = (Instr(1, LCase(u), "/public/") > 0)
-            if isDead and hasPublicPath and m.workingImageHosts <> invalid
-                for each wh in m.workingImageHosts
-                    if wh <> h
-                        alt = RewriteUrlHost(u, wh)
-                        if alt <> "" and seen[alt] = invalid
-                            seen[alt] = true
-                            out.Push(alt)
-                        end if
+        if u <> "" and originalSet[u] = invalid
+            originalSet[u] = true
+            originals.Push(u)
+        end if
+        if scanned >= 64 or originals.Count() >= 32 then exit for
+    end for
+    alternateCount = 0
+    for each u in originals
+        h = UrlHost(u)
+        isDead = (h <> "" and m.deadImageHosts <> invalid and m.deadImageHosts[h] <> invalid)
+        publicPath = IsSafeArtworkHost(h) and Instr(1,LCase(u),"/public/") > 0 and Instr(1,u,"?") = 0 and Instr(1,u,"#") = 0 and Instr(1,u,"@") = 0
+        if not isDead and seen[u] = invalid
+            seen[u] = true
+            out.Push(u)
+        end if
+        if publicPath and m.workingImageHosts <> invalid
+            for each wh in m.workingImageHosts
+                if alternateCount >= 16 then exit for
+                if wh <> h and IsSafeArtworkHost(wh)
+                    alt = RewriteUrlHost(u,wh)
+                    if alt <> "" and seen[alt] = invalid and originalSet[alt] = invalid
+                        seen[alt] = true
+                        out.Push(alt)
+                        alternateCount++
                     end if
-                end for
-            end if
-            if seen[u] = invalid
-                seen[u] = true
-                out.Push(u)
-            end if
-            if not isDead and hasPublicPath and m.workingImageHosts <> invalid
-                for each wh in m.workingImageHosts
-                    if wh <> h
-                        alt = RewriteUrlHost(u, wh)
-                        if alt <> "" and seen[alt] = invalid
-                            seen[alt] = true
-                            out.Push(alt)
-                        end if
-                    end if
-                end for
-            end if
+                end if
+            end for
+        end if
+        if seen[u] = invalid
+            seen[u] = true
+            out.Push(u)
         end if
     end for
     return out
@@ -141,11 +181,20 @@ sub RetireVodDetailPoster()
     m.vodDetailPosterLabel = invalid
 end sub
 
-sub SetupGridPoster(p as Object, item as Object, w as Integer, h as Integer, displayMode as String)
+sub SetupGridPoster(p as Object, item as Object, w as Integer, h as Integer, displayMode as String, container = invalid as Dynamic, retireOnHide = false as Boolean)
     if p = invalid then return
+    if container = invalid then container = m.content
+    if m.gridArtworkOwners <> invalid
+        if m.gridArtworkContent = invalid or container = invalid
+            RetireGridPosterArtwork()
+        else if not m.gridArtworkContent.IsSameNode(container)
+            RetireGridPosterArtwork()
+        end if
+    end if
     if m.gridArtworkOwners = invalid
         m.gridArtworkOwners = []
-        m.gridArtworkContent = m.content
+        m.gridArtworkContent = container
+        m.gridArtworkRetireOnHide = retireOnHide
         m.gridArtworkHome = m.top
         m.gridArtworkContentObserved = false
         m.gridArtworkHomeObserved = false
@@ -154,14 +203,17 @@ sub SetupGridPoster(p as Object, item as Object, w as Integer, h as Integer, dis
     end if
     p.AddField("ownedGridArtwork", "boolean", false)
     p.ownedGridArtwork = true
-    spinner = p.CreateChild("BusySpinner")
+    compact = w < 100 or h < 80
+    spinner = invalid
+    if not compact then spinner = p.CreateChild("BusySpinner")
     if spinner <> invalid
         spinner.uri = "theme:ActionHudSpinner"
         spinner.translation = [Int((w - 48) / 2), Int((h - 48) / 2)]
         spinner.poster.width = 48
         spinner.poster.height = 48
     end if
-    label = p.CreateChild("Label")
+    label = invalid
+    if not compact then label = p.CreateChild("Label")
     if label <> invalid
         label.width = w
         label.height = 44
@@ -172,10 +224,11 @@ sub SetupGridPoster(p as Object, item as Object, w as Integer, h as Integer, dis
         label.font = "font:SmallSystemFont"
         label.color = "0xA4DEFFFF"
     end if
-    owner = {poster:p, spinner:spinner, label:label, observed:false, state:"missing"}
+    owner = {poster:p, spinner:spinner, label:label, compact:compact, observed:false, state:"missing"}
     m.gridArtworkOwners.Push(owner)
     SetGridArtworkState(owner, "missing")
     SetupPoster(p, item, w, h, displayMode)
+    if owner.state = "missing" then SetGridArtworkState(owner, "missing")
 end sub
 
 function FindGridArtworkOwner(p as Object) as Dynamic
@@ -188,6 +241,9 @@ end function
 
 sub SetGridArtworkState(owner as Object, state as String)
     owner.state = state
+    if owner.compact = true and (state = "missing" or state = "error")
+        owner.poster.uri = "pkg:/images/ui/poster_placeholder.png"
+    end if
     animate = false
     if state = "loading" and m.gridArtworkTimer <> invalid and m.gridArtworkContentObserved = true and m.gridArtworkHomeObserved = true
         animate = m.gridArtworkContent.visible = true and m.gridArtworkHome.visible = true
@@ -232,6 +288,12 @@ sub OnGridArtworkVisibility(event as Object)
     if m.gridArtworkContent <> invalid then matches = source.IsSameNode(m.gridArtworkContent)
     if not matches and m.gridArtworkHome <> invalid then matches = source.IsSameNode(m.gridArtworkHome)
     if not matches then return
+    if m.gridArtworkRetireOnHide = true and m.gridArtworkContent <> invalid
+        if m.gridArtworkContent.visible <> true
+            RetireGridPosterArtwork()
+            return
+        end if
+    end if
     for each owner in m.gridArtworkOwners
         if owner.state = "loading" then SetGridArtworkState(owner, "loading")
     end for
@@ -242,6 +304,9 @@ sub OnGridPosterLoadStatus(event as Object)
     if p = invalid then return
     owner = FindGridArtworkOwner(p)
     if owner = invalid or owner.state <> "loading" then return
+    if m.gridArtworkRetireOnHide = true and m.gridArtworkContent <> invalid
+        if m.gridArtworkContent.visible <> true then return
+    end if
     state = SafeStr(event.GetData())
     if p.uri = "" or p.loadStatus <> state then return
     if state = "ready"
@@ -285,6 +350,7 @@ sub RetireGridPosterArtwork()
     timer = m.gridArtworkTimer
     m.gridArtworkTimer = invalid
     m.gridArtworkDeadlineAttempted = false
+    m.gridArtworkRetireOnHide = false
     if timer <> invalid
         timer.UnobserveField("fire")
         timer.control = "stop"
@@ -298,6 +364,7 @@ sub RetireGridPosterArtwork()
     if owners = invalid then return
     for each owner in owners
         if owner.observed then owner.poster.UnobserveField("loadStatus")
+        if owner.state = "loading" then owner.poster.uri = ""
         SetGridArtworkState(owner, "retired")
     end for
 end sub
@@ -369,6 +436,7 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
         p.uri = urls[0]
         return
     end if
+    if p.ownedVodDetail <> true then return
     observed = p.ObserveField("loadStatus", "OnPosterLoadStatus")
     if p.ownedVodDetail = true
         if observed <> true
@@ -387,6 +455,11 @@ end sub
 sub OnPosterLoadStatus(event as Object)
     p = event.GetRoSGNode()
     if p = invalid then return
+    if p.ownedEpisodeArtwork <> true and p.ownedVodDetail <> true and p.ownedGridArtwork <> true then return
+    if p.ownedGridArtwork = true
+        owner = FindGridArtworkOwner(p)
+        if owner = invalid or owner.state <> "loading" then return
+    end if
     if p.ownedEpisodeArtwork = true
         if not IsCurrentEpisodeArtwork(p) then return
     end if
@@ -406,12 +479,9 @@ sub OnPosterLoadStatus(event as Object)
     end if
     if st = "ready"
         curHost = UrlHost(p.uri)
-        if curHost <> "" and m.workingImageHostSet <> invalid and m.workingImageHostSet[curHost] = invalid
-            m.workingImageHostSet[curHost] = true
-            m.workingImageHosts.Push(curHost)
-        end if
+        RememberWorkingArtworkHost(curHost)
         if p.ownedVodDetail <> true and p.origHost <> "" and curHost <> "" and curHost <> p.origHost
-            m.deadImageHosts[p.origHost] = true
+            RememberDeadArtworkHost(p.origHost)
         end if
         return
     end if
@@ -455,7 +525,10 @@ function ImageUrlsForItem(it as Object) as Object
     if Type(posters) = "roArray" and posters.Count() > 0
         icons = []
         others = []
-        for each p in posters
+        scanLast = posters.Count() - 1
+        if scanLast > 63 then scanLast = 63
+        for index = 0 to scanLast
+            p = posters[index]
             if Type(p) = "roAssociativeArray" and p.fileUrl <> invalid
                 u = SafeStr(p.fileUrl).Trim()
                 if u <> "" and seen[u] = invalid
@@ -468,8 +541,14 @@ function ImageUrlsForItem(it as Object) as Object
                 end if
             end if
         end for
-        for each u in icons : urls.Push(u) : end for
-        for each u in others : urls.Push(u) : end for
+        for each u in icons
+            if urls.Count() >= 32 then exit for
+            urls.Push(u)
+        end for
+        for each u in others
+            if urls.Count() >= 32 then exit for
+            urls.Push(u)
+        end for
     end if
     return urls
 end function

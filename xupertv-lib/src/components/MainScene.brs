@@ -31,6 +31,13 @@ function WireMainUiObservers() as Boolean
     if sessionReady then m.top.UnobserveField("sessionStale")
     return false
 end function
+sub RetireOwnedPlaybackContext()
+    if m.homeScreen <> invalid then m.homeScreen.CallFunc("RetirePlaybackContext")
+    ' Ajustes conserva su foco, pero la presentación del dueño retirado
+    ' no puede permanecer visible después de cambiar contexto.
+    if m.settingsScreen = invalid then return
+    if m.settingsScreen.visible = true then m.settingsScreen.CallFunc("SetRuntimeDiagnostic", invalid)
+end sub
 sub ActivateMainUi()
     if m.mainUiActivated = true or m.uiObserversReady <> true then return
     if m.top.deferLibraryActivation = true
@@ -43,7 +50,7 @@ sub ActivateMainUi()
     m.authDone     = v4a26()
     m.startupScopeRecoveryPending = m.authDone
     if m.authDone then RetryCachedWatchMigration()
-    m.homeScreen.CallFunc("RetirePlaybackContext")
+    RetireOwnedPlaybackContext()
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
@@ -181,7 +188,8 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("ClearFavoritesMemory")
     else if action = "runtimeDiagnosticRefresh"
         player = m.homeScreen.FindNode("player")
-        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player)
+        recentVod = m.homeScreen.CallFunc("GetRecentVodDiagnostic")
+        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod)
         m.settingsScreen.CallFunc("SetRuntimeDiagnostic", observation)
     else if action = "temporaryCacheClear"
         scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")
@@ -225,7 +233,7 @@ sub ShowSetup()
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
-    m.homeScreen.CallFunc("RetirePlaybackContext")
+    RetireOwnedPlaybackContext()
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
@@ -267,8 +275,11 @@ sub OnDebugAction(event as Object)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
-        m.homeScreen.CallFunc("RetirePlaybackContext")
-        v4a24()
+        RetireOwnedPlaybackContext()
+        if not v4a24()
+            m.debugScreen.CallFunc("ShowTechnicalResetFailure")
+            return
+        end if
         CloseDebug()
         ShowSetup()
     else if action = "close"
@@ -298,7 +309,10 @@ sub RegisterAccount()
         RenewFailed("portal_config_unavailable")
         return
     end if
-    v4a27()
+    if v4a27() = invalid
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
     m.fp = v4a34()
     t = Api_OpTask("snToken", m.fp)
     if t = invalid
@@ -379,12 +393,17 @@ sub OnRenewActive(event as Object)
     end if
     nextWatchScope = BuildVerifiedWatchScope(data, portalCode)
     if m.enteredHome and (nextWatchScope = invalid or nextWatchScope <> CurrentWatchScope())
-        m.homeScreen.CallFunc("RetirePlaybackContext")
+        RetireOwnedPlaybackContext()
     end if
     id = v4a27()
-    pendingWatchMigration = invalid
-    if nextWatchScope <> invalid then pendingWatchMigration = MigrateLegacyWatchContext(portalCode, nextWatchScope)
-    v4a23({
+    if id = invalid
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
+    ' Guardar primero la nueva sesión y el marcador exacto; sólo entonces
+    ' se puede mover el contexto local previamente verificado.
+    pendingWatchMigration = PendingLegacyWatchMigrationScope(portalCode, nextWatchScope)
+    stored = v4a23({
         sn:         m.newSn,
         snToken:    m.newSnToken,
         drmId:      id.drmId,
@@ -397,6 +416,17 @@ sub OnRenewActive(event as Object)
         watchMigrationBinding: WatchMigrationBinding(pendingWatchMigration, nextWatchScope),
         kv:         v4a21_activeKv()
     })
+    if not stored
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
+    if pendingWatchMigration <> invalid
+        RetryCachedWatchMigration()
+        if not v4a26()
+            RenewFailed("portal_session_storage_unavailable")
+            return
+        end if
+    end if
     m.portalRenewalRequired = false
     m.renewing = false
     m.retryDelay = 0

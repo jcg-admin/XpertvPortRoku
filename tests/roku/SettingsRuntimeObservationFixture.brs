@@ -5,6 +5,10 @@ end function
 function FindPlayer(id as String) as Object
     return m.player
 end function
+function ReadRecentDiagnostic(name as String) as Dynamic
+    m.reads += 1
+    return m.recent
+end function
 function FindRuntimeLabel(id as String) as Object
     return m.label
 end function
@@ -54,7 +58,7 @@ sub Main()
     check_value("Hidden projection is ignored",true,Instr(1,m.top.label.text,"renovación en curso")>0)
     m.top={deferLibraryActivation:false}
     m.renewing=false : m.portalRenewalRequired=true : m.portalRenewalBlocked=false : m.authDone=true
-    m.homeScreen={FindNode:FindPlayer,player:player}
+    m.homeScreen={FindNode:FindPlayer,player:player,CallFunc:ReadRecentDiagnostic,reads:0,recent:"VOD-002:source_timeout"}
     m.settingsScreen={id:1,visible:true,IsSameNode:SameRuntimeNode,CallFunc:RecordRuntimeCall,calls:0}
     OnSettingsAction({sender:{id:2},GetRoSGNode:RuntimeSender,GetData:RuntimeAction})
     check_value("Foreign Settings sender cannot request observation",0,m.settingsScreen.calls)
@@ -63,5 +67,13 @@ sub Main()
     m.settingsScreen.visible=false
     OnSettingsAction({sender:{id:1},GetRoSGNode:RuntimeSender,GetData:RuntimeAction})
     check_value("Stale hidden owner cannot collect runtime observation",1,m.settingsScreen.calls)
+    check_value("Foreign and hidden Settings cannot collect recent history",1,m.homeScreen.reads)
+    check_value("Current owner obtains recent VOD stage", "VOD-002:source_timeout", m.settingsScreen.observation.recentVod)
+    text = BuildSettingsRuntimeText({portal:"cached_context",video:"unobserved",recentVod:"VOD-002:source_timeout"})
+    check_value("A recent VOD source timeout is not a current outage",true,Instr(1,text,"Último VOD")>0 and Instr(1,text,"fuente")>0)
+    text = BuildSettingsRuntimeText({portal:"cached_context",video:"unobserved",recentVod:"https://fixture.invalid/private-token"})
+    check_value("Forged recent value is not displayed and absence is explicit",true,Instr(1,text,"private-token")=0 and Instr(1,text,"Último VOD")>0 and Instr(1,text,"sin observación")>0)
+    limits = BuildSettingsConnectionPresentation(true,true).limitsText
+    check_value("Limits distinguish network probes from local stage observations",true,Instr(1,limits,"DNS")>0 and Instr(1,limits,"HTTP")>0 and Instr(1,limits,"CDN")>0 and Instr(1,limits,"PortalCore")=0 and Instr(1,limits,"Reproductor.")=0)
     print "FAILURES=";m.failures
 end sub

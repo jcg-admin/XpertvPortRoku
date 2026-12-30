@@ -7,11 +7,11 @@ function BuildSettingsConnectionPresentation(linked as Dynamic, online as Dynami
     if linked = false then localPrefix = "Red local: sin enlace. "
     return {
         networkText: localPrefix + "Internet (estado guardado por Roku): " + status + "."
-        limitsText: "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor."
+        limitsText: "Sin pruebas directas: DNS · HTTP · CDN. Portal y reproductor: estados locales declarados."
     }
 end function
 
-function BuildSettingsRuntimeSnapshot(renewing as Dynamic, required as Dynamic, blocked as Dynamic, contextPresent as Dynamic, player as Dynamic) as Object
+function BuildSettingsRuntimeSnapshot(renewing as Dynamic, required as Dynamic, blocked as Dynamic, contextPresent as Dynamic, player as Dynamic, recentVod = invalid as Dynamic) as Object
     ' Estados observados del propietario, no comprobaciones de conectividad.
     portal = "unobserved"
     if contextPresent = true then portal = "cached_context"
@@ -27,12 +27,21 @@ function BuildSettingsRuntimeSnapshot(renewing as Dynamic, required as Dynamic, 
             end for
         end if
     end if
-    return {portal:portal, video:video}
+    return {portal:portal, video:video, recentVod:SettingsRecentVodCode(recentVod)}
+end function
+
+function SettingsRecentVodCode(value as Dynamic) as String
+    if Type(value) <> "String" and Type(value) <> "roString" then return ""
+    for each allowed in ["VOD-005:format","VOD-002:source_timeout","VOD-002:startup_timeout","VOD-002:buffering_timeout","VOD-002:unspecified"]
+        if value = allowed then return allowed
+    end for
+    return ""
 end function
 
 function BuildSettingsRuntimeText(observation as Dynamic) as String
     portal = "Sin observación"
     video = "Sin observación de sesión visible vigente"
+    recent = "sin observación"
     if Type(observation) = "roAssociativeArray"
         if observation.portal = "cached_context" then portal = "contexto técnico guardado; acceso no verificado"
         if observation.portal = "required" then portal = "renovación pendiente"
@@ -47,6 +56,12 @@ function BuildSettingsRuntimeText(observation as Dynamic) as String
         if state = "error" then video = "error indicado"
         if state = "loading" then video = "carga indicada"
         if state = "nocodec" then video = "incompatibilidad indicada"
+        code = SettingsRecentVodCode(observation.recentVod)
+        if code = "VOD-005:format" then recent = "incompatibilidad indicada"
+        if code = "VOD-002:source_timeout" then recent = "tiempo agotado al resolver fuente"
+        if code = "VOD-002:startup_timeout" then recent = "tiempo agotado al iniciar"
+        if code = "VOD-002:buffering_timeout" then recent = "tiempo agotado durante búfer"
+        if code = "VOD-002:unspecified" then recent = "error sin etapa determinada"
     end if
-    return "Portal: " + portal + Chr(10) + "Reproductor (estado declarado): " + video + Chr(10) + "CDN: Sin observación directa."
+    return "Portal: " + portal + Chr(10) + "Reproductor (estado declarado): " + video + Chr(10) + "CDN: Sin observación directa." + Chr(10) + "Último VOD (observación previa): " + recent + "."
 end function

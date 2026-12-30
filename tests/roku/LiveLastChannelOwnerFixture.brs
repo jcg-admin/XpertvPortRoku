@@ -33,7 +33,15 @@ function LiveRegistryWrite(key as String, raw as String) as Boolean
 end function
 function LiveRegistryFlush() as Boolean
     m.flushes++
-    return not m.refuseFlush
+    if m.refuseFlush
+        m.refuseFlush = false
+        return false
+    end if
+    return true
+end function
+function LiveRegistryDelete(key as String) as Boolean
+    m.raw = ""
+    return true
 end function
 sub ArrangeLiveLast()
     m.player = {id:"active",visible:true,state:"playing",stateGeneration:2,IsSameNode:PlayerSame}
@@ -45,8 +53,9 @@ sub ArrangeLiveLast()
     m.recoveryState = "LOADING"
     m.switchingLive = true
     m.startupPlayback = true
-    m.registry = {raw:"",writes:0,refuse:false,flushes:0,refuseFlush:false,Exists:LiveRegistryExists,Read:LiveRegistryRead,Write:LiveRegistryWrite,Flush:LiveRegistryFlush}
+    m.registry = {raw:"",writes:0,refuse:false,flushes:0,refuseFlush:false,Exists:LiveRegistryExists,Read:LiveRegistryRead,Write:LiveRegistryWrite,Flush:LiveRegistryFlush,Delete:LiveRegistryDelete}
     m.lastSavedSignature = ""
+    m.lastLivePersistenceSuspended = false
     m.pendingLiveSave = {scope:CurrentWatchScope(),provider:"fixture",categoryId:"7",channelId:"successor",channelCode:"successor-code",protected:false}
     m.catIdx = 1
 end sub
@@ -83,14 +92,86 @@ sub Main()
     m.registry.refuseFlush = true
     record = m.pendingLiveSave
     OnPlayerState(Notice(m.player,"playing"))
-    check_value("Failed flush leaves the signature unconfirmed", true, m.lastSavedSignature = "" and m.registry.flushes = 1)
+    check_value("Failed flush leaves the signature unconfirmed", true, m.lastSavedSignature = "" and m.registry.flushes = 2 and m.registry.raw = "")
     m.pendingLiveSave = record
     m.registry.refuseFlush = false
     OnPlayerState(Notice(m.player,"playing"))
-    check_value("A later confirmation retries flush even when bytes match", true, m.registry.flushes = 2 and m.registry.writes = 1 and m.lastSavedSignature <> "")
+    check_value("A later confirmation retries after restoring absent key", true, m.registry.flushes = 3 and m.registry.writes = 2 and m.lastSavedSignature <> "")
     ArrangeLiveLast()
     m.player.state = "error"
     OnPlayerState(Notice(m.player,"error"))
     check_value("Retired embedded failure keeps current pending restore", true, m.pendingLiveSave <> invalid and m.switchingLive)
+    if IncludeConfirmedHistory()
+        ArrangeLiveLast()
+        m.historyCalls = 0
+        m.pendingLiveSave.historyItem = {channelCode:"successor-code",id:"successor",_historyColumnId:7,name:"Canal"}
+        m.player.stateGeneration = 2
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Retired owner cannot confirm a history row",0,m.historyCalls)
+        m.player.stateGeneration = 3
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Current playback confirms exact history row",true,m.historyCalls=1 and m.historyConfirmed=true and m.historyItem.channelCode="successor-code")
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Repeated playback callback does not confirm a second row",1,m.historyCalls)
+    end if
+    if IncludeDirectLiveOwner() then CheckDirectLiveOwner()
     print "FAILURES="; m.failures
+end sub
+
+sub HistoryAdd(item as Object, kind as String, confirmed=false as Boolean)
+    if kind <> "live" then return
+    m.historyCalls++
+    m.historyConfirmed=confirmed
+    m.historyItem=item
+end sub
+
+function EmptyRetry(name as String) as Dynamic
+    return invalid
+end function
+sub RecoveryQueue(reason as String)
+    m.lastRecovery=reason
+end sub
+sub RecoveryWatch(kind as String,seconds as Integer)
+    m.lastRecovery=kind
+end sub
+sub ClosePlayer()
+    m.player.visible=false
+end sub
+sub ShowVodPlaybackError(formatError as Boolean, detail=invalid as Dynamic)
+    m.vodDiagnostic=true
+end sub
+sub ArrangeDirectLive(section as String, state as String)
+    ArrangeLiveLast()
+    m.NAV=[{id:section}]
+    m.player.channelCode="successor-code"
+    m.player.CallFunc=EmptyRetry
+    m.player.state=state
+    m.player.stateGeneration=3
+    m.liveFullscreen=true
+    m.pendingLiveSave=invalid
+    m.startupPlayback=false
+    m.lastRecovery=""
+    m.vodDiagnostic=false
+    m.vodErrorActive=false
+    m.recoveryWasPlaying=true
+    m.livePreviewOwner={item:{channelCode:"successor-code"},scope:CurrentWatchScope(),generation:3,directSelection:true}
+end sub
+sub CheckDirectLiveOwner()
+    ArrangeDirectLive("home","error")
+    OnPlayerState(Notice(m.player,"error"))
+    check_value("Home Live error enters only native Live recovery",true,m.lastRecovery="error" and not m.vodDiagnostic and m.player.visible)
+    ArrangeDirectLive("history","nocodec")
+    OnPlayerState(Notice(m.player,"nocodec"))
+    check_value("History Live codec error avoids VOD diagnostic",true,m.lastRecovery="codec" and not m.vodDiagnostic)
+    ArrangeDirectLive("home","buffering")
+    OnPlayerState(Notice(m.player,"buffering"))
+    check_value("Direct Live buffering uses Live watchdog", "buffering",m.lastRecovery)
+    ArrangeDirectLive("home","error")
+    m.player.stateGeneration=2
+    OnPlayerState(Notice(m.player,"error"))
+    check_value("Retired direct Live notice cannot fail current player",true,m.lastRecovery="" and not m.vodDiagnostic and m.player.visible)
+    ArrangeDirectLive("history","error")
+    m.livePreviewOwner.item.channelCode="foreign"
+    OnPlayerState(Notice(m.player,"error"))
+    check_value("Contradictory direct Living owner cannot mutate playback",true,m.lastRecovery="" and not m.vodDiagnostic and m.player.visible)
 end sub

@@ -6,6 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 const [source, brs, mode] = process.argv.slice(2);
 const cards = mode === "episode-cards";
+const red = mode === "episode-number-red";
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
@@ -35,7 +36,9 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(cards ? 16 : 46).fill("PASS"));
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
+  if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
+  else assert.deepEqual(outcomes, Array(cards ? 16 : 46).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

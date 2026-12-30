@@ -22,17 +22,22 @@ end sub
 sub ShowSetup()
     m.setupShows++
 end sub
-sub v4a24()
+function v4a24() as Boolean
     m.wipes++
+    return not m.rejectWipe
+end function
+sub FixtureDebugCall(action as String)
+    m.notice=action
 end sub
 sub RenewFixture()
     m.top = {showSettings:true, showDebug:true, sessionStale:false}
     m.homeShows = 0
     m.setupShows = 0
     m.wipes = 0
+    m.rejectWipe = false
     m.homeScreen = {halt:false, visible:true, focusCount:0, lastAction:"", SetFocus:RecordFocus, CallFunc:RecordHomeAction}
     m.settingsScreen = {serial:1, visible:false, focusCount:0, SetFocus:RecordFocus, IsSameNode:SameOverlay}
-    m.debugScreen = {serial:2, visible:false, focusCount:0, SetFocus:RecordFocus, IsSameNode:SameOverlay}
+    m.debugScreen = {serial:2, visible:false, focusCount:0, notice:"", SetFocus:RecordFocus, IsSameNode:SameOverlay, CallFunc:FixtureDebugCall}
 end sub
 sub Main()
     m.failures = 0
@@ -85,5 +90,18 @@ sub Main()
     check_value("Retired Debug wipe cannot reset account", true, m.wipes = 0 and m.setupShows = 0)
     OnDebugAction(OverlayAction(m.debugScreen, "close"))
     check_value("Retired Debug close cannot reenter Home", 1, m.homeShows)
+    if CheckTechnicalResetFailure()
+        RenewFixture()
+        OnShowDebug({GetData:OverlayEvent,value:true})
+        m.rejectWipe=true
+        OnDebugAction(OverlayAction(m.debugScreen,"wipe"))
+        check_value("Rejected technical reset keeps the owning Debug visible",true,m.debugScreen.visible and m.debugScreen.focusCount=1)
+        check_value("Rejected technical reset does not start Setup",0,m.setupShows)
+        check_value("Rejected technical reset requests a fixed local notice","ShowTechnicalResetFailure",m.debugScreen.notice)
+        check_value("Rejected technical reset cannot request renewal",false,m.top.sessionStale)
+        m.rejectWipe=false
+        OnDebugAction(OverlayAction(m.debugScreen,"wipe"))
+        check_value("Another explicitly confirmed successful reset may enter Setup",true,m.wipes=2 and m.setupShows=1 and not m.debugScreen.visible)
+    end if
     print "FAILURES=";m.failures
 end sub
