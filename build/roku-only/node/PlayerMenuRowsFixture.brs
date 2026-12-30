@@ -110,6 +110,10 @@ sub CheckEpisodeNavigationMenu()
     m.vodSourceInstalled = true : m.top.episodeNavigation.nextId = "following"
     rows = BuildPlayerMenuRows()
     check_value("Both available episode routes carry their exact owner", true, rows.Count() = 9 and rows[8].id = "nextEpisode" and rows[8].episode.targetId = "following" and rows[8].episode.seriesId = "season")
+    m.top.episodeNavigation.nextId = "child"
+    m.top.episodeNavigation.nextSeriesId = "next-season"
+    rows = BuildPlayerMenuRows()
+    check_value("Cross-season menu carries distinct parent despite equal child", true, rows[8].episode.targetId = "child" and rows[8].episode.targetSeriesId = "next-season")
     m.top.vodContentId = "other"
     check_value("A retired origin cannot advertise a neighbor", 7, BuildPlayerMenuRows().Count())
 end sub
