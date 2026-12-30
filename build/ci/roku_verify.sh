@@ -284,6 +284,7 @@ run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
 run_directed run_audio_tracks_owner restore-green
+run_directed run_audio_tracks_owner roster-confirmation-green
 run_directed run_audio_tracks_owner override-green
 run_directed run_audio_language_preference green
 run_directed run_dynamic_audio_inventory green
