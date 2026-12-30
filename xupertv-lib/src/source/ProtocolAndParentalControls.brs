@@ -152,9 +152,24 @@ function ValidParentalCounter(value as String) as Boolean
     end for
     return true
 end function
+function ParentalStorageUnavailable() as Boolean
+    if m.parentalStorageUnavailable = true then return true
+    if m.global = invalid then return false
+    if not m.global.HasField("xprParentalStorageUnavailable") then return false
+    return m.global.xprParentalStorageUnavailable = true
+end function
+sub MarkParentalStorageUnavailable()
+    m.parentalStorageUnavailable = true
+    if m.global = invalid then return
+    if m.global.HasField("xprParentalStorageUnavailable")
+        m.global.SetField("xprParentalStorageUnavailable", true)
+    else
+        m.global.AddFields({xprParentalStorageUnavailable:true})
+    end if
+end sub
 function v4a13() as Integer
     reg = v4a09()
-    if reg = invalid or m.parentalStorageUnavailable = true then return 30
+    if reg = invalid or ParentalStorageUnavailable() then return 30
     if reg.Exists("failed_count")
         countText = reg.Read("failed_count")
         if not ValidParentalCounter(countText) then return 30
@@ -169,7 +184,7 @@ function v4a13() as Integer
         if removed and reg.Exists("failed_count") then removed = reg.Delete("failed_count")
         if removed then removed = reg.Flush()
         if not removed
-            m.parentalStorageUnavailable = true
+            MarkParentalStorageUnavailable()
             return 30
         end if
         return 0
@@ -193,7 +208,7 @@ function v4a14() as Integer
     if saved then saved = reg.Write("failed_count", count.ToStr())
     if saved then saved = reg.Flush()
     if not saved
-        m.parentalStorageUnavailable = true
+        MarkParentalStorageUnavailable()
         return 30
     end if
     return v4a13()

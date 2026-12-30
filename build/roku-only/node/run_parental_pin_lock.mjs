@@ -16,6 +16,7 @@ function routine(name) {
 }
 const names = ["v4a10","v4a12","v4a13","v4a14"];
 if (code.includes("function ValidParentalCounter(")) names.push("ValidParentalCounter");
+if (code.includes("function ParentalStorageUnavailable(")) names.push("ParentalStorageUnavailable","MarkParentalStorageUnavailable");
 const fixture = name => readFileSync(new URL("../../../tests/roku/" + name,import.meta.url),"utf8");
 const work = mkdtempSync(join(tmpdir(),"xpr-parental-lock-"));
 try {
@@ -29,7 +30,7 @@ try {
   process.stdout.write(run.stdout);
   const marks = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([,status,data]) => [status,JSON.parse(data).label]);
-  assert.equal(marks.length,13);
+  assert.equal(marks.length,14);
   const missed = marks.filter(([kind]) => kind === "FAIL").map(([,label])=>label);
   if (phase === "green") assert.deepEqual(missed,[]);
   else assert.ok(missed.includes("Active lock remains enforced inside verification") &&

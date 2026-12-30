@@ -33,7 +33,21 @@ end function
 function v4a11(pin as String) as Boolean
     return false
 end function
+function GlobalHasField(key as String) as Boolean
+    return m.DoesExist(key)
+end function
+function GlobalSetField(key as String, value as Dynamic) as Boolean
+    m[key]=value
+    return true
+end function
+function GlobalAddFields(fields as Object) as Boolean
+    for each key in fields
+        m[key]=fields[key]
+    end for
+    return true
+end function
 sub Fixture()
+    m.global={HasField:GlobalHasField,SetField:GlobalSetField,AddFields:GlobalAddFields}
     m.parentalStorageUnavailable = false
     m.registry = {data:{pin_salt:"salt",pin_hash:"digest:jglcustoms|pin|v2|salt|2468",pin_version:"2"},fail:false,Exists:RegExists,Read:RegRead,Write:RegWrite,Delete:RegDelete,Flush:RegFlush}
 end sub
@@ -64,5 +78,8 @@ sub Main()
     m.registry.fail=true
     check_value("Failed persistence reports conservative lock",true,v4a14()>0)
     check_value("Failed persistence cannot authorize subsequent PIN",false,v4a12("2468"))
+    ' Simula otro componente con el mismo nodo global pero sin estado local.
+    m.parentalStorageUnavailable=false
+    check_value("Shared storage failure rejects a second component",false,v4a12("2468"))
     print "FAILURES="; m.failures
 end sub
