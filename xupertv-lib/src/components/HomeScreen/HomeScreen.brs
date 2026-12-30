@@ -4130,6 +4130,7 @@ function HandleRemoteKey(key as String) as Boolean
         if IsLiveSection(navId) and m.liveFullscreen
             return HandleFullLiveKey(key)
         end if
+        if isVod and m.player.CallFunc("HandleVodControlKey", key) = true then return true
         embeddedLive = (IsLiveSection(navId) and not m.liveFullscreen)
         if embeddedLive
             keepNavigating = true
