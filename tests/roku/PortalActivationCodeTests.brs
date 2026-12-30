@@ -1,3 +1,11 @@
+function v4a26() as Boolean
+    return false
+end function
+function v4a25() as Object
+    return {}
+end function
+sub FixtureRetirePlayback(name as String)
+end sub
 sub FixtureUnobserve(field as String)
 end sub
 
@@ -77,7 +85,7 @@ sub RunActivation(data as Object)
     m.retryTimer = invalid
     m.unexpectedProfileRead = false
     m.setupScreen = {busy:true}
-    m.homeScreen = {}
+    m.homeScreen = {CallFunc:FixtureRetirePlayback}
     m.enteredHome = false
     m.authDone = false
     RegisterAccount()

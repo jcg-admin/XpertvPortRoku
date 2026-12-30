@@ -1,3 +1,8 @@
+function v4a25() as Object
+    return {}
+end function
+sub FixtureRetirePlayback(name as String)
+end sub
 function FixtureEventNode() as Object
     return m.owner
 end function
@@ -82,7 +87,7 @@ sub ResetSetup()
     m.nextTask = invalid
     m.trackedRegistration = invalid
     m.setupScreen = {SetFocus:FixtureSetFocus}
-    m.homeScreen = {}
+    m.homeScreen = {CallFunc:FixtureRetirePlayback}
 end sub
 
 sub Main()

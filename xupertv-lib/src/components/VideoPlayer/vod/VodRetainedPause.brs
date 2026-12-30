@@ -1,5 +1,6 @@
 function RetainedVodPauseOwnerMatches(owner as Dynamic) as Boolean
     if owner = invalid or m.video = invalid then return false
+    if m.vodWatchAttemptScope = invalid or m.vodWatchAttemptScope <> CurrentWatchScope() then return false
     if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.vodPlaybackState <> "PLAYBACK_PLAYING" then return false
     if m.video.content = invalid or m.videoStateHasNoticeEpoch <> true then return false
     if m.playingBridge = true or m.bridgeUsed = true or m.bridgeTask <> invalid or m.tsProxyTask <> invalid then return false
