@@ -92,6 +92,7 @@ RUNNERS = (
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
     ("run_history_list_identity.mjs", "descriptor"),
+    ("run_history_list_identity.mjs", "legacy-restrictions"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),

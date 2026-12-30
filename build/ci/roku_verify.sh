@@ -214,6 +214,7 @@ run_directed run_vod_detail_title green
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope
 run_directed run_history_list_identity descriptor
+run_directed run_history_list_identity legacy-restrictions
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_catalog_cache green

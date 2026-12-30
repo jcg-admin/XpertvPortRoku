@@ -80,6 +80,7 @@ sub Main()
         check_value("Unresolved episode parents cannot collapse known or unknown rows", "vod:Unknown parent two,vod:Unknown parent one,vod:Season A revisited,vod:Movie using the same code,vod:Season B chapter", DescribeHistory())
     end if
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
+    if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
     if IncludeHistoryScopeCase()
         m.registry.data = {}
         a = m.historyScope
@@ -176,4 +177,22 @@ sub CheckHistoryDescriptor()
     check_value("Name fallback and public image candidate exclude playback-like artwork", true, rows[0].name = "Movie via title" and rows[0].posterUrl = "https://fixture.invalid/movie.png" and rows[0].type = "1")
     HistoryAdd({contentId:"chapter",name:"Another season",_historySeriesMode:true,_historySeriesContentId:"season-two"},"vod")
     check_value("New descriptors with matching child preserve separate parents", true, HistoryItems()[0]._historySeriesContentId = "season-two" and HomeContinueWatchingRows()[0]._historySeriesContentId = "season")
+end sub
+
+sub CheckLegacyRestrictions()
+    scope = m.historyScope
+    malformed = {contentId:"bad",name:"Opaque legacy row",_historyKind:"vod",_historyScope:scope,restricted:{unknown:true},opaque:{legacy:"retained"}}
+    valid = {contentId:"good",name:"Prior valid",_historyKind:"vod",_historyScope:scope}
+    m.registry.data.historyScopedV1 = FormatJson([malformed,valid])
+    check_value("Malformed legacy restriction cannot break or enter history view", "vod:Prior valid", DescribeHistory())
+    m.progress = [{scope:scope,contentId:"bad",seriesId:"",position:12}]
+    check_value("Malformed legacy row cannot produce a continuation card", 0, HomeContinueWatchingRows().Count())
+    HistoryAdd({contentId:"new",name:"New valid"},"vod")
+    check_value("A valid new write survives a malformed legacy neighbor", "vod:New valid,vod:Prior valid", DescribeHistory())
+    stored = ParseJson(m.registry.data.historyScopedV1)
+    preserved = false
+    for each row in stored
+        if row.contentId = "bad" then preserved = FormatJson(row) = FormatJson(malformed)
+    end for
+    check_value("Private malformed legacy record is preserved without alteration", true, preserved)
 end sub
