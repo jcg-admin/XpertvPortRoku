@@ -33,6 +33,9 @@
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
     <function name="CommitVodReturnProgress" />
+    <field id="vodRetainedPauseStatus" type="string" value="idle" />
+    <function name="RequestVodRetainedPause" />
+    <function name="CancelVodRetainedPause" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />
@@ -69,6 +72,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VodControlFocus.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRetainedPause.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackMenuRows.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer.brs" />
   <children>

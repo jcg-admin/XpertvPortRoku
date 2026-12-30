@@ -247,6 +247,7 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     retry = m.top.vodRetryRequest
@@ -1047,6 +1048,7 @@ end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
+    if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
     ResetSubContent()
     m.pendingVodSeek = 0
@@ -1560,6 +1562,7 @@ function RenewTerminalVodRenderer() as Boolean
 end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
+    if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     if fmt = ""
         ' El contexto explícito del llamador prevalece; sólo una ruta MPD cambia el valor Live.
@@ -1848,6 +1851,9 @@ sub OnVideoState(event as Object)
     if m.osdMode = "vod" and m.vodIgnoreTerminal
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
+    end if
+    if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
+        ApplyVodRetainedPauseNotice(src, state, noticeInfo.playbacknoticeepoch)
     end if
     legacyMode = ""
     if m.osdMode = "live" then legacyMode = "live"
@@ -2224,6 +2230,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())
         m.vodWatchProgressConfirmed = invalid
