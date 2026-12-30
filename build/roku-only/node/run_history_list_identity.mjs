@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -23,12 +23,14 @@ if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
 if (/^function ReadRawHistoryRows\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ReadRawHistoryRows");
 if (/^sub RefreshHistoryScope\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("RefreshHistoryScope");
+if (/^function ConfirmedHistoryStorageMatches\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ConfirmedHistoryStorageMatches","RestoreConfirmedHistoryStorage");
 const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeConfirmedHistoryStorageCase() as Boolean\nreturn ${phase.startsWith("confirmed-storage-")}\nend function`,
   `function IncludeConfirmedLiveHistory() as Boolean\nreturn ${phase === "confirmed-live"}\nend function`,
   `function IncludeRestrictionShapeCase() as Boolean\nreturn ${phase === "restriction-contract"}\nend function`,
   `function IncludeLegacyRestrictionsCase() as Boolean\nreturn ${phase === "legacy-restrictions"}\nend function`,
@@ -60,7 +62,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "confirmed-live" ? 12 : phase === "restriction-contract" ? 34 : phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "confirmed-storage-red" ? [...Array(6).fill("PASS"),"FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : phase === "confirmed-storage-green" ? Array(14).fill("PASS") : phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "confirmed-live" ? 12 : phase === "restriction-contract" ? 34 : phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);

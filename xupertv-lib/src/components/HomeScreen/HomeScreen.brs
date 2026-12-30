@@ -1825,20 +1825,36 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
         existed = reg.Exists("historyScopedV1")
         prior = ""
         if existed then prior = reg.Read("historyScopedV1")
-        if not reg.Write("historyScopedV1",encoded) then return
-        if reg.Flush()
-            m.homeRecentLiveStorageUncertain = false
-        else
-            m.homeRecentLiveStorageUncertain = true
-            if existed
-                if reg.Write("historyScopedV1",prior) then reg.Flush()
-            else
-                if reg.Delete("historyScopedV1") then reg.Flush()
-            end if
-        end if
+        if CurrentWatchScope() <> scope then return
+        accepted = reg.Write("historyScopedV1",encoded)
+        if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
+        if accepted then accepted = CurrentWatchScope() = scope
+        if accepted then accepted = reg.Flush()
+        if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
+        if accepted then accepted = CurrentWatchScope() = scope
+        m.homeRecentLiveStorageUncertain = not accepted
+        if not accepted then RestoreConfirmedHistoryStorage(reg,existed,prior)
     else
         if reg.Write("historyScopedV1", encoded) then reg.Flush()
     end if
+end sub
+function ConfirmedHistoryStorageMatches(reg as Object, existed as Boolean, raw as String) as Boolean
+    if reg.Exists("historyScopedV1") <> existed then return false
+    if not existed then return true
+    return reg.Read("historyScopedV1") = raw
+end function
+sub RestoreConfirmedHistoryStorage(reg as Object, existed as Boolean, raw as String)
+    if not ConfirmedHistoryStorageMatches(reg,existed,raw)
+        restored = false
+        if existed
+            restored = reg.Write("historyScopedV1",raw)
+        else
+            restored = reg.Delete("historyScopedV1")
+        end if
+        if not restored then return
+    end if
+    if not ConfirmedHistoryStorageMatches(reg,existed,raw) then return
+    reg.Flush()
 end sub
 
 sub RenderRail()
