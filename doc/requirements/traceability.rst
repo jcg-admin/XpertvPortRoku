@@ -1156,3 +1156,80 @@ reproducido en 797ed9de; no se relaja ni acredita. Integración
 verificación independiente exacta del nuevo corte pendiente.
 Quality Gate NO-GO hasta evidencia; no aceptación SEC-01, red,
 físico, nueva exportación RTM ni selección de LAB-0013.
+
+Conciliación de corte integrado y reservas de la siguiente ola
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En develop ``080a98a014630ab3cc87fff81982b59bbf11d7de`` se
+contaron las filas explícitas del mapa, no menciones de etiquetas:
+27 etiquetas, 23 P0 y cuatro P1, enlazadas a 19 claves únicas del
+backlog. PR #48 integra la fuente ``82d69cbe0370ebf2276f2aa8ce7021036e2e6e8d``;
+CI hospedada 52706568823 PASS, CI local 402, 131 invocaciones
+dirigidas, replay 362/362, BSC host9/lib147 e histórico121/121.
+No se transfiere el resultado a todas las filas ni se acredita
+aceptación. Se preservan los antecedentes de fallos y NOT_RUN.
+
+Reservas operativas por primera frontera de ejecución; cada agente
+confirma el defecto local reproducible, ejecuta RED/GREEN, conserva
+regresiones y entrega revisión, prueba y límite a Quality. No se
+duplican PBI, tareas ni poblaciones por etiquetas compartidas.
+PM mantiene WIP y BA el vínculo de aceptación; el producto no espera
+la conciliación de la rama experimental.
+
+.. list-table:: Frentes y dependencias
+   :header-rows: 1
+
+   * - Claves canónicas
+     - Etiquetas
+     - Reserva y criterio local
+   * - startup-remote-config-boundary
+     - UX-01
+     - App/Network/Portal: caída y recuperación por propietario y
+       etapa técnica; dos ciclos, sin acceso no autorizado ni login propio.
+   * - scenegraph-navigation-controls; lab-vod-detail-poster-fallback;
+       catalog-presentation-transform
+     - UX-02, UX-03, CAT-01, SER-01, LIVE-01 (P1)
+     - SceneGraph/Catalog: geometría HD/FHD modelada, texto, foco,
+       arte ausente/vencido, regreso y cancelación. Mandos y píxeles
+       de Roku real se verifican después del instalable.
+   * - live-vod-attempt-state; application-state-restoration;
+       playback-source-recovery; lab-vod-buffering-overlay;
+       catalog-state-boundary
+     - UX-04, UX-05, RES-02, VID-03, VID-04, SER-02, HOME-01 (P1)
+     - Video/Catalog: combinar intento activo, pausa/búfer, cambio de
+       calidad/pista, regreso, cancelación y progreso confirmado;
+       rechazar eventos retirados y no iniciar reproducción por foco.
+       La reserva de transporte del renderer es disjunta de la revisión
+       documental; no adjudicar hasta CI y QA del candidato combinado.
+   * - playback-track-controls; lab-vod-compatible-startup;
+       native-media-selection; audio-track-ownership;
+       subtitle-position-boundary
+     - VID-01, VID-02, VID-05, AUD-01, AUD-02, SUB-01, SUB-02
+     - Video/Media/Audio: auditar admisión nativa y guardas de dueño,
+       perfiles/variantes observables, seek y pistas con oráculos
+       sintéticos; audibilidad, visibilidad, códec y avance reales
+       requieren Roku. No excluir formatos por etiqueta ni imponer Bridge.
+   * - storage-preferences-boundary; catalog-pagination-owner;
+       parental-policy-boundary; connectivity-diagnostics-provenance
+     - RES-01, CAT-02, CAT-03, SEC-01, SET-01 (P1), SET-02 (P1)
+     - Library/Catalog/Security/Network: propiedad de contexto,
+       readback, caché acotada, deduplicación, parcial/reintento,
+       retiro de datos temporales sin historial y privacidad. Probar
+       localmente fallos/ausencia de datos; capacidad, latencia y
+       respuesta real del proveedor quedan por cualificar.
+   * - architecture-rtm-boundary
+     - QUAL-01
+     - Build/QA/BA: corte exacto integrado, admisiones independientes
+       Model B vigentes y evidencia verificable; no confundir
+       compilación/replay con instalación o aceptación física.
+
+El enfoque prioriza el defecto ejecutable de transporte y el recorrido
+compuesto antes de repetir campañas o construir. Los 233 pendientes
+documentales tienen disposición por dependencia en
+:doc:`/project-management/project-management-workbook`; no equivalen a
+233 defectos ni a 233 bloqueadores de LAB-0013. P1 se ejecuta en
+paralelo cuando hay ownership separado o resulta dependencia concreta
+P0, sin cambiar su prioridad histórica. LAB-0013 continúa sin
+selección, admisión ni construcción; pruebas físicas dependientes de
+un artefacto admitido no se usan circularmente como su requisito de
+construcción. Ninguna compuerta se altera.
