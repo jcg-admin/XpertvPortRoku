@@ -9,6 +9,7 @@ from reviewed_workflow_contract import TARGET, URL, ZERO
 from trusted_workflow_transport import pre_push_hook, trusted_git_transport
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux protected publisher only; NOT_RUN")
 class TrustedWorkflowTransportTest(unittest.TestCase):
     def test_hook_accepts_only_absent_exact_target(self):
         head = "1" * 40

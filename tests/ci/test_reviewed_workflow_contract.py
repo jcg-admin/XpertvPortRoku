@@ -36,6 +36,7 @@ class WorkflowContractTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_workflow(raw)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux protected publisher only; NOT_RUN")
     def test_pinned_bundle_admission(self):
         with TemporaryDirectory() as temp:
             p = Path(temp)
