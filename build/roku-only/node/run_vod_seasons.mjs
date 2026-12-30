@@ -33,7 +33,7 @@ if (providerEpisode) {
 }
 if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodSeasonPresentation\.brs"/);
-  program.push(routine(projection, "BuildVodSeasonGroups"));
+  program.push(read(projection));
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-season-presentation-"));
 try {

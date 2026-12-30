@@ -15,6 +15,9 @@ function BuildVodSeasonGroups(episodes as Object, seasonKeyFor as Dynamic) as Ob
         end if
         groups[idxValue].episodes.Push(ep)
     end for
+    for each group in groups
+        OrderVisibleVodEpisodes(group.episodes)
+    end for
     return groups
 end function
 
@@ -78,7 +81,6 @@ function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, 
             episodes.Push(episode)
         end if
     end for
-    OrderVisibleVodEpisodes(episodes)
     return episodes
 end function
 

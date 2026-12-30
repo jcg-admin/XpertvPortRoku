@@ -2712,7 +2712,7 @@ sub RenderVodSeriesDetail(g as Object)
         label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
         seasonLabel = "Temporada sin número"
         group = m.vodDetailSeasons[i]
-        if group.key = "" then seasonLabel = "Episodios"
+        if group.key = "" and group.seasonId = invalid then seasonLabel = "Episodios"
         number = VodVisibleNumber(SafeStr(group.key), group.seasonId)
         if number <> "" then seasonLabel = "Temporada " + number
         label.text = seasonLabel : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
@@ -2928,6 +2928,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
+                OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
                     trace.admitted = episodes.Count()
