@@ -1212,3 +1212,20 @@ Las mismas entradas POSIX sirven en Git Bash o en un runner Linux
 de otro proveedor, incluyendo GitLab CI. La consulta alojada de
 promoción y el PR están aislados en el adaptador GitHub; otro proveedor
 deberá implementar esos dos contratos sin reescribir las pruebas.
+
+Conciliación posterior del PR #25 (30 de diciembre de 2026)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #25 fue integrado en la rama experimental: merge
+f8ccce6612d6661e1969bae09db5e59d33e89320, padres en
+orden 708996ac8baa3ea83e4ad1a54757d0fe314dea0e y
+425f02e51e0e786b4cf5394695cea90966a0fc10.
+Se verificó el objeto y la referencia publicada mediante Git;
+el candidato 425f02e5 conserva el head original del PR y la
+punta recuperada, y resuelve únicamente el conflicto documental
+media.rst preservando las dos extensiones. La ejecución hospedada
+52716941219 confirmó verify-experiment SUCCESS; la ejecución
+52717303258 confirmó verify y cleanup SUCCESS. No es CI de
+develop ni cualificación Roku. PR #28 queda como dependencia
+siguiente; su disposición se registra sólo al verificar su
+propio corte. No se reabre el publicador ni se altera su controlador.

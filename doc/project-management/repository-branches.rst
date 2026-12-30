@@ -259,3 +259,8 @@ No cambiar la reserva del controlador por este relevo. Auto-merge y
 eliminación automática habilitados según Dirección no acreditan
 inscripción de cada PR ni retiro efectivo de una rama; verificar el
 estado y ascendencia antes de eliminar referencias.
+
+POST: punta experimental comprobada f8ccce6612d6661e1969bae09db5e59d33e89320
+tras PR #25, CI experimental 52716941219 SUCCESS; verificación y
+limpieza 52717303258 SUCCESS. #28 se concilia sobre la línea
+resultante; no se atribuye el resultado a otros PR.

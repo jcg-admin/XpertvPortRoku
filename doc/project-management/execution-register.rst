@@ -72,3 +72,8 @@ independientemente los controles y CI del corte; Documentation
 registra la integración y retiro sólo tras evidencia. No se abren
 actividades duplicadas. En este corte la conciliación está en proceso,
 no se adjudica el producto ni se modifica LAB-0013.
+
+POST: PR #25 integrado en experimental f8ccce6612d6661e1969bae09db5e59d33e89320;
+CI 52716941219 y limpieza 52717303258 SUCCESS comprobadas. PM
+libera la dependencia de #25 para continuar #28; no da por
+integrado #28 ni acepta producto en este corte.

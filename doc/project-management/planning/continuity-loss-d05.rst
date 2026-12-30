@@ -44,3 +44,33 @@ cadena; verificarlo en un repositorio aislado y comprobar la relación
 contra el corte exacto. Si se propone operar sobre otra genealogía, se
 requiere una decisión explícita de Dirección. No sustituir el SHA ni
 promover el libro con base en la nueva reproducción.
+
+Comprobación dirigida de procedencia (30 de diciembre de 2026)
+------------------------------------------------------------
+
+En la genealogía accesible, el primer anclaje del requisito es
+d64f05f9d83d6519dbb0fba53f78e273b2d4f94b: git blame de
+reconciliation.json línea 4, 24 de diciembre 20:02:04 -0600,
+padre 3ca982e6af4ac63fb5aa4e69b09f2517cf3f99dc. Su mensaje
+distingue el corte recuperado de la rama operativa ausente.
+La nueva reproducción D05 en la línea paralela
+1ada50b323968da58c4e38e86ed6f1721ca8c622 (20:12:43 -0600,
+padre 4f1c17ef00694fa6bb297e13ad8e5422729d5324)
+registró los dos originales ausentes y la búsqueda anterior
+en cuatro repositorios, checkpoints Library y GitHub 422.
+El recibo execution.json conserva SHA-256
+5741d93aae3894b1e9fc9ef8657e9581c00b7adb6bb5b4237c8d9cb943765370,
+coincidente con reproduced-coordination.json.
+
+En una nueva consulta del clon no superficial el objeto exacto
+sigue ausente. La búsqueda dirigida de Library por ambos OID
+en nombres no devolvió coincidencias; por el OID completo, los
+resultados indexados corresponden a recibos de verificación y
+libros de vista previa, no a un objeto Git original. No se
+descargaron masivamente archivos ni se deduce que un archivo
+binario no indexado necesariamente carezca del objeto.
+Sin original material verificable no procede atribuirle padres,
+árbol ni huella de expediente. Se detiene la búsqueda repetitiva
+hasta contar con una fuente nueva identificada; conservar el SHA
+contractual y el estado de vista previa. Sólo Dirección puede
+adjudicar una genealogía alternativa mediante decisión explícita.
