@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "geometry-red"].includes(phase));
 const read = path => readFileSync(join(source, path), "utf8");
 const menu = read("components/VideoPlayer/VideoPlayer.brs");
 const routines = ["RenderPlayerMenu", "RenderTrackPanel"].map(name => {
@@ -18,15 +18,16 @@ const fixtures = ["PlayerMenuFocusFixture.brs", "check_value.brs"].map(name => r
 const dir = mkdtempSync(join(tmpdir(), "xpr-player-menu-focus-"));
 try {
     const program = join(dir, "probe.brs");
-    writeFileSync(program, [...routines, ...theme, ...fixtures].join("\n"));
+    writeFileSync(program, [...routines, ...theme, ...fixtures, "function CheckMenuGeometry() as Boolean\nreturn " + (phase !== "red") + "\nend function"].join("\n"));
     const result = runDirectedBrs(brs, ["-r", dir, program], { encoding: "utf8", timeout: 15000 });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
-    assert.deepEqual(marks, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(11).fill("PASS"));
-    assert.match(result.stdout, phase === "red" ? /FAILURES= 7\s*$/ : /FAILURES= 0\s*$/);
+    const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(10).fill("PASS").concat(phase === "geometry-red" ? ["FAIL","FAIL","FAIL","PASS"] : Array(4).fill("PASS"), "PASS");
+    assert.deepEqual(marks, expected);
+    assert.match(result.stdout, phase === "red" ? /FAILURES= 7\s*$/ : phase === "geometry-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
 } finally {
     rmSync(dir, { recursive: true, force: true });
 }
