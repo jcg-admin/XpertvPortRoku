@@ -170,8 +170,19 @@ class SuccessorCandidateTest(unittest.TestCase):
             result = cli(payload)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, "")
+        (self.root / self.path).write_bytes(b"Uncommitted change\n")
+        result = cli(json.dumps([self.candidate]))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.git("checkout", "--", self.path)
         self.assertEqual(index.read_bytes(), before)
         self.assertEqual(self.git("status", "--short"), dirty)
+
+    def test_replacement_refs_cannot_substitute_commit_content(self):
+        replacement = self.commit(b"Wrong replacement bytes\n")
+        self.git("checkout", "-q", "--detach", self.new)
+        self.git("replace", self.new, replacement)
+        self.assertEqual(self.check([self.candidate]), ["XPR-KU-00001"])
 
     def test_rejects_two_units_claiming_same_successor(self):
         self.units["XPR-KU-00002"] = deepcopy(self.units["XPR-KU-00001"])

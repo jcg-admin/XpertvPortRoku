@@ -145,7 +145,9 @@ adjudicar la unidad::
         < /tmp/xpr-successor-candidates.json
 
 El resultado ``candidate_identity_verified`` enumera los IDs que
-pasaron la comprobación de bytes, genealogía y unicidad. Un fallo
+pasaron la comprobación de bytes, genealogía y unicidad. Exige
+contenido versionado limpio y consulta objetos Git sin sustituciones.
+Un fallo
 rechaza la lista completa. No acredita equivalencia semántica,
 revisión independiente, aceptación, ni cambia la disposición de la
 unidad. La conciliación real permanece pendiente de la revisión

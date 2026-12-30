@@ -2,6 +2,7 @@
 
 from collections import Counter
 from pathlib import PurePosixPath
+import os
 import re
 import subprocess
 
@@ -51,7 +52,11 @@ def review_queue(knowledge):
 def _candidate_git(root, *args):
     """Consulta sólo objetos locales; una falta de evidencia invalida el par."""
     try:
-        return audit.git(root, *args)
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", str(root), *args],
+            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+            stderr=subprocess.PIPE,
+        )
     except subprocess.CalledProcessError as exc:
         raise ValueError("Candidate Git identity unavailable or unrelated") from exc
 

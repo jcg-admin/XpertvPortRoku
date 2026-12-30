@@ -83,10 +83,16 @@ def _unique_json_object(pairs):
 def check_successor_candidates(root, source):
     """Valida candidatos explícitos contra el índice comprometido, sin adjudicar."""
     import project_management_reconciliation as audit
-    from project_management_semantic_review import validate_successor_candidates
+    from project_management_semantic_review import (
+        _candidate_git, validate_successor_candidates,
+    )
 
     candidates = json.load(source, object_pairs_hook=_unique_json_object)
-    index = json.loads(audit.git(root, "show", f"HEAD:{audit.INDEX}"),
+    try:
+        _candidate_git(root, "diff", "--quiet", "HEAD", "--")
+    except ValueError as exc:
+        raise ValueError("Candidate audit requires clean tracked content") from exc
+    index = json.loads(_candidate_git(root, "show", f"HEAD:{audit.INDEX}"),
                        object_pairs_hook=_unique_json_object)
     units = audit.index_unique(index["units"])
     return {"candidate_identity_verified": validate_successor_candidates(
