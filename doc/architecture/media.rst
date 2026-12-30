@@ -605,3 +605,21 @@ aceleración efectiva, ARM físico y Roku siguen NOT_RUN. No se
 alteró el aislamiento de Roku ni se procesó contenido protegido.
 Los resultados están en research/media/evidence/ y su alcance es
 independiente del producto y de LAB.
+
+Verificación alojada independiente
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El flujo experimental sólo se activa para PR hacia
+feature/experimental-media-engine. Comprueba el HEAD de autoría, la
+base exacta, ascendencia común única, Git Gate, integridad y limpieza.
+El runner Linux estándar usa Node 22.16.0 y npm 10.9.2; restaura brs
+0.45.0 desde sus locks verificables, sin scripts de instalación, en un
+directorio temporal. Registra las versiones FFmpeg/FFprobe presentes
+en el runner y exige que funcionen las pruebas del motor; no acredita
+una versión binaria fijada de FFmpeg ni rendimiento ARM.
+
+La orquestación usa permisos de repositorio de sólo lectura; no
+persiste credenciales, solicita secretos, empaqueta, despliega, sube
+artefactos ni publica. La comprobación local de las guardas y del
+contrato del workflow no acredita una ejecución alojada. No sustituye
+la validación productiva de develop ni la cualificación física.

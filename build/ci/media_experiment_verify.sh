@@ -1,7 +1,7 @@
 #!/bin/sh
 # Verificación offline independiente del canal y de su Quality Gate.
 set -eu
-repo=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 if [ "$#" != 1 ]; then
     printf '%s\n' 'Usage: sh build/ci/media_experiment_verify.sh ABSOLUTE_BRS' >&2
     exit 2
