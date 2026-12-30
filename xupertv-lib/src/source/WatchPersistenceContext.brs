@@ -58,21 +58,47 @@ function BuildVerifiedWatchScope(data as Object, selectedProvider as String) as 
     return WatchScopeDigest(pair)
 end function
 
+function IsWatchStorageFlag(value as Dynamic) as Boolean
+    kind = LCase(Type(value))
+    return kind = "boolean" or kind = "roboolean"
+end function
+
 function WatchStorageUnavailable() as Boolean
     if m.watchStorageUnavailable = true then return true
     if m.global = invalid then return false
     if not m.global.HasField("xprWatchStorageUnavailable") then return false
-    return m.global.xprWatchStorageUnavailable = true
+    value = m.global.xprWatchStorageUnavailable
+    if not IsWatchStorageFlag(value) then return true
+    return value = true
 end function
 
-sub MarkWatchStorageUnavailable()
-    m.watchStorageUnavailable = true
-    if m.global = invalid then return
+function ReserveWatchStorageGuard() as Boolean
+    if m.global = invalid or WatchStorageUnavailable() then return false
     if m.global.HasField("xprWatchStorageUnavailable")
-        m.global.SetField("xprWatchStorageUnavailable", true)
+        accepted = m.global.SetField("xprWatchStorageUnavailable", true)
     else
-        m.global.AddFields({xprWatchStorageUnavailable:true})
+        accepted = m.global.AddFields({xprWatchStorageUnavailable:true})
     end if
+    if not accepted then return false
+    if not m.global.HasField("xprWatchStorageUnavailable") then return false
+    value = m.global.xprWatchStorageUnavailable
+    if not IsWatchStorageFlag(value) then return false
+    if value <> true then return false
+    m.watchStorageUnavailable = true
+    return true
+end function
+
+sub ReleaseWatchStorageGuard()
+    if m.global = invalid then return
+    if not m.global.HasField("xprWatchStorageUnavailable") then return
+    value = m.global.xprWatchStorageUnavailable
+    if not IsWatchStorageFlag(value) then return
+    if value <> true then return
+    if not m.global.SetField("xprWatchStorageUnavailable", false) then return
+    if not m.global.HasField("xprWatchStorageUnavailable") then return
+    value = m.global.xprWatchStorageUnavailable
+    if not IsWatchStorageFlag(value) then return
+    if value = false then m.watchStorageUnavailable = false
 end sub
 
 function CurrentWatchScope() as Dynamic
@@ -184,6 +210,9 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
         end if
     end for
     if plans.Count() = 0 then return invalid
+    ' Reservar la exclusión compartida antes de modificar una colección.
+    ' Si el SDK no confirma el campo, las representaciones quedan intactas.
+    if not ReserveWatchStorageGuard() then return previous
     attempted = []
     saved = true
     for each plan in plans
@@ -192,7 +221,10 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
         saved = reg.Write(plan.key,plan.encoded)
     end for
     if saved then saved = reg.Flush()
-    if saved then return invalid
+    if saved
+        ReleaseWatchStorageGuard()
+        return invalid
+    end if
     ' No confirmar cambios parciales: restaurar las representaciones originales.
     restored = true
     for each plan in attempted
@@ -201,7 +233,7 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
     if restored then restored = reg.Flush()
     ' No confirmar una restauración parcial. Conservar la vinculación pendiente
     ' para otra inicialización, sin reintentos ni acceso al registro incierto.
-    if not restored then MarkWatchStorageUnavailable()
+    if restored then ReleaseWatchStorageGuard()
     return previous
 end function
 
