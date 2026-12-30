@@ -397,28 +397,17 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
                 m.categories.Push({name:row.label,homeShelf:row.kind,tag:""})
             end if
         end for
-        if overview.Count() >= 2
+        if overview.Count() > 0
             m.categories.Push({name:"Inicio",homeShelf:"overview",tag:""})
             m.catIdx = m.categories.Count()-1
             LoadHomeOverviewShelf(overview)
             return
         end if
-        rows = []
-        for each row in overview
-            if row.kind = "continue"
-                for each card in row.cards
-                    rows.Push(card.item)
-                end for
-            end if
-        end for
-        m.catIdx = 0
-        if rows.Count() = 0 then m.catIdx = 1
+        m.homeOverview = invalid
+        m.homeOverviewReturn = invalid
+        m.catIdx = 1
         RenderHeader() : RenderCategories()
-        if m.catIdx = 0
-            LoadHomeContinueShelf(rows)
-        else
-            LoadItemsForCurrentCategory()
-        end if
+        LoadItemsForCurrentCategory()
         return
     end if
     if IsVodSection(nav.id)

@@ -81,7 +81,7 @@ sub ContinueLiveResume()
 end sub
 sub PlayLiveItem(index as Integer,fullscreen as Boolean)
     m.tunes++
-    if m.captureOverviewRenderer then m.player.visible=true
+    if m.captureOverviewRenderer = true or m.captureOverviewRoute = true then m.player.visible=true
 end sub
 sub OpenVodDetail(item as Object)
     m.opened = item

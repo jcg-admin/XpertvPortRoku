@@ -379,4 +379,15 @@ sub CheckLegacyContinueDescriptor()
     m.history[0].showPosterUrl="https://fixture.invalid/invalid.jpg?token=private"
     rows=HomeContinueWatchingRows()
     check_value("Without vetted artwork the descriptor omits image URLs",true,rows.Count()=1 and rows[0].posterUrl=invalid and rows[0].showPosterUrl=invalid)
+    m.history[0].name="https://fixture.invalid/private?token=secret"
+    m.history[0].title="Real title alias"
+    rows=HomeContinueWatchingRows()
+    check_value("Safe title alias survives a legacy URL name",true,rows.Count()=1 and rows[0].name="Real title alias")
+    m.history[0].title="https://fixture.invalid/private?token=another"
+    check_value("Without real label a legacy row is not offered",0,HomeContinueWatchingRows().Count())
+    m.history[0].Delete("name")
+    m.history[0].title="Title only"
+    rows=HomeContinueWatchingRows()
+    check_value("A real title alias remains usable when name is absent",true,rows.Count()=1 and rows[0].name="Title only")
+
 end sub
