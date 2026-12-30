@@ -33,7 +33,7 @@ const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), rout
 if (player.includes("RetireVodFallbackTimer()")) {
   parts.push(routine(read("components/VideoPlayer/vod/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
 }
-const firstAdvance = phase.startsWith("first-advance-");
+const firstAdvance = phase.startsWith("first-advance-") || phase === "mature-recovery-green";
 parts.push("function CheckFirstAdvance() as Boolean\nreturn " + firstAdvance + "\nend function");
 const mature = phase.startsWith("mature-recovery-");
 const bufferedPosition = phase.startsWith("buffer-position-");
@@ -46,7 +46,7 @@ const retryDeadline = phase.startsWith("retry-deadline-");
 parts.push(`function CheckOwnedRetryDeadline() as Boolean\nreturn ${retryDeadline}\nend function`);
 const retryPos = phase.startsWith("retry-pos-");
 parts.push(`function CheckPendingRetryPosition() as Boolean\nreturn ${retryPos}\nend function`);
-if (firstAdvance || retryPos || retryDeadline || mature || bufferedPosition) parts.push(routine(player, "ApplyVodRetrySeek"), routine(player, "BindVodRetrySeek"));
+parts.push(routine(player, "ApplyVodRetrySeek"), routine(player, "BindVodRetrySeek"));
 const resume = phase.startsWith("resume-");
 const title = phase.startsWith("resume-title-");
 parts.push(`function CheckPositionTitleOwner() as Boolean\nreturn ${title}\nend function`);
@@ -80,7 +80,7 @@ const queuedOrigin = phase.startsWith("queued-origin-");
 parts.push(`function CheckQueuedResumeOrigin() as Boolean\nreturn ${queuedOrigin}\nend function`);
 const pending = phase.startsWith("pending-");
 parts.push(`function CheckPendingSeekBeforePlaying() as Boolean\nreturn ${pending}\nend function`);
-if (firstAdvance || bufferedPosition || retryPos || resume || rebuffer || cycle || retained || pending || queuedOrigin || manual || rewind || established) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
+parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const pause = phase.startsWith("pause-");
 parts.push(`function CheckPausedStartup() as Boolean\nreturn ${pause}\nend function`);
 const enabled = watchdog.includes("sub OnVodWatchdog(");
@@ -126,7 +126,7 @@ try {
   if (bufferedPosition) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS"] : Array(9).fill("PASS")));
   if (mature) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS")));
   if (menuProjection) expected.push(phase === "menu-projection-red" ? "FAIL" : "PASS");
-  if (firstAdvance) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS"] : Array(4).fill("PASS")));
+  if (firstAdvance) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS"] : Array(7).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

@@ -102,12 +102,15 @@ sub Init()
     check_value("Timeout closes busy indicator and explains the wait", true, not m.spinner.visible and m.playbackStatus.message = "Tiempo de espera agotado")
     Fire(timer)
     check_value("Elapsed same timer remains retired", true, m.vodWatchTimer = invalid)
+    m.video.position = 0
     StartSyntheticVod()
     beforePlaying = m.vodWatchTimer
     m.video.position = 1
     PublishState("playing")
+    SendCurrentVodPosition(1)
+    SendCurrentVodPosition(2)
     Fire(beforePlaying)
-    check_value("Playing cancels startup timeout", true, m.vodWatchTimer = invalid and m.top.state = "playing")
+    check_value("Observed advancement cancels startup timeout", true, m.vodWatchTimer = invalid and m.top.state = "playing")
     PublishState("buffering")
     beforePause = m.vodWatchTimer
     PublishState("paused")
@@ -198,8 +201,12 @@ sub CheckPausedStartupDeadline()
     check_value("Repeated playing cannot reset the resumed deadline", true, sameTimer)
     Fire(resumed)
     check_value("The resumed VOD can still time out before any movement", "PLAYBACK_FAILED:error", m.vodPlaybackState + ":" + m.top.state)
+    m.video.position = 0
     StartSyntheticVod()
-    m.video.position = 35
+    m.video.position = 34
+    PublishState("playing")
+    SendCurrentVodPosition(34)
+    SendCurrentVodPosition(35)
     PublishState("paused")
     PublishState("playing")
     check_value("Resuming an already-positioned VOD does not start a zero deadline", true, m.vodWatchTimer = invalid and m.top.state = "playing")
@@ -218,8 +225,10 @@ function BeginSyntheticRebuffer() as Dynamic
     m.video.position = 0
     StartSyntheticVod()
     m.pendingVodSeek = 0
-    m.video.position = 30
+    m.video.position = 29
     PublishState("playing")
+    SendCurrentVodPosition(29)
+    SendCurrentVodPosition(30)
     PublishState("buffering")
     return m.vodWatchTimer
 end function
@@ -521,6 +530,10 @@ sub CheckExpirationWhileRetryWaits()
         if scenario = "stale" then m.vodRetrySeek.attempt = m.audioMenuPlaybackSerial - 1
         m.video.position = 12
         PublishState("playing")
+        if scenario = "stale"
+            SendCurrentVodPosition(12)
+            SendCurrentVodPosition(13)
+        end if
         Fire(timer)
         if scenario = "recover"
             check_value("Pending owned retry at expiration still advances to the alternate route", true, m.routeOrders.Count() = 1 and m.routeOrders[0] = 1)
@@ -618,6 +631,8 @@ sub CheckFirstAdvanceDeadline()
     StartSyntheticVod()
     owned = m.vodWatchTimer
     PublishState("playing")
+    m.video.position = 0.1
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:0.1})
     SendCurrentVodPosition(1)
     SendCurrentVodPosition(1)
     check_value("One positive position and duplicate do not confirm sustained advance", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(owned) and m.vodRetryProgress = invalid)
@@ -632,4 +647,14 @@ sub CheckFirstAdvanceDeadline()
     check_value("Two advancing owned positions confirm retry progress", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 2)
     Fire(owned)
     check_value("A retired deadline cannot interrupt confirmed playback", true, m.vodWatchTimer = invalid and m.vodPlaybackState = "PLAYBACK_PLAYING")
+    m.video.position = 0
+    StartSyntheticVod()
+    PublishState("playing")
+    SendCurrentVodPosition(1)
+    PublishState("paused")
+    check_value("Pause retires the deadline even before confirmation", invalid, m.vodWatchTimer)
+    PublishState("playing")
+    check_value("Positive but unconfirmed position cannot suppress resume deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup")
+    SendCurrentVodPosition(2)
+    check_value("Actual advance after resume retires its own deadline", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 2)
 end sub
