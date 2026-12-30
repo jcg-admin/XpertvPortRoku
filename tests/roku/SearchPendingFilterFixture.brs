@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
 function SourceNode() as Object
     return m.owner
 end function
