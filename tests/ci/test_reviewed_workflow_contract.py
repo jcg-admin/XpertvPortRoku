@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "build/ci"))
-from reviewed_workflow_contract import admit, check_workflow, TARGET
+from reviewed_workflow_contract import admit, check_workflow, TARGET, publish_reviewed, URL
 
 
 class WorkflowContractTest(unittest.TestCase):
@@ -77,6 +77,39 @@ class WorkflowContractTest(unittest.TestCase):
                               {"allowed_paths": set()}, {"observed_target": anchor}):
                 with self.subTest(overrides=overrides), self.assertRaises(ValueError):
                     run(**overrides)
+            class Transport:
+                def __init__(self, drift=False, already=False):
+                    self.drift = drift
+                    self.target = head if already else None
+                    self.pushes = []
+                    self.anchor = anchor
+                def __call__(self, cwd, args):
+                    self.assert_path = cwd
+                    if "ls-remote" in args:
+                        result = f"{self.anchor}\trefs/heads/feature/experimental-media-engine\n"
+                        if self.target is not None:
+                            result += f"{self.target}\t{TARGET}\n"
+                        return result.encode()
+                    assert args[-2] == URL and args[-1] == head + ":" + TARGET
+                    self.pushes.append("--dry-run" in args)
+                    if "--dry-run" in args:
+                        if self.drift:
+                            self.anchor = head
+                    else:
+                        self.target = head
+                    return b""
+            for drift, already, expected in ((False, False, [True, False]),
+                                                (False, True, []), (True, False, [True])):
+                transport = Transport(drift, already)
+                def callback(path, receipt):
+                    publish_reviewed(path, receipt, transport)
+                if drift:
+                    with self.assertRaises(ValueError):
+                        run(publisher=callback)
+                else:
+                    run(publisher=callback)
+                self.assertEqual(transport.pushes, expected)
+                self.assertFalse(transport.assert_path.exists())
             original = json.loads(manifest.read_text())
             self.assertEqual(git("for-each-ref", "refs/xpr/"), "")
             for change, pattern in (
