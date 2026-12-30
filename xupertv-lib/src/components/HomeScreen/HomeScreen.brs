@@ -3029,7 +3029,9 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.content.visible = true
     m.rail.visible = true
     if restoreFocus then m.top.SetFocus(true)
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
+    if m.NAV <> invalid
+        if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
+    end if
 end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
@@ -3403,7 +3405,9 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
     end if
     it = m.vodDetailItem
     homeContinue = false
-    if m.NAV[m.navIdx].id = "home" then homeContinue = IsHomeContinueShelf()
+    if it._homeContinueScope <> invalid and m.NAV <> invalid
+        if m.NAV[m.navIdx].id = "home" then homeContinue = IsHomeContinueShelf()
+    end if
     if homeContinue and not IsCurrentHomeContinueItem(it) then return
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
