@@ -11,8 +11,8 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
@@ -26,8 +26,12 @@ sub Main()
     HighlightSettings()
     check_value("Only reproduction panel visible initially", true, m.categoryPanels[0].visible = true and m.categoryPanels[1].visible = false)
     onKeyEvent("OK",true)
+    check_value("Playback category enters explicit next episode action", true, m.settingsInActions and m.idx = 4 and m.activations = 0)
+    onKeyEvent("back",true)
+    onKeyEvent("down",true)
+    onKeyEvent("OK",true)
     check_value("Read-only category does not invoke an action", 0, m.activations)
-    for i = 1 to 5
+    for i = 1 to 4
         onKeyEvent("down",true)
     end for
     check_value("Navigate to history and favorites without action", true, m.categoryIdx = 5 and m.categoryPanels[5].visible = true and not m.categoryPanels[0].visible and m.activations = 0)
