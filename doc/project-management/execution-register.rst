@@ -299,3 +299,35 @@ unidades por ausencia de ancestro ni se crea nuevo libro.
 El carril multimedia experimental y el publicador de workflows
 siguen separados del candidato productivo. DevOps mantiene
 verificación independiente de las condiciones de publicación.
+
+Continuidad del candidato integrado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte material 5dfa2698ae1c477c587ac3e86b95430b7049eb1a
+incorpora avances de Inicio, persistencia de Favoritos, protección
+de catálogo/temporadas y control del sobre de merge hospedado.
+Los OID de trabajo y resultados dirigidos independientes se
+conservan en :doc:`/requirements/traceability`. El registro no
+cambia las 27 etiquetas, 19 claves, 23 P0 y cuatro P1: 20 I-F,
+tres I-D y cuatro P-R. Ninguna se adjudica por estos resultados.
+
+Siguiente trabajo priorizado: SceneGraph/Quality, UX-02 y acceso
+contextual desde Inicio; Catalog/Library/Quality, CAT-02 y
+conservación de resultados/propiedad de solicitudes; Security,
+Portal y Library, SEC-01 y la matriz de almacenamiento e
+identidades. Video/Media/Audio y Roku Engineering conservan
+la cualificación de las rutas integrales bajo los contratos
+nativos y Modelo B, sin incorporar el motor experimental ni
+Bridge obligatorio. Documentation, BA y PM mantienen las
+revisiones pendientes en el registro existente, incluida la
+conciliación P0 XPR-KU-00057 y las dependencias de evidencia.
+
+Build/Quality verifica el candidato exacto, sin confundir CI,
+compuerta, construcción, instalación ni aceptación. LAB-0014
+permanece bloqueado mientras no se acrediten las compuertas
+y admisiones aplicables; no se construye por esta actualización.
+Preservar los laboratorios anteriores. La verificación física
+3940MX y 3930RW, instalación y promoción estable mantienen
+sus autorizaciones independientes. DevOps mantiene separadas
+las pruebas locales de la autenticación/publicación real y
+del publicador privilegiado. No se programan ejecuciones futuras.
