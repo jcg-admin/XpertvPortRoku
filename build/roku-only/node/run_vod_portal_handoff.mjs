@@ -28,6 +28,7 @@ const fixtures = ["../../../.agents/workspace/product-characterization/runs/coor
   "VodPortalHandoffFixture.brs", "../../../tests/roku/check_value.brs"].map((file) =>
   readFileSync(new URL(file, import.meta.url), "utf8"));
 fixtures[0] = fixtures[0].split("sub Main()")[0];
+if (player.includes("VodQualityPreference()")) routines.push(readFileSync(join(source, "source/VodQualityPreference.brs"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-portal-handoff-"));
 try {
   const entry = join(dir, "Probe.brs");

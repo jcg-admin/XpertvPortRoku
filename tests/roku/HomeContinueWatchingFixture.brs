@@ -95,7 +95,7 @@ sub Main()
     m.remotePages = 0 : m.player = {visible:false}
     m.vodDetailOverlay = {visible:true}
     LoadCategoriesForSection()
-    check_value("Home exposes real continue and exploration choices", true, m.categories.Count() = 2 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore")
+    check_value("Home exposes real continue and exploration choices", true, m.categories.Count() = 3 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore" and m.categories[2].homeShelf = "recent")
     check_value("Continue uses exact scoped incomplete unique history and progress", true, m.items.Count() = 2 and m.items[0].name = "Episode" and m.items[1].name = "Movie")
     check_value("Local shelf does not request catalog pages", 0,m.remotePages)
     check_value("Continuation progress is not fabricated", true, m.items.Count() = 2 and m.items[0]._homeWatchPosition = 42 and m.items[1]._homeWatchPosition = 15)
@@ -115,9 +115,38 @@ sub Main()
     m.catIdx = 1
     if m.categories.Count() > 1 then LoadItemsForCurrentCategory()
     check_value("Exploration still requests genuine catalog", 1,m.remotePages)
+    LoadCategoriesForSection()
+    m.opened = invalid : m.started = invalid : m.offered = invalid
+    if m.categories.Count() = 3
+        m.catIdx = 2
+        LoadItemsForCurrentCategory()
+    end if
+    check_value("Recent VOD reads real unique admitted local history", true, m.items.Count() = 4 and m.items[0].name = "Episode" and m.items[2].name = "Completed" and m.items[3].name = "Duplicate progress")
+    check_value("Local recent shelf has no fabricated progress", true, m.items.Count() > 2 and m.items[2]._homeWatchPosition = invalid)
+    check_value("Recent shelf loads without catalog request", 1,m.remotePages)
+    check_value("Recent shelf does not start playback", invalid,m.started)
+    if m.categories.Count() = 3 and m.items.Count() > 0
+        OpenItem(0)
+        if m.opened <> invalid then StartVodDetailPlayback("choose")
+    end if
+    check_value("Recent episode chooses exact historical parent without autoplay",true,m.offered <> invalid and m.offered[1] = "season" and m.started = invalid)
+    m.content = {visible:false} : m.rail = {visible:false}
+    m.region = "grid" : m.gridIdx = 0
+    m.top = {SetFocus:RecentFixtureFocus,visible:true,focused:false}
+    m.vodDetailOverlay = {visible:true,GetChildren:RecentFixtureChildren,RemoveChildren:RecentFixtureRemove}
+    first = m.history.Shift()
+    m.history.Push(first)
+    if m.categories.Count() = 3 and m.opened <> invalid then CloseVodDetail()
+    check_value("Closing actual detail returns to original local shelf and focus", true,m.top.focused and m.catIdx = 2 and m.region = "grid" and m.content.visible and m.rail.visible and not m.vodDetailOverlay.visible)
+    selected = m.items[m.gridIdx]
+    check_value("Return preserves exact episode when history ordering changes", true,selected <> invalid and selected.contentId = "same" and selected._historySeriesContentId = "season")
+    m.scope = other : m.opened = invalid
+    if m.categories.Count() = 3 then OpenItem(m.gridIdx)
+    check_value("Recent old scope rejects playback and refreshes own rows",true,m.opened = invalid and m.items.Count() = 1 and m.items[0].name = "Foreign")
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.history = [] : m.progress = []
     LoadCategoriesForSection()
-    check_value("Empty continuation remains understandable without fake recommendations", true,m.categories.Count() = 2 and m.catIdx = 1)
+    check_value("Empty continuation remains understandable without fake recommendations", true,m.categories.Count() = 3 and m.catIdx = 1)
     check_value("Empty continuation does not fabricate rows", 0,m.items.Count())
 end sub
 
@@ -279,3 +308,26 @@ end function
 function RemoveEventValue() as Dynamic
     return m.value
 end function
+
+function VodCacheArtwork(value as Dynamic) as Boolean
+    return false
+end function
+
+sub RecentFixtureFocus(value as Boolean)
+    m.focused = value
+end sub
+function RecentFixtureChildren(count as Integer, index as Integer) as Object
+    return []
+end function
+sub RecentFixtureRemove(rows as Object)
+end sub
+sub RetireEpisodePosterArtwork()
+end sub
+sub RetireVodDetailPoster()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailTask()
+end sub
+sub RetireVodDetailProbe()
+end sub

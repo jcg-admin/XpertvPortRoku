@@ -22,6 +22,7 @@ sub OnDisplayMode(event as Object)
         m.playerBg.width = 1920
         m.playerBg.height = 1080
         if m.videoFrame <> invalid then m.videoFrame.clippingRect = [0, 0, 1920, 1080]
+        m.screenModeIdx = ScreenModePreference()
         ApplyScreenFormat()
     end if
     ' El viewport visible, no el Video ampliado por zoom, posee la geometría.
@@ -39,15 +40,7 @@ sub OnDisplayMode(event as Object)
     end if
     RefreshPlaybackForeground()
 end sub
-function ScreenFormats() as Object
-    return [
-        { name: "Original (Auto)", x: 0,    y: 0,    w: 1920, h: 1080 },
-        { name: "Zoom Cine (115%)", x: -144, y: -81,  w: 2208, h: 1242 },
-        { name: "Llenar Pantalla (134%)", x: -326, y: -184, w: 2572, h: 1448 },
-        { name: "Zoom Máximo (150%)", x: -480, y: -270, w: 2880, h: 1620 },
-        { name: "Compacto (92%)", x: 77,   y: 43,   w: 1766, h: 994 }
-    ]
-end function
+
 
 sub ApplyScreenFormat()
     if m.video = invalid then return

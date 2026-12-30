@@ -45,8 +45,10 @@ Asignaciones vigentes por alcance
 
 La autoridad para la siguiente etapa protegida es :ref:`xpr-dec-0002`;
 el cumplimiento local de la revisión de carrera está en
-:ref:`xpr-act-0002`. Stage permanece pendiente de aprobación y ejecución,
-sin aceptación. Las asignaciones explícitas de la ronda se consultan
+:ref:`xpr-act-0002`. Stage estuvo pendiente en el corte anterior; posteriormente Dirección
+informó aprobación, recuperación e integración de PR #41. CI alojada
+52709920481 PASS sobre 96570e55; punta experimental 708996ac.
+No constituye aceptación del producto. Las asignaciones explícitas de la ronda se consultan
 en :ref:`xpr-act-0003` (BA), :ref:`xpr-act-0004` (Architecture),
 :ref:`xpr-act-0005` (Quality), :ref:`xpr-act-0006` (Product) y
 :ref:`xpr-act-0007` (Video/Audio). La auditoría complementaria, el
@@ -55,3 +57,29 @@ caso Search y la corrección documental están en :ref:`xpr-act-0008`,
 pendiente de un libro reconstruido y verificado. El registro conserva los responsables,
 rutas, criterios y límites; no se reemplaza el catálogo histórico de
 tareas ni se suma evidencia de cohortes distintas.
+
+
+Relevo operativo de Dirección
+-----------------------------
+
+Al 30 de diciembre, Coordinación recibe autorización acotada para
+conciliar PR #25 y, después, PR #28. PM/BA conservan
+``secure-workflow-publication`` como clave canónica y controlan la
+dependencia y avance; Architecture revisa la conservación de ambas
+extensiones de media.rst; DevOps/Security fijan base/head exactos y
+verifican la genealogía sin excepciones generales; Quality revisa
+independientemente los controles y CI del corte; Documentation
+registra la integración y retiro sólo tras evidencia. No se abren
+actividades duplicadas. En este corte la conciliación está en proceso,
+no se adjudica el producto ni se modifica LAB-0013.
+
+POST: PR #25 integrado en experimental f8ccce6612d6661e1969bae09db5e59d33e89320;
+CI 52716941219 y limpieza 52717303258 SUCCESS comprobadas. PM
+libera la dependencia de #25 para continuar #28; no da por
+integrado #28 ni acepta producto en este corte.
+
+POST: conciliación #28 integrada en 1fe67699ac5d828365cd5da1108f0329c3a84635,
+preservando 65166f0d y el merge be025f25. Rechazo inicial por
+conflicto conservado, recepción separada 52718211958, CI
+52718420380 y limpiezas 52718754332/52718997880 SUCCESS.
+Concluye esta recuperación puntual, no la cualificación del motor.

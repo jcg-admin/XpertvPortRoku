@@ -52,7 +52,8 @@ const parts = [
   routine(player, "OnStatusMessage"),
   routine(player, "SetPlaybackUiState"),
   ...(player.includes("sub RefreshPlaybackForeground(") ? [routine(player, "RefreshPlaybackForeground")] : []),
-  ...["OnDisplayMode", "ApplyScreenFormat", "ScreenFormats"].map((symbol) => routine(layout, symbol)),
+  ...["OnDisplayMode", "ApplyScreenFormat"].map((symbol) => routine(layout, symbol)), routine(readFileSync(join(source, "source/ScreenModePreference.brs"),"utf8"),"ScreenFormats"),
+  "function ScreenModePreference() as Integer\nif m.screenModeIdx = invalid then return 0\nreturn m.screenModeIdx\nend function",
   phases || menu || foreground ? fixture.replace(routine(fixture, "ClosePlayerMenu"), "") : fixture,
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];

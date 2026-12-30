@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -8,7 +9,7 @@ const [source,brs]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
-const code=["CurrentVodPageCacheKey","RememberVodPageCache","RestoreVodPageCache","StoreCatalogCacheEntry"].map(n=>routine(home,n)).filter(Boolean);
+const code=["CurrentVodPageCacheKey","RememberVodPageCache","RestoreVodPageCache","StoreCatalogCacheEntry","IsHomeShelf"].map(n=>routine(home,n)).filter(Boolean);
 if (!routine(home,"CurrentVodPageCacheKey")) code.push(`function CurrentVodPageCacheKey() as Dynamic
  return invalid
 end function
@@ -23,6 +24,9 @@ for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCac
  if (block) code.push(block);
 }
 if (!routine(home,"RememberVodCacheFocus")) code.push("sub RememberVodCacheFocus()\nend sub", "function HasCurrentVodCacheFocus() as Boolean\nreturn false\nend function");
+const metadata=readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8");
+for (const name of ["VodCacheMetadataRow","VodCacheMetadataScalar","VodCacheArtwork"]) code.push(routine(metadata,name));
+code.push(routine(home,"HasPlayableEpisodeId"));
 const viewport=readFileSync(join(source,"source/CatalogViewport.brs"),"utf8");
 code.push(routine(viewport,"CatalogViewportOffset"),routine(context,"WatchContextId"));
 const response=routine(home,"OnVodPageResp");
@@ -38,10 +42,11 @@ assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveV
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
 try {
  const script=join(work,"Probe.brs");
- writeFileSync(script,[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ const blocks=[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
+ writeFileSync(script,[...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(31).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(34).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

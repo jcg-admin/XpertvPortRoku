@@ -2,8 +2,9 @@
 <component name="SetupScreen" extends="Group">
   <interface>
     <field id="status" type="string" alias="setupHint.text" />
-    <field id="busy" type="boolean" value="false" alias="busyGroup.visible" />
+    <field id="busy" type="boolean" value="false" onChange="OnSetupBusyChanged" />
   </interface>
+  <script type="text/brightscript" uri="pkg:/components/SetupScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
     <Poster id="setupBrand"
@@ -11,11 +12,11 @@
       width="890" height="308"
       translation="[515,343]"
       loadDisplayMode="scaleToFit" />
-    <Rectangle width="1400" height="168" translation="[260,820]" color="0x101F38D9" />
+    <Rectangle id="setupPanel" width="1400" height="242" translation="[260,756]" color="0x101F38D9" />
     <Group id="busyGroup" visible="false">
-      <BusySpinner id="setupSpinner" translation="[300,870]" />
-      <Label text="Atrás: cancelar intento" translation="[420,950]"
-        width="1160" height="32" color="0xA9BFD6FF" horizAlign="left" />
+      <LoadingIndicator id="setupSpinner" translation="[932,774]" spinnerSize="56" control="stop" />
+      <Label id="setupCancel" text="Atrás: cancelar intento" translation="[380,952]"
+        width="1160" height="32" color="0xA9BFD6FF" horizAlign="center" />
     </Group>
     <Label id="setupHint"
       text="Conectando con XuperTV..."
@@ -25,8 +26,8 @@
       wrap="true"
       maxLines="3"
       width="1160"
-      height="124"
-      translation="[400,820]">
+      height="108"
+      translation="[380,836]">
       <Font role="font" uri="font:MediumBoldSystemFont" size="28" />
     </Label>
   </children>

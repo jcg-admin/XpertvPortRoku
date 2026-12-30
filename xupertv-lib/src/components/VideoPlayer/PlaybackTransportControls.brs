@@ -70,6 +70,8 @@ function PlaybackTransportAdmitted(cmd as Dynamic, mode as Dynamic, pending as B
     ' Los subtítulos pertenecen al título y no al Video en transición.
     if cmd <> "playpause" and not seek then return true
     if pending or not hasContent or (seek and mode <> "vod") then return false
+    ' No reemplazar progreso o recuperación antes de que el Video esté establecido.
+    if seek then return state = "playing" or state = "paused" or state = "buffering"
     return state <> "error" and state <> "stopped" and state <> "stopping" and state <> "finished" and state <> "closed"
 end function
 sub NudgeSub(delta as Float)

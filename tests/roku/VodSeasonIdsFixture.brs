@@ -342,7 +342,7 @@ end sub
 function CurrentWatchScope() as Dynamic
     return m.testScope
 end function
-function IsHomeContinueShelf() as Boolean
+function IsHomeShelf(shelf = "continue" as String) as Boolean
     return false
 end function
 
@@ -423,6 +423,24 @@ sub CheckMetadataCache()
     CloseVodDetail()
     OpenVodDetail({contentId:"movie-1"})
     check_value("Oversized field is not retained", true, m.detailTask <> invalid)
+    CloseVodDetail()
+    m.NAV = [{id:"series"}]
+    OpenVodDetail({contentId:"other-series",programType:"teleplay"})
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{simpleProgramList:[{contentId:"other-first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"other-series",seasonNumber:1},{contentId:"other-second",seasonNumber:2}]}}))
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"other-second",_homeContinueScope:"v1:"+String(64,"b"),simpleProgramList:[{contentId:"foreign-episode"}]}}))
+    season = m.vodDetailSeasons[1]
+    check_value("Season with contradictory ownership marker cannot publish",true,season.failed=true and season.episodes.Count()=0)
+    check_value("Foreign season metadata cannot enter cache",true,Instr(1,FormatJson(m.vodMetadataCache),"foreign-episode")=0)
+    CloseVodDetail()
+    m.NAV = [{id:"movies"}]
+    projected = VodCacheMetadataRow({contentId:"restored-page",programType:"movie",type:"1",contentVersion:"version-2",url:"https://fixture.invalid/stream.m3u8",license:{token:"private"}},false)
+    restored = ParseJson(FormatJson(projected))
+    OpenVodDetail(restored)
+    check_value("Projected restored page opens fresh detail by exact identity", true,m.detailTask <> invalid and m.requests[m.requests.Count()-1]="restored-page" and m.vodDetailReqType="1" and restored.url=invalid and restored.license=invalid)
+
+
 end sub
 
 sub CheckDetailCoalescing()

@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 /** Ejercita la paginación real con tareas y renderizado sintéticos. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -45,7 +46,7 @@ if (categorySwitch) symbols.push("LoadItemsForCurrentCategory");
 if (partialBack) symbols.push("MoveBack", "HasRetainedLiveCategoryStatus", "CanRetainLivePreview", "HasActiveLivePreview", "IsLocked", "IsLivePreviewCategoryProtected");
 if (partialBack || totalContract) symbols.push("Move");
 if (app.includes("ResolveHomeSignalOwner(")) symbols.push("ResolveHomeSignalOwner");
-if (app.includes("function IsHomeContinueShelf(")) symbols.push("IsHomeContinueShelf");
+if (app.includes("function IsHomeShelf(")) symbols.push("IsHomeShelf");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("CurrentVodPageCacheKey(")) {
@@ -107,7 +108,8 @@ try {
       .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
   }
   if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
-  writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
+  const allBlocks = [...blocks, fixtureCode, check];
+  writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   if (requestedPhase === "identity-red") {

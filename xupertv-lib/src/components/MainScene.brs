@@ -178,6 +178,15 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("ClearHistoryMemory")
     else if action = "favoritesCleared"
         m.homeScreen.CallFunc("ClearFavoritesMemory")
+    else if action = "runtimeDiagnosticRefresh"
+        player = m.homeScreen.FindNode("player")
+        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player)
+        m.settingsScreen.CallFunc("SetRuntimeDiagnostic", observation)
+    else if action = "temporaryCacheClear"
+        scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")
+        if scope = invalid then return
+        result = m.homeScreen.CallFunc("ClearTemporaryCatalogCache", scope)
+        m.settingsScreen.CallFunc("ShowTemporaryCacheResult", result)
     else if action = "close"
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
@@ -384,6 +393,7 @@ sub OnRenewActive(event as Object)
         portalCode: portalCode,
         watchScope: nextWatchScope,
         watchMigrationScope: pendingWatchMigration,
+        watchMigrationBinding: WatchMigrationBinding(pendingWatchMigration, nextWatchScope),
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false

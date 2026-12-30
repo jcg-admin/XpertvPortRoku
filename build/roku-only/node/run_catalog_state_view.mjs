@@ -22,7 +22,7 @@ if (available) {
   assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
-if (available) names.push("HandleRemoteKey", "CycleVodFilter", "ApplyVodFilter", "IsVodFilterContext", "ItemCode");
+if (available) names.push("HandleRemoteKey", "IsHomeShelf", "CycleVodFilter", "ApplyVodFilter", "IsVodFilterContext", "ItemCode");
 else names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
 const routines = names.map(name => {
   const match = home.match(new RegExp(

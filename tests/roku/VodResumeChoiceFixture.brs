@@ -1,3 +1,12 @@
+function FakeResumePreferenceRegistry() as Object
+    return {resumePreference:m.resumePreference, Exists:ResumePreferenceExists, Read:ResumePreferenceRead}
+end function
+function ResumePreferenceExists(key as String) as Boolean
+    return m.resumePreference <> invalid
+end function
+function ResumePreferenceRead(key as String) as Dynamic
+    return m.resumePreference
+end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
@@ -133,5 +142,24 @@ sub Main()
     check_value("Account change rejects old dialog even for same position", true, m.starts = before and m.vodDetailWarning = invalid)
     request.mode = "resume"
     check_value("Account change rejects earlier explicit request", 0, ResolveExplicitVodResume(request,"episode","season"))
+    m.scope = "scope-fixture-a"
+    m.vodDetailOverlay.visible = true
+    m.resumePreference = "start"
+    before = m.starts
+    StartVodDetailPlayback("choose")
+    first = m.vodDetailWarning
+    check_value("Preferred start is presented first without starting",true,m.starts = before and first.buttons[0] = "Reproducir desde el principio" and first.buttons[1] = "Continuar viendo")
+    m.resumePreference = "resume"
+    OnVodResumeChoice(ResumeEvent(first,1))
+    check_value("Opened dialogue retains the meaning of its selected index",true,m.starts = before + 1 and m.sent <> invalid)
+    m.vodDetailOverlay.visible = true
+    m.resumePreference = "start"
+    StartVodDetailPlayback("choose")
+    OnVodResumeChoice(ResumeEvent(m.vodDetailWarning,0))
+    check_value("Explicit start never sends a resume request",true,m.starts = before + 2 and m.sent = invalid)
+    m.vodDetailOverlay.visible = true
+    StartVodDetailPlayback("choose")
+    OnVodResumeChoice(ResumeEvent(m.vodDetailWarning,2))
+    check_value("Cancellation starts nothing regardless of preference",true,m.starts = before + 2 and m.vodDetailOverlay.visible)
     print "FAILURES=";m.failures
 end sub

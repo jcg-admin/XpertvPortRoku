@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -8,7 +9,7 @@ const [source,brs,mode]=process.argv.slice(2);
 const inflight=mode==="inflight";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
-const names=["HandleRemoteKey","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
+const names=["HandleRemoteKey","IsHomeShelf","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
 if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed");
 const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -25,8 +26,9 @@ for(const name of ["SearchNavigationRestoreFixture.brs","check_value.brs"]){
 }
 const dir=mkdtempSync(join(tmpdir(),"xpr-search-restore-"));
 try{
+  parts.push(...liveCatalogCacheFunctions(source,parts));
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?16:26);assert.doesNotMatch(r.stdout,/^FAIL /m);
+  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?16:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
 } finally{rmSync(dir,{recursive:true,force:true});}

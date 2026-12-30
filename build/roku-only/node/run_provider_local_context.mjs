@@ -10,6 +10,12 @@ assert.ok(["red","green"].includes(phase));
 const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
   "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
+const hash=pair=>"v1:"+createHash("sha256").update(pair).digest("hex");
+const previous=hash(pairs[0]);
+const successor=hash(pairs[2]);
+const foreign=hash(pairs[3]);
+pairs.push("watch-migration-v1:"+successor+":"+previous,
+  "watch-migration-v1:"+successor+":"+foreign);
 const branches=pairs.map(pair=>`if pair = "${pair}" then return "v1:${createHash("sha256").update(pair).digest("hex")}"`);
 const context=actual.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"MigrationRegistry()").replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,`function WatchScopeDigest(pair as String) as Dynamic
 ${branches.join("\n")}
@@ -24,7 +30,7 @@ try {
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,26);
+  assert.equal(marks.length,31);
   const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
   if(phase==="green") assert.deepEqual(failed,[]);
   else assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));

@@ -246,3 +246,26 @@ y está registrada en :ref:`xpr-act-0002`. Antes de PR o merge se
 revalidan ancla y destino por el riesgo de deriva entre referencias.
 Stage espera aprobación; no consta una publicación nueva por el
 controlador ni se promueve o elimina una rama por esta comprobación.
+
+POST 30 de diciembre: la configuración inicial y aprobación protegida
+reportadas por Dirección permiten la recuperación del workflow; el
+PR #41 se integró en la línea experimental. Punta observada
+``708996ac8baa3ea83e4ad1a54757d0fe314dea0e``; develop observado
+``080a98a014630ab3cc87fff81982b59bbf11d7de``. CI experimental
+52709920481 aprobó ``96570e55bce96cf66ec9ed5d61fbb0daba994a9c``.
+Dirección libera la conciliación independiente #25 y luego #28;
+no se declara integración en este registro hasta verificar los OID.
+No cambiar la reserva del controlador por este relevo. Auto-merge y
+eliminación automática habilitados según Dirección no acreditan
+inscripción de cada PR ni retiro efectivo de una rama; verificar el
+estado y ascendencia antes de eliminar referencias.
+
+POST: punta experimental comprobada f8ccce6612d6661e1969bae09db5e59d33e89320
+tras PR #25, CI experimental 52716941219 SUCCESS; verificación y
+limpieza 52717303258 SUCCESS. #28 se concilia sobre la línea
+resultante; no se atribuye el resultado a otros PR.
+
+POST: avance experimental PR #28 a 1fe67699ac5d828365cd5da1108f0329c3a84635;
+padres f8ccce66 y be025f25, head original 65166f0d ancestral.
+CI 52718420380 y limpiezas 52718754332/52718997880 SUCCESS.
+Conservar rama experimental independiente, no promover producto.

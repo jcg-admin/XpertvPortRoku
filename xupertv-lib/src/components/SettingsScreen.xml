@@ -2,6 +2,9 @@
 <component name="SettingsScreen" extends="Group">
   <interface>
     <field id="action" type="string" alwaysNotify="true" />
+    <function name="SetRuntimeDiagnostic" />
+    <function name="TakeTemporaryCacheRequest" />
+    <function name="ShowTemporaryCacheResult" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
@@ -17,8 +20,11 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodResumePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScreenModePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodQualityPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
@@ -64,6 +70,16 @@
       <Rectangle id="optBg6" translation="[0,518]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame6" translation="[0,518]" frameWidth="1200" frameHeight="58" visible="false" />
       <Label id="opt6" text="Intervalo de avance/retroceso: 15 s · OK: 30 s" translation="[24,518]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg11" translation="[0,588]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame11" translation="[0,588]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt11" text="Calidad inicial VOD: Automática" translation="[24,588]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg12" translation="[0,652]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame12" translation="[0,652]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt12" text="Primera opción al retomar: Continuar viendo" translation="[24,652]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
@@ -115,11 +131,16 @@
       <Label text="Pantalla" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label text="El formato de pantalla se elige desde las opciones del reproductor." translation="[0,100]" width="1200" height="100" color="0xE2E8F0FF" wrap="true">
+      <Label text="Formato visual para reproducción a pantalla completa (no cambia la resolución de salida)." translation="[0,100]" width="1200" height="100" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Label text="La salida de video y la interfaz actuales se consultan en Información del sistema." translation="[0,230]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg10" translation="[0,370]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame10" translation="[0,370]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt10" text="Formato: Original (Auto)" translation="[24,370]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg3" translation="[88,424]" width="418" height="72" color="0x101F38FF" />
@@ -137,9 +158,12 @@
       <Label id="observabilityDiagnostic" translation="[0,200]" width="1200" height="110" wrap="true" color="0xA4DEFFFF">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Rectangle id="optBg3" translation="[0,360]" width="1200" height="72" color="0x101F38FF" />
-      <FocusFrame id="optFrame3" translation="[0,360]" frameWidth="1200" frameHeight="72" visible="false" />
-      <Label id="opt3" text="Actualizar estado de red de Roku" translation="[24,360]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
+      <Label id="runtimeDiagnostic" translation="[0,318]" width="1200" height="142" wrap="true" color="0xE2E8F0FF">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg3" translation="[0,482]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame3" translation="[0,482]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt3" text="Actualizar observaciones locales" translation="[24,482]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
@@ -161,8 +185,13 @@
       <Label id="storageSnapshot" text="Contexto local no disponible." translation="[0,306]" width="1200" height="90" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
-      <Label text="No mide espacio de disco ni uso de caché. Para eliminar historial o favoritos, usa su categoría." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
+      <Label text="No mide espacio de disco ni uso de caché. Se conservan historial, favoritos, progreso y preferencias." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg13" translation="[0,558]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame13" translation="[0,558]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt13" text="Limpiar caché temporal" translation="[24,558]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg5" translation="[88,592]" width="418" height="72" color="0x101F38FF" />

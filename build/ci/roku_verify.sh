@@ -140,7 +140,17 @@ run_directed run_settings_storage_diagnostic green
 run_directed run_settings_audio_preference green
 run_directed run_settings_seek_preference green
 run_directed run_settings_subtitle_presentation green
+run_directed run_settings_screen_preference green
+run_directed run_settings_vod_quality green
+run_directed run_settings_vod_resume green
+run_directed run_temporary_cache_action green
+run_directed run_settings_runtime_observation green
+run_directed run_debug_screen_interaction green
 run_directed run_home_header_geometry green
+run_directed run_live_catalog_layout green
+run_directed run_live_preview_owner green
+run_directed run_catalog_viewport after
+run_directed run_category_rail_layout after
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green
@@ -152,6 +162,7 @@ run_directed run_vod_favorites preservation-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
+run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green
 run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
@@ -172,6 +183,7 @@ run_directed run_vod_seek_intent geometry-green
 run_directed run_vod_seek_burst green
 run_directed run_vod_seek_burst interval-green
 run_directed run_vod_pause_ownership green
+run_directed run_transport_guard renderer-state-green
 run_directed run_vod_unknown deferred-rejected-green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
@@ -179,6 +191,7 @@ run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
 run_directed run_retained_episode_list green
+run_directed run_composite_vod_journey green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
@@ -193,6 +206,7 @@ run_directed run_home_continue_watching green
 run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
+run_directed run_search_scope_return green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
@@ -254,6 +268,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
+run_directed run_subtitle_lifecycle seek-clock-green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_subtitle_selection green
@@ -274,6 +289,10 @@ run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
+run_directed run_vod_terminal_error home-retry
+run_directed run_vod_format_help focus-green
+run_directed run_vod_format_help four-k-help
+run_directed run_vod_format_help denial-green
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
 run_directed run_caption_roster override-green
@@ -285,6 +304,7 @@ run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_score_capability hevc-conflict-green
+run_directed run_initial_native_priority quality-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 run_directed run_player_menu_rows effective-summary-green

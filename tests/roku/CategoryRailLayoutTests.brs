@@ -43,7 +43,7 @@ sub Main()
     check_value("Focused selected category gets the ring", true, first.children[0].blendColor = "0xFFFFFF2A" and second.children[0].uri = "pkg:/images/ui/focus_ring.9.png")
     m.region = "grid"
     RenderCategories()
-    check_value("Selected chip outside categories has no focus ring", true, m.catRow.children[1].children[0].blendColor = "0xD8B4FE66")
+    check_value("Selected chip outside categories has no focus ring", true, m.catRow.children[1].children[0].blendColor = "0x39BBFF66" and m.catRow.children[1].children[0].uri = "pkg:/images/ui/pill_white.9.png")
     long = String(100, "W")
     ConfigureRail("movies", "cats", 2, [{name:long}, {name:long}, {name:long}, {name:"next"}])
     RenderCategories()

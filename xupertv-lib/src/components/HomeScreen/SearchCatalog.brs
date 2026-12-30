@@ -269,18 +269,41 @@ function UniqueSearchFocusIndex(rows as Object, key as String) as Integer
 end function
 
 sub RememberSearchNavigation()
+    previous = m.searchSnapshot
     m.searchSnapshot = invalid
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) or m.searchViewScope <> scope then return
     term = SafeStr(m.searchQuery)
     if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
-    snapshot = {scope:scope,query:term,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
+    now = CreateObject("roDateTime").AsSeconds()
+    at = now
+    if previous <> invalid
+        if previous.scope = scope and previous.query = term then at = previous.at
+    end if
+    snapshot = {scope:scope,query:term,at:at,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
     if m.searchTask <> invalid
         snapshot.failed = true
         if m.rawItems.Count() = 0 then snapshot.state = "error"
     end if
     encoded = ""
-    if m.rawItems.Count() <= 128 then encoded = FormatJson(m.rawItems)
+    if m.rawItems.Count() <= 128
+        projected = []
+        complete = true
+        for each row in m.rawItems
+            item = VodCacheMetadataRow(row,false)
+            if item = invalid or not IsMergeableVodRow(row) or not WatchContextId(SafeStr(row.contentId))
+                complete = false
+                exit for
+            end if
+            if row._searchResultKind <> "resourceList" and row._searchResultKind <> "seriesList"
+                complete = false
+                exit for
+            end if
+            item._searchResultKind = row._searchResultKind
+            projected.Push(item)
+        end for
+        if complete then encoded = FormatJson(projected)
+    end if
     if Len(encoded) = 0 or Len(encoded) > 131072
         ' Mantener la consulta, no truncar resultados ni simular agotamiento.
         snapshot.rowsJson = "[]"
@@ -306,6 +329,19 @@ end sub
 function RestoreSearchNavigation() as Boolean
     if not SearchSnapshotAvailable() then return false
     entry = m.searchSnapshot
+    now = CreateObject("roDateTime").AsSeconds()
+    expired = entry.at = invalid
+    if not expired then expired = now < entry.at or now - entry.at >= 120
+    if expired
+        entry.rowsJson = "[]"
+        entry.page = 0
+        entry.exhausted = false
+        entry.partial = false
+        entry.failed = true
+        entry.state = "error"
+        entry.focusKey = ""
+        entry.offset = 0
+    end if
     rows = ParseJson(entry.rowsJson)
     if Type(rows) <> "roArray" then return false
     allowed = []
@@ -344,6 +380,7 @@ function RestoreSearchNavigation() as Boolean
         m.gridState = "error"
         m.gridErrorScope = "search"
         m.errorDetail = "Búsqueda: carga interrumpida. OK para reintentar."
+        if expired then m.errorDetail = "Búsqueda: resultados vencidos. OK para actualizar."
     end if
     m.region = "grid"
     m.pendingEnter = false
@@ -352,7 +389,37 @@ function RestoreSearchNavigation() as Boolean
 end function
 
 sub ClearRetiredSearchView()
+    ' Un cambio de contexto retira también la ficha y el renderer que la
+    ' búsqueda abrió; reiniciar resultados dentro del mismo ámbito no lo hace.
+    ownerChanged = m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    restoreFocus = false
     RetireSearchTask()
+    if ownerChanged
+        m.vodPlaybackScope = invalid
+        m.lastVodPlaybackItem = invalid
+        m.vodRetrySnapshot = invalid
+        m.vodErrorActive = false
+        m.vodErrorDetail = invalid
+        if m.player <> invalid then m.player.episodeNavigation = {}
+        if m.pinDlg <> invalid or m.pinVodDetailOwner <> invalid or m.vodDetailPinGrant <> invalid then RetirePinContext()
+        if m.codecWarningDlg <> invalid then RetireCodecWarning()
+        if m.vodDetailMode <> invalid and m.vodDetailMode <> ""
+            restoreFocus = true
+            CloseVodDetail(false)
+        end if
+        if m.player <> invalid
+            if m.player.visible or m.vodRetainedDetail <> invalid
+                restoreFocus = true
+                ClosePlayer(false)
+            end if
+        end if
+        m.vodDetailItem = invalid
+        m.vodDetailData = invalid
+        m.vodDetailSeries = invalid
+        m.vodDetailSeriesData = invalid
+        m.vodDetailSeasons = []
+        m.vodDetailLoading = false
+    end if
     m.searchSnapshot = invalid
     m.searchViewScope = invalid
     m.searchViewScopeBound = false
@@ -372,6 +439,9 @@ sub ClearRetiredSearchView()
     m.region = "grid"
     m.tileGridSignature = ""
     RenderHeader() : RenderCategories() : RenderGrid()
+    if restoreFocus and m.top <> invalid
+        if m.top.visible = true then m.top.SetFocus(true)
+    end if
 end sub
 
 function SearchTypeFilterValue() as String

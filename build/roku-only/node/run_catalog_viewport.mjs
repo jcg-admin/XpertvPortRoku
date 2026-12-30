@@ -1,14 +1,13 @@
-import {rokuHarnessURL} from "./roku_harness_source.mjs";
+import {runDirectedBrs} from "./directed_brs.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
-const [interpreter, phase] = process.argv.slice(2);
+import {join} from "node:path";
+const [source, interpreter, phase] = process.argv.slice(2);
+assert.ok(source && interpreter);
 assert.ok(["before", "after"].includes(phase));
-const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const read = path => readFileSync(path.startsWith("roku:/") ? join(source, path.slice(6)) : new URL("../../../"+path, import.meta.url), "utf8");
 const home = "roku:/components/HomeScreen/HomeScreen";
 const theme = "roku:/source/VisualTheme.brs";
 const program = [];
@@ -34,12 +33,12 @@ try {
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [...program, read("tests/roku/CatalogViewportTests.brs"),
     read("tests/roku/check_value.brs")].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(interpreter, ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(11).fill("PASS"));
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

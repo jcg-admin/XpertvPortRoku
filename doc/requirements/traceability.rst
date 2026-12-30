@@ -1156,3 +1156,451 @@ reproducido en 797ed9de; no se relaja ni acredita. Integración
 verificación independiente exacta del nuevo corte pendiente.
 Quality Gate NO-GO hasta evidencia; no aceptación SEC-01, red,
 físico, nueva exportación RTM ni selección de LAB-0013.
+
+Conciliación de corte integrado y reservas de la siguiente ola
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En develop ``080a98a014630ab3cc87fff81982b59bbf11d7de`` se
+contaron las filas explícitas del mapa, no menciones de etiquetas:
+27 etiquetas, 23 P0 y cuatro P1, enlazadas a 19 claves únicas del
+backlog. PR #48 integra la fuente ``82d69cbe0370ebf2276f2aa8ce7021036e2e6e8d``;
+CI hospedada 52706568823 PASS, CI local 402, 131 invocaciones
+dirigidas, replay 362/362, BSC host9/lib147 e histórico121/121.
+No se transfiere el resultado a todas las filas ni se acredita
+aceptación. Se preservan los antecedentes de fallos y NOT_RUN.
+
+Reservas operativas por primera frontera de ejecución; cada agente
+confirma el defecto local reproducible, ejecuta RED/GREEN, conserva
+regresiones y entrega revisión, prueba y límite a Quality. No se
+duplican PBI, tareas ni poblaciones por etiquetas compartidas.
+PM mantiene WIP y BA el vínculo de aceptación; el producto no espera
+la conciliación de la rama experimental.
+
+.. list-table:: Frentes y dependencias
+   :header-rows: 1
+
+   * - Claves canónicas
+     - Etiquetas
+     - Reserva y criterio local
+   * - startup-remote-config-boundary
+     - UX-01
+     - App/Network/Portal: caída y recuperación por propietario y
+       etapa técnica; dos ciclos, sin acceso no autorizado ni login propio.
+   * - scenegraph-navigation-controls; lab-vod-detail-poster-fallback;
+       catalog-presentation-transform
+     - UX-02, UX-03, CAT-01, SER-01, LIVE-01 (P1)
+     - SceneGraph/Catalog: geometría HD/FHD modelada, texto, foco,
+       arte ausente/vencido, regreso y cancelación. Mandos y píxeles
+       de Roku real se verifican después del instalable.
+   * - live-vod-attempt-state; application-state-restoration;
+       playback-source-recovery; lab-vod-buffering-overlay;
+       catalog-state-boundary
+     - UX-04, UX-05, RES-02, VID-03, VID-04, SER-02, HOME-01 (P1)
+     - Video/Catalog: combinar intento activo, pausa/búfer, cambio de
+       calidad/pista, regreso, cancelación y progreso confirmado;
+       rechazar eventos retirados y no iniciar reproducción por foco.
+       La reserva de transporte del renderer es disjunta de la revisión
+       documental; no adjudicar hasta CI y QA del candidato combinado.
+   * - playback-track-controls; lab-vod-compatible-startup;
+       native-media-selection; audio-track-ownership;
+       subtitle-position-boundary
+     - VID-01, VID-02, VID-05, AUD-01, AUD-02, SUB-01, SUB-02
+     - Video/Media/Audio: auditar admisión nativa y guardas de dueño,
+       perfiles/variantes observables, seek y pistas con oráculos
+       sintéticos; audibilidad, visibilidad, códec y avance reales
+       requieren Roku. No excluir formatos por etiqueta ni imponer Bridge.
+   * - storage-preferences-boundary; catalog-pagination-owner;
+       parental-policy-boundary; connectivity-diagnostics-provenance
+     - RES-01, CAT-02, CAT-03, SEC-01, SET-01 (P1), SET-02 (P1)
+     - Library/Catalog/Security/Network: propiedad de contexto,
+       readback, caché acotada, deduplicación, parcial/reintento,
+       retiro de datos temporales sin historial y privacidad. Probar
+       localmente fallos/ausencia de datos; capacidad, latencia y
+       respuesta real del proveedor quedan por cualificar.
+   * - architecture-rtm-boundary
+     - QUAL-01
+     - Build/QA/BA: corte exacto integrado, admisiones independientes
+       Model B vigentes y evidencia verificable; no confundir
+       compilación/replay con instalación o aceptación física.
+
+El enfoque prioriza el defecto ejecutable de transporte y el recorrido
+compuesto antes de repetir campañas o construir. Los 233 pendientes
+documentales tienen disposición por dependencia en
+:doc:`/project-management/project-management-workbook`; no equivalen a
+233 defectos ni a 233 bloqueadores de LAB-0013. P1 se ejecuta en
+paralelo cuando hay ownership separado o resulta dependencia concreta
+P0, sin cambiar su prioridad histórica. LAB-0013 continúa sin
+selección, admisión ni construcción; pruebas físicas dependientes de
+un artefacto admitido no se usan circularmente como su requisito de
+construcción. Ninguna compuerta se altera.
+
+Revisión de Inicio, Vivo y Ajustes; evidencia de la ola local
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+BA/PM revisaron fuentes del candidato local 26e4af90, no capturas
+ni reproducción física. Los cuatro criterios conservan P1 salvo
+dependencia directa de P0. Se asignan próximos trabajos dentro
+de las claves canónicas, sin duplicar PBI ni insertar controles
+que no tengan operación productiva.
+
+.. list-table:: Brechas comprobables y siguiente asignación
+   :header-rows: 1
+
+   * - Etiqueta y clave
+     - AS-IS comprobado
+     - Siguiente trabajo y aceptación observable
+   * - HOME-01 / application-state-restoration
+     - HomeScreen.brs inicializa sólo Continuar viendo y Explorar
+       catálogo; HomeContinueWatching proyecta historial/progreso
+       admitidos por contexto.
+     - Catalog/Library: otra fila honesta con favoritos o historial
+       observado; identidad y contexto, filtro parental y deduplicación
+       conservados. Vacío explícito, sin recomendaciones inventadas;
+       volver restaura selección, foco no inicia reproducción. Depende
+       de admisión/persistencia, revisión independiente Quality/Security.
+   * - LIVE-01 / scenegraph-navigation-controls
+     - LiveBrowserPresentation muestra logo/nombre, estado y
+       acciones. No encontramos búsqueda de canal en LiveBrowser,
+       LiveRemoteNavigation ni LiveStartupRecovery.
+     - SceneGraph/Catalog: filtrar canales admitidos de categoría
+       por texto; casos vacío, cancelación, cambio de categoría y
+       retorno a identidad exacta. Foco/filtrado no sintoniza; conservar
+       preview propietario y selección sólo por OK. Network/Quality
+       revisan independencia de sintonía y evidencia física posterior.
+   * - SET-01 / storage-preferences-boundary
+     - SettingsScreen tiene acciones reales de audio, subtítulos
+       externos, intervalo seek y siguiente episodio. Calidad y
+       pantalla eran informativas en el corte auditado.
+     - SceneGraph/Library: preferencia de pantalla sólo si consumidor
+       real y readback coinciden (trabajo concurrente, verificar antes
+       de duplicar); estudiar reanudar y preferencia de calidad con
+       Video conservando decisión explícita y compatibilidad nativa.
+       Fallo de escritura/ámbito y retorno deben preservar estado previo.
+       QA verifica consumidor, no sólo texto del menú.
+   * - SET-02 / connectivity-diagnostics-provenance
+     - SettingsScreen consulta GetLinkStatus/GetInternetStatus;
+       Almacenamiento muestra conteos y advierte que no mide
+       disco/caché. No hay acción para limpiar caché recreable.
+     - Network/Library: proyección de observaciones Portal/CDN/Video
+       por etapa y frescura, desconocido si ausente, sin URL o
+       credenciales; no inferir servicio por enlace. Retiro de caché
+       temporal por dueño/contexto sin borrar favoritos, progreso,
+       preferencias, PIN o datos de terceros; confirmación y readback
+       real, fallo no afirma éxito. Security/Quality independientes.
+
+Candidatos de la ola local, no equivalentes a aceptación física:
+
+* c92921c8: playback-source-recovery / VID-03, VID-04, RES-02;
+  guarda seek bidireccional exige renderer establecido, preserva
+  recuperación ante estado desconocido. Directed renderer 27/27
+  en log local; modo basado en transporte real con dobles.
+* c94aa674 y bee9e592: application-state-restoration / UX-05,
+  RES-02, HOME-01; completa fixture de retry con ámbito verificado
+  y transferencia del snapshot real, registra modo dirigido en CI.
+  Corrección de arnés, no nuevo comportamiento productivo.
+* 1fa7b5b5 y 46b265fd: catalog-pagination-owner /
+  catalog-state-boundary / CAT-02, CAT-03; proyección de caché
+  acotada a datos de presentación, sin payload de reproducción;
+  fixture ejercita identidad restaurada hacia admisión nueva de
+  detalle. No mide bytes ni latencia de red.
+* 95a7517d, 95bea0ca, e709aaa6: scenegraph-navigation-controls /
+  catalog-presentation-transform / UX-02, UX-03, CAT-01, LIVE-01;
+  spinner Setup centrado/retirado al ocultar; corrige fixtures de
+  layout con índice y total desconocido y runner de fuentes exactas,
+  no sustituye verificación de píxeles.
+* ed13071e y 79c0ad1b: subtitle-position-boundary / SUB-01,
+  SUB-02; conserva cues seleccionados pero oculta texto hasta
+  asentarse seek y reloj de renderer propietario. Compilación
+  local app/lib; no prueba subtítulo visible ni sincronía perceptual.
+* 56e6bd8f: live-vod-attempt-state / application-state-restoration /
+  RES-02, UX-04, UX-05; arnés compuesto de cierre Home, progreso
+  y retiro del reproductor con selección diferida/cambio de contexto;
+  negativo de mutación detectado en ejecución local. No representa
+  reproducción ni red autorizada.
+
+26e4af90 incorpora al carril dirigido geometría Live y viewport
+de catálogo, recorrido compuesto y reloj de subtítulos. Registro de
+ejecución no equivale a resultado CI hospedado del candidato.
+Los resultados exactos combinados y su revisión independiente se
+adjudican al recibir el corte; LAB-0013 sigue NO-GO, sin cambio en
+autoridad, aceptación, instalación, publicación ni RTM.
+
+Corte combinado local y brechas de aceptación pendientes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Base de revisión del producto 3fa647191d086eca4a5b6025580b404122bd71dc,
+árbol d9a0a99f38f6253b8f6460e87575e69e2baa3e81. Se conserva
+el mapa 27 etiquetas / 19 claves (23 P0, cuatro P1), sin alta
+de PBI ni adjudicación por acumulación de aserciones. La revisión
+de fuentes y resultados dirigidos disponibles de los siguientes
+incrementos no constituye CI hospedada de este corte.
+
+* 2679ffd7: SET-01 / storage-preferences-boundary y UX-02 /
+  scenegraph-navigation-controls. ScreenModePreference comparte
+  contrato de Registry, selección/relectura y geometría entre
+  Settings y VideoPlayer; restaura valor anterior ante fallo.
+  19/19 dirigidos locales; deja de ser pantalla informativa.
+  Falta comprobar formato visible y preferencia tras reinicio
+  físico; no se promueve SET-01. Reanudar/calidad siguen pendientes.
+* c327dc37: UX-02 y VID-04, scenegraph-navigation-controls y
+  lab-vod-buffering-overlay. Contorno explícito de foco para
+  Reintentar/Regresar, conserva exclusión y acción del dueño.
+  14/14 foco y 13/13 denegación separados; rutas de recuperación
+  no modificadas. Falta mando, legibilidad y error visible real.
+* aaa7c6f2 y 93c017f5: UX-02/UX-04/CAT-01, claves
+  scenegraph-navigation-controls, live-vod-attempt-state y
+  catalog-presentation-transform. Corrigen los fixtures de
+  viewport para cargar geometría y preferencia productivas y
+  la expectativa de selección cian sin anillo en rail de
+  categoría. Conservan los controles previos; no cambios de
+  fuentes productivas en esos dos commits ni oráculo de píxeles.
+* 7ab57e15: RES-01/SEC-01 y storage-preferences-boundary /
+  parental-policy-boundary; vincula migración pendiente al
+  ámbito histórico comprobado y sucesor local, rechaza marcador
+  sustituido sin borrar datos, conserva reintento ante rotación
+  válida. El digest verifica consistencia, no identidad de cuenta
+  ni autenticación criptográfica. Pruebas de Portal y persistencia
+  en el incremento; validar exacto combinado y readback físico.
+* 12527d94: UX-05/CAT-03/SEC-01 y application-state-restoration /
+  catalog-pagination-owner / parental-policy-boundary. Si cambia
+  ámbito en búsqueda, retira dueño de progreso y renderer activo
+  o retenido antes de cerrar, y restablece grid vacío sin petición.
+  RED5P11F a GREEN16/16 local, modo dirigido registrado en CI.
+  No acredita ausencia de audio posterior físico.
+* c243b587: CAT-02/LIVE-01/SEC-01 y catalog-pagination-owner /
+  scenegraph-navigation-controls / parental-policy-boundary.
+  Caché Live sólo de proyección de presentación, ámbito válido,
+  120 s estrictos (caducidad también por retroceso del reloj),
+  FIFO categorías4/listas12, máximo512 filas y 131072 caracteres
+  serializados por entrada; reintento explícito evita reutilizar.
+  Retiro del contexto borra los stamps y caché, no persistencia.
+  Pruebas dirigidas y vecinas locales; no mide bytes, HTTP,
+  memoria física, frío/caliente ni implementa aún limpiar caché
+  desde Ajustes. No declara completa la caché transversal.
+
+Los 23 criterios P0 carecen todavía de aceptación integral. Para
+evitar hacer equivalentes un defecto de fuente verificable y una
+observación de dispositivo aún no ejecutada, PM/BA conservan esta
+distribución exhaustiva (sin repetición de etiquetas):
+
+.. list-table:: Prioridades y dependencias para cerrar P0
+   :header-rows: 1
+
+   * - Etiquetas (23 en total)
+     - Propietario y comprobación local ejecutable
+     - Dependencia de aceptación
+   * - UX-01
+     - App/Network/Portal: recorrido de inicialización técnica y
+       caída/restablecimiento, estado observado y cancelación sin
+       pantalla de login; localizar cualquier fallo reproducible.
+     - Servicio autorizado y arranque/retorno físico.
+   * - UX-02, UX-03
+     - SceneGraph/Catalog: geometría, texto y foco de todas las
+       vistas, arte/placeholder y estado terminal; mantener tema azul
+       y reserva de mando, no confundir fixture corregido con UI nueva.
+     - HD/FHD reales, D-pad, captura y legibilidad.
+   * - UX-04, UX-05, RES-02
+     - Video/Catalog: recorrido compuesto pausa, mini, fullscreen,
+       cambio calidad/pista, contexto y error; revalidar retiro de
+       búsqueda 12527d94 y mutación del cierre 56e6bd8f.
+     - Continuidad, posición y ausencia de audio oculto físicos.
+   * - VID-01, VID-02, VID-03, VID-04
+     - Video/Media/Network: transporte admitido, ráfagas/seek,
+       estado desconocido, pausa/búfer y progreso tras recuperación;
+       distinguir denegación terminal y no reintentar indefinidamente.
+     - Mando, posición/tolerancia por fuente, imagen y primer avance.
+   * - VID-05
+     - Media/Quality: características declaradas/observadas,
+       variantes y capacidad nativa AVC/HEVC/HD/4K, estado desconocido
+       y alternativa compatible; sin dependencia Bridge.
+     - Decode real HD/4K en equipos diferenciados, medios autorizados.
+   * - RES-01
+     - Library/Video: conservar identidad y progreso confirmados,
+       reabrir/reiniciar, migración comprobada y fallo de escritura;
+       no borrar historial/favoritos de otro contexto.
+     - Registro y minuto tras cierre/reinicio físicos.
+   * - AUD-01, AUD-02
+     - Audio/Media: probar menú/selección de todos los IDs ofrecidos,
+       preferencia Automático/Español/Inglés independiente del roster;
+       propiedad y estado efectivo después de sustituir fuente.
+     - Pista audible real y posición en película y episodio.
+   * - SUB-01, SUB-02
+     - Subtitle/Video: descargar/seleccionar pista permitida, reloj
+       propio y cue tras seek/cancelación, limpieza sin duplicación,
+       ajustes externos y Off nativo verificado.
+     - Texto visible, sincronía, región segura y Off físico.
+   * - SER-01, SER-02
+     - Catalog/Video: temporada y episodios por ID, retorno exacto,
+       lista retenida, aviso cancelable últimos10 s confirmados y
+       selección del sucesor real según política.
+     - Orden, mando, avance de episodio y recuperación físicos.
+   * - CAT-01, CAT-02, CAT-03
+     - Catalog/SceneGraph: estados por región, cachés acotadas,
+       partial/retry, deduplicación, búsqueda/retorno y cancelación.
+       Medir lo observable en fixture sin inventar HTTP ni bytes;
+       cache Live c243b587 no completa todos los consumidores.
+     - Arte y carga reales, memoria/red, foco, proveedor autorizado.
+   * - SEC-01
+     - Security/Library/Portal: matriz de admisión por título,
+       categoría, contexto y persistencia; marcadores de migración
+       ambiguos y eventos retirados; no divulgar datos privados ni
+       comprometer controles parentales.
+     - Recorridos PIN/retorno/aislamiento reales; sin ampliar acceso.
+   * - QUAL-01
+     - Build/Quality/BA: integrar candidato exacto, verificación
+       independiente, CI y admisiones de Modelo B conforme a
+       controles vigentes; investigar fallos reales antes de emitir.
+     - Instalación, cualificación física y publicación estable son
+       decisiones independientes, no condiciones circulares de build.
+
+Cada comprobación local se cierra sólo si pasa sobre el corte
+identificado y queda trazada a su criterio. Los controles todavía
+ejecutables no equivalen automáticamente a defectos confirmados.
+La evidencia física se obtiene del instalable admitido, sin
+atribuirla a Linux, dobles, compilación ni CI. HOME-01, LIVE-01,
+SET-01 y SET-02 permanecen P1 en paralelo; no se cambian prioridades
+de los criterios por su clave compartida. LAB-0013 no seleccionado
+en este corte; no se modifica LAB-0012, C06, BLD07, Quality Gate
+ni la condición VISTA PREVIA de RTM.
+
+Siguiente ola de candidatos locales (Inicio, catálogo y Ajustes)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los siguientes incrementos pertenecen al desarrollo local, no
+a la línea experimental. Integraciones locales observadas
+d38a9ec3, f96a1177, b9ed590a, 255fd0ed y 116aeceb; sin declarar
+CI hospedada del combinado ni aceptación de LAB-0013.
+
+* 9d070bf5, CAT-02/CAT-03 / catalog-pagination-owner: snapshot
+  de búsqueda conserva consulta/filtro y edad original al regresar,
+  sólo descriptores admitidos (128 filas, límite 131072 caracteres),
+  caduca a 120 s o retroceso de reloj; elimina resultados vencidos,
+  no consulta y exige OK para actualización. Cambio de contexto
+  no autoriza reutilizar filas ajenas. Sin medición HTTP ni red.
+* e1ec1fba, HOME-01 / application-state-restoration: fila local
+  de vistos recientemente, independiente de Continuar viendo y
+  Explorar catálogo, proyecta sólo historial VOD admitido; regreso
+  por título y padre exactos, sin autoplay ni paginación remota.
+  21 controles dirigidos reportados; falta presentación y mando
+  físicos. No constituye sistema de recomendaciones.
+* 424b24d9, SET-01/VID-05 / storage-preferences-boundary y
+  native-media-selection: preferencia inicial Automático, 480,
+  720, 1080 y 2160 validada con readback; la capacidad nativa
+  precede al ranking de distancia en calidad, no oculta variantes
+  ni convierte códec. Regresión independiente de reproducción
+  autorizada y verificación de resolución real pendientes.
+* bfc297f1, UX-02/SET-02 / scenegraph-navigation-controls y
+  connectivity-diagnostics-provenance: diagnóstico conserva
+  foco y dueño de overlay; reinicio de sesión técnica exige OK
+  posterior a liberar tecla, no agrega login de usuario. 13
+  controles dirigidos reportados, no acreditan Portal real.
+* d2979e79, CAT-02/LIVE-01/SEC-01 /
+  catalog-pagination-owner y parental-policy-boundary:
+  caracterización del parser Live sin cambio productivo; distingue
+  alias omitido de lista explícitamente vacía y preserva caché,
+  filas y foco válidos. 16 controles y tres mutaciones negativas
+  reportadas; no confundir la caracterización con corrección
+  de flujo real o acceso efectivo al proveedor.
+
+Siguiente WIP en claves existentes: LIVE-01 búsqueda por canal
+(ya en ejecución separada, evitar duplicar ownership); SET-02
+retiro explícito de caché recreable sin tocar persistencia;
+SET-01 preferencia reanudar con lectura efectiva por Video.
+Conservar los criterios de la revisión de P0/P1 anterior y no
+afirmar cierre hasta que el candidato exacto supere verificación
+independiente, CI y sus condiciones de aceptación aplicables.
+
+Cierre de tres brechas locales P1 y verificación por corte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La revisión 5d723d1a54d051d111a37ec5143a0610f6c358b8
+(árbol 291ce82315f572c3a9f09ad7c8910e1390a53fff) obtuvo
+public/Roku local PASS: 143 invocaciones dirigidas, replay
+362/362 y contrato histórico 121/121, poblaciones distintas.
+El candidato combinado posterior 8037d255d5cd0777ddb9609024b1641b05506cba
+(árbol a8470ccadc712883f52b59553f9736e6886e008f) conserva
+las integraciones siguientes. Sus verificaciones completas
+siguen pendientes de recepción; no transferir PASS por ascendencia.
+
+* LIVE-01 / scenegraph-navigation-controls: 241c6d83 materializa
+  búsqueda local en categoría actual por nombre (máximo128
+  caracteres), proyecta índices originales sin sustituir catálogo
+  ni sintonizar por foco; cancelación devuelve identidad/offset,
+  conserva vista previa propietaria. 30ad176d verifica callbacks
+  de teclado retirado al cambiar contexto. 38/38 dirigidos,
+  integración 8037d255. Restan mando, imagen, audio y proveedor real.
+* SET-02 / connectivity-diagnostics-provenance: 8e2b4203 agrega
+  acción de limpieza de caché temporal confirmada, ámbito actual
+  verificado, rechaza dueño de catálogo aún activo. Retira cachés
+  Live/VOD, metadatos y snapshot búsqueda; conserva vista actual,
+  reproductor, caché nativa de arte, sesión técnica, historial,
+  favoritos y preferencias. 24/24 dirigidos reportados; no afirma
+  bytes liberados ni toda la caché de plataforma. Integración
+  59cd6dc2. Restan observaciones reales por etapa Portal/CDN/Video,
+  rendimiento y almacenamiento físico.
+* SET-01 / storage-preferences-boundary y RES-01: 08cc3628
+  persiste preferir Continuar o Desde el principio como primera
+  acción del diálogo obligatorio; no inicia reproducción por
+  cambiar Ajustes ni modifica progreso. 808ba801 verifica readback,
+  rollback/confirmación y orden explícito del diálogo propietario.
+  27/27 y 13/13 controles separados; integración 1e266518.
+  Preferencias funcionales de pantalla y calidad (2679ffd7,
+  424b24d9) y fila vistos recientemente (e1ec1fba) quedan como
+  avances previos, sin repetir poblaciones.
+
+Con 69e3ca43 se registran los carriles de prueba respectivos;
+se conserva el mapa 27/19 y las 23 etiquetas P0 sin aceptación
+integral. PM/BA distinguen tres brechas implementadas localmente
+de las obligaciones físicas y de los fallos de fuente que Quality
+reproduzca sobre el nuevo corte. No se declaran 23 bloqueadores
+del build por falta de aceptación física. QA identifica los
+pendientes ejecutables exactos tras finalizar la campaña
+integrada; las admisiones del Modelo B son independientes de
+la instalación y publicación estable. PR25/28 concluidos en
+rama experimental, no se mezclan resultados con producto ni se
+reabre infraestructura privilegiada. No se selecciona ni emite
+LAB-0013 en este registro.
+
+Última conciliación local antes de verificación combinada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte 20298550aa7e65fc36ab32b097d3fe6201be40d7,
+árbol f11dede3103615b74a09efdf6eac3ad3cecfc6de. Se
+conservan las 27 etiquetas y 19 claves; el PASS local completo
+143 dirigidas/362 replay/121 histórico de 5d723d1a y las
+observaciones independientes de propiedad/visual proyectada
+sobre 8037d255 son antecedentes de sus respectivos cortes.
+No equivalen a campaña completa del candidato nuevo ni a
+evidencia visual de Roku físico.
+
+* LIVE-01 / scenegraph-navigation-controls: 54b98a31 corrige
+  discrepancia entre foco virtual del renderer y mando cuando
+  canal original restaurado no pertenece a filas filtradas.
+  Conserva dueño, búsqueda local y selección/preview; 41/41
+  dirigidos, incluyendo ciclo de restauración y operación
+  posterior. No se atribuye prueba de mando o sintonía física.
+* SET-02 / connectivity-diagnostics-provenance: 98d593e4
+  proyecta renovación técnica requerida/en curso/bloqueada
+  y contexto guardado sin inferir acceso. Video sólo si visible
+  y generación del estado coincide con solicitud vigente.
+  Estado declarado no acredita imagen/sonido ni avance.
+  18/18 dirigidos, DNS/HTTP/CDN sin observación directa,
+  no consulta endpoints ni divulga credenciales.
+* 48ebb1f2 y 60b715fe conservan extracción de identidad de
+  shelf productiva en fixtures compuestos y quitan dobles
+  duplicados; no cambios de producto, reducción de aserciones
+  ni sustitución de contrato. d2979e79 sigue caracterización
+  de esquema Live legado (16 y tres mutaciones negativas),
+  no corrección de parser. Reejecutar en el combinado.
+
+Las 23 etiquetas P0 permanecen sin aceptación integral. La
+conclusión local de estos encargos P1 reduce brechas de
+implementación, no acredita otros criterios ni obliga a
+tratar las pruebas físicas pendientes como defectos de
+fuente. Quality debe comprobar campaña exacta combinada
+y registrar sólo fallos ejecutables demostrados como
+bloqueadores locales; ante ausencia de resultado se mantiene
+desconocido, no PASS. PM/BA preservan dependencias de
+instalable admitido, instalación, reproducción y publicación
+estable en sus compuertas independientes. LAB-0013 no se
+selecciona ni se construye por este registro; RTM VISTA PREVIA.

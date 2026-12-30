@@ -387,7 +387,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         return
     end if
     if nav.id = "home"
-        m.categories = [{name:"Continuar viendo",homeShelf:"continue",tag:""},{name:"Explorar catálogo",homeShelf:"explore",tag:""}]
+        m.categories = [{name:"Continuar viendo",homeShelf:"continue",tag:""},{name:"Explorar catálogo",homeShelf:"explore",tag:""},{name:"Vistos recientemente",homeShelf:"recent",tag:""}]
         rows = HomeContinueWatchingRows()
         m.catIdx = 0
         if rows.Count() = 0 then m.catIdx = 1
@@ -406,7 +406,8 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         LoadItemsForCurrentCategory()
         return
     end if
-    cachedCategories = m.catCache[nav.id]
+    cachedCategories = invalid
+    if not retrying then cachedCategories = ReadLiveCatalogCacheEntry(m.catCache, nav.id, "categories", CreateObject("roDateTime").AsSeconds())
     canReuseCategories = cachedCategories <> invalid
     if canReuseCategories and nav.id = "vivo"
         ' Favoritos es local; no sustituye un catálogo remoto vacío al regresar.
@@ -484,7 +485,7 @@ sub OnCategoriesResp(event as Object)
     end if
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCacheOrder = StoreCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4)
+    m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -543,11 +544,13 @@ sub LoadFavoriteShelf()
     MaybeEnterPending()
 end sub
 
-function IsHomeContinueShelf() as Boolean
+function IsHomeShelf(shelf = "continue" as String) as Boolean
     if m.NAV = invalid or m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return false
     if m.NAV[m.navIdx].id <> "home" or m.categories = invalid then return false
     if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return false
-    return m.categories[m.catIdx].homeShelf = "continue"
+    marker = m.categories[m.catIdx].homeShelf
+    if shelf = "local" then return marker = "continue" or marker = "recent"
+    return marker = shelf
 end function
 
 function HomeContinueWatchingRows() as Object
@@ -602,6 +605,51 @@ sub OpenHomeContinueItem(item as Object)
     end if
 end sub
 
+function HomeRecentWatchingRows() as Object
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return []
+    rows = ProjectHomeRecentWatching(HistoryItems(), scope, IsAvailableVodSeasonRow)
+    if CurrentWatchScope() <> scope then return []
+    return rows
+end function
+
+sub LoadHomeRecentShelf()
+    RetireCatalogItemTask()
+    m.vodCacheActiveKey = invalid
+    m.vodLoadingMore = false
+    m.vodTotal = invalid
+    m.vodPage = 0
+    m.pendingVodPage = invalid
+    scope = CurrentWatchScope()
+    rows = HomeRecentWatchingRows()
+    if scope <> CurrentWatchScope() then rows = []
+    keepSelection = m.homeRecentScope <> invalid and m.homeRecentScope = scope
+    m.homeRecentScope = scope
+    m.rawItems = rows
+    ApplyVodFilter(keepSelection)
+    m.tileGridSignature = ""
+    RenderHeader() : RenderCategories() : RenderGrid()
+    MaybeEnterPending()
+end sub
+
+function IsCurrentHomeRecentItem(item as Object) as Boolean
+    if item._historyScope = invalid or item._historyScope <> CurrentWatchScope() then return false
+    parent = HomeHistoryVodParent(item)
+    if parent = invalid then return false
+    for each row in HomeRecentWatchingRows()
+        if HomeHistoryVodContentId(row) = HomeHistoryVodContentId(item) and HomeHistoryVodParent(row) = parent then return true
+    end for
+    return false
+end function
+
+sub OpenHomeRecentItem(item as Object)
+    if IsCurrentHomeRecentItem(item)
+        OpenVodDetail(item)
+    else
+        LoadHomeRecentShelf()
+    end if
+end sub
+
 function CurrentVodPageCacheKey() as Dynamic
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return invalid
@@ -610,7 +658,7 @@ function CurrentVodPageCacheKey() as Dynamic
     nav = m.NAV[m.navIdx]
     if nav.id = "favs" then return invalid
     if not IsVodSection(nav.id) or m.seriesMode = true then return invalid
-    if nav.id = "home" and m.categories[m.catIdx].homeShelf = "continue" then return invalid
+    if nav.id = "home" and IsHomeShelf("local") then return invalid
     tag = m.categories[m.catIdx].tag
     if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
     if Len(tag) > 128 or nav.vodCol = invalid then return invalid
@@ -673,8 +721,15 @@ sub RememberVodPageCache(key as Dynamic, now as Integer)
         if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
         if m.vodTotal <= 0 or m.rawItems.Count() > m.vodTotal then return
     end if
-    ' Instantánea independiente: nunca comparte las filas que MergeVodPageRows modifica.
-    encoded = FormatJson(m.rawItems)
+    ' Instantánea independiente y limitada al contrato de presentación.
+    ' Una fila no proyectable deja intacta la última respuesta válida.
+    projected = []
+    for each row in m.rawItems
+        item = VodCacheMetadataRow(row, false)
+        if item = invalid or item.Count() = 0 then return
+        projected.Push(item)
+    end for
+    encoded = FormatJson(projected)
     if Type(encoded) <> "String" and Type(encoded) <> "roString" then return
     if Len(encoded) > 131072 then return
     if m.vodPageCache = invalid
@@ -757,7 +812,7 @@ end function
 
 sub LoadVodPage(page as Integer)
     if m.NAV[m.navIdx].id = "favs" then return
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then return
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return
     m.pendingVodPage = page
     m.vodLoadingMore = true
     nav = m.NAV[m.navIdx]
@@ -871,7 +926,7 @@ sub FinishVodPageFailure(detail as Dynamic)
 end sub
 function RetryFailedVodPage() as Boolean
     if m.NAV[m.navIdx].id = "favs" then return false
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then return false
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return false
     if not IsVodSection(m.NAV[m.navIdx].id) or m.seriesMode then return false
     if m.vodFailedPage = invalid then return false
     if m.vodLoadingMore then return true
@@ -887,7 +942,7 @@ function RetryFailedVodPage() as Boolean
 end function
 function VodPartialPageNotice() as String
     if m.NAV[m.navIdx].id = "favs" then return ""
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then return ""
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return ""
     if m.vodFailedPage = invalid
         if m.gridState = "empty" and m.vodFilter <> "all" and m.vodLoadingMore <> true
             if m.rawItems.Count() > 0 and (m.vodTotal = invalid or m.rawItems.Count() < m.vodTotal)
@@ -901,7 +956,7 @@ function VodPartialPageNotice() as String
 end function
 sub MaybeLoadMoreVod()
     if m.NAV[m.navIdx].id = "favs" then return
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then return
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     if m.seriesMode then return   ' los episodios vienen todos de una (getItemData)
     if m.vodLoadingMore = true or m.vodFailedPage <> invalid then return
@@ -921,7 +976,11 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
         LoadFavoriteShelf()
         return
     end if
-    if nav.id = "home" and IsHomeContinueShelf()
+    if nav.id = "home" and IsHomeShelf("recent")
+        LoadHomeRecentShelf()
+        return
+    end if
+    if nav.id = "home" and IsHomeShelf()
         LoadHomeContinueShelf()
         return
     end if
@@ -967,8 +1026,10 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
         return
     end if
     cacheKey = nav.id + ":" + GetCatId(cat).ToStr()
-    if m.itemCache[cacheKey] <> invalid and m.itemCache[cacheKey].Count() > 0
-        m.items = m.itemCache[cacheKey]
+    cachedItems = invalid
+    if allowReuse then cachedItems = ReadLiveCatalogCacheEntry(m.itemCache, cacheKey, "items", CreateObject("roDateTime").AsSeconds())
+    if cachedItems <> invalid and cachedItems.Count() > 0
+        m.items = cachedItems
         m.gridIdx = 0
         m.rowOffset = 0
         m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
@@ -1007,6 +1068,46 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     end if
     SetGridError("channelList", "operation_unavailable")
 end sub
+function ReadLiveCatalogCacheEntry(cache as Object, key as String, kind as String, now as Integer) as Dynamic
+    if cache[key] = invalid then return invalid
+    stamp = invalid
+    if m.liveCatalogCacheStamps <> invalid then stamp = m.liveCatalogCacheStamps[kind + ":" + key]
+    scope = CurrentWatchScope()
+    valid = false
+    if stamp <> invalid
+        if IsWatchScope(scope) and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
+    end if
+    if not valid
+        cache.Delete(key)
+        if m.liveCatalogCacheStamps <> invalid then m.liveCatalogCacheStamps.Delete(kind + ":" + key)
+        return invalid
+    end if
+    return ParseJson(FormatJson(cache[key]))
+end function
+
+function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as String, rows as Object, limit as Integer, kind as String, now as Integer) as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return order
+    if rows.Count() > 512 then return order
+    projected = []
+    for each row in rows
+        item = VodCacheMetadataRow(row,false)
+        if item = invalid or item.Count() = 0 then return order
+        projected.Push(item)
+    end for
+    if Len(FormatJson(projected)) > 131072 then return order
+    if m.liveCatalogCacheStamps = invalid then m.liveCatalogCacheStamps = {}
+    order = StoreCatalogCacheEntry(cache, order, key, projected, limit)
+    prefix = kind + ":"
+    for each stampKey in m.liveCatalogCacheStamps.Keys()
+        if Left(stampKey,Len(prefix)) = prefix
+            if cache[Mid(stampKey,Len(prefix)+1)] = invalid then m.liveCatalogCacheStamps.Delete(stampKey)
+        end if
+    end for
+    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,at:now}
+    return order
+end function
+
 function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key as String, rows as Object, limit as Integer) as Object
     ' FIFO por última incorporación. Un reemplazo entra al final y nunca
     ' se elimina a sí mismo; los resultados visibles siguen en m.items.
@@ -1084,7 +1185,7 @@ sub OnItemsResp(event as Object)
     end if
     m.items     = items
     if cacheKey <> invalid and cacheKey <> ""
-        m.itemCacheOrder = StoreCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12)
+        m.itemCacheOrder = RememberLiveCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12, "items", CreateObject("roDateTime").AsSeconds())
     end if
     m.gridIdx   = 0
     m.rowOffset = 0
@@ -2351,6 +2452,15 @@ sub MakeLiveBrowser(categoryStatus = "" as String)
         activePreview: activePreview, playingCode: playingCode, playerVisible: m.player.visible,
         canExpandPreview: canExpandPreview, canFavoritePreview: canFavoritePreview
     }
+    if categoryStatus = "" and m.NAV[m.navIdx].id = "vivo" and LiveCategorySearchOwner() <> invalid
+        result = LiveCategorySearchProjection()
+        view.searchAvailable = true
+        view.searchQuery = result.query
+        view.rows = result.rows
+        view.gridIdx = result.cursor
+        view.rowOffset = result.offset
+        if LiveCategorySearchFocus(m.region,result) then view.region = "live_search"
+    end if
     RenderLiveBrowser(m.gridArea, view)
 end sub
 sub EnsureLiveChannelVisible()
@@ -2519,7 +2629,7 @@ sub MakeTileGrid(isPoster as Boolean)
             codecLbl.vertAlign = "center"
             ApplyTileCodecBadge(codecBg, codecLbl, VodCodecForItem(it))
         end if
-        if isPoster and navId = "home" and IsHomeContinueShelf() and it._homeContinueScope <> invalid
+        if isPoster and navId = "home" and IsHomeShelf() and it._homeContinueScope <> invalid
             progress = tile.CreateChild("Label")
             seconds = it._homeWatchPosition
             elapsed = Int(seconds / 60).ToStr() + " min"
@@ -2739,7 +2849,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
     previousIndex = m.gridIdx
     isHistory = m.NAV[m.navIdx].id = "history"
     isSearch = m.NAV[m.navIdx].id = "search"
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then isHistory = true
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then isHistory = true
     filtered = []
     for each it in m.rawItems
         c = VodCodecForItem(it)
@@ -3092,7 +3202,7 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     end if
     if IsLocked(item) and m.adultUnlocked <> true and titlePinOwner = invalid then return
     selectedMode = Tern(IsSeries(item), "series", "movie")
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then selectedMode = "movie"
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then selectedMode = "movie"
     selectedType = Tern(selectedMode = "series", "0", "1")
     if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
         if selectedMode = "series" then selectedType = "0" else selectedType = SafeStr(item.type)
@@ -3314,7 +3424,8 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.rail.visible = true
     if restoreFocus then m.top.SetFocus(true)
     if m.NAV <> invalid
-        if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
+        if m.NAV[m.navIdx].id = "home" and IsHomeShelf() then LoadHomeContinueShelf()
+        if m.NAV[m.navIdx].id = "home" and IsHomeShelf("recent") then LoadHomeRecentShelf()
     end if
 end sub
 sub RenderVodDetail()
@@ -3694,14 +3805,16 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
     it = m.vodDetailItem
     homeContinue = false
     if it._homeContinueScope <> invalid and m.NAV <> invalid
-        if m.NAV[m.navIdx].id = "home" then homeContinue = IsHomeContinueShelf()
+        if m.NAV[m.navIdx].id = "home" then homeContinue = IsHomeShelf()
     end if
     if homeContinue and not IsCurrentHomeContinueItem(it) then return
+    homeRecent = IsHomeShelf("recent")
+    if homeRecent and not IsCurrentHomeRecentItem(it) then return
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
     if seriesPlayback and m.vodDetailSeries <> invalid then seriesId = SafeStr(m.vodDetailSeries.contentId)
     if seriesPlayback and SafeStr(m.vodEpisodeParentId) <> "" then seriesId = m.vodEpisodeParentId
-    if not seriesPlayback and (m.NAV[m.navIdx].id = "history" or homeContinue) and it._historySeriesMode = true
+    if not seriesPlayback and (m.NAV[m.navIdx].id = "history" or homeContinue or homeRecent) and it._historySeriesMode = true
         seriesPlayback = true
         seriesId = SafeStr(it._historySeriesContentId)
     end if
@@ -3738,10 +3851,17 @@ function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynami
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return invalid
     m.vodDetailWarning = dlg
-    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position}
+    choices = ["resume","start","cancel"]
+    labels = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    if VodResumePreference() = "start"
+        choices = ["start","resume","cancel"]
+        labels = ["Reproducir desde el principio", "Continuar viendo", "Cancelar"]
+    end if
+    ' Conservar el significado de la selección aunque cambie la preferencia.
+    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position, choices:choices}
     dlg.title = "Continuar viendo"
     dlg.message = ["Tienes progreso guardado para este contenido."]
-    dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    dlg.buttons = labels
     if not dlg.ObserveField("buttonSelected", "OnVodResumeChoice") or not dlg.ObserveField("wasClosed", "OnVodResumeChoice")
         RetireVodDetailWarning()
         return invalid
@@ -3767,12 +3887,14 @@ sub OnVodResumeChoice(event as Object)
     end if
     if event.GetField() = "buttonSelected"
         selected = event.GetData()
-        if selected = 0
-            StartVodDetailPlayback("resume", request)
-            return
-        else if selected = 1
-            StartVodDetailPlayback("start", request)
-            return
+        if selected = 0 or selected = 1
+            if request.choices <> invalid
+                choice = request.choices[selected]
+                if choice = "resume" or choice = "start"
+                    StartVodDetailPlayback(choice, request)
+                    return
+                end if
+            end if
         end if
     end if
     m.top.SetFocus(true)
@@ -3905,7 +4027,16 @@ sub ApplyVodSeasonData(season as Object, seasonId as String, data as Dynamic, ca
             ad = data.assetData
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
-            if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
+            admittedScope = Type(ad) = "roAssociativeArray"
+            if admittedScope
+                for each field in ["_historyScope","_homeContinueScope"]
+                    explicitScope = ad[field]
+                    if explicitScope <> invalid
+                        if not IsWatchScope(explicitScope) or explicitScope <> CurrentWatchScope() then admittedScope = false
+                    end if
+                end for
+            end if
+            if admittedScope and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
@@ -4130,7 +4261,11 @@ sub OpenItem(idx as Integer)
             return
         end if
     end if
-    if nav.id = "home" and IsHomeContinueShelf()
+    if nav.id = "home" and IsHomeShelf("recent")
+        OpenHomeRecentItem(it)
+        return
+    end if
+    if nav.id = "home" and IsHomeShelf()
         OpenHomeContinueItem(it)
         return
     end if
@@ -4832,7 +4967,8 @@ sub OnErrorDlgClosed(event as Object)
 end sub
 sub ClearHistoryMemory()
     if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf() then LoadHomeContinueShelf()
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("recent") then LoadHomeRecentShelf()
     if m.NAV[m.navIdx].id = "history"
         m.rawItems = []
         m.items = []
@@ -5031,10 +5167,12 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.navIdx and m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     if i <> m.navIdx and m.NAV[m.navIdx].id = "search" then RememberSearchNavigation()
     if i <> m.navIdx
+        m.homeRecentScope = invalid
         RetireCatalogItemTask()
         previousNoticeTimer = m.uiNoticeTimer
         m.uiNoticeTimer = invalid
@@ -5120,7 +5258,7 @@ sub EnterContent()
         m.region  = "grid"
         retainedCached = false
         if m.vodCacheActiveKey <> invalid then retainedCached = HasCurrentVodCacheFocus()
-        if (id = "home" and not retainedCached and not IsHomeContinueShelf()) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+        if (id = "home" and not retainedCached and not IsHomeShelf("local")) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
             m.gridIdx = 0
             m.rowOffset = 0
         end if
@@ -5233,6 +5371,8 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub ChooseCat(i as Integer)
     if i < 0 or i >= m.categories.Count() then return
+    if i <> m.catIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
+    if i <> m.catIdx then m.homeRecentScope = invalid
     if i <> m.catIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
         MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
@@ -5614,7 +5754,20 @@ function HandleRemoteKey(key as String) as Boolean
         ClearRetiredSearchView()
         return true
     end if
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf()
+    if IsHomeShelf("recent") and m.homeRecentScope <> CurrentWatchScope()
+        m.lastVodPlaybackItem = invalid
+        m.vodRetrySnapshot = invalid
+        m.vodErrorActive = false
+        if m.vodDetailMode <> "" or m.vodRetainedDetail <> invalid
+            CloseVodDetail(false)
+        else
+            LoadHomeRecentShelf()
+        end if
+        if m.player.visible or m.vodRetainedDetail <> invalid then ClosePlayer(false)
+        if m.top.visible then m.top.SetFocus(true)
+        return true
+    end if
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf()
         if m.homeContinueScope <> CurrentWatchScope()
             if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
             if m.player.visible then ClosePlayer(false)
@@ -5678,6 +5831,9 @@ function HandleRemoteKey(key as String) as Boolean
         if not embeddedLive then return true
     end if
     if m.vodDetailMode <> "" then return HandleVodDetailKey(key)
+    if m.NAV[m.navIdx].id = "vivo" and m.gridState = "ready" and not m.liveFullscreen
+        if HandleLiveCategorySearchKey(key) then return true
+    end if
     if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true
         if HandleSearchTypeKey(key) then return true
     end if
@@ -5686,7 +5842,7 @@ function HandleRemoteKey(key as String) as Boolean
     end if
     if key = "options"
         if m.NAV[m.navIdx].id = "home" and m.region = "grid"
-            if IsHomeContinueShelf() and ShowHomeContinueOptions() then return true
+            if IsHomeShelf() and ShowHomeContinueOptions() then return true
         end if
         if m.region = "nav"
             if CountStarPress() then return true
@@ -6065,7 +6221,7 @@ function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     if m.vodDetailMode = "episode"
         if m.vodDetailSeries <> invalid then detailSeries = SafeStr(m.vodDetailSeries.contentId)
         if SafeStr(m.vodEpisodeParentId) <> "" then detailSeries = SafeStr(m.vodEpisodeParentId)
-    else if (m.NAV[m.navIdx].id = "history" or (m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf())) and m.vodDetailItem._historySeriesMode = true
+    else if (m.NAV[m.navIdx].id = "history" or (m.NAV[m.navIdx].id = "home" and IsHomeShelf("local"))) and m.vodDetailItem._historySeriesMode = true
         detailSeries = SafeStr(m.vodDetailItem._historySeriesContentId)
     end if
     if detailSeries <> owner.seriesId then return false
@@ -6237,6 +6393,9 @@ sub RetireCatalogContext()
     m.codecGridAttempted = {}
     m.catCache = {}
     m.itemCache = {}
+    m.liveCatalogCacheStamps = invalid
+    m.liveSearch = invalid
+    if m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     m.catCacheOrder = []
     m.itemCacheOrder = []
     m.vodPageCache = invalid
@@ -6287,6 +6446,7 @@ sub RetireCatalogContext()
     m.fullPanelWaiting = false
     m.fullPanelPositions = {}
     m.homeContinueScope = invalid
+    m.homeRecentScope = invalid
     m.historyRenderScope = invalid
     m.historyScopeNeedsReload = false
     m.catalogContextNeedsReload = true

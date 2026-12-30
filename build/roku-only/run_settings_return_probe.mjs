@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./node/live_catalog_cache_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -46,12 +47,13 @@ const work = mkdtempSync(join(tmpdir(), "xpr-settings-return-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Settings return probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["SettingsReturnFixture.brs", "check_value.brs"].map(
+  const fixtureBlocks = [...code, ...["SettingsReturnFixture.brs", "check_value.brs"].map(
     (name) => {
       const fixture = readFileSync(new URL(name, base), "utf8");
       if (phase === "red") return fixture.replace("    CheckInterruptedSearch()", "").replace("    CheckInterruptedLiveList()", "");
       return phase === "search-settings-red" ? fixture.replace("    CheckInterruptedLiveList()", "") : fixture;
-    })].join("\n"));
+    })];
+  writeFileSync(script,[...fixtureBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),fixtureBlocks)].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

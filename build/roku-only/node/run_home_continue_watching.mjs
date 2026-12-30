@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -7,8 +8,8 @@ import {tmpdir} from "node:os";
 const [source,brs,mode]=process.argv.slice(2);
 const removal=mode==="remove-progress";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
-const extras=["HomeContinueWatchingRows","IsHomeContinueShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"];
+const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","CloseVodDetail","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
+const extras=["HomeContinueWatchingRows","IsHomeShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem","HomeRecentWatchingRows","LoadHomeRecentShelf","IsCurrentHomeRecentItem","OpenHomeRecentItem"];
 for(const name of extras) if(home.includes(" "+name+"(") && new RegExp("^(function|sub) "+name+"\\(","m").test(home)) routines.push(name);
 const extract=(text,name)=>{
   const match=text.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -25,16 +26,18 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     extract(scope,"IsWatchScope"),
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
     ...(removal?["VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8"),name)):[]),
-    ...(removal?[extract(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),"HistoryDescriptorText"),
+    readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
+    ...(removal?[
         extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),
     ...(removal?["ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),
     ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>{let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");if(removal)fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m,"");return fixture;})];
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
+  parts.push(...liveCatalogCacheFunctions(source,parts));
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:13);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:21);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}

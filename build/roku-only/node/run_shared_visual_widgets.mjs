@@ -12,7 +12,27 @@ function extract(code, name) {
   return value[0];
 }
 const settings = read("SettingsScreen.xml");
-for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 10]]) {
+const setup = read("SetupScreen.xml");
+const setupSpinner = setup.match(/<LoadingIndicator id="setupSpinner"[^>]*>/)?.[0];
+assert.ok(setupSpinner, "Setup uses shared sized LoadingIndicator");
+assert.match(setupSpinner, /control="stop"/);
+const attr = (tag, name) => tag.match(new RegExp(name+'="([^"]+)"'))?.[1];
+const spinner = [...JSON.parse(attr(setupSpinner, "translation")), Number(attr(setupSpinner, "spinnerSize"))];
+const panel = setup.match(/<Rectangle id="setupPanel"[^>]*>/)?.[0];
+const hint = setup.match(/<Label id="setupHint"[\s\S]*?>/)?.[0];
+const cancel = setup.match(/<Label id="setupCancel"[\s\S]*?>/)?.[0];
+assert.ok(panel && hint && cancel);
+const box = tag => [...JSON.parse(attr(tag,"translation")), Number(attr(tag,"width")), Number(attr(tag,"height"))];
+const bounds = box(panel), status = box(hint), cancellation = box(cancel);
+for (const scale of [1, 2/3]) {
+  assert.equal((spinner[0]+spinner[2]/2)*scale, (bounds[0]+bounds[2]/2)*scale, "Setup spinner centered in panel");
+  assert.ok(spinner[1] >= bounds[1] && spinner[1]+spinner[2] <= status[1] &&
+    status[1]+status[3] <= cancellation[1] && cancellation[1]+cancellation[3] <= bounds[1]+bounds[3],
+    "Setup spinner, status and cancel bands do not overlap");
+  for (const rect of [status,cancellation])
+    assert.equal((rect[0]+rect[2]/2)*scale, 960*scale, "Setup text centered");
+}
+for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 11]]) {
   for (let i = 0; i < total; i++) {
     const bg = settings.match(new RegExp(`<Rectangle id="${background}${i}" translation="([^"]+)" width="(\\d+)" height="(\\d+)"`));
     const focus = settings.match(new RegExp(`<FocusFrame id="${frame}${i}" translation="([^"]+)" frameWidth="(\\d+)" frameHeight="(\\d+)" visible="false"`));
@@ -43,6 +63,7 @@ try {
   writeFileSync(program, [
     extract(read("FocusFrame.brs"), "UpdateFocusFrame"),
     extract(read("LoadingIndicator.brs"), "OnSpinnerSizeChanged"),
+    extract(read("SetupScreen.brs"), "OnSetupBusyChanged"),
     ...["SharedVisualWidgetFixture.brs", "check_value.brs"].map(name =>
       readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))
   ].join("\n"));
@@ -51,6 +72,6 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 7);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 11);
   assert.match(result.stdout, /FAILURES= 0/);
 } finally { rmSync(temp, {recursive: true, force: true}); }

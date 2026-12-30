@@ -15,6 +15,7 @@
   <script type="text/brightscript" uri="pkg:/source/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/SceneOverlayNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/PortalRetrySchedule.brs" />
   <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
   <children>

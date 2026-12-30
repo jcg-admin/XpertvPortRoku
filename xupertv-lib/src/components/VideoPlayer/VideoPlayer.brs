@@ -107,7 +107,7 @@ sub init()
     m.menuSubtitleKey = ""
     m.menuSubtitleDirty = false
     m.audioMenuPlaybackSerial = 0
-    m.screenModeIdx = LoadPlayerPrefInt("screen_mode", 0, 0, 4)
+    m.screenModeIdx = ScreenModePreference()
     m.subSizeIdx    = SubtitleSizePreference()
     m.hardwareInfo = Hardware_Detect()
     ObserveVideoRenderer(m.video)
@@ -155,7 +155,15 @@ sub init()
     m.vodDirectHeaders = invalid
     ApplySubSize()
     ApplyScreenFormat()
+    m.top.ObserveField("visible", "OnScreenModeVisible")
 end sub
+
+sub OnScreenModeVisible(event as Object)
+    if event.GetData() <> true or m.top.visible <> true then return
+    m.screenModeIdx = ScreenModePreference()
+    ApplyScreenFormat()
+end sub
+
 sub OnFavoriteChanged(event as Object)
     isFav = (event.GetData() = true)
     if m.liveOsdFavGroup <> invalid
@@ -818,7 +826,8 @@ sub TryStartVod()
         FailVodPortalSelection()
         return
     end if
-    ' Ordenar ascendente por score (menor = mas compatible y mejor pista)
+    ' La capacidad nativa precede a la preferencia de calidad y al score.
+    qualityPreference = VodQualityPreference()
     n = playable.Count()
     for i = 0 to n - 2
         for j = i + 1 to n - 1
@@ -826,7 +835,11 @@ sub TryStartVod()
             rightSupport = Hardware_VariantSupported(m.hardwareInfo, SafeStr(playable[j].codec), playable[j].height)
             nativePriority = (rightSupport = true and leftSupport <> true)
             unknownPriority = (rightSupport = invalid and leftSupport = false)
-            if nativePriority or unknownPriority or (leftSupport = rightSupport and playable[j].score < playable[i].score)
+            leftRank = VodQualityPreferenceRank(qualityPreference, playable[i].height)
+            rightRank = VodQualityPreferenceRank(qualityPreference, playable[j].height)
+            preferredQuality = rightRank < leftRank
+            preferredScore = rightRank = leftRank and playable[j].score < playable[i].score
+            if nativePriority or unknownPriority or (leftSupport = rightSupport and (preferredQuality or preferredScore))
                 tmp = playable[i]
                 playable[i] = playable[j]
                 playable[j] = tmp
@@ -2995,10 +3008,13 @@ sub ApplySubItemChoice(subMode as String, it as Object)
             FlashAV(SafeStr(it.label))
         end if
     else if subMode = "screen"
-        m.screenModeIdx = it.idx
-        SavePlayerPrefInt("screen_mode", m.screenModeIdx)
-        ApplyScreenFormat()
-        FlashAV("Pantalla: " + SafeStr(it.label))
+        if SaveScreenModePreference(it.idx)
+            m.screenModeIdx = ScreenModePreference()
+            ApplyScreenFormat()
+            FlashAV("Pantalla: " + SafeStr(it.label))
+        else
+            FlashAV("No se pudo guardar el formato de pantalla")
+        end if
     else if subMode = "subcfg"
         if it.kind = "sync"
             NudgeSub(it.delta)
@@ -3013,10 +3029,14 @@ end sub
 sub QuickCycleRow(rowId as String, stepDir as Integer)
     if rowId = "screen"
         fmts = ScreenFormats()
-        m.screenModeIdx = (m.screenModeIdx + stepDir + fmts.Count()) mod fmts.Count()
-        SavePlayerPrefInt("screen_mode", m.screenModeIdx)
-        ApplyScreenFormat()
-        FlashAV("Pantalla: " + fmts[m.screenModeIdx].name)
+        target = (m.screenModeIdx + stepDir + fmts.Count()) mod fmts.Count()
+        if SaveScreenModePreference(target)
+            m.screenModeIdx = ScreenModePreference()
+            ApplyScreenFormat()
+            FlashAV("Pantalla: " + fmts[m.screenModeIdx].name)
+        else
+            FlashAV("No se pudo guardar el formato de pantalla")
+        end if
     else if rowId = "subcfg"
         NudgeSub(stepDir * 0.5)
     else if rowId = "audio" or rowId = "subs" or rowId = "quality"

@@ -47,6 +47,8 @@ sub Main()
     CheckPreviewCategoryLoading()
     CheckLiveEmptyAndError()
     CheckBackFromRetainedLiveStatus()
+    CheckLiveCategorySearch()
+    CheckLiveSearchRestoredFocus()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -54,6 +56,7 @@ sub PreparePreview(protected as Boolean)
     m.categories = [{id:10,name:"First category",adult:protected},{id:20,name:"Second category"}]
     m.catIdx = 0 : m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "ready"
     m.region = "preview" : m.previewBtnIdx = 2
+    m.liveSearch = invalid : m.liveSearchDialog = invalid
     m.items = [{channelCode:"active",name:"Active",logo:"active-logo"},{channelCode:"candidate",name:"Candidate",logo:"candidate-logo"}]
     m.player = {} : m.content = {} : m.rail = {} : m.liveCatOverlay = {}
     m.gridArea = {children:[],CreateChild:MakeNode,CallFunc:CaptureCatalogState}
@@ -246,4 +249,115 @@ sub CheckBackFromRetainedLiveStatus()
     firstBack = m.region = "cats" and m.liveCatCursor = 1
     HandleRemoteKey("back")
     check_value("Two Back presses from a Live category error reach the sidebar without a loop", true, firstBack and m.region = "nav" and m.player.channelCode = "active")
+end sub
+
+sub CheckLiveCategorySearch()
+    PreparePreview(false)
+    m.region = "grid" : m.gridIdx = 0
+    HandleRemoteKey("up")
+    check_value("First Live row Up focuses local channel search without tuning", true,m.region = "live_search" and m.player.channelCode = "active" and m.opened.Count() = 0)
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false}
+    m.top.globalScene = {}
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "CAND"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Accepted local query preserves full catalog and selects sole match", true,m.items.Count() = 2 and m.gridIdx = 1 and m.region = "grid" and m.liveSearch.query = "CAND")
+    check_value("Local filter leaves playing channel and prior tuning untouched", true,m.player.channelCode = "active" and m.opened.Count() = 0 and m.top.focus)
+    HandleRemoteKey("down")
+    check_value("Down does not retune or select beyond last matching channel", true,m.gridIdx = 1 and m.opened.Count() = 0)
+    HandleRemoteKey("OK")
+    check_value("Explicit OK alone opens matching original channel index", true,m.opened.Count() = 1 and m.opened[0] = "candidate")
+    HandleRemoteKey("up")
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    check_value("Reopening keyboard retains prior query", "CAND",dlg.text)
+    dlg.text = "ignored"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Cancel preserves accepted query and active preview", true,m.liveSearch.query = "CAND" and m.player.channelCode = "active")
+    HandleRemoteKey("back")
+    check_value("Back restores original list selection without retuning", true,m.region = "grid" and m.gridIdx = 0 and m.liveSearch.query = "" and m.items.Count() = 2 and m.player.channelCode = "active")
+    ApplyLiveCategorySearch("missing")
+    check_value("No matches retains underlying rows and explicit edit focus", true,m.region = "live_search" and m.items.Count() = 2 and LiveCategorySearchProjection().rows.Count() = 0 and m.opened.Count() = 1)
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "foreign"
+    m.catIdx = 1
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Late keyboard result cannot replace another category search", true,m.liveSearch.query = "missing" and not LiveCategorySearchActive() and m.player.channelCode = "active")
+    m.catIdx = 0
+    HandleRemoteKey("OK")
+    oldDlg = m.liveSearchDialog.node
+    oldDlg.text = "old scope"
+    RetireLiveCategorySearchDialog()
+    m.liveSearch = invalid
+    m.testScope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    HandleRemoteKey("OK")
+    newDlg = m.liveSearchDialog.node
+    check_value("Replacement scope search has no inherited text", true,newDlg.text = "" and oldDlg.close = true and oldDlg.detached = 2)
+    OnLiveCategorySearchButton({node:oldDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode})
+    check_value("Old dialog callbacks never accept or retire the replacement owner", true,m.liveSearchDialog.node.IsSameNode(newDlg) and not m.liveSearchDialog.accepted and not newDlg.close)
+    newDlg.text = "active"
+    OnLiveCategorySearchButton({node:newDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode})
+    check_value("New scope keyboard admits only new text and restores input focus", true,m.liveSearchDialog = invalid and m.liveSearch.query = "active" and m.gridIdx = 0 and m.top.focus and newDlg.detached = 2)
+end sub
+
+function MakeLiveSearchKeyboard() as Object
+    if m.keyboardSeq = invalid then m.keyboardSeq = 0
+    m.keyboardSeq++
+    return {text:"",ObserveField:LiveSearchObserve,UnobserveField:LiveSearchUnobserve,IsSameNode:LiveSearchSameNode,token:m.keyboardSeq,close:false,detached:0}
+end function
+function LiveSearchObserve(field as String, callback as String) as Boolean
+    return true
+end function
+sub LiveSearchUnobserve(field as String)
+    m.detached++
+end sub
+function LiveSearchSameNode(other as Object) as Boolean
+    return m.token = other.token
+end function
+function LiveSearchScene() as Object
+    return m.globalScene
+end function
+sub LiveSearchFocus(value as Boolean)
+    m.focus = value
+end sub
+function LiveSearchNode() as Object
+    return m.node
+end function
+function LiveSearchButton() as Integer
+    return m.button
+end function
+
+sub CheckLiveSearchRestoredFocus()
+    m.testScope = invalid
+    PreparePreview(false)
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false,globalScene:{}}
+    ApplyLiveCategorySearch("candidate")
+    m.gridIdx = 0 : m.region = "grid"
+    m.gridArea.children = []
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    searchFocused = false
+    for each child in list.children
+        if child.kind = "Rectangle" and child.translation <> invalid
+            if child.translation[0] = 216 and child.translation[1] = 0 and child.color = "0xFFFFFFFF" then searchFocused = true
+        end if
+    end for
+    check_value("Restored nonmatching base row renders search focus without changing owner", true,searchFocused and m.gridIdx = 0 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
+    HandleRemoteKey("OK")
+    dialogOpened = m.liveSearchDialog <> invalid
+    check_value("OK on rendered search focus opens keyboard directly without tuning", true,dialogOpened and m.gridIdx = 0 and m.opened.Count() = 0)
+    if dialogOpened
+        dlg = m.liveSearchDialog.node
+        OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
+        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    end if
+    HandleRemoteKey("down")
+    check_value("Down from reconciled search focus selects first match only", true,m.gridIdx = 1 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
 end sub
