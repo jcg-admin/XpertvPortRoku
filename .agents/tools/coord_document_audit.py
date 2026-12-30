@@ -8,6 +8,7 @@ import posixpath
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 
@@ -20,6 +21,72 @@ def escaped(value):
     """Omite etiquetas Sphinx del tipo nombre visible <ruta>."""
     found = re.search(r"<([^<>]+)>$", value)
     return found[1].strip() if found else value.strip()
+
+
+def document_link_findings(source, text, documents):
+    """Comprueba destinos explícitos; las anclas implícitas requieren Sphinx."""
+    findings = []
+    is_markdown = source.endswith(".md")
+    expression = (
+        r"\[[^\]\n]+\]\(([^)\n]+)\)"
+        if is_markdown else r"(?<!`)\`[^`<>]+<([^<>]+)>\s*`_"
+    )
+    fenced = False
+    literal_indent = None
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        indent = len(line) - len(line.lstrip())
+        if is_markdown and stripped.startswith(("```", "~~~")):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        if literal_indent is not None:
+            if not stripped or indent > literal_indent:
+                continue
+            literal_indent = None
+        if not is_markdown and stripped.endswith("::"):
+            literal_indent = indent
+            continue
+        if not is_markdown and re.match(r"\.\.\s+(?:code-block|sourcecode|code|literalinclude)::", stripped):
+            literal_indent = indent
+            continue
+        # Una ruta en un literal no equivale a una referencia navegable.
+        if is_markdown:
+            code_spans = [span.span() for span in re.finditer(r"`[^`]*`", line)]
+        else:
+            code_spans = [span.span() for span in re.finditer(r"``[^`]*``", line)]
+        for match in re.finditer(expression, line):
+            if any(start <= match.start() < end for start, end in code_spans):
+                continue
+            literal = match[1].strip()
+            parts = urlsplit(literal)
+            if parts.scheme or parts.netloc:
+                continue
+            destination = unquote(parts.path)
+            if not destination.endswith((".rst", ".md")):
+                continue
+            target = posixpath.normpath(
+                (PurePosixPath(source).parent / destination).as_posix()
+            )
+            reason = None
+            if target not in documents or destination.startswith("/"):
+                reason = "missing_destination"
+            elif parts.fragment:
+                label = unquote(parts.fragment)
+                anchors = (
+                    re.findall(r"""^\s*<a\s+id=["']([^"']+)["']""", documents[target], re.M)
+                    if target.endswith(".md")
+                    else re.findall(r"^\s*\.\.\s+_([^:]+):\s*$", documents[target], re.M)
+                )
+                if label not in anchors:
+                    reason = "unverified_anchor"
+            if reason:
+                findings.append({
+                    "path": source, "line": number, "literal": literal,
+                    "expected": target, "reason": reason,
+                })
+    return findings
 
 
 def records(root):
@@ -63,8 +130,22 @@ def records(root):
                     if not any((root / option).is_file() for option in options):
                         findings.append({"path": name, "line": index, "role": role,
                                          "literal": argument, "expected": list(options)})
+    # Inventario de navegación editorial: no altera la auditoría histórica.
+    names = git(root, "ls-files", "-z").decode().strip("\0").split("\0")
+    documents = {
+        name: (root / name).read_text(encoding="utf-8")
+        for name in names
+        if Path(name).suffix in (".rst", ".md")
+    }
+    link_findings = []
+    for name, content in documents.items():
+        if name.startswith((".agents/workspace/", "doc/project-management/registers/",
+                            "research/")):
+            continue
+        link_findings.extend(document_link_findings(name, content, documents))
     return {"head": revision, "paths": len(entries), "file_types": dict(Counter(r["kind"] for r in entries)),
             "unresolved_literal_references": findings, "inventory": entries,
+            "explicit_document_link_findings": link_findings,
             "boundary": "Structural and literal-reference audit; no native render or blanket semantic approval."}
 
 

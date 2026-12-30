@@ -30,3 +30,17 @@ description: Actualiza procedimientos, arquitectura y trazabilidad desde un diff
   si usa fragmentos, comprueba también la sección correspondiente.
   Un destino faltante bloquea únicamente la obligación activa que lo
   necesita, no todo el desarrollo.
+
+La auditoría existente se ejecuta desde la raíz sobre el checkout
+versionado exacto:
+
+```sh
+python -B .agents/tools/coord_document_audit.py . /tmp/document-audit.json
+python -B tests/ci/test_document_reference_links.py
+```
+
+Distingue `unresolved_literal_references` (directivas y :doc:) de
+`explicit_document_link_findings` (enlaces locales Markdown/RST).
+El segundo control resuelve archivos y anclas explícitas; una ancla
+implícita requiere comprobar la salida de Sphinx o el render Markdown.
+No es un nuevo Gate general ni acredita por sí solo navegación renderizada.
