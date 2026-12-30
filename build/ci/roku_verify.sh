@@ -178,6 +178,7 @@ run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
+run_directed run_retained_episode_list green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
