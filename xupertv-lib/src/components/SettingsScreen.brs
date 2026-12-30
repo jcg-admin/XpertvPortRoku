@@ -6,8 +6,8 @@ sub init()
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
@@ -51,6 +51,7 @@ sub OnSettingsShown(event as Object)
         m.codec2.text = guidance.alternativeNote
     end if
     m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
+    if m.labels.Count() > 4 then m.labels[4].text = VodNextEpisodeOfferLabel()
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
@@ -85,7 +86,7 @@ sub HighlightSettings()
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and i = 4)
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
@@ -150,7 +151,22 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 3
+    if m.idx = 4
+        if m.categoryIdx <> 0 then return
+        enabled = not VodNextEpisodeOfferEnabled()
+        if SaveVodNextEpisodeOffer(enabled)
+            m.status.color = "0xA4DEFFFF"
+            if enabled
+                m.status.text = "Se preguntará antes de reproducir el siguiente episodio."
+            else
+                m.status.text = "No se ofrecerá el siguiente episodio."
+            end if
+        else
+            m.status.color = "0xFF5A6EFF"
+            m.status.text = "No se pudo guardar la preferencia."
+        end if
+        m.labels[4].text = VodNextEpisodeOfferLabel()
+    else if m.idx = 3
         ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
         m.status.color = "0xA4DEFFFF"
         m.status.text = "Estado de red de Roku actualizado."

@@ -3165,6 +3165,7 @@ sub OnVodDetailWarning(event as Object)
     end if
 end sub
 sub RetireVodDetailWarning()
+    m.vodNextEpisodeChoice = invalid
     m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
@@ -3512,6 +3513,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
@@ -3738,12 +3740,12 @@ sub OnPlayerState(event as Object)
             return
         end if
         if not m.switchingLive
-            if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope()
+            if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope() and VodNextEpisodeOfferEnabled()
                 navigation = m.player.episodeNavigation
                 if Type(navigation) = "roAssociativeArray" and navigation.nextId <> invalid and navigation.nextId <> ""
                     completion = m.player.CallFunc("TakeVodCompletedEpisode")
                     if completion <> invalid
-                        if ApplyVodEpisodeNavigation(completion, true) then return
+                        if OfferVodNextEpisode(completion) then return
                     end if
                 end if
             end if
@@ -3771,6 +3773,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
     m.vodPlaybackScope = invalid
@@ -4415,25 +4418,69 @@ sub OnVodEpisodeAction(event as Object)
     ApplyVodEpisodeNavigation(event.GetData(), false)
 end sub
 
-function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as Boolean
-    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return false
-    if not m.player.visible then return false
+function OfferVodNextEpisode(request as Dynamic) as Boolean
+    if not VodNextEpisodeOfferEnabled() then return false
+    if m.top.visible <> true or m.vodDetailWarning <> invalid then return false
+    if ResolveVodEpisodeNavigationTarget(request, true) = invalid then return false
+    scene = m.top.GetScene()
+    if scene = invalid or scene.dialog <> invalid then return false
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return false
+    m.vodDetailWarning = dlg
+    m.vodNextEpisodeChoice = {scope:m.vodPlaybackScope, request:request}
+    dlg.title = "Siguiente episodio"
+    dlg.message = ["Terminó este episodio. ¿Quieres reproducir el siguiente?"]
+    dlg.buttons = ["Cancelar", "Reproducir siguiente"]
+    if not dlg.ObserveField("buttonSelected", "OnVodNextEpisodeChoice") or not dlg.ObserveField("wasClosed", "OnVodNextEpisodeChoice")
+        RetireVodDetailWarning()
+        return false
+    end if
+    scene.dialog = dlg
+    return true
+end function
+
+sub OnVodNextEpisodeChoice(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.vodDetailWarning = invalid then return
+    if not dlg.IsSameNode(m.vodDetailWarning) then return
+    choice = m.vodNextEpisodeChoice
+    RetireVodDetailWarning()
+    if choice = invalid or m.player = invalid or not m.player.visible then return
+    request = choice.request
+    if m.player.state <> "loading" or m.player.vodContentId <> request.contentId or m.player.vodSeriesContentId <> request.seriesId or m.vodEpisodeNavigationEpoch <> request.epoch then return
+    if m.top.visible = true and choice.scope <> invalid and choice.scope = CurrentWatchScope() and choice.scope = m.vodPlaybackScope and VodNextEpisodeOfferEnabled()
+        if event.GetField() = "buttonSelected" and event.GetData() = 1
+            if ApplyVodEpisodeNavigation(request, true) then return
+        end if
+    end if
+    ClosePlayer()
+end sub
+
+function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Boolean) as Dynamic
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return invalid
+    if not m.player.visible then return invalid
     if automatic
-        if m.player.state <> "loading" then return false
-        if Type(request) <> "roAssociativeArray" or request.direction <> "next" then return false
+        if m.player.state <> "loading" then return invalid
+        if Type(request) <> "roAssociativeArray" or request.direction <> "next" then return invalid
     end if
     navigation = m.player.episodeNavigation
-    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return false
-    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return false
-    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return false
-    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return false
+    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return invalid
+    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return invalid
+    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return invalid
+    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return invalid
     current = BuildVodEpisodeNavigation(request.contentId, request.seriesId, request.epoch)
     direction = 0
     if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
     if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
-    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return false
+    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return invalid
     target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return false
+    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return invalid
+    return target
+end function
+
+function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as Boolean
+    target = ResolveVodEpisodeNavigationTarget(request, automatic)
+    if target = invalid then return false
     m.player.episodeNavigation = {}
     if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
     RetireVodDetailProbe()

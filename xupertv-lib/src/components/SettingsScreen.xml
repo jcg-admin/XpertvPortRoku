@@ -10,6 +10,7 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsOptionNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsCodecPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
@@ -42,8 +43,12 @@
       <Label id="codecStatus2" translation="[0,350]" width="1200" height="108" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="23" />
       </Label>
-      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,480]" width="1200" height="100" color="0xE2E8F0FF" wrap="true">
+      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,480]" width="1200" height="64" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg4" translation="[0,548]" width="1200" height="58" color="0x101F38FF" />
+      <Label id="opt4" text="Ofrecer siguiente episodio: Desactivado" translation="[24,548]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
     <Rectangle id="categoryBg1" translation="[88,256]" width="418" height="72" color="0x101F38FF" />
