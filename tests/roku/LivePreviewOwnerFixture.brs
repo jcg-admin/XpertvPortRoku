@@ -47,6 +47,7 @@ sub Main()
     CheckPreviewCategoryLoading()
     CheckLiveEmptyAndError()
     CheckBackFromRetainedLiveStatus()
+    CheckLiveCategorySearch()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -54,6 +55,7 @@ sub PreparePreview(protected as Boolean)
     m.categories = [{id:10,name:"First category",adult:protected},{id:20,name:"Second category"}]
     m.catIdx = 0 : m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "ready"
     m.region = "preview" : m.previewBtnIdx = 2
+    m.liveSearch = invalid : m.liveSearchDialog = invalid
     m.items = [{channelCode:"active",name:"Active",logo:"active-logo"},{channelCode:"candidate",name:"Candidate",logo:"candidate-logo"}]
     m.player = {} : m.content = {} : m.rail = {} : m.liveCatOverlay = {}
     m.gridArea = {children:[],CreateChild:MakeNode,CallFunc:CaptureCatalogState}
@@ -247,3 +249,69 @@ sub CheckBackFromRetainedLiveStatus()
     HandleRemoteKey("back")
     check_value("Two Back presses from a Live category error reach the sidebar without a loop", true, firstBack and m.region = "nav" and m.player.channelCode = "active")
 end sub
+
+sub CheckLiveCategorySearch()
+    PreparePreview(false)
+    m.region = "grid" : m.gridIdx = 0
+    HandleRemoteKey("up")
+    check_value("First Live row Up focuses local channel search without tuning", true,m.region = "live_search" and m.player.channelCode = "active" and m.opened.Count() = 0)
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false}
+    m.top.globalScene = {}
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "CAND"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Accepted local query preserves full catalog and selects sole match", true,m.items.Count() = 2 and m.gridIdx = 1 and m.region = "grid" and m.liveSearch.query = "CAND")
+    check_value("Local filter leaves playing channel and prior tuning untouched", true,m.player.channelCode = "active" and m.opened.Count() = 0 and m.top.focus)
+    HandleRemoteKey("down")
+    check_value("Down does not retune or select beyond last matching channel", true,m.gridIdx = 1 and m.opened.Count() = 0)
+    HandleRemoteKey("OK")
+    check_value("Explicit OK alone opens matching original channel index", true,m.opened.Count() = 1 and m.opened[0] = "candidate")
+    HandleRemoteKey("up")
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    check_value("Reopening keyboard retains prior query", "CAND",dlg.text)
+    dlg.text = "ignored"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Cancel preserves accepted query and active preview", true,m.liveSearch.query = "CAND" and m.player.channelCode = "active")
+    HandleRemoteKey("back")
+    check_value("Back restores original list selection without retuning", true,m.region = "grid" and m.gridIdx = 0 and m.liveSearch.query = "" and m.items.Count() = 2 and m.player.channelCode = "active")
+    ApplyLiveCategorySearch("missing")
+    check_value("No matches retains underlying rows and explicit edit focus", true,m.region = "live_search" and m.items.Count() = 2 and LiveCategorySearchProjection().rows.Count() = 0 and m.opened.Count() = 1)
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "foreign"
+    m.catIdx = 1
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    check_value("Late keyboard result cannot replace another category search", true,m.liveSearch.query = "missing" and not LiveCategorySearchActive() and m.player.channelCode = "active")
+end sub
+function IsHomeShelf(kind = "" as String) as Boolean
+    return false
+end function
+
+function MakeLiveSearchKeyboard() as Object
+    return {text:"",ObserveField:LiveSearchObserve,UnobserveField:LiveSearchUnobserve,IsSameNode:LiveSearchSameNode,token:"keyboard"}
+end function
+function LiveSearchObserve(field as String, callback as String) as Boolean
+    return true
+end function
+sub LiveSearchUnobserve(field as String)
+end sub
+function LiveSearchSameNode(other as Object) as Boolean
+    return m.token = other.token
+end function
+function LiveSearchScene() as Object
+    return m.globalScene
+end function
+sub LiveSearchFocus(value as Boolean)
+    m.focus = value
+end sub
+function LiveSearchNode() as Object
+    return m.node
+end function
+function LiveSearchButton() as Integer
+    return m.button
+end function

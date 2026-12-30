@@ -200,6 +200,8 @@ sub RenderLiveBrowser(target as Object, view as Object)
     title.font = ThemeFont(16, true)
     title.color = Tern(view.favoriteSection, THEME_GOLD(), THEME_ACCENT_LT())
     title.width = 396
+    if view.searchAvailable = true then title.width = 214
+    title.ellipsisText = "..."
     title.height = 36
 
     favHdrBg = list.CreateChild("Rectangle")
@@ -314,6 +316,37 @@ sub RenderLiveBrowser(target as Object, view as Object)
         favStar.translation = [423, 18]
         favStar.loadDisplayMode = "scaleToFit"
     end for
+
+    if view.searchAvailable = true
+        if view.region = "live_search"
+            focus = list.CreateChild("Rectangle")
+            focus.translation = [216, 0]
+            focus.width = 182 : focus.height = 34
+            focus.color = "0xFFFFFFFF"
+        end if
+        search = list.CreateChild("Rectangle")
+        search.translation = [218, 2]
+        search.width = 178 : search.height = 30
+        search.color = Tern(view.region = "live_search", THEME_ACCENT(), THEME_SURFACE())
+        searchLabel = list.CreateChild("Label")
+        searchLabel.translation = [224, 2]
+        searchLabel.width = 166 : searchLabel.height = 30
+        searchLabel.color = THEME_TEXT()
+        searchLabel.font = ThemeFont(14, true)
+        searchLabel.text = "Buscar canales"
+        if view.searchQuery <> "" then searchLabel.text = "Buscar: " + view.searchQuery
+        searchLabel.ellipsisText = "..."
+        searchLabel.vertAlign = "center"
+        if view.rows.Count() = 0
+            noMatches = list.CreateChild("Label")
+            noMatches.translation = [0, 48]
+            noMatches.width = 468 : noMatches.height = 72
+            noMatches.wrap = true
+            noMatches.color = THEME_MUTED()
+            noMatches.text = "No hay coincidencias. OK para editar; Atrás para volver."
+            noMatches.font = ThemeFont(16, false)
+        end if
+    end if
 
     if view.rows.Count() > VISIBLE
         trackH = VISIBLE * 72 - 8
