@@ -113,7 +113,7 @@ sub CheckPositionInReusedVideo()
     m.progress = 0
     m.vodRetryProgress = invalid
     m.persistCalls = 0
-    if CheckPersistenceNotice() then m.video.state = "playing"
+    m.video.state = "playing"
     OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:7}))
     check_value("Queued equal position cannot update captions or current retry progress", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
     m.subPos = 0
@@ -147,6 +147,7 @@ sub CheckPositionAfterFailure()
     m.bridgeUsed = false
     m.audioMenuPlaybackSerial = 12
     m.top.vodContentId = "replacement"
+    m.video.state = "playing"
     OnPosition(notice)
     check_value("An explicit replacement still publishes its position", true, m.subPos = 7.5 and m.progress = 7.5 and m.vodRetryProgress.contentId = "replacement")
 end sub
