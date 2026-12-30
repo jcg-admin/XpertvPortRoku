@@ -152,7 +152,7 @@ def verify_flow_range(git, options, base, head, *, ordinary=False):
     publication_range.verify_publication_range(git, options, base, head)
 
 
-def verify_ordinary_policy(api):
+def verify_ordinary_policy(api, *, automatic=False, actor_scoped=False):
     """Comprueba la protección observada, no concede autorización de merge."""
     settings = api("")
     require(settings.get("full_name") == REPO and all(
@@ -165,10 +165,19 @@ def verify_ordinary_policy(api):
         }.items()
     ), "Repository merge settings changed")
     ruleset = api(DEVELOP_RULESET)
+    scoped = automatic or actor_scoped
+    # GitHub omite bypass_actors a lectores sin permiso de configurar reglas.
+    # Para escritura basta la prueba explícita de no-bypass del actor actual;
+    # una lista global visible no vacía sigue excluida por política de XPR.
+    bypass = ruleset.get("bypass_actors")
+    no_bypass = (bypass == [] or (scoped and "bypass_actors" not in ruleset))
+    if scoped:
+        require(ruleset.get("current_user_can_bypass") == "never",
+                "Integration actor bypass status is not verified")
     require(ruleset.get("id") == 30831070 and ruleset.get("enforcement") == "active"
             and ruleset.get("conditions") == {
                 "ref_name": {"include": [DEVELOP], "exclude": []}}
-            and ruleset.get("bypass_actors") == [], "Develop policy changed")
+            and no_bypass, "Develop policy changed")
     rules = ruleset["rules"]
     require(isinstance(rules, list), "Invalid develop rule list")
     pull = [rule["parameters"] for rule in rules if rule["type"] == "pull_request"]
@@ -181,19 +190,36 @@ def verify_ordinary_policy(api):
             and {"context": "verify", "integration_id": 15368}
             in checks[0].get("required_status_checks", []),
             "Develop PR requirements changed")
+    if automatic:
+        count = pull[0].get("required_approving_review_count")
+        require(ruleset.get("target") == "branch"
+                and ruleset.get("source_type") == "Repository"
+                and ruleset.get("source") == REPO
+                and ruleset.get("current_user_can_bypass") == "never"
+                and type(count) is int and count >= 1
+                and pull[0].get("dismiss_stale_reviews_on_push") is True
+                and pull[0].get("require_last_push_approval") is True,
+                "Automatic integration requires independent, stale-dismissing, "
+                "last-push approval with no bypass")
+
+
+def ordinary_pr_identity(pr, number, branch, head, base=None):
+    """Comprueba los datos de identidad incluidos en la lectura del PR."""
+    require(type(pr.get("number")) is int and pr["number"] == number,
+            "Expected exact PR number")
+    for side, ref, oid in (("head", branch, head), ("base", "develop", base)):
+        identity = pr.get(side)
+        require(isinstance(identity, dict) and isinstance(identity.get("repo"), dict)
+                and identity.get("ref") == ref and (oid is None or identity.get("sha") == oid)
+                and identity["repo"].get("full_name") == REPO,
+                "PR repository, base or head differs from the reviewed identity")
 
 
 def ordinary_pr_state(pr, number, branch, head, base):
     """Rechaza estados y destinos ambiguos antes de recomendar cualquier acción."""
-    require(type(pr.get("number")) is int and pr["number"] == number
-            and pr.get("state") == "open"
-            and pr.get("draft") is False, "Expected the open, non-draft PR")
-    for side, ref, oid in (("head", branch, head), ("base", "develop", base)):
-        identity = pr.get(side)
-        require(isinstance(identity, dict) and isinstance(identity.get("repo"), dict)
-                and identity.get("ref") == ref and identity.get("sha") == oid
-                and identity["repo"].get("full_name") == REPO,
-                "PR repository, base or head differs from the reviewed identity")
+    ordinary_pr_identity(pr, number, branch, head, base)
+    require(pr.get("state") == "open" and pr.get("draft") is False,
+            "Expected the open, non-draft PR")
     enrollment = pr["auto_merge"]
     require(enrollment is None or isinstance(enrollment, dict),
             "Unexpected auto-merge state")
@@ -226,13 +252,19 @@ def ordinary_pr_hosted_head(api, branch, head):
     return "HEAD_PASS", identifier
 
 
-def audit_ordinary_pr(git, options, number, branch, head, base, api=github_api):
-    """Plan de solo lectura; no inscribe auto-merge ni modifica referencias."""
+def ordinary_pr_ref(number, branch):
     require(type(number) is int and number > 0, "Expected a positive PR number")
     ref = "refs/heads/" + branch
     require(ORDINARY_WORK_REF.fullmatch(ref)
             and not re.search(r"/experimental(?:$|[._-])", branch),
             "Expected an ordinary PR work branch")
+    return ref
+
+
+def audit_ordinary_pr(git, options, number, branch, head, base, api=github_api,
+                      *, actor_scoped=False):
+    """Plan de solo lectura; no inscribe auto-merge ni modifica referencias."""
+    ref = ordinary_pr_ref(number, branch)
     require(exact_oid(base) and base != head, "Expected distinct exact base and head")
     clean_head(git, head)
     verify_anchor(git, head)
@@ -240,14 +272,14 @@ def audit_ordinary_pr(git, options, number, branch, head, base, api=github_api):
     git("merge-base", "--is-ancestor", base, head)
     require(remote_tip(git, ref) == head and remote_tip(git, DEVELOP) == base,
             "Reviewed remote identity changed")
-    verify_ordinary_policy(api)
+    verify_ordinary_policy(api, actor_scoped=actor_scoped)
     endpoint = f"/pulls/{number}"
     initial_state = ordinary_pr_state(api(endpoint), number, branch, head, base)
     verify_flow_range(git, options, base, head, ordinary=True)
     verification, run = ordinary_pr_hosted_head(api, branch, head)
     final_state = ordinary_pr_state(api(endpoint), number, branch, head, base)
     require(final_state == initial_state, "PR state changed during audit")
-    verify_ordinary_policy(api)
+    verify_ordinary_policy(api, actor_scoped=actor_scoped)
     clean_head(git, head)
     require(remote_tip(git, ref) == head and remote_tip(git, DEVELOP) == base,
             "Reviewed remote identity changed during audit")
@@ -308,17 +340,49 @@ def main():
     review.add_argument("head")
     review.add_argument("base")
     review.add_argument("number", type=int)
+    integrate = commands.add_parser("pr-merge")
+    integrate.add_argument("branch")
+    integrate.add_argument("head")
+    integrate.add_argument("base")
+    integrate.add_argument("number", type=int)
+    integrate.add_argument("reviewer")
+    integrate.add_argument("confinement_ruleset", type=int)
+    integrate.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     if args.action == "anchor":
         print(BOOTSTRAP_BASE)
         return
-    audit()
     root = Path.cwd()
-    git, options = publication_range.publication_commands(root)
+    if args.action == "pr-merge":
+        from ordinary_pr_merge import isolate_merge_git_environment
+
+        isolate_merge_git_environment()
+        # La credencial REST no se entrega a Git ni a Git Gate.
+        token = os.environ.pop("XPR_GITHUB_TOKEN", None)
+        try:
+            audit()
+            git, options = publication_range.publication_commands(root)
+            require(Path(git("rev-parse", "--show-toplevel")).resolve() == root.resolve(),
+                    "Integration repository differs from current root")
+        finally:
+            if token is not None:
+                os.environ["XPR_GITHUB_TOKEN"] = token
+    else:
+        audit()
+        git, options = publication_range.publication_commands(root)
     ref = "refs/heads/" + args.branch
     require(allowed_ref(ref), "Destination is not an admitted flow branch")
     clean_head(git, args.head)
     verify_anchor(git, args.head)
+    if args.action == "pr-merge":
+        from ordinary_pr_merge import integrate_ordinary_pr
+
+        result = integrate_ordinary_pr(
+            git, options, args.number, args.branch, args.head, args.base,
+            args.reviewer, args.confinement_ruleset, apply=args.apply,
+        )
+        print(json.dumps(result))
+        return
     if args.action == "pr-audit":
         print(json.dumps(audit_ordinary_pr(git, options, args.number,
                                             args.branch, args.head, args.base)))

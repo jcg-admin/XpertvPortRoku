@@ -1957,3 +1957,259 @@ del registro, ausencia de flush oportunista del sistema ni
 durabilidad tras arrancar en frío; tampoco amplían el acceso.
 La cualificación del Modelo B y los oráculos SEC-01/RES-01
 permanecen separados por dispositivo. LAB-0013 es inmutable.
+
+
+Conciliación integral de alcance ejecutable
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reconoce los PR #53, #54 y #55 incorporados al corte
+1a2dc732d34866470d935b89e349f8790f549047: 33 commits de trabajo y
+tres merges desde babff5d9 y CI hospedada aprobada de los tres
+candidatos y después del último merge. Reconoce los controles
+Audio 14/14, subtítulos 40/40, persistencia 60/60 y arranque 17/17.
+Son resultados del sucesor de LAB-0013, no del ZIP inmutable.
+También reconoce la campaña física, los controles de identidad
+documental y el auditor de PR; ninguno equivale a aceptación
+funcional o auto-merge cualificado.
+
+PM/BA revisaron las 27 etiquetas de la autorización UX/UI v1.0.0
+a partir del mapa canónico anterior, backlog modular y código
+sobre el corte exacto, los despachos sucesores y el resumen de
+revisión especializada de Quality de las secciones 4 a 12 del
+documento original. El acceso directo de PM/BA al original en
+Library fue denegado por alcance; queda pendiente cotejo directo
+íntegro cuando Dirección facilite ese mismo documento. No se
+atribuye una revisión exhaustiva del original no disponible; las
+brechas de código comprobadas y las obligaciones conocidas sí
+permiten continuar trabajo independiente.
+
+La distribución es un estado de alcance técnico, no adjudicación
+de aceptación ni una nueva clasificación de tareas del tablero:
+
+* I-F (13): comportamiento local materializado y controles por
+  alcance; resta cualificación física de lo documentado.
+* I-D (2): comportamiento local materializado; además del
+  dispositivo hay dependencia condicional de medio o datos
+  reales, o capacidad por demostrar. No inventar disponibilidad.
+* P-E (9): cobertura parcial de la etiqueta con brecha concreta
+  de implementación visible en fuente, ejecutable localmente;
+  se requiere RED independiente y GREEN antes de declarar arreglo.
+* P-R (3): parcial por revisión local adicional o admisión exacta
+  pendiente; aún no se confirma otro defecto nuevo.
+
+Ninguna etiqueta completa se encuentra íntegramente sin
+implementación, aunque sí hay capacidades específicas ausentes
+dentro de P-E. Las 27 etiquetas (23 P0, cuatro P1) conservan sus 19
+claves y PBI/tareas padre del backlog, y todas las observaciones
+físicas de la campaña permanecen NOT_RUN por separado. No se
+traslada un PASS de una población previa a todos los oráculos
+ni se modifica el propietario formal. Los responsables de abajo
+son especialidades de ejecución bajo Coordinación. Se conservan
+R1 a R10 en el orden del protocolo
+:ref:`xpr-redesign-physical-extension`.
+
+.. list-table:: Disposición por etiqueta y brecha
+   :header-rows: 1
+
+   * - Etiqueta / prioridad
+     - Clave y estado técnico
+     - Especialidad
+     - Evidencia de implementación y límite
+     - Trabajo siguiente / dependencia y criterio observable
+   * - UX-01 / P0
+     - startup-remote-config-boundary / I-F
+     - App/Network/Portal
+     - Arranque técnico, recuperación, cancelación y retiro propios; f81e63f6 20/20 y d97e3fee 17/17.
+     - R1: pérdida/restablecimiento de proveedor y red autorizados, sin login ni Bridge.
+   * - UX-02 / P0
+     - scenegraph-navigation-controls / P-E
+     - SceneGraph/Catalog
+     - Layout/foco de varias vistas y rail compacto 6e308246/7ce152e3; el grid productivo conserva dos anillos.
+     - MakeTileGrid/RenderCategories/guía Live: un marco rectangular visible, identidad, foco, scroll y geometría HD/FHD; RED de duplicación y GREEN sobre renderer real.
+   * - UX-03 / P0
+     - lab-vod-detail-poster-fallback / I-D
+     - Catalog/SceneGraph
+     - Ficha panorámica/fallback, sinopsis, mini y plazo de arte: 5bc53f3c/b8835fce, 46/46 layout y 28/28 deadline en sus cortes.
+     - R3/R5: legibilidad, arte/estado y acción primaria; relacionados sólo con datos reales de proveedor, no disponibles para acreditar; no inventar filas ni títulos.
+   * - UX-04 / P0
+     - live-vod-attempt-state / I-F
+     - Video/Architecture
+     - Mini retenido, pausa única, restauración fullscreen; f632671a 16/16 y b12e01ee 24/24.
+     - R5: mismo renderer cuando viable, recreación controlada con minuto/pistas y presión de recursos; frame y audio reales.
+   * - UX-05 / P0
+     - application-state-restoration / I-F
+     - Catalog/Video/Library
+     - Revocación y retorno por identidad/contexto, 12527d94 16/16 y recorrido compuesto 56e6bd8f.
+     - R2/R5/R10: recuperar origen, foco/consulta/temporada y dueño; observar retiro sin audio oculto.
+   * - VID-01 / P0
+     - playback-track-controls / I-F
+     - Video
+     - Play/Pause directo, guarda de pausa y dueño en 97dfe1c5/d7852b5f 9/9.
+     - R4: una operación efectiva con OSD visible y oculto, mando real.
+   * - VID-02 / P0
+     - lab-vod-compatible-startup / I-F
+     - Video/Media
+     - Intención/destino distintos de posición confirmada; intervalo 13881426 37/37, burbuja 3ead69c4 10/10.
+     - R4: landing y tolerancia justificada por medio, adelanto/retroceso y ráfagas observadas.
+   * - VID-03 / P0
+     - playback-source-recovery / I-F
+     - Video
+     - c35202a1 acumula/expira destino propietario; c92921c8 guarda renderer establecido, 27/27.
+     - R4: pausa/búfer/near-end/duración desconocida y recuperación real, sin heredar título.
+   * - VID-04 / P0
+     - lab-vod-buffering-overlay / I-F
+     - Video/Network
+     - Watchdog y estado foreground/rebuffer; efe8e18d 19/19 preserva posición jugando y no rearma plazo por muestra en búfer.
+     - R4/R5: primer avance, plazo y fallo observados. No inferir porcentaje real de búfer; estudiar campo nativo sólo si disponible.
+   * - VID-05 / P0
+     - native-media-selection / I-D
+     - Media/Quality
+     - Selección nativa, incertidumbre HEVC y preferencia de calidad 424b24d9; eaca2e27 16 controles de capacidad contradictoria.
+     - R5 por 3940MX/3930RW, fuente/perfil/transporte disponibles; no forzar 4K ni trasladar Linux/FFmpeg a Roku.
+   * - RES-01 / P0
+     - storage-preferences-boundary / P-R
+     - Library/Security/Video
+     - Progreso confirmado/remoción individual, 184d8d36 20/20; 7471ac3f 60/60 protege migración incierta.
+     - Revisión local adicional: fallas normales Write/Flush de historial/favorito/último canal, no sólo migración. Exigir RED antes de corregir; R9/R10 durabilidad física.
+   * - RES-02 / P0
+     - live-vod-attempt-state / I-F
+     - Video/Audio
+     - 7077c3cd conserva pausa/posición al diferir ruta y cambio de fuente; efe8e18d conserva minuto jugando; poblaciones compartidas.
+     - R5/R10: continuidad real al cambiar calidad/pistas/error y retorno exacto.
+   * - AUD-01 / P0
+     - audio-track-ownership / I-F
+     - Audio
+     - Inventario por ID, preferencia no filtro, selección/activa diferenciadas; 6d896120 18/18 y 399095bb 9/9.
+     - R6 película multitrack: todos los idiomas realmente ofertados, audio audible y minuta observados.
+   * - AUD-02 / P0
+     - audio-track-ownership / I-F
+     - Audio/Media
+     - Roster nativo tardío: RED 7a505ebb y GREEN 3447d155 14/14, reconocido por Dirección; comparte frontera con AUD-01.
+     - R6 episodio multitrack y recuperación: pista ofrecida, solicitada, activa y audible distintas.
+   * - SUB-01 / P0
+     - subtitle-position-boundary / P-E
+     - Subtitle/Video
+     - SRT/WebVTT admitidos, Off y tamaño/sync locales; 36f0fb1a 12/12 y roster CC compartido; caché sin límite.
+     - Acotar cantidad/edad/cues y medida de bytes o caracteres de subtítulos en dueño vigente; no truncar texto ni adivinar RAM. R6: glifos visibles y sincronía real.
+   * - SUB-02 / P0
+     - subtitle-position-boundary / P-E
+     - Subtitle/Video
+     - Reloj/seek y retiro propietario: 79c0ad1b; RED 4ce5093e y GREEN 149dc666 40/40 reconocido.
+     - Mismo trabajo acotado SUB-01/CAT-02; callbacks retirados no llenan caché ni muestran texto, recuperar pista legítima; R6 sincronía efectiva.
+   * - SER-01 / P0
+     - catalog-presentation-transform / P-E
+     - Catalog/SceneGraph
+     - Temporada, orden, lista retenida y viewport real; 0d978445 16/16 navegación y 19/19 arte; fallback de tarjeta usa índice como número al faltar datos.
+     - RenderVodDetailEpisodes: nombre vacío/número sin corroboración no se inventa; conservar ID/orden, minuto/duración sólo disponibles, retorno exacto y sin autoplay. R3/R7.
+   * - SER-02 / P0
+     - catalog-state-boundary / I-F
+     - Catalog/Video
+     - d0928fc6/f474e6b7 aviso no modal en últimos 10 s confirmados; productor14/14 y Home97/97 separados; adyacentes por IDs.
+     - R7: modos off/preguntar/temporizado, cancelar/fin conocido y cambio de temporada sólo si admitido.
+   * - CAT-01 / P0
+     - lab-vod-detail-poster-fallback / P-E
+     - Catalog/SceneGraph
+     - Estado regional y plazos grid/detalle/episodio ya implementados. Live preview/lista/guía aún usan SetupPoster sin dueño/plazo observados.
+     - Live: cada región owner, deadline único, ausencia/error estático, retiro al reemplazar; callback tardío no repuebla hosts ni solicita fallback. R2/R3/R8.
+   * - CAT-02 / P0
+     - catalog-pagination-owner / P-E
+     - Catalog/Library
+     - Caché de proyección/metadatos/páginas y retención de búsqueda acotadas; c243b587 Live, 9d070bf5 búsqueda; host hints y subs sin cap.
+     - Compartir tareas CAT-01 y SUB-01/02: presupuesto y retiro de hosts/cues, dedup, TTL limitado y negativos de contexto; no cache binaria/proxy ni inferir HTTP/RAM. R3/R9.
+   * - CAT-03 / P0
+     - catalog-pagination-owner / I-F
+     - Catalog/SceneGraph
+     - Filtros, parcial/retry, consulta/foco y snapshot acotado; a9cfb753 16/16, aa363a0f sugerencias reales hasta tres, 25/31 controles separados.
+     - R3: teclado, filtros, cancelación, páginas y ámbito con proveedor real; sugerencias sólo por datos autorizados.
+   * - HOME-01 / P1
+     - application-state-restoration / P-E
+     - Catalog/Library/SceneGraph
+     - Home categorías Continuar viendo/Explorar catálogo/Vistos recientemente; e1ec1fba 21/21 y sugerencias reales posteriores.
+     - Faltan filas locales Favoritos VOD y últimos canales confirmados con admisión/identidad y retorno; recomendaciones/recién agregados sólo si llegan datos reales. R2/R3.
+   * - LIVE-01 / P1
+     - scenegraph-navigation-controls / P-E
+     - Catalog/SceneGraph/Network
+     - Vista previa, búsqueda local 54b98a31 41/41, favorito y recuperación del último registro elegible; sólo un último canal por alcance.
+     - Comprobar explícito/foco y metadata readmitida para fila de recientes Live; logos regionales CAT-01. No reutilizar registro único como listado ni sintonizar por foco. R8.
+   * - SET-01 / P1
+     - storage-preferences-boundary / I-F
+     - SceneGraph/Library/Video
+     - Preferencias efectivas audio, SRT, pantalla, seek, calidad y reanudar; 808ba801 readback y orden del diálogo, 27/27 y 13/13 independientes.
+     - R9 configuración efectiva y lectura al reabrir, sin cambio silencioso de avance o borrado.
+   * - SET-02 / P1
+     - connectivity-diagnostics-provenance / P-E
+     - Network/SceneGraph
+     - 8e2b4203 retiro temporal 24/24 y 98d593e4 estado Portal/Video 18/18; recentVodErrors no tiene consumidor de presentación.
+     - Mostrar sólo etapas sanitizadas observadas y alcance dueño/frescura; distinguir último error de renderer actual; CDN/HTTP/DNS desconocidos sin observación; retirar al cambiar contexto. R9.
+   * - SEC-01 / P0
+     - parental-policy-boundary / P-R
+     - Security/Portal/Library
+     - Bypass directo y grant de título corregidos; 7ab57e15 sucesor técnico legítimo; 7471ac3f/d97e3fee protegen retiro incierto.
+     - Revisar negativos adicionales de consumidor/scope, cancelación y fallo de escritura ordinaria; no declarar defecto sin RED ni añadir cuenta/login/perfil; R8/R10 privada.
+   * - QUAL-01 / P0
+     - architecture-rtm-boundary / P-R
+     - Build/Quality/BA
+     - LAB-0013 construido y admitido privadamente sobre ed378038; PR53/54/55 reconocidos en 1a2dc732.
+     - Conservar corte histórico; nuevo candidato material tras reunir y verificar tareas ejecutables, sus propias dos fases del Modelo B y Gate. LAB-0014 según admisión, no por cada arreglo. Instalación/aceptación/promoción Dirección.
+
+
+Orden y coordinación efectiva de las brechas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Coordinar por archivo y dueño, no abrir una tarea distinta por
+cada etiqueta vinculada. Prioridad P0 primero; P1 puede ejecutarse
+en paralelo con ownership separado:
+
+* SceneGraph/Catalog, UX-02: inspección AS-IS/TO-BE y marco
+  rectangular único en la ruta real de grid, categorías y guía.
+  Registrar negativos de doble anillo y comprobar invariantes
+  de foco/geometría/selección antes y después.
+* Catalog/SceneGraph, CAT-01/CAT-02/LIVE-01: propiedad de arte Live,
+  rutas genéricas, deadline/observer y límites de hints. Conservar
+  foco, preview y sintonía; no admitir callback viejo tras cambiar
+  categoría/contexto. Esta tarea depende de coordinación con UX-02
+  si ambos necesitan HomeScreen. No ampliar caché binaria.
+* Subtitle/Video, SUB-01/02/CAT-02: límite aplicativo y rechazo
+  explícito de insumos excesivos, caché acotada al dueño/edad;
+  conservar pista activa, selección válida, reloj y retiro.
+* Catalog/Video, SER-01: número de episodio sólo corroborado.
+  Caracterizar ausencia de número/título y metadatos conflictivos,
+  preservar orden/IDs y mostrar desconocido sin inventar números.
+* Security/Library, RES-01/SEC-01: revalidar persistencia adversa
+  ordinaria, consumidores y scope, retiro y recuperación. No
+  considerar los cuatro defectos ya corregidos como trabajo nuevo.
+* Catalog/Library, HOME-01/LIVE-01: favoritos y últimos canales
+  reales, con deduplicación/contexto y regreso exacto. Priorizar
+  Favoritos, luego historial Live confirmado; coordinar
+  HomeScreen con SceneGraph/Catalog. No inventar fila recomendada.
+* Network/SceneGraph, SET-02: utilizar diagnósticos recientes por
+  etapa y distinguirlos de Video visible. Etiquetas de error
+  sanitizadas, no payload, y estado desconocido explícito.
+* Build/Quality, QUAL-01: revisar cada entrega independiente y
+  después validar composición exacta del nuevo candidato
+  material. El resultado del laboratorio anterior no confiere
+  autoridad a su sucesor; instalación/promoción siguen reservadas.
+* BA/Documentation/Quality: revisión semántica efectiva de las
+  unidades pendientes por ID y ancla histórica, sin sustituir
+  su autoridad ni introducir un segundo tablero. DevOps/Security
+  mantienen integración de PR y carriles privilegiado/experimental
+  independientes, sin bloquear los frentes de producto.
+
+Para cada entrega exigir RED reproducible del comportamiento
+productivo, GREEN exacto, regresiones y revisión independiente,
+Git Gate e integración CI correspondiente. Actualizar esta
+disposición al recibir evidencia real y reasignar capacidad
+al siguiente trabajo autorizado. No repetir campañas aprobadas
+como evidencia nueva por rutina. No detener el resto del equipo
+por un criterio exclusivamente físico o un dato real ausente.
+Cuando sólo quede esa dependencia, registrar responsable,
+evidencia y acción específica con Dirección; no generar trabajo
+artificial.
+
+Se preserva LAB-0013 y sus diez recorridos. Dirección permite
+preparar el sucesor y tramitar LAB-0014 cuando reúna necesidad
+material y admisiones propias, sin esperar obligatoriamente
+la campaña previa; no se autoriza recrear LAB-0013 ni emitir
+un laboratorio por cada arreglo. La RTM continúa VISTA PREVIA
+por el objeto histórico ausente; no se altera el denominador
+original ni se exporta otro libro por esta conciliación.

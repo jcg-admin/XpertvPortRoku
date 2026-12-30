@@ -17,6 +17,16 @@ PR_RUNS = re.compile(
     r"&head_sha=[0-9a-f]{40}&per_page=1"
 )
 PR_READ = re.compile(r"/pulls/[1-9][0-9]*")
+RULESET_READ = re.compile(r"/rulesets/[1-9][0-9]*")
+REVIEWS_READ = re.compile(r"/pulls/[1-9][0-9]*/reviews\?per_page=100&page=[1-9][0-9]*")
+CHECKS_READ = re.compile(
+    r"/commits/[0-9a-f]{40}/check-runs\?check_name=verify&filter=latest&per_page=100"
+)
+COMMIT_READ = re.compile(r"/git/commits/[0-9a-f]{40}")
+COMPARE_READ = re.compile(r"/compare/[0-9a-f]{40}\.\.\.[0-9a-f]{40}")
+REVIEWER_PERMISSION_READ = re.compile(
+    r"/collaborators/[A-Za-z0-9][A-Za-z0-9-]{0,38}(?:%5Bbot%5D)?/permission"
+)
 DEVELOP_RULESET = "/rulesets/30831070"
 TEST_REF = "/git/ref/heads/test"
 MAX_RESPONSE_BYTES = 1024 * 1024
@@ -29,29 +39,22 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def github_api(endpoint, payload=None):
-    """Consulta CI o un PR; sólo abre PR con un token explícito."""
-    writing = endpoint == "/pulls" and isinstance(payload, dict)
-    reading = payload is None and (
-        endpoint in {"", TEST_REF, DEVELOP_RULESET} or RUNS.fullmatch(endpoint)
-        or PR_RUNS.fullmatch(endpoint) or PR_READ.fullmatch(endpoint)
-    )
-    if not (writing or reading):
-        raise ValueError("Unsupported GitHub repository API operation")
+def _request_json(url, method, payload=None, *, response_type=dict, require_token=False):
+    """Transporte interno; las entradas públicas fijan el destino y método."""
     token = os.environ.get("XPR_GITHUB_TOKEN", "")
-    if writing and not token:
-        raise ValueError("XPR_GITHUB_TOKEN is required to open a pull request")
+    if require_token and not token:
+        raise ValueError("XPR_GITHUB_TOKEN is required for this operation")
     if token and (not token.isascii() or not token.isprintable()
                   or any(char.isspace() for char in token)):
         raise ValueError("Invalid XPR_GITHUB_TOKEN")
     request = Request(
-        API_ROOT + endpoint,
-        data=json.dumps(payload).encode("utf-8") if writing else None,
+        url,
+        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
         headers={"Accept": "application/vnd.github+json",
                  "Content-Type": "application/json",
                  "User-Agent": "XpertvPortRoku-branch-flow",
                  "X-GitHub-Api-Version": "2022-11-28"},
-        method="POST" if writing else "GET",
+        method=method,
     )
     if token:
         request.add_unredirected_header("Authorization", "Bearer " + token)
@@ -68,6 +71,38 @@ def github_api(endpoint, payload=None):
         result = json.loads(raw)
     except (ValueError, RecursionError):
         raise ValueError("Invalid GitHub API response") from None
-    if not isinstance(result, dict):
+    if not isinstance(result, response_type):
         raise ValueError("Invalid GitHub API response")
     return result
+
+
+def github_api(endpoint, payload=None):
+    """Consulta CI o un PR; sólo abre PR con un token explícito."""
+    writing = endpoint == "/pulls" and isinstance(payload, dict)
+    reading = payload is None and (
+        endpoint in {"", TEST_REF} or RUNS.fullmatch(endpoint) or PR_RUNS.fullmatch(endpoint)
+        or PR_READ.fullmatch(endpoint) or RULESET_READ.fullmatch(endpoint)
+        or REVIEWS_READ.fullmatch(endpoint) or CHECKS_READ.fullmatch(endpoint)
+        or COMMIT_READ.fullmatch(endpoint) or COMPARE_READ.fullmatch(endpoint)
+        or REVIEWER_PERMISSION_READ.fullmatch(endpoint)
+    )
+    if not (writing or reading):
+        raise ValueError("Unsupported GitHub repository API operation")
+    return _request_json(API_ROOT + endpoint, "POST" if writing else "GET",
+                         payload, require_token=writing,
+                         response_type=list if REVIEWS_READ.fullmatch(endpoint) else dict)
+
+
+def github_authenticated_actor():
+    """Identifica sólo al usuario autenticado; no conserva otros datos."""
+    result = _request_json("https://api.github.com/user", "GET", require_token=True)
+    return {"login": result.get("login"), "id": result.get("id")}
+
+
+def github_merge_pr(number, head):
+    """Única escritura de integración: PUT con precondición de head y merge."""
+    if (type(number) is not int or number <= 0 or not isinstance(head, str)
+            or not re.fullmatch(r"[0-9a-f]{40}", head) or head == "0" * 40):
+        raise ValueError("Expected exact PR number and reviewed head")
+    return _request_json(API_ROOT + f"/pulls/{number}/merge", "PUT",
+                         {"sha": head, "merge_method": "merge"}, require_token=True)
