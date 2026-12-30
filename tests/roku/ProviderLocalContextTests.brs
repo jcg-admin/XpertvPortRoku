@@ -36,6 +36,17 @@ function MigrationFlush() as Boolean
     m.durable = FormatJson(m.data)
     return true
 end function
+function MigrationGlobalHasField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+sub MigrationGlobalSetField(field as String,value as Dynamic)
+    m[field] = value
+end sub
+sub MigrationGlobalAddFields(fields as Object)
+    for each field in fields
+        m[field] = fields[field]
+    end for
+end sub
 sub Main()
     m.failures = 0
     m.authorized = true
@@ -118,6 +129,7 @@ sub Main()
     m.registry.flushCalls = 0
     m.registry.failKey = ""
     m.registry.failWriteAttempts = [2,3]
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
     m.registry.failFlushAttempts = []
     m.registry.durable = FormatJson(m.registry.data)
     before = m.registry.durable
@@ -130,8 +142,12 @@ sub Main()
     RetryCachedWatchMigration()
     check_value("Uncertain storage prevents another migration in same runtime",0,m.registry.flushCalls)
     check_value("Uncertain storage preserves pending marker",pending,m.session.watchMigrationScope)
+    check_value("Uncertain storage retires shared global watch access",true,m.global.xprWatchStorageUnavailable=true)
+    m.watchStorageUnavailable = false
+    check_value("Another component cannot read uncertain storage",invalid,CurrentWatchScope())
     ' Simular otro runtime: el guard en memoria no limita recuperación en frío.
     m.watchStorageUnavailable = false
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false}
     m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
     m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
     m.registry.writeCalls = 0
@@ -149,5 +165,6 @@ sub Main()
     pending = MigrateLegacyWatchContext("provider",first)
     check_value("Failed rollback flush retains migration marker",oldScope,pending)
     check_value("Failed rollback flush denies uncertain watch storage",invalid,CurrentWatchScope())
+    check_value("Existing global field is retired on uncertain flush",true,m.global.xprWatchStorageUnavailable=true)
     print "FAILURES="; m.failures
 end sub

@@ -30,7 +30,7 @@ try {
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,42);
+  assert.equal(marks.length,45);
   const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
   if(phase==="green") assert.deepEqual(failed,[]);
   else if(phase==="red") assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));
@@ -40,6 +40,9 @@ try {
     "Uncertain storage does not authorize watch data",
     "Uncertain storage prevents another migration in same runtime",
     "Uncertain storage preserves pending marker",
+    "Uncertain storage retires shared global watch access",
+    "Another component cannot read uncertain storage",
     "Failed rollback flush denies uncertain watch storage",
+    "Existing global field is retired on uncertain flush",
   ]);
 } finally {rmSync(work,{recursive:true,force:true});}
