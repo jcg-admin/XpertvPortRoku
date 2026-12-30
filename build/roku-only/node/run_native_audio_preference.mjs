@@ -29,6 +29,7 @@ const mixedRank = phase.startsWith("mixed-rank-");
 const anchor = phase.startsWith("anchor-");
 const language = phase.startsWith("language-");
 const parts = [
+  'function AudioLanguagePreference() as String\nreturn "automatic"\nend function',
   `function CheckNumericAudioIdentity() as Boolean\nreturn ${numeric}\nend function`,
   `function CheckMixedRankTags() as Boolean\nreturn ${mixedRank}\nend function`,
   `function CheckExplicitRosterLanguages() as Boolean\nreturn ${language}\nend function`,
