@@ -45,7 +45,9 @@ sub AutoSelectSpanishAudio()
     at = m.video.availableAudioTracks
     if Type(at) <> "roArray" then return
     ' La lista puede crecer después del primer aviso.
-    if at.Count() <= 1 then return
+    mode = AudioLanguagePreference()
+    if at.Count() = 0 then return
+    if mode = "automatic" and at.Count() <= 1 then return
     bestTid = ""
     bestRank = 999
     curTid = GetActiveAudioTrackId()
@@ -61,6 +63,32 @@ sub AutoSelectSpanishAudio()
             identityCounts[trackId] += 1
         end if
     end for
+    if mode = "spanish" or mode = "english"
+        candidate = ""
+        matches = 0
+        for each track in at
+            tid = NativeAudioTrackId(track)
+            if tid <> "" and identityCounts[tid] = 1
+                language = NativeAudioLanguageIdentity(track.Language)
+                primary = ""
+                if language <> "" then primary = language.Split("-")[0]
+                familyMatch = (mode = "spanish" and (primary = "es" or primary = "esp" or primary = "spa")) or (mode = "english" and (primary = "en" or primary = "eng"))
+                if familyMatch
+                    candidate = tid
+                    matches += 1
+                end if
+            end if
+        end for
+        ' No sustituir la preferencia explícita por otro idioma ni adivinar
+        ' entre pistas. Un aviso posterior puede completar el inventario.
+        if matches <> 1 then return
+        m.autoAudioPicked = true
+        if ResolveEffectiveNativeAudioTrack(m.video, false) <> candidate
+            m.video.audioTrack = candidate
+            print "[XuperAudio] Solicitud de idioma preferido"
+        end if
+        return
+    end if
     for i = 0 to at.Count() - 1
         t = at[i]
         tid = NativeAudioTrackId(t)
