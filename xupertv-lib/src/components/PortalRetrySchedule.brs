@@ -2,6 +2,9 @@ sub RenewFailed(why as String)
     m.renewing = false
     m.setupRetryAllowed = false
     if m.portalRenewalRequired <> true and v4a26() then return
+    ' La espera de arranque tiene un presupuesto finito; la renovación
+    ' técnica con Home activo conserva su política independiente.
+    setupBudgetExhausted = m.setupScreen.visible = true and m.authDone <> true and m.enteredHome <> true and m.retryDelay <> invalid and m.retryDelay >= 60
     if m.retryDelay = invalid or m.retryDelay < 5
         m.retryDelay = 5
     else
@@ -43,6 +46,12 @@ sub RenewFailed(why as String)
         if m.portalRenewalRequired = true then m.portalRenewalBlocked = true
         m.retryDelay = 0
         m.setupScreen.status = detail
+        m.setupScreen.busy = false
+        return
+    end if
+    if setupBudgetExhausted
+        m.setupRetryAllowed = true
+        m.setupScreen.status = detail + " Se agotaron los reintentos. Presiona OK para reintentar."
         m.setupScreen.busy = false
         return
     end if
