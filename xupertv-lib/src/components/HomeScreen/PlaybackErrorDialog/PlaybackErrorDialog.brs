@@ -17,6 +17,8 @@ sub ApplyPlaybackErrorView(root as Object, code as String, detail as String, cho
     backFill = root.FindNode("backFill")
     retryFill.color = "0x174D76FF"
     backFill.color = "0x101F38FF"
+    root.FindNode("retryFocus").visible = choice <> 1
+    root.FindNode("backFocus").visible = choice = 1
     if choice = 1
         retryFill.color = "0x101F38FF"
         backFill.color = "0x174D76FF"
