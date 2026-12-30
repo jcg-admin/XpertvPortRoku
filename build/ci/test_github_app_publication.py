@@ -17,18 +17,25 @@ class PublicationTest(unittest.TestCase):
                         GITHUB_EVENT_NAME="push", GITHUB_SHA=self.pin,
                         XPR_WORKFLOW_PUBLISHER_SHA=self.pin)
 
-    def prepare(self, controller):
+    def prepare(self, controller, publisher=None):
         self.assertEqual(controller, self.pin)
         self.assertNotIn("XPR_GITHUB_APP_PRIVATE_KEY", self.env)
         self.events.append("prepare")
-        return self.head
+        record = {"head": self.head, "anchor": "c" * 40, "target": publication.TARGET,
+                  "action": "would_publish", "manifest_sha256": "d" * 64, "published": False}
+        if publisher is not None:
+            publisher("synthetic-quarantine", record)
+        return record
 
-    def publish(self, url, target, head, token):
+    def publish(self, quarantine, receipt, transport):
         self.events.append("publish")
-        self.assertEqual((url, target, head, token),
-                         ("https://github.com/jcg-admin/XpertvPortRoku.git",
-                          "refs/heads/feature/experimental-media-continuity",
-                          self.head, "synthetic_token"))
+        self.assertEqual((quarantine, receipt["head"], transport),
+                         ("synthetic-quarantine", self.head, "synthetic_transport"))
+        return "published"
+
+    def transport(self, token):
+        self.assertEqual(token, "synthetic_token")
+        return "synthetic_transport"
 
     @contextmanager
     def token(self, client, installation, repository, key):
@@ -48,34 +55,34 @@ class PublicationTest(unittest.TestCase):
 
     def test_verify_and_stage_order(self):
         with patch.object(publication, "installation_token", self.token):
-            receipt = publication.run_stage("verify", self.env, self.prepare, self.publish)
+            receipt = publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
             self.assertEqual(self.events, ["prepare"])
             self.events.clear()
             self.stage_environment(receipt)
-            self.assertEqual(publication.run_stage("stage", self.env, self.prepare, self.publish), receipt)
+            self.assertEqual(publication.run_stage("stage", self.env, self.prepare, self.publish, self.transport), receipt)
             self.assertEqual(self.events, ["prepare", "mint", "publish", "revoke"])
 
     def test_mismatched_receipt_or_pin_denies_without_token(self):
         with patch.object(publication, "installation_token", self.token):
             self.stage_environment("{}")
             with self.assertRaises(publication.PublicationError):
-                publication.run_stage("stage", self.env, self.prepare, self.publish)
+                publication.run_stage("stage", self.env, self.prepare, self.publish, self.transport)
             self.assertEqual(self.events, ["prepare"])
             self.events.clear()
             self.stage_environment("{}")
             self.env["GITHUB_SHA"] = "c" * 40
             with self.assertRaises(publication.PublicationError):
-                publication.run_stage("stage", self.env, self.prepare, self.publish)
+                publication.run_stage("stage", self.env, self.prepare, self.publish, self.transport)
             self.assertEqual(self.events, [])
 
     def test_verify_rejects_credentials_and_transport_failure_revokes(self):
         self.stage_environment("{}")
         with self.assertRaises(publication.PublicationError):
-            publication.run_stage("verify", self.env, self.prepare, self.publish)
+            publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
         self.assertEqual(self.events, [])
         self.env.pop("XPR_GITHUB_APP_PRIVATE_KEY", None)
         self.env.pop("XPR_EXPECTED_PUBLICATION_RECEIPT", None)
-        receipt = publication.run_stage("verify", self.env, self.prepare, self.publish)
+        receipt = publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
         self.stage_environment(receipt)
         self.events.clear()
         def failing(*args):
@@ -83,5 +90,5 @@ class PublicationTest(unittest.TestCase):
             raise RuntimeError("synthetic_token")
         with patch.object(publication, "installation_token", self.token):
             with self.assertRaisesRegex(publication.PublicationError, "^Scoped publication failed$"):
-                publication.run_stage("stage", self.env, self.prepare, failing)
+                publication.run_stage("stage", self.env, self.prepare, failing, self.transport)
         self.assertEqual(self.events, ["prepare", "mint", "publish", "revoke"])
