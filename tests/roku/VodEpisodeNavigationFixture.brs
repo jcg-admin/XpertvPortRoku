@@ -156,6 +156,25 @@ sub Main()
         check_value("Timed next retires on " + cause, true, m.started = invalid and m.vodNextEpisodeTimer = invalid and m.vodDetailWarning = invalid)
     end for
     PrepareAutoFixture()
+    m.offerMode = "auto"
+    NotifyTerminal("finished",m.player)
+    oldTimer = m.vodNextEpisodeTimer
+    if m.vodDetailWarning <> invalid then RetireVodDetailWarning()
+    PrepareAutoFixture()
+    m.offerMode = "auto"
+    NotifyTerminal("finished",m.player)
+    currentTimer = m.vodNextEpisodeTimer
+    FireNextTimer(oldTimer)
+    check_value("A retired timer cannot shorten a different countdown", true, currentTimer <> invalid and currentTimer.IsSameNode(m.vodNextEpisodeTimer) and m.vodDetailWarning.message[0] = "El siguiente episodio comenzará en 10 segundos.")
+    NotifyNextChoice(m.vodDetailWarning,1,"buttonSelected")
+    check_value("Explicit play now consumes timer before playback", true, m.started <> invalid and m.started.id = "c" and m.vodNextEpisodeTimer = invalid)
+    PrepareAutoFixture()
+    m.offerMode = "auto"
+    NotifyTerminal("finished",m.player)
+    m.failTimer = true
+    FireNextTimer(m.vodNextEpisodeTimer)
+    check_value("Replacement timer failure cancels instead of advancing", true, m.started = invalid and m.vodNextEpisodeTimer = invalid and m.vodDetailWarning = invalid and m.closes = 1)
+    PrepareAutoFixture()
     NotifyTerminal("finished",m.player)
     check_value("Manual offer never arms a timer", true, m.vodNextEpisodeTimer = invalid and m.vodDetailWarning <> invalid)
     PrepareAutoFixture()
