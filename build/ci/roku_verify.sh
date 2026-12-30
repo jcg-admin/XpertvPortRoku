@@ -161,7 +161,7 @@ run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after
-run_directed run_category_rail_layout after
+run_directed run_category_rail_layout rectangular-green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green

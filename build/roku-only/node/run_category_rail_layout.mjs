@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source, interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "rectangular-red", "rectangular-green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (path) => readFileSync(path.startsWith("roku:/") ? join(source,path.slice(6)) : new URL(path,root), "utf8");
 const home = "roku:/components/HomeScreen/HomeScreen";
@@ -22,7 +22,7 @@ function append(path, names) {
 append(home + ".brs", ["RenderCategories", "CategoryDisplayName"]);
 append(theme, ["TextW", "ThemeScaledSize", "Tern"]);
 append("roku:/source/ChannelUtilities.brs", ["SafeStr"]);
-if (phase === "after") {
+if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/CategoryRailLayout\.brs"/);
   append("roku:/source/CategoryRailLayout.brs", ["BuildCategoryRailLayout"]);
 }
@@ -30,14 +30,16 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-category-rail-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Category rail layout\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...program, read("tests/roku/CategoryRailLayoutTests.brs"),
+  writeFileSync(entry, [...program, `function CheckRectangularCategoryFocus() as Boolean\nreturn ${phase.startsWith("rectangular-")}\nend function`, read("tests/roku/CategoryRailLayoutTests.brs"),
     read("tests/roku/check_value.brs")].join("\n"));
   const result = runDirectedBrs(interpreter, ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(9).fill("PASS"));
+  const marks=[...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
+  assert.deepEqual(marks,phase==="rectangular-red"?["PASS","PASS","FAIL","FAIL","FAIL","PASS","PASS","FAIL","PASS","PASS","PASS"]:Array(phase==="rectangular-green"?11:9).fill("PASS"));
+  if (phase.startsWith("rectangular-")) assert.match(result.stdout,phase==="rectangular-red"?/FAILURES= 4\s*$/:/FAILURES= 0\s*$/);
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
