@@ -81,6 +81,7 @@ sub Main()
     SetupPoster(tile, {posterUrl:catalog}, 160, 240, "scaleToFill")
     check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
     if IncludeArtworkReuse() then CheckDetailArtworkReuse()
+    if IncludeArtworkDeadline() then CheckDetailArtworkDeadline()
     print "FAILURES="; m.failures
 end sub
 
@@ -201,4 +202,16 @@ sub CheckDetailArtworkReuse()
     retired = m.vodDetailPoster
     RenderVodDetail()
     check_value("Mini playback retires the prior artwork owner and reuse key", true, m.vodDetailPoster = invalid and m.vodDetailPosterKey = invalid and retired.uri = "" and retired.observed = invalid and not retired.spinner.visible)
+end sub
+
+sub CheckDetailArtworkDeadline()
+    m.artworkScope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.vodDetailOverlay = NewArtworkGroup()
+    m.vodDetailMode = "movie"
+    m.vodDetailItem = {contentId:"movie",posterUrl:"https://fixture.invalid/art.jpg"}
+    m.vodDetailData = invalid
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
+    RenderVodDetail()
+    timer = m.vodDetailArtworkTimer
+    check_value("Real detail rendering starts one bounded observed artwork deadline", true, timer <> invalid and timer.duration = 15 and timer.repeat = false and timer.control = "start" and timer.observed = "OnVodDetailArtworkDeadline")
 end sub
