@@ -1490,3 +1490,37 @@ custodia reproducible. Verificar el candidato y su base remota
 antes de la publicación, sin force push. La restricción de entrega
 no suspende los trabajos independientes ni dispensa G01, G02,
 Quality Gate o la adjudicación del incidente del PR #58.
+
+
+Dirección confirma el diagnóstico y mantiene como prioridad la
+recuperación de la entrega ordinaria mediante Git y Pull Requests.
+DevOps debe delimitar la intervención mínima realmente necesaria:
+primero verificar el acceso de escritura y el destino autorizado;
+si no existe un mecanismo autenticado disponible, identificar el
+paso que sólo Dirección puede ejecutar. No introducir otro publicador,
+otro mecanismo de credenciales ni modificar referencias protegidas
+por esta actividad. Cualquier comprobación de autenticación debe
+evitar revelar secretos. Acreditar el carril efectivo antes de
+transferir el corte exacto; después, exigir CI hospedada y revisión
+independiente del PR. Esta continuidad no requiere una aprobación
+humana rutinaria por cada incremento local.
+
+Comprobación de DevOps: el dry-run HTTPS sin interacción terminó
+con código 128 por falta de autenticación; no escribió ninguna
+referencia. El checkout autorizado no tiene helper de credenciales
+ni extraHeader configurados. La consulta de los OID locales de
+producto eacfc621 y experimental c9eb9f4f devolvió 422 sin commit
+en GitHub, mientras que el ancla experimental publicada sí quedó
+localizada. El conector no proporciona una operación create_commit
+que acepte todos los campos y bytes del objeto original, por lo
+que crear commits nuevos no garantiza preservar sus OID.
+
+Intervención mínima propuesta: Dirección usa una sesión Git propia
+ya autenticada para importar el bundle verificado, cotejar SHA-256,
+base, punta y Git Gate, y publicar exclusivamente la rama temporal
+de trabajo por la vía ordinaria. No usar force push, no actualizar
+ramas permanentes, publicador ni referencias protegidas. No se
+solicitan credenciales ni un workflow nuevo. Una vez accesibles
+los objetos originales, Dot podrá continuar la revisión, PR y CI
+del corte exacto por el carril ordinario autorizado. La cualificación
+del merge automatizado conserva sus condiciones previas.
