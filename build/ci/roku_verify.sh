@@ -108,9 +108,9 @@ brs_cli=$tools/brs/node_modules/brs/bin/cli.js
 printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 # Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
 portal_source=$work/portal
-mkdir -p "$portal_source/components" "$portal_source/source"
+mkdir -p "$portal_source/components/PortalService" "$portal_source/source"
 for member in components/MainScene.brs components/PortalRetrySchedule.brs \
-    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs \
+    source/ChannelUtilities.brs components/PortalService/PortalSessionState.brs source/AppTitleVersionLabel.brs \
     source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
@@ -119,7 +119,7 @@ printf '%s\n' 'Directed Roku Portal activation checks passed (separate library c
 "$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" ack
 "$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" scope-recovery
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
-"$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
+"$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/components/PortalService/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
 for phase in boundary-green signal-owner cooldown-storage-green; do
     "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"

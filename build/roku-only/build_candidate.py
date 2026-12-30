@@ -147,7 +147,8 @@ def validate(stage, inventory, *, owned=False):
             raise ValueError(f"Invalid candidate manifest: {line}")
     if owned:
         transport_roots = ("components/Tasks/PortalRequestTask",
-                           "components/portal/PortalRequestTask")
+                           "components/portal/PortalRequestTask",
+                           "components/PortalService/PortalRequestTask")
         present = [stem for stem in transport_roots
                    if any(stem + suffix in inventory for suffix in (".brs", ".xml"))]
         if len(present) > 1:

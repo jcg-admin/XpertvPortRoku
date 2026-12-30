@@ -492,15 +492,26 @@ arranque y los consumidores externos a la composición.
   ``TsAudioLanguagePolicy`` y ``TsProgramTables``.
   Los tres scripts de ``PortalRequestTask`` son
   ``PortalAttemptBudget``, ``PortalRequestCandidates`` y
-  ``PortalResponsePolicy``: podrían quedar en su frontera Portal,
-  no junto a la vista que solicita una operación.
+  ``PortalResponsePolicy``: se ubican con el Task en
+  ``components/PortalService/``. Sólo el XML de ese Task puede
+  importar sus cuatro scripts de transporte privados; el control
+  de fronteras verifica ubicación, declaración y consumidores.
 * **Contratos compartidos.** ``PortalApi``, ``PortalIdentityHelpers``,
   ``PortalRouting`` y ``PortalSessionState`` se cargan desde
   ``MainScene``, ``HomeScreen``, ``VideoPlayer``,
   ``DebugScreen`` y ``CodecProbeTask``. La API entrega el
   transporte/resultado de operaciones a distintos dueños; el estado
   y la persistencia de sesión no son privados del consumidor que los
-  consulta. ``ManifestProxyEndpoint`` enlaza a
+  consulta. Estos cuatro colaboradores pertenecen a PortalService,
+  conservando las importaciones de cada consumidor. El auxiliar
+  puro ``PortalValueFormatting`` se mantiene en ``source/``:
+  la coerción también participa en selección de códec.
+  ``PortalRetrySchedule`` permanece con la coordinación de escena
+  porque su temporizador depende del dueño de la escena.
+  Ninguna función, campo o nombre del Task cambió en la migración;
+  los localizadores de caracterización admiten una sola ruta
+  presente según el corte, sin recrear un árbol histórico.
+  ``ManifestProxyEndpoint`` enlaza a
   ``VideoPlayer`` con ``ManifestProxy``; si se mueve,
   ambos URI cambian juntos dentro de esa frontera. Otros contratos
   compartidos son ``ChannelUtilities``, ``HardwareCapabilities``,
