@@ -73,6 +73,10 @@ sub OnSettingsShown(event as Object)
     HighlightSettings()
 end sub
 sub RefreshSettingsStorage()
+    if m.settingsStorageRecovery <> invalid
+        m.storageSnapshot.text = "Datos locales pendientes de confirmación."
+        return
+    end if
     reg = CreateObject("roRegistrySection", "jglcustoms")
     scope = CurrentWatchScope()
     value = BuildSettingsStoragePresentation(reg, scope)
@@ -719,6 +723,7 @@ end function
 sub ShowTemporaryCacheResult(result as Dynamic)
     if m.top.visible <> true or m.categoryIdx <> 4 then return
     if result = "cleared"
+        if m.storageSnapshot <> invalid then RefreshSettingsStorage()
         m.status.color = "0xA4DEFFFF"
         m.status.text = "Caché temporal eliminada. La vista actual se conserva."
     else if result = "busy"

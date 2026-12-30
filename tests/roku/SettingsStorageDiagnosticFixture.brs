@@ -1,5 +1,5 @@
 function IsWatchScope(value as Dynamic) as Boolean
-    return value = "fixture-scope"
+    return value = "fixture-scope" or value = "other"
 end function
 function SampleExists(key as String) as Boolean
     return m.keys.DoesExist(key)
