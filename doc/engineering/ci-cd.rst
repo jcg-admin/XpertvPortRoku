@@ -1252,3 +1252,99 @@ Los cuatro resultados hospedados fueron comprobados mediante
 el conector. Se cierra la recuperación puntual #25/#28 sin
 extender privilegios, cambiar el controlador ni adjudicar App
 permanente. La línea experimental no se integra al producto.
+
+
+Auditoría de preparación de PR ordinarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la disposición posterior a LAB-0013, los cambios
+630855d7fa3ebfbcdf48629fe3d558adc1d58b86 y
+77bc2b1f631a6c086a6925f3c47726743341c2d3 incorporan un plan de
+auditoría de sólo lectura. La capacidad descrita anteriormente de
+habilitar auto-merge por número de PR no equivale a inscripción
+automática cualificada. El control de identidad al inscribir tampoco
+demuestra que el head permanezca inmutable mientras se esperan los
+checks. Por ello la auditoría no inscribe ni fusiona un PR, no
+publica ni elimina referencias y no se presenta como automatización
+de auto-merge operativa.
+
+Desde el checkout completo y limpio del head revisado, con el objeto
+base local disponible y la configuración Git/G02 comprobada, usar::
+
+   sh build/ci/branch_flow.sh pr-audit "$branch" "$head" "$base" "$pr_number"
+
+Los parámetros son la rama ordinaria sin el prefijo refs/heads,
+el OID completo del head revisado, el OID completo de develop
+revisado y el número positivo del PR existente. No se admite una
+base abreviada, una base divergente ni un head distinto del checkout.
+No ejecuta fetch, push ni crea otro PR; las consultas remotas son
+lecturas de referencias y de endpoints fijos REST del fork autorizado.
+
+La auditoría compara el PR abierto no borrador con base y head
+exactos y repositorio de origen/destino, consulta la punta remota
+correspondiente y verifica la genealogía completa por cada padre,
+Git Gate, integridad y custodia. Exige una base ancestral y distinta
+del head. Observa los ajustes del repositorio para método merge
+(sin squash/rebase), auto-merge y borrado automático configurados.
+Observa el ruleset de develop activo, sin bypass, con merge, hilos
+resueltos y check verify estricto. Repite las comprobaciones de
+estado y referencias antes de devolver el plan; no acredita
+inmutabilidad después de retornar ni todas las políticas de otras
+ramas.
+
+Sólo clasifica como ordinarias las ramas feature/fix/refactor/docs/qa
+con nombre admitido y sin el prefijo experimental. Los cambios
+históricos de fuente experimental, evidencias/custodia, normas
+de gestión, controles de Git, CI, toolchain, publicación y
+cualificación requieren revisión de alcance separado, aunque
+desaparezcan en el diff final. No se amplían los perfiles G02 ni
+la recepción privilegiada. La corrección del filtro conserva
+fuentes de producto, regresiones funcionales de Roku y
+documentación ordinaria como candidatos de revisión.
+
+La consulta de CI identifica el run del workflow verify.yml por
+head exacto, rama, evento pull_request y repositorio. HEAD_PASS
+sólo expresa que la ejecución identificada concluyó correctamente:
+no establece asociación exclusiva con un PR ni conformidad de
+todos sus requisitos. mergeable y mergeable_state son observaciones
+del servidor, no una autoridad de integración. El resultado
+distingue las siguientes disposiciones:
+
+* WAIT_FOR_HOSTED_VERIFICATION si falta una ejecución satisfactoria.
+* WAIT_FOR_GITHUB_REQUIREMENTS si no se observa mergeable y clean.
+* REVIEW_EXISTING_ENROLLMENT si ya existe una inscripción; no la
+  cambia ni afirma que sea segura.
+* EXACT_HEAD_MERGE_AFTER_INDEPENDENT_REVIEW únicamente como
+  siguiente acción de revisión, nunca como merge realizado.
+
+En todas las disposiciones devuelve
+BLOCKED_HEAD_IMMUTABILITY_UNVERIFIED, independent_review_required
+verdadero, remote_write falso, método merge y los OID esperados.
+No autorizar una inscripción automática mientras exista esa
+dependencia. Para una integración ordinaria ya autorizada se
+prefiere un merge explícito del head esperado tras CI y revisión
+independiente; confirmar también la base vigente, las protecciones
+y el alcance antes de actuar. Si cualquier identidad cambia,
+detenerse y reevaluar el corte exacto; un plan previo no es una
+credencial ni un bloqueo transaccional del head/base.
+
+Después del merge, consultar el OID integrado, verificar los
+dos padres y el árbol, el alcance preservado y la ascendencia
+del head original. Verificar la CI posterior por separado. Retirar
+una referencia temporal sólo tras comprobar su preservación;
+la configuración de borrado automático no acredita una
+eliminación concreta ni permite borrar las ramas permanentes,
+experimental o publicador protegido. No reactivar referencias
+históricas ni utilizar este plan para promover test/main.
+
+Verificación local: se reprodujeron quince subcasos negativos
+de alcance faltante y se endureció el filtro sin retirar oráculos
+previos; 20 pruebas de la auditoría y 62 de la suite Git completa
+(que incluyen las 20) PASS. Quality independiente reprodujo
+rechazos de fuente experimental, controles Git y evidencia,
+así como un caso positivo de fuentes funcionales, prueba Roku
+y documentación ordinaria: plan únicamente, inscripción
+bloqueada y ninguna escritura remota. Los resultados son
+locales/simulados; no acreditan inscripción real, merge alojado,
+borrado ni cambio de protecciones. No requieren introducir
+credenciales en el expediente.
