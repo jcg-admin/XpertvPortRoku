@@ -149,6 +149,7 @@ sub Init()
     if CheckPositionTitleOwner() then CheckPositionAcrossPendingTitle()
     if CheckPendingRetryPosition() then CheckUnappliedRetryPosition()
     if CheckOwnedRetryDeadline() then CheckExpirationWhileRetryWaits()
+    if CheckFirstAdvance() then CheckFirstAdvanceDeadline()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -609,4 +610,26 @@ sub CheckBufferedRecoveryPosition()
     check_value("Paused position does not replace confirmed recovery point",29,m.vodRetryProgress.position)
     Fire(timer)
     check_value("Intentional pause retires the old watchdog",true,m.vodWatchTimer=invalid and m.routeOrders.Count()=0)
+end sub
+
+sub CheckFirstAdvanceDeadline()
+    m.video.position = 0
+    m.pendingVodSeek = 0
+    StartSyntheticVod()
+    owned = m.vodWatchTimer
+    PublishState("playing")
+    SendCurrentVodPosition(1)
+    SendCurrentVodPosition(1)
+    check_value("One positive position and duplicate do not confirm sustained advance", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(owned) and m.vodRetryProgress = invalid)
+    Fire(owned)
+    check_value("Startup that stalls after the first second expires", "PLAYBACK_FAILED", m.vodPlaybackState)
+    m.video.position = 0
+    StartSyntheticVod()
+    owned = m.vodWatchTimer
+    PublishState("playing")
+    SendCurrentVodPosition(1)
+    SendCurrentVodPosition(2)
+    check_value("Two advancing owned positions confirm retry progress", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 2)
+    Fire(owned)
+    check_value("A retired deadline cannot interrupt confirmed playback", true, m.vodWatchTimer = invalid and m.vodPlaybackState = "PLAYBACK_PLAYING")
 end sub
