@@ -43,6 +43,7 @@ sub FlashAV(message as String)
 end sub
 sub Main()
     m.failures = 0
+    m.persistCalls = 0
     m.osdMode = "vod"
     m.osd = {visible:true}
     m.video = {id:2,IsSameNode:MatchVideo,content:{},position:21.5}
