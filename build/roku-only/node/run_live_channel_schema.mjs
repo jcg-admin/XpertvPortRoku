@@ -11,12 +11,13 @@ const source = readFileSync(path, "utf8");
 const callbacks = source.match(/^sub OnItemsResp\([^\r\n]*\)[\s\S]*?^end sub/m);
 const shape = source.match(/^function LiveCategoryArray\([^\r\n]*\)[\s\S]*?^end function/m);
 assert.ok(callbacks && shape);
+const cachePolicy = source.match(/^function StoreCatalogCacheEntry\([^\r\n]*\)[\s\S]*?^end function/m);
 const lab = mkdtempSync(join(tmpdir(), "xpr-live-channel-schema-"));
 try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Live channel schema\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [callbacks[0], shape[0], ...["LiveChannelSchemaTests.brs", "check_value.brs"]
+  writeFileSync(entry, [callbacks[0], shape[0], ...(cachePolicy ? [cachePolicy[0]] : []), ...["LiveChannelSchemaTests.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL(name, fixtureRoot), "utf8"))].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

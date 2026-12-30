@@ -404,7 +404,7 @@ sub OnCategoriesResp(event as Object)
     end if
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCache[nav.id] = cats
+    m.catCacheOrder = StoreCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4)
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -627,6 +627,7 @@ sub LoadItemsForCurrentCategory()
         errorObserved = candidate.ObserveField("error", "OnItemsError")
         if responseObserved = true and errorObserved = true
             m.activeItemCacheKey = cacheKey
+            m.activeItemCacheContext = cacheKey
             m.itemTask = candidate
             candidate.control = "RUN"
             return
@@ -646,13 +647,46 @@ sub LoadItemsForCurrentCategory()
     end if
     SetGridError("channelList", "operation_unavailable")
 end sub
+function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key as String, rows as Object, limit as Integer) as Object
+    ' FIFO por última incorporación. Un reemplazo entra al final y nunca
+    ' se elimina a sí mismo; los resultados visibles siguen en m.items.
+    order = []
+    known = {}
+    if previousOrder <> invalid
+        for each oldKey in previousOrder
+            if oldKey <> key and cache[oldKey] <> invalid and known[oldKey] = invalid
+                order.Push(oldKey)
+                known[oldKey] = true
+            end if
+        end for
+    end if
+    ' Si la caché se reinició o se recibió una entrada anterior, reconstruir
+    ' sólo desde las claves existentes, con orden estable.
+    remaining = cache.Keys()
+    remaining.Sort()
+    for each oldKey in remaining
+        if oldKey <> key and known[oldKey] = invalid then order.Push(oldKey)
+    end for
+    cache[key] = rows
+    order.Push(key)
+    while order.Count() > limit
+        cache.Delete(order.Shift())
+    end while
+    return order
+end function
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
     cacheKey = m.activeItemCacheKey
+    if m.activeItemCacheContext <> invalid
+        if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
+        currentKey = m.NAV[m.navIdx].id + ":" + GetCatId(m.categories[m.catIdx]).ToStr()
+        if currentKey <> m.activeItemCacheContext then return
+    end if
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     items = []
@@ -689,7 +723,7 @@ sub OnItemsResp(event as Object)
     end if
     m.items     = items
     if cacheKey <> invalid and cacheKey <> ""
-        m.itemCache[cacheKey] = items
+        m.itemCacheOrder = StoreCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12)
     end if
     m.gridIdx   = 0
     m.rowOffset = 0
@@ -729,6 +763,7 @@ sub OnItemsError(event as Object)
     if not m.itemTask.IsSameNode(sender) then return
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     if Api_LicenseGone(event.GetData()) then return
     if m.startupActive
         if TryNextStartupCategory() then return
@@ -3196,6 +3231,7 @@ sub OpenSeries(it as Object)
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
     candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
@@ -3950,6 +3986,7 @@ sub RetireCatalogItemTask()
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     if previousTask <> invalid
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")

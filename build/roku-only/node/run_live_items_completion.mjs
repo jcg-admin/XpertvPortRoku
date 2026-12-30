@@ -12,6 +12,8 @@ const nodes = [...source.matchAll(/^sub (?:OnItemsResp|OnItemsError)\([^(\r\n]*\
 assert.equal(nodes.length, 2);
 const shape = source.match(/^function LiveCategoryArray\([^\r\n]*\)[\s\S]*?^end function/m);
 if (shape) nodes.push(shape);
+const cachePolicy = source.match(/^function StoreCatalogCacheEntry\([^\r\n]*\)[\s\S]*?^end function/m);
+if (cachePolicy) nodes.push(cachePolicy);
 const lab = mkdtempSync(join(tmpdir(), "xpr-live-catalog-error-"));
 try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
