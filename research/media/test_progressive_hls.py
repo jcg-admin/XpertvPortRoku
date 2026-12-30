@@ -145,10 +145,12 @@ class PublicationHistoryTest(unittest.TestCase):
     def test_append_and_repeat_published_prefix(self):
         self.assertEqual(self.history.observe(), [])
         self.assertEqual(self.publish(""), [])
+        self.assertFalse(self.history.ended)
         self.assertEqual(len(self.publish(self.first)), 1)
         self.assertEqual(len(self.publish(self.first + self.second)), 2)
         complete = self.publish(self.first + self.second + "#EXT-X-ENDLIST\n")
         self.assertEqual(complete, self.history.observe())
+        self.assertTrue(self.history.ended)
 
     def test_rollback_of_published_prefix_is_rejected(self):
         self.publish(self.first + self.second)
@@ -178,3 +180,14 @@ class PublicationHistoryTest(unittest.TestCase):
             self.publish(self.first + self.second + "#EXT-X-ENDLIST\n")
         with self.assertRaisesRegex(ValueError, "completed manifest"):
             self.publish(self.first)
+
+    def test_rejected_update_does_not_replace_previous_identity(self):
+        self.publish(self.first)
+        path = self.root / "segment-000.ts"
+        path.write_bytes(b"\x47" + b"\x01" * 187)
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, "published prefix"):
+                self.publish(self.first + self.second)
+        # Sólo el prefijo previamente comprobado puede volver a avanzar.
+        path.write_bytes(PACKET)
+        self.assertEqual(len(self.publish(self.first + self.second)), 2)

@@ -1,7 +1,9 @@
 """Caracteriza segmentos HLS cerrados de FFmpeg, sólo en Linux local."""
 
 import argparse
+from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,13 +25,29 @@ MAX_SEGMENT_BYTES = 8 * 1024 * 1024
 CLOCK_LIMIT = 20
 
 
-def completed_segments(root):
-    """Reconoce únicamente segmentos numerados que el muxer publicó cerrados."""
+@dataclass(frozen=True)
+class PublishedSegment:
+    path: Path
+    duration: Fraction
+    sha256: str
+
+
+@dataclass(frozen=True)
+class ManifestSnapshot:
+    segments: tuple[PublishedSegment, ...]
+    ended: bool
+
+    def rows(self):
+        return [(segment.path, segment.duration) for segment in self.segments]
+
+
+def read_manifest_snapshot(root):
+    """Reconoce segmentos cerrados y conserva identidad de sus bytes."""
     playlist = root / "fixture.m3u8"
     if playlist.is_symlink():
         raise ValueError("Unexpected manifest identity")
     if not playlist.exists():
-        return []
+        return None
     if not playlist.is_file():
         raise ValueError("Unexpected manifest identity")
     with playlist.open("rb") as stream:
@@ -77,25 +95,56 @@ def completed_segments(root):
             size = path.stat().st_size
             if not 188 <= size <= MAX_SEGMENT_BYTES or size % 188:
                 raise ValueError("Invalid TS packet inventory")
+            digest = hashlib.sha256()
+            observed_size = 0
             with path.open("rb") as stream:
                 while packet := stream.read(188):
                     if len(packet) != 188 or packet[0] != 0x47:
                         raise ValueError("Invalid TS packet sync")
-            segments.append((path, pending))
+                    observed_size += len(packet)
+                    if observed_size > size:
+                        raise ValueError("Changed TS packet inventory")
+                    digest.update(packet)
+            if observed_size != size:
+                raise ValueError("Changed TS packet inventory")
+            segments.append(PublishedSegment(path, pending, digest.hexdigest()))
             pending = None
     if pending is not None:
         raise ValueError("incomplete segment entry")
-    return segments
+    return ManifestSnapshot(tuple(segments), ended)
+
+
+def completed_segments(root):
+    """Reconoce únicamente segmentos numerados que el muxer publicó cerrados."""
+    snapshot = read_manifest_snapshot(root)
+    return snapshot.rows() if snapshot is not None else []
 
 
 class PublicationHistory:
-    """Delimita el observador de publicación del intento local."""
+    """Exige publicaciones acumulativas de un mismo intento local."""
 
     def __init__(self, root):
         self.root = root
+        self.previous = None
+
+    @property
+    def ended(self):
+        return self.previous is not None and self.previous.ended
 
     def observe(self):
-        return completed_segments(self.root)
+        snapshot = read_manifest_snapshot(self.root)
+        previous = self.previous
+        if snapshot is None:
+            if previous is not None:
+                raise ValueError("Published manifest disappeared")
+            return []
+        if previous is not None:
+            if previous.ended and snapshot != previous:
+                raise ValueError("Changed completed manifest")
+            if snapshot.segments[:len(previous.segments)] != previous.segments:
+                raise ValueError("Changed published prefix")
+        self.previous = snapshot
+        return snapshot.rows()
 
 
 def make_source(ffmpeg, source):
@@ -219,7 +268,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                    first_segment_decoded_audio_tracks=2, process_reaped=True)
         if not cancel:
             published = history.observe()
-            if "#EXT-X-ENDLIST" not in (root / "fixture.m3u8").read_text():
+            if not history.ended:
                 raise ValueError("Expected completed finite playlist")
             residual = verify_segments(ffprobe, published)
             report = (root / "benchmark.txt").read_text()
