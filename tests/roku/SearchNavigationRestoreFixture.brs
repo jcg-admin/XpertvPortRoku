@@ -93,6 +93,7 @@ sub Main()
     m.failures = 0
     if IncludeInflightSearch()
         CheckInflightSearch()
+        if IncludeExplicitKeyboard() then CheckExplicitKeyboard()
         return
     end if
     PrepareSearch()
@@ -279,7 +280,7 @@ sub SubmitInflightKeyboard(term as String)
     dialog = m.searchDlg
     dialog.text = term
     OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:InflightButton})
-    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:EventData})
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
 end sub
 function InflightButton() as Integer
     return 0
@@ -404,7 +405,7 @@ sub CheckHistorySearchSuggestions()
     check_value("Empty history offers keyboard only", 2,m.searchDlg.buttons.Count())
     keyboard = m.searchDlg
     OnSearchButton({node:keyboard,GetRoSGNode:EventNode,GetData:SuggestionButton,button:1})
-    OnSearchClosed({node:keyboard,GetRoSGNode:EventNode,GetData:EventData})
+    OnSearchClosed({node:keyboard,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
     oldScope = m.scope
     m.suggestionHistory = [{_historyScope:oldScope,_historyKind:"vod",contentId:"m3",name:"Old scope title"}]
     m.region = "nav"
@@ -419,7 +420,7 @@ end sub
 sub OpenFixtureHistorySuggestions()
     dialog = m.searchDlg
     OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:2})
-    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:EventData})
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
 end sub
 function SuggestionButton() as Integer
     return m.button
@@ -427,3 +428,53 @@ end function
 function SuggestionField() as String
     return m.field
 end function
+
+function KeyboardClosedValue() as Boolean
+    return m.closed
+end function
+
+sub CheckExplicitKeyboard()
+    PrepareSearch()
+    m.allocateSearchTasks = true
+    m.scene = {}
+    m.top = {visible:true,scene:m.scene,GetScene:InflightScene,SetFocus:InflightFocus}
+    m.region = "nav" : m.navCursor = 0
+    previous = m.searchTask
+    oldQuery = m.searchQuery
+    HandleRemoteKey("OK")
+    dialog = m.searchDlg
+    dialog.text = "not submitted"
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
+    check_value("Keyboard Back alone cancels without creating a new search",true,m.searchTask.IsSameNode(previous) and previous.control = "RUN" and m.requests.Count() = 0 and m.searchQuery = oldQuery and m.gridIdx = 2)
+    m.region = "nav"
+    HandleRemoteKey("OK")
+    dialog = m.searchDlg
+    dialog.text = "typing"
+    m.top.focused = false
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:false})
+    check_value("False wasClosed notification preserves keyboard and observers",true,m.searchDlg <> invalid and dialog.detached = 0 and not m.top.focused)
+    if m.searchDlg = invalid
+        m.region = "nav"
+        HandleRemoteKey("OK")
+        dialog = m.searchDlg
+    end if
+    dialog.text = "confirmed but replaced"
+    OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:InflightButton})
+    replacement = MakeInflightKeyboard()
+    m.top.scene.dialog = replacement
+    m.top.focused = false
+    before = m.requests.Count()
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
+    check_value("Another dialog owns scene so stale confirmation cannot submit or steal focus",true,m.searchDlg = invalid and m.requests.Count() = before and not m.top.focused and m.top.scene.dialog.IsSameNode(replacement))
+    m.top.scene.dialog = invalid
+    m.region = "nav"
+    HandleRemoteKey("OK")
+    dialog = m.searchDlg
+    dialog.text = "explicit selection"
+    OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:InflightButton})
+    before = m.requests.Count()
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
+    check_value("Explicit Search commits current term exactly once",true,m.requests.Count() = before+1 and m.requests.Peek().args.value = "explicit selection" and m.searchDlg = invalid and m.top.focused)
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
+    check_value("Repeated close cannot create a second request",before+1,m.requests.Count())
+end sub
