@@ -155,3 +155,31 @@ sub OrderVisibleVodEpisodes(episodes as Object)
         episodes[j + 1] = candidate
     end for
 end sub
+
+function ResolveVodEpisodeNeighbor(season as Dynamic, contentId as String, seriesId as String, direction as Integer, validId as Dynamic, admitRow as Dynamic) as Dynamic
+    if Type(season) <> "roAssociativeArray" or season.loaded <> true then return invalid
+    if not validId(season.seasonId) or SafeStr(season.seasonId) <> seriesId or not validId(contentId) then return invalid
+    if direction <> -1 and direction <> 1 then return invalid
+    if Type(season.episodes) <> "roArray" then return invalid
+    index = -1
+    for i = 0 to season.episodes.Count() - 1
+        row = season.episodes[i]
+        if Type(row) = "roAssociativeArray" and validId(row.contentId) and SafeStr(row.contentId) = contentId
+            if index >= 0 or not admitRow(row) then return invalid
+            index = i
+        end if
+    end for
+    if index < 0 then return invalid
+    targetIndex = index + direction
+    if targetIndex < 0 or targetIndex >= season.episodes.Count() then return invalid
+    target = season.episodes[targetIndex]
+    if Type(target) <> "roAssociativeArray" or not validId(target.contentId) or not admitRow(target) then return invalid
+    targetId = SafeStr(target.contentId)
+    if targetId = contentId then return invalid
+    count = 0
+    for each row in season.episodes
+        if Type(row) = "roAssociativeArray" and validId(row.contentId) and SafeStr(row.contentId) = targetId then count += 1
+    end for
+    if count <> 1 then return invalid
+    return {item:target,index:targetIndex}
+end function

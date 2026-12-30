@@ -120,6 +120,7 @@ sub init()
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
+    m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -3362,6 +3363,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     m.player.channelNumber = ""
     m.player.columnId = Tern(seriesMode, 0, 87026)
     m.player.vodSeriesContentId = Tern(seriesMode, seriesId, "")
+    if m.vodEpisodeNavigationEpoch = invalid then m.vodEpisodeNavigationEpoch = 0
+    m.vodEpisodeNavigationEpoch += 1
+    m.player.episodeNavigation = {}
+    if seriesMode then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
@@ -4184,6 +4189,47 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     return HandleRemoteKey(key)
 end function
+
+function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoch as Integer) as Object
+    if m.vodDetailMode <> "episode" or m.vodDetailItem = invalid or m.vodDetailSeries = invalid then return {}
+    if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
+    if m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return {}
+    if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return {}
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:""}
+    previous = ResolveVodEpisodeNeighbor(season, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    following = ResolveVodEpisodeNeighbor(season, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if previous <> invalid then result.previousId = SafeStr(previous.item.contentId)
+    if following <> invalid then result.nextId = SafeStr(following.item.contentId)
+    return result
+end function
+
+sub OnVodEpisodeAction(event as Object)
+    sender = event.GetRoSGNode()
+    if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
+    if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
+    request = event.GetData()
+    navigation = m.player.episodeNavigation
+    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return
+    if request.epoch = invalid or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return
+    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
+    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return
+    current = BuildVodEpisodeNavigation(request.contentId, request.seriesId, request.epoch)
+    direction = 0
+    if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
+    if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
+    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return
+    target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return
+    m.player.episodeNavigation = {}
+    m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
+    RetireVodDetailProbe()
+    m.vodDetailEpisodeIdx = target.index
+    m.vodDetailItem = target.item
+    m.vodDetailData = target.item
+    StartVodPlayback(target.item, true, request.seriesId)
+end sub
+
 sub OnPlayerMenuAction(event as Object)
     act = SafeStr(event.GetData())
     if act = "openGuide"

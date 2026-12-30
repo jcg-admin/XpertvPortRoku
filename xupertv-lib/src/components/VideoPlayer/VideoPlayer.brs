@@ -2983,6 +2983,9 @@ function HandleMenuKey(key as String) as Boolean
             pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
             TogglePlaybackPause(m.video, m.osdMode, pending, false)
             RenderPlayerMenu()
+        else if curRow.id = "previousEpisode" or curRow.id = "nextEpisode"
+            ClosePlayerMenu()
+            m.top.episodeAction = curRow.episode
         else if curRow.id = "guide"
             ClosePlayerMenu()
             m.top.menuAction = "openGuide"
