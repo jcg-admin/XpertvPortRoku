@@ -740,3 +740,54 @@ pistas anunciadas y reloj de salida son útiles para la cualificación
 de reproducción nativa con fuentes permitidas, no prueban ejecución
 de FFmpeg en Roku. El arnés experimental sigue independiente, y
 todas las mediciones del dispositivo en esta tarea están NOT_RUN.
+
+Integridad de la publicación progresiva local
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El observador del arnés HLS finito conserva el prefijo publicado
+dentro del mismo intento: nombre canónico, duración anunciada y
+SHA-256 de los bytes leídos durante la comprobación acotada de
+paquetes TS. Las publicaciones deben mantener ese prefijo
+acumulativo; después de ENDLIST no se admite otra revisión.
+Una observación rechazada no sustituye la identidad conservada.
+El proceso experimental se recoge ante un error; no se afirma
+recuperación automática del transporte ni autenticación de
+un productor externo.
+
+En RED, acortar un EXTINF o redistribuir intervalos (1, 3 y 2 s)
+sin alterar cuadros, pistas ni duración total podía pasar la
+verificación de la línea temporal decodificada. Se coteja cada
+duración con la cantidad observada de cuadros CFR de 30 FPS
+del fixture, tolerancia de un microsegundo por representación
+decimal, antes de declarar el primer segmento disponible y al
+verificar el conjunto. Este oráculo no se generaliza a VFR,
+otros muxers, playlists deslizantes ni medios del proveedor.
+
+Una nueva ejecución separada con el origen sintético HEVC Main 10
+320x180 de seis segundos y FFmpeg/FFprobe 7.1.6 en Linux x86-64
+verificó 180 cuadros AVC 160x90 y tres segmentos con dos pistas
+AAC, residual máximo de 15 ticks a 90 kHz. El primer segmento,
+ya decodificado, se observó a 2.24 s y el productor terminó a
+5.6913 s; CPU 0.835 s y RSS máximo de 42380 KiB del productor.
+La corrida cancelada observó el primer segmento a 2.4835 s;
+proceso recolectado a 2.651 s y espacio temporal exclusivo
+retirado. Son datos exploratorios de un anfitrión compartido,
+no mediciones de reproducción del cliente, red o Roku.
+
+Consulta de apoyo: dev-doc-v2.0, nodo Video, downloadedSegment,
+CanDecodeVideo y CanDecodeAudio; Playlet VideoPlayer y
+VideoContentJob. Son referencias de reproducción y selección,
+no una interfaz de codificación o acceso a muestras crudas en
+Roku. El cambio permanece en la investigación Linux separada.
+Cliente, aceleración, ARM físico y Roku siguen NOT_RUN, sin
+instalación, modificación de dispositivo ni dependencia del
+producto.
+
+La revisión independiente encontró que cambiar TARGETDURATION
+después de ENDLIST podía conservar los mismos registros semánticos
+de segmento. El nuevo control fija la huella SHA-256 de los bytes
+exactos del manifiesto cerrado; mientras crece, sólo exige que se
+conserve el prefijo admitido. RED/GREEN 3c098a04/53a58dbe,
+14/14 pruebas progresivas y recibo de la nueva corrida separado
+en research/media/evidence/linux-progressive-endlist-identity.json.
+No se atribuye al dispositivo ni al corte productivo.

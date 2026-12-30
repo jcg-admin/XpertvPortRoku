@@ -1,0 +1,68 @@
+Base experimental: 1fe67699ac5d828365cd5da1108f0329c3a84635.
+Linux x86_64; FFmpeg y FFprobe 7.1.6; Node 22.16.0 y brs 0.45.0.
+Fuente sintética local, sin proveedor, credenciales ni dispositivo físico.
+
+RED 6bb8444fb023218c6b111e20ad042651bd0f1276:
+FFmpeg produjo tres segmentos AVC con dos AAC de 6 s. El oráculo
+anterior no rechazó EXTINF acortado ni redistribuido aunque las
+duraciones de los paquetes y la identidad de archivos no cambiaron.
+Dos subcasos FAIL reproducidos; el control de contenido original pasó.
+GREEN 211c81d527d9eda3b0a29c595669c8216e326da3:
+6/6 controles; se verifica EXTINF frente a intervalo CFR, también
+antes de declarar el primer segmento utilizable.
+
+RED bc9e291def7b19e02fd813e62f79c44318eaf475:
+El observador equivalente al flujo previo aceptó retirar un prefijo,
+desaparecer el manifiesto, modificar bytes de segmento sin cambiar
+tamaño, reescribir duración y cambiar el manifiesto tras ENDLIST:
+1 PASS, 5 FAIL.
+GREEN 279621f8bd13fb9418c7f61c849655542c72ebdf:
+13/13 pruebas test_progressive_hls. Conserva identidad del prefijo
+(nombre/duración/huella), rechaza modificaciones, no adopta estado de
+una observación rechazada. Sólo el mismo prefijo verificado puede
+volver a avanzar en el doble; el corredor real recoge el proceso al
+fallar, no implementa recuperación automática del transporte.
+
+Comandos (fuente exacta de cada revisión):
+  PYTHONPATH=research/media python3 -B -m unittest -v \
+    test_progressive_hls.ManifestTimelineTest.test_rejects_duration_from_manifest_instead_of_decoded_timeline
+  PYTHONPATH=research/media python3 -B -m unittest -v \
+    test_progressive_hls.PublicationHistoryTest
+  PYTHONPATH=research/media python3 -B -m unittest -v test_progressive_hls
+  PYTHONPATH=research/media python3 -B research/media/progressive_hls.py
+  sh build/ci/media_experiment_verify.sh ABSOLUTE_BRS
+
+Campaña positiva/cancelada real: recibo separado
+linux-progressive-publication-contract.json. HEVC Main 10 320x180,
+6 s, AVC 160x90 30 FPS, 180 cuadros y tres segmentos. Primer segmento
+60 cuadros/2 AAC observado 2.24 s antes de fin 5.6913 s;
+residual AAC 15 ticks. Otra corrida cancelada tras verificar
+el primer segmento 2.4835 s, recolectada 2.651 s. Se retiró el espacio
+exclusivo en ambas. No es latencia de cliente, prueba de sincronía
+perceptual o rendimiento de Roku.
+
+Verificación local experimental exacta de 279621f8:
+72 pruebas multimedia Python PASS, 9 pruebas de backlog PASS,
+26 aserciones BrightScript de ciclo de vida PASS, 17 pruebas
+de ejecutor/FFmpeg+BRS PASS. Poblaciones diferentes; no se suman.
+Cliente, aceleración, ARM físico y Roku: NOT_RUN.
+No se generó paquete, no se cambió workflow ni producción.
+
+Referencias privadas consultadas por archivo, no copiadas:
+dev-doc-v2.0.tar.gz SHA-256
+aefa38bf32fe14e05dc840d79e8945ba846eb3bf3a34fcc23cc44bd645cf4aa2
+ifDeviceInfo.CanDecodeVideo/CanDecodeAudio y Video.downloadedSegment.
+playlet-0.48.11.tar.gz SHA-256
+02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca
+VideoPlayer/VideoContentJob, separación de selección y renderer.
+No documentan API para codificar/transcodificar desde canal Roku.
+
+Revisión independiente precisó la identidad final:
+RED 3c098a04b2c9fd7f4d7beb069b9a6cecb5f918aa (un FAIL), otro
+TARGETDURATION conservaba los mismos segmentos tras ENDLIST.
+GREEN 53a58dbeed0a0275387269529352bfc3781a8f51 (14/14 suite
+test_progressive_hls) fija SHA-256 de bytes exactos del manifiesto
+cerrado. Durante publicación sólo se compara el prefijo admitido.
+Otra ejecución real completa/cancelada de esa revisión:
+linux-progressive-endlist-identity.json; el recibo previo corresponde
+exclusivamente a 279621f8 y se conserva. Roku sigue NOT_RUN.

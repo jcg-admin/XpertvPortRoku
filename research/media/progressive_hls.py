@@ -1,7 +1,9 @@
 """Caracteriza segmentos HLS cerrados de FFmpeg, sólo en Linux local."""
 
 import argparse
+from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,13 +25,30 @@ MAX_SEGMENT_BYTES = 8 * 1024 * 1024
 CLOCK_LIMIT = 20
 
 
-def completed_segments(root):
-    """Reconoce únicamente segmentos numerados que el muxer publicó cerrados."""
+@dataclass(frozen=True)
+class PublishedSegment:
+    path: Path
+    duration: Fraction
+    sha256: str
+
+
+@dataclass(frozen=True)
+class ManifestSnapshot:
+    segments: tuple[PublishedSegment, ...]
+    ended: bool
+    sha256: str
+
+    def rows(self):
+        return [(segment.path, segment.duration) for segment in self.segments]
+
+
+def read_manifest_snapshot(root):
+    """Reconoce segmentos cerrados y conserva identidad de sus bytes."""
     playlist = root / "fixture.m3u8"
     if playlist.is_symlink():
         raise ValueError("Unexpected manifest identity")
     if not playlist.exists():
-        return []
+        return None
     if not playlist.is_file():
         raise ValueError("Unexpected manifest identity")
     with playlist.open("rb") as stream:
@@ -77,15 +96,56 @@ def completed_segments(root):
             size = path.stat().st_size
             if not 188 <= size <= MAX_SEGMENT_BYTES or size % 188:
                 raise ValueError("Invalid TS packet inventory")
+            digest = hashlib.sha256()
+            observed_size = 0
             with path.open("rb") as stream:
                 while packet := stream.read(188):
                     if len(packet) != 188 or packet[0] != 0x47:
                         raise ValueError("Invalid TS packet sync")
-            segments.append((path, pending))
+                    observed_size += len(packet)
+                    if observed_size > size:
+                        raise ValueError("Changed TS packet inventory")
+                    digest.update(packet)
+            if observed_size != size:
+                raise ValueError("Changed TS packet inventory")
+            segments.append(PublishedSegment(path, pending, digest.hexdigest()))
             pending = None
     if pending is not None:
         raise ValueError("incomplete segment entry")
-    return segments
+    return ManifestSnapshot(tuple(segments), ended, hashlib.sha256(content).hexdigest())
+
+
+def completed_segments(root):
+    """Reconoce únicamente segmentos numerados que el muxer publicó cerrados."""
+    snapshot = read_manifest_snapshot(root)
+    return snapshot.rows() if snapshot is not None else []
+
+
+class PublicationHistory:
+    """Exige publicaciones acumulativas de un mismo intento local."""
+
+    def __init__(self, root):
+        self.root = root
+        self.previous = None
+
+    @property
+    def ended(self):
+        return self.previous is not None and self.previous.ended
+
+    def observe(self):
+        snapshot = read_manifest_snapshot(self.root)
+        previous = self.previous
+        if snapshot is None:
+            if previous is not None:
+                raise ValueError("Published manifest disappeared")
+            return []
+        if previous is not None:
+            if previous.ended and snapshot != previous:
+                raise ValueError("Changed completed manifest")
+            if snapshot.segments[:len(previous.segments)] != previous.segments:
+                raise ValueError("Changed published prefix")
+        self.previous = snapshot
+        return snapshot.rows()
 
 
 def make_source(ffmpeg, source):
@@ -132,10 +192,19 @@ def observe_segment_video(ffprobe, path):
     return path.name, frames
 
 
-def verify_first_segment(ffprobe, path):
+def check_manifest_duration(advertised, frames, rate):
+    """Coteja EXTINF del fixture CFR con su intervalo de cuadros completo."""
+    interval = Fraction(len(frames), rate)
+    # FFmpeg representa EXTINF con seis posiciones decimales.
+    if abs(advertised - interval) > Fraction(1, 1_000_000):
+        raise ValueError("Inconsistent manifest duration")
+
+
+def verify_first_segment(ffprobe, path, advertised):
     """No declara disponibilidad por un nombre o tamaño sin decodificarlo."""
     _, frames = observe_segment_video(ffprobe, path)
     check_timeline(frames, 30, 60)
+    check_manifest_duration(advertised, frames, 30)
     audio = observe_segment_aac(ffprobe, path)
     if {language for _, language in audio} != {"eng", "spa"} or not all(audio.values()):
         raise ValueError("Expected two decoded AAC tracks in first segment")
@@ -145,6 +214,8 @@ def verify_segments(ffprobe, published):
     video = [observe_segment_video(ffprobe, path) for path, _ in published]
     audio = [observe_segment_aac(ffprobe, path) for path, _ in published]
     check_segments(video, 30, 3, 6)
+    for (_, advertised), (_, frames) in zip(published, video):
+        check_manifest_duration(advertised, frames, 30)
     return check_observed_aac_segments(audio)
 
 
@@ -153,6 +224,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
         root = Path(directory)
         source = root / "source.mkv"
         make_source(ffmpeg, source)
+        history = PublicationHistory(root)
         started = time.monotonic()
         with (root / "benchmark.txt").open("wb") as benchmark:
             process = subprocess.Popen(
@@ -172,9 +244,9 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                 while time.monotonic() - started < CLOCK_LIMIT:
                     if process.poll() is not None:
                         break
-                    published = completed_segments(root)
+                    published = history.observe()
                     if published and first_ready is None:
-                        verify_first_segment(ffprobe, published[0][0])
+                        verify_first_segment(ffprobe, *published[0])
                         if process.poll() is not None:
                             raise ValueError("First segment was not observed during production")
                         first_ready = time.monotonic() - started
@@ -196,8 +268,8 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                    first_segment_before_exit=True, first_segment_decoded_frames=60,
                    first_segment_decoded_audio_tracks=2, process_reaped=True)
         if not cancel:
-            published = completed_segments(root)
-            if "#EXT-X-ENDLIST" not in (root / "fixture.m3u8").read_text():
+            published = history.observe()
+            if not history.ended:
                 raise ValueError("Expected completed finite playlist")
             residual = verify_segments(ffprobe, published)
             report = (root / "benchmark.txt").read_text()
