@@ -15,6 +15,9 @@ end function
 function TimerSame(node as Object) as Boolean
     return m.id = node.id
 end function
+sub RetireTestObserver(field as String)
+    m.unobserved = field
+end sub
 sub Main()
     m.failures = 0
     m.shows = 0
@@ -34,7 +37,21 @@ sub Main()
     check_value("OK publishes existing forward transport", true, HandleVodControlKey("OK") and m.top.transport = "seekfwd")
     check_value("Left twice selects back", true, HandleVodControlKey("left") and HandleVodControlKey("left") and HandleVodControlKey("OK") and m.top.transport = "seekback")
     check_value("Physical play key is not consumed by focus", false, HandleVodControlKey("play"))
-    check_value("Back releases rail before leaving video", true, HandleVodControlKey("back") and m.top.nodes.vodControlHighlight.visible = false and not HandleVodControlKey("back"))
+    check_value("Back releases rail and hides OSD before leaving video", true, HandleVodControlKey("back") and m.top.nodes.vodControlHighlight.visible = false and not m.osd.visible and not HandleVodControlKey("back"))
+    m.osd.visible = true
+    m.top.transport = "seekfwd"
+    timer = {id:2, UnobserveField:RetireTestObserver, control:"start"}
+    m.osdTimer = timer
+    check_value("Unfocused visible OSD consumes Back without playback mutation", true, HandleVodControlKey("back") and not m.osd.visible and m.video.state = "playing" and m.top.transport = "seekfwd")
+    check_value("Back retires only the OSD timer", true, m.osdTimer = invalid and timer.control = "stop" and timer.unobserved = "fire")
+    check_value("After OSD dismissal the next Back remains available to owner", false, HandleVodControlKey("back"))
+    m.menuOpen = true
+    m.osd.visible = true
+    check_value("An open menu retains Back ownership", true, not HandleVodControlKey("back") and m.osd.visible)
+    m.menuOpen = false
+    m.video.state = "paused"
+    check_value("Paused OSD consumes Back without resuming", true, HandleVodControlKey("back") and not m.osd.visible and m.video.state = "paused")
+    m.video.state = "playing"
     HandleVodControlKey("down")
     HandleVodControlKey("right")
     HandleVodControlKey("right")

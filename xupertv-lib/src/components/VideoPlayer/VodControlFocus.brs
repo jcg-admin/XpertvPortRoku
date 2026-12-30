@@ -4,16 +4,20 @@ function HandleVodControlKey(key as String) as Boolean
     if m.osdMode <> "vod" or m.top.displayMode <> "fullscreen" or m.menuOpen = true then return false
     if m.video = invalid or m.osd = invalid then return false
     if m.video.content = invalid or m.vodSourceInstalled <> true or (m.video.state <> "playing" and m.video.state <> "paused") then return false
+    if key = "back" and m.osd.visible = true
+        ' Back cierra sólo los controles visibles, no la reproducción.
+        RetireOsdTimer()
+        m.vodControlIndex = invalid
+        if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
+        m.osd.visible = false
+        return true
+    end if
     if m.vodControlHighlight = invalid then m.vodControlHighlight = m.top.FindNode("vodControlHighlight")
     if m.vodControlHighlight = invalid then return false
     active = m.osd.visible = true and m.vodControlHighlight.visible = true and m.vodControlIndex <> invalid
     if not active
         if key <> "up" and key <> "down" then return false
         m.vodControlIndex = 1
-    else if key = "back"
-        m.vodControlIndex = invalid
-        m.vodControlHighlight.visible = false
-        return true
     else if key = "left"
         if m.vodControlIndex > 0 then m.vodControlIndex--
     else if key = "right"
