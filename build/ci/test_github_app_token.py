@@ -61,7 +61,7 @@ class InstallationTokenTest(unittest.TestCase):
                 with self.assertRaisesRegex(broker.TokenError, "signing failed"):
                     with broker.installation_token("Iv1.fixture", 34, 1493210976, self.key):
                         self.fail("Unreachable consumer")
-                api.assert_not_called()
+                self.assertFalse(api.called)
             self.assertEqual(signer.call_args.kwargs["input"], self.key)
             self.assertNotIn(self.key, signer.call_args.args[0])
             self.assertNotIn("XPR_GITHUB_APP_PRIVATE_KEY", signer.call_args.kwargs["env"])
@@ -71,8 +71,8 @@ class InstallationTokenTest(unittest.TestCase):
             with self.assertRaises(broker.TokenError):
                 with broker.installation_token("Iv1.fixture", 34, 12, self.key):
                     self.fail("Unreachable consumer")
-            signer.assert_not_called()
-            api.assert_not_called()
+            self.assertFalse(signer.called)
+            self.assertFalse(api.called)
 
     def test_signature_and_claims(self):
         def decode(part):
