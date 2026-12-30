@@ -22,3 +22,5 @@ Relevo: SHA base/punta y huella de mbox, archivos, controles y evidencia
 negativa; NOT_RUN donde aplique, revisión independiente antes de
 integración. Destino: rama documental revisada bajo Coordinación;
 no autoriza publicación, empaque o ejecución física.
+
+Estado al corte: revisión en curso; falta salida comprobada del proyector. No se declara PASS, cierre ni mejora de cobertura.

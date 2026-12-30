@@ -14,3 +14,5 @@ Asignación P0 vinculada a secure-workflow-publication y :ref:`xpr-dec-0002`. Re
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
 
 POST: Security inspeccionó el controlador b061eb749d34ef4e95df8b91e0d95ecf10352cbf (workflow_recovery.py 131–141, publication.py y verify_pre_push). Dos carreras en Git bare local pasaron: destino creado antes de anunciar se rechaza por G02; creado después de anuncio cero, receive-pack rechaza y preserva el OID ajeno. Sin escritura remota. Revisión de referencias por Coordinación confirmó b061 y 3db25ca2, destino ausente. Se satisface el criterio de análisis de carrera para configurar/aprobar PAT bajo ancla congelada; no se autoriza merge ni se da por ejecutado stage. Revalidar referencias antes de PR/merge por riesgo residual de deriva entre referencias.
+
+Evidencia reproducible posterior: d2a92f8066838362e7775f561e0b77fa9066b57a añade/registra 10/10 pruebas recovery Linux, incluidas dos carreras Git bare sobre las funciones del controlador congelado. No atribuirlo a GitHub ni a una credencial. Stage continúa esperando aprobación; no publicación.
