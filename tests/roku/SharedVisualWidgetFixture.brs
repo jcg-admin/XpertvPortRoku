@@ -47,6 +47,24 @@ sub Main()
     OnSpinnerSizeChanged()
     check_value("Removing size restores native geometry without stale offset", true, m.busySpinner.translation <> invalid and m.busySpinner.poster.width = 37 and m.busySpinner.poster.height = 41 and m.busySpinner.translation[0] = 0 and m.busySpinner.translation[1] = 0)
     check_value("Centering preserves animation control", true, m.busySpinner.control = "start")
+    m.top = {spinnerSize:56,centerWidth:300,centerHeight:80}
+    OnSpinnerSizeChanged()
+    ' Simula carga de arte que reporta dimensiones intrínsecas nuevas.
+    m.busySpinner.poster.width = 128
+    m.busySpinner.poster.height = 128
+    m.busySpinner.poster.loadStatus = "loading"
+    OnSpinnerArtworkReady()
+    check_value("Provisional artwork does not reconfigure geometry", true, m.busySpinner.poster.width = 128)
+    m.busySpinner.poster.loadStatus = "ready"
+    OnSpinnerArtworkReady()
+    check_value("Ready artwork reapplies effective geometry", true, m.busySpinner.poster.width = 56 and m.busySpinner.poster.height = 56 and m.busySpinner.translation[0] = 122 and m.busySpinner.translation[1] = 12)
+    check_value("Artwork readiness leaves animation control unchanged", true, m.busySpinner.control = "start")
+    m.top.spinnerSize = 0
+    OnSpinnerSizeChanged()
+    m.busySpinner.poster.width = 64
+    m.busySpinner.poster.height = 64
+    OnSpinnerArtworkReady()
+    check_value("Native unsized indicator remains untouched on ready", true, m.busySpinner.poster.width = 64 and m.busySpinner.poster.height = 64)
     m.top = {busy:false,visible:true}
     m.setupSpinner = {control:"start"}
     m.busyGroup = {visible:true}

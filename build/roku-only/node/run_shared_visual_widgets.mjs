@@ -11,6 +11,9 @@ function extract(code, name) {
   assert.ok(value, name);
   return value[0];
 }
+assert.match(read("LoadingIndicator.brs"),
+  /poster\.ObserveField\("loadStatus", "OnSpinnerArtworkReady"\)/,
+  "Artwork callback is wired to the native BusySpinner poster");
 const settings = read("SettingsScreen.xml");
 const setup = read("SetupScreen.xml");
 const setupSpinner = setup.match(/<LoadingIndicator id="setupSpinner"[^>]*>/)?.[0];
@@ -70,6 +73,10 @@ try {
   writeFileSync(program, [
     extract(read("FocusFrame.brs"), "UpdateFocusFrame"),
     extract(read("LoadingIndicator.brs"), "OnSpinnerSizeChanged"),
+    // La ausencia del callback en RED se representa por un observador inerte.
+    read("LoadingIndicator.brs").includes("sub OnSpinnerArtworkReady(") ?
+      extract(read("LoadingIndicator.brs"), "OnSpinnerArtworkReady") :
+      "sub OnSpinnerArtworkReady()\nend sub",
     extract(read("SetupScreen.brs"), "OnSetupBusyChanged"),
     ...["SharedVisualWidgetFixture.brs", "check_value.brs"].map(name =>
       readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))
@@ -79,6 +86,6 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 22);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 26);
   assert.match(result.stdout, /FAILURES= 0/);
 } finally { rmSync(temp, {recursive: true, force: true}); }
