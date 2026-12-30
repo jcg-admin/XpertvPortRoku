@@ -25,6 +25,7 @@ sub init()
         m.categoryFrames.Push(m.top.FindNode("categoryFrame" + suffix))
     end for
     m.confirmAction = ""
+    m.settingsStorageRecovery = invalid
     m.pinDlg = invalid
     m.pinStage = ""
     m.firstPin = ""
@@ -424,23 +425,75 @@ function PrepareScopedRemoval(reg as Object, collection as Object, scope as Stri
         if not owns then out.Push(row)
     end for
     if out.Count() = data.Count() then return {key:key,changed:false}
-    return {key:key,changed:true,encoded:FormatJson(out)}
+    return {key:key,changed:true,original:raw,encoded:FormatJson(out)}
+end function
+
+function ScopedRemovalMatches(reg as Object, plan as Object, raw as String) as Boolean
+    return reg.Exists(plan.key) and reg.Read(plan.key) = raw
+end function
+
+function RecoverScopedRemoval(reg as Object, scope as String) as Boolean
+    pending = m.settingsStorageRecovery
+    if pending = invalid then return true
+    if pending.scope <> scope or CurrentWatchScope() <> scope then return false
+    ' No sobrescribir datos ajenos ni confirmar una colección provisional.
+    for each plan in pending.plans
+        if not ScopedRemovalMatches(reg,plan,plan.original) and not ScopedRemovalMatches(reg,plan,plan.encoded) then return false
+    end for
+    for each plan in pending.plans
+        if CurrentWatchScope() <> scope then return false
+        if not ScopedRemovalMatches(reg,plan,plan.original)
+            if not reg.Write(plan.key,plan.original) then return false
+            if not ScopedRemovalMatches(reg,plan,plan.original) then return false
+        end if
+    end for
+    if CurrentWatchScope() <> scope or not reg.Flush() then return false
+    for each plan in pending.plans
+        if not ScopedRemovalMatches(reg,plan,plan.original) then return false
+    end for
+    if CurrentWatchScope() <> scope then return false
+    m.settingsStorageRecovery = invalid
+    return true
 end function
 
 function ClearScopedCollections(reg as Object, collections as Object, scope as Dynamic) as Boolean
     if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
+    if not RecoverScopedRemoval(reg,scope) then return false
     plans = []
     for each collection in collections
         plan = PrepareScopedRemoval(reg,collection,scope)
         if plan = invalid then return false
-        plans.Push(plan)
+        if plan.changed then plans.Push(plan)
     end for
+    if CurrentWatchScope() <> scope then return false
+    m.settingsStorageRecovery = {scope:scope,plans:plans}
+    accepted = true
     for each plan in plans
-        if CurrentWatchScope() <> scope then return false
-        if plan.changed and not reg.Write(plan.key,plan.encoded) then return false
+        if CurrentWatchScope() <> scope or not ScopedRemovalMatches(reg,plan,plan.original)
+            accepted = false
+            exit for
+        end if
+        if not reg.Write(plan.key,plan.encoded) or not ScopedRemovalMatches(reg,plan,plan.encoded)
+            accepted = false
+            exit for
+        end if
     end for
-    return CurrentWatchScope() = scope and reg.Flush()
+    if accepted then accepted = CurrentWatchScope() = scope
+    if accepted then accepted = reg.Flush()
+    if accepted
+        for each plan in plans
+            if not ScopedRemovalMatches(reg,plan,plan.encoded) then accepted = false
+        end for
+    end if
+    if accepted then accepted = CurrentWatchScope() = scope
+    if not accepted
+        RecoverScopedRemoval(reg,scope)
+        return false
+    end if
+    m.settingsStorageRecovery = invalid
+    return true
 end function
+
 sub OpenPin(stage as String, title as String, message as String)
     wait = v4a13()
     if wait > 0

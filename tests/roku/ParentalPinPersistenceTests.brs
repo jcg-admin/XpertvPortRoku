@@ -42,6 +42,7 @@ function RegFlush() as Boolean
     return true
 end function
 sub RegistryFixture(fresh as Boolean)
+    m.parentalStorageUnavailable = false
     data = {}
     if not fresh then data = {pin_salt:"previous-salt",pin_hash:"previous-hash",pin_version:"1",adult_pin:"1111"}
     m.registry = {data:data,failWrite:"",failWriteAlways:"",failDelete:"",failFlush:false,flushes:0,

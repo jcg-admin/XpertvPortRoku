@@ -248,7 +248,7 @@
         <Font role="font" uri="font:SystemFontFile" size="23" />
       </Label>
     </Group>
-    <Label id="status" translation="[574,786]" width="1200" height="76" color="0x94A3B8FF" wrap="true">
+    <Label id="status" translation="[574,900]" width="1200" height="48" color="0x94A3B8FF" wrap="true">
       <Font role="font" uri="font:SystemFontFile" size="22" />
     </Label>
     <Label text="↑/↓ Categoría o acción · OK / → Seleccionar · ← / Atrás Regresar" translation="[88,952]" width="1180" height="60" color="0xA4DEFFFF" wrap="true">
