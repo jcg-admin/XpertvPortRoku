@@ -6031,6 +6031,27 @@ function HandleRemoteKey(key as String) as Boolean
         if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
     if m.player.visible
+        navId = m.NAV[m.navIdx].id
+        if m.liveFullscreen = true and not IsLiveSection(navId)
+            owner = m.livePreviewOwner
+            valid = Type(owner) = "roAssociativeArray"
+            if valid then valid = Type(owner.item) = "roAssociativeArray" and owner.directSelection = true and owner.scope <> invalid and owner.scope = CurrentWatchScope()
+            if valid then valid = owner.generation = m.recoveryGeneration and owner.generation = m.player.requestGeneration
+            if valid then valid = SafeStr(owner.item.channelCode) <> "" and SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
+            if not valid
+                if key = "back" then ClosePlayer()
+                return true
+            end if
+            if m.player.menuOpen = true then return m.player.CallFunc("HandleMenuKey",key)
+            if key = "back"
+                ClosePlayer()
+            else if key = "OK" or key = "options"
+                m.player.CallFunc("OpenPlayerMenu","live-direct")
+            else
+                m.player.poke = true
+            end if
+            return true
+        end if
         if m.vodNearEndPanel <> invalid
             if HandleVodNearEndKey(key) then return true
         end if

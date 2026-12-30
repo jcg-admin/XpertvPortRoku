@@ -166,6 +166,7 @@ run_directed run_vod_favorites live-descriptor-green
 run_directed run_vod_favorites preservation-green
 run_directed run_vod_favorites home-green
 run_directed run_vod_favorites recent-live-green
+run_directed run_vod_favorites direct-key-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
@@ -173,6 +174,7 @@ run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green
 run_directed run_live_last_channel_owner history-green
 run_directed run_live_last_channel_owner direct-green
+run_directed run_live_recovery_transition direct-green
 run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
@@ -318,6 +320,7 @@ run_directed run_vod_score_capability hevc-conflict-green
 run_directed run_initial_native_priority quality-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_menu_rows direct-live-green
 run_directed run_player_menu_rows effective-summary-green
 run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green
