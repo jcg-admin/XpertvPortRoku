@@ -2394,3 +2394,77 @@ instantáneamente ni que renderice subtítulos; esas pruebas
 permanecen en la campaña física. La corrección de arnés
 4b244cab mantiene exacta la distinción diagnóstica en Ajustes
 y conserva las caracterizaciones históricas de conexión.
+
+Seguimiento material del nuevo candidato
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local de integración:
+5dfa2698ae1c477c587ac3e86b95430b7049eb1a. La matriz anterior
+conserva sus 27 etiquetas, 19 claves canónicas, 23 P0 y cuatro P1.
+Sin cambiar aceptación: 20 I-F (17 P0 y tres P1), tres I-D
+(dos P0 y un P1), cuatro P-R (cuatro P0). Los resultados
+dirigidos siguientes fueron verificados independientemente;
+no son resultados físicos ni una medida de cobertura aditiva.
+
+* HOME-01/UX-05/LIVE-01/RES-01: d2661095 integra la vista
+  de hasta cinco filas reales, dos simultáneas y cinco tarjetas
+  visibles por fila. b67c850a RED 1P/8F, c8584f9b RED 0P/2F
+  y 1b54162a RED 1P/1F; controles GREEN 17/17, 2/2 y 2/2;
+  retorno efectivo desde ficha 3/3. Una lectura del historial
+  y validación de selección, conserva filtro VOD sin aplicarlo
+  a Live. 79042f9c RED 1P/3F para fila única y 1P/3F para
+  descriptor legado; 3ce07fa0 GREEN 4/4 y 7/7, con casos
+  adicionales de alias válido y etiqueta no admitida. Si una
+  fila real existe no explora remotamente ni sintoniza por foco;
+  sin filas, recurre a Explorar. Continuar conserva padre,
+  identidad y posición exactos y reutiliza el descriptor seguro,
+  sin URL firmada, cabeceras ni campos de transporte de registros
+  legados. Continuar habitual 21/21; sin evidencia de carga
+  física, consumo real de red ni ausencia perceptual de recortes.
+* SEC-01/RES-01: d24b766a integra transacciones de Favoritos.
+  RED 76b39f82 2P/10F y 26efad11 4P/11F; GREEN 15/15.
+  Requiere Write, lectura de retorno, ámbito, Flush y lectura
+  confirmados; ante incertidumbre restituye bytes o ausencia
+  previos y limita la reparación al mismo ámbito. El bloqueo
+  de incertidumbre en memoria no demuestra durabilidad tras
+  caída del proceso ni atomicidad física del registro.
+* SEC-01/CAT-02/CAT-03/SER-01/SER-02: a8fbb088 RED 1P/8F
+  y dd2e9b25 GREEN 9/9; 34815f23 RED 4P/5F y b3d79870
+  GREEN 9/9. Una frontera común rechaza marcadores locales
+  explícitos ajenos o contradictorios en páginas, búsqueda,
+  temporadas, episodios y vecino retenido, sin imponer identidad
+  local a entradas normales del proveedor. Conserva el trato
+  previo de filas propias restringidas y el diagnóstico de
+  grupo inválido, diferente de vacío legítimo. Vecinos season
+  13/13, malformed 17/17 y retained 8/8 más 20/20. No se
+  declara completada la matriz integral SEC-01 ni el contrato
+  transversal de caché, precarga y cancelación.
+* QUAL-01: d8dff409 exige defaults hospedados clásicos mediante
+  GET autenticado antes del único PUT de merge, sin sobrescribir
+  asunto/cuerpo. Lee el asunto exacto, PR, rama, árbol y padres
+  después; un resultado inesperado no autoriza un reintento.
+  RED sobre ec631b0a, 28 casos con 16 fallas y dos errores;
+  GREEN 28/28 de merge, 20/20 de auditoría y 90/90 Git,
+  independientes y no aditivos. GitHub no ofrece CAS de defaults;
+  este control no acredita actor o escritura del conector reales
+  ni elimina la necesidad de preservar la compuerta vigente.
+
+Los cuatro P0 P-R permanecen UX-02 (SceneGraph/Quality:
+comparación visual transversal), CAT-02 (Catalog/Library/Quality:
+contrato transversal y mediciones cuando disponibles), SEC-01
+(Security/Library/Portal/Quality: combinaciones de autorización,
+retiro, almacenamiento legado y fallas reales) y QUAL-01
+(Build/Quality: corte exacto y admisiones verificadas).
+Los P0 I-D UX-03 y VID-05 dependen también de datos o fuentes
+reales y de capacidad nativa; HOME-01 P1 conserva I-D, sin
+inventar recomendaciones o novedades del proveedor. Como
+mejora de recorrido, revisar acceso contextual directamente
+desde la vista Inicio sin duplicar las acciones funcionales
+existentes en las colecciones ni dejar selecciones obsoletas.
+
+La documentación de conciliación mantiene 493 unidades y
+cohorte histórica 436; XPR-KU-00057 continúa P0 de revisión
+aunque se corrigió la diferencia entre compilador histórico
+y plan actual. La falta del ancestro operativo y la RTM en
+VISTA PREVIA conservan su condición independiente. No se
+sustituyen antecedentes ni se genera otro workbook.

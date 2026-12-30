@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -6,38 +7,66 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
+const overview=phase.startsWith("overview-");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));assert.ok(m,n);return m[0];};
 const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","ToggleFav","ToggleFavItem","GetCatId","HandleRemoteKey","IsHomeShelf","IsVodFilterContext","IsCatAdult"];
-for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem"])
+for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem","HomeRecentWatchingRows","LoadHomeRecentShelf","OpenHomeRecentItem","IsCurrentHomeRecentItem","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"])
   if(new RegExp("^(sub|function) "+n+"\\(","m").test(home))names.push(n);
+for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(new RegExp("^function "+n+"\\(","m").test(home)) names.push(n);
+if(overview) names.push("Move","Select_");
 const extra=join(source,"components/HomeScreen/VodFavorites.brs");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
-   routine(watch,"IsWatchProgressId"),routine(scope,"IsWatchScope"),
+   routine(watch,"IsWatchProgressId"),routine(watch,"IsWatchProgressRecord"),routine(scope,"IsWatchScope"),
    ...["HistoryDescriptorText","HistoryDescriptorId","ProjectHistoryDescriptor"].map(n=>routine(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),n)),
    routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"),
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
-   ...((homeShelf||recentLive)?[routine(home,"ApplyVodFilter"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8")]:[]),
-   ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>{let fixture=readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8");if(homeShelf||recentLive)fixture=fixture.replace(/^sub ApplyVodFilter\([^\n]*\)[\s\S]*?^end sub/m,"");return fixture;})];
+   ...((homeShelf||recentLive||overview)?[routine(home,"ApplyVodFilter"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8")]:[]),
+   ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>{let fixture=readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8");if(homeShelf||recentLive||overview)fixture=fixture.replace(/^sub ApplyVodFilter\([^\n]*\)[\s\S]*?^end sub/m,"");return fixture;})];
 if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"));
-code.push(`function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
+const overviewPath=join(source,"components/HomeScreen/HomeOverview.brs");
+if(existsSync(overviewPath)) {
+  code.push(readFileSync(overviewPath,"utf8"));
+  code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
+}
+code.push(`function CheckFavoriteStorage() as Boolean\nreturn ${phase.startsWith("storage-")}\nend function`,
+ `function CheckOverviewSingle() as Boolean\nreturn ${phase.startsWith("overview-single-")}\nend function`,
+ `function CheckOverviewFilter() as Boolean\nreturn ${phase.startsWith("overview-filter-")}\nend function`,
+ `function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
+ `function CheckHomeOverview() as Boolean\nreturn ${phase==="overview-green"||phase==="overview-red"}\nend function`,
+ `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,
  `function CheckHomeFavoriteShelves() as Boolean\nreturn ${homeShelf}\nend function`,
  `function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith("live-descriptor-")}\nend function`,
  `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`,
  `function CheckVodPreservation() as Boolean\nreturn ${phase.startsWith("preservation-")}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
-try{code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
+try{code.push(...catalogRowContextSupport(source,code));code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-if(phase.startsWith("direct-key-")) {
+if(phase.startsWith("storage-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","PASS"]:Array(15).fill("PASS"));
+} else if(phase.startsWith("overview-single-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase.endsWith("-red")?["FAIL","FAIL","FAIL","PASS"]:Array(4).fill("PASS"));
+} else if(phase.startsWith("overview-filter-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase.endsWith("-red")?["FAIL","PASS"]:Array(2).fill("PASS"));
+} else if(phase.startsWith("overview-read-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,Array(2).fill(phase.endsWith("-red")?"FAIL":"PASS"));
+} else if(overview) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(17).fill("PASS"));
+} else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));
 } else if(recentLive) {

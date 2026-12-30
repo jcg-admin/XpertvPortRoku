@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import integrate_bundles_publish as publication_range
-from github_rest import DEVELOP_RULESET, REPO, github_api
+from github_rest import DEVELOP_RULESET, REPO, github_api, require_hosted_merge_defaults
 
 # Corte de admisión registrado; los nombres históricos no son autoridad.
 BOOTSTRAP_BASE = "98a92972d45d6b61147c30afd58fcdc67669dd9d"
@@ -164,6 +164,7 @@ def verify_ordinary_policy(api, *, automatic=False, actor_scoped=False):
             "delete_branch_on_merge": True,
         }.items()
     ), "Repository merge settings changed")
+    require_hosted_merge_defaults(settings)
     ruleset = api(DEVELOP_RULESET)
     scoped = automatic or actor_scoped
     # GitHub omite bypass_actors a lectores sin permiso de configurar reglas.

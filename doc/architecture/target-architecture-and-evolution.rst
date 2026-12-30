@@ -141,3 +141,82 @@ sin fuente y sin orden ``play``; fuente entregada y orden emitida pero sin
 del reproductor no se intercambian. La última etapa tampoco acredita por
 sí sola primer cuadro ni audio físico. Véase
 :doc:`/quality/recovery-verification` para el procedimiento y su límite.
+
+Vista Inicio de filas simultáneas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diseño propuesto para HOME-01, posterior al corte de integración en curso.
+No constituye evidencia de implementación del muro, cualificación física
+ni un nuevo criterio autónomo de admisión del laboratorio.
+
+``HomeScreen`` conserva la propiedad de las filas, su foco y el origen de
+navegación. Un colaborador de presentación cohesionado podrá proyectar
+las siguientes filas a partir de los consumidores productivos existentes:
+
+* ``HomeContinueWatchingRows``: posiciones efectivas y pares de identidad
+  título/temporada admitidos, sin porcentajes o estados inferidos.
+* ``HomeRecentWatchingRows``: historial VOD en el ámbito vigente.
+* ``FavoriteVodRows``: películas y series separadas, con sus claves
+  tipadas y las restricciones existentes.
+* ``HomeRecentLiveRows``: canales efectivamente confirmados por el
+  propietario Live, nunca intentos de reproducción ni registros legados
+  ambiguos.
+
+Se omiten filas vacías. Sin datos locales admitidos, se conserva el
+recorrido real Explorar catálogo. No se infieren popularidad, novedades,
+recomendaciones ni categorías remotas; estas filas sólo se incorporarán
+si el proveedor entrega información verificable. No se solicitan páginas
+remotas adicionales sólo para poblar la vista.
+
+La composición propuesta muestra hasta dos filas simultáneas, cada una
+con hasta cinco tarjetas visibles y una ventana horizontal desplazable.
+El límite de diez referencias visibles debe reconciliarse con el
+presupuesto de propietarios de imágenes vigente; no acredita una caché
+binaria ni elimina solicitudes HTTP. En el espacio de coordenadas FHD
+de Inicio, la región de contenido comienza en el x definido por el menú
+lateral y el y definido por la cabecera. Una ventana de fila de
+aproximadamente 300 píxeles permite cabecera, tarjeta, etiqueta y margen
+sin recortes; la medida efectiva deberá derivarse del contenedor
+disponible, incluida la variante de menú compacto. Se reutiliza
+``FocusFrame`` rectangular azul, sólo en la tarjeta enfocada. La
+proyección de ilustraciones prioriza fuentes panorámicas explícitas y
+preserva proporción en la alternativa de retrato.
+
+La propiedad del foco se representa por tipo de fila e identidad
+estable de la tarjeta, no por índice global. Desplazarse entre filas
+restaura la última identidad seleccionada cuando continúa admitida;
+izquierda y derecha no saltan de fila ni inician reproducciones.
+Si desaparece la selección, la recuperación elige una posición vecina
+dentro de la fila admitida, o la siguiente fila visible; nunca inicia
+contenido de forma implícita.
+
+OK vuelve a resolver el descriptor bajo el ámbito vigente y usa la ruta
+de la colección real, en lugar de introducir una segunda implementación
+de reproducción o detalle. Un origen de retorno acotado conserva fila,
+clave seleccionada y desplazamiento. El propietario se retira si cambia
+el ámbito o la sección. Al cerrar verdaderamente una ficha o reproducción
+Live directa, se restaura el origen válido; la pausa retenida entre
+minirreproductor y pantalla completa no se interpreta como salida final.
+Las acciones contextuales reutilizan los contratos de la colección
+seleccionada y no presentan botones que carezcan de implementación.
+
+La implementación requerirá pruebas RED/GREEN de los renderizadores y
+sus consumidores productivos antes de aceptar este diseño: coexistencia
+de filas reales y ocultamiento de vacías, claves homónimas con padres
+diferentes, estado de almacenamiento incierto, retiro de ámbito, foco y
+desplazamiento entre ventanas, imágenes limitadas y retiros de sus
+propietarios, apertura explícita de ficha o canal, retorno desde detalle,
+reproductor y Ajustes, y modificación de favoritos/historial sin dejar
+tarjetas huérfanas. Las pruebas de geometría sintética no sustituyen la
+comparación física HD/FHD con el mando.
+
+La implementación candidata usa una sola lectura del historial para
+componer las colecciones, dos filas y cinco tarjetas visibles por fila,
+y revalida únicamente la colección elegida antes de entregarla a su
+ruta existente. Respeta el filtro VOD seleccionado por el usuario sin
+aplicarlo a Live ni sustituir la evaluación nativa del reproductor.
+Los controles dirigidos separan composición y mando (17), retorno
+efectivo de ficha (3), lectura y selección (2), y filtro (2).
+No representan una medición de almacenamiento o latencia física ni
+aceptación de una campaña Roku. La integración y la cualificación
+posteriores deberán confirmar estos resultados en el corte combinado.

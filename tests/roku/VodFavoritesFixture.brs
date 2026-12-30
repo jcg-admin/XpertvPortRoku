@@ -17,10 +17,26 @@ function RegistryRead(key as String) as String
 end function
 function RegistryWrite(key as String,value as String) as Boolean
     if m.reject then return false
+    if m.writes = invalid then m.writes = 0
+    m.writes++
     m.data[key] = value
+    if m.mutatingRejects <> invalid and m.mutatingRejects > 0
+        m.mutatingRejects--
+        return false
+    end if
+    if m.corruptWrite = true
+        m.corruptWrite = false
+        m.data[key] = "[]"
+    end if
+    return true
+end function
+function RegistryDelete(key as String) as Boolean
+    m.data.Delete(key)
     return true
 end function
 function RegistryFlush() as Boolean
+    if m.flushes = invalid then m.flushes = 0
+    m.flushes++
     return m.rejectFlush <> true
 end function
 function FixtureRegistry() as Object
@@ -43,6 +59,13 @@ end sub
 sub RenderCategories()
 end sub
 sub RenderGrid()
+    if m.captureOverviewRenderer = true
+        if IsHomeShelf("overview")
+            RenderHomeOverview()
+        else
+            ClearGridArea()
+        end if
+    end if
 end sub
 sub RenderRail()
 end sub
@@ -58,9 +81,11 @@ sub ContinueLiveResume()
 end sub
 sub PlayLiveItem(index as Integer,fullscreen as Boolean)
     m.tunes++
+    if m.captureOverviewRenderer = true or m.captureOverviewRoute = true then m.player.visible=true
 end sub
 sub OpenVodDetail(item as Object)
     m.opened = item
+    if m.captureOverviewRenderer = true or m.captureOverviewRoute = true then m.vodDetailMode="movie"
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
     m.player.visible = false
@@ -109,6 +134,31 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckFavoriteStorage()
+        ExerciseFavoriteStorage()
+        print "FAILURES="; m.failures
+        return
+    end if
+    if CheckOverviewSingle()
+        ExerciseOverviewSingle()
+        print "FAILURES=";m.failures
+        return
+    end if
+    if CheckOverviewFilter()
+        ExerciseOverviewFilter()
+        print "FAILURES=";m.failures
+        return
+    end if
+    if CheckOverviewReads()
+        ExerciseOverviewReads()
+        print "FAILURES=";m.failures
+        return
+    end if
+    if CheckHomeOverview()
+        ExerciseHomeOverview()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckDirectLiveKeys()
         ExerciseDirectLiveKeys()
         print "FAILURES="; m.failures
@@ -343,7 +393,8 @@ end sub
 
 ' Catálogo de prueba: la única petición de exploración queda contada.
 function HomeContinueWatchingRows() as Object
-    return []
+    if m.fixtureProgress = invalid then return []
+    return ProjectHomeContinueWatching(HistoryItems(),ReadVodWatchSnapshot(),m.scope,IsAvailableVodSeasonRow)
 end function
 function RestoreVodPageCache(now as Integer) as Boolean
     return false
@@ -392,7 +443,8 @@ sub ExerciseHomeFavoriteShelves()
     m.top = {visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
     LoadCategoriesForSection()
     check_value("Inicio exposes both real typed VOD favorite shelves",true,FixtureHomeShelfIndex("favorite-movie")>=0 and FixtureHomeShelfIndex("favorite-series")>=0)
-    check_value("Empty Continue still falls back to genuine catalog",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
+    SelectHomeFavoriteFixtureShelf("explore")
+    check_value("Explore still requests genuine catalog when explicitly selected",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
     remote = m.remotePages
     SelectHomeFavoriteFixtureShelf("favorite-movie")
     check_value("Movie shelf is local and projects only admitted movies",true,m.remotePages=remote and m.items.Count()=2)
@@ -443,8 +495,13 @@ sub ExerciseHomeFavoriteShelves()
 end sub
 
 function HistoryItems() as Object
+    if m.countOverviewReads then m.overviewHistoryReads++
     if m.fixtureHistory = invalid then return []
     return m.fixtureHistory
+end function
+function ReadVodWatchSnapshot() as Object
+    if m.fixtureProgress=invalid then return []
+    return m.fixtureProgress
 end function
 sub ExerciseHomeRecentLive()
     scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -536,4 +593,248 @@ sub ExerciseDirectLiveKeys()
     m.livePreviewOwner.item={channelCode:"wrong"}
     HandleRemoteKey("OK")
     check_value("Contradictory channel owner cannot open menu",0,m.player.calls.Count())
+end sub
+
+
+sub ExerciseFavoriteStorage()
+    a = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope = a
+    prior = FormatJson([{scope:a,items:[{channelCode:"a",name:"A"}],vodItems:[{contentId:"movie",name:"Movie",_vodFavKind:"movie"}]},{scope:b,items:[{channelCode:"b",name:"B"}]}])
+    m.reg = {data:{favoritesScopedV1:prior},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush,reject:false,mutatingRejects:0,flushes:0}
+    m.categories = [{id:10,name:"Canales"}]
+    m.catIdx = 0
+    FavLoad(true)
+    check_value("Initial scoped collections are admitted",true,m.favList.Count()=1 and m.vodFavList.Count()=1)
+    m.reg.mutatingRejects=1
+    m.reg.flushes=0
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Rejected Live write restores exact prior bytes",true,outcome=invalid and m.reg.data.favoritesScopedV1=prior)
+    check_value("Rejected Live write flushes only exact restoration",1,m.reg.flushes)
+    FavLoad(true)
+    check_value("Reload after rejected Live save cannot expose candidate",true,m.favList.Count()=1 and m.favs.new=invalid)
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.mutatingRejects=1
+    m.reg.flushes=0
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Rejected VOD write restores both context collections",true,vod="error" and m.reg.data.favoritesScopedV1=prior)
+    check_value("Rejected VOD write flushes only restored raw",1,m.reg.flushes)
+    FavLoad(true)
+    check_value("Reload after rejected VOD save cannot expose candidate",1,m.vodFavList.Count())
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.mutatingRejects=2
+    m.reg.flushes=0
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Unconfirmed restoration never intentionally flushes",0,m.reg.flushes)
+    m.scope=b
+    FavLoad(true)
+    check_value("Other scope does not consume unsettled shared collection",true,m.favoritesPersistenceSuspended=true and m.favList.Count()=0 and m.reg.flushes=0)
+    m.scope=a
+    FavLoad(true)
+    check_value("Same scope can verify restoration before loading old favorites",true,m.favoritesPersistenceSuspended=false and m.favList.Count()=1 and m.vodFavList.Count()=1 and m.reg.data.favoritesScopedV1=prior)
+    m.reg.corruptWrite=true
+    m.reg.flushes=0
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Inconsistent successful write is rejected and restored",true,vod="error" and m.reg.data.favoritesScopedV1=prior and m.reg.flushes=1)
+    m.reg.data={}
+    FavLoad(true)
+    m.reg.mutatingRejects=1
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Rejected initial write restores absent collection",true,outcome=invalid and not m.reg.Exists("favoritesScopedV1"))
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.rejectFlush=true
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Rejected flush cannot confirm new VOD favorite",true,vod="error" and m.reg.data.favoritesScopedV1=prior)
+    beforeWrites=m.reg.writes
+    beforeFlushes=m.reg.flushes
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Unconfirmed rollback blocks next write while retrying only restoration",true,outcome=invalid and m.reg.writes=beforeWrites and m.reg.flushes=beforeFlushes+1 and m.reg.data.favoritesScopedV1=prior)
+    m.reg.rejectFlush=false
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Verified same-scope restoration permits explicitly retried favorite",true,outcome=true and m.favs.new<>invalid and m.vodFavList.Count()=1)
+end sub
+
+function OverviewVisual(kind as String) as Object
+    return {kind:kind,children:[],CreateChild:CreateOverviewVisual}
+end function
+function CreateOverviewVisual(kind as String) as Object
+    child=OverviewVisual(kind)
+    m.children.Push(child)
+    return child
+end function
+sub ClearGridArea()
+    m.gridArea.children=[]
+    m.homeOverviewRenderStamp=invalid
+    m.homeOverviewRendered=invalid
+    m.overviewClears++
+end sub
+sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String,container=invalid as Dynamic,retireOnHide=true as Boolean)
+    node.width=w : node.height=h
+    m.overviewPosters++
+end sub
+function ThemeFont(size as Integer,bold as Boolean) as String
+    return ""
+end function
+function OverviewVisibleFrameCount(node as Object) as Integer
+    count=0
+    for each child in node.children
+        if child.kind="FocusFrame" and child.visible=true then count++
+        count+=OverviewVisibleFrameCount(child)
+    end for
+    return count
+end function
+sub ExerciseHomeOverview()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope
+    movie={contentId:"movie",name:"Movie",_vodFavKind:"movie"}
+    show={contentId:"series",name:"Series",programType:"teleplay",_vodFavKind:"series"}
+    m.reg={data:{favoritesScopedV1:FormatJson([{scope:scope,items:[],vodItems:[movie,show]},{scope:other,items:[],vodItems:[]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
+    FavLoad(true)
+    for i=1 to 7
+        m.vodFavList.Push({contentId:"favorite-"+i.ToStr(),name:"Favorite "+i.ToStr(),_vodFavKind:"movie"})
+    end for
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.captureOverviewRenderer=true : m.overviewClears=0 : m.overviewPosters=0
+    m.gridArea=OverviewVisual("Group") : m.player={visible:false,channelCode:""} : m.top={visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    m.vodDetailMode=""
+    m.fixtureHistory=[
+      {_historyScope:scope,_historyKind:"vod",contentId:"chapter",_historySeriesMode:true,_historySeriesContentId:"season",name:"Chapter"},
+      {_historyScope:scope,_historyKind:"vod",contentId:"other",name:"Other"},
+      {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
+      {_historyScope:scope,_historyKind:"live",channelCode:"attempt",name:"Attempt",_historyColumnId:7}]
+    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90}]
+    LoadCategoriesForSection()
+    overview=IsHomeShelf("overview")
+    check_value("Home starts with actual overview when multiple real rows exist",true,overview)
+    valid=false
+    if overview then valid=m.homeOverview.rows.Count()=5 and m.homeOverview.rows[0].kind="continue" and m.homeOverview.rows[4].kind="recent-live"
+    check_value("Overview composes real typed rows without fake recent channels",true,valid)
+    check_value("Initial overview requests no catalog or playback",true,m.remotePages=0 and m.tunes=0)
+    valid=false
+    if overview then valid=m.gridArea.children.Count()=2 and m.overviewPosters<=10 and OverviewVisibleFrameCount(m.gridArea)=1
+    check_value("Actual renderer presents two bounded rows and one focus",true,valid)
+    valid=false
+    if overview
+        before=m.overviewPosters
+        HandleRemoteKey("down")
+        valid=m.homeOverview.rowIndex=1 and m.overviewPosters=before and OverviewVisibleFrameCount(m.gridArea)=1
+    end if
+    check_value("Moving between visible rows does not recreate artwork",true,valid)
+    valid=false
+    if overview
+        HandleRemoteKey("right")
+        key=m.homeOverview.selections.recent
+        HandleRemoteKey("up")
+        HandleRemoteKey("down")
+        valid=m.homeOverview.cardIndex=1 and m.homeOverview.selections.recent=key and m.tunes=0
+    end if
+    check_value("Row focus restores its own exact card identity without playback",true,valid)
+    valid=false
+    if overview
+        HandleRemoteKey("OK")
+        valid=m.opened<>invalid and m.opened.contentId="other" and IsHomeShelf("recent") and m.homeOverviewReturn<>invalid
+    end if
+    check_value("Explicit selected overview card enters existing scoped shelf/detail",true,valid)
+    check_value("Retained detail cannot prematurely restore overview owner",true,not RestoreHomeOverview() and m.homeOverviewReturn<>invalid)
+    valid=false
+    if overview
+        m.vodDetailMode=""
+        valid=RestoreHomeOverview() and IsHomeShelf("overview") and m.homeOverview.rowIndex=1 and m.homeOverview.cardIndex=1 and m.gridArea.children.Count()=2 and OverviewVisibleFrameCount(m.gridArea)=1
+    end if
+    check_value("Final close restores exact overview origin and selected card",true,valid)
+    HandleRemoteKey("down")
+    for i=1 to 10
+        HandleRemoteKey("right")
+    end for
+    check_value("Horizontal window reaches last actual card without wrapping or retuning",true,m.homeOverview.rowIndex=2 and m.homeOverview.cardIndex=7 and m.tunes=0 and m.homeOverviewRendered.Count()<=10)
+    key=m.homeOverview.selections["favorite-movie"]
+    HandleRemoteKey("down")
+    HandleRemoteKey("up")
+    check_value("Returning to row retains offscreen card identity",true,m.homeOverview.rowIndex=2 and m.homeOverview.cardIndex=7 and m.homeOverview.selections["favorite-movie"]=key)
+    m.railExtraContentWidth=148
+    RenderGrid()
+    safe=true
+    for each rowGroup in m.gridArea.children
+        for each cardGroup in rowGroup.children
+            if cardGroup.kind="Group"
+                if cardGroup.translation[0] < 0 or cardGroup.translation[0]+TILE_W()+4 > 1680 or rowGroup.translation[1]+cardGroup.translation[1]+CH_TILE_H()+TILE_LABEL_H()+4 > 776 then safe=false
+            end if
+        end for
+    end for
+    check_value("Compact rail geometry keeps cards bounded with one focus",true,safe and OverviewVisibleFrameCount(m.gridArea)=1)
+    HandleRemoteKey("down")
+    HandleRemoteKey("down")
+    check_value("Down browses to last real Live row without tuning",true,m.homeOverview.rowIndex=4 and m.tunes=0)
+    HandleRemoteKey("OK")
+    check_value("Explicit overview Live selection enters existing native shelf only once",true,m.tunes=1 and m.player.visible and IsHomeShelf("recent-live") and m.homeOverviewReturn<>invalid)
+    check_value("Active direct Live preserves overview return owner",true,not RestoreHomeOverview() and m.homeOverviewReturn<>invalid)
+    m.player.visible=false
+    check_value("Direct Live exit restores its exact row focus",true,RestoreHomeOverview() and m.homeOverview.rowIndex=4 and m.homeOverview.cardIndex=0)
+    valid=false
+    if overview
+        m.scope=other
+        m.opened=invalid
+        OpenItem(m.gridIdx)
+        valid=m.opened=invalid and m.tunes=1
+    end if
+    check_value("Retired overview scope never opens prior content",true,valid)
+end sub
+
+sub ExerciseOverviewReads()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope : m.countOverviewReads=true : m.overviewHistoryReads=0
+    m.captureOverviewRoute=true
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""} : m.vodDetailMode=""
+    m.fixtureHistory=[
+      {_historyScope:scope,_historyKind:"vod",contentId:"episode",name:"Chapter",_historySeriesMode:true,_historySeriesContentId:"season"},
+      {_historyScope:scope,_historyKind:"vod",contentId:"movie",name:"Movie"}]
+    m.fixtureProgress=[{scope:scope,contentId:"episode",seriesId:"season",position:42}]
+    LoadCategoriesForSection()
+    check_value("One scoped history snapshot feeds all overview rows",1,m.overviewHistoryReads)
+    MoveHomeOverview("down")
+    before=m.overviewHistoryReads
+    OpenItem(m.gridIdx)
+    check_value("Explicit selection revalidates only its real source before route",true,m.overviewHistoryReads-before<=3 and m.opened<>invalid)
+end sub
+
+sub ExerciseOverviewFilter()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope : m.vodFilter="only_h264"
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"vod",contentId:"unknown",name:"Unknown codec"},{_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7}]
+    m.fixtureProgress=[]
+    rows=BuildHomeOverviewRows()
+    check_value("Explicit video filter hides unknown VOD but not confirmed Live",true,rows.Count()=1 and rows[0].kind="recent-live")
+    m.vodFilter="all"
+    rows=BuildHomeOverviewRows()
+    check_value("All-content preference restores real VOD and Live",true,rows.Count()=2 and rows[0].kind="recent" and rows[1].kind="recent-live")
+end sub
+
+sub ExerciseOverviewSingle()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope : m.captureOverviewRoute=true
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""} : m.vodDetailMode=""
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7}]
+    m.fixtureProgress=[]
+    LoadCategoriesForSection()
+    valid=false
+    if IsHomeShelf("overview") then valid=m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent-live"
+    check_value("A single genuine local row is shown by default",true,valid)
+    check_value("One local row needs no remote catalog or automatic tune",true,m.remotePages=0 and m.tunes=0)
+    OpenItem(m.gridIdx)
+    check_value("Explicit single-row card uses actual native Live route",true,m.tunes=1 and IsHomeShelf("recent-live"))
+    m.fixtureHistory=[] : m.player.visible=false : m.homeOverviewReturn=invalid : m.remotePages=0
+    LoadCategoriesForSection()
+    check_value("No genuine rows still falls back to real exploration",true,IsHomeShelf("explore") and m.remotePages=1)
 end sub

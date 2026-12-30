@@ -186,3 +186,142 @@ semántica ni altera su disposición.
 El ancestro operativo requerido continúa ausente; no se
 reconstruye ni se autoriza otra ascendencia. No se genera RTM
 ni se otorga aceptación física o funcional por este lote.
+
+
+Inventario residual del corte documental
+-----------------------------------------
+
+La proyección local en 0d7cb461 conserva 325 rutas auditadas,
+493 unidades y 436 identidades de la cohorte original. De las
+146 unidades pendientes, 110 requieren revisión de significado:
+49 tramos en la misma posición, 48 reubicados íntegros y 13 con
+adornos de render autorizados por el auditor. Las 36 restantes
+presentan cambio o ambigüedad de preimagen y no heredan una
+disposición. Las prioridades derivadas son P0 (una conciliación),
+P1 (16 revisiones semánticas y cinco conciliaciones) y P2
+(94 revisiones semánticas y 30 conciliaciones). Es la proyección
+de ese corte, no una adjudicación formal ni una RTM publicada.
+
+Un tramo íntegro sólo es candidato cuando su evidencia permite
+distinguir el resultado original y el alcance vigente. Las
+revisiones 00064, 00082 y 00169 requieren precisar las
+afirmaciones sobre el objeto externo 3c40d679, ausente en el
+clon autorizado. Las unidades 00358, 00359 y 00369 citan fuente
+Desktop privada d20d0d95 y deben separar recibo de reproducción
+independiente. Las 00383, 00385, 00388, 00390, 00397 y 00398
+dependen de observaciones atribuidas a 6bfe2e27, ausente; las
+partes públicas no acreditan el resultado privado. La 00466
+carece de su localizador exacto quality_evidence_locators.json
+en el árbol e historial disponibles. No asignar una disposición
+sólo por antigüedad o existencia de un recibo. Conservar
+cada resultado citado con su restricción y resolver la evidencia
+faltante por unidad; no sustituir los originales.
+
+XPR-KU-00057 permanece P0 de conciliación de revisión. El
+cambio inicial de ruta en deadline.rst conservaba la afirmación
+de compilación histórica, pero el blob antiguo ecd62211d159c1bb8906ce5e2af334c2922aebe1
+realiza la compilación de Bridge e Installer y verifica CLR y ZIP,
+mientras el sucesor 2ca526594178b7c308f0ae9392a2a0b742494b95
+sólo planifica entradas de Bridge. El tramo histórico 1–60
+(SHA-256 f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007)
+y el sucesor inicialmente observado 1–60
+(SHA-256 89389ff0d7a710b2acde07739df9a751304529dc20107b629ec52ba2ec235bd3)
+no eran semánticamente equivalentes. El ajuste documental
+18b89358 separa la ejecución histórica del plan actual; el
+plan fue ejecutado con built=false, package_generated=false
+y 19 entradas verificadas. Ni el log retenido ni el plan
+acreditan una compilación Desktop nueva. Requiere localizar
+la preimagen sucesora exacta, comprobación de identidad,
+revisión semántica independiente y disposición de la autoridad
+documental existente. No cerrar 00057 ni cambiar su denominador
+por corregir el texto. El bloqueo de ascendencia 13aae673
+permanece separado; no se reconstruye ni sustituye.
+
+
+Conciliaciones de preimagen pendientes
+--------------------------------------
+
+El corte f742bd0a conserva las 36 unidades pendientes de
+conciliación con changed_or_ambiguous.
+Las preimágenes indexadas se recuperaron por Git y SHA-256; no
+falta su identidad histórica. El problema es el cambio de la
+representación vigente, o la falta de evidencia que permita
+adjudicarla. La comparación por líneas y la unicidad llevan a
+dos grupos disjuntos:
+
+* Trece diferencias exclusivamente de longitud del adorno de
+  encabezado, sin cambio del carácter ni de las demás líneas:
+  00040, 00041, 00043, 00044, 00099, 00252, 00257, 00264,
+  00449, 00454, 00458, 00475 y 00476. Se verificó un único
+  tramo sucesor y el comando check-successor-candidates aprobó
+  las 13 identidades sobre f742bd0a. No se amplía la regla
+  histórica render_adornment_only ni se hereda la disposición.
+  Requieren revisión semántica y autoridad existente; en 00449
+  (P1) conservar además la frontera de evidencia Desktop D03.
+  Los otros doce siguen P2. Un adorno inocuo no prueba la
+  corrección de las afirmaciones contenidas.
+* Veintitrés diferencias de texto u organización que requieren
+  revisión semántica individual, incluso las adiciones que
+  conservan todo el contenido anterior. Se clasifican abajo;
+  no se recorta automáticamente un tramo a su parte idéntica.
+
+Prioridad P0: 00057, referencia de compilación Desktop sustituida
+por un plan de entradas; corrección 18b89358/57993034, sucesor 1–65
+SHA-256 67e9388d788b3395ff3e27f02947cec3d18bfd1d24b8717280a8602a1aa249af
+verificado por identidad. Falta revisión independiente y decisión
+documental, no otro build ni aceptación física.
+
+Prioridad P1:
+
+* 00011: inserción de Session Manager lógico (ccc3dac). Contrastar
+  arranque y sesión técnica con el flujo vigente; acceso directo,
+  no cuentas propias ni identidad persistente inferida.
+* 00015: distribución y fronteras de refactorización añadidas.
+  Contrastar las decisiones autorizadas con bootstrap, biblioteca
+  local y contrato de Modelo B; no confundir composición de fuentes
+  con un paquete ni transferir cualificación.
+* 00032: arranque Bridge corregido para no limpiar recursos
+  preexistentes; el comportamiento de limpieza anterior se
+  delimita como histórico. Verificar ownership de sesión,
+  retirada y consumidores en ambas revisiones; sin inferir STA.
+* 00291: inserción Stage 1/2 de Windows como evidencia
+  suplementaria que explícitamente no añade VERIFIES. Contrastar
+  la población y relaciones REC históricas con el registro de
+  cualificación, sin adjudicar requisitos actuales ni recontar.
+
+Prioridad P2: 18 cambios sustantivos restantes, agrupados por
+el tipo de evidencia que se debe obtener, no por una disposición
+común:
+
+* Comandos y ejecutores históricos retirados (00019, 00029,
+  00063, 00116, 00184): verificar el commit be8bb8b y los
+  ejecutores originales, recipientes y controles conservados;
+  confirmar la ruta vigente que los sustituye y no tratar el
+  resultado histórico como admisión actual.
+* Autoridad de build/herramientas/calidad (00036, 00049,
+  00141, 00235): 00036 cambia autoridad ejecutable a
+  procedimiento histórico; 00049 incorpora la preparación
+  Roku-only vigente; 00141 reemplaza la ruta de crossbuild
+  por el plan actual, que no compila; 00235 separa verificación
+  vigente de comparación Manguangua. Contrastar con scripts,
+  perfiles y evidencias exactos de la revisión, sin modificar
+  compuertas, sin preparar un distribuible y sin reproducir
+  ejecución física por inferencia.
+* Alcance y producto (00201, 00202): transición de propuesta
+  histórica a roadmap/visión Roku autónomos y Modelo B. Requiere
+  las decisiones de Dirección, backlog y contratos vigentes;
+  las dependencias de producto se separan de sus admisiones.
+* Gobernanza y ejecución (00203, 00206, 00207, 00231, 00270,
+  00275, 00480): roles activos frente a Assignment históricos,
+  población histórica frente a registro actual, retirada de
+  restricciones operativas y reglas de Git/CI/PR vigentes.
+  Requiere los registros auténticos de autoridad y referencias,
+  no una nueva autorización o cambio de rama. PM revisará el
+  alcance de los cambios, especialmente población y decisiones,
+  con Build/DevOps/Security por el alcance de hooks y publicación.
+
+Los dos grupos suman 13 + 23 = 36, de los cuales uno es P0,
+cinco son P1 y treinta P2. Los grupos y sus contenidos no son nuevos requisitos,
+ni las identidades de candidatos constituyen una adjudicación.
+La comprobación de ascendencia operativa de la RTM sigue
+separada y pendiente; no se genera un nuevo workbook.

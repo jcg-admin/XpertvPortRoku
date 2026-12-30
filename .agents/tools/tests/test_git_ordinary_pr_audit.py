@@ -35,6 +35,8 @@ RULE = {
 SETTINGS = {
     "full_name": rest.REPO,
     "allow_auto_merge": True,
+    "merge_commit_title": "MERGE_MESSAGE",
+    "merge_commit_message": "PR_TITLE",
     "allow_merge_commit": True,
     "allow_squash_merge": False,
     "allow_rebase_merge": False,

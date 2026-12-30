@@ -38,6 +38,7 @@ PR = {
 SETTINGS = {
     "full_name": rest.REPO, "allow_auto_merge": True, "allow_merge_commit": True,
     "allow_squash_merge": False, "allow_rebase_merge": False, "delete_branch_on_merge": True,
+    "merge_commit_title": "MERGE_MESSAGE", "merge_commit_message": "PR_TITLE",
 }
 DEVELOP_POLICY = {
     "id": 30831070, "enforcement": "active", "current_user_can_bypass": "never",
@@ -93,7 +94,8 @@ CHECK = {
     "conclusion": "success", "app": {"id": 15368}, "check_suite": {"id": 72},
 }
 COMMIT = {"sha": MERGED, "tree": {"sha": TREE},
-          "parents": [{"sha": BASE}, {"sha": HEAD}]}
+          "parents": [{"sha": BASE}, {"sha": HEAD}],
+          "message": f"Merge pull request #{NUMBER} from jcg-admin/{BRANCH}\n\nReviewed PR"}
 
 
 class OrdinaryMergeTests(unittest.TestCase):
@@ -201,6 +203,69 @@ class OrdinaryMergeTests(unittest.TestCase):
         self.assertEqual(receipt["review_id"], REVIEW["id"])
         self.assertEqual(receipt["hosted_run"], RUN["id"])
         self.assertTrue(receipt["review_and_ci_attested"])
+        self.assertEqual(receipt["hosted_merge_subject"], COMMIT["message"].splitlines()[0])
+
+    def test_rejects_missing_or_noncanonical_hosted_title_default(self):
+        for title in (None, "PR_TITLE", "merge_message", ["MERGE_MESSAGE"]):
+            with self.subTest(title=title):
+                self.settings = copy.deepcopy(SETTINGS)
+                self.settings["merge_commit_title"] = title
+                self.blocked()
+        self.settings = copy.deepcopy(SETTINGS)
+        del self.settings["merge_commit_title"]
+        self.blocked()
+
+    def test_body_default_is_known_but_does_not_override_classic_title(self):
+        for body in ("PR_TITLE", "PR_BODY", "BLANK"):
+            with self.subTest(body=body):
+                self.settings["merge_commit_message"] = body
+                self.assertEqual(self.call()["disposition"], "READY_FOR_EXACT_HEAD_MERGE")
+        for body in (None, "CUSTOM", ["PR_TITLE"]):
+            with self.subTest(body=body):
+                self.settings["merge_commit_message"] = body
+                self.blocked()
+        del self.settings["merge_commit_message"]
+        self.blocked()
+
+    def test_default_change_during_final_review_denies_write(self):
+        original_api = self.api
+        reads = 0
+
+        def changed(endpoint, payload=None):
+            nonlocal reads
+            if endpoint == "":
+                reads += 1
+                if reads >= 4:
+                    self.settings["merge_commit_title"] = "PR_TITLE"
+            return original_api(endpoint, payload)
+
+        self.api = changed
+        self.blocked()
+        self.assertGreaterEqual(reads, 4)
+
+    def test_post_merge_noncanonical_subject_never_credited_or_retried(self):
+        self.commit["message"] = "Integrate verified ordinary PR tools\n\nExact tree"
+        with self.assertRaisesRegex(ValueError, "hosted merge subject"):
+            self.call(apply=True)
+        self.merge_call.assert_called_once_with(NUMBER, HEAD)
+        self.assertEqual(self.refs[flow.DEVELOP], MERGED)
+        # Un merge ya realizado no adquiere autorización por un segundo intento.
+        with self.assertRaisesRegex(ValueError, "hosted merge subject"):
+            self.call(apply=True)
+        self.merge_call.assert_called_once_with(NUMBER, HEAD)
+
+    def test_post_merge_wrong_pr_or_branch_subject_is_not_credited(self):
+        for message in (None, "", "Merge pull request #54 from jcg-admin/feature/catalog-owner",
+                        "Merge pull request #53 from jcg-admin/feature/other"):
+            with self.subTest(message=message):
+                self.pr = copy.deepcopy(PR)
+                self.refs = {flow.DEVELOP: BASE, REF: HEAD}
+                self.commit = copy.deepcopy(COMMIT)
+                self.commit["message"] = message
+                self.merge_call.reset_mock()
+                with self.assertRaises(ValueError):
+                    self.call(apply=True)
+                self.merge_call.assert_called_once_with(NUMBER, HEAD)
 
     def test_rejects_live_policy_without_exact_review_guards(self):
         for key, value in (("required_approving_review_count", 0),
@@ -403,13 +468,31 @@ class OrdinaryMergeTransportTests(unittest.TestCase):
     def test_transport_put_fixed_sha_and_merge_method(self):
         with patch.dict(os.environ, {"XPR_GITHUB_TOKEN": "fixture-token"}, clear=True), \
              patch.object(rest, "build_opener") as opener:
-            opener.return_value.open.return_value = io.BytesIO(
-                json.dumps({"merged": True, "sha": MERGED}).encode())
+            opener.return_value.open.side_effect = [
+                io.BytesIO(json.dumps(SETTINGS).encode()),
+                io.BytesIO(json.dumps({"merged": True, "sha": MERGED}).encode()),
+            ]
             self.assertEqual(rest.github_merge_pr(NUMBER, HEAD)["sha"], MERGED)
-            req = opener.return_value.open.call_args.args[0]
+            requests = [call.args[0] for call in opener.return_value.open.call_args_list]
+            self.assertEqual([req.get_method() for req in requests], ["GET", "PUT"])
+            self.assertEqual(requests[0].full_url, rest.API_ROOT)
+            self.assertIsNone(requests[0].data)
+            req = requests[1]
             self.assertEqual(req.get_method(), "PUT")
             self.assertEqual(req.full_url, rest.API_ROOT + f"/pulls/{NUMBER}/merge")
             self.assertEqual(json.loads(req.data), {"sha": HEAD, "merge_method": "merge"})
+
+    def test_transport_refuses_unverified_default_before_put(self):
+        with patch.dict(os.environ, {"XPR_GITHUB_TOKEN": "fixture-token"}, clear=True), \
+             patch.object(rest, "build_opener") as opener:
+            settings = {**SETTINGS, "merge_commit_title": "PR_TITLE"}
+            opener.return_value.open.return_value = io.BytesIO(json.dumps(settings).encode())
+            with self.assertRaisesRegex(ValueError, "merge defaults"):
+                rest.github_merge_pr(NUMBER, HEAD)
+            opener.return_value.open.assert_called_once()
+            req = opener.return_value.open.call_args.args[0]
+            self.assertEqual(req.get_method(), "GET")
+            self.assertEqual(req.full_url, rest.API_ROOT)
 
     def test_transport_requires_token_and_exact_identity(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(rest, "build_opener") as opener:

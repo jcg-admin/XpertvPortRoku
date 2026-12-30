@@ -173,6 +173,11 @@ run_directed run_vod_favorites preservation-green
 run_directed run_vod_favorites home-green
 run_directed run_vod_favorites recent-live-green
 run_directed run_vod_favorites direct-key-green
+run_directed run_vod_favorites storage-green
+run_directed run_vod_favorites overview-green
+run_directed run_vod_favorites overview-read-green
+run_directed run_vod_favorites overview-filter-green
+run_directed run_vod_favorites overview-single-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
@@ -224,6 +229,8 @@ run_directed run_watch_retention green
 run_directed run_portal_stored_session shape
 run_directed run_portal_stored_session allocation
 run_directed run_home_continue_watching green
+run_directed run_home_continue_watching overview-return
+run_directed run_home_continue_watching legacy-descriptor-green
 run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
@@ -276,6 +283,8 @@ run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
+run_directed run_catalog_row_scope green
+run_directed run_season_row_scope green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse

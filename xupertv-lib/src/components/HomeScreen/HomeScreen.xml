@@ -41,6 +41,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveCategorySearch.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchCatalog.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeContinueWatching.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeOverview.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeVodNearEndNotice.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeRetainedEpisodeList.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodMetadataCache.brs" />

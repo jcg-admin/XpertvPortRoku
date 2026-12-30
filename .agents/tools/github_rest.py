@@ -99,10 +99,22 @@ def github_authenticated_actor():
     return {"login": result.get("login"), "id": result.get("id")}
 
 
+def require_hosted_merge_defaults(settings):
+    """Exige el título clásico del servidor y un modo de cuerpo conocido."""
+    if (not isinstance(settings, dict) or settings.get("full_name") != REPO
+            or settings.get("allow_merge_commit") is not True
+            or settings.get("merge_commit_title") != "MERGE_MESSAGE"
+            or settings.get("merge_commit_message") not in ("PR_TITLE", "PR_BODY", "BLANK")):
+        raise ValueError("Canonical hosted merge defaults are not verified")
+
+
 def github_merge_pr(number, head):
     """Única escritura de integración: PUT con precondición de head y merge."""
     if (type(number) is not int or number <= 0 or not isinstance(head, str)
             or not re.fullmatch(r"[0-9a-f]{40}", head) or head == "0" * 40):
         raise ValueError("Expected exact PR number and reviewed head")
+    # Relee con el actor de la escritura, justo antes del único PUT.
+    # GitHub no ofrece CAS de configuración; no se inventa un título propio.
+    require_hosted_merge_defaults(_request_json(API_ROOT, "GET", require_token=True))
     return _request_json(API_ROOT + f"/pulls/{number}/merge", "PUT",
                          {"sha": head, "merge_method": "merge"}, require_token=True)
