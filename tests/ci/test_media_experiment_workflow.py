@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -41,7 +42,7 @@ class MediaExperimentWorkflowTests(unittest.TestCase):
         for action in re.findall(r"uses: ([^\n]+)", self.workflow):
             self.assertRegex(action, r"@\w{40}\s+# ")
 
-    def test_hosted_media_tools_are_prepared_before_verification(self):
+    def hosted_media_preparation_script(self):
         self.assertLess(self.workflow.index("      - name: Prepare hosted experimental media tools"),
                         self.workflow.index("      - name: Verify exact experimental head"))
         text = re.search(
@@ -49,7 +50,21 @@ class MediaExperimentWorkflowTests(unittest.TestCase):
             self.workflow, re.M | re.S,
         )
         self.assertIsNotNone(text)
-        script = textwrap.dedent(text[1].split("        run: |\n", 1)[1])
+        return textwrap.dedent(text[1].split("        run: |\n", 1)[1])
+
+    def test_hosted_media_tools_are_prepared_before_verification(self):
+        script = self.hosted_media_preparation_script()
+        self.assertIn("command -v ffmpeg", script)
+        self.assertIn("command -v ffprobe", script)
+        self.assertIn("sudo -n apt-get update", script)
+        self.assertIn("apt-get install -y --no-install-recommends ffmpeg", script)
+        self.assertIn("for tool in node npm ffmpeg ffprobe", script)
+        self.assertIn("Missing hosted experimental tool:", script)
+        self.assertIn("exit 127", script)
+
+    @unittest.skipUnless(sys.platform == "linux", "Requires Linux POSIX fixtures")
+    def test_hosted_media_tools_installation_and_failure(self):
+        script = self.hosted_media_preparation_script()
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             trace = root / "trace"
