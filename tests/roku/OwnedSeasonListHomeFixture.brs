@@ -127,5 +127,20 @@ sub Main()
     m.top.listScene.dialog = other
     ChooseList(old,true,"wasClosed")
     check_value("Retired list cannot resume beneath another modal", true, m.player.resumes = 0 and m.top.listScene.dialog.IsSameNode(other))
+    if IncludeRetainedIdentityCases() then CheckRetainedIdentityCases()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckRetainedIdentityCases()
+    ArrangeSeason()
+    m.vodDetailSeasons[0].episodes = [{contentId:"episode",name:"Current"},{contentId:"EPISODE",name:"Distinct case"},{contentId:"bad/id",name:"Invalid identity"},{contentId:"next",name:"Next"}]
+    rows = BuildRetainedSeasonRows("episode","season")
+    check_value("Distinct case-sensitive identities remain in the retained list",true,rows.Count() = 3)
+    valid = false
+    if rows.Count() = 3 then valid = rows[0].id = "episode" and rows[1].id = "EPISODE" and rows[2].id = "next"
+    check_value("Only openable identities are offered in authoritative order",true,valid)
+    ArrangeSeason()
+    m.vodDetailSeasons[0].episodes.Push({contentId:"bad/id",name:"Invalid identity"})
+    rows = BuildRetainedSeasonRows("episode","season")
+    check_value("Path-like episode ID is never presented as a selectable action",3,rows.Count())
 end sub
