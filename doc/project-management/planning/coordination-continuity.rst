@@ -250,7 +250,8 @@ Orden de trabajo directo
    distribuciones X02 sin confundir recepción y cualificación.
 #. Conciliar la discrepancia preexistente de auditoría documental:
    postimagen de traslado distinta. Preservar hashes y auditar historial
-   de traslado y ediciones de doc/architecture/audio.rst.
+   de traslado y ediciones de
+   :doc:`doc/architecture/audio.rst <../../architecture/audio>`.
 #. Cualificar físicamente Roku y nativamente Windows sólo cuando existan
    los requisitos y autorización correspondientes. Registrar NOT_RUN
    cuando proceda. Conservar estado y límites de cada prueba.
