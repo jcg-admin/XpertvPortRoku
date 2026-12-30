@@ -2751,15 +2751,16 @@ function ResumeDeferredVodSourceChoice() as Boolean
     if choice.contentId <> m.top.vodContentId or choice.seriesId <> m.top.vodSeriesContentId then return false
     if choice.contentId <> m.rendererVodTitle or choice.seriesId <> m.rendererVodSeries then return false
     if choice.variant <> m.vodVariantIdx or choice.route <> m.vodUrlIdx then return false
+    dispatch = {accepted:false}
     if choice.kind = "quality"
-        SwitchVodVariantByIndex(choice.index, invalid, true)
-        return true
+        SwitchVodVariantByIndex(choice.index, invalid, true, dispatch)
+        return dispatch.accepted
     else if choice.kind = "tsidx"
         if Type(m.tsAudioTracks) <> "roArray" then return false
         if choice.index < 0 or choice.index >= m.tsAudioTracks.Count() then return false
         if choice.choice.pid = "" or SafeStr(m.tsAudioTracks[choice.index].pid) <> choice.choice.pid then return false
-        ApplyAudioChoice(choice.choice.item, true)
-        return true
+        ApplyAudioChoice(choice.choice.item, true, dispatch)
+        return dispatch.accepted
     end if
     return false
 end function
@@ -2773,7 +2774,7 @@ function VodSourceSwitchPosition() as Integer
     return CurPos()
 end function
 
-sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic, resumeApproved = false as Boolean)
+sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic, resumeApproved = false as Boolean, dispatch = invalid as Dynamic)
     if m.probeTask <> invalid or VodMenuSourcePending() then return
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
     if targetIdx = m.vodVariantIdx
@@ -2796,6 +2797,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
         return
     end if
     m.vodDeferredSourceChoice = invalid
+    if dispatch <> invalid then dispatch.accepted = true
     if audioLabel <> invalid
         m.manualAudioSet = true
         FlashAV("Cambiando audio: " + SafeStr(audioLabel))
@@ -2828,7 +2830,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
     end if
 end sub
 
-sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean)
+sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch = invalid as Dynamic)
     if it = invalid or it.kind = "pending" or it.kind = "variant" then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
         ' Las pistas están ligadas al Video que ya recibió contenido.
@@ -2888,6 +2890,7 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean)
         m.pendingVodSeek = 0
         if resumePos > 3 then m.pendingVodSeek = resumePos
         m.preserveSubsOnPlay = true
+        if dispatch <> invalid then dispatch.accepted = true
         FlashAV("Audio: " + SafeStr(it.label))
         PlayVodUrlAt(m.vodUrlIdx)
     else
