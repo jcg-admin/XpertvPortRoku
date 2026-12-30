@@ -407,13 +407,34 @@ function PrepareScopedRemoval(reg as Object, collection as Object, scope as Stri
     key = collection.key
     if not reg.Exists(key) then return {key:key,changed:false}
     raw = reg.Read(key)
-    if Len(raw) > 32768 then return invalid
+    if Type(raw) <> "String" and Type(raw) <> "roString" then return invalid
+    limit = 32768
+    if key = "watchProgress" then limit = 8192
+    if Len(raw) > limit then return invalid
     data = ParseJSON(raw)
     if Type(data) <> "roArray" then return invalid
     out = []
+    seen = {}
     for each row in data
         owns = false
-        if Type(row) = "roAssociativeArray" then owns = row[collection.field] = scope
+        if key = "favoritesScopedV1"
+            if Type(row) <> "roAssociativeArray" then return invalid
+            if not IsWatchScope(row.scope) or Type(row.items) <> "roArray" then return invalid
+            if row.DoesExist("vodItems") and Type(row.vodItems) <> "roArray" then return invalid
+            if seen.DoesExist(row.scope) then return invalid
+            seen[row.scope] = true
+        end if
+        if Type(row) = "roAssociativeArray"
+            owner = row[collection.field]
+            owns = IsWatchScope(owner) and owner = scope
+            if key = "historyScopedV1"
+                continueOwner = row._homeContinueScope
+                if IsWatchScope(continueOwner) and continueOwner = scope and not owns then return invalid
+                if owns and continueOwner <> invalid
+                    if not IsWatchScope(continueOwner) or continueOwner <> scope then return invalid
+                end if
+            end if
+        end if
         if not owns then out.Push(row)
     end for
     if out.Count() = data.Count() then return {key:key,changed:false}
