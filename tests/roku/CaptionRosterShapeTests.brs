@@ -99,6 +99,7 @@ sub Main()
     if CheckCaptionRestore() then CheckCaptionLanguageRestore()
     if CheckCaptionRemember() then CheckCaptionRememberedRequest()
     if CheckCaptionOverride() then CheckNativeCaptionOverride()
+    if CheckCaptionRosterConfirmation() then CheckNativeCaptionRosterConfirmation()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -263,4 +264,62 @@ sub CheckNativeCaptionOverride()
     m.video.availableSubtitleTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",21))
     check_value("Superseded caption preference cannot overwrite next owned source or mode", true, m.video.subtitleTrack = "new-spa" and m.video.globalCaptionMode = "When mute")
+end sub
+
+sub CheckNativeCaptionRosterConfirmation()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 30
+    m.subLangIdx = -1 : m.menuOpen = false
+    m.currentSubtitleTrackHasNoticeEpoch = true : m.availableSubtitleTracksHasNoticeEpoch = true
+    m.video = {identity:"current",IsSameNode:SameCaptionVideo,HasField:CaptionFixtureHasField,
+        content:{},playbackNoticeEpoch:30,globalCaptionMode:"On",subtitleTrack:"old-spa",currentSubtitleTrack:"old-spa",
+        availableSubtitleTracks:[{Track:"old-eng",Language:"eng"},{Track:"old-spa",Language:"spa"}]}
+    ApplySubChoice({kind:"native",trackId:"old-eng",label:"Inglés"})
+    m.video.availableSubtitleTracks = []
+    m.video.currentSubtitleTrack = "old-eng"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","old-eng",30))
+    check_value("An effective caption ID without its language roster cannot confirm", false, m.nativeCaptionPreference.confirmed)
+
+    m.video.availableSubtitleTracks = [{Track:"old-eng",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",29))
+    check_value("Retired caption roster cannot confirm the pending language", false, m.nativeCaptionPreference.confirmed)
+    m.availableSubtitleTracksHasNoticeEpoch = false
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("A caption roster without epoch cannot confirm pending language", false, m.nativeCaptionPreference.confirmed)
+    m.availableSubtitleTracksHasNoticeEpoch = true
+    m.video.availableSubtitleTracks = [{Track:"old-eng",Language:"eng"},{Track:"old-eng",Language:"spa"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("Ambiguous caption ID cannot confirm pending language", false, m.nativeCaptionPreference.confirmed)
+    m.video.availableSubtitleTracks = [{Track:"old-eng",Language:"spa"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("Changed caption language cannot confirm the pending request", false, m.nativeCaptionPreference.confirmed)
+    m.video.availableSubtitleTracks = [{Track:"old-eng",Language:"eng"}]
+    m.top.vodContentId = "other"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("Another title cannot confirm the pending caption language", false, m.nativeCaptionPreference.confirmed)
+    m.top.vodContentId = "title"
+    m.video.subtitleTrack = "superseding-track"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("A superseded caption request cannot be confirmed by a late roster", false, m.nativeCaptionPreference.confirmed)
+    m.video.subtitleTrack = "old-eng"
+    m.video.globalCaptionMode = "Off"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("System Off before its notice cannot confirm the pending caption", false, m.nativeCaptionPreference.confirmed)
+    m.video.globalCaptionMode = "Instant replay"
+    m.subLangIdx = 0
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("An external overlay cannot confirm the pending native caption", false, m.nativeCaptionPreference.confirmed)
+
+    m.subLangIdx = -1
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",30))
+    check_value("Owned late caption roster confirms the effective ID and language", true, m.nativeCaptionPreference.confirmed)
+    m.audioMenuPlaybackSerial = 31 : m.video.playbackNoticeEpoch = 31
+    m.video.subtitleTrack = "new-spa" : m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",31))
+    check_value("Confirmed caption is restored without changing conditional mode", true, m.video.subtitleTrack = "new-eng" and m.video.globalCaptionMode = "Instant replay")
+    m.video.subtitleTrack = "new-spa"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",31))
+    check_value("Repeated successor caption roster does not request another track", "new-spa", m.video.subtitleTrack)
 end sub
