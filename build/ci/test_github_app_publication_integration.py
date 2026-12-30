@@ -4,12 +4,13 @@ import sys
 import subprocess
 import json
 import hashlib
+import io
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stdout
 from unittest.mock import patch
-from reviewed_git_genealogy import GIT_ENV
+from reviewed_workflow_contract import GIT_ENV
 import github_app_publication_entry as entry
 import github_app_publication as orchestration
 import reviewed_workflow_contract as contract
@@ -65,7 +66,7 @@ class FullPublicationTest(unittest.TestCase):
                 if args[0]=="fetch":
                     assert args[2]==entry.URL
                     local=carrier_repo if args[3]==carrier_ref else author
-                    return subprocess.check_output(["git","-C",str(repo),"fetch","--no-tags",str(local),args[3]],stderr=subprocess.DEVNULL,env=GIT_ENV)
+                    return subprocess.check_output(["git","-C",str(repo),"fetch","--no-tags",str(local),args[3]],stderr=subprocess.DEVNULL,env=dict(GIT_ENV, GIT_ALLOW_PROTOCOL="file"))
                 return original(repo,*args)
             @contextmanager
             def broker(*args):
@@ -88,19 +89,30 @@ class FullPublicationTest(unittest.TestCase):
                     else: events.append("push-stub"); remote_target=head
                     return b""
                 yield invoke
+            def execute(phase):
+                output = io.StringIO()
+                previous_umask = os.umask(0o077)
+                try:
+                    with patch("trusted_workflow_transport.trusted_git_transport", transport), \
+                            patch.object(sys, "argv", ["github_app_publication_entry.py", phase]), \
+                            redirect_stdout(output):
+                        entry.main()
+                finally:
+                    os.umask(previous_umask)
+                return output.getvalue().strip()
+
             def populate():
                 os.environ.update({orchestration.PRIVATE_KEY:"synthetic_key",orchestration.CLIENT:"Iv1.fixture",orchestration.INSTALLATION:"14",orchestration.EXPECTED:receipt})
             original_cwd = Path.cwd()
             self.addCleanup(os.chdir, original_cwd)
             os.chdir(controller)
             with patch.dict(os.environ,env,clear=True), patch.object(entry,"CONTROLLER_ROOT",controller), patch.object(entry,"git",fake_git), patch.object(orchestration,"installation_token",broker):
-                receipt=orchestration.run_stage("verify",os.environ,entry.admit_inputs,contract.publish_reviewed,transport)
+                receipt = execute("verify")
                 populate()
-                assert orchestration.run_stage("stage",os.environ,entry.admit_inputs,contract.publish_reviewed,transport)==receipt
-                assert events==["mint","dry-run","push-stub","revoke"]
+                self.assertEqual(execute("stage"), receipt)
+                self.assertEqual(events, ["mint", "dry-run", "push-stub", "revoke"])
                 populate(); events.clear()
-                assert orchestration.run_stage("stage",os.environ,entry.admit_inputs,contract.publish_reviewed,transport)==receipt
-                assert events==[]
+                self.assertEqual(execute("stage"), receipt)
                 self.assertEqual(events, [])
             os.chdir(original_cwd)
 
