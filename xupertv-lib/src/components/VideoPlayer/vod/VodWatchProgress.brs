@@ -13,43 +13,126 @@ function IsWatchProgressRecord(record as Dynamic) as Boolean
     if Type(record) <> "roAssociativeArray" then return false
     if not IsWatchProgressId(record.contentId, false) or not IsWatchProgressId(record.seriesId, true) then return false
     if Type(record.position) <> "Integer" and Type(record.position) <> "roInt" then return false
-    return record.position > 0 and record.position <= 86400
+    if record.position <= 0 or record.position > 86400 then return false
+    if record.duration <> invalid
+        if Type(record.duration) <> "Integer" and Type(record.duration) <> "roInt" then return false
+        if record.duration < record.position or record.duration > 86400 then return false
+    end if
+    if record.completed <> invalid
+        if Type(record.completed) <> "Boolean" and Type(record.completed) <> "roBoolean" then return false
+        if record.completed = true
+            if record.duration = invalid then return false
+            if record.duration - record.position > 2 then return false
+        end if
+    end if
+    return true
+end function
+
+function WatchNativeDuration(value as Dynamic) as Dynamic
+    kind = LCase(Type(value))
+    if kind <> "integer" and kind <> "roint" and kind <> "float" and kind <> "rofloat" and kind <> "double" and kind <> "rodouble" then return invalid
+    if not (value >= 1 and value <= 86400) then return invalid
+    return Int(value)
+end function
+
+function SameWatchAttempt(previous as Object, current as Object) as Boolean
+    if previous = invalid or current = invalid then return false
+    return previous.generation = current.generation and previous.attempt = current.attempt and previous.contentId = current.contentId and previous.seriesId = current.seriesId
 end function
 
 sub ObserveVodWatchProgress(progress as Object, now as Integer)
     ' Un salto o primera muestra no confirma reproducción del intento.
-    if not IsWatchProgressRecord(progress)
+    current = {contentId:progress.contentId, seriesId:progress.seriesId, generation:progress.generation, attempt:progress.attempt, position:progress.position}
+    if not IsWatchProgressRecord(current)
         m.vodWatchProgressSample = invalid
+        m.vodWatchProgressConfirmed = invalid
         return
     end if
+    duration = WatchNativeDuration(progress.duration)
+    if duration <> invalid and duration >= current.position then current.duration = duration
     previous = m.vodWatchProgressSample
-    m.vodWatchProgressSample = {contentId:progress.contentId, seriesId:progress.seriesId, generation:progress.generation, attempt:progress.attempt, position:progress.position}
-    if previous = invalid then return
-    if previous.generation <> progress.generation or previous.attempt <> progress.attempt then return
-    if previous.contentId <> progress.contentId or previous.seriesId <> progress.seriesId then return
-    if progress.position <= previous.position or progress.position - previous.position > 10 then return
+    m.vodWatchProgressSample = current
+    if not SameWatchAttempt(previous, current)
+        m.vodWatchProgressConfirmed = invalid
+        return
+    end if
+    if current.position = previous.position
+        if previous.duration <> current.duration then m.vodWatchProgressConfirmed = invalid
+        return
+    end if
+    if current.position < previous.position or current.position - previous.position > 10
+        m.vodWatchProgressConfirmed = invalid
+        return
+    end if
+    confirmed = {contentId:current.contentId, seriesId:current.seriesId, generation:current.generation, attempt:current.attempt, position:current.position}
+    if current.duration <> invalid and current.duration = previous.duration then confirmed.duration = current.duration
+    m.vodWatchProgressConfirmed = confirmed
+    SaveVodWatchProgress(confirmed, now, false)
+end sub
+
+function ProjectWatchRecord(record as Object) as Object
+    result = {contentId:record.contentId, seriesId:record.seriesId, position:record.position}
+    if record.duration <> invalid then result.duration = record.duration
+    if record.completed = true then result.completed = true
+    return result
+end function
+
+sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean)
+    if not IsWatchProgressRecord(progress) then return
     if m.vodWatchProgressLastWrite <> invalid
         if now < m.vodWatchProgressLastWrite
             m.vodWatchProgressLastWrite = now
             return
         end if
-        if now - m.vodWatchProgressLastWrite < 15 then return
+        if not terminal and now - m.vodWatchProgressLastWrite < 15 then return
     end if
-    m.vodWatchProgressLastWrite = now
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return
     records = ReadVodWatchRecords(reg)
-    ' Sólo se persiste identidad de contenido y segundos; no URL ni respuesta.
-    out = [{contentId:progress.contentId, seriesId:progress.seriesId, position:progress.position}]
+    current = ProjectWatchRecord(progress)
+    ' Sólo identidad, segundos y evidencia explícita de término. No URL ni respuesta.
+    if records.Count() > 0 and IsWatchProgressRecord(records[0])
+        prior = ProjectWatchRecord(records[0])
+        if prior.contentId = current.contentId and prior.seriesId = current.seriesId and prior.position = current.position and prior.duration = current.duration and prior.completed = current.completed then return
+    end if
+    out = [current]
     for each record in records
         if out.Count() >= 10 then exit for
         if IsWatchProgressRecord(record)
             if record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
-                out.Push({contentId:record.contentId, seriesId:record.seriesId, position:record.position})
+                out.Push(ProjectWatchRecord(record))
             end if
         end if
     end for
+    m.vodWatchProgressLastWrite = now
     if reg.Write("watchProgress", FormatJson(out)) then reg.Flush()
+end sub
+
+sub FinalizeVodWatchProgress(state as String, now as Integer)
+    confirmed = m.vodWatchProgressConfirmed
+    if confirmed = invalid then return
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.vodPlaybackState <> "PLAYBACK_PLAYING" then return
+    if m.video = invalid or m.video.content = invalid or m.bridgeTask <> invalid or m.playingBridge = true or m.bridgeUsed = true then return
+    if m.rendererVodTitle <> confirmed.contentId or m.rendererVodSeries <> confirmed.seriesId then return
+    if m.top.vodContentId <> confirmed.contentId or m.top.vodSeriesContentId <> confirmed.seriesId then return
+    if m.vodGen <> confirmed.generation or m.audioMenuPlaybackSerial <> confirmed.attempt then return
+    if m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid then return
+    if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0 then return
+    if state = "finished"
+        if m.videoStateHasNoticeEpoch <> true or m.video.state <> "finished" then return
+        duration = WatchNativeDuration(m.video.duration)
+        if duration = invalid or duration <> confirmed.duration then return
+        if duration - confirmed.position > 2 then return
+        confirmed.completed = true
+        m.vodWatchProgressConfirmed = invalid
+        SaveVodWatchProgress(confirmed, now, true)
+    else if state = "paused" or state = "stop"
+        if state = "paused" and m.video.state <> "paused" then return
+        if m.video.state <> "paused" and m.video.state <> "playing" then return
+        ' Sólo el último avance comprobado, nunca la posición del aviso terminal.
+        SaveVodWatchProgress(confirmed, now, false)
+        if state = "stop" then m.vodWatchProgressConfirmed = invalid
+    end if
 end sub
 
 
@@ -71,11 +154,13 @@ end function
 function FindVodWatchPosition(records as Object, contentId as Dynamic, seriesId as Dynamic) as Dynamic
     if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
     position = invalid
+    found = false
     for each record in records
         if IsWatchProgressRecord(record)
             if record.contentId = contentId and record.seriesId = seriesId
-                if position <> invalid then return invalid
-                position = record.position
+                if found then return invalid
+                found = true
+                if record.completed <> true then position = record.position
             end if
         end if
     end for

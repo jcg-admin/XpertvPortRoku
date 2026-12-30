@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -27,15 +27,15 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-vod-progress-"));
 try {
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(6).fill("PASS"));
+  assert.deepEqual(outcomes, Array(10).fill("PASS"));
   assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 6 PASS 0 FAIL");
+  console.log("SUMMARY 10 PASS 0 FAIL");
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

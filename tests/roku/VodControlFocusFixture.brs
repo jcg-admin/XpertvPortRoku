@@ -1,0 +1,67 @@
+function FindControlNode(id as String) as Object
+    return m.nodes[id]
+end function
+sub ShowOSD()
+    m.osd.visible = true
+    m.shows++
+end sub
+function OpenPlayerMenu(mode as String) as Boolean
+    m.menus++
+    return true
+end function
+function TimerEventNode() as Object
+    return m.node
+end function
+function TimerSame(node as Object) as Boolean
+    return m.id = node.id
+end function
+sub RetireTestObserver(field as String)
+    m.unobserved = field
+end sub
+sub Main()
+    m.failures = 0
+    m.shows = 0
+    m.menus = 0
+    m.top = {displayMode:"fullscreen", transport:"", FindNode:FindControlNode, nodes:{}}
+    m.top.nodes = {vodControlHighlight:{visible:false}, vodSeekBackHint:{translation:[440,875],width:400,height:36},vodPlayPauseHint:{translation:[948,875],width:216,height:36},vodSeekForwardHint:{translation:[1180,875],width:400,height:36},vodOptionsHint:{translation:[220,936],width:1480,height:40}}
+    m.video = {state:"playing",content:{}}
+    m.osd = {visible:false}
+    m.liveOsd = {visible:false}
+    m.osdMode = "vod"
+    m.vodSourceInstalled = true
+    m.menuOpen = false
+    check_value("Ordinary left before focus preserves existing physical route", false, HandleVodControlKey("left"))
+    check_value("Up reveals and focuses pause control", true, HandleVodControlKey("up") and m.top.nodes.vodControlHighlight.visible = true and m.top.nodes.vodControlHighlight.translation[0] = 948)
+    check_value("OK publishes existing pause transport", true, HandleVodControlKey("OK") and m.top.transport = "playpause")
+    check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1180)
+    check_value("OK publishes existing forward transport", true, HandleVodControlKey("OK") and m.top.transport = "seekfwd")
+    check_value("Left twice selects back", true, HandleVodControlKey("left") and HandleVodControlKey("left") and HandleVodControlKey("OK") and m.top.transport = "seekback")
+    check_value("Physical play key is not consumed by focus", false, HandleVodControlKey("play"))
+    check_value("Back releases rail and hides OSD before leaving video", true, HandleVodControlKey("back") and m.top.nodes.vodControlHighlight.visible = false and not m.osd.visible and not HandleVodControlKey("back"))
+    m.osd.visible = true
+    m.top.transport = "seekfwd"
+    timer = {id:2, UnobserveField:RetireTestObserver, control:"start"}
+    m.osdTimer = timer
+    check_value("Unfocused visible OSD consumes Back without playback mutation", true, HandleVodControlKey("back") and not m.osd.visible and m.video.state = "playing" and m.top.transport = "seekfwd")
+    check_value("Back retires only the OSD timer", true, m.osdTimer = invalid and timer.control = "stop" and timer.unobserved = "fire")
+    check_value("After OSD dismissal the next Back remains available to owner", false, HandleVodControlKey("back"))
+    m.menuOpen = true
+    m.osd.visible = true
+    check_value("An open menu retains Back ownership", true, not HandleVodControlKey("back") and m.osd.visible)
+    m.menuOpen = false
+    m.video.state = "paused"
+    check_value("Paused OSD consumes Back without resuming", true, HandleVodControlKey("back") and not m.osd.visible and m.video.state = "paused")
+    m.video.state = "playing"
+    HandleVodControlKey("down")
+    HandleVodControlKey("right")
+    HandleVodControlKey("right")
+    check_value("Options selection opens current playback menu", true, HandleVodControlKey("OK") and m.menus = 1 and not m.top.nodes.vodControlHighlight.visible)
+    HandleVodControlKey("up")
+    timer = {id:1,IsSameNode:TimerSame}
+    m.osdTimer = timer
+    HideOSD({node:timer,GetRoSGNode:TimerEventNode})
+    check_value("Inactivity retires rail focus", true, not m.top.nodes.vodControlHighlight.visible and not HandleVodControlKey("OK"))
+    m.video.state = "finished"
+    check_value("Finished title cannot expose active rail", false, HandleVodControlKey("up"))
+    print "FAILURES=";m.failures
+end sub

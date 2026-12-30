@@ -35,6 +35,7 @@
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />
+    <function name="HandleVodControlKey" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ClockDisplay.brs" />
@@ -64,6 +65,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoViewportLayout.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackStatusProjection.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackTransportControls.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VodControlFocus.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackMenuRows.brs" />
@@ -182,7 +184,8 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
       </Label>
 
-      <!-- Atajos del control físico; no se representan como botones enfocables. -->
+      <!-- Los atajos físicos se conservan; la selección usa el indicador propio. -->
+      <Rectangle id="vodControlHighlight" translation="[948,875]" width="216" height="36" color="0x174D76FF" visible="false" />
       <Label id="vodSeekBackHint" text="Retroceder -15 s" translation="[440,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
@@ -196,8 +199,8 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
 
-      <!-- Ayuda de control físico debajo de las opciones. -->
-      <Label id="backHint" text="Atrás: salir"
+      <!-- Ayuda de navegación debajo de las opciones. -->
+      <Label id="backHint" text="↑/↓ Controles · Atrás: volver/salir"
         color="0xCBD5E1FF" translation="[1280,990]" width="420" height="32" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="20" />
       </Label>

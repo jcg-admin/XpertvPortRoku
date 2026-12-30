@@ -245,6 +245,8 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     retry = m.top.vodRetryRequest
     m.top.vodRetryRequest = {}
     retryPosition = 0
@@ -1642,6 +1644,9 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
+    m.vodWatchPriorDuration = m.video.duration
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressConfirmed = invalid
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
@@ -1790,6 +1795,8 @@ sub HideOSD(event as Object)
     timer = event.GetRoSGNode()
     if timer = invalid or m.osdTimer = invalid then return
     if not timer.IsSameNode(m.osdTimer) then return
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     m.osd.visible = false
     m.liveOsd.visible = false
 end sub
@@ -2010,6 +2017,9 @@ sub OnVideoState(event as Object)
             return
         end if
     end if
+    if m.vodWatchProgressConfirmed <> invalid and (state = "paused" or state = "finished")
+        FinalizeVodWatchProgress(state, CreateObject("roDateTime").AsSeconds())
+    end if
     if state = "playing" or state = "error" or state = "closed" then m.playingVod = false
     if m.osdMode = "vod"
         if state = "error" or state = "finished" or state = "stopped" or state = "closed" then m.vodRetrySeek = invalid
@@ -2166,7 +2176,16 @@ sub OnPosition(event as Object)
                 sample = { contentId:title, seriesId:series,
                     generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
                 m.vodRetryProgress = sample
-                if m.video.state = "playing" then ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
+                if m.video.state = "playing"
+                    if m.rendererVodTitle = title and m.rendererVodSeries = series
+                        duration = m.video.duration
+                        if duration = invalid or duration <> m.vodWatchPriorDuration
+                            m.vodWatchPriorDuration = invalid
+                            sample.duration = duration
+                        end if
+                    end if
+                    ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
+                end if
             end if
         end if
     end if
@@ -2182,9 +2201,12 @@ function FmtTime(s as Integer) as String
     h = s \ 3600
     mn = (s mod 3600) \ 60
     sec = s mod 60
-    ss = Right("0" + sec.ToStr(), 2)
+    ss = sec.ToStr()
+    if sec < 10 then ss = "0" + ss
     if h > 0
-        return h.ToStr() + ":" + Right("0" + mn.ToStr(), 2) + ":" + ss
+        mm = mn.ToStr()
+        if mn < 10 then mm = "0" + mm
+        return h.ToStr() + ":" + mm + ":" + ss
     end if
     return mn.ToStr() + ":" + ss
 end function
@@ -2198,6 +2220,11 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())
+        m.vodWatchProgressConfirmed = invalid
+        m.vodWatchProgressSample = invalid
+        m.vodControlIndex = invalid
+        if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
         m.vodObservedRouteFormat = invalid
         retiringProbe = m.probeTask
         m.probeTask = invalid
@@ -2310,6 +2337,8 @@ end sub
 
 function OpenPlayerMenu(mode = "" as String) as Boolean
     if SafeStr(m.top.displayMode) = "embedded" then return false
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     if mode <> ""
         m.menuMode = mode
     else

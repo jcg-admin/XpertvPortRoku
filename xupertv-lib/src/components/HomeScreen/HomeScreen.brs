@@ -783,13 +783,14 @@ sub SavePendingLive()
     m.savedLiveCatIdx = m.catIdx
     if sig = m.lastSavedSignature then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return
     existing = ""
     if reg.Exists("lastLive") then existing = reg.Read("lastLive")
     encoded = FormatJson(data)
     if existing <> encoded
-        reg.Write("lastLive", encoded)
-        reg.Flush()
+        if not reg.Write("lastLive", encoded) then return
     end if
+    if not reg.Flush() then return
     m.lastSavedSignature = sig
     m.startupRecord = data
 end sub
@@ -2391,6 +2392,8 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    m.vodSynopsisExpanded = false
+    m.vodSynopsisText = ""
     m.vodErrorActive = false
     RetireVodDetailTask()
     m.vodSeasonRequest = invalid
@@ -2522,6 +2525,8 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail()
+    m.vodSynopsisExpanded = false
+    m.vodSynopsisText = ""
     RetireVodDetailPoster()
     RetireVodDetailWarning()
     RetireVodDetailTask()
@@ -2549,6 +2554,23 @@ sub RenderVodDetail()
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
+    if m.vodSynopsisExpanded = true and not m.vodErrorActive and not m.vodDetailLoading and m.vodSeasonRequest = invalid
+        bg = g.CreateChild("Rectangle")
+        bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
+        heading = g.CreateChild("Label")
+        heading.translation = [150, 100] : heading.width = 1620 : heading.height = 80
+        heading.text = "Sinopsis" : heading.font = ThemeFont(38, true) : heading.color = THEME_TEXT()
+        reader = g.CreateChild("ScrollableText")
+        reader.translation = [150, 200] : reader.width = 1620 : reader.height = 690
+        reader.text = m.vodSynopsisText : reader.font = ThemeFont(24, false) : reader.color = THEME_TEXT()
+        reader.SetFocus(true)
+        footer = g.CreateChild("Label")
+        footer.translation = [150, 920] : footer.width = 1620 : footer.height = 54
+        footer.text = "↑ ↓ Desplazar  ·  Atrás Cerrar" : footer.font = ThemeFont(20, false) : footer.color = THEME_MUTED()
+        return
+    end if
+    m.vodSynopsisExpanded = false
+    m.vodSynopsisText = ""
     bg = g.CreateChild("Rectangle")
     bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
     cardBorder = g.CreateChild("Poster")
@@ -2610,11 +2632,17 @@ sub RenderVodPlayableDetail(g as Object)
     synopsis = g.CreateChild("Label")
     synopsis.translation = [560, 238] : synopsis.width = 1190 : synopsis.height = 300
     synText = VodSynopsis(item, data)
+    m.vodSynopsisText = synText
     if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
     if synText = "" then synText = "Sin sinopsis disponible."
     synopsis.text = synText
     synopsis.font = ThemeFont(20, false) : synopsis.color = "0xE2E8F0FF"
     synopsis.wrap = true : synopsis.maxLines = 10
+    if m.vodSynopsisText <> "" and not m.vodDetailLoading
+        readHint = g.CreateChild("Label")
+        readHint.translation = [560, 538] : readHint.width = 1190 : readHint.height = 28
+        readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
+    end if
     AddVodTechnicalTags(g, item, data, 560, 570)
     if m.vodDetailMode = "episode"
         ep = VodVisibleNumber(EpisodeNumberText(item), item.contentId) : season = VodVisibleNumber(EpisodeSeasonKey(item))
@@ -2670,11 +2698,18 @@ sub RenderVodSeriesDetail(g as Object)
     synopsis = g.CreateChild("Label")
     synopsis.translation = [410, 212] : synopsis.width = 1340 : synopsis.height = 190
     synText = VodSynopsis(item, data)
+    m.vodSynopsisText = synText
     if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
     if synText = "" then synText = "Sin sinopsis disponible."
     synopsis.text = synText
     synopsis.font = ThemeFont(19, false) : synopsis.color = "0xE2E8F0FF"
     synopsis.wrap = true : synopsis.maxLines = 6
+    if m.vodSynopsisText <> "" and not m.vodDetailLoading and m.vodSeasonRequest = invalid
+        synopsis.height = 176
+        readHint = g.CreateChild("Label")
+        readHint.translation = [410, 389] : readHint.width = 1340 : readHint.height = 28
+        readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
+    end if
     AddVodTechnicalTags(g, item, data, 410, 420)
     seasonsTitle = g.CreateChild("Label")
     seasonsTitle.translation = [104, 520] : seasonsTitle.width = 330 : seasonsTitle.height = 40
@@ -2791,6 +2826,8 @@ sub RenderVodSeriesDetail(g as Object)
     end for
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
+    m.vodSynopsisExpanded = false
+    m.vodSynopsisText = ""
     m.vodDetailSeriesData = m.vodDetailData
     m.vodDetailItem = ep
     m.vodDetailData = ep
@@ -2805,6 +2842,8 @@ sub OpenVodEpisodeDetail(ep as Object)
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
+    m.vodSynopsisExpanded = false
+    m.vodSynopsisText = ""
     RetireVodDetailProbe()
     m.vodDetailMode = "series"
     m.vodDetailItem = m.vodDetailSeries
@@ -3023,6 +3062,24 @@ end sub
 
 function HandleVodDetailKey(key as String) as Boolean
     if m.vodErrorActive then return HandleVodErrorKey(key)
+    if m.vodSynopsisExpanded = true
+        if key = "back" or key = "options"
+            m.vodSynopsisExpanded = false
+            RenderVodDetail()
+            m.top.SetFocus(true)
+            return true
+        end if
+        ' ScrollableText es el dueño nativo del desplazamiento.
+        if key = "up" or key = "down" then return false
+        return true
+    end if
+    if key = "options"
+        if m.vodSynopsisText <> invalid and m.vodSynopsisText <> "" and not m.vodDetailLoading and m.vodSeasonRequest = invalid
+            m.vodSynopsisExpanded = true
+            RenderVodDetail()
+        end if
+        return true
+    end if
     if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
         if key = "OK" or key = "play"
             PlayVodDetail()
@@ -3407,8 +3464,10 @@ sub OnPlayerState(event as Object)
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
-    liveFull = (IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen and m.player.visible)
-    if liveFull and m.player.stateGeneration <> m.recoveryGeneration then return
+    liveActive = IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible
+    liveFull = liveActive and m.liveFullscreen
+    ' La vista previa también pertenece a una solicitud Live concreta.
+    if (liveActive or m.pendingLiveSave <> invalid) and m.player.stateGeneration <> m.recoveryGeneration then return
     if state = "playing"
         if m.watchTimer <> invalid then m.watchTimer.control = "stop"
         m.watchTimer = invalid
@@ -4130,6 +4189,7 @@ function HandleRemoteKey(key as String) as Boolean
         if IsLiveSection(navId) and m.liveFullscreen
             return HandleFullLiveKey(key)
         end if
+        if isVod and m.player.CallFunc("HandleVodControlKey", key) = true then return true
         embeddedLive = (IsLiveSection(navId) and not m.liveFullscreen)
         if embeddedLive
             keepNavigating = true
