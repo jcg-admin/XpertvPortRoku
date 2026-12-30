@@ -115,6 +115,7 @@ sub Main()
     if m.checkHttpRearm = true then CheckHttpRenewalRearm()
     if m.checkBlankUser = true then CheckBlankUserRenewal()
     if m.checkTerminalDenial = true then CheckTerminalDenial()
+    if m.checkBackoffCycle = true then CheckBackoffCycle()
     print "FAILURES=";m.failures
 end sub
 
@@ -157,4 +158,38 @@ sub CheckTerminalDenial()
     check_value("Further stale signals cannot bypass terminal refusal", true, m.started = started and not m.renewing and m.retryTimer = invalid)
     OnSessionStale({payload:true, GetData:FixtureEventData})
     check_value("Denial remains terminal when another catalog operation reports stale", true, m.started = started)
+end sub
+
+sub CheckBackoffCycle()
+    ' Otra pérdida de sesión tras activar exitosamente parte de un plazo nuevo.
+    m.retryDelay = 0
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    for each delay in [5,10,20,40,60,60]
+        m.regTask = FixtureNewTimer()
+        failed = {owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData}
+        OnRenewError(failed)
+        check_value("Owned transient failure delay " + delay.ToStr(), delay, m.retryTimer.duration)
+        timer = m.retryTimer
+        OnRetryTick({owner:timer, GetRoSGNode:FixtureEventNode})
+    end for
+    current = FixtureNewTimer()
+    m.actTask = current
+    stale = FixtureNewTimer()
+    OnRenewActive({owner:stale, GetRoSGNode:FixtureEventNode, payload:{userId:"ignored",portalCode:"test"}, GetData:FixtureEventData})
+    check_value("Retired activation cannot reset a capped active renewal", true, m.retryDelay = 60 and m.actTask.IsSameNode(current) and m.renewing)
+    OnRenewActive({owner:current, GetRoSGNode:FixtureEventNode, payload:{userId:"local-user",portalCode:"test"}, GetData:FixtureEventData})
+    check_value("Owned successful activation clears renewal and timer", true, not m.renewing and m.retryTimer = invalid and not m.portalRenewalRequired)
+    check_value("Successful renewal clears previous outage delay", 0, m.retryDelay)
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    m.regTask = FixtureNewTimer()
+    OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+    check_value("Independent outage restarts at five seconds", 5, m.retryTimer.duration)
+    timer = m.retryTimer
+    OnRetryTick({owner:timer, GetRoSGNode:FixtureEventNode})
+    m.actTask = FixtureNewTimer()
+    OnRenewError({owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:"http_403", GetData:FixtureEventData})
+    check_value("Access denial stops current retry without replacing user", true, m.retryTimer = invalid and not m.renewing and m.savedUser = "local-user")
+    started = m.started
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    check_value("Repeated stale signal remains blocked after denial", started, m.started)
 end sub
