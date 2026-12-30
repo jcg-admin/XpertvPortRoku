@@ -54,5 +54,44 @@ sub Main()
     check_value("Invalid identity cannot retrieve progress", invalid, ReadVodWatchPosition("https://fixture.invalid", ""))
     m.registry.raw = "[{""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
     check_value("Out-of-horizon record is not offered", invalid, ReadVodWatchPosition("chapter-one", "series-one"))
+    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressConfirmed = invalid
+    m.vodWatchProgressLastWrite = invalid
+    p = {contentId:"chapter-two",seriesId:"series-one",generation:2,attempt:3,position:94,duration:100}
+    ObserveVodWatchProgress(p,200)
+    p.position = 95
+    ObserveVodWatchProgress(p,201)
+    record = ParseJson(m.registry.raw)[0]
+    check_value("Consecutive observations preserve exact known duration", true, record.duration = 100 and record.position = 95 and record.completed <> true)
+    check_value("Legacy record remains readable", 12, ReadVodWatchPosition("legacy",""))
+    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true}]"
+    check_value("Explicit completion is not offered for resume", invalid, ReadVodWatchPosition("finished",""))
+    m.registry.raw = "[{""contentId"":""invalid"",""seriesId"":"""",""position"":99,""duration"":40,""completed"":true}]"
+    check_value("Contradictory duration is not offered", invalid, ReadVodWatchPosition("invalid",""))
+    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    p.position = 98
+    ObserveVodWatchProgress(p,220)
+    p.position = 99
+    ObserveVodWatchProgress(p,221)
+    m.video = {state:"finished",duration:100,content:{}}
+    m.top = {vodContentId:"chapter-two",vodSeriesContentId:"series-one"}
+    m.rendererVodTitle = "chapter-two"
+    m.rendererVodSeries = "series-one"
+    m.osdMode = "vod"
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodGen = 2
+    m.audioMenuPlaybackSerial = 3
+    m.videoStateHasNoticeEpoch = true
+    ' El fixture original no incluye este contrato; el runner prepara RED.
+    if HasWatchTerminal() then
+        CompleteFixtureTerminal("finished",222)
+    end if
+    record = ParseJson(m.registry.raw)[0]
+    check_value("Confirmed current finish saves completion", true, record.completed = true and record.duration = 100 and ReadVodWatchPosition("chapter-two","series-one") = invalid)
+    before = m.registry.writes
+    if HasWatchTerminal() then CompleteFixtureTerminal("finished",223)
+    check_value("Duplicate finish cannot write twice", before, m.registry.writes)
     print "FAILURES=";m.failures
 end sub
