@@ -14,3 +14,5 @@ Dirección informó que ejecutó la configuración de ruleset, pin y ambiente wo
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
 
 POST: condición de revisión de carrera satisfecha mediante pruebas locales independientes y relectura remota; Dirección puede configurar/aprobar PAT por interfaz protegida con ancla y controlador congelados. Stage continúa pendiente de credencial/aprobación, sin publicación comprobada. La adjudicación no confiere aceptación general.
+
+POST 30 de diciembre: Dirección libera la reserva operativa de PR #25 y #28 a Coordinación, después de aprobar y recuperar el workflow e integrar PR #41. Conciliar #25 primero preservando ambas líneas de media.rst, validar los OID, controles y CI, luego resolver #28 conforme a la dependencia real. Retiro de referencias sólo con ascendencia comprobada. No hay autorización general de publicación ni aceptación de producto; se mantienen el controlador protegido y las promociones reservadas.
