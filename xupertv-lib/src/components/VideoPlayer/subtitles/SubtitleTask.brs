@@ -16,7 +16,35 @@ sub RunSrt()
     xfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     xfer.InitClientCertificates()
     xfer.SetUrl(url)
-    ok = xfer.GetToFile(tmp)
+    port = CreateObject("roMessagePort")
+    if port = invalid
+        CompleteSubtitleTask("transport_error", [])
+        return
+    end if
+    xfer.SetMessagePort(port)
+    if not xfer.AsyncGetToFile(tmp)
+        DeleteFile(tmp)
+        CompleteSubtitleTask("transport_error", [])
+        return
+    end if
+    ' Un límite total de espera sustituye la descarga síncrona indefinida.
+    msg = wait(15000, port)
+    transferError = ""
+    if msg = invalid
+        transferError = "transport_timeout"
+    else if Type(msg) <> "roUrlEvent"
+        transferError = "transport_error"
+    else if msg.GetSourceIdentity() <> xfer.GetIdentity() or msg.GetInt() <> 1
+        transferError = "transport_error"
+    end if
+    if transferError <> ""
+        xfer.AsyncCancel()
+        xfer = invalid
+        DeleteFile(tmp)
+        CompleteSubtitleTask(transferError, [])
+        return
+    end if
+    ok = msg.GetResponseCode()
     if ok <> 200
         DeleteFile(tmp)
         ' Sin una primera descarga válida no reinterpretar otra respuesta.
