@@ -2749,6 +2749,12 @@ sub RenderVodSeriesDetail(g as Object)
     if firstEp < 0 then firstEp = 0
     lastEp = firstEp + 5
     if lastEp >= eps.Count() then lastEp = eps.Count() - 1
+    watchRecords = []
+    watchSeasonId = ""
+    if HasPlayableEpisodeId(season.seasonId)
+        watchSeasonId = SafeStr(season.seasonId)
+        watchRecords = ReadVodWatchSnapshot()
+    end if
     for i = firstEp to lastEp
         ep = eps[i]
         y = 570 + (i - firstEp) * 70
@@ -2778,6 +2784,15 @@ sub RenderVodSeriesDetail(g as Object)
         label.translation = [586, y] : label.width = 820 : label.height = 62
         label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
+        if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
+            watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
+            if watchPosition <> invalid
+                label.height = 32
+                marker = g.CreateChild("Label")
+                marker.translation = [586, y + 32] : marker.width = 820 : marker.height = 26
+                marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
+            end if
+        end if
         codec = VodCodecForItem(ep)
         if codec <> ""
             tag = g.CreateChild("Label")

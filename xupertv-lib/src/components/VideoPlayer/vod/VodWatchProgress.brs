@@ -62,13 +62,16 @@ function ReadVodWatchRecords(reg as Object) as Object
     return decoded
 end function
 
-function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic
-    ' Consulta local sin activar un salto ni inferir duración o caducidad.
-    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+function ReadVodWatchSnapshot() as Object
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if reg = invalid then return invalid
+    if reg = invalid then return []
+    return ReadVodWatchRecords(reg)
+end function
+
+function FindVodWatchPosition(records as Object, contentId as Dynamic, seriesId as Dynamic) as Dynamic
+    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
     position = invalid
-    for each record in ReadVodWatchRecords(reg)
+    for each record in records
         if IsWatchProgressRecord(record)
             if record.contentId = contentId and record.seriesId = seriesId
                 if position <> invalid then return invalid
@@ -77,6 +80,12 @@ function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dyna
         end if
     end for
     return position
+end function
+
+function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic
+    ' Consulta local sin activar un salto ni inferir duración o caducidad.
+    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+    return FindVodWatchPosition(ReadVodWatchSnapshot(), contentId, seriesId)
 end function
 
 function ResolveExplicitVodResume(request as Dynamic, contentId as String, seriesId as String) as Integer
