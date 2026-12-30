@@ -138,6 +138,7 @@ sub Init()
     if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
     if CheckEstablishedResume() then CheckMissingPositionAfterPause()
     if CheckMatureRecovery() then CheckMatureBufferingRecovery()
+    if CheckBufferedPosition() then CheckBufferedRecoveryPosition()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
@@ -565,4 +566,47 @@ sub CheckMatureBufferingRecovery()
     m.vodMatureRecoveryGeneration = m.vodGen
     Fire(timer)
     check_value("Mature retry remains bounded to one per selection", true, m.routeOrders.Count() = 0 and m.vodPlaybackState = "PLAYBACK_FAILED")
+end sub
+
+function BeginBufferedRecoveryPosition() as Dynamic
+    m.vodGen++
+    m.top.vodContentId="movie"
+    m.top.vodSeriesContentId=""
+    m.vodUrls=["https://synthetic.invalid/current.mp4","https://synthetic.invalid/next.mp4"]
+    m.vodUrlIdx=0
+    m.routeOrders=[]
+    m.vodRetrySeek=invalid
+    original=BeginSyntheticRebuffer()
+    m.rendererVodTitle="movie"
+    m.rendererVodSeries=""
+    m.vodRetryProgress={contentId:"movie",seriesId:"",generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,position:29}
+    return original
+end function
+
+sub CheckBufferedRecoveryPosition()
+    timer=BeginBufferedRecoveryPosition()
+    SendCurrentVodPosition(90)
+    check_value("Buffered position does not overwrite confirmed retry snapshot",29,m.vodRetryProgress.position)
+    PublishState("playing")
+    SendCurrentVodPosition(90)
+    check_value("Same buffered position after playing does not retire original deadline",true,m.vodWatchTimer<>invalid and m.vodWatchTimer.IsSameNode(timer))
+    check_value("Playing replay of buffered position cannot seed recovery",29,m.vodRetryProgress.position)
+    Fire(timer)
+    check_value("Mature timeout retries only the last confirmed position",true,m.routeOrders.Count()=1 and m.vodRetrySeek<>invalid and m.vodRetrySeek.position=29)
+    Fire(timer)
+    check_value("Retired deadline cannot spend a second route",true,m.routeOrders.Count()<=1)
+    timer=BeginBufferedRecoveryPosition()
+    SendCurrentVodPosition(90)
+    PublishState("playing")
+    SendCurrentVodPosition(90)
+    SendCurrentVodPosition(91)
+    check_value("Only new playing advancement retires deadline and confirms retry position",true,m.vodWatchTimer=invalid and m.vodRetryProgress.position=91)
+    Fire(timer)
+    check_value("Recovered playing does not dispatch a replacement",0,m.routeOrders.Count())
+    timer=BeginBufferedRecoveryPosition()
+    PublishState("paused")
+    SendCurrentVodPosition(99)
+    check_value("Paused position does not replace confirmed recovery point",29,m.vodRetryProgress.position)
+    Fire(timer)
+    check_value("Intentional pause retires the old watchdog",true,m.vodWatchTimer=invalid and m.routeOrders.Count()=0)
 end sub
