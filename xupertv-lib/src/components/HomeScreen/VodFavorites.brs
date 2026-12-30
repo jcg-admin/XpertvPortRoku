@@ -71,6 +71,7 @@ function ToggleVodFavorite(item as Object) as String
     key = VodFavoriteKey(item)
     if key = "" then return "error"
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if not RecoverFavoriteStorage(reg,scope) then return "error"
     groups = ReadFavoriteGroups(reg)
     if groups = invalid then return "error"
     rows = []
@@ -109,19 +110,7 @@ function ToggleVodFavorite(item as Object) as String
     end for
     encoded = FormatJson(out)
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return "error"
-    existed = reg.Exists("favoritesScopedV1")
-    original = ""
-    if existed then original = reg.Read("favoritesScopedV1")
-    if not reg.Write("favoritesScopedV1", encoded) then return "error"
-    if not reg.Flush()
-        if existed
-            reg.Write("favoritesScopedV1", original)
-        else
-            reg.Delete("favoritesScopedV1")
-        end if
-        reg.Flush()
-        return "error"
-    end if
+    if not PersistFavoriteStorage(reg,scope,encoded) then return "error"
     m.vodFavList = []
     m.vodFavs = {}
     m.vodFavs.SetModeCaseSensitive()

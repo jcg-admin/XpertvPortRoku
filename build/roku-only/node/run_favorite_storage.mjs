@@ -21,6 +21,7 @@ const names = ["FavLoad", "ReadFavoriteGroups", "ItemCode", "IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source, home), "utf8"))) {
   names.push("HasValidCatalogIdentity");
 }
+if (/^function RecoverFavoriteStorage\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage");
 const code = [
   ...read(home, names),
   ...read("source/ChannelUtilities.brs", ["SafeStr"]),

@@ -1534,6 +1534,7 @@ sub FavLoad(reload = false as Boolean)
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if not RecoverFavoriteStorage(reg,scope) then return
     groups = ReadFavoriteGroups(reg)
     if groups = invalid then return
     arr = []
@@ -1570,6 +1571,7 @@ function FavSave(candidate = invalid as Dynamic, removedCode = invalid as Dynami
     if candidate = invalid then candidate = m.favList
     if Type(candidate) <> "roArray" then return false
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if not RecoverFavoriteStorage(reg,scope) then return false
     groups = ReadFavoriteGroups(reg)
     if groups = invalid then return false
     previous = []
@@ -1589,20 +1591,56 @@ function FavSave(candidate = invalid as Dynamic, removedCode = invalid as Dynami
     encoded = FormatJson(out)
     ' No desplazar otra cuenta ni confirmar el cambio antes del guardado.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return false
+    return PersistFavoriteStorage(reg,scope,encoded)
+end function
+
+function FavoriteStorageMatches(reg as Object, existed as Boolean, raw as String) as Boolean
+    if reg.Exists("favoritesScopedV1") <> existed then return false
+    if not existed then return true
+    return reg.Read("favoritesScopedV1") = raw
+end function
+
+function RecoverFavoriteStorage(reg as Dynamic, scope as Dynamic) as Boolean
+    if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
+    pending = m.favoriteStorageRecovery
+    if pending = invalid then return true
+    ' Un propietario distinto no debe consumir o consolidar una colección provisional.
+    if pending.scope <> scope then return false
+    if not FavoriteStorageMatches(reg,pending.existed,pending.raw)
+        restored = false
+        if pending.existed
+            restored = reg.Write("favoritesScopedV1",pending.raw)
+        else
+            restored = reg.Delete("favoritesScopedV1")
+        end if
+        if not restored then return false
+    end if
+    if not FavoriteStorageMatches(reg,pending.existed,pending.raw) or CurrentWatchScope() <> scope then return false
+    if not reg.Flush() then return false
+    if not FavoriteStorageMatches(reg,pending.existed,pending.raw) or CurrentWatchScope() <> scope then return false
+    m.favoriteStorageRecovery = invalid
+    return true
+end function
+
+function PersistFavoriteStorage(reg as Object, scope as String, encoded as String) as Boolean
+    if m.favoriteStorageRecovery <> invalid or CurrentWatchScope() <> scope then return false
     existed = reg.Exists("favoritesScopedV1")
     original = ""
     if existed then original = reg.Read("favoritesScopedV1")
-    if not reg.Write("favoritesScopedV1", encoded) then return false
-    if not reg.Flush()
-        if existed
-            reg.Write("favoritesScopedV1", original)
-        else
-            reg.Delete("favoritesScopedV1")
-        end if
-        reg.Flush()
-        return false
+    if CurrentWatchScope() <> scope then return false
+    m.favoriteStorageRecovery = {scope:scope,existed:existed,raw:original}
+    accepted = reg.Write("favoritesScopedV1",encoded)
+    if accepted then accepted = FavoriteStorageMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = scope
+    if accepted then accepted = reg.Flush()
+    if accepted then accepted = FavoriteStorageMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = scope
+    if accepted
+        m.favoriteStorageRecovery = invalid
+    else
+        RecoverFavoriteStorage(reg,scope)
     end if
-    return CurrentWatchScope() = scope
+    return accepted
 end function
 
 function FavItems() as Object
