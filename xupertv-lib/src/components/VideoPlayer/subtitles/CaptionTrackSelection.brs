@@ -151,3 +151,32 @@ sub ApplySubChoice(it as Object)
         FlashAV(prefix + SafeStr(it.label))
     end if
 end sub
+
+
+sub OnCaptionProjectionChanged(event as Object)
+    if m.osdMode <> "vod" or m.menuOpen <> true then return
+    state = m.vodPlaybackState
+    if state = "PLAYBACK_FAILED" or state = "PLAYBACK_CANCELLED" or state = "PLAYBACK_FINISHED" then return
+    if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
+    if m.video = invalid or m.video.content = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.IsSameNode(m.video) then return
+    field = LCase(event.GetField())
+    hasEpoch = false
+    if field = "currentsubtitletrack"
+        hasEpoch = m.currentSubtitleTrackHasNoticeEpoch = true
+    else if field = "globalcaptionmode"
+        hasEpoch = m.globalCaptionModeHasNoticeEpoch = true
+    else
+        return
+    end if
+    if hasEpoch
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
+    end if
+    ' Se actualiza la selección informada, no la visibilidad de un cuadro.
+    if CaptionFieldText(event.GetData()) <> CaptionFieldText(m.video[field]) then return
+    RenderPlayerMenu()
+end sub
