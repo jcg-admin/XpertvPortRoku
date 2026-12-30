@@ -708,3 +708,15 @@ despachos a Workers. La instantánea integrada XPR-COORD-SNAPSHOT-0001
 preserva el árbol local coord-0036, su historia, sus evidencias y las
 obligaciones pendientes para ejecución directa por XPR-COORD-01. No
 constituye promoción institucional ni cierre funcional.
+
+Seguimiento operativo del 29 de diciembre de 2026
+------------------------------------------------
+
+La integración de PR29 queda fijada en ``bb6163d``; los resultados de
+CI y del publicador se consultan en :doc:`/engineering/ci-cd`. El estado
+de la condición de activación y los riesgos residuales están en
+:ref:`xpr-dec-0002` y :ref:`xpr-rsk-0002`. No equiparar verify PASS
+con publicación, calificación física ni aceptación. Prioridad P0:
+video/audio nativo y las revisiones documentales reservadas en
+:doc:`registers/actions/index`. Las cifras y cohortes anteriores
+se conservan como antecedentes.
