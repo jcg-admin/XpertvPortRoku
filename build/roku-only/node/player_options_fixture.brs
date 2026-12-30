@@ -144,12 +144,13 @@ sub CheckTrackPanelRender()
     RenderTrackPanel()
     audioTitle = false : subsTitle = false : confirmed = false : falseConfirmation = false
     inside = true
+    confirmedRowY = PanelLabelY(m.playerMenu.children,"Español",false)
     for each child in m.playerMenu.children
         if child.text = "AUDIO" then audioTitle = true
         if child.text = "SUBTÍTULOS" then subsTitle = true
-        if child.text = "Activa: Español" or (child.text = "ACTIVA" and child.translation[1] = 240 and child.translation[0] < 900) then confirmed = true
+        if child.text = "Activa: Español" or (child.text = "ACTIVA" and child.translation[1] = confirmedRowY and child.translation[0] < 900) then confirmed = true
         if child.text = "Activa: Inglés" or child.text = "Activa: Actualizando" or child.text = "Activa: Por defecto" then falseConfirmation = true
-        if child.text = "ACTIVA" and child.translation[0] < 900 and child.translation[1] <> 240 then falseConfirmation = true
+        if child.text = "ACTIVA" and child.translation[0] < 900 and child.translation[1] <> confirmedRowY then falseConfirmation = true
         if child.translation <> invalid
             width = child.width : height = child.height
             if child.kind = "FocusFrame"
@@ -187,6 +188,15 @@ sub CheckEpisodeActionEmission()
     check_value("Retired episode row cannot turn into an exit or another action", true, handled and m.top.menuOpen and m.top.episodeAction = invalid and m.top.menuAction = "")
 end sub
 
+function PanelLabelY(nodes as Object,text as String,rightColumn as Boolean) as Integer
+    for each child in nodes
+        if child.text = text and child.translation <> invalid
+            if rightColumn and child.translation[0] > 900 then return Int(child.translation[1])
+            if not rightColumn and child.translation[0] < 900 then return Int(child.translation[1])
+        end if
+    end for
+    return -1
+end function
 function BadgeAt(nodes as Object, text as String, xLimit as Integer, y as Integer, rightColumn as Boolean) as Boolean
     for each child in nodes
         if child.text = text and child.translation <> invalid
@@ -203,12 +213,16 @@ sub CheckSeparateTrackBadges()
     m.playerMenu.children = []
     RenderTrackPanel()
     nodes = m.playerMenu.children
-    check_value("Confirmed native language has separate right-side active badge", true, BadgeAt(nodes,"ACTIVA",900,240,false) and BadgeAt(nodes,"Español",900,240,false))
-    check_value("Pending and unavailable states receive distinct badges", true, BadgeAt(nodes,"CARGANDO",900,396,false) and BadgeAt(nodes,"NO DISP.",900,552,false) and not BadgeAt(nodes,"ACTIVA",900,396,false))
-    check_value("Off state has its own badge in the caption column", true, BadgeAt(nodes,"APAGADOS",900,240,true))
+    spanishY = PanelLabelY(nodes,"Español",false)
+    pendingY = PanelLabelY(nodes,"Actualizando",false)
+    unavailableY = PanelLabelY(nodes,"Sin audio",false)
+    offY = PanelLabelY(nodes,"Apagados",true)
+    check_value("Confirmed native language has separate right-side active badge", true, spanishY >= 0 and BadgeAt(nodes,"ACTIVA",900,spanishY,false) and BadgeAt(nodes,"Español",900,spanishY,false))
+    check_value("Pending and unavailable states receive distinct badges", true, pendingY >= 0 and unavailableY >= 0 and BadgeAt(nodes,"CARGANDO",900,pendingY,false) and BadgeAt(nodes,"NO DISP.",900,unavailableY,false) and not BadgeAt(nodes,"ACTIVA",900,pendingY,false))
+    check_value("Off state has its own badge in the caption column", true, offY >= 0 and BadgeAt(nodes,"APAGADOS",900,offY,true))
     languageLabel = invalid : activeBadge = invalid
     for each child in nodes
-        if child.text = "Español" then languageLabel = child
+        if child.text = "Español" and child.translation[0] < 900 then languageLabel = child
         if child.text = "ACTIVA" and child.translation[0] < 900 then activeBadge = child
     end for
     separated = false
@@ -220,9 +234,12 @@ sub CheckSeparateTrackBadges()
     m.captionChoices[1].active = true
     m.playerMenu.children = []
     RenderTrackPanel()
-    check_value("Selected external caption is not labeled as effective native rendering", true, BadgeAt(m.playerMenu.children,"ELEGIDA",900,318,true) and not BadgeAt(m.playerMenu.children,"ACTIVA",900,318,true))
+    externalY = PanelLabelY(m.playerMenu.children,"SRT",true)
+    check_value("Selected external caption is not labeled as effective native rendering", true, externalY >= 0 and BadgeAt(m.playerMenu.children,"ELEGIDA",900,externalY,true) and not BadgeAt(m.playerMenu.children,"ACTIVA",900,externalY,true))
     m.menuSubCursor = 1
     m.playerMenu.children = []
     RenderTrackPanel()
-    check_value("Moving focus to an unconfirmed language never moves the active badge", true, BadgeAt(m.playerMenu.children,"ACTIVA",900,240,false) and not BadgeAt(m.playerMenu.children,"ACTIVA",900,318,false))
+    spanishY = PanelLabelY(m.playerMenu.children,"Español",false)
+    englishY = PanelLabelY(m.playerMenu.children,"Inglés",false)
+    check_value("Moving focus to an unconfirmed language never moves the active badge", true, spanishY >= 0 and englishY >= 0 and BadgeAt(m.playerMenu.children,"ACTIVA",900,spanishY,false) and not BadgeAt(m.playerMenu.children,"ACTIVA",900,englishY,false))
 end sub

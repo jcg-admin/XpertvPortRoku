@@ -86,11 +86,11 @@ sub Main()
     check_value("No rounded outline survives submenu rebuild",false,OldPillFocusPresent())
     m.osdMode="vod" : m.menuSubMode="audio" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,314,720,76))
+    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,438,720,76))
     check_value("Audio active badge remains a separate confirmed label",true,HasMenuLabel("ACTIVA") and HasMenuLabel("Inglés"))
     m.menuSubMode="subs" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,314,720,76))
+    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,438,720,76))
     check_value("Subtitle active/off labels and roster ownership remain unchanged",true,HasMenuLabel("APAGADOS") and m.subtitleRosterReads=1 and m.menuSubCursor=1)
     if CheckMenuGeometry() then CheckMenuSafeArea()
     m.menuOpen=false
@@ -130,4 +130,9 @@ sub CheckMenuSafeArea()
     RenderPlayerMenu()
     check_value("Long track panel and scrim leave subtitle region unobstructed", true, MenuLeavesCaptionArea())
     check_value("Scrolling track panel retains focused last native language", true, HasMenuLabel("Pista 10") and not HasMenuLabel("Pista 1") and VisibleMenuFrames().Count()=1)
+    m.customMenuRows = [{id:"quality",label:"Calidad",val:"720p (Única disponible)",hasSub:false}]
+    m.menuCursor = 0
+    m.menuSubMode = "quality"
+    RenderPlayerMenu()
+    check_value("Quality submenu closes when alternatives disappear", true, m.menuSubMode="" and VisibleMenuFrames().Count()=1)
 end sub

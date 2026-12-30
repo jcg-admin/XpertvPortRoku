@@ -25,9 +25,9 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
-    const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(10).fill("PASS").concat(phase === "geometry-red" ? ["FAIL","FAIL","FAIL","PASS"] : Array(4).fill("PASS"), "PASS");
+    const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(10).fill("PASS").concat(phase === "geometry-red" ? ["FAIL","FAIL","FAIL","PASS","FAIL"] : Array(5).fill("PASS"), "PASS");
     assert.deepEqual(marks, expected);
-    assert.match(result.stdout, phase === "red" ? /FAILURES= 7\s*$/ : phase === "geometry-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
+    assert.match(result.stdout, phase === "red" ? /FAILURES= 7\s*$/ : phase === "geometry-red" ? /FAILURES= 4\s*$/ : /FAILURES= 0\s*$/);
 } finally {
     rmSync(dir, { recursive: true, force: true });
 }
