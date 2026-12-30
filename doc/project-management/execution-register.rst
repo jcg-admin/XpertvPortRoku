@@ -167,3 +167,30 @@ registran en :doc:`/requirements/traceability`; Quality
 verifica las poblaciones independientes. No se atribuye
 evidencia nueva al paquete admitido. Ningún nuevo laboratorio
 se genera por esta corrección ni se anticipa aceptación física.
+
+Comprobaciones de gobernanza y conciliación sucesora
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+DevOps verificó los seis merges previamente reconocidos y
+las protecciones observadas de las ramas permanentes. La
+configuración de auto-merge no acredita inscripción
+automática. Se incorpora pr-audit de solo lectura, con
+revisión exacta de head, base, alcance y política; la
+respuesta no autoriza ni efectúa el merge. La inscripción
+sigue bloqueada sin inmutabilidad verificada del head.
+La suite Git 62/62 incluye 20 controles del incremento
+630855d7/77bc2b1f; no se suman como poblaciones independientes.
+Véase :doc:`/engineering/ci-cd`.
+
+Para la conciliación documental, check-successor-candidates
+valida candidaturas sin trasladar autoridad (7fe0e3ef a
+b4991751, 13/13 controles independientes). Rechaza repositorio
+ajeno, índice o árbol sucio, referencias de reemplazo,
+grafts y marcas que ocultan contenido. Las unidades
+XPR-KU-00057 y XPR-KU-00291 sólo acreditan la identidad
+histórica/sucesora; ambas conservan conciliación pendiente.
+El inventario sigue en 493 unidades, cohorte original 436,
+233 pendientes (197 semánticas y 36 de revisión). El
+ancestro histórico ausente y la RTM VISTA PREVIA no se
+sustituyen. No se generan otras exportaciones por esta
+comprobación. Véase :doc:`/project-management/planning/requirements-reconciliation`.
