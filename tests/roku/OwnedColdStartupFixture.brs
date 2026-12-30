@@ -21,6 +21,10 @@ function v4a26() as Boolean
     m.allSignalsInstalled = GetGlobalAA().startupObservations.Count() = 4
     return m.cachedSession
 end function
+sub RetryCachedWatchMigration()
+    m.cachedMigrationAttempts += 1
+    m.cachedMigrationBeforeHome = m.homeScreen.visible <> true and m.enteredHome <> true
+end sub
 function CurrentWatchScope() as Dynamic
     return m.cachedWatchScope
 end function
@@ -45,6 +49,8 @@ sub ResetStartup(cached as Boolean)
     m.portalRenewalRequired = false
     m.retryTimer = invalid
     m.retryAllocations = 0
+    m.cachedMigrationAttempts = 0
+    m.cachedMigrationBeforeHome = false
     m.activationStartedAfterHome = false
     m.activationEntries = 0
     m.introStarts = 0
@@ -176,6 +182,7 @@ sub VerifyStartupScopeRecovery()
     m.cachedWatchScope = invalid
     InitScene()
     check_value("Cached technical activation is not delayed while intro starts", true, m.activationEntries = 0 and m.authReads = 1)
+    check_value("Cached migration retries locally before Home is visible", true, m.cachedMigrationAttempts = 1 and m.cachedMigrationBeforeHome)
     FinishIntro()
     check_value("Missing persistence scope starts one technical repair after visible Home", true, m.activationEntries = 1 and m.activationStartedAfterHome and m.homeScreen.visible)
     check_value("Scope repair is not forced session renewal", false, m.portalRenewalRequired)
@@ -184,10 +191,13 @@ sub VerifyStartupScopeRecovery()
     FinishIntro()
     TryEnterHome()
     check_value("Repeated intro and Home entry do not repeat scope repair", 1, m.activationEntries)
+    ActivateMainUi()
+    check_value("Duplicate startup cannot repeat the cached migration", 1, m.cachedMigrationAttempts)
     ResetStartup(false)
     m.cachedWatchScope = invalid
     InitScene()
     m.authDone = true
     FinishIntro()
     check_value("Fresh activated startup does not add a second repair for absent scope", true, m.activationEntries = 1 and m.homeScreen.visible)
+    check_value("Fresh technical activation does not retry an unrelated cached migration", 0, m.cachedMigrationAttempts)
 end sub
