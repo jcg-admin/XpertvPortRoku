@@ -158,7 +158,7 @@ sub StartVodSeekIntent(origin as Dynamic, target as Dynamic)
     bubbleX = centerX - 110
     if bubbleX < 428 then bubbleX = 428
     if bubbleX > 1320 then bubbleX = 1320
-    m.vodSeekBubble.translation = [bubbleX, 738]
+    m.vodSeekBubble.translation = [bubbleX, 778]
     m.vodSeekLbl.text = "Destino " + FmtTime(Int(target))
     m.vodSeekBubble.visible = true
     timer.control = "start"
