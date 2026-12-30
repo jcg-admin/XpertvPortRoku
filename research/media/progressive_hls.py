@@ -14,7 +14,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
-from aac_timeline import check_aac_timeline
+from aac_timeline import AAC_FRAME_TICKS, check_aac_timeline
 from run_synthetic_media_matrix import (
     check_display_aspect, check_observed_aac_segments, check_segments, check_timeline,
     check_video_shape, invoke, observe_segment_aac,
@@ -210,7 +210,17 @@ def verify_first_segment(ffprobe, path, advertised):
     if {language for _, language in audio} != {"eng", "spa"} or not all(audio.values()):
         raise ValueError("Expected two decoded AAC tracks in first segment")
     # Acreditar continuidad antes de publicar listo, incluso si se cancela.
-    return check_aac_timeline([audio], set(audio), clock_tolerance=90)
+    residual = check_aac_timeline([audio], set(audio), clock_tolerance=90)
+    # El fixture de 30 FPS y AAC a 48 kHz tiene límites compartidos.
+    # Una pista no vacía y continua puede terminar antes que el video.
+    video_start = Fraction(frames[0]) * 90_000
+    video_end = (Fraction(frames[-1]) + Fraction(1, 30)) * 90_000
+    for identity, timestamps in audio.items():
+        # 25 ms cubre una unidad AAC y el redondeo, no sincronía perceptual.
+        if (abs(timestamps[0] - video_start) > 2250
+                or abs(timestamps[-1] + AAC_FRAME_TICKS - video_end) > 2250):
+            raise ValueError(f"{identity}: inconsistent AAC boundary")
+    return residual
 
 
 def verify_segments(ffprobe, published):
