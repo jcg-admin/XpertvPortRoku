@@ -791,3 +791,29 @@ conserve el prefijo admitido. RED/GREEN 3c098a04/53a58dbe,
 14/14 pruebas progresivas y recibo de la nueva corrida separado
 en research/media/evidence/linux-progressive-endlist-identity.json.
 No se atribuye al dispositivo ni al corte productivo.
+
+
+Continuidad AAC antes de disponibilidad inicial
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El primer segmento acreditaba 60 cuadros AVC y dos pistas AAC no
+vacías, pero no sus PTS internos. Una recodificación sintética en
+Linux conserva los 60 cuadros, los dos idiomas y un hueco interior
+real en el audio español. RED be3ee6c2: 14/15 controles; la nueva
+prueba esperaba rechazo y la disponibilidad se aceptaba. GREEN
+47bd56ea: 15/15. Se reutiliza el oráculo de reloj de AAC 48 kHz,
+1024 muestras por unidad, tolerancia 90 ticks a 90 kHz, antes del
+recibo de disponibilidad, también en el recorrido cancelado.
+
+En una nueva corrida HEVC Main 10 → AVC en Linux x86-64 con
+FFmpeg/FFprobe 7.1.6, ambos recorridos verificaron residual AAC
+inicial de 15 ticks. La salida completa conservó 180 cuadros y
+tres TS, residual final de 15 ticks; disponibilidad 2.193 s y
+fin 5.8599 s. Cancelación en otra corrida: disponibilidad
+2.0497 s, proceso recolectado 2.2175 s, espacio propio retirado.
+CPU 1.716 s y RSS máximo 42624 KiB del productor de la corrida
+completa; no extrapolar a otro anfitrión. Recibo separado
+research/media/evidence/linux-progressive-first-aac-continuity.json.
+No acredita sincronización entre pistas, audio perceptible,
+latencia de cliente, aceleración, ARM físico o Roku. No se
+modifica el producto ni se genera instalable.
