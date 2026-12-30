@@ -128,6 +128,21 @@ sub RenderSubAt(posn as Dynamic)
     if m.osdMode = "vod"
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then validPosition = false
         if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then validPosition = false
+        ' Un aviso de descarga/caché no acredita la llegada al destino.
+        ' Mantener los cues seleccionados, pero no proyectar el reloj anterior.
+        if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0 then validPosition = false
+        if m.vodStartupSeekAnchor <> invalid then validPosition = false
+        if m.vodRetrySeek <> invalid
+            retry = m.vodRetrySeek
+            if retry.generation = m.vodGen and (retry.attempt = invalid or retry.attempt = m.audioMenuPlaybackSerial) then validPosition = false
+        end if
+        if m.vodManualSeek <> invalid
+            pending = m.vodManualSeek
+            if pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial then validPosition = false
+        end if
+        if m.top <> invalid and m.rendererVodTitle <> invalid
+            if m.top.vodContentId <> m.rendererVodTitle or m.top.vodSeriesContentId <> m.rendererVodSeries then validPosition = false
+        end if
     end if
     if not validPosition
         ' No inventar un reloj inicial ni mantener texto de una posición retirada.
