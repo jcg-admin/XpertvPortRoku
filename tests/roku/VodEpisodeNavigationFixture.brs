@@ -49,11 +49,25 @@ end function
 function VodNextEpisodeOfferEnabled() as Boolean
     return m.offerEnabled = true
 end function
+function VodNextEpisodeMode() as String
+    if not m.offerEnabled then return "off"
+    return m.offerMode
+end function
+function FakeNextTimer() as Dynamic
+    if m.failTimer then return invalid
+    if m.timerSerial = invalid then m.timerSerial = 20
+    m.timerSerial++
+    return {serial:m.timerSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,control:"stop"}
+end function
+sub FireNextTimer(timer as Dynamic)
+    if timer = invalid then return
+    OnVodNextEpisodeTimer({owner:timer,GetRoSGNode:EventOwner})
+end sub
 function FakeNextDialog() as Dynamic
     if m.failDialog then return invalid
     if m.promptSerial = invalid then m.promptSerial = 3
     m.promptSerial++
-    return {serial:m.promptSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,close:false}
+    return {serial:m.promptSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,close:false,wasClosed:false}
 end function
 function ObserveFakeDialog(field as String, callback as String) as Boolean
     return true
@@ -88,7 +102,8 @@ sub PrepareAutoFixture()
     m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
     m.player.receipt = {epoch:7,contentId:"b",seriesId:"season",targetId:"c",direction:"next"}
     m.started = invalid : m.closes = 0
-    m.offerEnabled = true : m.failDialog = false
+    m.offerEnabled = true : m.offerMode = "ask" : m.failDialog = false : m.failTimer = false
+    m.vodNextEpisodeTimer = invalid
     m.vodNextEpisodeChoice = invalid : m.vodDetailWarning = invalid
     m.top = {visible:true,GetScene:FakeNextScene,scene:{dialog:invalid}}
 end sub
@@ -102,6 +117,47 @@ sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
 end sub
 sub Main()
     m.failures = 0
+    PrepareAutoFixture()
+    m.offerMode = "auto"
+    NotifyTerminal("finished",m.player)
+    dialog = m.vodDetailWarning
+    firstTimer = m.vodNextEpisodeTimer
+    check_value("Auto opt-in displays ten seconds and starts one timer", true, dialog <> invalid and dialog.message[0] = "El siguiente episodio comenzará en 10 segundos." and firstTimer <> invalid and firstTimer.duration = 1 and firstTimer.repeat = false and firstTimer.control = "start" and m.started = invalid)
+    FireNextTimer(firstTimer)
+    secondTimer = m.vodNextEpisodeTimer
+    FireNextTimer(firstTimer)
+    check_value("A duplicate tick cannot decrement a second time", true, dialog.message[0] = "El siguiente episodio comenzará en 9 segundos." and secondTimer <> invalid and firstTimer.control = "stop" and secondTimer.IsSameNode(m.vodNextEpisodeTimer))
+    for i = 1 to 8
+        FireNextTimer(m.vodNextEpisodeTimer)
+    end for
+    check_value("No episode starts before the last displayed second", true, m.started = invalid and dialog.message[0] = "El siguiente episodio comenzará en 1 segundo.")
+    finalTimer = m.vodNextEpisodeTimer
+    FireNextTimer(finalTimer)
+    check_value("Owned zero countdown starts only the admitted successor", true, m.started <> invalid and m.started.id = "c" and m.vodNextEpisodeTimer = invalid and m.vodDetailWarning = invalid and dialog.close = true)
+    m.started = invalid
+    FireNextTimer(finalTimer)
+    check_value("Retired final timer cannot start twice", invalid, m.started)
+    for each cause in ["cancel","back","account","title","mode","protected","scene","hidden","allocation"]
+        PrepareAutoFixture()
+        m.offerMode = "auto"
+        m.failTimer = cause = "allocation"
+        NotifyTerminal("finished",m.player)
+        timer = m.vodNextEpisodeTimer
+        dialog = m.vodDetailWarning
+        if cause = "cancel" then NotifyNextChoice(dialog,0,"buttonSelected")
+        if cause = "back" and dialog <> invalid then dialog.wasClosed = true
+        if cause = "account" then m.fixtureScope = "account-b"
+        if cause = "title" then m.player.vodContentId = "other"
+        if cause = "mode" then m.offerMode = "ask"
+        if cause = "protected" then m.vodDetailSeasons[0].episodes[2].isLock = true
+        if cause = "scene" then m.top.scene.dialog = invalid
+        if cause = "hidden" then m.top.visible = false
+        FireNextTimer(timer)
+        check_value("Timed next retires on " + cause, true, m.started = invalid and m.vodNextEpisodeTimer = invalid and m.vodDetailWarning = invalid)
+    end for
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    check_value("Manual offer never arms a timer", true, m.vodNextEpisodeTimer = invalid and m.vodDetailWarning <> invalid)
     PrepareAutoFixture()
     m.offerEnabled = false
     NotifyTerminal("finished",m.player)
