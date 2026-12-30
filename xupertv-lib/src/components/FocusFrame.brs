@@ -3,6 +3,9 @@ sub init()
     m.frameBottom = m.top.FindNode("frameBottom")
     m.frameLeft = m.top.FindNode("frameLeft")
     m.frameRight = m.top.FindNode("frameRight")
+    for each edge in [m.frameTop, m.frameBottom, m.frameLeft, m.frameRight]
+        edge.color = ThemeFocusColor()
+    end for
     UpdateFocusFrame()
 end sub
 

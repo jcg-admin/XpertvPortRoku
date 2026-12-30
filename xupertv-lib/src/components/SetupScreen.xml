@@ -14,7 +14,7 @@
       loadDisplayMode="scaleToFit" />
     <Rectangle id="setupPanel" width="1400" height="242" translation="[260,756]" color="0x101F38D9" />
     <Group id="busyGroup" visible="false">
-      <LoadingIndicator id="setupSpinner" translation="[932,774]" spinnerSize="56" control="stop" />
+      <LoadingIndicator id="setupSpinner" translation="[260,756]" spinnerSize="56" centerWidth="1400" centerHeight="80" control="stop" />
       <Label id="setupCancel" text="Atrás: cancelar intento" translation="[380,952]"
         width="1160" height="32" color="0xA9BFD6FF" horizAlign="center" />
     </Group>
