@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -25,7 +26,7 @@ const parts = [
   readFileSync(new URL("LiveRemoteNavigationFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
-if(navigation.includes("LiveFavoriteRestrictionAllowed(")) parts.push(routine(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed"),routine(home,"HasVodSeasonRestrictionShape"));
+if(navigation.includes("LiveFavoriteRestrictionAllowed(")) parts.push(routine(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed"),restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home));
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-remote-navigation-"));
 try {
   const program = join(dir, "probe.brs");

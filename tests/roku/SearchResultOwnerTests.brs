@@ -13,7 +13,7 @@ end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
     if value = "paged_restriction_shapes"
-        return {resourceResult:{resourceList:[{contentId:"bad-object", restricted:{unknown:true}}, {contentId:"bad-array",isLock:["unknown"]}, {contentId:"locked",isLock:true}, {contentId:"next-valid",title:"Next valid row"}]}}
+        return {resourceResult:{resourceList:[{contentId:"bad-object", restricted:{unknown:true}}, {contentId:"bad-array",isLock:["unknown"]}, {contentId:"bad-scalar",restricted:"unknown"},{contentId:"bad-lock-scalar",isLock:"false"}, {contentId:"locked",isLock:true}, {contentId:"next-valid",title:"Next valid row"}]}}
     end if
     if value = "duplicate_hits"
         return {resourceResult:{resourceList:[{contentId:"hit",title:"Primary"}, {contentId:"hit",title:"Duplicate"}, {contentId:"HIT",title:"Distinct case"}]}, seriesResult:{seriesList:[{contentId:"hit",title:"Different result kind"}]}}

@@ -49,7 +49,7 @@ end sub
 
 function VodCacheMetadataRow(row as Dynamic, includeLists as Boolean) as Dynamic
     ' Sólo se guardan campos explícitamente consumidos por ficha/catálogo.
-    if Type(row) <> "roAssociativeArray" then return invalid
+    if not HasVodSeasonRestrictionShape(row) then return invalid
     copy = {}
     scalarFields = ["contentId","seriesContentId","name","title","programType","type","restricted","isLock","seasonNumber","season","seasonNum","seasonNo","seriesNo","episodeNumber","episode","episodeNum","episodeNo","seriesEpisode","seriesNumber","contentVersion","mediaVersion","assetVersion","updateTime","modifyTime","version","description","desc","synopsis","summary","shortDescription","introduce","introduction","plot","programDesc","brief","story","remark","overview","programUpdateContent","viewPoint","director","actorDisplay","actors","genres","genre","genreName","categoryName","tags","releaseYear","year","premiereYear","publishYear","releaseTime","resolution","videoResolution","definition","quality","duration","timeLen","totalTime","playTime","length","audioCodec","audioFormat","audio_codec","soundFormat","encodeFormat","videoCodec","video_codec","vCodec","videoEncoding","videoCoding","codec","videoFormat","channelCode","id"]
     artworkFields = ["showIconUrl","posterUrl","showPosterUrl","poster","image","iconUrl","icon","coverUrl","cover","imageUrl","picture","pic","backdropUrl","backdrop","landscapeUrl","landscape","wideImage","bannerImage","showBackdropUrl"]
@@ -124,4 +124,21 @@ function VodCacheArtwork(value as Dynamic) as Boolean
         if Instr(1,value,forbidden) > 0 then return false
     end for
     return Right(lower,4) = ".jpg" or Right(lower,4) = ".png" or Right(lower,5) = ".jpeg" or Right(lower,5) = ".webp"
+end function
+
+function VodDetailOpenRequestKey(item as Object, mode as String, itemType as String) as Dynamic
+    key = VodMetadataCacheKey("detail",item,SafeStr(item.contentId),itemType)
+    if key = invalid then return invalid
+    if m.NAV = invalid or m.navIdx = invalid then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return invalid
+    scope = CurrentWatchScope()
+    if item._historyScope <> invalid and item._historyScope <> scope then return invalid
+    if item._homeContinueScope <> invalid and item._homeContinueScope <> scope then return invalid
+    parent = ""
+    if item._historySeriesMode = true
+        parent = SafeStr(item._historySeriesContentId)
+        if not WatchContextId(parent) then return invalid
+    end if
+    ' Vincular la solicitud exacta a su vista y contexto de episodio.
+    return FormatJson([key,mode,m.NAV[m.navIdx].id,m.catIdx,parent])
 end function

@@ -1,4 +1,5 @@
 /** Caracterización de acceso al catálogo y negociación por episodio. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,7 +18,7 @@ function methods(file, names) {
 }
 const home = methods("components/HomeScreen/HomeScreen.brs", ["LoadCategoriesForSection", "IsVodSection", "OpenItem"]);
 const helpers = home.join("\n").includes("CanPlayVod(") ? ["SafeStr", "CanPlayVod"] : ["SafeStr"];
-const parts = [...home, ...methods("source/ChannelUtilities.brs", helpers),
+const parts = [...home, restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8")), ...methods("source/ChannelUtilities.brs", helpers),
     ...methods("source/VisualTheme.brs", ["Tern"]),
     ...methods("source/HardwareCapabilities.brs", ["Hardware_CodecSupported"])];
 for (const file of ["VodCatalogAccessTests.brs", "check_value.brs"]) {

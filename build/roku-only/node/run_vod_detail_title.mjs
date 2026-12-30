@@ -4,12 +4,15 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
-const [source, brs] = process.argv.slice(2);
+const [source, brs, mode] = process.argv.slice(2);
+const cards = mode === "episode-cards";
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
 const themed = read("source/VisualTheme.brs");
-const helpers = ["RenderVodDetail", "RenderVodMiniBackdrop", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"].map(name => {
+const symbols = ["RenderVodDetail", "RenderVodMiniBackdrop", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"];
+if(cards) symbols.push("RememberVodEpisodeFocus","RestoreVodEpisodeFocus","EnterVodSeasonEpisodes","ReturnToVodSeriesDetail");
+const helpers = symbols.map(name => {
   const match = home.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, name);
   return match[0];
@@ -17,19 +20,22 @@ const helpers = ["RenderVodDetail", "RenderVodMiniBackdrop", "RenderVodPlayableD
 const dir = mkdtempSync(join(tmpdir(), "xpr-detail-title-"));
 try {
   const entry = join(dir, "Probe.brs");
-  const fixtures = ["VodDetailTitleFixture.brs", "check_value.brs"].map(name =>
-    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
+  const fixtures = ["VodDetailTitleFixture.brs", "check_value.brs"].map(name => {
+    let fixture=readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
+    if(cards) for(const symbol of ["RememberVodEpisodeFocus","EnterVodSeasonEpisodes","ReturnToVodSeriesDetail"]) fixture=fixture.replace(new RegExp("^sub "+symbol+"\\([^\\n]*\\)[\\s\\S]*?^end sub","m"),"");
+    return fixture;
+  });
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
   const scopeCheck = read("source/WatchPersistenceContext.brs").match(/^function IsWatchScope\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function THEME_/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(46).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(cards ? 16 : 46).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

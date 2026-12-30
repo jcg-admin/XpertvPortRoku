@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Discrimina un indicio histórico de una advertencia antes de reproducir. */
 import assert from "node:assert/strict";
@@ -20,7 +21,7 @@ function extract(source, name) {
   return routine.replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeDialog()");
 }
 if (home.includes("function OfferVodResumeChoice(")) names.push("OfferVodResumeChoice");
-const bodies = ["function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
+const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
   ...["Hardware_CodecLabel", "Hardware_CodecFromMetadata", "Hardware_CodecSupported"].map((name) => extract(hardware, name))];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-hint-"));
 try {

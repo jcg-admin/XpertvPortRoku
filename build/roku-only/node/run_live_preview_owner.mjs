@@ -1,4 +1,5 @@
 /** Ejecuta presentación, selección y favoritos reales con nodos sintéticos. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -18,7 +19,7 @@ const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveB
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
 code.push('function CurrentWatchScope() as Dynamic\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
 code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
-if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),routine("HasVodSeasonRestrictionShape"),routine("WatchContextId",false,read("source/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),routine("WatchContextId",false,read("source/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
 const xml = read("components/HomeScreen/HomeScreen.xml");
 const registered = xml.includes(`uri="pkg:/${viewModule}"`);

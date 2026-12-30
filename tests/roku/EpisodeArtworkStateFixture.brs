@@ -73,7 +73,7 @@ end sub
 function EpisodeThumbNodes() as Object
     rows = []
     for each child in m.vodDetailOverlay.children
-        if child.kind = "Poster" and child.width = 86 then rows.Push(child)
+        if child.kind = "Poster" and child.width = 288 then rows.Push(child)
     end for
     return rows
 end function
@@ -129,7 +129,7 @@ sub Main()
     OnEpisodeArtworkDeadline(EpisodeNotice(oldTimer,"fire"))
     check_value("Retired batch deadline cannot stop a new season thumbnail", true, nextTimer.IsSameNode(m.episodeArtworkTimer) and replacement.spinner.visible and oldTimer.control = "stop" and oldTimer.observed = invalid)
     m.vodDetailSeasons[1].episodes = [
-        {contentId:"first",name:"First",posterUrl:"https://fixture.invalid/ready.jpg"},
+        {contentId:"first",name:"First",posterUrl:"https://fixture.invalid/ready.jpg",backdropUrl:"https://fixture.invalid/wide.jpg"},
         {contentId:"second",name:"Second",posterUrl:"https://fixture.invalid/fail.jpg"},
         {contentId:"third",name:"Third",posterUrl:"https://fixture.invalid/pending.jpg"},
         {contentId:"fourth",name:"Fourth"},
@@ -143,6 +143,7 @@ sub Main()
     timer = m.episodeArtworkTimer
     check_value("Five visible rows share one 15-second deadline without changing cursor or order", true, visibleRows.Count() = 5 and m.episodeArtworkOwners.Count() = 5 and m.timerAttempts = beforeAttempts + 1 and timer.duration = 15 and timer.repeat = false and m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[1].episodes[1].contentId = "second")
     ready = visibleRows[0] : failed = visibleRows[1] : pending = visibleRows[2]
+    check_value("Panoramic card loader admits wide artwork first with portrait fallback", true, ready.width = 288 and ready.height = 162 and ready.loadDisplayMode = "scaleToZoom" and ready.uri = "https://fixture.invalid/wide.jpg" and ready.fallbackUrls.Count() = 2 and ready.fallbackUrls[1] = "https://fixture.invalid/ready.jpg")
     m.vodDetailOverlay.visible = false
     OnEpisodeArtworkVisibility(EpisodeNotice(m.vodDetailOverlay,false))
     check_value("Hidden episode region pauses animation while maintaining bounded request", true, not ready.spinner.visible and ready.spinner.control = "stop" and ready.label.text = "Cargando…" and ready.observed <> invalid)
@@ -155,7 +156,7 @@ sub Main()
     EpisodeStatus(failed,"failed","OnEpisodePosterLoadStatus")
     check_value("Exhausted thumbnail is an unavailable error rather than missing source", true, failed.uri = "" and failed.observed = invalid and failed.label.visible and failed.label.text = "No disponible" and not failed.spinner.visible)
     OnEpisodeArtworkDeadline(EpisodeNotice(timer,"fire"))
-    check_value("Deadline settles unresolved rows but preserves previously ready artwork", true, m.episodeArtworkTimer = invalid and pending.uri = "" and pending.observed = invalid and pending.label.text = "No disponible" and not pending.spinner.visible and ready.uri = "https://fixture.invalid/ready.jpg" and not ready.label.visible)
+    check_value("Deadline settles unresolved rows but preserves previously ready artwork", true, m.episodeArtworkTimer = invalid and pending.uri = "" and pending.observed = invalid and pending.label.text = "No disponible" and not pending.spinner.visible and ready.uri = "https://fixture.invalid/wide.jpg" and not ready.label.visible)
     EpisodeStatus(pending,"ready","OnEpisodePosterLoadStatus")
     check_value("Late success cannot revive timed-out thumbnail", true, pending.label.visible and pending.uri = "" and not pending.spinner.visible)
     m.denyTimerAllocation = true

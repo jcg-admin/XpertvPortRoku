@@ -217,3 +217,19 @@ sub v4a15()
     reg = v4a09()
     reg.Delete("failed_count") : reg.Delete("lock_until") : reg.Flush()
 end sub
+
+function HasVodSeasonRestrictionShape(row as Object) as Boolean
+    if Type(row) <> "roAssociativeArray" then return false
+    ' Ausencia válida; un valor desconocido nunca equivale a contenido público.
+    if row.isLock <> invalid
+        lockType = LCase(Type(row.isLock))
+        if lockType <> "boolean" and lockType <> "roboolean" then return false
+    end if
+    if row.restricted <> invalid
+        kind = LCase(Type(row.restricted))
+        if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return false
+        value = SafeStr(row.restricted)
+        if value <> "0" and value <> "1" then return false
+    end if
+    return true
+end function

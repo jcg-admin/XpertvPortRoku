@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -75,8 +76,8 @@ if (progress) {
   const home = read("components/HomeScreen/HomeScreen.brs");
   parts.push(...["StartVodPlayback", "OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)));
-  parts.push(...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","HasVodSeasonRestrictionShape","IsLocked","IsCatAdult"].map(name=>routine(home,name)));
-  parts.push(read("source/VodSeasonPresentation.brs"));
+  parts.push(...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","IsLocked","IsCatAdult"].map(name=>routine(home,name)));
+  parts.push(restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),read("source/VodSeasonPresentation.brs"));
   if (probeStop) {
     oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
     oldFixture = oldFixture.replace(routine(oldFixture, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));

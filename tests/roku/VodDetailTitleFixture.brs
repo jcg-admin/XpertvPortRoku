@@ -1,5 +1,9 @@
 sub Main()
     m.failures = 0
+    if IncludeEpisodeCards()
+        CheckHorizontalEpisodeCards()
+        return
+    end if
     CheckTitle("Movie preserves the selected catalog name", "movie", {name:"Selected"}, {name:"Alternate"}, "Selected")
     CheckTitle("Search title alias remains visible in movie detail", "movie", {title:"Movie title"}, invalid, "Movie title")
     CheckTitle("Owned series details supply a missing catalog title", "series", {contentId:"show",name:"  "}, {contentId:"show",title:"Series title"}, "Series title")
@@ -55,11 +59,16 @@ end sub
 
 sub SetupPoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
 end sub
-sub SetupEpisodePoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
+sub SetupEpisodePoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String, fallback = invalid as Dynamic)
+    poster.width = width
+    poster.height = height
+    poster.loadDisplayMode = displayMode
+    poster.episodeArtworkItem = item
+    poster.episodeArtworkFallback = fallback
     SetupPoster(poster,item,width,height,displayMode)
 end sub
 function VodCodecForItem(item as Object) as String
-    return ""
+    return SafeStr(item.fixtureCodec)
 end function
 sub ProbeDetailItemCodec(item as Object, isSeries as Boolean, seriesId as String)
 end sub
@@ -180,7 +189,7 @@ sub CheckEpisodeProgressMarker()
     for each child in m.vodDetailOverlay.children
         if child.text = "Continuar viendo" then markers.Push(child.translation[1])
     end for
-    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 704)
+    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 912)
     check_value("A render reads progress once for all visible rows", 1, m.watchRegistry.reads)
     m.vodDetailSeasons[0].seasonId = invalid
     m.vodDetailOverlay.children = []
@@ -460,4 +469,98 @@ sub CheckCinematicDetail()
     end for
     check_value("Retained mini aperture remains transparent with no artwork request", true, not overlap and m.artworkCalls = 0)
     m.vodRetainedDetail = invalid
+end sub
+
+sub RetireVodDetailProbe()
+end sub
+function EpisodeCardThumbs() as Object
+    thumbs = []
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Poster" and (child.width = 86 or child.width = 288) then thumbs.Push(child)
+    end for
+    return thumbs
+end function
+sub CheckHorizontalEpisodeCards()
+    m.vodDetailSeries = {contentId:"series",name:"Synthetic series"} : m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
+    m.playRequests = 0 : m.closeRequests = 0
+    episodes = []
+    for i = 1 to 7
+        episodes.Push({contentId:"chapter-"+i.ToStr(),name:"Chapter "+i.ToStr(),episodeNumber:i})
+    end for
+    m.vodDetailSeasons = [{key:"1",seasonId:"season-a",loaded:true,episodes:episodes},{key:"2",seasonId:"season-b",loaded:true,episodes:[{contentId:"other",name:"Other"}]}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    HandleVodDetailKey("OK")
+    thumbs = EpisodeCardThumbs()
+    sameRow = thumbs.Count() = 5
+    previousRight = 0
+    for each thumb in thumbs
+        if thumb.width * 9 <> thumb.height * 16 or thumb.width <> 288 or thumb.height <> 162 or thumb.translation[1] <> 686 or thumb.translation[0] < 104 or thumb.translation[0] + thumb.width > 1708 or thumb.translation[0] < previousRight then sameRow = false
+        previousRight = thumb.translation[0] + thumb.width
+    end for
+    check_value("Actual series renderer draws five horizontal 16:9 episode images in safe bounds", true, sameRow)
+    frame = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "FocusFrame" and child.translation[1] = 676 then frame = child
+    end for
+    check_value("Selected episode focus is a single rectangular card frame", true, frame <> invalid and frame.frameWidth = 308 and frame.frameHeight = 270 and frame.translation[0] = 104)
+    HandleVodDetailKey("right")
+    check_value("Right browses the next episode without changing season or playing", true, m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasonIdx = 0 and m.vodDetailRegion = "episodes" and m.playRequests = 0)
+    m.vodDetailEpisodeIdx = 1
+    HandleVodDetailKey("up")
+    check_value("Up from any episode returns to the season rail with its exact focus", true, m.vodDetailRegion = "seasons" and m.vodDetailSeasons[0].selectedEpisodeId = "chapter-2" and m.playRequests = 0)
+    HandleVodDetailKey("OK")
+    check_value("Returning from season rail restores the exact selected card", true, m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx = 1)
+    for i = 1 to 5
+        HandleVodDetailKey("right")
+    end for
+    thumbs = EpisodeCardThumbs()
+    labels = []
+    focusFrame = invalid
+    hint = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Label" and child.translation <> invalid and child.translation[1] = 854 then labels.Push(child.text)
+        if child.kind = "FocusFrame" and child.translation[1] = 676 then focusFrame = child
+        if child.text = "← → Episodios · ↑ Temporadas · OK Abrir ficha" then hint = child
+    end for
+    check_value("Scrolling reaches the last chapter with five ordered visible cards", true, m.vodDetailEpisodeIdx = 6 and thumbs.Count() = 5 and labels.Join(",") = "E3  ·  Chapter 3,E4  ·  Chapter 4,E5  ·  Chapter 5,E6  ·  Chapter 6,E7  ·  Chapter 7")
+    check_value("Rightmost focus and guide stay inside safe area without overlap", true, focusFrame <> invalid and focusFrame.translation[0] = 1400 and focusFrame.translation[0] + focusFrame.frameWidth = 1708 and focusFrame.translation[1] + focusFrame.frameHeight = 946 and hint <> invalid and hint.translation[1] = 954 and hint.translation[1] + hint.height <= 1026)
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("down")
+    check_value("Right boundary and Down never wrap, tune or change selected episode", true, m.vodDetailEpisodeIdx = 6 and m.vodDetailSeasonIdx = 0 and m.playRequests = 0)
+    HandleVodDetailKey("left")
+    check_value("Left moves one episode within the row rather than exiting the rail", true, m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx = 5)
+    HandleVodDetailKey("up")
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("OK")
+    check_value("Adjacent season has its own initial focus", true, m.vodDetailSeasonIdx = 1 and m.vodDetailEpisodeIdx = 0 and m.vodDetailRegion = "episodes")
+    HandleVodDetailKey("up")
+    HandleVodDetailKey("left")
+    HandleVodDetailKey("OK")
+    check_value("Return to original season restores chapter identity after viewport shift", true, m.vodDetailSeasonIdx = 0 and m.vodDetailEpisodeIdx = 5 and m.vodDetailSeasons[0].episodes[m.vodDetailEpisodeIdx].contentId = "chapter-6")
+    m.watchRegistry = {raw:FormatJson([{scope:CurrentWatchScope(),contentId:"chapter-6",seriesId:"season-a",position:42}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    m.vodDetailSeasons[0].episodes[5].fixtureCodec = "H.264/AVC"
+    m.vodDetailSeasons[0].episodes[5].backdropUrl = "https://fixture.invalid/wide.jpg"
+    m.vodDetailSeasons[0].episodes[5].posterUrl = "https://fixture.invalid/portrait.jpg"
+    RenderVodDetail()
+    title = invalid : marker = invalid : codec = invalid : image = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.text = "E6  ·  Chapter 6" then title = child
+        if child.text = "Continuar viendo" then marker = child
+        if child.text = "H.264/AVC" then codec = child
+        if child.episodeArtworkItem <> invalid
+            if child.episodeArtworkItem.backdropUrl = "https://fixture.invalid/wide.jpg" then image = child
+        end if
+    end for
+    check_value("Card title, progress and codec occupy distinct in-card geometry with one watch snapshot", true, title <> invalid and title.maxLines = 2 and title.translation[1] + title.height <= marker.translation[1] and marker.translation[0] + marker.width <= codec.translation[0] and codec.translation[1] + codec.height <= 946 and m.watchRegistry.reads = 1)
+    check_value("Explicit panorama takes precedence with portrait fallback and aspect-preserving scale", true, image <> invalid and image.loadDisplayMode = "scaleToZoom" and image.episodeArtworkFallback.posterUrl = "https://fixture.invalid/portrait.jpg")
+    HandleVodDetailKey("OK")
+    check_value("Explicit OK opens the exact episode ficha, not playback", true, m.vodDetailMode = "episode" and m.vodDetailItem.contentId = "chapter-6" and m.vodEpisodeParentId = "season-a" and m.playRequests = 0)
+    HandleVodDetailKey("back")
+    check_value("Back from episode ficha restores the same horizontal row and card without playback", true, m.vodDetailMode = "series" and m.vodDetailRegion = "episodes" and m.vodDetailSeasonIdx = 0 and m.vodDetailEpisodeIdx = 5 and m.playRequests = 0 and EpisodeCardThumbs().Count() = 5)
+    HandleVodDetailKey("back")
+    check_value("Back from series retains the existing close action without playback", true, m.closeRequests = 1 and m.playRequests = 0)
 end sub

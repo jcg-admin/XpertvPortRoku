@@ -168,6 +168,7 @@ run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
+run_directed run_vod_seek_intent geometry-green
 run_directed run_vod_seek_burst green
 run_directed run_vod_seek_burst interval-green
 run_directed run_vod_pause_ownership green
@@ -177,6 +178,7 @@ run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
+run_directed run_retained_episode_list green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
@@ -222,11 +224,16 @@ run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_season_ids horizontal-rail
 run_directed run_vod_season_ids metadata-cache
+run_directed run_vod_season_ids detail-inflight-green
 run_directed run_vod_detail_title green
+run_directed run_vod_detail_title episode-cards
+"$node" build/roku-only/run_vod_detail_owner_probe.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" direct-admission
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope
 run_directed run_history_list_identity descriptor
 run_directed run_history_list_identity legacy-restrictions
+run_directed run_history_list_identity restriction-contract
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_catalog_cache green
@@ -242,6 +249,8 @@ printf '%s\n' 'Directed Roku grouped recommendations'
 printf '%s\n' 'Directed Roku catalog observer retirement'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
+"$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" identity-green
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green

@@ -99,6 +99,10 @@ sub Main()
     task = m.searchTask
     SetSection(1)
     check_value("Leaving search retires active page owner", true,task.control = "STOP" and task.detached = 2)
+    legacyRows=ParseJson(m.searchSnapshot.rowsJson)
+    legacyRows.Push({contentId:"bad-scalar",_searchResultKind:"resourceList",restricted:"unknown"})
+    legacyRows.Push({contentId:"bad-lock",_searchResultKind:"seriesList",isLock:"false"})
+    m.searchSnapshot.rowsJson=FormatJson(legacyRows)
     m.navCursor = 0
     EnterContent()
     check_value("Returning restores query without opening a new keyboard", true,m.navIdx = 0 and m.searchQuery = "owned query" and m.keyboards = 0)

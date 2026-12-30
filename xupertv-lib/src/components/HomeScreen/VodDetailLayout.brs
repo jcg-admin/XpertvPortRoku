@@ -54,3 +54,20 @@ sub RenderVodDetailArtwork(g as Object, layout as Object)
     SetupVodDetailPoster(poster, layout.item, layout.detail, layout.width, layout.height)
     if m.vodDetailPoster <> invalid then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
 end sub
+
+function ResolveVodEpisodeCardViewport(count as Integer,selected as Integer) as Object
+    if count <= 0 then return {first:0,last:-1}
+    first = selected - 3
+    if first < 0 then first = 0
+    maxFirst = count - 5
+    if maxFirst < 0 then maxFirst = 0
+    if first > maxFirst then first = maxFirst
+    last = first + 4
+    if last >= count then last = count - 1
+    return {first:first,last:last}
+end function
+
+function VodEpisodeCardGeometry(slot as Integer) as Object
+    ' Cinco tarjetas de 308×270, separación 16 y arte 16:9 exacto.
+    return {x:104+slot*324,y:676,width:308,height:270,artWidth:288,artHeight:162}
+end function

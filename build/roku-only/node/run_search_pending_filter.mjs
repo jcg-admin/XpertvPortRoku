@@ -1,4 +1,5 @@
 /** Ejecuta la búsqueda y su filtro con tareas sintéticas, sin red. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -21,6 +22,7 @@ const optional = ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPageR
   "SearchRowKey", "RequestMoreSearchResults", "SearchPageNotice"]
   .filter(name => searchSource.includes(name + "("));
 const blocks = [
+  restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8")),
   ...routines("SearchCatalog", ["RunSearch", "RetireSearchTask", "OnSearchResp",
     "TakeOwnedSearchTask", "AppendSearchRows", "OnSearchErr", ...optional]),
   ...routines("HomeScreen", ["CycleVodFilter", "ApplyVodFilter", "EnsureRowVisible",

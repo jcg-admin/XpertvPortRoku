@@ -1,4 +1,5 @@
 /** Ejecuta selección y propiedad de temporadas con tareas sintéticas. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,8 +18,10 @@ const helper = (code, name) => {
 const names = ["OpenVodDetail", "IsSeries", "VodContentVersion", "ApplyVodDetailData", "ApplyVodSeasonData","BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
   "TakeVodDetailTask", "RetireVodDetailTask", "StartVodDetailRequest", "HasPlayableEpisodeId",
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
-const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "HasVodSeasonRestrictionShape", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
+const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
+  restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),
+  `function IncludeDetailCoalescing() as Boolean\nreturn ${mode.startsWith("detail-inflight-")}\nend function`,
   `function IncludeMetadataCache() as Boolean\nreturn ${mode === "metadata-cache"}\nend function`,
   `function IncludeHorizontalRail() as Boolean\nreturn ${mode === "horizontal-rail"}\nend function`,
   `function IncludeEpisodeOrder() as Boolean\nreturn ${mode === "episode-order"}\nend function`,
@@ -47,8 +50,8 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 18 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
-  assert.match(result.stdout, mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
+  assert.deepEqual(outcomes, mode === "detail-inflight-red" ? ["FAIL",...Array(6).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-green" ? Array(10).fill("PASS") : mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 18 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.match(result.stdout, mode === "detail-inflight-red" ? /^FAILURES= 2\s*$/m : mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
     assert.ok(lines.every(line => !/synthetic-private|https?:|series-root|season-two|chapter-two/.test(line)),

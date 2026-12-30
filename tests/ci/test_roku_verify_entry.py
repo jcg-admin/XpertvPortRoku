@@ -57,6 +57,7 @@ RUNNERS = (
     ("run_vod_resume_choice.mjs", "green"),
     ("run_vod_control_focus.mjs", "green"),
     ("run_vod_seek_intent.mjs", "green"),
+    ("run_vod_seek_intent.mjs", "geometry-green"),
     ("run_vod_seek_burst.mjs", "green"),
     ("run_vod_seek_burst.mjs", "interval-green"),
     ("run_vod_pause_ownership.mjs", "green"),
@@ -66,6 +67,7 @@ RUNNERS = (
     ("run_vod_retained_detail.mjs", "green"),
     ("run_vod_mini_viewport.mjs", "green"),
     ("run_retained_viewport_lifecycle.mjs", "green"),
+    ("run_retained_episode_list.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "near-end-green"),
     ("run_vod_near_end_notice.mjs", "green"),
@@ -99,11 +101,15 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "episode-order"),
     ("run_vod_season_ids.mjs", "horizontal-rail"),
     ("run_vod_season_ids.mjs", "metadata-cache"),
+    ("run_vod_season_ids.mjs", "detail-inflight-green"),
     ("run_vod_detail_title.mjs", "green"),
+    ("run_vod_detail_title.mjs", "episode-cards"),
+    ("run_vod_detail_owner_probe.mjs", "direct-admission"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
     ("run_history_list_identity.mjs", "descriptor"),
     ("run_history_list_identity.mjs", "legacy-restrictions"),
+    ("run_history_list_identity.mjs", "restriction-contract"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),
@@ -115,6 +121,7 @@ RUNNERS = (
     ("run_episode_artwork_state.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
+    ("run_vod_partial_page.mjs", "identity-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),
     ("run_subtitle_lifecycle.mjs", "pending-clock-green"),
@@ -231,7 +238,7 @@ case "$1" in
         [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
-  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs)
+  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"

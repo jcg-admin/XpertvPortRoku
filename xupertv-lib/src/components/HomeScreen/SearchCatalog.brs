@@ -186,9 +186,7 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     allowedRows = []
     for each row in rows
         if IsMergeableVodRow(row)
-            restrictionType = Type(row.restricted)
-            lockType = Type(row.isLock)
-            if restrictionType <> "roAssociativeArray" and restrictionType <> "roArray" and lockType <> "roAssociativeArray" and lockType <> "roArray"
+            if HasVodSeasonRestrictionShape(row)
                 validGroup = true
                 if IsLocked(row)
                     evidence.hasRestrictedRows = true
@@ -313,9 +311,7 @@ function RestoreSearchNavigation() as Boolean
     allowed = []
     for each row in rows
         if IsMergeableVodRow(row) and (row._searchResultKind = "resourceList" or row._searchResultKind = "seriesList")
-            restrictionType = Type(row.restricted)
-            lockType = Type(row.isLock)
-            if restrictionType <> "roAssociativeArray" and restrictionType <> "roArray" and lockType <> "roAssociativeArray" and lockType <> "roArray" and not IsLocked(row) then allowed.Push(row)
+            if HasVodSeasonRestrictionShape(row) and not IsLocked(row) then allowed.Push(row)
         end if
     end for
     if entry.scope <> CurrentWatchScope() then return false

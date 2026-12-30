@@ -1,4 +1,5 @@
 /** Ejercita la paginación real con tareas y renderizado sintéticos. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -51,6 +52,7 @@ if (app.includes("CurrentVodPageCacheKey(")) {
   blocks.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
 }
 if (app.includes("MergeVodPageRows(")) {
+  blocks.push(restrictionShape(readFileSync(join(dirname(source),"../../source/ProtocolAndParentalControls.brs"),"utf8"),app));
   blocks.push(readFileSync(join(dirname(source), "../../source/VodCatalogPageData.brs"), "utf8"));
 }
 if (partialBack || totalContract) {

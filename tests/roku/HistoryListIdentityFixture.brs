@@ -81,6 +81,7 @@ sub Main()
     end if
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
     if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
+    if IncludeRestrictionShapeCase() then CheckRestrictionShapeContract()
     if IncludeHistoryScopeCase()
         m.registry.data = {}
         a = m.historyScope
@@ -195,4 +196,49 @@ sub CheckLegacyRestrictions()
         if row.contentId = "bad" then preserved = FormatJson(row) = FormatJson(malformed)
     end for
     check_value("Private malformed legacy record is preserved without alteration", true, preserved)
+end sub
+
+
+sub CheckRestrictionShapeContract()
+    scope=m.historyScope
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    allowed=[{}, {restricted:"0"}, {restricted:0}, {isLock:false}, {restricted:"0",isLock:false}]
+    locked=[{restricted:"1"},{restricted:1},{isLock:true},{restricted:0,isLock:true},{restricted:1,isLock:false}]
+    malformed=[{restricted:"unknown"},{restricted:2},{restricted:-1},{restricted:true},{restricted:0.5},{restricted:{}},{isLock:"false"},{isLock:0},{isLock:1},{isLock:[]}]
+    for each row in allowed
+        check_value("Known public flag shape and availability",true,HasVodSeasonRestrictionShape(row) and IsAvailableVodSeasonRow(row))
+    end for
+    for each row in locked
+        check_value("Known restricted flag shape but unavailable",true,HasVodSeasonRestrictionShape(row) and not IsAvailableVodSeasonRow(row))
+    end for
+    for each row in malformed
+        check_value("Malformed flag is rejected before any availability decision",false,HasVodSeasonRestrictionShape(row) or IsAvailableVodSeasonRow(row))
+    end for
+    unknown={contentId:"bad",name:"Unknown",_historyKind:"vod",_historyScope:scope,restricted:"unknown",opaque:"retain"}
+    conflict={contentId:"foreign",name:"Conflict",_historyKind:"vod",_historyScope:scope,_homeContinueScope:other}
+    publicRow={contentId:"good",name:"Public",_historyKind:"vod",_historyScope:scope,restricted:0,isLock:false}
+    original=FormatJson([unknown,conflict,publicRow])
+    m.registry.data.historyScopedV1=original
+    check_value("History hides unknown flags and conflicting explicit scopes","vod:Public",DescribeHistory())
+    m.progress=[{scope:scope,contentId:"bad",seriesId:"",position:42},{scope:scope,contentId:"foreign",seriesId:"",position:42},{scope:scope,contentId:"good",seriesId:"",position:42}]
+    continued=HomeContinueWatchingRows()
+    check_value("Continuar viendo exposes only available owned history",true,continued.Count()=1 and continued[0].contentId="good")
+    check_value("Read projection preserves private historical bytes",original,m.registry.data.historyScopedV1)
+    HistoryAdd({contentId:"new-bad",name:"Bad",restricted:"unknown"},"vod")
+    check_value("Malformed incoming restriction cannot update history",original,m.registry.data.historyScopedV1)
+    m.registry.data.historyScopedV1=original
+    for i=1 to 11
+        HistoryAdd({contentId:"new-"+i.ToStr(),name:"New"},"vod")
+    end for
+    stored=ParseJson(m.registry.data.historyScopedV1)
+    foundUnknown=false : foundConflict=false
+    for each row in stored
+        if FormatJson(row)=FormatJson(unknown) then foundUnknown=true
+        if FormatJson(row)=FormatJson(conflict) then foundConflict=true
+    end for
+    check_value("Private legacy malformed and conflicting rows survive public cap",true,foundUnknown and foundConflict)
+    check_value("Cache rejects malformed root restriction",invalid,VodCacheMetadataRow({contentId:"root",restricted:"unknown"},true))
+    check_value("Cache rejects malformed nested restriction",invalid,VodCacheMetadataRow({contentId:"root",simpleProgramList:[{contentId:"child",isLock:"false"}]},true))
+    projected=VodCacheMetadataRow({contentId:"root",simpleProgramList:[{contentId:"child",restricted:"1"},{contentId:"public",isLock:false}]},true)
+    check_value("Cache retains known flags including locked children",true,projected<>invalid and projected.simpleProgramList.Count()=2 and projected.simpleProgramList[0].restricted="1" and projected.simpleProgramList[1].isLock=false)
 end sub

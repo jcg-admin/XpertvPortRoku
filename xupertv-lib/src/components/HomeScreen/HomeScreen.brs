@@ -1513,7 +1513,7 @@ function HistoryItems() as Object
     safe = []
     for each item in items
         if Type(item) = "roAssociativeArray" and item._historyScope = scope
-            if HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item)
+            if (item._homeContinueScope = invalid or item._homeContinueScope = scope) and HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item)
                 if not IsLocked(item)
                     safe.Push(item)
                     if safe.Count() >= 10 then exit for
@@ -1545,7 +1545,7 @@ sub HistoryAdd(it as Object, kind as String)
     for each old in history
         eligible = false
         if Type(old) = "roAssociativeArray" and old._historyScope = scope
-            if HasValidCatalogIdentity(old) and HasVodSeasonRestrictionShape(old)
+            if (old._homeContinueScope = invalid or old._homeContinueScope = scope) and HasValidCatalogIdentity(old) and HasVodSeasonRestrictionShape(old)
                 eligible = not IsLocked(old)
             end if
         end if
@@ -3069,12 +3069,40 @@ sub RetireVodDetailTask()
     task = m.detailTask
     m.detailTask = invalid
     m.vodDetailTaskScope = invalid
+    m.vodDetailTaskKey = invalid
     if task = invalid then return
     task.UnobserveField("rawResp")
     task.UnobserveField("error")
     task.control = "STOP"
 end sub
-sub OpenVodDetail(item as Object)
+sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
+    if not HasVodSeasonRestrictionShape(item) then return
+    if not HasPlayableEpisodeId(item.contentId) then return
+    if not WatchContextId(SafeStr(item.contentId)) then return
+    scope = CurrentWatchScope()
+    for each field in ["_historyScope","_homeContinueScope"]
+        owner = item[field]
+        if owner <> invalid
+            if not IsWatchScope(owner) or owner <> scope then return
+        end if
+    end for
+    if titlePinOwner <> invalid
+        if titlePinOwner.scope <> scope or titlePinOwner.contentId <> SafeStr(item.contentId) or titlePinOwner.series <> IsSeries(item) then return
+        if not IsLocked(item) then return
+    end if
+    if IsLocked(item) and m.adultUnlocked <> true and titlePinOwner = invalid then return
+    selectedMode = Tern(IsSeries(item), "series", "movie")
+    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then selectedMode = "movie"
+    selectedType = Tern(selectedMode = "series", "0", "1")
+    if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
+        if selectedMode = "series" then selectedType = "0" else selectedType = SafeStr(item.type)
+    end if
+    requestKey = VodDetailOpenRequestKey(item,selectedMode,selectedType)
+    if requestKey <> invalid and requestKey = m.vodDetailTaskKey and m.vodDetailTaskScope = CurrentWatchScope()
+        if m.detailTask <> invalid and m.vodDetailLoading = true and m.vodSeasonRequest = invalid and m.vodEpisodeSeasonRequest = invalid and m.vodRetainedDetail = invalid and m.vodErrorActive <> true
+            if m.vodDetailOverlay <> invalid and m.vodDetailOverlay.visible = true then return
+        end if
+    end if
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
@@ -3085,6 +3113,7 @@ sub OpenVodDetail(item as Object)
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     m.vodDetailItem = item
+    m.vodDetailPinGrant = titlePinOwner
     m.vodDetailData = invalid
     m.vodDetailSeries = invalid
     m.vodDetailSeriesData = invalid
@@ -3094,12 +3123,8 @@ sub OpenVodDetail(item as Object)
     m.vodDetailEpisodeIdx = 0
     m.vodDetailRetried = false
     m.vodDetailTypeFlipped = false
-    m.vodDetailMode = Tern(IsSeries(item), "series", "movie")
-    if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then m.vodDetailMode = "movie"
-    m.vodDetailReqType = Tern(m.vodDetailMode = "series", "0", "1")
-    if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
-        if m.vodDetailMode = "series" then m.vodDetailReqType = "0" else m.vodDetailReqType = SafeStr(item.type)
-    end if
+    m.vodDetailMode = selectedMode
+    m.vodDetailReqType = selectedType
     if m.vodDetailMode = "series" then m.vodDetailSeries = item
     m.vodDetailRegion = Tern(m.vodDetailMode = "series", "seasons", "play")
     m.vodDetailLoading = true
@@ -3114,14 +3139,18 @@ sub OpenVodDetail(item as Object)
         ApplyVodDetailData(cached, invalid, true)
         return
     end if
-    if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType) then return
+    if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType, requestKey) then return
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
-function StartVodDetailRequest(contentId as String, itemType as String) as Boolean
+function StartVodDetailRequest(contentId as String, itemType as String, requestKey = invalid as Dynamic) as Boolean
     m.vodDetailTaskScope = CurrentWatchScope()
+    m.vodDetailTaskKey = requestKey
     m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
-    if m.detailTask = invalid then return false
+    if m.detailTask = invalid
+        RetireVodDetailTask()
+        return false
+    end if
     responseObserved = m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
     errorObserved = m.detailTask.ObserveField("error", "OnVodDetailError")
     if responseObserved <> true or errorObserved <> true
@@ -3163,7 +3192,8 @@ sub OnVodDetailResp(event as Object)
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
         m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType)
+        retryKey = VodDetailOpenRequestKey(m.vodDetailItem,m.vodDetailMode,m.vodDetailReqType)
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType,retryKey)
             trace.result = "retry"
             LogVodDetailTrace(trace, invalid)
             return
@@ -3182,6 +3212,36 @@ sub ApplyVodDetailData(data as Dynamic, cacheKey as Dynamic, fromCache = false a
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
+            admitted = HasVodSeasonRestrictionShape(ad)
+            if admitted and ad.contentId <> invalid
+                admitted = HasPlayableEpisodeId(ad.contentId) and m.vodDetailItem <> invalid
+                if admitted then admitted = SafeStr(ad.contentId) = SafeStr(m.vodDetailItem.contentId)
+            end if
+            scope = CurrentWatchScope()
+            for each field in ["_historyScope","_homeContinueScope"]
+                explicitScope = ad[field]
+                if explicitScope <> invalid
+                    if not IsWatchScope(explicitScope) or explicitScope <> scope then admitted = false
+                end if
+            end for
+            if admitted and IsLocked(ad) and m.adultUnlocked <> true
+                grant = m.vodDetailPinGrant
+                admitted = false
+                if grant <> invalid and m.vodDetailItem <> invalid
+                    admitted = grant.scope = scope and grant.contentId = SafeStr(m.vodDetailItem.contentId) and grant.series = IsSeries(m.vodDetailItem)
+                end if
+            end if
+            if not admitted
+                m.vodDetailData = invalid
+                m.vodDetailSeriesData = invalid
+                m.vodDetailEpisodes = []
+                m.vodDetailSeasons = []
+                m.vodDetailLoading = false
+                if not fromCache then LogVodDetailTrace(trace, invalid)
+                CloseVodDetail()
+                ShowUiNotice("No se pudo verificar el contenido")
+                return
+            end if
             trace.result = "accepted"
             if cacheKey <> invalid and m.vodDetailItem <> invalid and IsAvailableVodSeasonRow(ad) and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = SafeStr(m.vodDetailItem.contentId)))
                 if m.vodDetailMode <> "series" or Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray" then RememberVodMetadataCache(cacheKey, ad)
@@ -3220,7 +3280,8 @@ sub OnVodDetailError(event as Object)
     trace = {stage:"detail", result:"request_error", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType))
+        retryKey = VodDetailOpenRequestKey(m.vodDetailItem,m.vodDetailMode,SafeStr(m.vodDetailReqType))
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType),retryKey)
             trace.result = "retry"
             LogVodDetailTrace(trace, invalid)
             return
@@ -3231,6 +3292,7 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail(restoreFocus = true as Boolean)
+    m.vodDetailPinGrant = invalid
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
@@ -3527,10 +3589,8 @@ sub RenderVodSeriesDetail(g as Object)
         return
     end if
     if m.vodDetailEpisodeIdx >= eps.Count() then m.vodDetailEpisodeIdx = 0
-    firstEp = m.vodDetailEpisodeIdx - 3
-    if firstEp < 0 then firstEp = 0
-    lastEp = firstEp + 4
-    if lastEp >= eps.Count() then lastEp = eps.Count() - 1
+    viewport = ResolveVodEpisodeCardViewport(eps.Count(),m.vodDetailEpisodeIdx)
+    firstEp = viewport.first : lastEp = viewport.last
     watchRecords = []
     watchSeasonId = ""
     if HasPlayableEpisodeId(season.seasonId)
@@ -3539,18 +3599,24 @@ sub RenderVodSeriesDetail(g as Object)
     end if
     for i = firstEp to lastEp
         ep = eps[i]
-        y = 676 + (i - firstEp) * 62
+        card = VodEpisodeCardGeometry(i-firstEp)
+        x = card.x : y = card.y
         focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
         row = g.CreateChild("Rectangle")
-        row.translation = [104, y] : row.width = 1604 : row.height = 56
+        row.translation = [x,y] : row.width = card.width : row.height = card.height
         row.color = Tern(focused, THEME_ACCENT(), "0x101F38DC")
         if focused
             eRing = g.CreateChild("FocusFrame")
-            eRing.translation = [104, y] : eRing.frameWidth = 1604 : eRing.frameHeight = 56
+            eRing.translation = [x,y] : eRing.frameWidth = card.width : eRing.frameHeight = card.height
         end if
         thumb = g.CreateChild("Poster")
-        thumb.translation = [116, y + 3]
-        SetupEpisodePoster(thumb, ep, 86, 50, "scaleToFill")
+        thumb.translation = [x+10,y+10]
+        panorama = VodPanoramicSources(ep)
+        if panorama.Count() > 0
+            SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToZoom",ep)
+        else
+            SetupEpisodePoster(thumb,ep,card.artWidth,card.artHeight,"scaleToZoom")
+        end if
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
         if epName = ""
@@ -3560,26 +3626,35 @@ sub RenderVodSeriesDetail(g as Object)
             epName = "E" + epNo + "  ·  " + epName
         end if
         label = g.CreateChild("Label")
-        label.translation = [220, y] : label.width = 1185 : label.height = 56
-        label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
-        label.vertAlign = "center" : label.ellipsisText = "..."
+        label.translation = [x+10,y+178] : label.width = card.artWidth : label.height = 52
+        label.text = epName : label.font = ThemeFont(17,focused) : label.color = "0xFFFFFFFF"
+        label.wrap = true : label.maxLines = 2 : label.ellipsisText = "..."
         if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
             watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
             if watchPosition <> invalid
-                label.height = 28
                 marker = g.CreateChild("Label")
-                marker.translation = [220, y + 28] : marker.width = 1185 : marker.height = 25
+                marker.translation = [x+10,y+236] : marker.width = 174 : marker.height = 24
                 marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
             end if
         end if
         codec = VodCodecForItem(ep)
         if codec <> ""
             tag = g.CreateChild("Label")
-            tag.translation = [1430, y] : tag.width = 250 : tag.height = 56
+            tag.translation = [x+188,y+236] : tag.width = 110 : tag.height = 24
             tag.text = codec : tag.font = ThemeFont(14, true) : tag.color = "0xD8DBE4FF"
-            tag.horizAlign = "right" : tag.vertAlign = "center"
+            tag.horizAlign = "right" : tag.vertAlign = "center" : tag.ellipsisText = "..."
         end if
     end for
+    if eps.Count() > 0
+        hint = g.CreateChild("Label")
+        hint.translation = [104,954] : hint.width = 1604 : hint.height = 32
+        hint.font = ThemeFont(16,false) : hint.color = THEME_MUTED()
+        if m.vodDetailRegion = "episodes"
+            hint.text = "← → Episodios · ↑ Temporadas · OK Abrir ficha"
+        else
+            hint.text = "← → Temporadas · ↓ u OK Ver episodios"
+        end if
+    end if
     if m.episodeArtworkOwners <> invalid then FinishEpisodeArtworkBatch()
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
@@ -3703,6 +3778,7 @@ sub OnVodResumeChoice(event as Object)
     m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
+    if m.vodDetailLoading = true then return
     if m.vodRetainedDetail <> invalid
         if ResumeRetainedVodDetail() then return
         ClosePlayer(false)
@@ -3803,13 +3879,6 @@ sub EnterVodSeasonEpisodes()
     m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
 end sub
 
-function HasVodSeasonRestrictionShape(row as Object) as Boolean
-    restrictionType = Type(row.restricted)
-    lockType = Type(row.isLock)
-    if restrictionType = "roAssociativeArray" or restrictionType = "roArray" then return false
-    if lockType = "roAssociativeArray" or lockType = "roArray" then return false
-    return true
-end function
 function IsAvailableVodSeasonRow(row as Object) as Boolean
     return HasVodSeasonRestrictionShape(row) and not IsLocked(row)
 end function
@@ -3894,23 +3963,27 @@ function HandleVodDetailKey(key as String) as Boolean
     if m.vodDetailSeasons.Count() = 0 then return true
     if key = "left"
         if m.vodDetailRegion = "episodes"
+            if m.vodDetailEpisodeIdx <= 0 then return true
+            m.vodDetailEpisodeIdx--
             RememberVodEpisodeFocus()
-            m.vodDetailRegion = "seasons"
         else if m.vodDetailSeasonIdx > 0
             CancelVodSeasonRequest()
             m.vodDetailSeasonIdx -= 1 : m.vodDetailEpisodeIdx = 0
         end if
     else if key = "right"
-        if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
+        if m.vodDetailRegion = "episodes"
+            eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
+            if m.vodDetailEpisodeIdx >= eps.Count() - 1 then return true
+            m.vodDetailEpisodeIdx++
+            RememberVodEpisodeFocus()
+        else if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
             CancelVodSeasonRequest()
             m.vodDetailSeasonIdx += 1 : m.vodDetailEpisodeIdx = 0
         end if
     else if key = "up"
         if m.vodDetailRegion = "seasons"
             CancelVodSeasonRequest()
-        else if m.vodDetailEpisodeIdx > 0
-            m.vodDetailEpisodeIdx -= 1
-        else
+        else if m.vodDetailRegion = "episodes"
             RememberVodEpisodeFocus()
             m.vodDetailRegion = "seasons"
         end if
@@ -3918,8 +3991,7 @@ function HandleVodDetailKey(key as String) as Boolean
         if m.vodDetailRegion = "seasons"
             EnterVodSeasonEpisodes()
         else if m.vodDetailRegion = "episodes"
-            eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
-            if m.vodDetailEpisodeIdx < eps.Count() - 1 then m.vodDetailEpisodeIdx += 1
+            return true
         end if
     else if key = "OK"
         if m.vodDetailRegion = "seasons"
@@ -3927,6 +3999,7 @@ function HandleVodDetailKey(key as String) as Boolean
         else
             eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
             if m.vodDetailEpisodeIdx >= 0 and m.vodDetailEpisodeIdx < eps.Count()
+                RememberVodEpisodeFocus()
                 OpenVodEpisodeDetail(eps[m.vodDetailEpisodeIdx])
                 return true
             end if
@@ -4067,7 +4140,28 @@ sub OpenItem(idx as Integer)
     end if
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
+    if vodContext and not HasVodSeasonRestrictionShape(it) then return
     if vodContext and not m.seriesMode
+        if IsLocked(it) and m.adultUnlocked <> true
+            if not HasPlayableEpisodeId(it.contentId) then return
+            if not WatchContextId(SafeStr(it.contentId)) then return
+            scope = CurrentWatchScope()
+            for each field in ["_historyScope","_homeContinueScope"]
+                explicitScope = it[field]
+                if explicitScope <> invalid
+                    if not IsWatchScope(explicitScope) or explicitScope <> scope then return
+                end if
+            end for
+            m.adultPendingIdx = idx
+            m.pinContext = "voddetail"
+            m.pinVodDetailOwner = {scope:scope,navIdx:m.navIdx,catIdx:m.catIdx,contentId:SafeStr(it.contentId),series:IsSeries(it)}
+            if not v4a10()
+                PinShowCreate()
+            else
+                PinShowVerify()
+            end if
+            return
+        end if
         OpenVodDetail(it)
         return
     end if
@@ -4097,6 +4191,10 @@ sub DoOpenItem(idx as Integer)
     nav = m.NAV[m.navIdx]
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
+    if vodContext
+        if not HasVodSeasonRestrictionShape(it) then return
+        if IsLocked(it) and m.adultUnlocked <> true then return
+    end if
     if not vodContext
         if not IsLiveSection(nav.id)
             PlayLiveItem(idx, true)
@@ -4172,7 +4270,11 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodEpisodeNavigationEpoch = invalid then m.vodEpisodeNavigationEpoch = 0
     m.vodEpisodeNavigationEpoch += 1
     m.player.episodeNavigation = {}
-    if seriesMode and m.episodeActionObserved = true then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
+    if seriesMode and m.episodeActionObserved = true
+        navigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
+        if navigation.epoch <> invalid and m.vodRetainedPauseObserver = true then navigation.listAvailable = BuildRetainedSeasonRows(SafeStr(it.contentId),seriesId).Count() > 0
+        m.player.episodeNavigation = navigation
+    end if
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
@@ -4403,6 +4505,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
@@ -4624,15 +4727,33 @@ sub OnPinResetFire(event as Object)
     if dlg.pinPad <> invalid then dlg.pinPad.SetFocus(true)
 end sub
 sub UnlockAndOpenPending()
-    m.adultUnlocked = true
     idx = m.adultPendingIdx
     cat = m.adultPendingCat
     context = m.pinContext
+    if context <> "voddetail" then m.adultUnlocked = true
+    owner = m.pinVodDetailOwner
+    m.pinVodDetailOwner = invalid
     m.pinContext = ""
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode = ""
     m.top.SetFocus(true)
+    if context = "voddetail"
+        if owner = invalid or owner.scope <> CurrentWatchScope() or owner.navIdx <> m.navIdx or owner.catIdx <> m.catIdx then return
+        if idx < 0 or idx >= m.items.Count() then return
+        item = m.items[idx]
+        if not HasVodSeasonRestrictionShape(item) or not IsLocked(item) then return
+        if not HasPlayableEpisodeId(item.contentId) then return
+        if SafeStr(item.contentId) <> owner.contentId or IsSeries(item) <> owner.series then return
+        for each field in ["_historyScope","_homeContinueScope"]
+            explicitScope = item[field]
+            if explicitScope <> invalid
+                if not IsWatchScope(explicitScope) or explicitScope <> owner.scope then return
+            end if
+        end for
+        OpenVodDetail(item,owner)
+        return
+    end if
     if context = "fullchannel"
         PlayLiveItem(idx, true)
         return
@@ -4673,6 +4794,8 @@ sub PinCancel()
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode         = ""
+    m.pinVodDetailOwner = invalid
+    m.vodDetailPinGrant = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
     if IsLiveSection(m.NAV[m.navIdx].id) and m.gridState = "locked"
@@ -5169,7 +5292,12 @@ sub OnVodEpisodeAction(event as Object)
     sender = event.GetRoSGNode()
     if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
     if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
-    ApplyVodEpisodeNavigation(event.GetData(), false)
+    request = event.GetData()
+    if Type(request) = "roAssociativeArray" and request.direction = "list"
+        BeginRetainedSeasonList(request)
+        return
+    end if
+    ApplyVodEpisodeNavigation(request, false)
 end sub
 
 function OfferVodNextEpisode(request as Dynamic) as Boolean
@@ -5944,13 +6072,13 @@ function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     return SafeStr(m.vodDetailItem.contentId) = owner.contentId and m.player.vodContentId = owner.contentId and m.player.vodSeriesContentId = owner.seriesId
 end function
 
-function TryReturnVodDetailPaused() as Boolean
+function TryReturnVodDetailPaused(episodeList = invalid as Dynamic) as Boolean
     if m.vodRetainedDetail <> invalid then return true
     if m.lastVodPlaybackItem = invalid then return false
     title = SafeStr(m.lastVodPlaybackItem.contentId)
     series = ""
     if m.lastVodPlaybackSeriesMode then series = SafeStr(m.lastVodPlaybackSeriesId)
-    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending"}
+    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending",episodeList:episodeList}
     if title = "" or not RetainedVodDetailMatches(owner) then return false
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return false
@@ -5961,7 +6089,13 @@ function TryReturnVodDetailPaused() as Boolean
     m.vodRetainedDetail = owner
     timer.control = "start"
     if m.vodRetainedDetail = invalid then return true
-    if not m.player.CallFunc("RequestVodRetainedPause", title, series)
+    admitted = false
+    if episodeList = invalid
+        admitted = m.player.CallFunc("RequestVodRetainedPause", title, series)
+    else
+        admitted = m.player.CallFunc("RequestVodRetainedPause", title, series, episodeList)
+    end if
+    if not admitted
         m.vodRetainedDetail = invalid
         RetireVodRetainedPauseTimer()
         return false
@@ -5982,6 +6116,12 @@ sub OnVodRetainedPauseTimeout(event as Object)
     if timer = invalid or m.vodRetainedPauseTimer = invalid then return
     if not timer.IsSameNode(m.vodRetainedPauseTimer) then return
     if m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "pending" then return
+    if m.vodRetainedDetail.episodeList <> invalid
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+        m.player.CallFunc("CancelVodRetainedPause")
+        return
+    end if
     ClosePlayer()
 end sub
 
@@ -5994,6 +6134,12 @@ sub OnVodRetainedPauseStatus(event as Object)
     if status <> m.player.vodRetainedPauseStatus then return
     if status = "paused" and owner.phase = "pending"
         if not RetainedVodDetailMatches(owner) or not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId)
+            if owner.episodeList <> invalid
+                m.vodRetainedDetail = invalid
+                RetireVodRetainedPauseTimer()
+                m.player.CallFunc("CancelVodRetainedPause")
+                return
+            end if
             ClosePlayer()
             return
         end if
@@ -6010,12 +6156,21 @@ sub OnVodRetainedPauseStatus(event as Object)
         m.rail.visible = false
         RenderVodDetail()
         m.top.SetFocus(true)
+        if owner.episodeList <> invalid
+            if not ShowRetainedSeasonList(owner.episodeList,0) then ResumeRetainedVodDetail()
+        end if
     else if status = "idle"
+        if owner.episodeList <> invalid and owner.phase = "pending"
+            m.vodRetainedDetail = invalid
+            RetireVodRetainedPauseTimer()
+            return
+        end if
         ClosePlayer()
     end if
 end sub
 
 function ResumeRetainedVodDetail() as Boolean
+    if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     owner = m.vodRetainedDetail
     if owner = invalid then return false
     if owner.phase <> "paused" or not RetainedVodDetailMatches(owner)
@@ -6172,6 +6327,8 @@ sub RetirePinContext()
     m.pinEntry2 = ""
     m.pinMode = ""
     m.pinContext = ""
+    m.pinVodDetailOwner = invalid
+    m.vodDetailPinGrant = invalid
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.adultUnlocked = false

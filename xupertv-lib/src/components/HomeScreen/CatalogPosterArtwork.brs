@@ -593,7 +593,7 @@ sub OnVodDetailArtworkDeadline(event as Object)
     FailVodDetailArtwork(p)
 end sub
 
-sub SetupEpisodePoster(p as Object,item as Object,w as Integer,h as Integer,displayMode as String)
+sub SetupEpisodePoster(p as Object,item as Object,w as Integer,h as Integer,displayMode as String, fallback = invalid as Dynamic)
     if p = invalid then return
     if m.episodeArtworkOwners = invalid
         m.episodeArtworkOwners = []
@@ -610,9 +610,11 @@ sub SetupEpisodePoster(p as Object,item as Object,w as Integer,h as Integer,disp
     spinner = p.CreateChild("BusySpinner")
     if spinner <> invalid
         spinner.uri = "theme:ActionHudSpinner"
-        spinner.translation = [Int((w-24)/2),Int((h-24)/2)]
-        spinner.poster.width = 24
-        spinner.poster.height = 24
+        size = 24
+        if w >= 200 then size = 40
+        spinner.translation = [Int((w-size)/2),Int((h-size)/2)]
+        spinner.poster.width = size
+        spinner.poster.height = size
     end if
     label = p.CreateChild("Label")
     if label <> invalid
@@ -627,7 +629,7 @@ sub SetupEpisodePoster(p as Object,item as Object,w as Integer,h as Integer,disp
     owner = {poster:p,spinner:spinner,label:label,observed:false,state:"missing"}
     m.episodeArtworkOwners.Push(owner)
     SetEpisodeArtworkState(owner,"missing")
-    SetupPoster(p,item,w,h,displayMode)
+    SetupPoster(p,item,w,h,displayMode,fallback)
 end sub
 
 function FindEpisodeArtworkOwner(p as Object) as Dynamic
