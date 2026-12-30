@@ -157,6 +157,7 @@ run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_vod_watchdog mature-recovery-green
+run_directed run_vod_watchdog buffer-position-green
 run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
@@ -176,6 +177,7 @@ run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
+run_directed run_vod_near_end_notice rebuffer-green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
 run_directed run_provider_local_context green
@@ -226,6 +228,7 @@ run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
+run_directed run_vod_detail_poster deadline
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
