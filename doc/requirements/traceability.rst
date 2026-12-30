@@ -231,9 +231,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial, mini retenido implementado
      - live-vod-attempt-state / Video/Architecture
      - Live embebido y arranque VOD existentes. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
-     - PR37–39: pausa confirmada, apertura retenida, restauración fullscreen antes de reanudar; viewport9/9, retained18/18 (5 mini). run_vod_return_origin y run_vod_retained_detail. Falta recorrido con cambio de pista/error/recreación y presión de recursos; frame, sonido y minuto físico NOT_RUN. No autoplay en ficha. f632671a integra en un arnés los propios helpers de admisión de pausa y viewport: restauración ordenada, error, reemplazo y avisos retirados, 16/16.
-     - HomeScreen, VideoPlayer, VodRetainedPause, VideoViewportLayout. cb55fed8 → PR40, 0047450f indicado en registro histórico. f632671a → séptimo local.
-     - run_vod_mini_viewport9, run_vod_retained_detail18: apertura retenida [104,92,400,225], fullscreen [0,0,1920,1080] modeladas, no frame observado. Video/Architecture: verificar retorno, presión de recursos, recreación y minuto/pistas. Roku físico NOT_RUN. Caracterización conjunta no demuestra frame ni decodificación retenidos.
+     - PR37–39: pausa confirmada, apertura retenida, restauración fullscreen antes de reanudar; viewport9/9, retained18/18 (5 mini). run_vod_return_origin y run_vod_retained_detail. Falta recorrido con cambio de pista/error/recreación y presión de recursos; frame, sonido y minuto físico NOT_RUN. No autoplay en ficha. f632671a integra en un arnés los propios helpers de admisión de pausa y viewport: restauración ordenada, error, reemplazo y avisos retirados, 16/16. b12e01ee abre diálogo paginado de temporada exacta ya cargada sólo en DirectPlay playing del dueño, después de pausa confirmada. Cancelar o elegir actual continúa mismo renderer; elegir otro episodio admitido explícitamente abre ficha, no reproducción. RED4P2F→24/24 y 178 vecinos separados. Misma población SER-01.
+     - HomeScreen, VideoPlayer, VodRetainedPause, VideoViewportLayout. cb55fed8 → PR40, 0047450f indicado en registro histórico. f632671a → séptimo local. b12e01ee → octavo local.
+     - run_vod_mini_viewport9, run_vod_retained_detail18: apertura retenida [104,92,400,225], fullscreen [0,0,1920,1080] modeladas, no frame observado. Video/Architecture: verificar retorno, presión de recursos, recreación y minuto/pistas. Roku físico NOT_RUN. Caracterización conjunta no demuestra frame ni decodificación retenidos. Video/Catalog: confirmar pausa, regreso mismo renderer y ficha seleccionada físicamente; NOT_RUN.
    * - UX-05 / P0
      - parcial
      - application-state-restoration / Catalog/Video
@@ -322,9 +322,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. En el corte previo faltaba fila panorámica; lista desde reproductor aún en ejecución; físico NOT_RUN. 34b71755 conserva instantáneas de metadatos de ficha y temporada con readmisión de filas; no media ni URLs de reproducción. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico. 0d978445 compone cinco tarjetas visibles de episodio 308×270, arte288×162 (16:9), foco rectangular, guía de rail y metadata separada; izquierda/derecha y arriba regresan a temporada, OK abre ficha sin autoplay, conserva episodio al regresar. 16/16 navegación y 19/19 arte, separados.
-     - HomeScreen, VodDetailLayout, VodMetadataCache, CatalogPosterArtwork. b3028b25 → anterior a PR40; 34b71755/5bc53f3c → PR43. 29a4e6c5 → séptimo local. 0d978445 → octavo local.
-     - Rail7, layout46 y poster13 sintéticos; fallback serie260×390 o panorámico400×225, sin prueba visual física de fila panorámica. Catalog/SceneGraph: identidad y navegación episodios, foco/scroll y lista desde reproductor; temporada/arte físicos NOT_RUN. Miniaturas dirigidas no equivalen a fila panorámica integral. Catalog/Video: completar lista desde reproductor y revisar navegación/foco/arte físicos.
+     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. En el corte previo faltaba fila panorámica; lista desde reproductor incorporada posteriormente; físico NOT_RUN. 34b71755 conserva instantáneas de metadatos de ficha y temporada con readmisión de filas; no media ni URLs de reproducción. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico. 0d978445 compone cinco tarjetas visibles de episodio 308×270, arte288×162 (16:9), foco rectangular, guía de rail y metadata separada; izquierda/derecha y arriba regresan a temporada, OK abre ficha sin autoplay, conserva episodio al regresar. 16/16 navegación y 19/19 arte, separados. b12e01ee abre diálogo paginado de temporada exacta ya cargada sólo en DirectPlay playing del dueño, después de pausa confirmada. Cancelar o elegir actual continúa mismo renderer; elegir otro episodio admitido explícitamente abre ficha, no reproducción. RED4P2F→24/24 y 178 vecinos separados.
+     - HomeScreen, VodDetailLayout, VodMetadataCache, CatalogPosterArtwork. b3028b25 → anterior a PR40; 34b71755/5bc53f3c → PR43. 29a4e6c5 → séptimo local. 0d978445 → octavo local. HomeRetainedEpisodeList, PlaybackMenuRows y VodRetainedPause b12e01ee/d3f34010 → octavo local.
+     - Rail7, layout46 y poster13 sintéticos; fallback serie260×390 o panorámico400×225, sin prueba visual física de fila panorámica. Catalog/SceneGraph: identidad y navegación episodios, foco/scroll y lista desde reproductor; temporada/arte físicos NOT_RUN. Miniaturas dirigidas no equivalen a fila panorámica integral. Catalog/Video: verificar diálogo de temporada actual desde reproductor y revisar navegación/foco/arte físicos. Diálogo físico NOT_RUN; no lista de otras temporadas.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
@@ -385,15 +385,15 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado. 0831e7fe valida forma parental conocida entre historial/favoritos/búsqueda/detalle/caché, conserva bloqueados identificables y legado privado fuera del límite de admisión; rechaza contexto contradictorio. 97/97, incluidas 14+1+1 fallas previas. QA NO-GO: bypass directo catálogo/detalle en corrección, no cobertura transversal completa.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado. 0831e7fe valida forma parental conocida entre historial/favoritos/búsqueda/detalle/caché, conserva bloqueados identificables y legado privado fuera del límite de admisión; rechaza contexto contradictorio. 97/97, incluidas 14+1+1 fallas previas. QA NO-GO: bypass directo catálogo/detalle en corrección, no cobertura transversal completa. Admisión directa en integración; NO-GO vigente, sin resultado final.
      - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6. VodFavorites 50f502b2/da31bf94 → séptimo local. 0831e7fe → octavo local.
      - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN. Security/Catalog: revisión transversal de duplicado bloqueado, contexto explícito y migración; red/físico NOT_RUN. Security/Catalog/QA: completar bypass directo y negativos por entrada, red/físico pendientes.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 integrado b26a1c2c con head7fae8cfb, base142c8db0 y 12 commits; CI local exacta PASS y hospedada 52702938479 PASS. PR47 integrado c38929f3, 30 commits, CI hospedada52704030216 PASS y local exacta poblaciones402/126/362/121. Octavo d5a1f12 local; QA NO-GO por bypass directo pendiente y lista del reproductor en ejecución. RTM VISTA PREVIA; LAB-0013 no seleccionado.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 integrado b26a1c2c; séptimo PR47 c38929f3 integrado; octavo d5a1f12 local.
+     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 integrado b26a1c2c con head7fae8cfb, base142c8db0 y 12 commits; CI local exacta PASS y hospedada 52702938479 PASS. PR47 integrado c38929f3, 30 commits, CI hospedada52704030216 PASS y local exacta poblaciones402/126/362/121. Octavo d5a1f12 local: public/replay PASS exactos, docs28be096d posteriores y lista b12e01ee con carril d3f34010; QA NO-GO por bypass directo aún en integración. Nueva combinación pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 integrado b26a1c2c; séptimo PR47 c38929f3 integrado; octavo d5a1f12 local. QA 02eacea2: 65 aserciones en 10 fases; d3f34010 local posterior.
      - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013. QA sin cierre de brechas ejecutables ni aprobación física.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
@@ -1099,6 +1099,31 @@ captura de dispositivo. 0d978445 proyecta cinco tarjetas
 navegación horizontal, regreso arriba a temporada y preservación
 del episodio exacto, OK abre ficha sin autoplay. 16/16
 navegación, 19/19 arte regional de cinco tarjetas, poblaciones
-distintas. Lista desde reproductor aún en ejecución.
+distintas. Lista desde reproductor incorporada posteriormente
+en b12e01ee; alcance descrito abajo.
 Red, físico y revisión visual integral NOT_RUN; no selección
 LAB-0013, RTM VISTA PREVIA sin nueva exportación.
+
+
+Continuidad del octavo corte: lista de temporada retenida
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QA verificó fuente 02eacea2, 65 aserciones en 10 fases;
+d5a1f12 tuvo public/replay combinados PASS exactos. 28be096d
+sólo agregó documentos; no se transfiere ese resultado al
+sucesor con código b12e01ee y carril d3f34010.
+
+b12e01ee muestra diálogo de episodios admitidos de la temporada
+actual exacta ya cargada, con dos filas por página y controles
+de navegación. Requiere renderer DirectPlay playing del dueño
+actual y confirmación de pausa; revalida contexto, identidad,
+epoch, episodio y temporada. Cancelar, cerrar o elegir episodio
+actual recupera el mismo renderer; elegir otro admitido de
+forma explícita abre su ficha, no inicia reproducción automática.
+No solicita otras temporadas ni carga catálogo remoto.
+RED4P2F a GREEN24/24 y 178 vecinos distintos. d3f34010
+registra run_retained_episode_list en CI dirigido. Video/Catalog
+y Quality: validar mando, diálogo y posición/imagen/sonido en
+dispositivo; físico NOT_RUN. Admisión directa SEC-01 aún en
+integración, QA NO-GO vigente. No aceptación ni LAB-0013;
+RTM VISTA PREVIA sin nueva exportación.
