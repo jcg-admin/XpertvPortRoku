@@ -52,5 +52,5 @@ sub RenderVodDetailArtwork(g as Object, layout as Object)
     if poster = invalid then return
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, layout.item, layout.detail, layout.width, layout.height)
-    if m.vodDetailPoster <> invalid and poster.uri <> "" then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
+    if m.vodDetailPoster <> invalid then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
 end sub
