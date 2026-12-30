@@ -162,6 +162,8 @@ run_directed run_live_catalog_layout green
 run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
 run_directed run_live_preview_owner dialog-owner-green
+run_directed run_live_preview_owner design-focus-green
+run_directed run_live_remote_navigation guide-focus-green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
@@ -197,6 +199,7 @@ run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_vod_watchdog mature-recovery-green
+run_directed run_vod_watchdog first-advance-green
 run_directed run_vod_watchdog buffer-position-green
 run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
