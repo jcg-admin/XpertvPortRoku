@@ -1,5 +1,6 @@
 sub RenewFailed(why as String)
     m.renewing = false
+    m.setupRetryAllowed = false
     if m.portalRenewalRequired <> true and v4a26() then return
     if m.retryDelay = invalid or m.retryDelay < 5
         m.retryDelay = 5
@@ -45,6 +46,10 @@ sub RenewFailed(why as String)
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid or not timer.ObserveField("fire", "OnRetryTick")
         m.setupScreen.status = detail + " No se pudo programar el reintento."
+        if m.setupScreen.visible = true and m.authDone <> true and m.enteredHome <> true
+            m.setupRetryAllowed = true
+            m.setupScreen.status = m.setupScreen.status + " Presiona OK para reintentar."
+        end if
         m.setupScreen.busy = false
         return
     end if

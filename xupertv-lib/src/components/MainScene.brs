@@ -138,6 +138,22 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         FinishIntro()
         return true
     end if
+    ' Sólo el setup visible y no autenticado controla estos comandos.
+    if m.setupScreen = invalid or m.setupScreen.visible <> true or m.authDone = true or m.enteredHome = true then return false
+    if key = "back" and (m.renewing = true or m.retryTimer <> invalid)
+        RetirePortalSetupWork()
+        m.renewing = false
+        m.setupRetryAllowed = true
+        m.setupScreen.busy = false
+        m.setupScreen.status = "Conexión cancelada. Presiona OK para reintentar."
+        return true
+    end if
+    if key = "OK" and m.setupRetryAllowed = true and m.renewing <> true and m.retryTimer = invalid
+        m.setupScreen.busy = true
+        m.setupScreen.status = "Conectando con XuperTV..."
+        RegisterAccount()
+        return true
+    end if
     return false
 end function
 sub OnShowSettings(event as Object)
@@ -256,6 +272,7 @@ sub OnSessionStale(event as Object)
     RegisterAccount()
 end sub
 sub RegisterAccount()
+    m.setupRetryAllowed = false
     m.renewing = true
     if v4a21() = invalid
         RenewFailed("portal_config_unavailable")
