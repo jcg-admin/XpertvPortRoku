@@ -2,6 +2,7 @@
 <component name="SettingsScreen" extends="Group">
   <interface>
     <field id="action" type="string" alwaysNotify="true" />
+    <function name="SetRuntimeDiagnostic" />
     <function name="TakeTemporaryCacheRequest" />
     <function name="ShowTemporaryCacheResult" />
   </interface>
@@ -157,9 +158,12 @@
       <Label id="observabilityDiagnostic" translation="[0,200]" width="1200" height="110" wrap="true" color="0xA4DEFFFF">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Rectangle id="optBg3" translation="[0,360]" width="1200" height="72" color="0x101F38FF" />
-      <FocusFrame id="optFrame3" translation="[0,360]" frameWidth="1200" frameHeight="72" visible="false" />
-      <Label id="opt3" text="Actualizar estado de red de Roku" translation="[24,360]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
+      <Label id="runtimeDiagnostic" translation="[0,318]" width="1200" height="142" wrap="true" color="0xE2E8F0FF">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg3" translation="[0,482]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame3" translation="[0,482]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt3" text="Actualizar observaciones locales" translation="[24,482]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>

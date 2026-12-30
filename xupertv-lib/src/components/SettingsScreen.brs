@@ -89,6 +89,8 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
     presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
+    m.top.FindNode("runtimeDiagnostic").text = BuildSettingsRuntimeText(invalid)
+    m.top.action = "runtimeDiagnosticRefresh"
     if m.audioCapability <> invalid
         aac = Hardware_DecodeAudio(deviceInfo, "aac")
         eac3 = Hardware_DecodeAudio(deviceInfo, "eac3")
@@ -673,4 +675,9 @@ sub ShowTemporaryCacheResult(result as Dynamic)
         m.status.color = "0xFF5A6EFF"
         m.status.text = "No se pudo confirmar la limpieza de caché."
     end if
+end sub
+
+sub SetRuntimeDiagnostic(observation as Dynamic)
+    if m.top.visible <> true then return
+    m.top.FindNode("runtimeDiagnostic").text = BuildSettingsRuntimeText(observation)
 end sub
