@@ -52,6 +52,7 @@ sub ArrangeSeek()
 end sub
 sub Main()
     m.failures=0
+    m.seekRegistry = {raw:invalid,rejectWrite:false,rejectFlush:false,Exists:SeekRegistryExists,Read:SeekRegistryRead,Write:SeekRegistryWrite,Delete:SeekRegistryDelete,Flush:SeekRegistryFlush}
     ArrangeSeek()
     SendSeek("seekfwd")
     check_value("First physical shortcut requests observed position plus step",35,m.video.seek)
@@ -92,5 +93,83 @@ sub Main()
     m.vodManualSeek.issuedAt=CreateObject("roDateTime").AsSeconds()-4
     DeliverPosition(21)
     check_value("Expiry notice does not fabricate confirmed progress",true,m.vodRetryProgress=invalid and m.vodManualSeek=invalid)
+    if CheckSeekIntervals() then CheckSeekIntervalCommands()
+    if CheckSeekIntervalStorage() then CheckSeekIntervalRegistry()
     print "FAILURES=";m.failures
+end sub
+
+function FakeSeekIntervalRegistry() as Dynamic
+    return m.seekRegistry
+end function
+function SeekRegistryExists(key as String) as Boolean
+    return key="seek_interval_seconds" and m.raw<>invalid
+end function
+function SeekRegistryRead(key as String) as String
+    return m.raw
+end function
+function SeekRegistryWrite(key as String, value as String) as Boolean
+    if key<>"seek_interval_seconds" or m.rejectWrite then return false
+    m.raw=value
+    return true
+end function
+function SeekRegistryDelete(key as String) as Boolean
+    if key<>"seek_interval_seconds" then return false
+    m.raw=invalid
+    return true
+end function
+function SeekRegistryFlush() as Boolean
+    return m.rejectFlush<>true
+end function
+sub CheckSeekIntervalCommands()
+    for each item in [{raw:"10",delta:10},{raw:"15",delta:15},{raw:"30",delta:30},{raw:"60",delta:60},{raw:"30seconds",delta:15}]
+        m.seekRegistry.raw=item.raw
+        ArrangeSeek()
+        m.video.position=60
+        m.video.duration=180
+        SendSeek("seekfwd")
+        check_value("Selected forward step "+item.raw,60+item.delta,m.video.seek)
+        ArrangeSeek()
+        m.video.position=90
+        SendSeek("seekback")
+        check_value("Selected backward step "+item.raw,90-item.delta,m.video.seek)
+    end for
+    m.seekRegistry.raw="60"
+    ArrangeSeek()
+    m.video.position=100
+    m.video.state="paused"
+    m.video.control="pause"
+    SendSeek("seekfwd")
+    check_value("Selected seek is clamped without resuming",true,m.video.seek=118 and m.video.control="pause")
+    ArrangeSeek()
+    SendSeek("seekback")
+    check_value("Selected rewind clamps at zero",0,m.video.seek)
+    m.seekRegistry.raw="10"
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    m.seekRegistry.raw="30"
+    SendSeek("seekfwd")
+    check_value("New preference applies to the next owned pending step",60,m.video.seek)
+    ArrangeSeek()
+    m.osdMode="live"
+    SendSeek("seekfwd")
+    check_value("Live cannot seek with the local VOD preference",invalid,m.video.seek)
+end sub
+sub CheckSeekIntervalRegistry()
+    m.seekRegistry.raw=invalid
+    check_value("Missing local key defaults to fifteen",15,SeekIntervalPreference())
+    m.seekRegistry.raw="060"
+    check_value("Noncanonical stored value defaults to fifteen",15,SeekIntervalPreference())
+    check_value("Unsupported integer cannot be saved",false,SaveSeekIntervalPreference(45))
+    check_value("Noninteger input cannot be coerced into admitted enum",false,SaveSeekIntervalPreference(30.5))
+    check_value("String input cannot be coerced into admitted enum",false,SaveSeekIntervalPreference("30"))
+    check_value("Valid step persists and reads back",true,SaveSeekIntervalPreference(30) and SeekIntervalPreference()=30)
+    m.seekRegistry.rejectWrite=true
+    check_value("Rejected write leaves prior step",true,not SaveSeekIntervalPreference(60) and SeekIntervalPreference()=30)
+    m.seekRegistry.rejectWrite=false
+    m.seekRegistry.rejectFlush=true
+    check_value("Failed flush restores prior step",true,not SaveSeekIntervalPreference(10) and SeekIntervalPreference()=30)
+    m.seekRegistry.raw=invalid
+    check_value("Failed first save does not leave changed preference",true,not SaveSeekIntervalPreference(60) and SeekIntervalPreference()=15)
+    m.seekRegistry=invalid
+    check_value("Unavailable storage defaults without accepting write",true,SeekIntervalPreference()=15 and not SaveSeekIntervalPreference(60))
 end sub
