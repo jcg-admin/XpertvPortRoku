@@ -78,6 +78,7 @@ function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, 
             episodes.Push(episode)
         end if
     end for
+    OrderVisibleVodEpisodes(episodes)
     return episodes
 end function
 
@@ -120,5 +121,35 @@ sub OrderVisibleVodSeasons(groups as Object)
             j -= 1
         end while
         groups[j + 1] = candidate
+    end for
+end sub
+
+function VodEpisodeOrderKey(episode as Object) as String
+    for each field in ["episodeNumber", "episode", "episodeNum", "episodeNo", "seriesEpisode", "seriesNumber"]
+        value = episode[field]
+        kind = LCase(Type(value))
+        if kind = "string" or kind = "rostring" or kind = "integer" or kind = "roint" or kind = "longinteger" or kind = "rolonginteger"
+            text = SafeStr(value).Trim()
+            if text <> "" and text <> SafeStr(episode.contentId)
+                number = VodSeasonNumericSortKey({key:text})
+                if number <> "" then return number
+            end if
+        end if
+    end for
+    return ""
+end function
+
+sub OrderVisibleVodEpisodes(episodes as Object)
+    ' Ordenar referencias de episodios admitidos, nunca sustituir sus IDs.
+    for i = 1 to episodes.Count() - 1
+        candidate = episodes[i]
+        candidateKey = {key:VodEpisodeOrderKey(candidate)}
+        j = i - 1
+        while j >= 0
+            if not VodSeasonComesBefore(candidateKey, {key:VodEpisodeOrderKey(episodes[j])}) then exit while
+            episodes[j + 1] = episodes[j]
+            j -= 1
+        end while
+        episodes[j + 1] = candidate
     end for
 end sub
