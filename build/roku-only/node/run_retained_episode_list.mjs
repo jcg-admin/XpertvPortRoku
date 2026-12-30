@@ -1,0 +1,49 @@
+/** Verifica acción real del menú y diálogo de episodios con dobles locales. */
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const [source,brs,phase="green"]=process.argv.slice(2);
+assert.ok(["red","green"].includes(phase));
+const read=name=>readFileSync(join(source,"components",name),"utf8");
+function routine(body,name) {
+    const result=body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
+    assert.ok(result,name);
+    return result[0];
+}
+const player=read("VideoPlayer/VideoPlayer.brs"), home=read("HomeScreen/HomeScreen.brs");
+const listPath=join(source,"components/HomeScreen/HomeRetainedEpisodeList.brs");
+const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
+const check=fixture("check_value.brs");
+const root=mkdtempSync(join(tmpdir(),"xpr-retained-episode-list-"));
+try {
+    function run(name,parts) {
+        const script=join(root,name+".brs");
+        writeFileSync(script,[...parts,check].join("\n"));
+        const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
+        assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+        process.stdout.write(result.stdout);
+        return [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+    }
+    const menuFixture=readFileSync(new URL("PlayerMenuRowsFixture.brs",import.meta.url),"utf8");
+    const menu=run("menu",[
+        read("VideoPlayer/PlaybackMenuRows.brs"), read("VideoPlayer/vod/VodRetainedPause.brs"),
+        routine(player,"HandleMenuKey"),menuFixture.slice(0,menuFixture.indexOf("sub Main()")),
+        fixture("OwnedSeasonListMenuFixture.brs")]);
+    assert.deepEqual(menu,phase==="red"?["FAIL","PASS","PASS","PASS","FAIL","PASS"]:Array(8).fill("PASS"));
+    if(phase==="green") {
+        assert.ok(existsSync(listPath));
+        assert.match(read("HomeScreen/HomeScreen.xml"),/HomeRetainedEpisodeList\.brs/);
+        const existing=fixture("VodRetainedDetailFixture.brs");
+        const lifecycle=run("home",[
+            ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches",
+                "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
+                "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
+                "HasVodSeasonRestrictionShape","IsLocked"].map(name=>routine(home,name)
+                .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()")),
+            readFileSync(listPath,"utf8").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"NewListDialog()"),
+            existing.slice(0,existing.indexOf("sub Main()")).replace('series = "" as Dynamic) as Dynamic','series = "" as Dynamic, episodeList = invalid as Dynamic) as Dynamic'),fixture("OwnedSeasonListHomeFixture.brs")]);
+        assert.deepEqual(lifecycle,Array(16).fill("PASS"));
+    }
+} finally {rmSync(root,{recursive:true,force:true});}
