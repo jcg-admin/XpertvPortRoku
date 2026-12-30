@@ -30,6 +30,7 @@ const code = [
   `function IncludeNestedKeyCase() as Boolean\nreturn ${phase === "nested-key-green"}\nend function`,
   history.replaceAll(registry,"FixtureRegistry()"),
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
+  readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8")),
 ];
@@ -43,7 +44,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "series-pair" ? 9 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
