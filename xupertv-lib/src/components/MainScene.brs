@@ -388,6 +388,7 @@ sub OnRenewActive(event as Object)
     })
     m.portalRenewalRequired = false
     m.renewing = false
+    m.retryDelay = 0
     retryTimer = m.retryTimer
     m.retryTimer = invalid
     if retryTimer <> invalid then retryTimer.control = "stop"
