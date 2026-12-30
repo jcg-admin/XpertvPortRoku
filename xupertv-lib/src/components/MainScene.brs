@@ -203,6 +203,7 @@ sub ShowSetup()
     m.homeResumePending = false
     RetirePortalSetupWork()
     m.portalRenewalRequired = false
+    m.portalRenewalBlocked = false
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
@@ -264,6 +265,7 @@ sub OnSessionStale(event as Object)
     if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     if event.GetData() <> true then return
     m.top.sessionStale = false
+    if m.portalRenewalBlocked = true then return
     if m.renewing = true then return
     if m.portalRenewalRequired = true and m.retryTimer <> invalid then return
     if not v4a26() then return

@@ -37,6 +37,7 @@ sub RenewFailed(why as String)
         previousTimer.control = "stop"
     end if
     if terminal
+        if m.portalRenewalRequired = true then m.portalRenewalBlocked = true
         m.retryDelay = 0
         m.setupScreen.status = detail
         m.setupScreen.busy = false

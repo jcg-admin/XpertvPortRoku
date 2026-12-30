@@ -15,8 +15,9 @@ function FixtureSameNode(other as Object) as Boolean
     return m.fixtureId = other.fixtureId
 end function
 
-sub FixtureObserve(field as String, callback as String)
-end sub
+function FixtureObserve(field as String, callback as String) as Boolean
+    return true
+end function
 
 sub FixtureUnobserve(field as String)
 end sub
@@ -113,6 +114,7 @@ sub Main()
     check_value("Successful activation clears forced retry mode", true, m.retryTimer = invalid)
     if m.checkHttpRearm = true then CheckHttpRenewalRearm()
     if m.checkBlankUser = true then CheckBlankUserRenewal()
+    if m.checkTerminalDenial = true then CheckTerminalDenial()
     print "FAILURES=";m.failures
 end sub
 
@@ -141,4 +143,18 @@ sub CheckBlankUserRenewal()
     m.actTask = FixtureNewTimer()
     OnRenewActive({owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:{userId:"   "}, GetData:FixtureEventData})
     check_value("Blank activation user preserves the session and rearms renewal", true, m.savedUser = "local-user" and m.retryTimer <> invalid and not m.renewing)
+end sub
+
+sub CheckTerminalDenial()
+    if m.retryTimer <> invalid then OnRetryTick({owner:m.retryTimer, GetRoSGNode:FixtureEventNode})
+    denied = FixtureNewTimer()
+    m.actTask = denied
+    m.regTask = invalid
+    OnRenewError({owner:denied, GetRoSGNode:FixtureEventNode, payload:"http_403", GetData:FixtureEventData})
+    check_value("Owned terminal refusal does not schedule another attempt", true, m.retryTimer = invalid and m.renewing = false and m.savedUser = "local-user")
+    started = m.started
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    check_value("Further stale signals cannot bypass terminal refusal", true, m.started = started and not m.renewing and m.retryTimer = invalid)
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    check_value("Denial remains terminal when another catalog operation reports stale", true, m.started = started)
 end sub
