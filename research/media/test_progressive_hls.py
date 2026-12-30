@@ -9,7 +9,7 @@ import unittest
 
 from aac_timeline import check_aac_timeline
 from progressive_hls import (PublicationHistory, completed_segments, observe_segment_aac,
-                             observe_segment_video, verify_first_segment, verify_segments)
+                             observe_segment_video, run_fixture, verify_first_segment, verify_segments)
 
 
 PACKET = b"\x47" + bytes(187)
@@ -173,6 +173,15 @@ class ManifestTimelineTest(unittest.TestCase):
                 self.assertLess(len(spanish) * 1024 / 48000, 1.5)
                 with self.assertRaisesRegex(ValueError, "AAC boundary"):
                     verify_first_segment("ffprobe", altered, duration)
+
+    def test_paced_hevc_first_segment_allows_audio_overlap(self):
+        # El audio copiado de MKV puede comenzar antes del cuadro AVC inicial.
+        # La cobertura no implica igualdad de los extremos de ambos relojes.
+        receipt = run_fixture("ffmpeg", "ffprobe", self.root, cancel=True)
+        self.assertEqual(receipt["first_segment_decoded_frames"], 60)
+        self.assertEqual(receipt["first_segment_decoded_audio_tracks"], 2)
+        self.assertLessEqual(receipt["first_segment_aac_residual_ticks"], 90)
+        self.assertTrue(receipt["process_reaped"] and receipt["workspace_released"])
 
 
 class PublicationHistoryTest(unittest.TestCase):
