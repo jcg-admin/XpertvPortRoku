@@ -83,3 +83,30 @@ preservando 65166f0d y el merge be025f25. Rechazo inicial por
 conflicto conservado, recepción separada 52718211958, CI
 52718420380 y limpiezas 52718754332/52718997880 SUCCESS.
 Concluye esta recuperación puntual, no la cualificación del motor.
+
+Hito privado LAB-0013 (rediseño integral)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se verificó construcción del Modelo B, versión 2.0.57, fuente
+ed37803895fa044669894a659f7725e01dd01757 y herramientas
+3ec1352192ae361a6d7503ff08c46ae3521056cf. PR #51 integrado en
+6e1b4e62a9cc1b00234cf55d7f50263fbabd32c6, CI hospedada
+52723355760 PASS y posmerge 52723902984 PASS.
+Las dos fases tienen admisiones de packaging/supervised_lab
+positivas sin bloqueos; construcción exit 0, CRC de ambos
+archivos verificados y biblioteca embebida byte-idéntica.
+El anfitrión distribuible contiene diez entradas (2,239,249 bytes)
+y su biblioteca 149. La custodia y verificaciones completas de
+identidad se conservan en el expediente privado; este registro
+no contiene autoridades, huellas de distribuibles ni material
+de instalación.
+
+Estado: construcción verificada; runtime y cualificación física
+NOT_RUN, instalación y publicación no ejecutadas. Mantener
+LAB-0010 a LAB-0012 inmutables. Los 23 P0 de las 27 etiquetas
+(19 claves canónicas) siguen abiertos para aceptación integral.
+La ausencia de defecto P0 local confirmado en las poblaciones
+verificadas no acredita todos los criterios. Véase
+:doc:`/requirements/traceability` y :ref:`xpr-redesign-physical-extension`
+para observar el resultado por equipo sólo tras autorización
+separada de instalación.

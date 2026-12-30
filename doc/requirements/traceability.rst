@@ -1719,3 +1719,33 @@ visibilidad y datos autorizados cuando corresponda. Sin
 promoción por este registro, RTM VISTA PREVIA sin nueva
 exportación. Instalación, aceptación física y publicación
 estable permanecen independientes.
+
+Hito de construcción privada LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La ejecución verificada del Modelo B 2.0.57 corresponde
+exclusivamente a la fuente ed37803895fa044669894a659f7725e01dd01757
+y herramientas 3ec1352192ae361a6d7503ff08c46ae3521056cf (PR #51,
+merge 6e1b4e62a9cc1b00234cf55d7f50263fbabd32c6). CI hospedada
+52723355760 y posmerge 52723902984 PASS; admisiones independientes
+de ambas fases positivas, construcción exit 0, CRC e identidad
+byte a byte de biblioteca embebida verificados. Se conserva la
+identidad del expediente y material de instalación sólo en
+custodia privada. No se publican autoridades ni huellas del ZIP.
+
+QUAL-01 avanza por la construcción privada verificada del corte
+especificado; no por una aceptación física. Las verificaciones
+ejecutadas no identificaron defecto P0 local confirmado en sus
+poblaciones, sin afirmar cobertura exhaustiva. Se conservan 27
+etiquetas / 19 claves y 23 P0 sin aceptación integral, cuatro P1
+con sus criterios y el estado RTM VISTA PREVIA. Runtime,
+instalación y publicación estable NOT_RUN/no ejecutadas. Los
+LAB anteriores y las compuertas de instalación y promoción
+permanecen independientes.
+
+El registro canónico del hito está en
+:doc:`/project-management/execution-register`. Tras la
+autorización independiente, Quality y BA aplican
+:ref:`xpr-redesign-physical-extension` por dispositivo y medio
+autorizado; no se heredan resultados físicos históricos ni se
+declara terminado el rediseño por construcción satisfactoria.
