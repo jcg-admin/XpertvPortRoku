@@ -3260,7 +3260,7 @@ sub RenderVodDetail()
             end if
         end if
     end if
-    RetireVodDetailPoster()
+    if canRead or miniRect <> invalid or m.vodDetailMode = "" or m.vodDetailPoster = invalid then RetireVodDetailPoster()
     m.vodResumeHint = invalid
     m.vodSynopsisReader = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))

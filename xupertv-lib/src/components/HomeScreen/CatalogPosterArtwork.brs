@@ -31,6 +31,7 @@ end function
 function ExpandPosterFallbacks(rawUrls as Object) as Object
     out = []
     seen = {}
+    seen.SetModeCaseSensitive()
     if rawUrls = invalid then return out
     for each raw in rawUrls
         u = SafeStr(raw).Trim()
@@ -106,6 +107,7 @@ sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as In
 end sub
 
 sub SetVodDetailPosterState(state as String)
+    m.vodDetailPosterState = state
     spinner = m.vodDetailPosterSpinner
     if spinner <> invalid
         spinner.visible = state = "loading"
@@ -122,8 +124,10 @@ end sub
 sub RetireVodDetailPoster()
     p = m.vodDetailPoster
     m.vodDetailPoster = invalid
+    m.vodDetailPosterKey = invalid
     if p <> invalid
         if p.fallbackUrls <> invalid then p.UnobserveField("loadStatus")
+        if m.vodDetailPosterState = "loading" then p.uri = ""
     end if
     SetVodDetailPosterState("retired")
     m.vodDetailPosterSpinner = invalid
@@ -399,6 +403,7 @@ end sub
 function ImageUrlsForItem(it as Object) as Object
     urls = []
     seen = {}
+    seen.SetModeCaseSensitive()
     if it = invalid then return urls
     for each field in ["showIconUrl", "posterUrl", "showPosterUrl", "poster", "image", "iconUrl", "icon", "coverUrl", "cover", "imageUrl", "picture", "pic", "backdropUrl", "backdrop", "landscapeUrl", "landscape", "wideImage", "bannerImage", "showBackdropUrl"]
         v = it[field]
@@ -437,4 +442,66 @@ function FirstImageUrl(it as Object) as String
     urls = ImageUrlsForItem(it)
     if urls.Count() > 0 then return urls[0]
     return ""
+end function
+
+
+function VodArtworkIdentity(value as Dynamic) as Dynamic
+    kind = LCase(Type(value))
+    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return invalid
+    id = SafeStr(value)
+    if not WatchContextId(id) then return invalid
+    return id
+end function
+
+function VodDetailArtworkReuseKey(layout as Object) as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    item = m.vodDetailItem
+    if m.vodDetailMode = "series" then item = m.vodDetailSeries
+    if Type(item) <> "roAssociativeArray" then return invalid
+    id = VodArtworkIdentity(item.contentId)
+    if id = invalid then return invalid
+    parent = ""
+    if m.vodDetailMode = "episode"
+        if m.vodDetailSeasons = invalid or m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return invalid
+        parent = VodArtworkIdentity(m.vodDetailSeasons[m.vodDetailSeasonIdx].seasonId)
+        if parent = invalid then return invalid
+    else if item._historySeriesMode = true
+        parent = VodArtworkIdentity(item._historySeriesContentId)
+        if parent = invalid then return invalid
+    end if
+    version = ""
+    for each field in ["contentVersion","mediaVersion","assetVersion","updateTime","modifyTime","version"]
+        if item[field] <> invalid
+            version = VodArtworkIdentity(item[field])
+            if version = invalid then return invalid
+            exit for
+        end if
+    end for
+    urls = ImageUrlsForItem(layout.item)
+    if layout.detail <> invalid
+        for each url in ImageUrlsForItem(layout.detail)
+            urls.Push(url)
+        end for
+    end if
+    if urls.Count() = 0 or urls.Count() > 16 then return invalid
+    for each url in urls
+        ' Una ruta opaca o firmada sigue la carga normal, nunca la reutilización.
+        if not VodCacheArtwork(url) then return invalid
+    end for
+    key = FormatJson([scope,m.vodDetailMode,id,parent,version,layout.width,layout.height,urls])
+    if Len(key) > 4096 then return invalid
+    return key
+end function
+
+function ReattachVodDetailPoster(g as Object,layout as Object) as Dynamic
+    p = m.vodDetailPoster
+    if p = invalid or m.vodDetailPosterKey = invalid then return invalid
+    if m.vodDetailPosterState <> "loading" and m.vodDetailPosterState <> "ready" and m.vodDetailPosterState <> "missing" then return invalid
+    key = VodDetailArtworkReuseKey(layout)
+    if key = invalid or key <> m.vodDetailPosterKey then return invalid
+    if m.vodDetailPosterState <> "missing" and p.uri = "" then return invalid
+    ' Conservar el nodo exacto, su URI y su observador; no afirmar caché HTTP.
+    if g.AppendChild(p) = true then return p
+    return invalid
 end function
