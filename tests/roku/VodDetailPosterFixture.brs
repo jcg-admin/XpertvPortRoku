@@ -80,5 +80,72 @@ sub Main()
     tile = NewPoster("grid")
     SetupPoster(tile, {posterUrl:catalog}, 160, 240, "scaleToFill")
     check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
+    if IncludeArtworkReuse() then CheckDetailArtworkReuse()
     print "FAILURES="; m.failures
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return m.artworkScope
+end function
+function ThemeFont(size as Integer,bold as Boolean) as String
+    return ""
+end function
+function THEME_BG() as String
+    return "0x081321FF"
+end function
+function THEME_TEXT() as String
+    return "0xFFFFFFFF"
+end function
+function THEME_MUTED() as String
+    return "0xA4DEFFFF"
+end function
+sub RenderVodPlayableDetail(g as Object)
+    if m.vodRetainedDetail = invalid then RenderVodDetailArtwork(g,ResolveVodDetailLayout(m.vodDetailItem,m.vodDetailData,false))
+end sub
+sub RenderVodSeriesDetail(g as Object)
+    RenderVodDetailArtwork(g,ResolveVodDetailLayout(m.vodDetailSeries,m.vodDetailData,true))
+end sub
+sub RenderVodMiniBackdrop(g as Object,rect as Object)
+end sub
+sub RenderVodErrorPanel(g as Object)
+end sub
+function ArtworkGroupChild(kind as String) as Object
+    m.serial++
+    if kind = "Poster"
+        node = NewPoster("child-" + m.serial.ToStr())
+    else
+        node = {}
+    end if
+    m.children.Push(node)
+    return node
+end function
+function ArtworkGroupChildren(count as Integer,start as Integer) as Object
+    return m.children
+end function
+sub ArtworkGroupRemove(nodes as Object)
+    m.children = []
+end sub
+function ArtworkGroupAppend(node as Object) as Boolean
+    if m.rejectAppend = true then return false
+    m.children.Push(node)
+    m.appends++
+    return true
+end function
+function NewArtworkGroup() as Object
+    return {children:[],serial:0,appends:0,visible:true,CreateChild:ArtworkGroupChild,GetChildren:ArtworkGroupChildren,RemoveChildren:ArtworkGroupRemove,AppendChild:ArtworkGroupAppend}
+end function
+sub CheckDetailArtworkReuse()
+    m.artworkScope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.vodDetailOverlay = NewArtworkGroup()
+    m.vodDetailMode = "movie"
+    m.vodDetailItem = {contentId:"movie",posterUrl:"https://fixture.invalid/art.jpg"}
+    m.vodDetailData = invalid
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
+    RenderVodDetail()
+    first = m.vodDetailPoster
+    RenderVodDetail()
+    check_value("Repainting current detail retains the original loading poster owner", true, m.vodDetailPoster.IsSameNode(first) and first.observed = "OnPosterLoadStatus" and first.spinner.visible)
+    OnPosterLoadStatus(PosterStatus(first,"ready"))
+    RenderVodDetail()
+    check_value("Ready poster retains its node and stopped spinner after repaint", true, m.vodDetailPoster.IsSameNode(first) and not first.spinner.visible and first.uri = "https://fixture.invalid/art.jpg")
 end sub
