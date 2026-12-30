@@ -36,6 +36,11 @@ function LiveCategorySearchProjection() as Object
     return {rows:rows,indices:indices,cursor:cursor,offset:offset,query:query}
 end function
 
+function LiveCategorySearchFocus(region as String, result as Object) as Boolean
+    if region = "live_search" then return true
+    return (region = "grid" or region = "grid_fav") and result.query <> "" and result.cursor < 0
+end function
+
 sub ClearLiveCategoryFilter()
     if LiveCategorySearchActive()
         original = m.liveSearch.original
@@ -139,14 +144,19 @@ end sub
 
 function HandleLiveCategorySearchKey(key as String) as Boolean
     if m.region <> "grid" and m.region <> "grid_fav" and m.region <> "live_search" then return false
-    if m.region = "live_search"
+    active = LiveCategorySearchActive()
+    if m.region = "live_search" or active
+        result = LiveCategorySearchProjection()
+    else
+        result = {query:"",cursor:m.gridIdx}
+    end if
+    if LiveCategorySearchFocus(m.region,result)
         if key = "OK"
             ShowLiveCategorySearch()
         else if key = "back" or key = "left"
             ClearLiveCategoryFilter()
             RenderGrid()
         else if key = "down"
-            result = LiveCategorySearchProjection()
             if result.indices.Count() > 0
                 if result.cursor < 0 then m.gridIdx = result.indices[0]
                 m.region = "grid"
@@ -155,15 +165,15 @@ function HandleLiveCategorySearchKey(key as String) as Boolean
         end if
         return true
     end if
-    if not LiveCategorySearchActive() and key <> "up" then return false
+    if not active and key <> "up" then return false
     if LiveCategorySearchOwner() = invalid then return false
-    result = LiveCategorySearchProjection()
+    if not active then result = LiveCategorySearchProjection()
     if key = "up" and (result.cursor <= 0)
         m.region = "live_search"
         RenderGrid()
         return true
     end if
-    if not LiveCategorySearchActive() then return false
+    if not active then return false
     if key = "back"
         ClearLiveCategoryFilter()
         RenderGrid()
@@ -178,11 +188,6 @@ function HandleLiveCategorySearchKey(key as String) as Boolean
             m.liveSearch.offset = CatalogViewportOffset(nextIndex,result.offset,11)
             RenderGrid()
         end if
-        return true
-    end if
-    if (key = "OK" or key = "options" or key = "right") and result.cursor < 0
-        m.region = "live_search"
-        RenderGrid()
         return true
     end if
     return false
