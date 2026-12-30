@@ -25,6 +25,7 @@ sub Main()
     if timer <> invalid then HideOSD({sender:timer, GetRoSGNode:RendererNoticeNode})
     check_value("Playing remains active", "playing", m.top.state)
     if CheckMenuLayer() then CheckForegroundAndSeek()
+    if CheckLiveNavigationHints() then CheckLiveHintOwner()
     print "FAILURES=";m.failures
 end sub
 function MakeResumeTimer() as Object
@@ -61,4 +62,26 @@ sub CheckForegroundAndSeek()
 end sub
 sub UntrackResumeTimer(field as String)
     m.observers.Delete(field)
+end sub
+
+sub CheckLiveHintOwner()
+    m.osdMode = "live"
+    m.menuOpen = false
+    m.liveNavigationHints = {visible:true}
+    m.top.liveNavigationAvailable = false
+    ShowOSD()
+    check_value("Direct Live shows only universal actions without channel controls", true, m.liveOsd.visible and not m.liveNavigationHints.visible)
+    m.top.liveNavigationAvailable = true
+    ShowOSD()
+    check_value("Owned Live list and channel navigation are advertised", true, m.liveNavigationHints.visible and m.liveOsd.visible)
+    m.top.liveNavigationAvailable = false
+    if HasLiveNavigationObserver() then OnLiveNavigationAvailable()
+    check_value("Revoking navigation hides hints immediately without dismissing universal controls", true, m.liveOsd.visible and not m.liveNavigationHints.visible)
+    m.osdMode = "vod"
+    ShowOSD()
+    check_value("VOD never projects retained Live actions", true, m.osd.visible and not m.liveOsd.visible)
+    m.osdMode = "live"
+    m.top.liveNavigationAvailable = invalid
+    ShowOSD()
+    check_value("Unknown navigation context cannot imply channels or guide", true, not m.liveNavigationHints.visible)
 end sub

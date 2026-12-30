@@ -10,13 +10,18 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "menu-layer-red"].includes(phase));
+assert.ok(source && brs && ["red", "green", "menu-layer-red","live-navigation-red"].includes(phase));
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 let fixture = here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0];
 fixture = fixture.replace(routine(fixture, "ShowOSD"), "");
 const checkMenu = phase === "green" || phase === "menu-layer-red";
+const liveNavigation = phase === "green" || phase === "live-navigation-red";
+const hasObserver = player.includes("sub OnLiveNavigationAvailable(");
 const parts = [
+  "function CheckLiveNavigationHints() as Boolean\nreturn " + liveNavigation + "\nend function",
+  "function HasLiveNavigationObserver() as Boolean\nreturn " + hasObserver + "\nend function",
+  ...(hasObserver ? [routine(player,"OnLiveNavigationAvailable")] : []),
   "function CheckMenuLayer() as Boolean\nreturn " + checkMenu + "\nend function",
   ...["OnVideoState", "ObserveVideoRenderer", "ShowOSD", "RetireOsdTimer", "HideOSD"]
     .map((name) => routine(player, name)),
@@ -35,8 +40,9 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = ["PASS", phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (checkMenu) expected.push(...(phase === "menu-layer-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS"] : Array(5).fill("PASS")));
+  if (liveNavigation) expected.push(...(phase === "live-navigation-red" ? ["FAIL","PASS","FAIL","PASS","FAIL"] : Array(5).fill("PASS")));
   assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : phase === "menu-layer-red" ? /FAILURES= 4\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : phase === "menu-layer-red" ? /FAILURES= 4\s*$/ : phase === "live-navigation-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
