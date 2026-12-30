@@ -249,6 +249,7 @@ sub OnVodContentSet(event as Object)
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
     m.vodWatchAttemptScope = CurrentWatchScope()
     m.vodManualSeek = invalid
+    m.vodPauseIntent = invalid
     m.vodCompletedEpisode = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
@@ -1051,6 +1052,7 @@ end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
+    m.vodPauseIntent = invalid
     m.vodWatchAttemptScope = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
@@ -1567,6 +1569,7 @@ end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
     m.vodManualSeek = invalid
+    m.vodPauseIntent = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     if fmt = ""
@@ -1859,6 +1862,20 @@ sub OnVideoState(event as Object)
     end if
     if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
         ApplyVodRetainedPauseNotice(src, state, noticeInfo.playbacknoticeepoch)
+    end if
+    if m.vodPauseIntent <> invalid
+        intent = m.vodPauseIntent
+        now = CreateObject("roDateTime").AsSeconds()
+        current = m.osdMode = "vod" and m.vodSourceInstalled = true and intent.generation = m.vodGen and intent.attempt = m.audioMenuPlaybackSerial
+        current = current and now >= intent.issuedAt and now - intent.issuedAt < 3
+        if not current or state = "error" or state = "finished" or state = "stopped" or state = "closed"
+            m.vodPauseIntent = invalid
+        else if state = intent.expected
+            m.vodPauseIntent = invalid
+            if intent.feedback = true
+                if state = "paused" then FlashAV("Pausa") else FlashAV("Reproduciendo")
+            end if
+        end if
     end if
     legacyMode = ""
     if m.osdMode = "live" then legacyMode = "live"
@@ -2259,6 +2276,7 @@ end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
         m.vodManualSeek = invalid
+        m.vodPauseIntent = invalid
         m.vodWatchAttemptScope = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()

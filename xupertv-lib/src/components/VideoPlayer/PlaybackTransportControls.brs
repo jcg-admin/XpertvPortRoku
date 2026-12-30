@@ -27,6 +27,26 @@ function TogglePlaybackPause(video as Dynamic, mode as Dynamic, pending as Boole
     if video = invalid then return false
     state = video.state
     if not PlaybackTransportAdmitted("playpause", mode, pending, video.content <> invalid, state) then return false
+    if mode = "vod"
+        if state <> "playing" and state <> "paused" and state <> "buffering" then return false
+        now = CreateObject("roDateTime").AsSeconds()
+        intent = m.vodPauseIntent
+        if intent <> invalid
+            current = intent.generation = m.vodGen and intent.attempt = m.audioMenuPlaybackSerial
+            if current and now >= intent.issuedAt and now - intent.issuedAt < 3 and state <> intent.expected then return false
+            m.vodPauseIntent = invalid
+        end if
+        expected = "paused"
+        command = "pause"
+        if state = "paused"
+            expected = "playing"
+            command = "resume"
+        end if
+        ' La orden no cambia el icono confirmado ni anuncia éxito antes del aviso.
+        m.vodPauseIntent = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, expected:expected, issuedAt:now, feedback:feedback}
+        video.control = command
+        return true
+    end if
     m.uiPaused = state <> "paused"
     if m.uiPaused
         video.control = "pause"
