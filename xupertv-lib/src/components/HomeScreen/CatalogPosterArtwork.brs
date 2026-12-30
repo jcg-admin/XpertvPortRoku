@@ -127,6 +127,167 @@ sub RetireVodDetailPoster()
     m.vodDetailPosterLabel = invalid
 end sub
 
+sub SetupGridPoster(p as Object, item as Object, w as Integer, h as Integer, displayMode as String)
+    if p = invalid then return
+    if m.gridArtworkOwners = invalid
+        m.gridArtworkOwners = []
+        m.gridArtworkContent = m.content
+        m.gridArtworkHome = m.top
+        m.gridArtworkContentObserved = false
+        m.gridArtworkHomeObserved = false
+        if m.gridArtworkContent <> invalid then m.gridArtworkContentObserved = m.gridArtworkContent.ObserveField("visible", "OnGridArtworkVisibility")
+        if m.gridArtworkHome <> invalid then m.gridArtworkHomeObserved = m.gridArtworkHome.ObserveField("visible", "OnGridArtworkVisibility")
+    end if
+    p.AddField("ownedGridArtwork", "boolean", false)
+    p.ownedGridArtwork = true
+    spinner = p.CreateChild("BusySpinner")
+    if spinner <> invalid
+        spinner.uri = "theme:ActionHudSpinner"
+        spinner.translation = [Int((w - 48) / 2), Int((h - 48) / 2)]
+        spinner.poster.width = 48
+        spinner.poster.height = 48
+    end if
+    label = p.CreateChild("Label")
+    if label <> invalid
+        label.width = w
+        label.height = 44
+        label.translation = [0, Int((h - 44) / 2)]
+        label.horizAlign = "center"
+        label.vertAlign = "center"
+        label.wrap = true
+        label.font = "font:SmallSystemFont"
+        label.color = "0xA4DEFFFF"
+    end if
+    owner = {poster:p, spinner:spinner, label:label, observed:false, state:"missing"}
+    m.gridArtworkOwners.Push(owner)
+    SetGridArtworkState(owner, "missing")
+    SetupPoster(p, item, w, h, displayMode)
+end sub
+
+function FindGridArtworkOwner(p as Object) as Dynamic
+    if p = invalid or m.gridArtworkOwners = invalid then return invalid
+    for each owner in m.gridArtworkOwners
+        if owner.poster.IsSameNode(p) then return owner
+    end for
+    return invalid
+end function
+
+sub SetGridArtworkState(owner as Object, state as String)
+    owner.state = state
+    animate = false
+    if state = "loading" and m.gridArtworkTimer <> invalid and m.gridArtworkContentObserved = true and m.gridArtworkHomeObserved = true
+        animate = m.gridArtworkContent.visible = true and m.gridArtworkHome.visible = true
+    end if
+    if owner.spinner <> invalid
+        owner.spinner.visible = animate
+        if animate
+            owner.spinner.control = "start"
+        else
+            owner.spinner.control = "stop"
+        end if
+    end if
+    if owner.label <> invalid
+        owner.label.visible = state = "missing" or state = "error" or (state = "loading" and not animate)
+        if state = "missing"
+            owner.label.text = "Sin portada"
+        else if state = "error"
+            owner.label.text = "Portada no disponible"
+        else if state = "loading"
+            owner.label.text = "Cargando…"
+        end if
+    end if
+end sub
+
+sub ArmGridArtworkDeadline()
+    if m.gridArtworkTimer <> invalid then return
+    if m.gridArtworkDeadlineAttempted = true then return
+    m.gridArtworkDeadlineAttempted = true
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return
+    timer.duration = 15
+    timer.repeat = false
+    if timer.ObserveField("fire", "OnGridArtworkDeadline") <> true then return
+    m.gridArtworkTimer = timer
+    timer.control = "start"
+end sub
+
+sub OnGridArtworkVisibility(event as Object)
+    source = event.GetRoSGNode()
+    if source = invalid or m.gridArtworkOwners = invalid then return
+    matches = false
+    if m.gridArtworkContent <> invalid then matches = source.IsSameNode(m.gridArtworkContent)
+    if not matches and m.gridArtworkHome <> invalid then matches = source.IsSameNode(m.gridArtworkHome)
+    if not matches then return
+    for each owner in m.gridArtworkOwners
+        if owner.state = "loading" then SetGridArtworkState(owner, "loading")
+    end for
+end sub
+
+sub OnGridPosterLoadStatus(event as Object)
+    p = event.GetRoSGNode()
+    if p = invalid then return
+    owner = FindGridArtworkOwner(p)
+    if owner = invalid or owner.state <> "loading" then return
+    state = SafeStr(event.GetData())
+    if p.uri = "" or p.loadStatus <> state then return
+    if state = "ready"
+        OnPosterLoadStatus(event)
+        owner.observed = false
+        p.UnobserveField("loadStatus")
+        SetGridArtworkState(owner, "ready")
+    else if state = "failed"
+        if p.fallbackIdx + 1 >= p.fallbackUrls.Count() and p.retried = true
+            owner.observed = false
+            p.UnobserveField("loadStatus")
+            p.uri = ""
+            SetGridArtworkState(owner, "error")
+        else
+            OnPosterLoadStatus(event)
+        end if
+    end if
+end sub
+
+sub OnGridArtworkDeadline(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.gridArtworkTimer = invalid then return
+    if not timer.IsSameNode(m.gridArtworkTimer) then return
+    m.gridArtworkTimer = invalid
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+    if m.gridArtworkOwners = invalid then return
+    for each owner in m.gridArtworkOwners
+        if owner.state = "loading"
+            if owner.observed then owner.poster.UnobserveField("loadStatus")
+            owner.observed = false
+            owner.poster.uri = ""
+            SetGridArtworkState(owner, "error")
+        end if
+    end for
+end sub
+
+sub RetireGridPosterArtwork()
+    owners = m.gridArtworkOwners
+    m.gridArtworkOwners = invalid
+    timer = m.gridArtworkTimer
+    m.gridArtworkTimer = invalid
+    m.gridArtworkDeadlineAttempted = false
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    if m.gridArtworkContentObserved = true and m.gridArtworkContent <> invalid then m.gridArtworkContent.UnobserveField("visible")
+    if m.gridArtworkHomeObserved = true and m.gridArtworkHome <> invalid then m.gridArtworkHome.UnobserveField("visible")
+    m.gridArtworkContent = invalid
+    m.gridArtworkHome = invalid
+    m.gridArtworkContentObserved = false
+    m.gridArtworkHomeObserved = false
+    if owners = invalid then return
+    for each owner in owners
+        if owner.observed then owner.poster.UnobserveField("loadStatus")
+        SetGridArtworkState(owner, "retired")
+    end for
+end sub
+
 sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, displayMode as String, detail = invalid as Dynamic)
     if p = invalid then return
     p.width = w
@@ -159,6 +320,25 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
     p.fallbackIdx = 0
     p.retried = false
     p.origHost = UrlHost(rawUrls[0])
+    if p.ownedGridArtwork = true
+        owner = FindGridArtworkOwner(p)
+        if owner = invalid then return
+        owner.observed = p.ObserveField("loadStatus", "OnGridPosterLoadStatus")
+        if owner.observed <> true
+            SetGridArtworkState(owner, "error")
+            return
+        end if
+        ArmGridArtworkDeadline()
+        if m.gridArtworkTimer = invalid
+            owner.observed = false
+            p.UnobserveField("loadStatus")
+            SetGridArtworkState(owner, "error")
+            return
+        end if
+        SetGridArtworkState(owner, "loading")
+        p.uri = urls[0]
+        return
+    end if
     observed = p.ObserveField("loadStatus", "OnPosterLoadStatus")
     if p.ownedVodDetail = true
         if observed <> true then return
