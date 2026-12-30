@@ -87,6 +87,7 @@ RUNNERS = (
     ("run_home_continue_watching.mjs", "remove-progress"),
     ("run_search_navigation_restore.mjs", "green"),
     ("run_search_navigation_restore.mjs", "inflight"),
+    ("run_search_scope_return.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_portal_setup_ownership.mjs", "decoded-registration"),
