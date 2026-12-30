@@ -1955,6 +1955,76 @@
       "indexed_sha256": "99c277eba6fbd64a70bf119a07bfe4ab515c3ec7ca31d4bc599ad01b44b06ff7",
       "disposition": "scope_boundary",
       "basis": "Revisión documental sobre 6f06a8ca: Se verificó manifiesto ASIS-0007 12/12 y residual_consumer_dispositions: 19 relaciones repartidas 1/4/3/8/3, execution_performed=false en todas, manifest locator cero. Siete originales citados materializados; siete destinos propuestos no existen en el árbol de revisión, identidad candidata no revalidada. Conservar originales, variantes divergentes y localizadores históricos; no autoriza traslado/retirada, ejecución de consumidores ni BLD07."
+    },
+    {
+      "unit": "XPR-KU-00170",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "974db778e14ce49e6ec9798aa07133e7f56b06f8ce74fb935d86f58de0fb88cb",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Replay de las primeras 23 ventanas con brs 0.45.0: 69f16db 3P/20F y 49143032 23/23. hls.log conserva cinco ventanas originales con siete marcas esperadas y cero observadas. La corrección es del ensamblador histórico M-02, no prueba continuidad perceptible de audio/video."
+    },
+    {
+      "unit": "XPR-KU-00171",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "8ebec0e473b6d23f79de52c38a67d9c4a37c426145bbd68679da277597292f1b",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Se ejecutaron cases/program de windows_hls.py en memoria sobre los cuatro blobs históricos exactos: 69f16db 3/23, 49143032 23/23, 9bdfecd 26/31, d0209804 31/31. Se usó brs 0.45.0 recuperado y localizadores Git, no el path plano PROXY de la receta histórica. No se modificó el oráculo ni se confirma la receta sobre el árbol actual."
+    },
+    {
+      "unit": "XPR-KU-00172",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "3fcb0b84be0517a815d883ce6b2a01d7f2073b86e605056438ec121bf54e46d3",
+      "disposition": "contract_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: En 69f16db IngestManifest trata EXT-X como cabecera antes de sawSeg; 49143032 separa transición, discBefore por clave, MAX_KEEP=24 y salida base del primer bloque. El replay conserva 23/23 listas y no inventa segmentos ante saltos. El criterio HLS local histórico no garantiza identidad de origen, causalidad ni reproducción real."
+    },
+    {
+      "unit": "XPR-KU-00173",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "8a24aaa21568cc737ada49dd8041f9931c2c7fd475967b801d036e692200cee3",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Cases/program extrae ensamblador e inyecta FetchManifest sintético. Las 23 ventanas repiten desplazamiento, reinicio local, tres lecturas, saltos, gaps, nombres y bases; el replay 23/23 comprueba líneas y lecturas/acumulados. No abre sockets ni ejecuta Video, no acredita STOP, mapas, llaves o contadores extremos."
+    },
+    {
+      "unit": "XPR-KU-00174",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "033d4c351d9ac768af093207d5072791c5ece7f5630b5eb3eea341f8ef4b2375",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: hls_green.log declara SHA-256 6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc de 49143032; blob Git y replay23/23 coinciden. Su población forma parte de la corrección histórica, no se suma como ensayos nuevos ni confirma dispositivo."
+    },
+    {
+      "unit": "XPR-KU-00175",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "0fc76b5da2bdc4f2574bb91ae62ac9b2b7ac3c4d0f87fa7f37e6ce9c562d16da",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 66dfd3ca: hls.log identifica 69f16db por SHA-256 18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953; cinco ventanas pierden siete marcas esperadas, replay ampliado de 23 reproduce veinte fallas. Se conserva RED original, sin convertirlo en fallo productivo vigente."
+    },
+    {
+      "unit": "XPR-KU-00176",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "3509e470982fea80a1c7f9f8678e044446cd29efdab635d925920591223cf427",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: 9bdfecd usa Val(key) y SegKey; d0209804 admite MEDIA-SEQUENCE, posición y cambio de candidato. Replay ampliado 26P/5F a 31/31, SHA-256 sucesor e46f9a1596ac42f2e2d0d0f6ff2046f634de308929087a0b1cf70dacefc80588 coincide identity_green.log. No extrapola a reinicio remoto, renovación de URL, PTS ni Roku."
+    },
+    {
+      "unit": "XPR-KU-00367",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "dfab533540bfde2bb77ccbc8a17d3f11ba9515496665913d7e8e1971ebb88091",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Los tres logs inc-0013 reubicados en audio-observation-inc-0013 coinciden exactamente con hashes y tamaños del receipt R01-03: 31 ventanas, nueve restart, 14 proyecciones lógicas y 15 callbacks actuales. Se comprobó prefijo igual 0–20 s y baja secuencia tras sustitución; privado 61fa6c ausente, no se repitió aquella suite. No confundir retención/owner local con identidad remota o entrega física."
+    },
+    {
+      "unit": "XPR-KU-00403",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "c22d6bcc472c4b756c63ba4c3d5627e9d5bb8a292dcaea589145f426e5bd4917",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Manifest R01-03 8/8 íntegro y epochs/restart históricos exactos: cinco parejas de atraso/reinicio iguales (0–20 s), una distinta a 25 s, nueva tarea admite 3/4 o 4/5; callbacks Ready/Error vigentes y retirados se separan. Es revisión de seis parejas de proyecciones concretas, no umbral universal ni testigo de origen disponible. Sin intercambio nativo ni cambio de política."
+    },
+    {
+      "unit": "XPR-KU-00447",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "1804cbd2b9b7fb63120c7a0aff0d6ff821c34a4e570aac4096ab509d510bae3f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Manifest R01-05 13/13 íntegro y replay test_hls_instance_identity.py idéntico en las once filas al test-results.json: ocho PASS_MODEL y tres NEGATIVE_REJECTED, siete casos retenidos/cuatro nuevos. behavior_preservation mantiene expectativas; el testigo hipotético y modelo local no demuestran que el origen lo exponga, equivalencia funcional, entrega ni cambio de política."
     }
   ],
   "bounded_replay": {
