@@ -9,7 +9,7 @@ const [input, second, phase] = process.argv.slice(2);
 const staged = statSync(input).isDirectory();
 const interpreter = staged ? second : input;
 const file = staged ? join(input, "components/SettingsScreen.brs") : second;
-assert.ok(["red", "green", "transaction-red"].includes(phase));
+assert.ok(["red", "green", "transaction-red", "boundary-red"].includes(phase));
 const code = readFileSync(file, "utf8");
 function routine(name) {
     const matches = [...code.matchAll(new RegExp(
@@ -31,16 +31,22 @@ try {
         const result = runDirectedBrs(interpreter, ["-r", root, program], { encoding: "utf8", timeout: 15000 });
         assert.ifError(result.error);
         assert.equal(result.status, 0, result.stderr);
-        assert.equal(result.stderr, "");
         process.stdout.write(result.stdout);
+        if (phase === "boundary-red") {
+            assert.match(result.stderr,/Argument 's' must be of type String, but received Invalid/);
+            assert.equal([...result.stdout.matchAll(/^FAIL \{/gm)].length,4);
+            return;
+        }
+        assert.equal(result.stderr, "");
         const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
         assert.equal(outcomes.length, count);
         const failures=outcomes.filter(([,kind])=>kind==="FAIL");
         assert.equal(failures.length, expectedFailures);
         assert.match(result.stdout,new RegExp(`FAILURES= ${failures.length}\\s*$`));
     };
-    if (phase !== "transaction-red") run(fixture, 13, phase === "red" ? 8 : 0);
-    if (phase !== "red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + transaction, 6, phase === "transaction-red" ? 5 : 0);
+    if (phase === "green" || phase === "red") run(fixture, 13, phase === "red" ? 8 : 0);
+    if (phase === "green" || phase === "transaction-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + transaction, 6, phase === "transaction-red" ? 5 : 0);
+    if (phase === "green" || phase === "boundary-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + readFileSync(new URL("../../../tests/roku/SettingsStorageRemovalBoundaryTests.brs",import.meta.url),"utf8"),5,0);
 } finally {
     rmSync(root, { recursive: true, force: true });
 }
