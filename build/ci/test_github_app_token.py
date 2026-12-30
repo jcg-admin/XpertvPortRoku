@@ -46,3 +46,15 @@ class InstallationTokenTest(unittest.TestCase):
                          {"expires_at": "2099-01-01T00:00:00Z"}):
             with self.subTest(mutation=mutation), self.assertRaises(broker.TokenError):
                 self.run_case(mutation)
+
+    def test_signer_failure_never_requests_token(self):
+        failure = subprocess.CalledProcessError(1, ["/usr/bin/openssl"])
+        with patch.object(broker.subprocess, "run", side_effect=failure) as signer:
+            with patch.object(broker, "request") as api:
+                with self.assertRaisesRegex(broker.TokenError, "signing failed"):
+                    with broker.installation_token("Iv1.fixture", 34, 12, self.key):
+                        self.fail("Unreachable consumer")
+                api.assert_not_called()
+            self.assertEqual(signer.call_args.kwargs["input"], self.key)
+            self.assertNotIn(self.key, signer.call_args.args[0])
+            self.assertNotIn("XPR_GITHUB_APP_PRIVATE_KEY", signer.call_args.kwargs["env"])
