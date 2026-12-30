@@ -1,3 +1,5 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
+import {dirname} from "node:path";
 /** Ejecuta el callback real con nodos sintéticos; no abre conexiones. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -19,8 +21,9 @@ try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Catalog error ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...["LiveItemsCompletionTests.brs", "check_value.brs"]
-    .map((name) => readFileSync(new URL(name, fixtureRoot), "utf8"))].join("\n"));
+  const fixtureBlocks = [...nodes.map((node) => node[0]), ...["LiveItemsCompletionTests.brs", "check_value.brs"]
+    .map((name) => readFileSync(new URL(name, fixtureRoot), "utf8"))];
+  writeFileSync(entry,[...fixtureBlocks,...liveCatalogCacheFunctions(join(dirname(path),"../.."),fixtureBlocks)].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

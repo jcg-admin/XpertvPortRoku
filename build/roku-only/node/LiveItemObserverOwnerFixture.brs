@@ -78,5 +78,38 @@ sub Main()
     check_value("Two registered terminal callbacks admit the request", true, m.itemTask.token = m.offered.token and m.activeItemCacheKey = "vivo:4" and m.offered.control = "RUN" and m.offered.observers.Count() = 2)
     OnItemsError({sender:{token:"retired"}, GetRoSGNode:FixtureSource, GetData:FixtureError})
     check_value("Retired task cannot clear the enrolled successor", true, m.itemTask.token = m.offered.token and m.errorScope = "")
+    for each mode in ["fresh","expired","foreign","reversed","explicit"]
+        ResetLiveItems("",false,false)
+        m.itemCache = {"vivo:4":[{channelCode:"cached-channel",name:"Cached"}]}
+        now = CreateObject("roDateTime").AsSeconds()
+        scope = "v1:" + String(64,"a")
+        stamp = {scope:scope,at:now}
+        if mode = "expired" then stamp.at = now - 120
+        if mode = "reversed" then stamp.at = now + 60
+        if mode = "foreign" then stamp.scope = "v1:" + String(64,"b")
+        m.fixtureLiveScope = scope
+        m.liveCatalogCacheStamps = {"items:vivo:4":stamp}
+        LoadItemsForCurrentCategory(mode <> "explicit")
+        if mode = "fresh"
+            check_value("Fresh Live scope restores exact channel identity", true, m.itemTask = invalid and m.items[0].channelCode = "cached-channel")
+        else
+            check_value("Live " + mode + " requires fresh owner", true, m.itemTask <> invalid and m.offered.control = "RUN")
+        end if
+    end for
     print "FAILURES="; m.failures.ToStr()
 end sub
+
+sub RenderHeader()
+end sub
+sub MaybeEnterPending()
+end sub
+sub FullCategoryLoaded()
+end sub
+sub ContinueLiveStartup()
+end sub
+sub ContinueLiveResume()
+end sub
+function Tern(value as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
+    if value then return yes
+    return no
+end function

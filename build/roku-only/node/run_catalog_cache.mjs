@@ -1,10 +1,11 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, writeFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 const [source, interpreter, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green","privacy-red"].includes(phase));
 const home = statSync(source).isDirectory() ? join(source, "components/HomeScreen/HomeScreen.brs") : source;
 const code = readFileSync(home, "utf8");
 const parts = ["OnItemsResp", "LiveCategoryArray", "StoreCatalogCacheEntry"].map(name =>
@@ -15,6 +16,7 @@ for (const path of ["./CatalogCacheFixture.brs", "../../../tests/roku/check_valu
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-catalog-cache-"));
 try {
+    parts.push(...liveCatalogCacheFunctions(source,parts));
     const program = join(dir, "probe.brs");
     writeFileSync(program, parts.join("\n"));
     const result = runDirectedBrs(interpreter, ["-r",dir,program], { encoding:"utf8", timeout:15000 });
@@ -23,7 +25,7 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
-    assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","FAIL","PASS","PASS"] : Array(7).fill("PASS"));
+    assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","FAIL","PASS","PASS"] : phase === "privacy-red" ? [...Array(7).fill("PASS"),"FAIL","PASS"] : Array(9).fill("PASS"));
 } finally {
     rmSync(dir, {recursive:true, force:true});
 }

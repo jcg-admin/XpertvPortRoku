@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -31,6 +32,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>{let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");if(removal)fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m,"");return fixture;})];
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
+  parts.push(...liveCatalogCacheFunctions(source,parts));
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");

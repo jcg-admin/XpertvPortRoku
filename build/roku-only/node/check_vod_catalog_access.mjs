@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 /** Caracterización de acceso al catálogo y negociación por episodio. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -28,7 +29,7 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-vod-catalog-"));
 try {
     const probe = join(dir, "probe.brs");
     writeFileSync(join(dir, "manifest"), "title=Catalog access model\nmajor_version=1\n");
-    writeFileSync(probe, parts.join("\n"));
+    writeFileSync(probe, [...parts,...liveCatalogCacheFunctions(source,parts)].join("\n"));
     const result = spawnSync(resolve(brs), ["-r", dir, probe], { encoding: "utf8", timeout: 15000 });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);

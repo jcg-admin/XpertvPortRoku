@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -25,6 +26,7 @@ for(const name of ["SearchNavigationRestoreFixture.brs","check_value.brs"]){
 }
 const dir=mkdtempSync(join(tmpdir(),"xpr-search-restore-"));
 try{
+  parts.push(...liveCatalogCacheFunctions(source,parts));
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);

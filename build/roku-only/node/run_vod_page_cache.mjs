@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -41,7 +42,8 @@ assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveV
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
 try {
  const script=join(work,"Probe.brs");
- writeFileSync(script,[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ const blocks=[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
+ writeFileSync(script,[...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
