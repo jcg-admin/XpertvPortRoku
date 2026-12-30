@@ -673,8 +673,15 @@ sub RememberVodPageCache(key as Dynamic, now as Integer)
         if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
         if m.vodTotal <= 0 or m.rawItems.Count() > m.vodTotal then return
     end if
-    ' Instantánea independiente: nunca comparte las filas que MergeVodPageRows modifica.
-    encoded = FormatJson(m.rawItems)
+    ' Instantánea independiente y limitada al contrato de presentación.
+    ' Una fila no proyectable deja intacta la última respuesta válida.
+    projected = []
+    for each row in m.rawItems
+        item = VodCacheMetadataRow(row, false)
+        if item = invalid or item.Count() = 0 then return
+        projected.Push(item)
+    end for
+    encoded = FormatJson(projected)
     if Type(encoded) <> "String" and Type(encoded) <> "roString" then return
     if Len(encoded) > 131072 then return
     if m.vodPageCache = invalid
@@ -3905,7 +3912,16 @@ sub ApplyVodSeasonData(season as Object, seasonId as String, data as Dynamic, ca
             ad = data.assetData
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
-            if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
+            admittedScope = Type(ad) = "roAssociativeArray"
+            if admittedScope
+                for each field in ["_historyScope","_homeContinueScope"]
+                    explicitScope = ad[field]
+                    if explicitScope <> invalid
+                        if not IsWatchScope(explicitScope) or explicitScope <> CurrentWatchScope() then admittedScope = false
+                    end if
+                end for
+            end if
+            if admittedScope and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
