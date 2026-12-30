@@ -174,6 +174,7 @@ run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
+run_directed run_retained_viewport_lifecycle green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
@@ -249,6 +250,7 @@ run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
 run_directed run_audio_tracks_owner restore-green
+run_directed run_audio_tracks_owner override-green
 run_directed run_audio_language_preference green
 run_directed run_dynamic_audio_inventory green
 run_directed run_vod_ts_audio_preference green
@@ -259,6 +261,7 @@ run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
+run_directed run_caption_roster override-green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
 run_directed run_codec_metadata_conflict green
