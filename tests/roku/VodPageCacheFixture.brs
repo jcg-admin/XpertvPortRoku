@@ -39,7 +39,7 @@ sub Main()
     m.rawItems[0].name="Changed outside cache"
     m.rawItems=[]
     check_value("Same verified column and genre restores known page", true, RestoreVodPageCache(101) and m.rawItems[0].name="Original" and m.vodPage=1 and m.vodTotal=50)
-    m.rawItems[0].name="Changed returned row"
+    if m.rawItems.Count()>0 then m.rawItems[0].name="Changed returned row"
     check_value("Restoring again does not share mutable rows", true, RestoreVodPageCache(102) and m.rawItems[0].name="Original")
     m.navIdx=1
     check_value("Series and movies with same nav identifier never share cache", false, RestoreVodPageCache(103))
