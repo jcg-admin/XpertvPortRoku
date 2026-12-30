@@ -17,13 +17,13 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
         library = candidate.ROOT / candidate.LIB_ROOT
         self.source = library if library.is_dir() else candidate.ROOT / candidate.OWNED_CHANNEL
 
-    def test_component_tree_owns_home_screen_and_its_private_xml_components(self):
+    def test_component_tree_owns_home_screen_and_catalog_state_components(self):
         source = self.source
         components = source / "components"
         home = components / "HomeScreen"
         for name in ("HomeScreen", "CodecProbeTask", "CatalogStateView", "PlaybackErrorDialog"):
             with self.subTest(component=name):
-                folder = home if name == "HomeScreen" else home / name
+                folder = components / name if name in ("HomeScreen", "CatalogStateView") else home / name
                 xml = folder / (name + ".xml")
                 script = folder / (name + ".brs")
                 self.assertEqual(list(components.rglob(name + ".xml")), [xml])
