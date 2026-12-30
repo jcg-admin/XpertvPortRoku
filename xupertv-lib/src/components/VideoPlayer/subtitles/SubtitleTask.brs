@@ -17,11 +17,8 @@ sub RunSrt()
     xfer.InitClientCertificates()
     xfer.SetUrl(url)
     ok = xfer.GetToFile(tmp)
-    ba = CreateObject("roByteArray")
-    loaded = false
-    if ok = 200 and ba <> invalid then loaded = ba.ReadFile(tmp)
-    DeleteFile(tmp)
     if ok <> 200
+        DeleteFile(tmp)
         ' Sin una primera descarga válida no reinterpretar otra respuesta.
         resultCode = "http_error"
         if ok <= 0 then resultCode = "transport_error"
@@ -29,6 +26,32 @@ sub RunSrt()
         CompleteSubtitleTask(resultCode, [])
         return
     end if
+    ' Limitar memoria después de descargar; GetToFile no limita la red.
+    fs = CreateObject("roFileSystem")
+    size = invalid
+    if fs <> invalid then size = SubtitleFileSize(fs.Stat(tmp))
+    if size = invalid
+        DeleteFile(tmp)
+        CompleteSubtitleTask("local_read_error", [])
+        return
+    end if
+    if size > 1048576
+        DeleteFile(tmp)
+        CompleteSubtitleTask("payload_too_large", [])
+        return
+    end if
+    if size = 0
+        DeleteFile(tmp)
+        CompleteSubtitleTask("no_cues", [])
+        return
+    end if
+    ba = CreateObject("roByteArray")
+    loaded = false
+    if ba <> invalid
+        loaded = ba.ReadFile(tmp, 0, Int(size))
+        if loaded then loaded = ba.Count() = size and SubtitleFileSize(fs.Stat(tmp)) = size
+    end if
+    DeleteFile(tmp)
     if not loaded
         ' Sólo se admite el cuerpo de la respuesta cuyo estado se verificó.
         ' No realizar una segunda solicitud con posible estado distinto.
@@ -45,6 +68,10 @@ sub RunSrt()
         return
     end if
     cues = ParseSrt(text)
+    if cues = invalid
+        CompleteSubtitleTask("payload_too_large", [])
+        return
+    end if
     resultCode = "ready"
     if cues.Count() = 0 then resultCode = "no_cues"
     CompleteSubtitleTask(resultCode, cues)
@@ -133,7 +160,17 @@ function Cp1252(b as Integer) as Integer
     if v <> invalid then return v
     return b
 end function
+function SubtitleFileSize(info as Dynamic) as Dynamic
+    if Type(info) <> "roAssociativeArray" then return invalid
+    if info.type <> "file" then return invalid
+    kind = Type(info.size)
+    if kind <> "Integer" and kind <> "roInt" and kind <> "LongInteger" and kind <> "roLongInteger" then return invalid
+    if info.size < 0 then return invalid
+    return info.size
+end function
 function ParseSrt(text as String) as Object
+    ' Rechazar todo el documento; no aparentar una pista completa truncada.
+    if Len(text) > 3145728 then return invalid
     cues = []
     blockRx = CreateObject("roRegex", "\r?\n(?:[ \t]*\r?\n)+", "")
     lineRx  = CreateObject("roRegex", "\r?\n", "")
@@ -145,6 +182,7 @@ function ParseSrt(text as String) as Object
     leadingBomRx = CreateObject("roRegex", "^" + Chr(65279), "")
     normalizedText = leadingBomRx.Replace(normalizedText, "")
     blocks = blockRx.Split(normalizedText)
+    if blocks.Count() > 16384 then return invalid
     ' WebVTT permite reloj mm:ss.mmm con horas opcionales. Sólo se
     ' habilita con una cabecera válida, nunca para una línea SRT ambigua.
     vttHeaderRx = CreateObject("roRegex", "^WEBVTT(?:[ \t][^\r\n]*)?(?:\n|$)", "")
@@ -164,6 +202,7 @@ function ParseSrt(text as String) as Object
             cue = ParseBlock(block, lineRx, tsRx, tagRx)
         end if
         if cue <> invalid
+            if cues.Count() >= 8192 or Len(cue.t) > 16384 then return invalid
             if cues.Count() > 0
                 if cue.s < cues[cues.Count() - 1].s then needsSort = true
             end if

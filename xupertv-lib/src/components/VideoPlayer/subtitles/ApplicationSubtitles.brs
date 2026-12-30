@@ -171,6 +171,7 @@ sub OnSrtParsed(event as Object)
         if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
         if resultCode = "local_read_error" then notice = "No se pudieron leer los subtítulos descargados"
         if resultCode = "invalid_encoding" then notice = "Codificación de subtítulos no válida"
+        if resultCode = "payload_too_large" then notice = "El subtítulo excede el tamaño admitido"
         m.subLabel.text = ""
         m.subShadow.text = ""
         FlashAV(notice)
