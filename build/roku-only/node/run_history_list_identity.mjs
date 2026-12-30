@@ -21,6 +21,7 @@ const names = ["HistoryItems","HistoryAdd","ItemCode","IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidCatalogIdentity");
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
 if (/^function ReadRawHistoryRows\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ReadRawHistoryRows");
+if (/^sub RefreshHistoryScope\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("RefreshHistoryScope");
 const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
@@ -47,7 +48,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "scope" ? 13 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
