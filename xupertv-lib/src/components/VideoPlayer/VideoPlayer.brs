@@ -7,6 +7,8 @@ sub init()
     m.playbackStatus = m.top.FindNode("playbackStatus")
     m.osd         = m.top.FindNode("osd")
     m.liveOsd     = m.top.FindNode("liveOsd")
+    m.liveNavigationHints = m.top.FindNode("liveNavigationHints")
+    OnLiveNavigationAvailable()
     m.liveOsdLogo = m.top.FindNode("liveOsdLogo")
     m.liveOsdTitle = m.top.FindNode("liveOsdTitle")
     m.liveOsdCategory = m.top.FindNode("liveOsdCategory")
@@ -1794,6 +1796,12 @@ sub ClearAvFeedback()
     end if
     if m.avInfo <> invalid then m.avInfo.visible = false
 end sub
+sub OnLiveNavigationAvailable()
+    if m.liveNavigationHints = invalid then return
+    ' El controlador propietario declara la capacidad; no inferirla a
+    ' partir del canal, categoría, origen de catálogo o menú precedente.
+    m.liveNavigationHints.visible = m.top.liveNavigationAvailable = true
+end sub
 sub ShowOSD()
     if m.menuOpen = true
         ' Un diálogo captura la superficie, incluso si FlashAV o poke
@@ -1810,6 +1818,7 @@ sub ShowOSD()
     end if
     if m.osdMode = "live"
         m.osd.visible = false
+        if m.liveNavigationHints <> invalid then OnLiveNavigationAvailable()
         m.liveOsd.visible = true
     else
         m.liveOsd.visible = false

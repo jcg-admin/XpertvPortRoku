@@ -9,6 +9,7 @@
     <field id="channelCategory"  type="string" />
     <field id="channelNumber"    type="string" />
     <field id="isFavorite"       type="boolean" value="false" alwaysNotify="true" />
+    <field id="liveNavigationAvailable" type="boolean" value="false" onChange="OnLiveNavigationAvailable" />
     <field id="vodUrl"           type="string" alwaysNotify="true" />
     <field id="vodTitle"         type="string" />
     <field id="vodSeriesContentId" type="string" />
@@ -122,6 +123,15 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
       <Rectangle width="2" height="74" translation="[1000,932]" color="0x174D76FF" />
+      <Group id="liveNavigationHints" visible="false">
+        <Label text="Arriba/Abajo: Canal" translation="[1022,926]" width="402" height="38" vertAlign="center" color="0xE2E8F0FF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+        </Label>
+        <Poster uri="pkg:/images/ui/list.png" width="32" height="32" translation="[1022,974]" loadDisplayMode="scaleToFit" />
+        <Label text="Izquierda: Lista" translation="[1064,968]" width="360" height="44" vertAlign="center" color="0xE2E8F0FF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+        </Label>
+      </Group>
       <Poster uri="pkg:/images/ui/menu.png" width="32" height="32" translation="[1442,954]" loadDisplayMode="scaleToFit" />
       <Label text="OK: Menú" translation="[1484,948]" width="140" height="44" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
