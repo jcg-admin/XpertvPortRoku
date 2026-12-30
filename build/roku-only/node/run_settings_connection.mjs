@@ -56,7 +56,7 @@ try {
     assert.deepEqual(outcomes, [...Array(5).fill("PASS"), ...observed]);
     assert.match(result.stdout, phase === "layers-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
   } else {
-    assert.deepEqual(outcomes, Array(phase === "refresh" ? 10 : phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
+    assert.deepEqual(outcomes, Array(phase === "refresh" ? 12 : phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
   }
 } finally {
   rmSync(root, {recursive: true, force: true});
