@@ -41,6 +41,7 @@ sub ActivateMainUi()
     m.enteredHome  = false
     m.introTimer   = invalid
     m.authDone     = v4a26()
+    m.startupScopeRecoveryPending = m.authDone
     m.homeScreen.CallFunc("RetirePlaybackContext")
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
@@ -129,6 +130,11 @@ sub TryEnterHome()
     if m.introDone and m.authDone and not m.enteredHome
         m.enteredHome = true
         ShowHome()
+        ' Conserva Home utilizable y no fuerza reintentos con contexto válido.
+        if m.startupScopeRecoveryPending = true
+            m.startupScopeRecoveryPending = false
+            if m.renewing <> true and CurrentWatchScope() = invalid then RegisterAccount()
+        end if
     end if
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
@@ -201,6 +207,7 @@ sub RetirePortalSetupWork()
 end sub
 sub ShowSetup()
     m.homeResumePending = false
+    m.startupScopeRecoveryPending = false
     RetirePortalSetupWork()
     m.portalRenewalRequired = false
     m.portalRenewalBlocked = false
