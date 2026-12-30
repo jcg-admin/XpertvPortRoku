@@ -46,6 +46,9 @@ if (partialBack || totalContract) symbols.push("Move");
 if (app.includes("ResolveHomeSignalOwner(")) symbols.push("ResolveHomeSignalOwner");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
+if (app.includes("CurrentVodPageCacheKey(")) {
+  blocks.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
+}
 if (app.includes("MergeVodPageRows(")) {
   blocks.push(readFileSync(join(dirname(source), "../../source/VodCatalogPageData.brs"), "utf8"));
 }
