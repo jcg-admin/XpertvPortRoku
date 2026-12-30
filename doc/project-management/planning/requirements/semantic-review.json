@@ -1899,6 +1899,62 @@
       "indexed_sha256": "0e01a63d62eafb7a195d61220cb4973253791d35d2f798093586afa07acbbb75",
       "disposition": "known_test_boundary",
       "basis": "Revisión documental sobre 5ecde879: Q03-05 manifiesto 17/17 íntegros; se comprobaron ocho fuentes 03789bf con modo, blob, tamaño y SHA-256 exactos, iguales a destination_identity declarado. Disposición EXACT_RELOCATION_LAB_ONLY y original_retained; privado 7aea6847 no materializado. Consumer_resolution contiene ocho rutas, 17 prefijos y una dependencia semántica manual; no cubre referencias dinámicas. Igualdad del sucesor se conserva como resultado histórico, sin repetir ejecución ni autorizar migración."
+    },
+    {
+      "unit": "XPR-KU-00067",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "ce45d2b9fc425bf21fd4d555c6909012d2b4577c63a950ee62895cd089f11a5c",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se volvieron a leer como datos ambos PE originales de 1c03939f mediante ManagedImage: 164/164 identidades de artefacto, RVA, nombre, tamaño y SHA-256 de cuerpo coinciden con method_contracts.json. Niveles 57/19 Bridge y 73/15 Installer, cero promociones; firmas completas y D externo no se decodificaron/revalidaron. No se ejecutó EXE ni se acredita C# o Windows."
+    },
+    {
+      "unit": "XPR-KU-00069",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "81f21ae7c7c72bdf8ff74e55e45d9fde3f780367fc41827a7ceb21d90be8bbe4",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se reejecutó test_output_contract.py inc-0011 sobre blobs originales como datos: 10/10, cubre umbral flags, directorio, duplicado, externo, offset, bytes, identidad y Bridge sin recursos. RED previo se conserva como resultado histórico. method-gap-addendum registra 19+5=24 preparados, tres pendientes y Csharp_executed=0; no se compiló ni ejecutó PE candidato."
+    },
+    {
+      "unit": "XPR-KU-00070",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "56134012a4499a0099159824708be06f50670fbfb68dc5faf9d6a2b2d927ca53",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Replay de test_metadata_contract inc-0012: XPR_METADATA_LEGACY=1 rechaza con 12 pruebas y 14 fallas; candidato 12/12, modo -O 12/12, regresión resource10/10. Mutación F02 del tamaño #~ en offset14576 de 5472 a cero se verifica en memoria, sin alterar originales. Límites sintácticos PE32/CLR y no validación semántica, procedencia ni N4/N5."
+    },
+    {
+      "unit": "XPR-KU-00071",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "3f0e60f0f948bcd0cc4128fd271637392d9b31c24c44b758d424de5550bccfe9",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Replay test_callback_preparation inc-0012 2/2 comprueba generación y sustituciones exactas, tres identidades y contexto AcceptLoop. method-gap-resolution registra 24+3=27 preparados, historical_generated_equivalence=false, executed_csharp=0, L5=130/L6=34; las dos identidades generadas son sucesores semánticos. No acredita invocación WinForms, STA, cierre real o autorización de X01."
+    },
+    {
+      "unit": "XPR-KU-00073",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "8ac03d6782872e402b50e699edcce0034f98e6d6447f6fbe9b42e8283a5c9a19",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 6f06a8ca: Cotejo disposition.json coord-0030: evidencia previa ocho PE Roslyn/682 registros CIL, MSBuild ocho construcciones y cuatro pares idénticos, PE32 v2 8/8, hashes PE completos distintos; cinco Bridge/14 léxicos y dos Installer PASS/nueve fallas según recepción. La aceptación registrada es evidencia técnica provisional, sin corrección productiva W02 ni OTA, no se repitió compilación, no se transfiere autorización del TDD localizado."
+    },
+    {
+      "unit": "XPR-KU-00351",
+      "path": "doc/architecture/desktop.rst",
+      "indexed_sha256": "3cd9ddbfcc6a430adada1ef833aec871ecc162ea114cfcebe13b30ee4c8a03a4",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Receipt AS-IS D05-01 conserva huella exacta del parche desktop.rst, custody recovered_verified, documentary partial, acceptance not_granted, privado d20d0d95 no materializado; no se vuelven a afirmar sus callbacks. D03-F01 se contrastó directamente en 561b6bd: DetectEncoder propone QSV/NVENC/AMF y LaunchTranscode sólo ramas QSV/NVENC, resto libx264. Identificación no prueba encoder efectivo, ejecución Windows ni resolución técnica."
+    },
+    {
+      "unit": "XPR-KU-00353",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "94345aa226c93e25f65e194a5ddb698a5ea9cda4e544aedd0bb2165867233f51",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Receipt AS-IS D01-01 conserva huella exacta del parche desktop-delta.rst, estado awaiting_review, documentary partial, acceptance not_granted. Los 164 métodos históricos se verificaron leyendo PE 1c03939f y niveles 130 L5/34 L6 intactos; 27 prioridades del artefacto histórico no son 27 métodos equivalentes. Privado d20d0d95 ausente, no se sustituye identidad CIL ni se concede equivalencia."
+    },
+    {
+      "unit": "XPR-KU-00467",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "99c277eba6fbd64a70bf119a07bfe4ab515c3ec7ca31d4bc599ad01b44b06ff7",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se verificó manifiesto ASIS-0007 12/12 y residual_consumer_dispositions: 19 relaciones repartidas 1/4/3/8/3, execution_performed=false en todas, manifest locator cero. Siete originales citados materializados; siete destinos propuestos no existen en el árbol de revisión, identidad candidata no revalidada. Conservar originales, variantes divergentes y localizadores históricos; no autoriza traslado/retirada, ejecución de consumidores ni BLD07."
     }
   ],
   "bounded_replay": {
