@@ -164,4 +164,16 @@ sub CheckHistoryDescriptor()
     HistoryAdd(continued[0],"vod")
     check_value("A stale continuation cannot be rebound to another scope", before, m.registry.data.historyScopedV1)
     check_value("Changed scope only reads its own legacy history", "vod:Foreign", DescribeHistory())
+    m.historyScope = a
+    before = m.registry.data.historyScopedV1
+    HistoryAdd({contentId:"https://fixture.invalid/secret",name:"Not an identifier"},"vod")
+    HistoryAdd({contentId:"malformed",name:"Protected shape",restricted:{bad:true}},"vod")
+    check_value("URL identities and malformed restriction shapes cannot be stored", before, m.registry.data.historyScopedV1)
+    HistoryAdd({contentId:"scope-old",name:"Stale legacy",_historyScope:b},"vod")
+    check_value("Foreign history cannot be rebound even without a continuation marker", before, m.registry.data.historyScopedV1)
+    HistoryAdd({contentId:"new-movie",title:"Movie via title",posterUrl:"https://fixture.invalid/stream.m3u8",showPosterUrl:"https://fixture.invalid/movie.png",type:"1"},"vod")
+    rows = HistoryItems()
+    check_value("Name fallback and public image candidate exclude playback-like artwork", true, rows[0].name = "Movie via title" and rows[0].posterUrl = "https://fixture.invalid/movie.png" and rows[0].type = "1")
+    HistoryAdd({contentId:"chapter",name:"Another season",_historySeriesMode:true,_historySeriesContentId:"season-two"},"vod")
+    check_value("New descriptors with matching child preserve separate parents", true, HistoryItems()[0]._historySeriesContentId = "season-two" and HomeContinueWatchingRows()[0]._historySeriesContentId = "season")
 end sub

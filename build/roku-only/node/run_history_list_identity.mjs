@@ -38,6 +38,8 @@ const code = [
   ...extract("components/HomeScreen/HomeScreen.brs",["HomeContinueWatchingRows","IsAvailableVodSeasonRow","HasVodSeasonRestrictionShape"]),
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
   ...extract("components/VideoPlayer/vod/VodWatchProgress.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
+  ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]),
+  readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
   readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8")),
@@ -52,7 +54,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "descriptor" ? 14 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
