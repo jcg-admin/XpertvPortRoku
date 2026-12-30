@@ -3075,7 +3075,7 @@ sub RetireVodDetailTask()
     task.UnobserveField("error")
     task.control = "STOP"
 end sub
-sub OpenVodDetail(item as Object)
+sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     if not HasVodSeasonRestrictionShape(item) then return
     if not HasPlayableEpisodeId(item.contentId) then return
     if not WatchContextId(SafeStr(item.contentId)) then return
@@ -3086,7 +3086,11 @@ sub OpenVodDetail(item as Object)
             if not IsWatchScope(owner) or owner <> scope then return
         end if
     end for
-    if IsLocked(item) and m.adultUnlocked <> true then return
+    if titlePinOwner <> invalid
+        if titlePinOwner.scope <> scope or titlePinOwner.contentId <> SafeStr(item.contentId) or titlePinOwner.series <> IsSeries(item) then return
+        if not IsLocked(item) then return
+    end if
+    if IsLocked(item) and m.adultUnlocked <> true and titlePinOwner = invalid then return
     selectedMode = Tern(IsSeries(item), "series", "movie")
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then selectedMode = "movie"
     selectedType = Tern(selectedMode = "series", "0", "1")
@@ -3109,6 +3113,7 @@ sub OpenVodDetail(item as Object)
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     m.vodDetailItem = item
+    m.vodDetailPinGrant = titlePinOwner
     m.vodDetailData = invalid
     m.vodDetailSeries = invalid
     m.vodDetailSeriesData = invalid
@@ -3208,7 +3213,24 @@ sub ApplyVodDetailData(data as Dynamic, cacheKey as Dynamic, fromCache = false a
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
             admitted = HasVodSeasonRestrictionShape(ad)
-            if admitted then admitted = not IsLocked(ad) or m.adultUnlocked = true
+            if admitted and ad.contentId <> invalid
+                admitted = HasPlayableEpisodeId(ad.contentId) and m.vodDetailItem <> invalid
+                if admitted then admitted = SafeStr(ad.contentId) = SafeStr(m.vodDetailItem.contentId)
+            end if
+            scope = CurrentWatchScope()
+            for each field in ["_historyScope","_homeContinueScope"]
+                explicitScope = ad[field]
+                if explicitScope <> invalid
+                    if not IsWatchScope(explicitScope) or explicitScope <> scope then admitted = false
+                end if
+            end for
+            if admitted and IsLocked(ad) and m.adultUnlocked <> true
+                grant = m.vodDetailPinGrant
+                admitted = false
+                if grant <> invalid and m.vodDetailItem <> invalid
+                    admitted = grant.scope = scope and grant.contentId = SafeStr(m.vodDetailItem.contentId) and grant.series = IsSeries(m.vodDetailItem)
+                end if
+            end if
             if not admitted
                 m.vodDetailData = invalid
                 m.vodDetailSeriesData = invalid
@@ -3270,6 +3292,7 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail(restoreFocus = true as Boolean)
+    m.vodDetailPinGrant = invalid
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
@@ -3856,21 +3879,6 @@ sub EnterVodSeasonEpisodes()
     m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
 end sub
 
-function HasVodSeasonRestrictionShape(row as Object) as Boolean
-    if Type(row) <> "roAssociativeArray" then return false
-    ' Ausencia válida; un valor desconocido nunca equivale a contenido público.
-    if row.isLock <> invalid
-        lockType = LCase(Type(row.isLock))
-        if lockType <> "boolean" and lockType <> "roboolean" then return false
-    end if
-    if row.restricted <> invalid
-        kind = LCase(Type(row.restricted))
-        if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return false
-        value = SafeStr(row.restricted)
-        if value <> "0" and value <> "1" then return false
-    end if
-    return true
-end function
 function IsAvailableVodSeasonRow(row as Object) as Boolean
     return HasVodSeasonRestrictionShape(row) and not IsLocked(row)
 end function
@@ -4743,8 +4751,7 @@ sub UnlockAndOpenPending()
                 if not IsWatchScope(explicitScope) or explicitScope <> owner.scope then return
             end if
         end for
-        m.adultUnlocked = true
-        OpenVodDetail(item)
+        OpenVodDetail(item,owner)
         return
     end if
     if context = "fullchannel"
@@ -4788,6 +4795,7 @@ sub PinCancel()
     m.adultPendingCat = -1
     m.pinMode         = ""
     m.pinVodDetailOwner = invalid
+    m.vodDetailPinGrant = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
     if IsLiveSection(m.NAV[m.navIdx].id) and m.gridState = "locked"
@@ -6320,6 +6328,7 @@ sub RetirePinContext()
     m.pinMode = ""
     m.pinContext = ""
     m.pinVodDetailOwner = invalid
+    m.vodDetailPinGrant = invalid
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.adultUnlocked = false

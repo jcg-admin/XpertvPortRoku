@@ -199,7 +199,7 @@ sub CheckSearchSeriesDetailKind()
 end sub
 
 function CurrentWatchScope() as Dynamic
-    return invalid
+    return m.scope
 end function
 
 
@@ -230,11 +230,13 @@ sub ResetAdmission()
     ResetDetail()
     m.detailTask=invalid : m.vodDetailMode="" : m.vodDetailLoading=false
     m.vodDetailItem=invalid : m.vodDetailData=invalid
-    m.content={visible:true} : m.rail={visible:true} : m.vodDetailOverlay={visible:false}
+    m.content={visible:true} : m.rail={visible:true} : m.vodDetailOverlay={visible:false,RemoveChildren:FixtureRemoveChildren,GetChildren:FixtureGetChildren}
     m.top={SetFocus:FixtureFocus} : m.seriesMode=false
     m.adultUnlocked=false : m.adultPendingIdx=-1 : m.adultPendingCat=-1
     m.pinContext="" : m.pinRequests=0 : m.closed=0 : m.notice=""
     m.played=invalid : m.playRequests=0
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.vodMetadataCache=invalid : m.vodDetailPinGrant=invalid
 end sub
 sub CheckDirectAdmission()
     ResetAdmission()
@@ -255,9 +257,29 @@ sub CheckDirectAdmission()
     OpenItem(0)
     check_value("Known locked catalog row requires PIN before detail task",true,m.pinRequests=1 and m.retries=0 and m.adultPendingIdx=0)
     if m.adultPendingIdx=0 then UnlockAndOpenPending()
-    check_value("Accepted PIN opens detail without starting playback",true,m.adultUnlocked and m.retries=1 and m.vodDetailItem.contentId="locked" and m.played=invalid)
+    check_value("Accepted PIN opens detail without starting playback",true,not m.adultUnlocked and m.vodDetailPinGrant<>invalid and m.retries=1 and m.vodDetailItem.contentId="locked" and m.played=invalid)
     if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"locked",restricted:"1",title:"Allowed"}}))
     check_value("Authorized known locked response retains normal detail",true,m.vodDetailData<>invalid and m.vodDetailData.title="Allowed")
+    HandleVodDetailKey("back")
+    check_value("Back retires title A authorization and returns to catalog",true,not m.adultUnlocked and not m.vodDetailOverlay.visible)
+    m.items=[{contentId:"locked-B",name:"Locked B",restricted:"1"}]
+    OpenItem(0)
+    check_value("Title B after Back requires new PIN and no detail dispatch",true,m.pinRequests=2 and m.retries=1 and m.adultPendingIdx=0)
+    ResetAdmission()
+    m.adultUnlocked=true
+    m.items=[{contentId:"category-A",name:"Category A",restricted:"1"}]
+    OpenItem(0)
+    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{title:"Category A",restricted:"1"}}))
+    HandleVodDetailKey("back")
+    m.items=[{contentId:"category-B",name:"Category B",restricted:"1"}]
+    OpenItem(0)
+    check_value("Existing category grant survives detail Back independent of title PIN",true,m.adultUnlocked and m.retries=2 and m.pinRequests=0)
+    for each response in [{contentId:"unrelated",title:"Wrong identity"},{contentId:["bad"],title:"Malformed identity"},{contentId:"public",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{contentId:"public",_homeContinueScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+        ResetAdmission()
+        OpenVodDetail({contentId:"public",name:"Public"})
+        if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:response}))
+        check_value("Explicit foreign or malformed response cannot remain playable",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="")
+    end for
     ResetAdmission()
     m.items=[{contentId:"first",name:"First",restricted:"1"}]
     OpenItem(0)
@@ -270,11 +292,11 @@ sub CheckDirectAdmission()
     PlayVodDetail()
     check_value("Play before owned detail response cannot start playback",0,m.playRequests)
     if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",restricted:"unknown",title:"Rejected"}}))
-    check_value("Malformed owned response cannot render or stay playable",true,m.vodDetailData=invalid and m.closed=1 and m.vodDetailMode="" and not m.vodDetailLoading)
+    check_value("Malformed owned response cannot render or stay playable",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="" and not m.vodDetailLoading)
     ResetAdmission()
     OpenVodDetail({contentId:"public",name:"Public"})
     if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",isLock:true,title:"Unapproved"}}))
-    check_value("Newly revealed restriction cannot bypass existing PIN",true,m.vodDetailData=invalid and m.closed=1 and m.vodDetailMode="")
+    check_value("Newly revealed restriction cannot bypass existing PIN",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="")
 end sub
 
 
@@ -287,3 +309,16 @@ end function
 function PcBridge_LoadHost() as String
     return ""
 end function
+
+
+function FixtureGetChildren(count as Integer, index as Integer) as Object
+    return []
+end function
+sub FixtureRemoveChildren(children as Object)
+end sub
+sub RetireVodDetailPoster()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailProbe()
+end sub

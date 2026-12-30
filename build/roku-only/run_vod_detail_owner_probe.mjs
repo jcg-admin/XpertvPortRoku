@@ -22,7 +22,7 @@ const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayab
 const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
 const trace = app.includes("sub LogVodDetailTrace(") ? ["LogVodDetailTrace"] : [];
 const cacheHelpers = app.includes("sub ApplyVodDetailData(") ? ["ApplyVodDetailData","VodContentVersion"] : [];
-const code = [...(admission?["OpenItem","DoOpenItem","UnlockAndOpenPending","PlayVodDetail"]:[]), ...cacheHelpers, ...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const code = [...(admission?["OpenItem","DoOpenItem","UnlockAndOpenPending","PlayVodDetail","CloseVodDetail","HandleVodDetailKey"]:[]), ...cacheHelpers, ...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
@@ -34,7 +34,9 @@ if (cacheHelpers.length) {
 }
 if (app.includes("AdmitVodEpisodes(")) {
   code.push(metadataSource("VodSeasonPresentation.brs"));
-  for (const name of ["IsAvailableVodSeasonRow", "IsLocked", ...(app.includes("function HasVodSeasonRestrictionShape(") ? ["HasVodSeasonRestrictionShape"] : [])]) {
+  const restriction = metadataSource("ProtocolAndParentalControls.brs");
+  code.push(restriction.match(/^function HasVodSeasonRestrictionShape\([^\n]*\)[\s\S]*?^end function/m)[0]);
+  for (const name of ["IsAvailableVodSeasonRow", "IsLocked"]) {
     const match = app.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match, name);
     code.push(match[0]);
@@ -57,6 +59,7 @@ try {
   writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function\nfunction IncludeObserverCase() as Boolean\nreturn ${observerCase}\nend function\nfunction IncludeAdmissionCase() as Boolean\nreturn ${admission}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
     (name) => {
       let fixture = readFileSync(new URL(name, base), "utf8");
+      if (admission) fixture = fixture.replace(/^sub CloseVodDetail\([^\n]*\)[\s\S]*?^end sub/m,"");
       if (!searchSeries) fixture = fixture.replace("    CheckSearchSeriesDetailKind()\n", "");
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
       if (!episodeAdmission) fixture = fixture.replace("    CheckEpisodeAdmission()\n", "");
@@ -74,7 +77,7 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : admission ? 26 : observerCase ? 32 : searchSeries ? 18 : historyEpisode || episodeAdmission ? 16 : 14);
+    assert.equal(observed.length, phase === "red" ? 8 : admission ? 33 : observerCase ? 32 : searchSeries ? 18 : historyEpisode || episodeAdmission ? 16 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
     assert.equal(fails, phase === "red" ? 6 : phase === "observer-red" ? 18 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);
