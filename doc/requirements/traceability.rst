@@ -1462,3 +1462,50 @@ SET-01 y SET-02 permanecen P1 en paralelo; no se cambian prioridades
 de los criterios por su clave compartida. LAB-0013 no seleccionado
 en este corte; no se modifica LAB-0012, C06, BLD07, Quality Gate
 ni la condición VISTA PREVIA de RTM.
+
+Siguiente ola de candidatos locales (Inicio, catálogo y Ajustes)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los siguientes incrementos pertenecen al desarrollo local, no
+a la línea experimental. Integraciones locales observadas
+d38a9ec3, f96a1177, b9ed590a, 255fd0ed y 116aeceb; sin declarar
+CI hospedada del combinado ni aceptación de LAB-0013.
+
+* 9d070bf5, CAT-02/CAT-03 / catalog-pagination-owner: snapshot
+  de búsqueda conserva consulta/filtro y edad original al regresar,
+  sólo descriptores admitidos (128 filas, límite 131072 caracteres),
+  caduca a 120 s o retroceso de reloj; elimina resultados vencidos,
+  no consulta y exige OK para actualización. Cambio de contexto
+  no autoriza reutilizar filas ajenas. Sin medición HTTP ni red.
+* e1ec1fba, HOME-01 / application-state-restoration: fila local
+  de vistos recientemente, independiente de Continuar viendo y
+  Explorar catálogo, proyecta sólo historial VOD admitido; regreso
+  por título y padre exactos, sin autoplay ni paginación remota.
+  21 controles dirigidos reportados; falta presentación y mando
+  físicos. No constituye sistema de recomendaciones.
+* 424b24d9, SET-01/VID-05 / storage-preferences-boundary y
+  native-media-selection: preferencia inicial Automático, 480,
+  720, 1080 y 2160 validada con readback; la capacidad nativa
+  precede al ranking de distancia en calidad, no oculta variantes
+  ni convierte códec. Regresión independiente de reproducción
+  autorizada y verificación de resolución real pendientes.
+* bfc297f1, UX-02/SET-02 / scenegraph-navigation-controls y
+  connectivity-diagnostics-provenance: diagnóstico conserva
+  foco y dueño de overlay; reinicio de sesión técnica exige OK
+  posterior a liberar tecla, no agrega login de usuario. 13
+  controles dirigidos reportados, no acreditan Portal real.
+* d2979e79, CAT-02/LIVE-01/SEC-01 /
+  catalog-pagination-owner y parental-policy-boundary:
+  caracterización del parser Live sin cambio productivo; distingue
+  alias omitido de lista explícitamente vacía y preserva caché,
+  filas y foco válidos. 16 controles y tres mutaciones negativas
+  reportadas; no confundir la caracterización con corrección
+  de flujo real o acceso efectivo al proveedor.
+
+Siguiente WIP en claves existentes: LIVE-01 búsqueda por canal
+(ya en ejecución separada, evitar duplicar ownership); SET-02
+retiro explícito de caché recreable sin tocar persistencia;
+SET-01 preferencia reanudar con lectura efectiva por Video.
+Conservar los criterios de la revisión de P0/P1 anterior y no
+afirmar cierre hasta que el candidato exacto supere verificación
+independiente, CI y sus condiciones de aceptación aplicables.

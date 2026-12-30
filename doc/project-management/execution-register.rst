@@ -77,3 +77,9 @@ POST: PR #25 integrado en experimental f8ccce6612d6661e1969bae09db5e59d33e89320;
 CI 52716941219 y limpieza 52717303258 SUCCESS comprobadas. PM
 libera la dependencia de #25 para continuar #28; no da por
 integrado #28 ni acepta producto en este corte.
+
+POST: conciliación #28 integrada en 1fe67699ac5d828365cd5da1108f0329c3a84635,
+preservando 65166f0d y el merge be025f25. Rechazo inicial por
+conflicto conservado, recepción separada 52718211958, CI
+52718420380 y limpiezas 52718754332/52718997880 SUCCESS.
+Concluye esta recuperación puntual, no la cualificación del motor.
