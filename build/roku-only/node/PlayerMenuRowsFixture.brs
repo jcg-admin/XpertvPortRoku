@@ -114,6 +114,10 @@ sub CheckEpisodeNavigationMenu()
     m.top.episodeNavigation.nextSeriesId = "next-season"
     rows = BuildPlayerMenuRows()
     check_value("Cross-season menu carries distinct parent despite equal child", true, rows[8].episode.targetId = "child" and rows[8].episode.targetSeriesId = "next-season")
+    m.top.episodeNavigation.nextId = ""
+    m.top.episodeNavigation.nextPending = true
+    rows = BuildPlayerMenuRows()
+    check_value("Unloaded season exposes loading intent without fake child", true, rows[8].episode.targetId = "" and rows[8].episode.targetSeriesId = "next-season" and rows[8].episode.pending = true and rows[8].val = "Cargar episodios")
     m.top.vodContentId = "other"
     check_value("A retired origin cannot advertise a neighbor", 7, BuildPlayerMenuRows().Count())
 end sub

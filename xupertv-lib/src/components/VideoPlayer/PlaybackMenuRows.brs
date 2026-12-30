@@ -66,6 +66,8 @@ function BuildPlayerMenuRows() as Object
             nextSeries = SafeStr(episode.nextSeriesId)
             if nextSeries = "" then nextSeries = episode.seriesId
             if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,targetSeriesId:previousSeries,direction:"previous"}})
+            if episode.previousPending = true and previousSeries <> episode.seriesId then rows.Push({id:"previousEpisode",label:"Temporada anterior",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:previousSeries,pending:true,direction:"previous"}})
+            if episode.nextPending = true and nextSeries <> episode.seriesId then rows.Push({id:"nextEpisode",label:"Temporada siguiente",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:nextSeries,pending:true,direction:"next"}})
             if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,targetSeriesId:nextSeries,direction:"next"}})
         end if
     end if
