@@ -3,11 +3,26 @@ function SamePoster(other as Object) as Boolean
 end function
 sub AddPosterField(name as String, kind as String, alwaysNotify as Boolean)
 end sub
-sub ObservePosterField(field as String, callback as String)
+function ObservePosterField(field as String, callback as String) as Boolean
     m.observed = callback
+    return true
+end function
+sub UnobservePosterField(field as String)
+    m.observed = invalid
 end sub
+function PosterChild(kind as String) as Object
+    m.childCount++
+    node = {visible:false}
+    if kind = "BusySpinner"
+        node.poster = {}
+        m.spinner = node
+    else if kind = "Label"
+        m.label = node
+    end if
+    return node
+end function
 function NewPoster(identifier as String) as Object
-    return {identifier:identifier, IsSameNode:SamePoster, AddField:AddPosterField, ObserveField:ObservePosterField}
+    return {identifier:identifier, childCount:0, spinner:{visible:false,control:"stop"},label:{visible:false,text:""}, IsSameNode:SamePoster, AddField:AddPosterField, ObserveField:ObservePosterField, UnobserveField:UnobservePosterField, CreateChild:PosterChild}
 end function
 function StatusSender() as Object
     return m.poster
@@ -16,6 +31,7 @@ function StatusValue() as String
     return m.status
 end function
 function PosterStatus(poster as Object, status as String) as Object
+    poster.loadStatus = status
     return {poster:poster, status:status, GetRoSGNode:StatusSender, GetData:StatusValue}
 end function
 sub Main()
@@ -29,17 +45,20 @@ sub Main()
     detail = "https://metadata.invalid/images/second.png"
     blank = NewPoster("blank")
     SetupVodDetailPoster(blank, {}, invalid, 400, 600)
-    check_value("Missing detail art shows the packaged placeholder without a watcher", true, blank.uri = placeholder and blank.observed = invalid)
+    check_value("Missing detail art displays a no-cover label without a watcher", true, blank.uri = "" and blank.observed = invalid and blank.label <> invalid and blank.label.visible and blank.label.text = "Sin portada" and not blank.spinner.visible)
     active = NewPoster("active")
     SetupVodDetailPoster(active, {posterUrl:catalog}, {posterUrl:detail}, 260, 390)
-    check_value("Known art loads first with a placeholder for loading and failure", true, active.uri = catalog and active.loadingBitmapUri = placeholder and active.failedBitmapUri = placeholder)
+    check_value("Known art loads first with one centered spinner", true, active.uri = catalog and active.spinner <> invalid and active.spinner.visible and active.spinner.control = "start" and active.spinner.translation[0] = 104 and active.spinner.translation[1] = 169 and not active.label.visible)
     OnPosterLoadStatus(PosterStatus(active, "failed"))
     check_value("Failed catalog art can use artwork from current detail metadata", detail, active.uri)
+    check_value("An intermediate fallback keeps loading state", true, active.spinner.visible and active.spinner.control = "start")
     OnPosterLoadStatus(PosterStatus(active, "ready"))
+    check_value("Loaded artwork stops and hides the spinner and placeholder", true, not active.spinner.visible and active.spinner.control = "stop" and not active.label.visible)
     check_value("Metadata artwork does not mark the catalog host dead", true, m.workingImageHostSet["metadata.invalid"] = true and not m.deadImageHosts.DoesExist("catalog.invalid"))
     OnPosterLoadStatus(PosterStatus(active, "failed"))
     OnPosterLoadStatus(PosterStatus(active, "failed"))
-    check_value("Exhausted detail fallbacks remain bounded with a visible placeholder", true, active.retried and active.uri = catalog and active.failedBitmapUri = placeholder)
+    OnPosterLoadStatus(PosterStatus(active, "failed"))
+    check_value("Exhausted detail fallbacks remain bounded with an explicit no-cover label", true, active.retried and active.label.visible and not active.spinner.visible and active.spinner.control = "stop")
     m.workingImageHostSet = {}
     m.workingImageHosts = []
     prior = NewPoster("prior")
@@ -47,5 +66,13 @@ sub Main()
     SetupVodDetailPoster(NewPoster("replacement"), {}, invalid, 400, 600)
     OnPosterLoadStatus(PosterStatus(prior, "ready"))
     check_value("Late status from a replaced poster cannot mark its host active", 0, m.workingImageHosts.Count())
+    check_value("Replacing detail stops old spinner and detaches observer", true, not prior.spinner.visible and prior.spinner.control = "stop" and prior.observed = invalid)
+    loading = NewPoster("closing")
+    SetupVodDetailPoster(loading, {posterUrl:catalog}, invalid, 400, 600)
+    RetireVodDetailPoster()
+    check_value("Detail closure retires an active animation and observer", true, loading.spinner.control = "stop" and not loading.spinner.visible and loading.observed = invalid and m.vodDetailPoster = invalid)
+    tile = NewPoster("grid")
+    SetupPoster(tile, {posterUrl:catalog}, 160, 240, "scaleToFill")
+    check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
     print "FAILURES="; m.failures
 end sub

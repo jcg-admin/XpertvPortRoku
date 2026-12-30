@@ -170,3 +170,6 @@ sub CheckEpisodeProgressMarker()
     check_value("An unknown season never claims progress or reads ambiguous records", true, not markerFound and m.watchRegistry.reads = 1)
     m.watchRegistry = invalid
 end sub
+
+sub RetireVodDetailPoster()
+end sub

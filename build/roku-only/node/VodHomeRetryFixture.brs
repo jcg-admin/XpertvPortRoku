@@ -60,3 +60,6 @@ function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value
 end function
+
+sub RetireVodDetailPoster()
+end sub

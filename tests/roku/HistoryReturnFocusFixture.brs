@@ -69,3 +69,6 @@ function ChildrenStub(count as Integer, start as Integer) as Object
 end function
 sub RemoveChildrenStub(children as Object)
 end sub
+
+sub RetireVodDetailPoster()
+end sub

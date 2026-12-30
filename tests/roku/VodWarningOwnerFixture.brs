@@ -76,3 +76,6 @@ end sub
 sub RecordUnobserve(field as String)
     m.removed = field
 end sub
+
+sub RetireVodDetailPoster()
+end sub
