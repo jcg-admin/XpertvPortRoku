@@ -11,9 +11,11 @@ function routine(body,name) {
   assert.ok(match,name);
   return match[0];
 }
-const code=["OnPlayerState","SavePendingLive","IsLiveSection"].map(name=>routine(home,name)
+const code=["OnPlayerState","SavePendingLive","IsLiveSection","ReadLastLiveRows","ProjectLastLiveRecord"].map(name=>routine(home,name)
   .replace('CreateObject("roRegistrySection", "jglcustoms")',"FakeLiveRegistry()"));
 code.push(routine(util,"SafeStr"));
+const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+code.push(routine(scope,"IsWatchScope"),routine(scope,"WatchContextId"));
 const work=mkdtempSync(join(tmpdir(),"xpr-live-last-owner-"));
 try {
  const script=join(work,"Probe.brs");

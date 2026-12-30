@@ -41,6 +41,8 @@ sub ActivateMainUi()
     m.enteredHome  = false
     m.introTimer   = invalid
     m.authDone     = v4a26()
+    m.homeScreen.CallFunc("RetirePlaybackContext")
+    m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
     m.setupScreen.SetFocus(true)
@@ -188,6 +190,8 @@ sub ShowSetup()
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
+    m.homeScreen.CallFunc("RetirePlaybackContext")
+    m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
     m.setupScreen.busy    = true
@@ -201,6 +205,7 @@ sub ShowHome()
     m.enteredHome = true
     m.setupScreen.busy    = false
     m.setupScreen.visible = false
+    m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = true
     if SceneHasVisibleOverlay(m.settingsScreen, m.debugScreen)
         ' La renovación no debe reiniciar el catálogo ni quitar el foco modal.
@@ -227,6 +232,7 @@ sub OnDebugAction(event as Object)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
+        m.homeScreen.CallFunc("RetirePlaybackContext")
         v4a24()
         CloseDebug()
         ShowSetup()
@@ -334,6 +340,10 @@ sub OnRenewActive(event as Object)
             portalCode = firstEntry.portalCode
         end if
     end if
+    nextWatchScope = BuildVerifiedWatchScope(data, portalCode)
+    if m.enteredHome and (nextWatchScope = invalid or nextWatchScope <> CurrentWatchScope())
+        m.homeScreen.CallFunc("RetirePlaybackContext")
+    end if
     id = v4a27()
     v4a23({
         sn:         m.newSn,
@@ -343,6 +353,7 @@ sub OnRenewActive(event as Object)
         userId:     data.userId,
         userToken:  SafeStr(data.userToken),
         portalCode: portalCode,
+        watchScope: nextWatchScope,
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false

@@ -37,6 +37,8 @@ const parts = [
     ? [routine(readFileSync(join(source, "source/DebugStatusPresentation.brs"), "utf8"), "AppendVodDiagnostic")]
     : []),
   ...(retry ? [startVod,
+    ...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","HasVodSeasonRestrictionShape","IsLocked","IsCatAdult"].map(name=>routine(home,name)),
+    readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
     fixture.replace(routine(fixture, "Main"), "").replace(routine(fixture, "StartVodPlayback"), ""),
     readFileSync(new URL("VodHomeRetryFixture.brs", import.meta.url), "utf8")] : [fixture
     .replace(phase === "red" || phase === "red-retired-terminal" ? "    CheckPlayingOwnership()" : "\0", "")

@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const [source,brs]=process.argv.slice(2);
+const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+const code=["BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","OnVodNextEpisodeChoice","RetireVodDetailWarning"] : [])].map(name=>{
+  const match=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
+  assert.ok(match,name);
+  return match[0].replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeNextDialog()");
+});
+const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
+try {
+  const program=join(dir,"probe.brs");
+  writeFileSync(program,[...code,readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
+    ...["VodEpisodeNavigationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
+  assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+  process.stdout.write(result.stdout);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,31);
+  assert.doesNotMatch(result.stdout,/^FAIL /m);
+} finally {rmSync(dir,{recursive:true,force:true});}

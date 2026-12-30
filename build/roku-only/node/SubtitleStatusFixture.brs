@@ -25,7 +25,8 @@ end function
 sub RemoveFixtureFile(path as String)
     m.removals = m.removals + 1
 end sub
-function BytesToUtf8(bytes as Object) as String
+function BytesToUtf8(bytes as Object) as Dynamic
+    if m.invalidEncoding = true then return invalid
     if m.emptyResponse = true then return ""
     return "1" + Chr(10) + "00:00:01,000 --> 00:00:02,000" + Chr(10) + "Texto desde archivo"
 end function
@@ -100,6 +101,15 @@ sub Main()
         m.status = 200
         RunSrt()
         check_value("Missing byte array rejects downloaded payload and removes temp", true, m.top.resultCode = "local_read_error" and m.fetches.Join("|") = "file" and m.removals = 1 and m.top.cues.Count() = 0)
+    end if
+    if m.checkInvalidEncoding
+        m.top = {url:"https://subtitles.invalid/fixture.srt", cues:[], resultCode:""}
+        m.status = 200
+        m.readOk = true
+        m.invalidEncoding = true
+        m.fetches = []
+        RunSrt()
+        check_value("Invalid declared encoding reports distinct failure and no cues", true, m.top.resultCode = "invalid_encoding" and m.top.cues.Count() = 0 and m.fetches.Join("|") = "file")
     end if
     print "FAILURES="; m.failures
 end sub

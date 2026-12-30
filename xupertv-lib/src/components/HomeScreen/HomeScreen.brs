@@ -74,7 +74,8 @@ sub init()
     m.favToastTimer = invalid
     m.uiNotice      = ""
     m.uiNoticeTimer = invalid
-    FavLoad()
+    m.favoritesPersistenceSuspended = true
+    m.favoritesScope = invalid
     m.catCache    = {}
     m.itemCache   = {}
     m.vodCodecCache = CodecCache_Load()
@@ -90,7 +91,7 @@ sub init()
     m.itemTask    = invalid
     m.started = false
     m.startupActive = false
-    m.startupRecord = LastLiveLoad()
+    m.startupRecord = invalid
     m.startupTriedCats = {}
     m.startupFallbackUsed = false
     m.startupPlayback = false
@@ -120,6 +121,8 @@ sub init()
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
+    m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
+    m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -206,9 +209,45 @@ sub UpdateClock()
     t.ToLocalTime()
     m.clockLabel.text = FormatClock12h(t)
 end sub
+sub RefreshHistoryScope()
+    if m.NAV = invalid then return
+    if m.NAV[m.navIdx].id <> "history" then return
+    scope = CurrentWatchScope()
+    if scope = m.historyRenderScope then return
+    m.historyRenderScope = scope
+    m.historyScopeNeedsReload = true
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.gridState = "empty"
+    if m.vodDetailMode <> "" then CloseVodDetail(false)
+    if m.player <> invalid and m.player.visible then ClosePlayer(false)
+    m.vodDetailItem = invalid
+    m.vodDetailData = invalid
+    m.vodDetailSeries = invalid
+    m.vodDetailSeriesData = invalid
+    m.lastVodPlaybackItem = invalid
+    m.vodRetrySnapshot = invalid
+    m.vodErrorActive = false
+    m.vodErrorDetail = invalid
+    RenderGrid()
+end sub
 sub OnStart(event as Object)
     if event.GetData() <> true then return
     if m.started
+        if m.catalogContextNeedsReload = true
+            FavLoad(true)
+            m.catalogContextNeedsReload = false
+            m.top.sessionRenewed = false
+            LoadCategoriesForSection()
+            return
+        end if
+        if m.historyScopeNeedsReload = true and m.NAV[m.navIdx].id = "history"
+            m.top.sessionRenewed = false
+            LoadCategoriesForSection()
+            return
+        end if
         if m.top.sessionRenewed
             m.top.sessionRenewed = false
             if m.retryColumns = true and m.NAV[m.navIdx].id = "vivo"
@@ -218,6 +257,9 @@ sub OnStart(event as Object)
         return
     end if
     m.started = true
+    FavLoad(true)
+    m.startupRecord = LastLiveLoad()
+    m.catalogContextNeedsReload = false
     m.top.SetFocus(true)
     m.region = "grid"
     m.startupActive = true
@@ -305,6 +347,8 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         return
     end if
     if nav.id = "history"
+        m.historyRenderScope = CurrentWatchScope()
+        m.historyScopeNeedsReload = false
         m.categories = []
         m.rawItems   = HistoryItems()
         ApplyVodFilter(false)
@@ -404,7 +448,7 @@ sub OnCategoriesResp(event as Object)
     end if
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCache[nav.id] = cats
+    m.catCacheOrder = StoreCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4)
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -627,6 +671,7 @@ sub LoadItemsForCurrentCategory()
         errorObserved = candidate.ObserveField("error", "OnItemsError")
         if responseObserved = true and errorObserved = true
             m.activeItemCacheKey = cacheKey
+            m.activeItemCacheContext = cacheKey
             m.itemTask = candidate
             candidate.control = "RUN"
             return
@@ -646,13 +691,46 @@ sub LoadItemsForCurrentCategory()
     end if
     SetGridError("channelList", "operation_unavailable")
 end sub
+function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key as String, rows as Object, limit as Integer) as Object
+    ' FIFO por última incorporación. Un reemplazo entra al final y nunca
+    ' se elimina a sí mismo; los resultados visibles siguen en m.items.
+    order = []
+    known = {}
+    if previousOrder <> invalid
+        for each oldKey in previousOrder
+            if oldKey <> key and cache[oldKey] <> invalid and known[oldKey] = invalid
+                order.Push(oldKey)
+                known[oldKey] = true
+            end if
+        end for
+    end if
+    ' Si la caché se reinició o se recibió una entrada anterior, reconstruir
+    ' sólo desde las claves existentes, con orden estable.
+    remaining = cache.Keys()
+    remaining.Sort()
+    for each oldKey in remaining
+        if oldKey <> key and known[oldKey] = invalid then order.Push(oldKey)
+    end for
+    cache[key] = rows
+    order.Push(key)
+    while order.Count() > limit
+        cache.Delete(order.Shift())
+    end while
+    return order
+end function
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
     cacheKey = m.activeItemCacheKey
+    if m.activeItemCacheContext <> invalid
+        if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
+        currentKey = m.NAV[m.navIdx].id + ":" + GetCatId(m.categories[m.catIdx]).ToStr()
+        if currentKey <> m.activeItemCacheContext then return
+    end if
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     items = []
@@ -689,7 +767,7 @@ sub OnItemsResp(event as Object)
     end if
     m.items     = items
     if cacheKey <> invalid and cacheKey <> ""
-        m.itemCache[cacheKey] = items
+        m.itemCacheOrder = StoreCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12)
     end if
     m.gridIdx   = 0
     m.rowOffset = 0
@@ -701,6 +779,12 @@ sub OnItemsResp(event as Object)
     ContinueLiveResume()
 end sub
 sub OnVodItemsResp(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.itemTask = invalid then return
+    if not m.itemTask.IsSameNode(sender) or not IsVodSection(m.NAV[m.navIdx].id) then return
+    m.itemTask = invalid
+    sender.UnobserveField("rawResp")
+    sender.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     items = []
     seen = {}
@@ -729,6 +813,7 @@ sub OnItemsError(event as Object)
     if not m.itemTask.IsSameNode(sender) then return
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     if Api_LicenseGone(event.GetData()) then return
     if m.startupActive
         if TryNextStartupCategory() then return
@@ -756,13 +841,57 @@ function GetCatId(cat as Object) as Integer
     if cat.columnId <> invalid then return cat.columnId
     return 0
 end function
-function LastLiveLoad() as Dynamic
-    reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("lastLive") then return invalid
-    data = ParseJSON(reg.Read("lastLive"))
-    if data = invalid or Type(data) <> "roAssociativeArray" then return invalid
-    return data
+function ProjectLastLiveRecord(data as Dynamic) as Dynamic
+    if Type(data) <> "roAssociativeArray" then return invalid
+    if not IsWatchScope(data.scope) then return invalid
+    if Type(data.protected) <> "Boolean" and Type(data.protected) <> "roBoolean" then return invalid
+    if data.protected <> false then return invalid
+    if not WatchContextId(data.provider) or not WatchContextId(data.channelId) or not WatchContextId(data.categoryId) or not WatchContextId(data.channelCode) then return invalid
+    record = {scope:data.scope, provider:data.provider, categoryId:data.categoryId, channelId:data.channelId, channelCode:data.channelCode, protected:false}
+    if WatchContextId(data.apiId) then record.apiId = data.apiId
+    name = data.categoryName
+    if Type(name) = "String" or Type(name) = "roString"
+        if Len(name) <= 128
+            plain = true
+            for i = 1 to Len(name)
+                ch = Mid(name,i,1)
+                if Asc(ch) < 32 or Instr(1,":/?&=",ch) > 0 then plain = false
+            end for
+            if plain then record.categoryName = name
+        end if
+    end if
+    return record
 end function
+function ReadLastLiveRows(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("lastLiveScopedV1") then return []
+    raw = reg.Read("lastLiveScopedV1")
+    if Len(raw) > 32768 then return invalid
+    rows = ParseJSON(raw)
+    if Type(rows) <> "roArray" then return invalid
+    seen = {}
+    safe = []
+    for each rawRecord in rows
+        record = ProjectLastLiveRecord(rawRecord)
+        if record = invalid then return invalid
+        if seen.DoesExist(record.scope) then return invalid
+        seen[record.scope] = true
+        safe.Push(record)
+    end for
+    return safe
+end function
+function LastLiveLoad() as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    rows = ReadLastLiveRows(reg)
+    if rows = invalid then return invalid
+    for each record in rows
+        if record.scope = scope and record.provider = LiveProviderId() and CurrentWatchScope() = scope then return record
+    end for
+    return invalid
+end function
+
 function LiveProviderId() as String
     s = v4a25()
     return SafeStr(s.portalCode)
@@ -776,32 +905,66 @@ end function
 sub SavePendingLive()
     data = m.pendingLiveSave
     m.pendingLiveSave = invalid
-    if data = invalid or data.protected = true then return
-    sig = SafeStr(data.provider) + "|" + SafeStr(data.categoryId) + "|" + SafeStr(data.channelId)
-    m.liveSessionChannelId = SafeStr(data.channelId)
-    m.liveSessionCatId = SafeStr(data.categoryId)
+    record = ProjectLastLiveRecord(data)
+    if record = invalid then return
+    if record.scope <> CurrentWatchScope() or record.provider <> LiveProviderId() then return
+    sig = FormatJson(record)
+    m.liveSessionChannelId = record.channelId
+    m.liveSessionCatId = record.categoryId
     m.savedLiveCatIdx = m.catIdx
     if sig = m.lastSavedSignature then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if reg = invalid then return
+    rows = ReadLastLiveRows(reg)
+    if rows = invalid then return
+    out = [record]
+    for each old in rows
+        if old.scope <> record.scope then out.Push(old)
+    end for
+    encoded = FormatJson(out)
+    ' Conserva el registro histórico sin asignarle una cuenta desconocida.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> record.scope then return
     existing = ""
-    if reg.Exists("lastLive") then existing = reg.Read("lastLive")
-    encoded = FormatJson(data)
+    if reg.Exists("lastLiveScopedV1") then existing = reg.Read("lastLiveScopedV1")
     if existing <> encoded
-        if not reg.Write("lastLive", encoded) then return
+        if not reg.Write("lastLiveScopedV1", encoded) then return
     end if
     if not reg.Flush() then return
     m.lastSavedSignature = sig
-    m.startupRecord = data
+    m.startupRecord = record
 end sub
-sub FavLoad()
+function ReadFavoriteGroups(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("favoritesScopedV1") then return []
+    raw = reg.Read("favoritesScopedV1")
+    if Len(raw) > 32768 then return invalid
+    groups = ParseJSON(raw)
+    if Type(groups) <> "roArray" then return invalid
+    seen = {}
+    for each group in groups
+        if Type(group) <> "roAssociativeArray" then return invalid
+        if not IsWatchScope(group.scope) or Type(group.items) <> "roArray" then return invalid
+        if seen.DoesExist(group.scope) then return invalid
+        seen[group.scope] = true
+    end for
+    return groups
+end function
+
+sub FavLoad(reload = false as Boolean)
+    if m.favoritesPersistenceSuspended = true and not reload then return
     m.favList = []
     m.favs = {}
     m.favs.SetModeCaseSensitive()
+    m.favoritesScope = invalid
+    m.favoritesPersistenceSuspended = true
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("favorites") then return
-    arr = ParseJSON(reg.Read("favorites"))
-    if arr = invalid or Type(arr) <> "roArray" then return
+    groups = ReadFavoriteGroups(reg)
+    if groups = invalid then return
+    arr = []
+    for each group in groups
+        if group.scope = scope then arr = group.items
+    end for
     for each it in arr
         if Type(it) = "roAssociativeArray" and HasValidCatalogIdentity(it)
             code = ItemCode(it)
@@ -811,13 +974,28 @@ sub FavLoad()
             end if
         end if
     end for
+    m.favoritesScope = scope
+    m.favoritesPersistenceSuspended = false
 end sub
 sub FavSave()
+    if m.favoritesPersistenceSuspended = true then return
+    scope = m.favoritesScope
+    if not IsWatchScope(scope) or CurrentWatchScope() <> scope then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    reg.Write("favorites", FormatJson(m.favList))
-    reg.Flush()
+    groups = ReadFavoriteGroups(reg)
+    if groups = invalid then return
+    out = [{scope:scope, items:m.favList}]
+    for each group in groups
+        if group.scope <> scope then out.Push(group)
+    end for
+    encoded = FormatJson(out)
+    ' No sobrescribir favoritos heredados ni desalojar otra cuenta por espacio.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
+    if reg.Write("favoritesScopedV1", encoded) then reg.Flush()
 end sub
+
 function FavItems() as Object
+    if m.favoritesPersistenceSuspended = true then return []
     out = []
     for each it in m.favList
         out.Push(it)
@@ -825,6 +1003,7 @@ function FavItems() as Object
     return out
 end function
 function IsChannelFav(it as Object) as Boolean
+    if m.favoritesPersistenceSuspended = true then return false
     if it = invalid then return false
     code = ItemCode(it)
     return (code <> "" and m.favs[code] <> invalid)
@@ -898,6 +1077,7 @@ sub OnFavToastHide(event as Object)
     end if
 end sub
 function ToggleFavItem(it as Object) as Boolean
+    if m.favoritesPersistenceSuspended = true then return false
     if it = invalid or IsLocked(it) then return false
     code = ItemCode(it)
     if code = "" then return false
@@ -939,20 +1119,36 @@ function HasValidCatalogIdentity(item as Object) as Boolean
     end for
     return true
 end function
+function ReadRawHistoryRows(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("historyScopedV1") then return []
+    raw = reg.Read("historyScopedV1")
+    if Len(raw) > 32768 then return invalid
+    rows = ParseJSON(raw)
+    if Type(rows) <> "roArray" then return invalid
+    return rows
+end function
 function HistoryItems() as Object
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return []
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("history") then return []
-    items = ParseJSON(reg.Read("history"))
-    if items = invalid or Type(items) <> "roArray" then return []
+    items = ReadRawHistoryRows(reg)
+    if items = invalid then return []
     safe = []
     for each item in items
-        if Type(item) = "roAssociativeArray"
-            if HasValidCatalogIdentity(item) and not IsLocked(item) then safe.Push(item)
+        if Type(item) = "roAssociativeArray" and item._historyScope = scope
+            if HasValidCatalogIdentity(item) and not IsLocked(item)
+                safe.Push(item)
+                if safe.Count() >= 10 then exit for
+            end if
         end if
     end for
     return safe
 end function
 sub HistoryAdd(it as Object, kind as String)
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return
+    if kind <> "live" and kind <> "vod" then return
     if not HasValidCatalogIdentity(it) or IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
@@ -960,21 +1156,35 @@ sub HistoryAdd(it as Object, kind as String)
     copy = ParseJSON(FormatJson(it))
     if copy = invalid then return
     copy["_historyKind"] = kind
+    copy["_historyScope"] = scope
     key = ItemCode(copy)
     if key = "" then key = SafeStr(copy.contentId)
-    out = [copy]
-    history = HistoryItems()
-    for each old in history
-        oldKey = ItemCode(old)
-        if oldKey = "" then oldKey = SafeStr(old.contentId)
-        sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
-        if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
-        if not sameEntry and out.Count() < 10 then out.Push(old)
-    end for
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    reg.Write("history", FormatJson(out))
-    reg.Flush()
+    history = ReadRawHistoryRows(reg)
+    if history = invalid then return
+    out = [copy]
+    ownCount = 1
+    for each old in history
+        if Type(old) = "roAssociativeArray" and old._historyScope = scope and HasValidCatalogIdentity(old) and not IsLocked(old)
+            oldKey = ItemCode(old)
+            if oldKey = "" then oldKey = SafeStr(old.contentId)
+            sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
+            if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
+            if not sameEntry and ownCount < 10
+                out.Push(old)
+                ownCount++
+            end if
+        else
+            ' Las filas ajenas o no vinculadas se conservan sin migrarlas.
+            out.Push(old)
+        end if
+    end for
+    encoded = FormatJson(out)
+    ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
+    if reg.Write("historyScopedV1", encoded) then reg.Flush()
 end sub
+
 sub RenderRail()
     railOn = (m.region = "nav")
     w = RAIL_W_EXPANDED()
@@ -1618,6 +1828,7 @@ sub ClearGridArea()
     loadingView = m.activeLiveLoadingView
     m.activeLiveLoadingView = invalid
     if loadingView <> invalid then loadingView.CallFunc("PresentCatalogState", {state:"clear"})
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = ""
@@ -1825,6 +2036,7 @@ sub MakeTileGrid(isPoster as Boolean)
         return
     end if
 
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = sig
@@ -1869,7 +2081,11 @@ sub MakeTileGrid(isPoster as Boolean)
         ph.loadDisplayMode = "scaleToFit"
 
         img = tile.CreateChild("Poster")
-        SetupPoster(img, it, TILE_W(), tileH, Tern(isPoster, "scaleToFill", "scaleToFit"))
+        if isPoster
+            SetupGridPoster(img, it, TILE_W(), tileH, "scaleToFill")
+        else
+            SetupPoster(img, it, TILE_W(), tileH, "scaleToFit")
+        end if
 
         codecBg = invalid
         codecLbl = invalid
@@ -2393,6 +2609,7 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2526,7 +2743,8 @@ sub OnVodDetailError(event as Object)
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
-sub CloseVodDetail()
+sub CloseVodDetail(restoreFocus = true as Boolean)
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2544,11 +2762,15 @@ sub CloseVodDetail()
     m.seriesContentId = ""
     m.content.visible = true
     m.rail.visible = true
-    m.top.SetFocus(true)
+    if restoreFocus then m.top.SetFocus(true)
 end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
-    if m.player <> invalid and m.player.visible
+    miniRect = invalid
+    if m.vodRetainedDetail <> invalid
+        if m.vodRetainedDetail.phase = "paused" then miniRect = m.vodRetainedDetail.previewRect
+    end if
+    if m.player <> invalid and m.player.visible and miniRect = invalid
         RetireVodDetailPoster()
         m.vodSynopsisExpanded = false
         m.vodSynopsisReader = invalid
@@ -2595,14 +2817,19 @@ sub RenderVodDetail()
     m.vodSynopsisExpanded = false
     m.vodSynopsisText = ""
     if wasExpanded then m.top.SetFocus(true)
-    bg = g.CreateChild("Rectangle")
-    bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
-    cardBorder = g.CreateChild("Poster")
-    cardBorder.uri = "pkg:/images/ui/card_white.9.png"
-    cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
-    card = g.CreateChild("Poster")
-    card.uri = "pkg:/images/ui/card_white.9.png"
-    card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+    if miniRect <> invalid
+        ' Sólo la apertura de la vista pequeña queda libre.
+        RenderVodMiniBackdrop(g, miniRect)
+    else
+        bg = g.CreateChild("Rectangle")
+        bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
+        cardBorder = g.CreateChild("Poster")
+        cardBorder.uri = "pkg:/images/ui/card_white.9.png"
+        cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
+        card = g.CreateChild("Poster")
+        card.uri = "pkg:/images/ui/card_white.9.png"
+        card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+    end if
     if m.vodDetailMode = "series"
         RenderVodSeriesDetail(g)
     else
@@ -2619,6 +2846,18 @@ sub RenderVodDetail()
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub
+sub RenderVodMiniBackdrop(g as Object, rect as Object)
+    ' Los rectángulos opacos cubren la pantalla excepto la apertura 16:9.
+    pieces = [[0, 0, 1920, rect[1]], [0, rect[1] + rect[3], 1920, 1080 - rect[1] - rect[3]], [0, rect[1], rect[0], rect[3]], [rect[0] + rect[2], rect[1], 1920 - rect[0] - rect[2], rect[3]]]
+    for each piece in pieces
+        surface = g.CreateChild("Rectangle")
+        surface.translation = [piece[0], piece[1]]
+        surface.width = piece[2]
+        surface.height = piece[3]
+        surface.color = "0x101F38FF"
+    end for
+end sub
+
 sub RenderVodErrorPanel(g as Object)
     dialog = g.CreateChild("PlaybackErrorDialog")
     if dialog = invalid then return
@@ -2627,13 +2866,22 @@ end sub
 sub RenderVodPlayableDetail(g as Object)
     item = m.vodDetailItem
     data = m.vodDetailData
-    posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
-    pBg = g.CreateChild("Rectangle")
-    pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
-    poster = g.CreateChild("Poster")
-    poster.translation = [104, 92]
-    SetupVodDetailPoster(poster, item, data, 400, 600)
+    miniRect = invalid
+    if m.vodRetainedDetail <> invalid then miniRect = m.vodRetainedDetail.previewRect
+    if miniRect = invalid
+        posterAccent = g.CreateChild("Rectangle")
+        posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
+        pBg = g.CreateChild("Rectangle")
+        pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
+        poster = g.CreateChild("Poster")
+        poster.translation = [104, 92]
+        SetupVodDetailPoster(poster, item, data, 400, 600)
+    else
+        paused = g.CreateChild("Label")
+        paused.translation = [104, 332] : paused.width = 400 : paused.height = 42
+        paused.text = "En pausa" : paused.font = ThemeFont(20, true) : paused.color = THEME_ACCENT_LT()
+        paused.horizAlign = "center"
+    end if
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
     fallback = "Sin título"
@@ -2697,10 +2945,12 @@ sub RenderVodPlayableDetail(g as Object)
     play = g.CreateChild("Label")
     play.translation = [664, 820] : play.width = 210 : play.height = 72
     play.text = "Reproducir" : play.font = ThemeFont(24, true) : play.color = "0xFFFFFFFF"
+    if m.vodRetainedDetail <> invalid then play.text = "Continuar"
     play.horizAlign = "center" : play.vertAlign = "center"
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
+    if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
     m.vodResumeHint = hint
 end sub
 sub RenderVodSeriesDetail(g as Object)
@@ -2867,6 +3117,7 @@ sub OpenVodEpisodeDetail(ep as Object)
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2878,6 +3129,10 @@ sub ReturnToVodSeriesDetail()
     RenderVodDetail()
 end sub
 sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid as Dynamic)
+    if m.vodRetainedDetail <> invalid
+        if choice = "choose" and ResumeRetainedVodDetail() then return
+        ClosePlayer(false)
+    end if
     it = m.vodDetailItem
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
@@ -2898,6 +3153,7 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
         if offered then return
     end if
     if selectedResume <> invalid
+        if selectedResume.scope = invalid or selectedResume.scope <> CurrentWatchScope() then return
         if selectedResume.contentId <> SafeStr(it.contentId) or selectedResume.seriesId <> seriesId then return
     end if
     if choice = "resume"
@@ -2910,13 +3166,16 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
     end if
 end sub
 function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynamic
+    scope = CurrentWatchScope()
+    if scope = invalid then return false
     position = ReadVodWatchPosition(contentId, seriesId)
     if position = invalid then return false
+    if scope <> CurrentWatchScope() then return invalid
     RetireVodDetailWarning()
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return invalid
     m.vodDetailWarning = dlg
-    m.vodResumeChoice = {mode:"resume", contentId:contentId, seriesId:seriesId, position:position}
+    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position}
     dlg.title = "Continuar viendo"
     dlg.message = ["Tienes progreso guardado para este contenido."]
     dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
@@ -2939,6 +3198,10 @@ sub OnVodResumeChoice(event as Object)
     request = m.vodResumeChoice
     RetireVodDetailWarning()
     if request = invalid or not m.vodDetailOverlay.visible then return
+    if request.scope = invalid or request.scope <> CurrentWatchScope()
+        m.top.SetFocus(true)
+        return
+    end if
     if event.GetField() = "buttonSelected"
         selected = event.GetData()
         if selected = 0
@@ -2952,6 +3215,10 @@ sub OnVodResumeChoice(event as Object)
     m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
+    if m.vodRetainedDetail <> invalid
+        if ResumeRetainedVodDetail() then return
+        ClosePlayer(false)
+    end if
     ' El historial no identifica cuál fuente se resolverá en esta reproducción.
     codec = Hardware_CodecFromMetadata(m.vodDetailItem)
     supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
@@ -2982,6 +3249,7 @@ sub OnVodDetailWarning(event as Object)
     end if
 end sub
 sub RetireVodDetailWarning()
+    m.vodNextEpisodeChoice = invalid
     m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
@@ -3196,6 +3464,7 @@ sub OpenSeries(it as Object)
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
     candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
@@ -3328,8 +3597,11 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
+    m.vodPlaybackScope = CurrentWatchScope()
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode
     m.lastVodPlaybackSeriesId = seriesId
@@ -3362,6 +3634,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     m.player.channelNumber = ""
     m.player.columnId = Tern(seriesMode, 0, 87026)
     m.player.vodSeriesContentId = Tern(seriesMode, seriesId, "")
+    if m.vodEpisodeNavigationEpoch = invalid then m.vodEpisodeNavigationEpoch = 0
+    m.vodEpisodeNavigationEpoch += 1
+    m.player.episodeNavigation = {}
+    if seriesMode and m.episodeActionObserved = true then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
@@ -3460,10 +3736,11 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         if IsCatAdult(m.categories[m.catIdx]) then protected = true
     end if
     m.pendingLiveSave = invalid
-    if not protected
+    scope = CurrentWatchScope()
+    if not protected and IsWatchScope(scope)
         saveCatId = Tern(inFavContext, "-99", columnId.ToStr())
         m.pendingLiveSave = {
-            channelId: LiveStableId(it), channelCode: SafeStr(it.channelCode), apiId: SafeStr(it.id),
+            scope:scope, channelId: LiveStableId(it), channelCode: SafeStr(it.channelCode), apiId: SafeStr(it.id),
             categoryId: saveCatId, categoryName: catName, provider: LiveProviderId(), protected: false
         }
     end if
@@ -3487,6 +3764,13 @@ sub OnPlayerState(event as Object)
     if sender = invalid or m.player = invalid then return
     if not sender.IsSameNode(m.player) then return
     state = event.GetData()
+    if m.vodRetainedDetail <> invalid and m.player.displayMode = "vod-mini"
+        owner = m.vodRetainedDetail
+        if owner.phase = "paused"
+            if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then ClosePlayer()
+            return
+        end if
+    end if
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
@@ -3547,7 +3831,18 @@ sub OnPlayerState(event as Object)
             RecoveryQueue("interrupted")
             return
         end if
-        if not m.switchingLive then ClosePlayer()
+        if not m.switchingLive
+            if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope() and VodNextEpisodeOfferEnabled()
+                navigation = m.player.episodeNavigation
+                if Type(navigation) = "roAssociativeArray" and navigation.nextId <> invalid and navigation.nextId <> ""
+                    completion = m.player.CallFunc("TakeVodCompletedEpisode")
+                    if completion <> invalid
+                        if OfferVodNextEpisode(completion) then return
+                    end if
+                end if
+            end if
+            ClosePlayer()
+        end if
     end if
 end sub
 sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
@@ -3570,8 +3865,14 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
-    if not m.player.visible or m.closingPlayer then return
+    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
+    if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    m.vodPlaybackScope = invalid
+    if m.vodRetainedDetail <> invalid
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+    end if
     if m.vodDetailMode <> "" and m.vodDetailItem <> invalid and m.lastVodPlaybackItem <> invalid
         originTitle = SafeStr(m.lastVodPlaybackItem.contentId)
         originSeries = ""
@@ -3905,6 +4206,7 @@ sub ClearFavoritesMemory()
     RenderRail() : RenderHeader() : RenderGrid()
 end sub
 sub ToggleFav()
+    if m.favoritesPersistenceSuspended = true then return
     if m.gridState <> "ready" then return
     navId = m.NAV[m.navIdx].id
     if (m.region <> "grid" and m.region <> "grid_fav" and m.region <> "preview") or IsVodSection(navId) or navId = "search" then return
@@ -3950,6 +4252,7 @@ sub RetireCatalogItemTask()
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
+    m.activeItemCacheContext = invalid
     if previousTask <> invalid
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")
@@ -4184,6 +4487,102 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     return HandleRemoteKey(key)
 end function
+
+function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoch as Integer) as Object
+    if m.vodDetailMode <> "episode" or m.vodDetailItem = invalid or m.vodDetailSeries = invalid then return {}
+    if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
+    if m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return {}
+    if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return {}
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:""}
+    previous = ResolveVodEpisodeNeighbor(season, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    following = ResolveVodEpisodeNeighbor(season, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if previous <> invalid then result.previousId = SafeStr(previous.item.contentId)
+    if following <> invalid then result.nextId = SafeStr(following.item.contentId)
+    return result
+end function
+
+sub OnVodEpisodeAction(event as Object)
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
+    sender = event.GetRoSGNode()
+    if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
+    if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
+    ApplyVodEpisodeNavigation(event.GetData(), false)
+end sub
+
+function OfferVodNextEpisode(request as Dynamic) as Boolean
+    if not VodNextEpisodeOfferEnabled() then return false
+    if m.top.visible <> true or m.vodDetailWarning <> invalid then return false
+    if ResolveVodEpisodeNavigationTarget(request, true) = invalid then return false
+    scene = m.top.GetScene()
+    if scene = invalid or scene.dialog <> invalid then return false
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return false
+    m.vodDetailWarning = dlg
+    m.vodNextEpisodeChoice = {scope:m.vodPlaybackScope, request:request}
+    dlg.title = "Siguiente episodio"
+    dlg.message = ["Terminó este episodio. ¿Quieres reproducir el siguiente?"]
+    dlg.buttons = ["Cancelar", "Reproducir siguiente"]
+    if not dlg.ObserveField("buttonSelected", "OnVodNextEpisodeChoice") or not dlg.ObserveField("wasClosed", "OnVodNextEpisodeChoice")
+        RetireVodDetailWarning()
+        return false
+    end if
+    scene.dialog = dlg
+    return true
+end function
+
+sub OnVodNextEpisodeChoice(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.vodDetailWarning = invalid then return
+    if not dlg.IsSameNode(m.vodDetailWarning) then return
+    choice = m.vodNextEpisodeChoice
+    RetireVodDetailWarning()
+    if choice = invalid or m.player = invalid or not m.player.visible then return
+    request = choice.request
+    if m.player.state <> "loading" or m.player.vodContentId <> request.contentId or m.player.vodSeriesContentId <> request.seriesId or m.vodEpisodeNavigationEpoch <> request.epoch then return
+    if m.top.visible = true and choice.scope <> invalid and choice.scope = CurrentWatchScope() and choice.scope = m.vodPlaybackScope and VodNextEpisodeOfferEnabled()
+        if event.GetField() = "buttonSelected" and event.GetData() = 1
+            if ApplyVodEpisodeNavigation(request, true) then return
+        end if
+    end if
+    ClosePlayer()
+end sub
+
+function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Boolean) as Dynamic
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return invalid
+    if not m.player.visible then return invalid
+    if automatic
+        if m.player.state <> "loading" then return invalid
+        if Type(request) <> "roAssociativeArray" or request.direction <> "next" then return invalid
+    end if
+    navigation = m.player.episodeNavigation
+    if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return invalid
+    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return invalid
+    if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return invalid
+    if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return invalid
+    current = BuildVodEpisodeNavigation(request.contentId, request.seriesId, request.epoch)
+    direction = 0
+    if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
+    if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
+    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return invalid
+    target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return invalid
+    return target
+end function
+
+function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as Boolean
+    target = ResolveVodEpisodeNavigationTarget(request, automatic)
+    if target = invalid then return false
+    m.player.episodeNavigation = {}
+    if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
+    RetireVodDetailProbe()
+    m.vodDetailEpisodeIdx = target.index
+    m.vodDetailItem = target.item
+    m.vodDetailData = target.item
+    StartVodPlayback(target.item, true, request.seriesId)
+    return true
+end function
+
 sub OnPlayerMenuAction(event as Object)
     act = SafeStr(event.GetData())
     if act = "openGuide"
@@ -4191,6 +4590,7 @@ sub OnPlayerMenuAction(event as Object)
             OpenFullLivePanel(false)
         end if
     else if act = "toggleFav"
+        if m.favoritesPersistenceSuspended = true then return
         if m.gridIdx >= 0 and m.gridIdx < m.items.Count()
             cur = m.items[m.gridIdx]
             if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
@@ -4209,7 +4609,14 @@ sub OnPlayerMenuAction(event as Object)
     end if
 end sub
 function HandleRemoteKey(key as String) as Boolean
-    if key = "back"
+    if m.NAV[m.navIdx].id = "history" and m.historyRenderScope <> CurrentWatchScope()
+        RefreshHistoryScope()
+        LoadCategoriesForSection()
+        return true
+    end if
+    if m.vodRetainedDetail <> invalid
+        if m.vodRetainedDetail.phase = "pending" then return true
+        if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
     if m.player.visible
         if m.player.menuOpen = true
@@ -4228,6 +4635,9 @@ function HandleRemoteKey(key as String) as Boolean
         if embeddedLive
             keepNavigating = true
         else if key = "back"
+            if isVod and m.vodRetainedPauseObserver = true
+                if TryReturnVodDetailPaused() then return true
+            end if
             ClosePlayer()
         else if isVod and (key = "OK" or key = "options")
             m.player.CallFunc("OpenPlayerMenu", "vod")
@@ -4604,3 +5014,284 @@ function Min(a as Integer, b as Integer) as Integer
     if a < b then return a
     return b
 end function
+
+' La ficha sólo recupera control cuando Video confirma la pausa de su dueño.
+function RetainedVodDetailMatches(owner as Dynamic) as Boolean
+    if owner = invalid or m.vodDetailItem = invalid then return false
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return false
+    if m.vodDetailMode <> "movie" and m.vodDetailMode <> "episode" then return false
+    if m.vodDetailMode <> owner.mode then return false
+    detailSeries = ""
+    if m.vodDetailMode = "episode"
+        if m.vodDetailSeries <> invalid then detailSeries = SafeStr(m.vodDetailSeries.contentId)
+        if SafeStr(m.vodEpisodeParentId) <> "" then detailSeries = SafeStr(m.vodEpisodeParentId)
+    else if m.NAV[m.navIdx].id = "history" and m.vodDetailItem._historySeriesMode = true
+        detailSeries = SafeStr(m.vodDetailItem._historySeriesContentId)
+    end if
+    if detailSeries <> owner.seriesId then return false
+    return SafeStr(m.vodDetailItem.contentId) = owner.contentId and m.player.vodContentId = owner.contentId and m.player.vodSeriesContentId = owner.seriesId
+end function
+
+function TryReturnVodDetailPaused() as Boolean
+    if m.vodRetainedDetail <> invalid then return true
+    if m.lastVodPlaybackItem = invalid then return false
+    title = SafeStr(m.lastVodPlaybackItem.contentId)
+    series = ""
+    if m.lastVodPlaybackSeriesMode then series = SafeStr(m.lastVodPlaybackSeriesId)
+    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending"}
+    if title = "" or not RetainedVodDetailMatches(owner) then return false
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.duration = 3
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnVodRetainedPauseTimeout") then return false
+    m.vodRetainedPauseTimer = timer
+    m.vodRetainedDetail = owner
+    timer.control = "start"
+    if m.vodRetainedDetail = invalid then return true
+    if not m.player.CallFunc("RequestVodRetainedPause", title, series)
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+        return false
+    end if
+    return true
+end function
+
+sub RetireVodRetainedPauseTimer()
+    timer = m.vodRetainedPauseTimer
+    m.vodRetainedPauseTimer = invalid
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+end sub
+
+sub OnVodRetainedPauseTimeout(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.vodRetainedPauseTimer = invalid then return
+    if not timer.IsSameNode(m.vodRetainedPauseTimer) then return
+    if m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "pending" then return
+    ClosePlayer()
+end sub
+
+sub OnVodRetainedPauseStatus(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.player) then return
+    owner = m.vodRetainedDetail
+    if owner = invalid then return
+    status = event.GetData()
+    if status <> m.player.vodRetainedPauseStatus then return
+    if status = "paused" and owner.phase = "pending"
+        if not RetainedVodDetailMatches(owner) or not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId)
+            ClosePlayer()
+            return
+        end if
+        RetireVodRetainedPauseTimer()
+        owner.phase = "paused"
+        rect = m.player.CallFunc("PresentVodRetainedViewport", owner.contentId, owner.seriesId)
+        owner.previewRect = invalid
+        if Type(rect) = "roArray"
+            if rect.Count() = 4 then owner.previewRect = rect
+        end if
+        m.player.visible = owner.previewRect <> invalid
+        m.vodDetailOverlay.visible = true
+        m.content.visible = false
+        m.rail.visible = false
+        RenderVodDetail()
+        m.top.SetFocus(true)
+    else if status = "idle"
+        ClosePlayer()
+    end if
+end sub
+
+function ResumeRetainedVodDetail() as Boolean
+    owner = m.vodRetainedDetail
+    if owner = invalid then return false
+    if owner.phase <> "paused" or not RetainedVodDetailMatches(owner)
+        ClosePlayer(false)
+        return false
+    end if
+    if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then return false
+    if owner.previewRect <> invalid
+        if not m.player.CallFunc("RestoreVodRetainedViewport", owner.contentId, owner.seriesId)
+            ClosePlayer()
+            return false
+        end if
+    end if
+    m.vodRetainedDetail = invalid
+    RetireVodRetainedPauseTimer()
+    m.vodDetailOverlay.visible = false
+    m.player.visible = true
+    if not m.player.CallFunc("ResumeVodRetainedPause", owner.contentId, owner.seriesId)
+        ClosePlayer()
+        return false
+    end if
+    m.top.SetFocus(true)
+    return true
+end function
+
+sub RetireCatalogContext()
+    ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
+    columns = m.catTask
+    m.catTask = invalid
+    if columns <> invalid
+        columns.UnobserveField("rawResp")
+        columns.UnobserveField("error")
+        columns.control = "STOP"
+    end if
+    RetireCatalogItemTask()
+    RetireSearchTask()
+    dlg = m.searchDlg
+    m.searchDlg = invalid
+    if dlg <> invalid
+        dlg.UnobserveField("text")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        dlg.close = true
+    end if
+    probe = m.codecProbeTask
+    m.codecProbeTask = invalid
+    m.codecResultOwner = invalid
+    if probe <> invalid
+        probe.UnobserveField("probeResult")
+        probe.UnobserveField("done")
+        probe.control = "STOP"
+    end if
+    timer = m.codecProbeTimer
+    m.codecProbeTimer = invalid
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    m.codecProbeGen = m.codecProbeGen + 1
+    m.codecGridScope = invalid
+    m.codecProbeTaskScope = invalid
+    m.codecGridAttempted = {}
+    m.catCache = {}
+    m.itemCache = {}
+    m.catCacheOrder = []
+    m.itemCacheOrder = []
+    m.categories = []
+    m.rawItems = []
+    m.items = []
+    m.savedGrid = invalid
+    m.gridState = "empty"
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.catIdx = 0
+    m.savedLiveCatIdx = 1
+    m.liveCatCursor = 0
+    m.pendingEnter = false
+    m.vodLoadingMore = false
+    m.vodPage = 0
+    m.vodTotal = invalid
+    m.pendingVodPage = invalid
+    m.searchQuery = ""
+    m.searchText = ""
+    m.searchTargetIdx = invalid
+    m.lastSearch = invalid
+    m.searchPendingPage = invalid
+    m.searchPage = 0
+    m.searchPageFailed = false
+    m.searchPartialPageAdvanced = false
+    m.searchExhausted = true
+    m.liveSessionChannelId = ""
+    m.liveSessionCatId = ""
+    m.startupRecord = invalid
+    m.lastSavedSignature = ""
+    m.resumeLiveOnLoad = false
+    m.startupActive = false
+    m.startupPlayback = false
+    m.startupTriedCats = {}
+    m.pendingLiveSave = invalid
+    m.livePreviewOwner = invalid
+    m.switchingLive = false
+    m.fullPanelWaiting = false
+    m.fullPanelPositions = {}
+    m.historyRenderScope = invalid
+    m.historyScopeNeedsReload = false
+    m.catalogContextNeedsReload = true
+    m.vodCodecCache = {}
+    m.vodAudioCache = {}
+    m.favList = []
+    m.favs = {}
+    m.favs.SetModeCaseSensitive()
+    m.favoritesScope = invalid
+    m.favoritesPersistenceSuspended = true
+    if m.started
+        m.workingImageHosts = []
+        m.workingImageHostSet = {}
+        m.deadImageHosts = {}
+        m.navIdx = 0
+        m.navCursor = 0
+        m.section = "home"
+        m.region = "nav"
+    end if
+end sub
+
+sub RetirePinContext()
+    ' No ejecutar PinCancel: la transición de cuenta no autoriza una ruta ni foco.
+    pin = m.pinDlg
+    errorDlg = m.pinErrorDlg
+    timer = m.pinResetTimer
+    m.pinDlg = invalid
+    m.pinErrorDlg = invalid
+    m.pinResetTimer = invalid
+    m.pinResetDlg = invalid
+    m.pinResetMessage = ""
+    m.pinEntry1 = ""
+    m.pinEntry2 = ""
+    m.pinMode = ""
+    m.pinContext = ""
+    m.adultPendingIdx = -1
+    m.adultPendingCat = -1
+    m.adultUnlocked = false
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    if pin <> invalid
+        pin.UnobserveField("buttonSelected")
+        pin.UnobserveField("wasClosed")
+        pin.close = true
+    end if
+    if errorDlg <> invalid
+        errorDlg.UnobserveField("buttonSelected")
+        errorDlg.UnobserveField("wasClosed")
+        errorDlg.close = true
+    end if
+end sub
+
+sub RetirePlaybackContext()
+    ' Retirar antes de instalar otro contexto o volver a mostrar Home.
+    RetireCatalogContext()
+    RetirePinContext()
+    m.vodPlaybackScope = invalid
+    if m.player <> invalid then m.player.episodeNavigation = {}
+    RetireVodDetailWarning()
+    RetireCodecWarning()
+    RetireVodDetailTask()
+    RetireVodDetailProbe()
+    RetireVodDetailPoster()
+    m.vodSeasonRequest = invalid
+    m.vodDetailMode = ""
+    m.vodDetailItem = invalid
+    m.vodDetailSeries = invalid
+    m.vodDetailData = invalid
+    m.vodDetailSeriesData = invalid
+    m.vodDetailSeasons = []
+    m.vodRetrySnapshot = invalid
+    m.lastVodPlaybackItem = invalid
+    m.vodEpisodeParentId = ""
+    m.vodDetailLoading = false
+    m.vodErrorActive = false
+    m.vodErrorDetail = invalid
+    m.adultUnlocked = false
+    ClosePlayer(false)
+    if m.vodDetailOverlay <> invalid
+        m.vodDetailOverlay.visible = false
+        m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
+    end if
+    if m.gridArea <> invalid
+        RenderRail() : RenderHeader() : RenderCategories() : RenderGrid()
+    end if
+end sub

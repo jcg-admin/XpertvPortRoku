@@ -1,3 +1,8 @@
+function v4a25() as Object
+    return {}
+end function
+sub FixtureRetirePlayback(name as String)
+end sub
 function FixtureEventNode() as Object
     return m.owner
 end function
@@ -82,7 +87,7 @@ sub ResetSetup()
     m.nextTask = invalid
     m.trackedRegistration = invalid
     m.setupScreen = {SetFocus:FixtureSetFocus}
-    m.homeScreen = {}
+    m.homeScreen = {CallFunc:FixtureRetirePlayback}
 end sub
 
 sub Main()
@@ -284,4 +289,7 @@ sub CheckDecodedRegistration()
         OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:payload, GetData:FixtureEventData})
         check_value("Malformed registration never starts activation: " + payload, true, m.lastOperation = "" and m.regTask = invalid and m.actTask = invalid and not m.renewing and m.retryTimer <> invalid and registration.observers.Count() = 0)
     end for
+end sub
+
+sub FixtureHistoryRefresh(name as String)
 end sub

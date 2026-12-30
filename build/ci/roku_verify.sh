@@ -111,7 +111,7 @@ portal_source=$work/portal
 mkdir -p "$portal_source/components" "$portal_source/source"
 for member in components/MainScene.brs components/PortalRetrySchedule.brs \
     source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs \
-    source/SceneOverlayNavigation.brs manifest; do
+    source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
@@ -135,9 +135,13 @@ run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_sidebar green
 run_directed run_settings_preference_lifecycle green
+run_directed run_settings_storage green
+run_directed run_favorite_scope green
+run_directed run_favorite_storage green
 run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
 run_directed run_live_last_channel_owner green
+run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
@@ -147,11 +151,17 @@ run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
+run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
+run_directed run_vod_retained_detail green
+run_directed run_vod_mini_viewport green
+run_directed run_vod_episode_navigation green
+run_directed run_vod_next_episode_preference green
+run_directed run_vod_watch_scope green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
@@ -177,7 +187,11 @@ run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_detail_title green
 run_directed run_history_list_identity series-pair
+run_directed run_history_list_identity scope
 run_directed run_catalog_state_view green
+run_directed run_grid_artwork_state green
+run_directed run_catalog_cache green
+run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
@@ -186,9 +200,12 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
 run_directed run_subtitle_lifecycle cache-green
+run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_payload green
+run_directed run_caption_clock green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
+run_directed run_subtitle_status encoding-green
 run_directed run_audio_menu_format green
 run_directed run_native_audio_request route-green
 run_directed run_native_audio_request menu-green
@@ -208,7 +225,9 @@ run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green
+run_directed run_player_options episode-action
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \

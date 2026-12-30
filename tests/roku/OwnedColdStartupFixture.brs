@@ -8,8 +8,10 @@ end sub
 sub FocusFixture(focused as Boolean)
     m.focused = focused
 end sub
+sub FixtureHistoryRefresh(name as String)
+end sub
 function FixtureScreen() as Object
-    return {visible:false,busy:false,start:false,focused:false,ObserveField:ObserveFixture,UnobserveField:UnobserveFixture,SetFocus:FocusFixture}
+    return {visible:false,busy:false,start:false,focused:false,ObserveField:ObserveFixture,UnobserveField:UnobserveFixture,SetFocus:FocusFixture,CallFunc:FixtureHistoryRefresh}
 end function
 function FixtureLookup(name as String) as Dynamic
     return m.nodes[name]

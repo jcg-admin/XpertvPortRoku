@@ -92,6 +92,16 @@ sub Main()
     if CheckCaptionRoster() then CheckNativeAndExternalRoster()
     if CheckCycleOwner() then CheckCaptionModeOwnership()
     if CheckCachedSubtitleProjection() then CheckCacheMenuRefresh()
+    if CheckInvalidSubtitleEncoding()
+        m.subLangIdx = 0
+        m.subLabel.text = "Old"
+        m.subShadow.text = "Old"
+        m.subGroup.visible = true
+        failed = {url:"encoding", resultCode:"invalid_encoding", IsSameNode:SameTask, UnobserveField:StopObserving}
+        m.srtTask = failed
+        OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:failed, cues:cues})
+        check_value("Invalid encoding rejects cues and clears old subtitle projection", true, m.subLangIdx = -1 and m.subCues.Count() = 0 and m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible and m.notice = "Codificación de subtítulos no válida")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 

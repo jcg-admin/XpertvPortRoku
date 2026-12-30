@@ -247,6 +247,8 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    m.vodWatchAttemptScope = CurrentWatchScope()
+    m.vodCompletedEpisode = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
@@ -1048,6 +1050,7 @@ end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
+    m.vodWatchAttemptScope = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
     ResetSubContent()
@@ -1753,7 +1756,7 @@ sub ClearAvFeedback()
     if m.avInfo <> invalid then m.avInfo.visible = false
 end sub
 sub ShowOSD()
-    if m.top.displayMode = "embedded"
+    if m.top.displayMode = "embedded" or m.top.displayMode = "vod-mini"
         m.osd.visible = false
         m.liveOsd.visible = false
         return
@@ -1818,7 +1821,7 @@ sub OnVideoState(event as Object)
     end if
     if m.osdMode = "vod"
         ' Sólo un nuevo intento explícito puede volver a abrir un VOD terminal.
-        if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
+        if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then return
         ' El video sigue siendo de la sesión previa hasta la respuesta.
         if m.bridgeTask <> invalid then return
     end if
@@ -2230,6 +2233,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodWatchAttemptScope = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())
@@ -2348,7 +2352,7 @@ sub ApplySubSize()
 end sub
 
 function OpenPlayerMenu(mode = "" as String) as Boolean
-    if SafeStr(m.top.displayMode) = "embedded" then return false
+    if SafeStr(m.top.displayMode) = "embedded" or SafeStr(m.top.displayMode) = "vod-mini" then return false
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     if mode <> ""
@@ -2876,10 +2880,22 @@ function HandleMenuKey(key as String) as Boolean
         ClosePlayerMenu()
         return true
     end if
+    previousEpisodeAction = invalid
+    if key = "OK" and m.menuSubMode = "" and m.menuRows <> invalid and m.menuCursor >= 0 and m.menuCursor < m.menuRows.Count()
+        previousRow = m.menuRows[m.menuCursor]
+        if previousRow.id = "previousEpisode" or previousRow.id = "nextEpisode" then previousEpisodeAction = previousRow.episode
+    end if
     m.menuRows = BuildPlayerMenuRows()
     if m.menuRows.Count() = 0 then return true
     if m.menuCursor >= m.menuRows.Count() then m.menuCursor = m.menuRows.Count() - 1
     if m.menuCursor < 0 then m.menuCursor = 0
+    if previousEpisodeAction <> invalid
+        currentRow = m.menuRows[m.menuCursor]
+        if currentRow.episode = invalid or FormatJson(currentRow.episode) <> FormatJson(previousEpisodeAction)
+            RenderPlayerMenu()
+            return true
+        end if
+    end if
 
     if m.menuSubMode <> ""
         m.menuSubItems = GetSubListForMode(m.menuSubMode)
@@ -2983,6 +2999,9 @@ function HandleMenuKey(key as String) as Boolean
             pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
             TogglePlaybackPause(m.video, m.osdMode, pending, false)
             RenderPlayerMenu()
+        else if curRow.id = "previousEpisode" or curRow.id = "nextEpisode"
+            ClosePlayerMenu()
+            m.top.episodeAction = curRow.episode
         else if curRow.id = "guide"
             ClosePlayerMenu()
             m.top.menuAction = "openGuide"

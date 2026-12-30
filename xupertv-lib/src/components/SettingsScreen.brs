@@ -6,8 +6,8 @@ sub init()
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
@@ -51,6 +51,7 @@ sub OnSettingsShown(event as Object)
         m.codec2.text = guidance.alternativeNote
     end if
     m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
+    if m.labels.Count() > 4 then m.labels[4].text = VodNextEpisodeOfferLabel()
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
@@ -85,7 +86,7 @@ sub HighlightSettings()
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and i = 4)
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
@@ -150,25 +151,42 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 3
+    if m.idx = 4
+        if m.categoryIdx <> 0 then return
+        enabled = not VodNextEpisodeOfferEnabled()
+        if SaveVodNextEpisodeOffer(enabled)
+            m.status.color = "0xA4DEFFFF"
+            if enabled
+                m.status.text = "Se preguntará antes de reproducir el siguiente episodio."
+            else
+                m.status.text = "No se ofrecerá el siguiente episodio."
+            end if
+        else
+            m.status.color = "0xFF5A6EFF"
+            m.status.text = "No se pudo guardar la preferencia."
+        end if
+        m.labels[4].text = VodNextEpisodeOfferLabel()
+    else if m.idx = 3
         ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
         m.status.color = "0xA4DEFFFF"
         m.status.text = "Estado de red de Roku actualizado."
     else if m.idx = 0
+        m.confirmScope = CurrentWatchScope()
         m.confirmAction = "history"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Borrar historial"
-        dlg.message = "¿Quieres eliminar todo el historial guardado en este dispositivo? (Tus canales favoritos se conservarán)."
+        dlg.message = "¿Quieres borrar el historial y progreso de esta cuenta? Se conservarán otras cuentas y favoritos."
         dlg.buttons = ["Cancelar", "Sí, borrar historial"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
         dlg.ObserveField("wasClosed", "OnConfirmClosed")
         m.top.GetScene().dialog = dlg
     else if m.idx = 1
+        m.confirmScope = CurrentWatchScope()
         m.confirmAction = "favorites"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Vaciar canales favoritos"
-        dlg.message = "¿Quieres quitar todos los canales guardados en tu lista de Favoritos?"
+        dlg.message = "¿Quieres vaciar los favoritos de esta cuenta? Se conservarán otras cuentas."
         dlg.buttons = ["Cancelar", "Sí, vaciar favoritos"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
@@ -184,9 +202,11 @@ sub OnConfirmChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.confirmDlg = invalid or not dlg.isSameNode(m.confirmDlg) then return
     action = m.confirmAction
+    scope = m.confirmScope
     accepted = event.GetData() = 1
     CloseConfirm(dlg)
     if m.top.visible <> true or not accepted then return
+    if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return
     if action = "favorites"
         ClearLocalFavorites()
     else if action = "history"
@@ -201,16 +221,17 @@ end sub
 sub CloseConfirm(dlg as Object)
     m.confirmDlg = invalid
     m.confirmAction = ""
+    m.confirmScope = invalid
     dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
     dlg.close = true
     if m.top.visible = true then m.top.SetFocus(true)
 end sub
 sub ClearLocalHistory()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    keys = ["history", "searchHistory", "lastSearch", "continueWatching", "playbackPositions", "watchProgress"]
-    if DeleteLocalKeys(reg, keys)
+    scope = CurrentWatchScope()
+    if ClearScopedCollections(reg, [{key:"historyScopedV1",field:"_historyScope"},{key:"watchProgress",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Historial eliminado correctamente. Tus canales favoritos se mantuvieron intactos."
+        m.status.text = "Historial y progreso de esta cuenta eliminados. Favoritos conservados."
         m.top.action = "historyCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo eliminar el historial local."
@@ -218,25 +239,45 @@ sub ClearLocalHistory()
 end sub
 sub ClearLocalFavorites()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if DeleteLocalKeys(reg, ["favorites"])
+    scope = CurrentWatchScope()
+    if ClearScopedCollections(reg, [{key:"favoritesScopedV1",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Lista de canales favoritos vaciada correctamente."
+        m.status.text = "Favoritos de esta cuenta eliminados."
         m.top.action = "favoritesCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo vaciar la lista de favoritos."
     end if
 end sub
-function DeleteLocalKeys(reg as Object, keys as Object) as Boolean
-    if reg = invalid then return false
-    allDeleted = true
-    for each key in keys
-        if reg.Exists(key)
-            if not reg.Delete(key) then allDeleted = false
-        end if
+function PrepareScopedRemoval(reg as Object, collection as Object, scope as String) as Dynamic
+    key = collection.key
+    if not reg.Exists(key) then return {key:key,changed:false}
+    raw = reg.Read(key)
+    if Len(raw) > 32768 then return invalid
+    data = ParseJSON(raw)
+    if Type(data) <> "roArray" then return invalid
+    out = []
+    for each row in data
+        owns = false
+        if Type(row) = "roAssociativeArray" then owns = row[collection.field] = scope
+        if not owns then out.Push(row)
     end for
-    ' Un flush correcto no confirma que cada clave haya sido eliminada.
-    persisted = reg.Flush()
-    return allDeleted and persisted
+    if out.Count() = data.Count() then return {key:key,changed:false}
+    return {key:key,changed:true,encoded:FormatJson(out)}
+end function
+
+function ClearScopedCollections(reg as Object, collections as Object, scope as Dynamic) as Boolean
+    if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
+    plans = []
+    for each collection in collections
+        plan = PrepareScopedRemoval(reg,collection,scope)
+        if plan = invalid then return false
+        plans.Push(plan)
+    end for
+    for each plan in plans
+        if CurrentWatchScope() <> scope then return false
+        if plan.changed and not reg.Write(plan.key,plan.encoded) then return false
+    end for
+    return CurrentWatchScope() = scope and reg.Flush()
 end function
 sub OpenPin(stage as String, title as String, message as String)
     wait = v4a13()

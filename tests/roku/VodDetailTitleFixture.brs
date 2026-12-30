@@ -141,6 +141,10 @@ sub CheckTechnicalEpisodePattern()
     check_value("Episode detail matches the simplified row without changing identity", true, FixtureDetailText("title") = "Episodio 3" and m.vodDetailItem.contentId = "episode-a" and m.vodEpisodeParentId = "season-one")
 end sub
 
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+
 function FakeWatchRegistry() as Object
     return m.watchRegistry
 end function
@@ -152,7 +156,7 @@ function WatchRead(key as String) as String
     return m.raw
 end function
 sub CheckEpisodeProgressMarker()
-    m.watchRegistry = {raw:FormatJson([{contentId:"chapter-a",seriesId:"season-a",position:30},{contentId:"chapter-b",seriesId:"season-b",position:40},{contentId:"chapter-c",seriesId:"season-a",position:20},{contentId:"chapter-c",seriesId:"season-a",position:40},{contentId:"chapter-d",seriesId:"season-a",position:0}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    m.watchRegistry = {raw:FormatJson([{scope:CurrentWatchScope(),contentId:"chapter-a",seriesId:"season-a",position:30},{scope:CurrentWatchScope(),contentId:"chapter-b",seriesId:"season-b",position:40},{scope:CurrentWatchScope(),contentId:"chapter-c",seriesId:"season-a",position:20},{scope:CurrentWatchScope(),contentId:"chapter-c",seriesId:"season-a",position:40},{scope:CurrentWatchScope(),contentId:"chapter-d",seriesId:"season-a",position:0}]),reads:0,Exists:WatchExists,Read:WatchRead}
     series = {name:"Serie sintética",contentId:"series"}
     episodes = [{contentId:"chapter-a",title:"Uno"},{contentId:"chapter-b",title:"Dos"},{contentId:"chapter-c",title:"Tres"},{contentId:"chapter-d",title:"Cuatro"}]
     m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid

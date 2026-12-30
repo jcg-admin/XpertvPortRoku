@@ -1,3 +1,7 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+
 function SameFixtureNode(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -85,6 +89,7 @@ sub Main()
     dlg = FixtureNode("confirmation")
     m.confirmDlg = dlg
     m.confirmAction = "history"
+    m.confirmScope = CurrentWatchScope()
     m.top.visible = false
     OnConfirmChoice(FixtureEvent(dlg, 1))
     check_value("Hidden confirmation cannot delete preferences", 0, m.historyClears)
@@ -94,11 +99,13 @@ sub Main()
     dlg = FixtureNode("new")
     m.confirmDlg = dlg
     m.confirmAction = "unknown"
+    m.confirmScope = CurrentWatchScope()
     OnConfirmChoice(FixtureEvent(dlg, 1))
     check_value("Unknown confirmation cannot default to deleting history", 0, m.historyClears)
     dlg = FixtureNode("favorites")
     m.confirmDlg = dlg
     m.confirmAction = "favorites"
+    m.confirmScope = CurrentWatchScope()
     OnConfirmChoice(FixtureEvent(dlg, 1))
     OnConfirmChoice(FixtureEvent(dlg, 1))
     check_value("Current favorites confirmation executes exactly once", 1, m.favoriteClears)

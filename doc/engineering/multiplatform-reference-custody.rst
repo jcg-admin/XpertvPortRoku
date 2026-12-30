@@ -179,8 +179,14 @@ Ejemplos SDK de video, foco y observación
 Se inspeccionaron miembros de segundo nivel de
 ``samples2-master.tar.gz`` (SHA-256
 ``af80071c0a2138e4da9df72fb455cc0921453f502dad145e8a5b4e7f6bff1a8a``).
-Las rutas siguientes son relativas a ``samples2-master/``; las líneas
-identifican los pasajes del archivo dentro de cada ZIP:
+Se verificó nuevamente esta identidad después de recuperar la copia de
+Library; el cotejo de CRC de los miembros contenidos en las 14
+ubicaciones ZIP citadas en esta sección terminó sin errores. Son 13
+archivos ZIP distintos por SHA-256, porque el ejemplo ComponentLibrary
+está duplicado. La comprobación cubrió los ejemplos seleccionados, no
+todo el archivo ni su comportamiento. Las rutas siguientes son
+relativas a ``samples2-master/``; las líneas identifican los pasajes
+del archivo dentro de cada ZIP:
 
 * ``media/VideoExample.zip``, ``components/videoscene.xml`` (15–23):
   asignar el contenido al nodo Video, darle foco e iniciar reproducción
@@ -300,17 +306,39 @@ No se copiaron código, recursos ni direcciones de los ejemplos.
 Catálogo, filas y lectura de texto
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La misma copia verificada de ``samples2-master.tar.gz`` contiene los
-siguientes ejemplos, examinados de forma selectiva y sin ejecutarlos.
-``PosterGridExample.zip/components/postergridscene.xml`` vincula el
-foco inicial al grid y separa el lector de contenido. En
-``RowListExample.zip/components/rowlistcontent.xml`` y
-``rowlistscene.xml`` las filas se proyectan mediante nodos de contenido
-anidados; ``MarkupGridExample.zip/components/markupgridscene.xml`` y
-``markupgriditem.xml`` separan la vista del elemento de su colección.
-``ScrollableTextExample.zip/components/scrollabletextscene.xml``
-orienta la lectura con foco nativo. Ninguno constituye evidencia de
-navegación física, permisos, caché o aislamiento de sesión de XPR.
+La misma copia verificada contiene los siguientes ejemplos, examinados
+de forma selectiva y sin ejecutarlos. Sus manifiestos declaran la
+versión 1.0.00000; ésta es la versión del canal de ejemplo, no la
+versión mínima del SDK ni una garantía de compatibilidad de XPR.
+
+* ``ux components/lists and grids/PosterGridExample.zip``,
+  ``components/postergridscene.xml`` (14, 22, 36) establece el foco,
+  observa contenido del lector y declara la colección PosterGrid.
+  Aplicación: estados de arte por solicitud y foco estable; el
+  indicador del Poster no confirma datos del catálogo ni un acierto
+  de caché.
+* ``ux components/lists and grids/RowListExample.zip``,
+  ``components/rowlistcontent.xml`` (9–22, 24–37),
+  ``components/rowlistscene.xml`` (18, 27–30) y
+  ``components/rowlistitem.xml`` (8–10) separan contenido anidado,
+  colección y proyección del foco de fila/elemento. Aplicación:
+  distinguir la fila de Continuar viendo, el elemento seleccionado
+  y el origen a restaurar, sin activar reproducción al mover el foco.
+* ``ux components/lists and grids/MarkupGridExample.zip``,
+  ``components/markupgridscene.xml`` (14, 20, 34–37) y
+  ``components/markupgriditem.xml`` (8–9) enlazan proyección de datos
+  y apariencia del foco sin convertir la vista en autoridad del
+  resultado. Aplicación: mantener título, posición y disponibilidad
+  de cada tarjeta como proyección de datos del dueño vigente.
+* ``ux components/text/ScrollableTextExample.zip``,
+  ``components/scrollabletextscene.xml`` (38, 55) centra la entrada de
+  lectura en un nodo con foco nativo. Aplicación: sinopsis larga
+  legible con foco recuperable; no asumir zona segura, escala ni
+  desplazamiento físico a partir del ejemplo.
+
+Ninguno acredita navegación física, permisos, caché o aislamiento
+de sesión de XPR. No se adoptaron los datos, recursos o direccionamientos
+de los canales de ejemplo.
 
 La proyección Continuar viendo exige una identidad de cuenta o contexto
 autorizado comprobable. El incremento local conserva el par de IDs

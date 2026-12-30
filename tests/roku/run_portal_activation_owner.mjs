@@ -15,6 +15,12 @@ const steps = ["OnRenewActive"];
 const bodies = [...steps.map((name) => extract(scene, "sub", name)),
   ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
 assert.ok(bodies.every(Boolean));
+if (scene.includes("BuildVerifiedWatchScope(")) {
+  const context = readFileSync(join(sourceRoot, "source", "WatchPersistenceContext.brs"), "utf8");
+  // El caso de propiedad no afirma identidad del proveedor ni usa criptografía nativa.
+  bodies.push(context.replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,
+    "function WatchScopeDigest(pair as String) as Dynamic\nreturn invalid\nend function"));
+}
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-activation-owner-"));
 try {
   const script = join(root, "Test.brs");

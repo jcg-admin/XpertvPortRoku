@@ -20,7 +20,7 @@ function extract(source, name) {
   return routine.replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeDialog()");
 }
 if (home.includes("function OfferVodResumeChoice(")) names.push("OfferVodResumeChoice");
-const bodies = ["function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
+const bodies = ["function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
   ...["Hardware_CodecLabel", "Hardware_CodecFromMetadata", "Hardware_CodecSupported"].map((name) => extract(hardware, name))];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-hint-"));
 try {

@@ -13,7 +13,10 @@ return ${terminal}
 end function
 sub CompleteFixtureTerminal(state as String, now as Integer)
 ${terminal ? "FinalizeVodWatchProgress(state,now)" : ""}
-end sub`;
+end sub
+function TakeFixtureCompletion() as Dynamic
+${body.includes("function TakeVodCompletedEpisode(") ? "return TakeVodCompletedEpisode()" : "return invalid"}
+end function`;
 if (terminal) {
   const player = readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
   const state = player.match(/^sub OnVideoState\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
@@ -27,13 +30,15 @@ if (terminal) {
 const root = mkdtempSync(join(tmpdir(),"xpr-watch-progress-"));
 try {
   const script = join(root,"probe.brs");
-  writeFileSync(script,[body,adapter,...["VodWatchProgressFixture.brs","check_value.brs"].map(name =>
+  const scope = readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8").match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)?.[0];
+  assert.ok(scope);
+  writeFileSync(script,[scope,body,adapter,...["VodWatchProgressFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,34);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,43);
   assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(root,{recursive:true,force:true});}

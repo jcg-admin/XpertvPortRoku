@@ -25,9 +25,13 @@ RUNNERS = (
     ("run_settings_device_presentation.mjs", "green"),
     ("run_settings_sidebar.mjs", "green"),
     ("run_settings_preference_lifecycle.mjs", "green"),
+    ("run_settings_storage.mjs", "green"),
+    ("run_favorite_scope.mjs", "green"),
+    ("run_favorite_storage.mjs", "green"),
     ("run_parental_pin_persistence.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_live_last_channel_owner.mjs", "green"),
+    ("run_last_live_scope.mjs", "green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_spinner_viewport.mjs", "green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
@@ -37,11 +41,17 @@ RUNNERS = (
     ("run_playback_status_projection.mjs", "rebuffer-green"),
     ("run_video_position_owner.mjs", "persist-owner"),
     ("run_vod_watch_progress.mjs", "green"),
+    ("run_playing_notice.mjs", "finished-handoff"),
     ("run_vod_resume_choice.mjs", "green"),
     ("run_vod_control_focus.mjs", "green"),
     ("run_vod_seek_intent.mjs", "green"),
     ("run_vod_return_origin.mjs", "green"),
     ("run_vod_retained_pause.mjs", "green"),
+    ("run_vod_retained_detail.mjs", "green"),
+    ("run_vod_mini_viewport.mjs", "green"),
+    ("run_vod_episode_navigation.mjs", "green"),
+    ("run_vod_next_episode_preference.mjs", "green"),
+    ("run_vod_watch_scope.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_portal_setup_ownership.mjs", "decoded-registration"),
@@ -58,14 +68,21 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "episode-order"),
     ("run_vod_detail_title.mjs", "green"),
     ("run_history_list_identity.mjs", "series-pair"),
+    ("run_history_list_identity.mjs", "scope"),
     ("run_catalog_state_view.mjs", "green"),
+    ("run_grid_artwork_state.mjs", "green"),
+    ("run_catalog_cache.mjs", "green"),
+    ("run_catalog_context_retirement.mjs", "green"),
     ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
+    ("run_subtitle_lifecycle.mjs", "encoding-green"),
     ("run_subtitle_payload.mjs", "green"),
+    ("run_caption_clock.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
+    ("run_subtitle_status.mjs", "encoding-green"),
     ("run_audio_menu_format.mjs", "green"),
     ("run_native_audio_request.mjs", "route-green"),
     ("run_native_audio_request.mjs", "menu-green"),
@@ -85,7 +102,9 @@ RUNNERS = (
     ("run_vod_score_capability.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
+    ("run_player_menu_rows.mjs", "episode-navigation"),
     ("run_player_options.mjs", "panel-green"),
+    ("run_player_options.mjs", "episode-action"),
 )
 
 
@@ -115,6 +134,7 @@ class RokuVerifyEntryTest(unittest.TestCase):
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
         self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
         self.write(self.project / "xupertv-lib/src/source/SceneOverlayNavigation.brs", b"fixture overlay owner\n")
+        self.write(self.project / "xupertv-lib/src/source/WatchPersistenceContext.brs", b"fixture watch scope\n")
         self.write(self.project / "xupertv-lib/src/manifest", b"fixture manifest\n")
         self.write(self.project / "tests/roku/replay_sessions.sh",
                    b'printf "replay\\n" >> "$TRACE"\n')
@@ -139,7 +159,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_owned_cold_startup.mjs)
     [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && [ "$4" = ack ] || exit 2
-    for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs components/MainScene.brs; do
+    for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs components/MainScene.brs; do
         git cat-file blob "HEAD:xupertv-lib/src/$path" | cmp - "$2/$path" || exit 2
     done
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
@@ -250,11 +270,13 @@ exit 2
         self.assertIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_directed_failure_stops_before_general_replay(self):
-        result = self.run_verification(fail_runner=RUNNERS[-1][0])
+        fail_runner = RUNNERS[-1][0]
+        stop = next(i for i, (name, _) in enumerate(RUNNERS) if name == fail_runner) + 1
+        result = self.run_verification(fail_runner=fail_runner)
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
                          [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"] + PORTAL_PREFLIGHTS +
-                         [f"{name} {phase}" for name, phase in RUNNERS])
+                         [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_bootstrap_failure_stops_before_flat_directed_and_replay(self):

@@ -27,6 +27,8 @@ if (cacheCase || observerCase) {
       + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"))?.[0]);
   }
 }
+const cachePolicy = code.match(/^function StoreCatalogCacheEntry\([^\r\n]*\)[\s\S]*?^end function/m);
+if (cachePolicy) bodies.push(cachePolicy[0]);
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-live-categories-owner-"));
 try {

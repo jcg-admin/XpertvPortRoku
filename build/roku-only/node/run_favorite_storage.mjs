@@ -1,6 +1,6 @@
 /** Verifica la restauración real de favoritos con un registro sintético. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -16,13 +16,14 @@ function read(path, names) {
   });
 }
 const home = "components/HomeScreen/HomeScreen.brs";
-const names = ["FavLoad", "ItemCode", "IsLocked"];
+const names = ["FavLoad", "ReadFavoriteGroups", "ItemCode", "IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source, home), "utf8"))) {
   names.push("HasValidCatalogIdentity");
 }
 const code = [
   ...read(home, names),
   ...read("source/ChannelUtilities.brs", ["SafeStr"]),
+  ...read("source/WatchPersistenceContext.brs", ["IsWatchScope"]),
   ...["FavoriteStorageFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
 ];
@@ -30,7 +31,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-favorite-storage-"));
 try {
   const probe = join(lab, "Probe.brs");
   writeFileSync(probe, code.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", lab, probe], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", lab, probe], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

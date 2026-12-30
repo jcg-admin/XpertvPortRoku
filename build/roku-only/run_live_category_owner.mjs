@@ -19,6 +19,8 @@ const bodies = routines.map(name => {
 });
 const shape = app.match(/^function LiveCategoryArray\([^\r\n]*\)[\s\S]*?^end function/m);
 if (shape) bodies.push(shape[0]);
+const cachePolicy = app.match(/^function StoreCatalogCacheEntry\([^\r\n]*\)[\s\S]*?^end function/m);
+if (cachePolicy) bodies.push(cachePolicy[0]);
 const tests = new URL("../../tests/roku/", import.meta.url);
 const temp = mkdtempSync(join(tmpdir(), "xpr-live-category-"));
 try {

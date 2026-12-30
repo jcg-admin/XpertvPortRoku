@@ -1,3 +1,7 @@
+function CurrentWatchScope() as Dynamic
+    if m.fixtureScopeChanged = true then return "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
 function FakeWatchRegistry() as Object
     return m.registry
 end function
@@ -17,6 +21,7 @@ function ProgressFlush() as Boolean
 end function
 sub Main()
     m.failures = 0
+    m.vodWatchAttemptScope = CurrentWatchScope()
     m.registry = {raw:"", writes:0, Exists:ProgressExists, Read:ProgressRead, Write:ProgressWrite, Flush:ProgressFlush}
     p = {contentId:"chapter-one",seriesId:"series-one",generation:1,attempt:1,position:0}
     ObserveVodWatchProgress(p,100)
@@ -52,9 +57,9 @@ sub Main()
     check_value("Fresh session reads exact title and series", 81, ReadVodWatchPosition("chapter-one", "series-one"))
     check_value("Same episode ID in another series does not match", invalid, ReadVodWatchPosition("chapter-one", "series-other"))
     check_value("Invalid identity cannot retrieve progress", invalid, ReadVodWatchPosition("https://fixture.invalid", ""))
-    m.registry.raw = "[{""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
     check_value("Out-of-horizon record is not offered", invalid, ReadVodWatchPosition("chapter-one", "series-one"))
-    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
     m.vodWatchProgressLastWrite = invalid
@@ -64,12 +69,12 @@ sub Main()
     ObserveVodWatchProgress(p,201)
     record = ParseJson(m.registry.raw)[0]
     check_value("Consecutive observations preserve exact known duration", true, record.duration = 100 and record.position = 95 and record.completed <> true)
-    check_value("Legacy record remains readable", 12, ReadVodWatchPosition("legacy",""))
-    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true}]"
+    check_value("Bound position-only record remains readable", 12, ReadVodWatchPosition("legacy",""))
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true}]"
     check_value("Explicit completion is not offered for resume", invalid, ReadVodWatchPosition("finished",""))
-    m.registry.raw = "[{""contentId"":""invalid"",""seriesId"":"""",""position"":99,""duration"":40,""completed"":true}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""invalid"",""seriesId"":"""",""position"":99,""duration"":40,""completed"":true}]"
     check_value("Contradictory duration is not offered", invalid, ReadVodWatchPosition("invalid",""))
-    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
     p.position = 98
     ObserveVodWatchProgress(p,220)
     p.position = 99
@@ -133,7 +138,7 @@ sub Main()
     afterPause = m.registry.writes
     CompleteFixtureTerminal("stop",258)
     check_value("Stop does not repeat saved pause or retain owner", true, afterPause = m.registry.writes and m.vodWatchProgressConfirmed = invalid)
-    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
     check_value("Duplicate completed and legacy identity cannot offer resume", invalid, ReadVodWatchPosition("finished",""))
     m.registry.raw = ""
     m.vodWatchProgressSample = invalid
@@ -173,6 +178,39 @@ sub Main()
     p.position = 51
     ObserveVodWatchProgress(p,323)
     check_value("New genuine attempt can update saved progress", 51, ReadVodWatchPosition("chapter-two","series-one"))
+    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early","changed-account","no-position-epoch"]
+        m.vodWatchProgressConfirmed = invalid
+        m.vodWatchProgressSample = invalid
+        m.vodWatchReturned = invalid
+        m.vodGen += 1
+        m.audioMenuPlaybackSerial += 1
+        p.generation = m.vodGen : p.attempt = m.audioMenuPlaybackSerial
+        p.position = 98
+        if mode = "early" then p.position = 40
+        ObserveVodWatchProgress(p,400)
+        p.position += 1
+        ObserveVodWatchProgress(p,401)
+        m.top.episodeNavigation = {epoch:7,contentId:"chapter-two",seriesId:"series-one",nextId:"chapter-three"}
+        if mode = "missing-next" then m.top.episodeNavigation.nextId = ""
+        m.vodPlaybackState = "PLAYBACK_PLAYING"
+        m.video.state = "finished"
+        m.top.state = "finished"
+        m.positionHasNoticeEpoch = mode <> "no-position-epoch"
+        CompleteFixtureTerminal("finished",402)
+        m.vodPlaybackState = "PLAYBACK_FINISHED"
+        if mode = "retired" then m.vodGen += 1
+        if mode = "stopped" then m.video.state = "stopped"
+        if mode = "changed-owner" then m.top.episodeNavigation.epoch = 8
+        m.fixtureScopeChanged = mode = "changed-account"
+        receipt = TakeFixtureCompletion()
+        m.fixtureScopeChanged = false
+        if mode = "owned"
+            check_value("Owned completion offers exact next and retires terminal field", true, receipt <> invalid and receipt.targetId = "chapter-three" and receipt.epoch = 7 and m.top.state = "loading")
+            check_value("Completion receipt is consumed once", invalid, TakeFixtureCompletion())
+        else
+            check_value("Completion refuses " + mode, invalid, receipt)
+        end if
+    end for
     print "FAILURES=";m.failures
 end sub
 

@@ -30,12 +30,19 @@
     <field id="lastErrorDetail" type="string" />
     <field id="vodPlaybackState" type="string" />
     <field id="menuOpen"         type="boolean" value="false" />
+    <field id="episodeNavigation" type="assocarray" />
+    <field id="episodeAction" type="assocarray" alwaysNotify="true" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
     <function name="CommitVodReturnProgress" />
+    <function name="TakeVodCompletedEpisode" />
     <field id="vodRetainedPauseStatus" type="string" value="idle" />
     <function name="RequestVodRetainedPause" />
     <function name="CancelVodRetainedPause" />
+    <function name="CanPresentVodRetainedPause" />
+    <function name="PresentVodRetainedViewport" />
+    <function name="RestoreVodRetainedViewport" />
+    <function name="ResumeVodRetainedPause" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />
@@ -51,6 +58,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalValueFormatting.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/NativeAudioTracks.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodFallbackSelection.brs" />

@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return m.fixtureScope
+end function
 function SameRenderer(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -5,6 +8,8 @@ function Renderer(id as String) as Object
     return {id:id,IsSameNode:SameRenderer,state:"playing",content:{},control:"play",playbackNoticeEpoch:4}
 end function
 sub ArrangeRetainedPause()
+    m.fixtureScope = "account-a"
+    m.vodWatchAttemptScope = m.fixtureScope
     m.top = {vodContentId:"episode",vodSeriesContentId:"season",vodRetainedPauseStatus:"idle"}
     m.video = Renderer("current")
     m.osdMode = "vod"
@@ -66,5 +71,16 @@ sub Main()
     m.video.state = "buffering"
     ApplyVodRetainedPauseNotice(m.video,"buffering",4)
     check_value("A buffering transition revokes pending retention", "idle", m.top.vodRetainedPauseStatus)
+    ArrangeRetainedPause()
+    m.top.visible = false
+    RequestVodRetainedPause("episode","season")
+    check_value("Presentation is not confirmed by the request", false, CanPresentVodRetainedPause("episode","season"))
+    m.video.state = "paused"
+    ApplyVodRetainedPauseNotice(m.video,"paused",4)
+    check_value("Only the exact paused renderer is presentable", true, CanPresentVodRetainedPause("episode","season") and not CanPresentVodRetainedPause("episode","other"))
+    check_value("Hidden renderer cannot resume", false, ResumeVodRetainedPause("episode","season"))
+    m.top.visible = true
+    check_value("Explicit resume changes control without replacing content", true, ResumeVodRetainedPause("episode","season") and m.video.control = "resume" and m.video.id = "current" and m.video.content <> invalid and m.top.vodRetainedPauseStatus = "idle")
+    check_value("Repeated resume cannot reuse retired pause", false, ResumeVodRetainedPause("episode","season"))
     print "FAILURES=";m.failures
 end sub

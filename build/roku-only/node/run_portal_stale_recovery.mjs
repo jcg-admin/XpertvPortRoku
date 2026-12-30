@@ -13,6 +13,7 @@ const extract = (body, name) =>
   body.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
 const bodies = [extract(scene, "OnSessionStale"), extract(scene, "OnRenewActive"), extract(scene, "OnRenewError"), retry];
 assert.ok(bodies.every(Boolean));
+if (scene.includes("BuildVerifiedWatchScope(")) bodies.push(readFileSync(join(dirname(sceneFile),"../source/WatchPersistenceContext.brs"),"utf8"));
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-stale-recovery-"));
 try {
   const script = join(root, "Test.brs");
