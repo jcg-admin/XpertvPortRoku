@@ -133,6 +133,7 @@ run_directed run_scene_overlay_resume green
 run_directed run_catalog_overlay_focus green
 run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
+run_directed run_settings_sidebar green
 run_directed run_settings_preference_lifecycle green
 run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
@@ -169,6 +170,7 @@ run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_detail_title green
 run_directed run_catalog_state_view green
+run_directed run_vod_detail_poster green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
@@ -197,6 +199,7 @@ run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_options panel-green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'
 XPR_NODE_EXE=$node XPR_ROKU_SOURCE_ROOT=$work_native/source \
     XPR_SCENEGRAPH_ADAPTER=on coverage=off tools=$tools results=$work_native/results \

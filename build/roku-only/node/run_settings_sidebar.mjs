@@ -1,6 +1,6 @@
 /** Verifica navegación de categorías de Ajustes con nodos sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
@@ -14,7 +14,7 @@ const lab = mkdtempSync(join(tmpdir(),"xpr-settings-sidebar-"));
 try {
   const script = join(lab,"Test.brs");
   writeFileSync(script,[...sections,helper,...files].join("\n"));
-  const result = spawnSync(resolve(brs),["-r",lab,script],{encoding:"utf8",timeout:15000});
+  const result = runDirectedBrs(brs,["-r",lab,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");

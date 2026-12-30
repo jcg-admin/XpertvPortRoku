@@ -1,6 +1,6 @@
 /** Ejercita las rutas de arte VOD con nodos sintéticos; no abre imágenes. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -32,7 +32,7 @@ try {
   const fixtures = ["VodDetailPosterFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
   writeFileSync(script, [artwork, safeStr[0], ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

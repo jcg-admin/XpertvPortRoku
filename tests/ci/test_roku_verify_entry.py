@@ -23,6 +23,7 @@ RUNNERS = (
     ("run_catalog_overlay_focus.mjs", "green"),
     ("run_startup_timer_owner.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
+    ("run_settings_sidebar.mjs", "green"),
     ("run_settings_preference_lifecycle.mjs", "green"),
     ("run_parental_pin_persistence.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
@@ -50,6 +51,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "episode-order"),
     ("run_vod_detail_title.mjs", "green"),
     ("run_catalog_state_view.mjs", "green"),
+    ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
@@ -74,6 +76,7 @@ RUNNERS = (
     ("run_vod_score_capability.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
+    ("run_player_options.mjs", "panel-green"),
 )
 
 
