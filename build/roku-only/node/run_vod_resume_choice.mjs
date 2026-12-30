@@ -13,6 +13,16 @@ const homeRoutines=["StartVodDetailPlayback","OfferVodResumeChoice","OnVodResume
   assert.ok(method,name);
   return method.replace('CreateObject("roSGNode", "StandardMessageDialog")',"FakeResumeDialog()");
 });
+const start=home.match(/^sub StartVodPlayback\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
+assert.ok(start,"Missing actual playback publication");
+const series=start.indexOf("m.player.vodSeriesContentId =");
+const request=start.indexOf("m.player.vodRetryRequest =");
+const content=start.indexOf("m.player.vodContentId =");
+assert.ok(series >= 0 && series < request && request < content, "Publish identity and explicit request before content notification");
+const playerXml=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml"),"utf8");
+assert.match(playerXml,/<field id="vodContentId"\s+type="string" alwaysNotify="true"\s*\/>/);
+const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
+assert.match(player,/m\.top\.ObserveField\("vodContentId", "OnVodContentSet"\)/);
 const temp=mkdtempSync(join(tmpdir(),"xpr-resume-choice-"));
 try {
   const file=join(temp,"probe.brs");
@@ -21,6 +31,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,10);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,16);
   assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(temp,{recursive:true,force:true});}
