@@ -2088,6 +2088,62 @@
       "indexed_sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
       "disposition": "scope_boundary",
       "basis": "Revisión documental sobre e775626c: Las bases 21c9c841 y fd0c16cb existen y la comparación coord-0030 conserva ocho perfiles y 682/682 registros CIL iguales; hashes PE completos distintos según disposition. Worker-control histórico distingue inc-0015 reportado e inc-0014 candidato de W02. No se repitió MSBuild/Roslyn ni se declaró procedencia de construcción, postimagen inc-0015 o aprobación de producto."
+    },
+    {
+      "unit": "XPR-KU-00119",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "3650639bd646dd636e1c537aa680613a7cd2e4ad4c2515c41b563fc94063fe1f",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Se consultó d0209804 con reach.read y se reconstruyó el censo de 29 nombres; arnés restart y windows_hls ejecutado con brs recuperado, fuentes exactas d0209804/dc447609. No se ejecutó el SDK Roslyn 8.0.428 ausente ni se usa el path PROXY obsoleto del script como receta vigente. La metodología histórica requiere sus dependencias y no acredita runtime físico."
+    },
+    {
+      "unit": "XPR-KU-00120",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "a3667a5fa11f5b8a6c8d6506b4c56d4efa362e04099250d6c07dd4c44d66aefe",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Cotejo independiente de 29 declaraciones y búsqueda literal en BRS/XML/C#/Python de d0209804: 27 sin otra mención, Q una mención exclusivamente de diagnóstico, ToString 17. Reach.tsv conserva despacho virtual OFF/ON reportado; no se repitió compilación .NET ni Windows Forms. Ausencia estática no autoriza eliminar código."
+    },
+    {
+      "unit": "XPR-KU-00121",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "8f38468ba7d694c700bf2f888362fba2dc180917e6d8c2a0e24625d265de8609",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Replay restart con d0209804 y dc447609: RED5/9 (sin segmentos, atrasada, intercalada y continuidad), GREEN9/9; suite 31 ventanas 31/31 en ambos. El arnés compara todos los renglones, lecturas, historial y encabezado de respuestas sintéticas. Distingue admisión local y cambio de generación, no origen reiniciado real ni detección causal por timeout."
+    },
+    {
+      "unit": "XPR-KU-00125",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "b22a1d0871fe9a0c4da09f899c75aa383ead520fb81209e12084902497cc1cf6",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Cotejo audio-observations.json coord-0026: 15 observaciones A01–10/P01–05, ocho controles PASS y estado observations_for_adjudication. Los límites del recibo distinguen A02–05 y P02/P03, A09 observación y no SceneGraph. No se repitió runtime ni se otorga activación X01."
+    },
+    {
+      "unit": "XPR-KU-00126",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "28fdda1f0c8192d08e9363f2f845d0a5ad3320aeb8c8f67ab2e186aff72e6fa2",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Los results.json de inc0014 preservan 14 casos en RED3P/11F, GREEN14/14 y REFACTOR14/14; qualification-results contiene 11 headers, curpos y tres registros PMT de regresión. Se cotejaron límites H04/H11, CP05 y menú con la evidencia; no se reejecutó esta suite. No acredita HTTP, pista efectiva física, cambio de política, N4/N5 o BLD07."
+    },
+    {
+      "unit": "XPR-KU-00128",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "b795b2332f5e97406135c830907930613397f8ab84c14e0c6c9e0aabe8eb9476",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Qualification-results inc0016 registra 14 contratos ejecutados, 58 observaciones, ocho pass_scope y seis characterized; new_product_red=0, native_execution=false y revision c6dd83cf. El backlog y casos retienen restricciones de PID/ordinal y seek; cifras son población histórica, no aceptación ni nueva ejecución."
+    },
+    {
+      "unit": "XPR-KU-00363",
+      "path": "doc/engineering/reach.rst",
+      "indexed_sha256": "02dc8ec5a8d5675f5da71706d632893dc8d6c4d1a3b842911807ff53fdac9e0e",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Se verificó SHA del parche R03-02 en receipt AS-IS y las ramas de TsAudioProxy en 561b6bd: Range mod188, ReadUpstreamHeaders rechaza transfer-encoding, redirección sólo HTTP y hostHeader condiciona cabeceras. P1/P2/P4 permanecen evidencia de doble; no se materializó padre privado61fa6c ni se reproduce HTTPS, entrega o continuidad física."
+    },
+    {
+      "unit": "XPR-KU-00365",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "21638d350f9e0ec9c9463afbcd29183c5eeee160587cc5c776bc15f9b8a3208e",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 57e9f2ee: Receipt AS-IS R01-01 conserva SHA exacto del parche; fuente común 561b6bd RunProxy/AccumulateAndBuild/IngestManifest muestra MAX_KEEP24, tres lecturas, AddSeg rechaza retroceso y callbacks OnProxyReady/OnProxyError de dueño local. Padre privado61fa6c ausente, no equivale a identidad remota, reconstrucción de segmentos ni release de listener físico."
     }
   ],
   "bounded_replay": {
