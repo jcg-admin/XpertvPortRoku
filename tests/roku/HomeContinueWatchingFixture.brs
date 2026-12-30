@@ -57,6 +57,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
 end sub
 sub Main()
     m.failures = 0
+    if IncludeLegacyDescriptor()
+        CheckLegacyContinueDescriptor()
+        return
+    end if
     if IncludeOverviewReturn()
         CheckOverviewActualClose()
         return
@@ -356,4 +360,34 @@ sub CheckOverviewActualClose()
     check_value("Overview detail enters existing Continue route with exact origin",true,m.opened<>invalid and m.opened.contentId="episode" and IsHomeShelf() and m.homeOverviewReturn<>invalid and m.homeOverviewReturn.kind="continue")
     CloseVodDetail()
     check_value("Actual final CloseVodDetail returns to overview focus",true,IsHomeShelf("overview") and m.homeOverviewReturn=invalid and m.homeOverview.rowIndex=0 and m.homeOverview.cardIndex=0 and m.top.focused)
+end sub
+
+sub CheckLegacyContinueDescriptor()
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.history=[{_historyScope:m.scope,_historyKind:"vod",contentId:"episode",name:"Real episode",_historySeriesMode:true,_historySeriesContentId:"season",posterUrl:"https://fixture.invalid/private.jpg?token=private",showPosterUrl:"https://fixture.invalid/public.jpg",vodUrl:"https://fixture.invalid/media.mp4?auth=private",channelUrl:"https://fixture.invalid/live.m3u8",headers:{Authorization:"private"},sessionToken:"private"}]
+    m.progress=[{scope:m.scope,contentId:"episode",seriesId:"season",position:42}]
+    rows=HomeContinueWatchingRows()
+    valid=false
+    if rows.Count()=1 then valid=rows[0].name="Real episode" and rows[0].contentId="episode" and rows[0]._historySeriesContentId="season" and rows[0]._homeWatchPosition=42 and rows[0]._homeContinueScope=m.scope
+    check_value("Continue retains factual title parent scope and playback position",true,valid)
+    valid=false
+    if rows.Count()=1 then valid=rows[0].posterUrl="https://fixture.invalid/public.jpg" and rows[0].showPosterUrl=invalid
+    check_value("Continue retains valid public artwork instead of private signed URL",true,valid)
+    valid=false
+    if rows.Count()=1 then valid=rows[0].vodUrl=invalid and rows[0].channelUrl=invalid and rows[0].headers=invalid and rows[0].sessionToken=invalid
+    check_value("Legacy history transport and authorization fields never reach the Continue projection",true,valid)
+    m.history[0].showPosterUrl="https://fixture.invalid/invalid.jpg?token=private"
+    rows=HomeContinueWatchingRows()
+    check_value("Without vetted artwork the descriptor omits image URLs",true,rows.Count()=1 and rows[0].posterUrl=invalid and rows[0].showPosterUrl=invalid)
+    m.history[0].name="https://fixture.invalid/private?token=secret"
+    m.history[0].title="Real title alias"
+    rows=HomeContinueWatchingRows()
+    check_value("Safe title alias survives a legacy URL name",true,rows.Count()=1 and rows[0].name="Real title alias")
+    m.history[0].title="https://fixture.invalid/private?token=another"
+    check_value("Without real label a legacy row is not offered",0,HomeContinueWatchingRows().Count())
+    m.history[0].Delete("name")
+    m.history[0].title="Title only"
+    rows=HomeContinueWatchingRows()
+    check_value("A real title alias remains usable when name is absent",true,rows.Count()=1 and rows[0].name="Title only")
+
 end sub

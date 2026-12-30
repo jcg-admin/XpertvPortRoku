@@ -32,14 +32,11 @@ function ProjectHomeContinueWatching(history as Object, records as Object, scope
                     end if
                 end for
                 if matches = 1 and chosen <> invalid
-                    name = chosen.name
-                    if (Type(name) = "String" or Type(name) = "roString") and name.Trim() <> ""
-                        copy = ParseJson(FormatJson(chosen))
-                        if copy <> invalid
-                            copy._homeContinueScope = scope
-                            copy._homeWatchPosition = position
-                            rows.Push(copy)
-                        end if
+                    copy = ProjectHistoryDescriptor(chosen,"vod",scope)
+                    if copy <> invalid and copy.name <> invalid
+                        copy._homeContinueScope = scope
+                        copy._homeWatchPosition = position
+                        rows.Push(copy)
                     end if
                 end if
             end if
