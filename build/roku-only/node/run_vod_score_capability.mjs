@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 
 const [source, interpreter, phase = "green"] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green"].includes(phase));
+assert.ok(source && interpreter && ["red", "green", "hevc-conflict-red", "hevc-conflict-green"].includes(phase));
 function routine(path, name) {
   const text = readFileSync(join(source, path), "utf8");
   const match = text.match(new RegExp(`^function ${name}\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$`, "m"));
@@ -23,7 +23,8 @@ try {
     routine("source/HardwareCapabilities.brs", "Hardware_CodecSupported"),
     ...(readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8").includes("Hardware_VariantSupported(")
       ? [routine("source/HardwareCapabilities.brs", "Hardware_VariantSupported")] : []),
-    routine("source/ChannelUtilities.brs", "SafeStr"), ...fixtures].join("\n"));
+    routine("source/ChannelUtilities.brs", "SafeStr"), ...fixtures,
+    `function CheckHevcConflict() as Boolean\nreturn ${phase.startsWith("hevc-conflict-")}\nend function`].join("\n"));
   const run = runDirectedBrs(interpreter, ["-r", temp, file], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);
@@ -31,7 +32,7 @@ try {
   process.stdout.write(run.stdout);
   const results = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   assert.deepEqual(results, phase === "red"
-    ? ["FAIL", "FAIL", "PASS", "FAIL", "FAIL", "FAIL"] : Array(10).fill("PASS"));
+    ? ["FAIL", "FAIL", "PASS", "FAIL", "FAIL", "FAIL"] : [...Array(10).fill("PASS"), ...(phase === "hevc-conflict-red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS"] : phase === "hevc-conflict-green" ? Array(6).fill("PASS") : [])]);
 } finally {
   rmSync(temp, {recursive:true, force:true});
 }
