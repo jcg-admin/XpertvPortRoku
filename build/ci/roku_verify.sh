@@ -152,6 +152,9 @@ printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 printf '%s\n' 'Directed Roku Portal search observer retirement'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" retirement-green
+printf '%s\n' 'Directed Roku first-page partial recovery'
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" partial-group-green
 run_directed run_catalog_poster_shape episode-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-green
