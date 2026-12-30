@@ -15,6 +15,7 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsOptionNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsCodecPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
@@ -123,7 +124,13 @@
       <Label text="XuperTV conserva preferencias, historial y favoritos en el almacenamiento local del dispositivo." translation="[0,100]" width="1200" height="120" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label text="El espacio disponible no se ha medido. No se ofrece limpieza de caché sin medición. Para eliminar historial o favoritos, usa su categoría." translation="[0,250]" width="1200" height="120" color="0xE2E8F0FF" wrap="true">
+      <Label text="Entradas registradas del contexto local vigente:" translation="[0,250]" width="1200" height="44" color="0xE2E8F0FF" wrap="true">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Label id="storageSnapshot" text="Contexto local no disponible." translation="[0,306]" width="1200" height="90" color="0xA4DEFFFF" wrap="true">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+      <Label text="No mide espacio de disco ni uso de caché. Para eliminar historial o favoritos, usa su categoría." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>

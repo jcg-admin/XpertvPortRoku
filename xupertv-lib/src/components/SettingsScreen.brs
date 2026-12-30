@@ -1,5 +1,6 @@
 sub init()
     m.info = m.top.FindNode("deviceInfo")
+    m.storageSnapshot = m.top.FindNode("storageSnapshot")
     m.codec = m.top.FindNode("codecStatus")
     m.codec2 = m.top.FindNode("codecStatus2")
     m.avcMark = m.top.FindNode("avcMark")
@@ -37,6 +38,7 @@ sub OnSettingsShown(event as Object)
     if m.top.visible = false then return
     device = CreateObject("roDeviceInfo")
     ShowConnectionSnapshot(device)
+    if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
     hw = Hardware_Detect()
     graphicsMode = invalid
     if device <> invalid then graphicsMode = device.GetDisplayMode()
@@ -58,6 +60,13 @@ sub OnSettingsShown(event as Object)
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
+end sub
+sub RefreshSettingsStorage()
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    scope = CurrentWatchScope()
+    value = BuildSettingsStoragePresentation(reg, scope)
+    if scope <> CurrentWatchScope() then value = "Contexto local no disponible."
+    m.storageSnapshot.text = value
 end sub
 sub ShowConnectionSnapshot(deviceInfo as Object)
     linked = invalid
@@ -120,6 +129,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         if key = "up" then nextCategory = m.categoryIdx - 1
         if nextCategory >= 0 and nextCategory < m.categoryLabels.Count()
             m.categoryIdx = nextCategory
+            if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
             m.status.text = ""
             HighlightSettings()
         end if
@@ -248,6 +258,7 @@ sub ClearLocalHistory()
     if ClearScopedCollections(reg, [{key:"historyScopedV1",field:"_historyScope"},{key:"watchProgress",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
         m.status.text = "Historial y progreso locales eliminados. Favoritos conservados."
+        if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
         m.top.action = "historyCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo eliminar el historial local."
@@ -259,6 +270,7 @@ sub ClearLocalFavorites()
     if ClearScopedCollections(reg, [{key:"favoritesScopedV1",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
         m.status.text = "Favoritos del contexto local eliminados."
+        if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
         m.top.action = "favoritesCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo vaciar la lista de favoritos."
