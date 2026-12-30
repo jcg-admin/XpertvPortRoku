@@ -178,7 +178,7 @@ sub Main()
     p.position = 51
     ObserveVodWatchProgress(p,323)
     check_value("New genuine attempt can update saved progress", 51, ReadVodWatchPosition("chapter-two","series-one"))
-    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early","changed-account","no-position-epoch","cross-season","changed-target-parent"]
+    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early","changed-account","no-position-epoch","cross-season","changed-target-parent","pending-season","retired-pending"]
         m.vodWatchProgressConfirmed = invalid
         m.vodWatchProgressSample = invalid
         m.vodWatchReturned = invalid
@@ -196,6 +196,11 @@ sub Main()
             m.top.episodeNavigation.nextId = "chapter-two"
             m.top.episodeNavigation.nextSeriesId = "series-next"
         end if
+        if mode = "pending-season" or mode = "retired-pending"
+            m.top.episodeNavigation.nextId = ""
+            m.top.episodeNavigation.nextSeriesId = "series-next"
+            m.top.episodeNavigation.nextPending = true
+        end if
         m.vodPlaybackState = "PLAYBACK_PLAYING"
         m.video.state = "finished"
         m.top.state = "finished"
@@ -206,12 +211,15 @@ sub Main()
         if mode = "stopped" then m.video.state = "stopped"
         if mode = "changed-owner" then m.top.episodeNavigation.epoch = 8
         if mode = "changed-target-parent" then m.top.episodeNavigation.nextSeriesId = "series-other"
+        if mode = "retired-pending" then m.top.episodeNavigation.nextPending = false
         m.fixtureScopeChanged = mode = "changed-account"
         receipt = TakeFixtureCompletion()
         m.fixtureScopeChanged = false
         if mode = "owned"
             check_value("Owned completion offers exact next and retires terminal field", true, receipt <> invalid and receipt.targetId = "chapter-three" and receipt.epoch = 7 and m.top.state = "loading")
             check_value("Completion receipt is consumed once", invalid, TakeFixtureCompletion())
+        else if mode = "pending-season"
+            check_value("Completion carries a season request without invented chapter", true, receipt <> invalid and receipt.targetId = "" and receipt.targetSeriesId = "series-next" and receipt.pending = true)
         else if mode = "cross-season"
             check_value("Completion binds same child to distinct target season", true, receipt <> invalid and receipt.targetId = "chapter-two" and receipt.targetSeriesId = "series-next")
         else

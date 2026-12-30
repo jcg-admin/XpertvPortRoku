@@ -74,6 +74,39 @@ function ObserveFakeDialog(field as String, callback as String) as Boolean
 end function
 sub UnobserveFakeDialog(field as String)
 end sub
+function Api_OpTask(op as String, args as Object) as Dynamic
+    if m.failSeasonTask then return invalid
+    if m.taskSerial = invalid then m.taskSerial = 50
+    m.taskSerial++
+    m.lastTask = {serial:m.taskSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,control:"STOP",request:args}
+    return m.lastTask
+end function
+function Api_ParseOp(value as Dynamic) as Dynamic
+    return value
+end function
+function FirstImageUrl(item as Object) as String
+    return ""
+end function
+sub NotifySeasonResult(task as Dynamic, payload as Dynamic)
+    if task = invalid then return
+    OnVodEpisodeSeasonResponse({owner:task,payload:payload,GetRoSGNode:EventOwner,GetData:EventPayload})
+end sub
+sub PrepareUnloadedSeason(automatic as Boolean)
+    PrepareAutoFixture()
+    m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]},{seasonId:"next-season",key:"2",loaded:false,episodes:[]}]
+    m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodDetailEpisodeIdx = 0
+    m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
+    action = {epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
+    if automatic
+        m.player.receipt = action
+        NotifyTerminal("finished",m.player)
+        NotifyNextChoice(m.vodDetailWarning,1,"buttonSelected")
+    else
+        m.player.state = "playing"
+        OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
+    end if
+end sub
 function FakeNextScene() as Object
     return m.scene
 end function
@@ -104,6 +137,7 @@ sub PrepareAutoFixture()
     m.started = invalid : m.closes = 0
     m.offerEnabled = true : m.offerMode = "ask" : m.failDialog = false : m.failTimer = false
     m.vodNextEpisodeTimer = invalid
+    m.vodEpisodeSeasonRequest = invalid : m.lastTask = invalid : m.failSeasonTask = false
     m.vodNextEpisodeChoice = invalid : m.vodDetailWarning = invalid
     m.top = {visible:true,GetScene:FakeNextScene,scene:{dialog:invalid}}
 end sub
@@ -161,6 +195,48 @@ sub Main()
         navigation = BuildVodEpisodeNavigation("b","season",7)
         check_value("No invented cross-season child for " + cause, "", navigation.nextId)
     end for
+    PrepareUnloadedSeason(false)
+    task = m.lastTask
+    check_value("Unloaded adjacent season issues exact itemData request only", true, task <> invalid and task.request.contentId = "next-season" and task.request.itemType = "0" and task.control = "RUN" and m.started = invalid)
+    NotifySeasonResult(task,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"c",episodeNumber:"2"},{contentId:"a",episodeNumber:"1"}]}})
+    check_value("Owned season result starts first admitted ordered chapter", true, m.started <> invalid and m.started.id = "a" and m.started.parent = "next-season" and m.player.saved[1] = "season" and m.vodEpisodeSeasonRequest = invalid and task.control = "STOP")
+    m.started = invalid
+    NotifySeasonResult(task,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"d"}]}})
+    check_value("Duplicate result cannot launch playback", invalid,m.started)
+    PrepareUnloadedSeason(true)
+    task = m.lastTask
+    NotifySeasonResult(task,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"c"}]}})
+    check_value("Confirmed completed episode loads before starting successor", true, m.started <> invalid and m.started.id = "c" and m.started.parent = "next-season" and m.player.saved = invalid)
+    for each cause in ["account","title","wrong-parent","cancel","protected","stopped","duplicate"]
+        PrepareUnloadedSeason(false)
+        task = m.lastTask
+        data = {assetData:{contentId:"next-season",simpleProgramList:[{contentId:"c"}]}}
+        if cause = "account" then m.fixtureScope = "account-b"
+        if cause = "title" then m.player.vodContentId = "other"
+        if cause = "wrong-parent" then data.assetData.contentId = "other-season"
+        if cause = "protected" then data.assetData.simpleProgramList[0].isLock = true
+        if cause = "stopped" then m.player.state = "stopped"
+        if cause = "duplicate" then data.assetData.simpleProgramList.Push({contentId:"c"})
+        if cause = "cancel" and m.vodEpisodeSeasonRequest <> invalid
+            OnVodEpisodeSeasonCancel({owner:m.vodEpisodeSeasonRequest.dialog,GetRoSGNode:EventOwner})
+        end if
+        NotifySeasonResult(task,data)
+        check_value("Unloaded season rejects " + cause, true, m.started = invalid and m.vodEpisodeSeasonRequest = invalid)
+    end for
+    PrepareUnloadedSeason(false)
+    retiredTask = m.lastTask
+    if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
+    PrepareUnloadedSeason(false)
+    activeTask = m.lastTask
+    NotifySeasonResult(retiredTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"obsolete"}]}})
+    check_value("Retired season task cannot consume a different request", true, m.started = invalid and activeTask <> invalid and activeTask.IsSameNode(m.vodEpisodeSeasonRequest.task))
+    NotifySeasonResult(activeTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"current"}]}})
+    check_value("New owned task starts current chapter", true, m.started <> invalid and m.started.id = "current")
+    PrepareUnloadedSeason(true)
+    m.offerMode = "off"
+    m.offerEnabled = false
+    NotifySeasonResult(m.lastTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"c"}]}})
+    check_value("Preference change while loading cannot start automatically", true, m.started = invalid and m.vodEpisodeSeasonRequest = invalid and m.closes = 1)
     PrepareAutoFixture()
     m.offerMode = "auto"
     NotifyTerminal("finished",m.player)

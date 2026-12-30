@@ -38,7 +38,7 @@ try {
     : Array(7).fill("PASS");
   if (osd) expected.push(...(phase === "audio-summary-red" ? ["FAIL","FAIL","PASS"] : Array(3).fill("PASS")));
   if (captions) expected.push(...(phase === "caption-summary-red" ? Array(3).fill("FAIL") : Array(3).fill("PASS")));
-  if (phase === "episode-navigation") expected.push(...Array(5).fill("PASS"));
+  if (phase === "episode-navigation") expected.push(...Array(6).fill("PASS"));
   if (phase.startsWith("effective-summary-")) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS","PASS"] : Array(5).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, (phase === "red" || phase === "caption-summary-red") ? /FAILURES= 3\s*$/ : (phase === "audio-summary-red" || phase === "effective-summary-red") ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
