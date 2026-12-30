@@ -16,6 +16,7 @@ const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]
 const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","ToggleFav","ToggleFavItem","GetCatId","HandleRemoteKey","IsHomeShelf","IsVodFilterContext","IsCatAdult"];
 for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem"])
   if(new RegExp("^(sub|function) "+n+"\\(","m").test(home))names.push(n);
+for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(new RegExp("^function "+n+"\\(","m").test(home)) names.push(n);
 const extra=join(source,"components/HomeScreen/VodFavorites.brs");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
@@ -40,7 +41,7 @@ const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
 if(phase.startsWith("storage-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL"]:Array(12).fill("PASS"));
+   assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","PASS"]:Array(15).fill("PASS"));
 } else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));

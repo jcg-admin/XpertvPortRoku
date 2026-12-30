@@ -17,6 +17,8 @@ function RegistryRead(key as String) as String
 end function
 function RegistryWrite(key as String,value as String) as Boolean
     if m.reject then return false
+    if m.writes = invalid then m.writes = 0
+    m.writes++
     m.data[key] = value
     if m.mutatingRejects <> invalid and m.mutatingRejects > 0
         m.mutatingRejects--
@@ -605,4 +607,16 @@ sub ExerciseFavoriteStorage()
     m.reg.mutatingRejects=1
     outcome=ToggleFavItem({channelCode:"new",name:"New"})
     check_value("Rejected initial write restores absent collection",true,outcome=invalid and not m.reg.Exists("favoritesScopedV1"))
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.rejectFlush=true
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Rejected flush cannot confirm new VOD favorite",true,vod="error" and m.reg.data.favoritesScopedV1=prior)
+    beforeWrites=m.reg.writes
+    beforeFlushes=m.reg.flushes
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Unconfirmed rollback blocks next write while retrying only restoration",true,outcome=invalid and m.reg.writes=beforeWrites and m.reg.flushes=beforeFlushes+1 and m.reg.data.favoritesScopedV1=prior)
+    m.reg.rejectFlush=false
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Verified same-scope restoration permits explicitly retried favorite",true,outcome=true and m.favs.new<>invalid and m.vodFavList.Count()=1)
 end sub
