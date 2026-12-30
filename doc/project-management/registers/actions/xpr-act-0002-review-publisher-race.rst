@@ -18,3 +18,8 @@ POST: Security inspeccionó el controlador b061eb749d34ef4e95df8b91e0d95ecf10352
 Evidencia reproducible posterior: d2a92f8066838362e7775f561e0b77fa9066b57a añade/registra 10/10 pruebas recovery Linux, incluidas dos carreras Git bare sobre las funciones del controlador congelado. No atribuirlo a GitHub ni a una credencial. Stage continúa esperando aprobación; no publicación.
 
 POST 30 de diciembre: Dirección informa aprobación del publicador protegido, recuperación del workflow y merge manual del PR #41. Referencia experimental 708996ac8baa3ea83e4ad1a54757d0fe314dea0e comprobada; CI 52709920481 PASS sobre 96570e55. La revisión local histórica se conserva; la operación puntual ya no está pendiente de esa aprobación. Coordinación continúa PR #25/#28 en orden, con revalidación exacta de referencias y revisión independiente.
+
+POST: PR #25 integrado en f8ccce6612d6661e1969bae09db5e59d33e89320;
+verify-experiment (52716941219) y verify/cleanup (52717303258)
+SUCCESS, referencia remota observada y orden de padres comprobado.
+PR #28 continúa bajo su propio contrato, sin otorgar aceptación.
