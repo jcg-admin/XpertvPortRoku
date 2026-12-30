@@ -25,6 +25,35 @@ sub ArrangeRecord(scope as Dynamic, categoryId as String, channelCode as String)
     m.pendingLiveSave = {scope:scope,provider:"provider",categoryId:categoryId,categoryName:"Sports",channelId:"shared",channelCode:channelCode,apiId:"shared",protected:false}
     m.catIdx=0
 end sub
+function IsCatAdult(category as Object) as Boolean
+    return category.adult = true
+end function
+function IsFavCat(category as Object) as Boolean
+    return category.id = -99
+end function
+function GetCatId(category as Object) as Integer
+    return category.id
+end function
+function LiveStableId(item as Object) as String
+    return item.id
+end function
+function IsLocked(item as Object) as Boolean
+    return item.locked = true
+end function
+sub StartLiveCategory(idx as Integer)
+    m.catIdx = idx
+end sub
+sub RenderGrid()
+end sub
+sub ReopenScopedStartup()
+    m.startupActive = true
+    m.startupRecord = LastLiveLoad()
+    m.categories = [{id:7,name:"Sports"},{id:9,name:"Sports alternate"}]
+    m.favList = []
+    m.catIdx = -1
+    BeginLiveStartup()
+    m.items = [{id:"available",channelCode:"available-code"},{id:"shared",channelCode:"shared-code"}]
+end sub
 sub Main()
     m.failures=0
     a="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -58,5 +87,17 @@ sub Main()
     ArrangeRecord(a,"10","late")
     SavePendingLive()
     check_value("Logout denies both restore and old pending save", true, LastLiveLoad()=invalid and m.registry.writes=2)
+    m.scope=b
+    ReopenScopedStartup()
+    check_value("Cold second account startup chooses only its retained category and channel", true, m.categories[m.catIdx].id=9 and FindStartupChannel()=1)
+    m.scope=a
+    ReopenScopedStartup()
+    check_value("Cold first account startup selects its own category despite same channel ID", true, m.categories[m.catIdx].id=7 and FindStartupChannel()=1)
+    m.registry.data.lastLiveScopedV1 = FormatJson([{scope:a,provider:"provider",categoryId:"7",channelId:"shared",channelCode:"a",protected:false},{scope:a,provider:"provider",categoryId:"8",channelId:"shared",channelCode:"b",protected:false}])
+    corrupt=m.registry.data.lastLiveScopedV1
+    check_value("Ambiguous account records cannot restore", invalid, LastLiveLoad())
+    ArrangeRecord(a,"11","channel-a")
+    SavePendingLive()
+    check_value("Ambiguous persisted records remain untouched", corrupt, m.registry.data.lastLiveScopedV1)
     print "FAILURES=";m.failures
 end sub

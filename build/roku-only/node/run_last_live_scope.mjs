@@ -11,6 +11,8 @@ const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\
 const names=["LastLiveLoad","SavePendingLive",...["ReadLastLiveRows","ProjectLastLiveRecord"].filter(n=>routine(home,n))];
 const code=names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeRegistry()"));
 code.push(routine(utils,"SafeStr"),routine(context,"IsWatchScope"),routine(context,"WatchContextId"));
+const startup=readFileSync(join(source,"components/HomeScreen/LiveStartupRecovery.brs"),"utf8");
+code.push(...["FindLiveCategory","BeginLiveStartup","FindStartupChannel","LiveStartupPlayable"].map(n=>routine(startup,n)));
 const work=mkdtempSync(join(tmpdir(),"xpr-last-live-scope-"));
 try {
  const script=join(work,"Probe.brs");
@@ -19,5 +21,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(9).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(13).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
