@@ -44,17 +44,21 @@ identifica peticiones /stop atrasadas que lleguen después de otra sesión.
 Compilación cruzada
 --------------------
 
-En Linux se usó Roslyn del SDK 8.0.428 con lenguaje C# 5 y referencias
-Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3 obtenidas de NuGet.
-Usar dnfile 0.17.0 y pefile 2024.8.26 como en :doc:`/quality/desktop-check`::
+La comprobación histórica sobre Linux usó Roslyn del SDK 8.0.428,
+C# 5 y las referencias Microsoft.NETFramework.ReferenceAssemblies.net48
+1.0.3. En la preimagen babc36ba, el antiguo script
+.agents/tools/crossbuild.py (blob ecd62211d159c1bb8906ce5e2af334c2922aebe1)
+verificaba la huella de las referencias, compilaba ambos formularios
+en un directorio temporal y comprobaba las entradas CLR y el recurso
+ZIP. El registro crossbuild.log conserva esa ejecución histórica;
+no se ejecutaron ni sustituyeron los binarios de distribución.
 
-   export XPR_NET48=/tmp/xpr-net48.nupkg
-   curl -fsSL https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg -o "$XPR_NET48"
-   python3 -B build/desktop/crossbuild.py
-
-El verificador exige la huella de la referencia, compila ambos formularios
-en un directorio temporal y comprueba puntos de entrada CLR y contenido
-del ZIP integrado. No ejecuta ni reemplaza los binarios de distribución.
-La compilación por sí sola no demuestra equivalencia ni operación en Windows.
+La ruta actual build/desktop/crossbuild.py corresponde a un plan de
+entradas de Bridge. No es el mismo verificador ni compila formularios.
+Identifica revisión, fuentes, proyecto, versión y dependencias del
+plan, con built=false y package_generated=false. Su salida no acredita
+una construcción Desktop, Installer, equivalencia de PE ni operación
+en Windows. Cualquier compilación y cualificación requiere su perfil,
+insumos y autorización correspondientes.
 
 .. literalinclude:: ../../research/runs/crossbuild.log
