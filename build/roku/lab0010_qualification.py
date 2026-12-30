@@ -157,7 +157,7 @@ def evidence_run(revision, phase, root):
         sources, good, red = work / "scripts", work / "green", work / "red"
         if profile.functional_recipe == "subtitle-handoff-v1":
             functional = legacy_functional(profile, sources, good, red, node, brs, env)
-        else:
+        elif profile.functional_recipe == "native-subtitle-recovery-v1":
             from lab0011_qualification import native_subtitle_recovery
             functional = native_subtitle_recovery(profile, sources, good, red, node, brs, env)
             for name in (MEDIA_RUNNER,):
@@ -166,6 +166,8 @@ def evidence_run(revision, phase, root):
                 target = good / name
                 if not target.exists():
                     write(good, name, git_blob(revision, f"xupertv-lib/src/{name}", env))
+        else:
+            raise ValueError("Unqualified or pending functional recipe")
         ffmpeg, ffprobe = Path("/usr/bin/ffmpeg").resolve(), Path("/usr/bin/ffprobe").resolve()
         tool_receipt = {path.name: {"sha256": digest(path), "version": run(path, "-version", env=env)
                                    .decode().splitlines()[0]} for path in (ffmpeg, ffprobe)}

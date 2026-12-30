@@ -22,6 +22,7 @@ LEGACY = LaboratoryProfile(
     "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95",
 )
 PROFILE_PATH = Path(__file__).with_name("lab0011-profile.json")
+NEXT_PROFILE_PATH = Path(__file__).with_name("lab0012-profile.json")
 OID = re.compile(r"[a-f0-9]{40}")
 
 
@@ -48,4 +49,11 @@ def select_laboratory(revision):
     """La revisión del producto debe coincidir con un perfil revisado."""
     if revision == LEGACY.source_revision:
         return LEGACY
-    return parse_reviewed_profile(json.loads(PROFILE_PATH.read_bytes()), revision)
+    current = json.loads(PROFILE_PATH.read_bytes())
+    if current.get("source_revision") == revision:
+        return parse_reviewed_profile(current, revision)
+    # Una entrada declarada no habilita una receta que aún no se cualificó.
+    pending = json.loads(NEXT_PROFILE_PATH.read_bytes())
+    if pending.get("source_revision") == revision:
+        raise ValueError("Unqualified or pending LAB-0012 functional recipe")
+    raise ValueError("Unqualified or pending reviewed laboratory profile")
