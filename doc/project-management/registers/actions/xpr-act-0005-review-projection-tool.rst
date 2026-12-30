@@ -50,3 +50,5 @@ apéndice en autoridad. Regenerar y verificar realmente en revisión
 exacta nueva; no publicar hasta PASS. Dependencias: escritor y
 recalculador locales disponibles y modelo actual. Relevo: mbox,
 SHA, libro/recibo privado si válido y limitaciones.
+
+POST técnico aislado a1cb69396: verificador estricto PASS, 64 hojas (incluye Text Continuations), 122862 celdas de datos, 166 fórmulas, cero errores; dos continuaciones lógicas reconstruidas exactas. Modelo 11904 filas, las 11902 originales y dos derivadas, sin cambiar denominadores. Ancestro continúa no disponible; el libro del último corte integrado debe regenerarse y verificarse antes de entrega. No se otorga aceptación ni se publica el libro de prueba.

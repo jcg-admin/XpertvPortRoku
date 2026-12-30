@@ -63,3 +63,5 @@ autorización de reescritura masiva.
 Las correcciones se reservan por separado, con criterios verificables
 y revisión independiente. No retrasar ACT0005 ni el caso productivo
 ACT0009; ACT0008 permanece abierto.
+
+Informe de auditoría independiente conservado en Library bajo custodia autorizada (SHA-256 cf71e14e0318a7daf46cc30ee6b30ed7d0e16104e5bc8c471569203e2600ba05). Referencia de evidencia privada, no se incorpora contenido al repositorio; correcciones por alcance en ACT0010 y demás pendientes. No equivale a revisión semántica integral.

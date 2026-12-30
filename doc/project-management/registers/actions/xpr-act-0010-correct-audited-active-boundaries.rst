@@ -22,3 +22,5 @@ prueba de consistencia; no inferir publicación, gate o cualificación.
 Relevo según .agents/context/assignment-template.md: base/punta,
 mbox/huella, localizadores y límites. Sin publicación ni demora
 del producto concurrente o PR30.
+
+POST: PM corrigió cuatro RST existentes en ff5c9cdd; Build 62b8fb9 corrigió el documento existente de receta dentro de la reserva. PR30 integrado en develop 945adf298930e59f6cb79cf10a67b494de9a6e23 con CI alojada 52660108998 PASS; verificación independiente 362/362 y 171 controles Build del corte exacto. Stage protegido sigue WAITING; no se transfiere aceptación.
