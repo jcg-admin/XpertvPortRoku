@@ -245,6 +245,8 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     retry = m.top.vodRetryRequest
     m.top.vodRetryRequest = {}
     retryPosition = 0
@@ -1790,6 +1792,8 @@ sub HideOSD(event as Object)
     timer = event.GetRoSGNode()
     if timer = invalid or m.osdTimer = invalid then return
     if not timer.IsSameNode(m.osdTimer) then return
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     m.osd.visible = false
     m.liveOsd.visible = false
 end sub
@@ -2198,6 +2202,8 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodControlIndex = invalid
+        if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
         m.vodObservedRouteFormat = invalid
         retiringProbe = m.probeTask
         m.probeTask = invalid
@@ -2310,6 +2316,8 @@ end sub
 
 function OpenPlayerMenu(mode = "" as String) as Boolean
     if SafeStr(m.top.displayMode) = "embedded" then return false
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     if mode <> ""
         m.menuMode = mode
     else
