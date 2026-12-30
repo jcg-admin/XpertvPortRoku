@@ -2867,6 +2867,20 @@ function HandleMenuKey(key as String) as Boolean
         if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
         if m.menuSubCursor < 0 then m.menuSubCursor = 0
 
+        trackPanel = m.osdMode = "vod" and (m.menuSubMode = "audio" or m.menuSubMode = "subs")
+        if trackPanel and ((key = "right" and m.menuSubMode = "audio") or (key = "left" and m.menuSubMode = "subs"))
+            if m.menuSubMode = "audio" then m.menuSubMode = "subs" else m.menuSubMode = "audio"
+            m.menuSubItems = GetSubListForMode(m.menuSubMode)
+            m.menuSubCursor = 0
+            for i = 0 to m.menuSubItems.Count() - 1
+                if m.menuSubItems[i].active = true then m.menuSubCursor = i : exit for
+            end for
+            m.menuAudioDirty = false
+            m.menuSubtitleDirty = false
+            RenderPlayerMenu()
+            return true
+        end if
+        if trackPanel and (key = "left" or key = "right") then return true
         if key = "back" or key = "left"
             m.menuSubMode = ""
             RenderPlayerMenu()
@@ -2887,7 +2901,7 @@ function HandleMenuKey(key as String) as Boolean
             chosen = m.menuSubItems[m.menuSubCursor]
             subMode = m.menuSubMode
             ApplySubItemChoice(subMode, chosen)
-            if subMode <> "subcfg"
+            if subMode <> "subcfg" and not trackPanel
                 m.menuSubMode = ""
             end if
             RenderPlayerMenu()
@@ -2971,6 +2985,10 @@ sub RenderPlayerMenu()
     if m.menuSubMode <> "subs"
         m.menuSubtitleKey = ""
         m.menuSubtitleDirty = false
+    end if
+    if m.osdMode = "vod" and (m.menuSubMode = "audio" or m.menuSubMode = "subs")
+        RenderTrackPanel()
+        return
     end if
     MAIN_W = 810
     SUB_W  = 590
@@ -3142,4 +3160,88 @@ sub RenderPlayerMenu()
             slbl.color = Tern(sfoc, "0xFFFFFFFF", Tern(sact, THEME_ACCENT_LT(), "0xE2E8F0FF"))
         end for
     end if
+end sub
+
+' Ambas columnas proyectan inventarios reales; sólo una recibe el control.
+sub RenderTrackPanel()
+    m.menuSubItems = GetSubListForMode(m.menuSubMode)
+    if m.menuSubMode = "audio"
+        currentKey = AudioMenuKey(m.menuSubItems)
+        if m.menuAudioKey <> "" and m.menuAudioKey <> currentKey then m.menuAudioDirty = true
+        m.menuAudioKey = currentKey
+    else
+        RememberSubtitleMenu()
+    end if
+
+    if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
+    if m.menuSubCursor < 0 then m.menuSubCursor = 0
+    for each mode in ["audio", "subs"]
+        columnX = 185
+        title = "AUDIO"
+        if mode = "subs"
+            columnX = 975
+            title = "SUBTÍTULOS"
+        end if
+        activeColumn = m.menuSubMode = mode
+        items = GetSubListForMode(mode)
+        if activeColumn then items = m.menuSubItems
+        panel = m.playerMenu.CreateChild("Rectangle")
+        panel.translation = [columnX, 150]
+        panel.width = 760 : panel.height = 780
+        panel.color = "0x101F38FF"
+        accent = m.playerMenu.CreateChild("Rectangle")
+        accent.translation = [columnX + 24, 180]
+        accent.width = 5 : accent.height = 40
+        accent.color = Tern(activeColumn, THEME_ACCENT(), THEME_MUTED())
+        header = m.playerMenu.CreateChild("Label")
+        header.translation = [columnX + 43, 180]
+        header.width = 690 : header.height = 40
+        header.font = FormatMenuText("", 28, true)
+        header.color = THEME_ACCENT_LT()
+        header.text = title
+
+        cursor = 0
+        if activeColumn
+            cursor = m.menuSubCursor
+        else
+            for i = 0 to items.Count() - 1
+                if items[i].active = true then cursor = i : exit for
+            end for
+        end if
+        first = cursor - 3
+        if first < 0 then first = 0
+        maxFirst = items.Count() - 7
+        if maxFirst < 0 then maxFirst = 0
+        if first > maxFirst then first = maxFirst
+        last = first + 6
+        if last >= items.Count() then last = items.Count() - 1
+        for j = first to last
+            item = items[j]
+            y = 240 + (j - first) * 78
+            focused = activeColumn and j = cursor
+            bg = m.playerMenu.CreateChild("Rectangle")
+            bg.translation = [columnX + 24, y]
+            bg.width = 712 : bg.height = 68
+            bg.color = Tern(focused, "0x174D76FF", "0x081321FF")
+            label = m.playerMenu.CreateChild("Label")
+            label.translation = [columnX + 45, y]
+            label.width = 670 : label.height = 68
+            label.font = FormatMenuText("", 23, focused)
+            label.vertAlign = "center" : label.ellipsisText = "..."
+            label.color = Tern(focused, "0xFFFFFFFF", "0xE2E8F0FF")
+            prefix = ""
+            if item.active = true and item.pending <> true
+                if item.kind = "native" then prefix = "Activa: "
+                if item.kind = "srt" or item.kind = "tsidx" or item.kind = "off" then prefix = "Seleccionada: "
+            end if
+            label.text = prefix + SafeStr(item.label)
+        end for
+    end for
+    hint = m.playerMenu.CreateChild("Label")
+    hint.translation = [185, 860]
+    hint.width = 1550 : hint.height = 45
+    hint.font = FormatMenuText("", 21, false)
+    hint.color = THEME_ACCENT_LT()
+    hint.text = "Izquierda/Derecha Columna   ·   Arriba/Abajo Pista   ·   OK Aplicar   ·   Atrás Volver"
+    hint.horizAlign = "center"
 end sub
