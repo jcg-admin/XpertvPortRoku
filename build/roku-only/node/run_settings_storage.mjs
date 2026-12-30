@@ -18,8 +18,8 @@ function routine(name) {
     return matches[0][0].replace('CreateObject("roRegistrySection", "jglcustoms")', "FixtureRegistry()");
 }
 
-const parts = ["ClearLocalHistory", "ClearLocalFavorites"].map(routine);
-if (code.includes("function DeleteLocalKeys(")) parts.push(routine("DeleteLocalKeys"));
+const parts = ["ClearLocalHistory", "ClearLocalFavorites", "OnConfirmChoice", "CloseConfirm"].map(routine);
+for (const name of ["DeleteLocalKeys", "PrepareScopedRemoval", "ClearScopedCollections"]) if (code.includes("function "+name+"(")) parts.push(routine(name));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-storage-"));
 try {
     const program = join(root, "test.brs");
@@ -32,11 +32,11 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-    assert.equal(outcomes.length, 9);
-    assert.deepEqual(outcomes.filter(([, kind]) => kind === "FAIL").map(([, , data]) => JSON.parse(data).label),
-        phase === "red" ? ["partial history deletion is not reported as complete",
-            "failed favorites deletion is not reported as complete", "explicit favorites clear removes scoped favorites"] : []);
-    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red" ? 3 : 0}\\s*$`));
+    assert.equal(outcomes.length, 13);
+    const failures=outcomes.filter(([,kind])=>kind==="FAIL");
+    if(phase==="red") assert.equal(failures.length,8);
+    else assert.deepEqual(failures,[]);
+    assert.match(result.stdout,new RegExp(`FAILURES= ${failures.length}\\s*$`));
 } finally {
     rmSync(root, { recursive: true, force: true });
 }
