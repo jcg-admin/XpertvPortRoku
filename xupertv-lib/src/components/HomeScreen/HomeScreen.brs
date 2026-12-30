@@ -120,6 +120,7 @@ sub init()
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
+    m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -2399,6 +2400,7 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2533,6 +2535,7 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail()
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2703,10 +2706,12 @@ sub RenderVodPlayableDetail(g as Object)
     play = g.CreateChild("Label")
     play.translation = [664, 820] : play.width = 210 : play.height = 72
     play.text = "Reproducir" : play.font = ThemeFont(24, true) : play.color = "0xFFFFFFFF"
+    if m.vodRetainedDetail <> invalid then play.text = "Continuar"
     play.horizAlign = "center" : play.vertAlign = "center"
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
+    if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
     m.vodResumeHint = hint
 end sub
 sub RenderVodSeriesDetail(g as Object)
@@ -2873,6 +2878,7 @@ sub OpenVodEpisodeDetail(ep as Object)
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -2884,6 +2890,10 @@ sub ReturnToVodSeriesDetail()
     RenderVodDetail()
 end sub
 sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid as Dynamic)
+    if m.vodRetainedDetail <> invalid
+        if choice = "choose" and ResumeRetainedVodDetail() then return
+        ClosePlayer(false)
+    end if
     it = m.vodDetailItem
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
@@ -2958,6 +2968,10 @@ sub OnVodResumeChoice(event as Object)
     m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
+    if m.vodRetainedDetail <> invalid
+        if ResumeRetainedVodDetail() then return
+        ClosePlayer(false)
+    end if
     ' El historial no identifica cuál fuente se resolverá en esta reproducción.
     codec = Hardware_CodecFromMetadata(m.vodDetailItem)
     supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
@@ -3334,6 +3348,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
     m.lastVodPlaybackItem = it
@@ -3576,8 +3591,12 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
-    if not m.player.visible or m.closingPlayer then return
+    if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    if m.vodRetainedDetail <> invalid
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+    end if
     if m.vodDetailMode <> "" and m.vodDetailItem <> invalid and m.lastVodPlaybackItem <> invalid
         originTitle = SafeStr(m.lastVodPlaybackItem.contentId)
         originSeries = ""
@@ -4215,7 +4234,8 @@ sub OnPlayerMenuAction(event as Object)
     end if
 end sub
 function HandleRemoteKey(key as String) as Boolean
-    if key = "back"
+    if m.vodRetainedDetail <> invalid
+        if m.vodRetainedDetail.phase = "pending" then return true
     end if
     if m.player.visible
         if m.player.menuOpen = true
@@ -4234,6 +4254,9 @@ function HandleRemoteKey(key as String) as Boolean
         if embeddedLive
             keepNavigating = true
         else if key = "back"
+            if isVod and m.vodRetainedPauseObserver = true
+                if TryReturnVodDetailPaused() then return true
+            end if
             ClosePlayer()
         else if isVod and (key = "OK" or key = "options")
             m.player.CallFunc("OpenPlayerMenu", "vod")
@@ -4609,4 +4632,103 @@ end function
 function Min(a as Integer, b as Integer) as Integer
     if a < b then return a
     return b
+end function
+
+' La ficha sólo recupera control cuando Video confirma la pausa de su dueño.
+function RetainedVodDetailMatches(owner as Dynamic) as Boolean
+    if owner = invalid or m.vodDetailItem = invalid then return false
+    if m.vodDetailMode <> "movie" and m.vodDetailMode <> "episode" then return false
+    if m.vodDetailMode <> owner.mode then return false
+    detailSeries = ""
+    if m.vodDetailMode = "episode"
+        if m.vodDetailSeries <> invalid then detailSeries = SafeStr(m.vodDetailSeries.contentId)
+        if SafeStr(m.vodEpisodeParentId) <> "" then detailSeries = SafeStr(m.vodEpisodeParentId)
+    else if m.NAV[m.navIdx].id = "history" and m.vodDetailItem._historySeriesMode = true
+        detailSeries = SafeStr(m.vodDetailItem._historySeriesContentId)
+    end if
+    if detailSeries <> owner.seriesId then return false
+    return SafeStr(m.vodDetailItem.contentId) = owner.contentId and m.player.vodContentId = owner.contentId and m.player.vodSeriesContentId = owner.seriesId
+end function
+
+function TryReturnVodDetailPaused() as Boolean
+    if m.vodRetainedDetail <> invalid then return true
+    if m.lastVodPlaybackItem = invalid then return false
+    title = SafeStr(m.lastVodPlaybackItem.contentId)
+    series = ""
+    if m.lastVodPlaybackSeriesMode then series = SafeStr(m.lastVodPlaybackSeriesId)
+    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending"}
+    if title = "" or not RetainedVodDetailMatches(owner) then return false
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.duration = 3
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnVodRetainedPauseTimeout") then return false
+    m.vodRetainedPauseTimer = timer
+    m.vodRetainedDetail = owner
+    timer.control = "start"
+    if m.vodRetainedDetail = invalid then return true
+    if not m.player.CallFunc("RequestVodRetainedPause", title, series)
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+        return false
+    end if
+    return true
+end function
+
+sub RetireVodRetainedPauseTimer()
+    timer = m.vodRetainedPauseTimer
+    m.vodRetainedPauseTimer = invalid
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+end sub
+
+sub OnVodRetainedPauseTimeout(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.vodRetainedPauseTimer = invalid then return
+    if not timer.IsSameNode(m.vodRetainedPauseTimer) then return
+    if m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "pending" then return
+    ClosePlayer()
+end sub
+
+sub OnVodRetainedPauseStatus(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.player) then return
+    owner = m.vodRetainedDetail
+    if owner = invalid then return
+    status = event.GetData()
+    if status <> m.player.vodRetainedPauseStatus then return
+    if status = "paused" and owner.phase = "pending"
+        if not RetainedVodDetailMatches(owner) or not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId)
+            ClosePlayer()
+            return
+        end if
+        RetireVodRetainedPauseTimer()
+        owner.phase = "paused"
+        m.player.visible = false
+        m.vodDetailOverlay.visible = true
+        m.content.visible = false
+        m.rail.visible = false
+        RenderVodDetail()
+        m.top.SetFocus(true)
+    else if status = "idle"
+        ClosePlayer()
+    end if
+end sub
+
+function ResumeRetainedVodDetail() as Boolean
+    owner = m.vodRetainedDetail
+    if owner = invalid then return false
+    if owner.phase <> "paused" or not RetainedVodDetailMatches(owner) then return false
+    if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then return false
+    m.vodRetainedDetail = invalid
+    RetireVodRetainedPauseTimer()
+    m.vodDetailOverlay.visible = false
+    m.player.visible = true
+    if not m.player.CallFunc("ResumeVodRetainedPause", owner.contentId, owner.seriesId)
+        ClosePlayer()
+        return false
+    end if
+    m.top.SetFocus(true)
+    return true
 end function
