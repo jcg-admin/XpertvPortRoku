@@ -225,6 +225,7 @@ run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_menu_rows effective-summary-green
 run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green
 run_directed run_player_options episode-action

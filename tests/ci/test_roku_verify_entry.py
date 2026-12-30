@@ -102,6 +102,7 @@ RUNNERS = (
     ("run_vod_score_capability.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
+    ("run_player_menu_rows.mjs", "effective-summary-green"),
     ("run_player_menu_rows.mjs", "episode-navigation"),
     ("run_player_options.mjs", "panel-green"),
     ("run_player_options.mjs", "episode-action"),
