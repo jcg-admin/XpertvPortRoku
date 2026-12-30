@@ -10,6 +10,8 @@ from lab0010_qualification import digest, require, run, write
 PRIMARY_RED = "080a98a014630ab3cc87fff81982b59bbf11d7de"
 QUALITY_RED = "c327dc37789a06968d21aea3ac806a03040e434b"
 RESUME_RED = "116aeceb0ba3be6e630cf4616e12be79c88594d9"
+RAIL_RED = "20298550aa7e65fc36ab32b097d3fe6201be40d7"
+FAVORITE_RAIL_RED = "a67c033713a87d1dbd48291283df880d6ef270e0"
 CASES_PATH = Path(__file__).with_name("lab0013-cases.json")
 NODE = "build/roku-only/node/"
 # La lista ejecutable no se obtiene de los resultados ni del manifiesto.
@@ -28,6 +30,11 @@ COHORTS = (
     ("run_native_audio_request", "ownership-green", None),
     ("run_home_continue_watching", "green", None),
     ("run_home_continue_watching", "remove-progress", None),
+    ("run_catalog_rail_compact", "red", RAIL_RED),
+    ("run_catalog_rail_compact", "green", None),
+    ("run_catalog_rail_compact", "shelf-red", FAVORITE_RAIL_RED),
+    ("run_catalog_rail_compact", "shelf-green", None),
+    ("run_search_navigation_restore", "inflight", None),
 )
 
 def case_key(runner, phase):

@@ -1458,5 +1458,274 @@
       ]
     ],
     "summaries": []
+  },
+  "run_catalog_rail_compact:red": {
+    "rows": [
+      [
+        "PASS",
+        "Expanded rail remains original content origin"
+      ],
+      [
+        "FAIL",
+        "Down after last row focuses explicit menu toggle"
+      ],
+      [
+        "FAIL",
+        "OK compacts the actual catalog rail"
+      ],
+      [
+        "FAIL",
+        "Compact keeps label and icon within focused card"
+      ],
+      [
+        "FAIL",
+        "Compact adds usable category and tile space"
+      ],
+      [
+        "FAIL",
+        "Toggle and row frames fit their actual background"
+      ],
+      [
+        "PASS",
+        "Compact retains panel and selection identities"
+      ],
+      [
+        "PASS",
+        "Second OK restores expanded geometry and labels"
+      ],
+      [
+        "FAIL",
+        "Live retains full rail and absolute content origin"
+      ],
+      [
+        "PASS",
+        "Live disables compact focus and keeps no added content width"
+      ],
+      [
+        "PASS",
+        "Hybrid favorites keeps Live layout"
+      ],
+      [
+        "FAIL",
+        "Returning to VOD restores compact preference"
+      ],
+      [
+        "FAIL",
+        "Back from toggle restores last navigation row"
+      ],
+      [
+        "PASS",
+        "Back on toggle does not unexpectedly open a section"
+      ]
+    ],
+    "summaries": [
+      8
+    ]
+  },
+  "run_catalog_rail_compact:green": {
+    "rows": [
+      [
+        "PASS",
+        "Expanded rail remains original content origin"
+      ],
+      [
+        "PASS",
+        "Down after last row focuses explicit menu toggle"
+      ],
+      [
+        "PASS",
+        "OK compacts the actual catalog rail"
+      ],
+      [
+        "PASS",
+        "Compact keeps label and icon within focused card"
+      ],
+      [
+        "PASS",
+        "Compact adds usable category and tile space"
+      ],
+      [
+        "PASS",
+        "Toggle and row frames fit their actual background"
+      ],
+      [
+        "PASS",
+        "Compact retains panel and selection identities"
+      ],
+      [
+        "PASS",
+        "Second OK restores expanded geometry and labels"
+      ],
+      [
+        "PASS",
+        "Live retains full rail and absolute content origin"
+      ],
+      [
+        "PASS",
+        "Live disables compact focus and keeps no added content width"
+      ],
+      [
+        "PASS",
+        "Hybrid favorites keeps Live layout"
+      ],
+      [
+        "PASS",
+        "Returning to VOD restores compact preference"
+      ],
+      [
+        "PASS",
+        "Back from toggle restores last navigation row"
+      ],
+      [
+        "PASS",
+        "Back on toggle does not unexpectedly open a section"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_catalog_rail_compact:shelf-red": {
+    "rows": [
+      [
+        "FAIL",
+        "Favorite VOD to Live recomputes rail before any content paint"
+      ],
+      [
+        "FAIL",
+        "Live to favorite series restores compact preference before paint"
+      ],
+      [
+        "PASS",
+        "Typed favorite transitions preserve scope and never start playback"
+      ]
+    ],
+    "summaries": [
+      2
+    ]
+  },
+  "run_catalog_rail_compact:shelf-green": {
+    "rows": [
+      [
+        "PASS",
+        "Favorite VOD to Live recomputes rail before any content paint"
+      ],
+      [
+        "PASS",
+        "Live to favorite series restores compact preference before paint"
+      ],
+      [
+        "PASS",
+        "Typed favorite transitions preserve scope and never start playback"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_search_navigation_restore:inflight": {
+    "rows": [
+      [
+        "PASS",
+        "Real keyboard submission starts one first-page search Task"
+      ],
+      [
+        "PASS",
+        "Back and reentry reopen keyboard with the pending exact query"
+      ],
+      [
+        "PASS",
+        "Identical pending query retains the first Task without STOP or new request"
+      ],
+      [
+        "PASS",
+        "Repeated query reenters grid retaining selected type and loading owner"
+      ],
+      [
+        "PASS",
+        "Original retained Task publishes once with selected result type"
+      ],
+      [
+        "PASS",
+        "Duplicate terminal callback cannot republish or parse"
+      ],
+      [
+        "PASS",
+        "Same term resubmission while page two is pending starts a new first page"
+      ],
+      [
+        "PASS",
+        "Case-distinct query is not mistaken for an identical pending request"
+      ],
+      [
+        "PASS",
+        "A replaced term cannot consume the current query or parse late data"
+      ],
+      [
+        "PASS",
+        "Explicit retry flag bypasses dedup even with an identical pending page"
+      ],
+      [
+        "PASS",
+        "Actual OK after terminal error requests a fresh Task"
+      ],
+      [
+        "PASS",
+        "Changed verified context must replace even an identical pending query"
+      ],
+      [
+        "PASS",
+        "A partial first-page response retains the valid group and explicit retry"
+      ],
+      [
+        "PASS",
+        "Same pending partial-page retry retains valid rows instead of discarding them"
+      ],
+      [
+        "PASS",
+        "An unverified context never reuses another scope's request"
+      ],
+      [
+        "PASS",
+        "No verified context never claims an identical pending owner"
+      ],
+      [
+        "PASS",
+        "Eligible scoped VOD history exposes an explicit search suggestion action"
+      ],
+      [
+        "PASS",
+        "Suggestion dialog shows only distinct authorized local titles"
+      ],
+      [
+        "PASS",
+        "Opening suggestions does not search, autoplay or reset results"
+      ],
+      [
+        "PASS",
+        "Explicit title choice submits only search page one and retains same-query filter"
+      ],
+      [
+        "PASS",
+        "Chosen dialog detaches observers and restores Home focus"
+      ],
+      [
+        "PASS",
+        "A deleted history title cannot trigger a stale suggestion search"
+      ],
+      [
+        "PASS",
+        "Empty history offers keyboard only"
+      ],
+      [
+        "PASS",
+        "Changed scope rejects old suggestion callback before search"
+      ],
+      [
+        "PASS",
+        "Old scope titles are absent under the replacement context"
+      ]
+    ],
+    "summaries": []
   }
 }

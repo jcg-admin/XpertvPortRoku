@@ -1,8 +1,8 @@
 {
   "schema": "xpr_reviewed_laboratory_v1",
   "laboratory": "LAB-0013",
-  "source_revision": null,
-  "red_revision": null,
+  "source_revision": "ed37803895fa044669894a659f7725e01dd01757",
+  "red_revision": "080a98a014630ab3cc87fff81982b59bbf11d7de",
   "functional_recipe": "integral-redesign-v1",
   "baseline_sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95"
 }

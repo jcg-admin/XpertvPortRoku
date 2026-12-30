@@ -43,11 +43,11 @@ class Lab0013Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reviewed_cases({"unknown executable": {"rows": [], "summaries": []}})
 
-    def test_reviewed_manifest_includes_three_distinct_red_trees(self):
+    def test_reviewed_manifest_includes_five_distinct_red_trees(self):
         from lab0013_qualification import CASES_PATH, COHORTS, reviewed_cases
         cases = reviewed_cases(json.loads(CASES_PATH.read_bytes()))
-        self.assertEqual(len({red for _, _, red in COHORTS if red}), 3)
-        self.assertEqual(sum(row[0] == "FAIL" for entry in cases.values() for row in entry["rows"]), 9)
+        self.assertEqual(len({red for _, _, red in COHORTS if red}), 5)
+        self.assertEqual(sum(row[0] == "FAIL" for entry in cases.values() for row in entry["rows"]), 19)
         reduced = dict(cases)
         reduced.pop(next(iter(reduced)))
         with self.assertRaises(ValueError):
