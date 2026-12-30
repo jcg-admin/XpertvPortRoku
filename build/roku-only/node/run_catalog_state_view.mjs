@@ -13,13 +13,16 @@ const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
 const theme = read("source/VisualTheme.brs")
   .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
-const xmlPath = "components/HomeScreen/CatalogStateView/CatalogStateView.xml";
+const currentModule = "components/CatalogStateView/CatalogStateView";
+const historicalModule = "components/HomeScreen/CatalogStateView/CatalogStateView";
+const modulePath = existsSync(join(source, currentModule + ".xml")) ? currentModule : historicalModule;
+const xmlPath = modulePath + ".xml";
 const available = existsSync(join(source, xmlPath));
 if (available) {
   const xml = read(xmlPath);
   assert.match(xml, /<component name="CatalogStateView" extends="Group">/);
   assert.match(xml, /<function name="PresentCatalogState"\s*\/>/);
-  assert.match(xml, /pkg:\/components\/HomeScreen\/CatalogStateView\/CatalogStateView\.brs/);
+  assert.ok(xml.includes("pkg:/" + modulePath + ".brs"));
   assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
@@ -51,7 +54,7 @@ if (available && existsSync(join(source, favoritePath))) {
     routines.push(match[0]);
   }
 }
-const presentation = available ? read("components/HomeScreen/CatalogStateView/CatalogStateView.brs") :
+const presentation = available ? read(modulePath + ".brs") :
   "sub PresentCatalogState(model as Object)\nend sub";
 const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
   readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));

@@ -427,8 +427,18 @@ Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
 mezcles el cliente de Bridge ni el sondeo de códec con estos
 colaboradores. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
-El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
-agrupan como componentes propios dentro de la pantalla.
+El sondeo y ``PlaybackErrorDialog`` se agrupan como componentes propios
+dentro de la pantalla. ``CatalogStateView`` tiene módulo independiente:
+``components/CatalogStateView/``. Su XML es el único importador de su
+script; la pantalla crea el nodo y le entrega el modelo mediante
+``PresentCatalogState``. La vista tiene el ciclo de vida de sus hijos
+e indicador; HomeScreen conserva las decisiones de catálogo y la
+propiedad del contenedor. La migración conserva los estados y la
+geometría de la vista: su adaptación al viewport constituye un cambio
+funcional separado. El verificador de fronteras comprueba ubicación,
+declaración y consumidor exclusivos; los arneses de reproducción
+histórica conservan la selección explícita de la ruta antigua si
+el corte reproducido aún la utiliza.
 
 Fronteras de source y pruebas
 ----------------------------
