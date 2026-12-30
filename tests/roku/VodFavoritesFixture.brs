@@ -109,6 +109,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckHomeRecentLive()
+        ExerciseHomeRecentLive()
+        print "FAILURES="; m.failures
+        return
+    end if
     if CheckHomeFavoriteShelves()
         ExerciseHomeFavoriteShelves()
         print "FAILURES="; m.failures
@@ -430,4 +435,53 @@ sub ExerciseHomeFavoriteShelves()
     FavLoad(true)
     LoadCategoriesForSection()
     check_value("No empty Series shelf is invented for this context",true,FixtureHomeShelfIndex("favorite-series")<0 and m.tunes=0)
+end sub
+
+function HistoryItems() as Object
+    if m.fixtureHistory = invalid then return []
+    return m.fixtureHistory
+end function
+sub ExerciseHomeRecentLive()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="nav"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""}
+    m.top={visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    m.fixtureHistory=[
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",channelCode:"unconfirmed",name:"Attempt",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"b",name:"Canal B",_historyColumnId:8},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:"true",channelCode:"wrong",name:"Wrong type",_historyColumnId:7},
+       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"locked",name:"Locked",_historyColumnId:7,isLock:true},
+       {_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"foreign",name:"Foreign",_historyColumnId:7}]
+    LoadCategoriesForSection()
+    check_value("Home shows real recently viewed channels shelf",true,FixtureHomeShelfIndex("recent-live")>=0)
+    before=m.remotePages
+    SelectHomeFavoriteFixtureShelf("recent-live")
+    check_value("Recent Live shelf is local; no tuning or requests",true,m.remotePages=before and m.tunes=0 and m.items.Count()=2)
+    valid=false
+    if m.items.Count()=2 then valid=m.items[0].channelCode="a" and m.items[1].channelCode="b"
+    check_value("Only confirmed and public current scope channels are shown",true,valid)
+    m.gridIdx=0
+    OpenItem(0)
+    check_value("Explicit selection tunes native route rather than opening VOD",1,m.tunes)
+    m.scope=other
+    OpenItem(0)
+    check_value("Stale previous scope selection does not tune",1,m.tunes)
+    valid=false
+    if m.items.Count()=1 then valid=m.items[0].channelCode="foreign"
+    check_value("New scope reloads only its confirmed channel",true,valid)
+    m.fixtureHistory=[]
+    LoadCategoriesForSection()
+    check_value("No fabricated empty channel shelf is added",true,FixtureHomeShelfIndex("recent-live")<0)
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"One",_historyColumnId:7},{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"Two",_historyColumnId:8}]
+    check_value("Ambiguous confirmed identity cannot be offered",0,HomeRecentLiveRows().Count())
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"actual",name:"Real channel",_historyColumnId:7,channelUrl:"https://fixture.invalid/secret?token=private"}]
+    rows=HomeRecentLiveRows()
+    check_value("Projected row excludes transport and retains exact real channel",true,rows.Count()=1 and rows[0].channelCode="actual" and rows[0].channelUrl=invalid)
+    m.homeRecentLiveStorageUncertain=true
+    check_value("Uncertain storage refuses all recent Live rows",0,HomeRecentLiveRows().Count())
 end sub
