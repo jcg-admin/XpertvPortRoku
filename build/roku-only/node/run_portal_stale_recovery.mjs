@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
-assert.ok(["red", "pending-red", "green", "blank-red", "blank-green"].includes(phase));
+assert.ok(["red", "pending-red", "green", "blank-red", "blank-green", "terminal-denial"].includes(phase));
 const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (body, name) =>
@@ -21,7 +21,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalStaleRecoveryTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkHttpRearm = " + (["green", "blank-red", "blank-green"].includes(phase)) + "\n    m.checkBlankUser = " + phase.startsWith("blank-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkHttpRearm = " + (["green", "blank-red", "blank-green", "terminal-denial"].includes(phase)) + "\n    m.checkBlankUser = " + phase.startsWith("blank-") + "\n    m.checkTerminalDenial = " + (phase === "terminal-denial"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -35,6 +35,7 @@ try {
     green: Array(11).fill("PASS"),
     "blank-red": [...Array(11).fill("PASS"), "FAIL"],
     "blank-green": Array(12).fill("PASS"),
+    "terminal-denial": Array(14).fill("PASS"),
   };
   const expected = expectedByPhase[phase];
   assert.deepEqual(outcomes, expected);
