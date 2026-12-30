@@ -1560,3 +1560,47 @@ la instalación y publicación estable. PR25/28 concluidos en
 rama experimental, no se mezclan resultados con producto ni se
 reabre infraestructura privilegiada. No se selecciona ni emite
 LAB-0013 en este registro.
+
+Última conciliación local antes de verificación combinada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte 20298550aa7e65fc36ab32b097d3fe6201be40d7,
+árbol f11dede3103615b74a09efdf6eac3ad3cecfc6de. Se
+conservan las 27 etiquetas y 19 claves; el PASS local completo
+143 dirigidas/362 replay/121 histórico de 5d723d1a y las
+observaciones independientes de propiedad/visual proyectada
+sobre 8037d255 son antecedentes de sus respectivos cortes.
+No equivalen a campaña completa del candidato nuevo ni a
+evidencia visual de Roku físico.
+
+* LIVE-01 / scenegraph-navigation-controls: 54b98a31 corrige
+  discrepancia entre foco virtual del renderer y mando cuando
+  canal original restaurado no pertenece a filas filtradas.
+  Conserva dueño, búsqueda local y selección/preview; 41/41
+  dirigidos, incluyendo ciclo de restauración y operación
+  posterior. No se atribuye prueba de mando o sintonía física.
+* SET-02 / connectivity-diagnostics-provenance: 98d593e4
+  proyecta renovación técnica requerida/en curso/bloqueada
+  y contexto guardado sin inferir acceso. Video sólo si visible
+  y generación del estado coincide con solicitud vigente.
+  Estado declarado no acredita imagen/sonido ni avance.
+  18/18 dirigidos, DNS/HTTP/CDN sin observación directa,
+  no consulta endpoints ni divulga credenciales.
+* 48ebb1f2 y 60b715fe conservan extracción de identidad de
+  shelf productiva en fixtures compuestos y quitan dobles
+  duplicados; no cambios de producto, reducción de aserciones
+  ni sustitución de contrato. d2979e79 sigue caracterización
+  de esquema Live legado (16 y tres mutaciones negativas),
+  no corrección de parser. Reejecutar en el combinado.
+
+Las 23 etiquetas P0 permanecen sin aceptación integral. La
+conclusión local de estos encargos P1 reduce brechas de
+implementación, no acredita otros criterios ni obliga a
+tratar las pruebas físicas pendientes como defectos de
+fuente. Quality debe comprobar campaña exacta combinada
+y registrar sólo fallos ejecutables demostrados como
+bloqueadores locales; ante ausencia de resultado se mantiene
+desconocido, no PASS. PM/BA preservan dependencias de
+instalable admitido, instalación, reproducción y publicación
+estable en sus compuertas independientes. LAB-0013 no se
+selecciona ni se construye por este registro; RTM VISTA PREVIA.
