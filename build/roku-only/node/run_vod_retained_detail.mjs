@@ -8,12 +8,16 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 function routine(name) {
   return home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 }
-const required=["HandleRemoteKey","ClosePlayer"];
+const required=["HandleRemoteKey","ClosePlayer","HandleVodDetailKey","PlayVodDetail"];
 const optional=[["TryReturnVodDetailPaused",'function TryReturnVodDetailPaused() as Boolean\nreturn false\nend function'],
  ["OnVodRetainedPauseStatus",'sub OnVodRetainedPauseStatus(event as Object)\nend sub'],
  ["OnVodRetainedPauseTimeout",'sub OnVodRetainedPauseTimeout(event as Object)\nend sub'],
  ["ResumeRetainedVodDetail",'function ResumeRetainedVodDetail() as Boolean\nreturn false\nend function'],
  ["RetireVodRetainedPauseTimer",""],["RetainedVodDetailMatches",""]];
+if (routine("TryReturnVodDetailPaused")) {
+ assert.ok(home.includes('ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")'));
+ for (const n of ["OpenVodDetail","CloseVodDetail","ReturnToVodSeriesDetail","StartVodPlayback"]) assert.ok(routine(n).includes("if m.vodRetainedDetail <> invalid then ClosePlayer(false)"),n);
+}
 const work=mkdtempSync(join(tmpdir(),"xpr-retained-detail-"));
 try {
  const script=join(work,"Probe.brs");
@@ -23,5 +27,5 @@ try {
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(10).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(11).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
