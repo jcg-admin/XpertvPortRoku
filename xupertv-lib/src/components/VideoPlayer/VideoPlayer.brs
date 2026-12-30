@@ -3082,7 +3082,7 @@ function HandleMenuKey(key as String) as Boolean
     previousEpisodeAction = invalid
     if key = "OK" and m.menuSubMode = "" and m.menuRows <> invalid and m.menuCursor >= 0 and m.menuCursor < m.menuRows.Count()
         previousRow = m.menuRows[m.menuCursor]
-        if previousRow.id = "previousEpisode" or previousRow.id = "nextEpisode" then previousEpisodeAction = previousRow.episode
+        if previousRow.id = "previousEpisode" or previousRow.id = "nextEpisode" or previousRow.id = "episodeList" then previousEpisodeAction = previousRow.episode
     end if
     m.menuRows = BuildPlayerMenuRows()
     if m.menuRows.Count() = 0 then return true
@@ -3198,7 +3198,7 @@ function HandleMenuKey(key as String) as Boolean
             pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
             TogglePlaybackPause(m.video, m.osdMode, pending, false)
             RenderPlayerMenu()
-        else if curRow.id = "previousEpisode" or curRow.id = "nextEpisode"
+        else if curRow.id = "previousEpisode" or curRow.id = "nextEpisode" or curRow.id = "episodeList"
             ClosePlayerMenu()
             m.top.episodeAction = curRow.episode
         else if curRow.id = "guide"

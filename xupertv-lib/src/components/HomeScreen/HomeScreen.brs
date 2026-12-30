@@ -4212,7 +4212,11 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodEpisodeNavigationEpoch = invalid then m.vodEpisodeNavigationEpoch = 0
     m.vodEpisodeNavigationEpoch += 1
     m.player.episodeNavigation = {}
-    if seriesMode and m.episodeActionObserved = true then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
+    if seriesMode and m.episodeActionObserved = true
+        navigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
+        if navigation.epoch <> invalid and m.vodRetainedPauseObserver = true then navigation.listAvailable = BuildRetainedSeasonRows(SafeStr(it.contentId),seriesId).Count() > 0
+        m.player.episodeNavigation = navigation
+    end if
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
@@ -4443,6 +4447,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
@@ -5209,7 +5214,12 @@ sub OnVodEpisodeAction(event as Object)
     sender = event.GetRoSGNode()
     if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
     if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
-    ApplyVodEpisodeNavigation(event.GetData(), false)
+    request = event.GetData()
+    if Type(request) = "roAssociativeArray" and request.direction = "list"
+        BeginRetainedSeasonList(request)
+        return
+    end if
+    ApplyVodEpisodeNavigation(request, false)
 end sub
 
 function OfferVodNextEpisode(request as Dynamic) as Boolean
@@ -5984,13 +5994,13 @@ function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     return SafeStr(m.vodDetailItem.contentId) = owner.contentId and m.player.vodContentId = owner.contentId and m.player.vodSeriesContentId = owner.seriesId
 end function
 
-function TryReturnVodDetailPaused() as Boolean
+function TryReturnVodDetailPaused(episodeList = invalid as Dynamic) as Boolean
     if m.vodRetainedDetail <> invalid then return true
     if m.lastVodPlaybackItem = invalid then return false
     title = SafeStr(m.lastVodPlaybackItem.contentId)
     series = ""
     if m.lastVodPlaybackSeriesMode then series = SafeStr(m.lastVodPlaybackSeriesId)
-    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending"}
+    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending",episodeList:episodeList}
     if title = "" or not RetainedVodDetailMatches(owner) then return false
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return false
@@ -6001,7 +6011,13 @@ function TryReturnVodDetailPaused() as Boolean
     m.vodRetainedDetail = owner
     timer.control = "start"
     if m.vodRetainedDetail = invalid then return true
-    if not m.player.CallFunc("RequestVodRetainedPause", title, series)
+    admitted = false
+    if episodeList = invalid
+        admitted = m.player.CallFunc("RequestVodRetainedPause", title, series)
+    else
+        admitted = m.player.CallFunc("RequestVodRetainedPause", title, series, episodeList)
+    end if
+    if not admitted
         m.vodRetainedDetail = invalid
         RetireVodRetainedPauseTimer()
         return false
@@ -6022,6 +6038,12 @@ sub OnVodRetainedPauseTimeout(event as Object)
     if timer = invalid or m.vodRetainedPauseTimer = invalid then return
     if not timer.IsSameNode(m.vodRetainedPauseTimer) then return
     if m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "pending" then return
+    if m.vodRetainedDetail.episodeList <> invalid
+        m.vodRetainedDetail = invalid
+        RetireVodRetainedPauseTimer()
+        m.player.CallFunc("CancelVodRetainedPause")
+        return
+    end if
     ClosePlayer()
 end sub
 
@@ -6034,6 +6056,12 @@ sub OnVodRetainedPauseStatus(event as Object)
     if status <> m.player.vodRetainedPauseStatus then return
     if status = "paused" and owner.phase = "pending"
         if not RetainedVodDetailMatches(owner) or not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId)
+            if owner.episodeList <> invalid
+                m.vodRetainedDetail = invalid
+                RetireVodRetainedPauseTimer()
+                m.player.CallFunc("CancelVodRetainedPause")
+                return
+            end if
             ClosePlayer()
             return
         end if
@@ -6050,12 +6078,21 @@ sub OnVodRetainedPauseStatus(event as Object)
         m.rail.visible = false
         RenderVodDetail()
         m.top.SetFocus(true)
+        if owner.episodeList <> invalid
+            if not ShowRetainedSeasonList(owner.episodeList,0) then ResumeRetainedVodDetail()
+        end if
     else if status = "idle"
+        if owner.episodeList <> invalid and owner.phase = "pending"
+            m.vodRetainedDetail = invalid
+            RetireVodRetainedPauseTimer()
+            return
+        end if
         ClosePlayer()
     end if
 end sub
 
 function ResumeRetainedVodDetail() as Boolean
+    if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     owner = m.vodRetainedDetail
     if owner = invalid then return false
     if owner.phase <> "paused" or not RetainedVodDetailMatches(owner)
