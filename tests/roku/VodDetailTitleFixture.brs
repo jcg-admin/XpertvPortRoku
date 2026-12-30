@@ -179,6 +179,8 @@ sub CheckEpisodeProgressMarker()
 end sub
 
 sub RetireVodDetailPoster()
+    if m.posterRetireCount = invalid then m.posterRetireCount = 0
+    m.posterRetireCount += 1
 end sub
 
 function FixtureDetailText(kind as String) as String
@@ -354,4 +356,9 @@ sub CheckSynopsisReaderOwnership()
         if child.kind = "PlaybackErrorDialog" and child.errorShown = "VOD-002" then errorShown = true
     end for
     check_value("A terminal error retires the reader and remains visible", true, not m.vodSynopsisExpanded and FixtureSynopsisReader() = invalid and errorShown)
+    m.player = {visible:true}
+    before = m.posterRetireCount
+    RenderVodDetail()
+    check_value("Foreground player keeps poster retirement and hides detail", true, not m.vodDetailOverlay.visible and m.posterRetireCount = before + 1)
+    m.player = invalid
 end sub
