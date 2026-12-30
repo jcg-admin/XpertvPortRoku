@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -24,6 +24,7 @@ const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
+  `function IncludeSeriesPairCase() as Boolean\nreturn ${phase === "series-pair"}\nend function`,
   `function IncludeStoredShapeCase() as Boolean\nreturn ${phase !== "red"}\nend function`,
   `function IncludeMissingKeyCase() as Boolean\nreturn ${phase === "missing-key-green"}\nend function`,
   `function IncludeNestedKeyCase() as Boolean\nreturn ${phase === "nested-key-green"}\nend function`,
@@ -42,7 +43,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "series-pair" ? 9 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
