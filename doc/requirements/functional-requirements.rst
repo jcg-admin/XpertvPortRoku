@@ -82,8 +82,8 @@ aceptación de un laboratorio anterior.
 Límite de identidad de producto (Dirección, 30 de diciembre de 2026)
 ------------------------------------------------------------------
 
-El canal no exige login, registro, cuentas propias, perfiles de
-usuario ni autenticación adicional. La sesión del proveedor es
+En el TO-BE vigente, el canal no exige login, registro, cuentas
+propias, perfiles de usuario ni autenticación adicional. La sesión del proveedor es
 un contrato técnico de operación, no identidad humana. Los cinco
 criterios históricos mantienen sus IDs y evidencia; UX-01 se
 observa por inicialización técnica, disponibilidad y recuperación
@@ -98,3 +98,13 @@ estable de proveedor/configuración; nunca credencial, token,
 identificador volátil de sesión ni URL privada. No se acredita
 implementación hasta comprobar su contrato, persistencia,
 aislamiento y regresión. No crear un requisito ni un ID paralelo.
+
+La ausencia de userId no debe impedir las operaciones locales.
+Un campo homónimo requerido por un protocolo de proveedor se
+evalúa únicamente dentro de esa frontera, no como contrato
+de todos los consumidores. La solución vigente es el contexto
+local predeterminado; perfiles, preferencias por perfil, infantil,
+sincronización y autenticación propia sólo serían evolución
+conceptual sujeta a autorización independiente. No introducir
+servicios, entidades ni interfaces futuras en la implementación
+actual. Véase :doc:`/architecture/roku-task-domains`.

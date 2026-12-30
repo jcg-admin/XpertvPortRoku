@@ -581,3 +581,80 @@ evitar mezclar datos. No migrar registros ambiguos. Los arneses
 previos de scope/account conservan su alcance histórico; no
 demuestran el fallback de identidad hasta que Engineering y
 Quality lo implementen y verifiquen en el corte exacto.
+
+Evolución deliberada de contextos (Dirección, 00:14)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**AS-IS al corte integrado 5f79d730:** la infraestructura de
+persistencia existente verifica un alcance derivado de datos del
+proveedor. En ``WatchPersistenceContext.brs``, BuildVerifiedWatchScope
+y CurrentWatchScope aún consultan el campo técnico userId de la
+sesión. En PortalSessionState se usa en la validación y carga de
+datos de sesión del proveedor. Esto caracteriza el contrato actual,
+no establece un requisito de cuenta XPR ni de identidad humana;
+tampoco demuestra que la persistencia local funcione sin ese campo.
+
+**TO-BE vigente:** una aplicación autónoma con contexto local
+predeterminado, estable por proveedor/configuración autorizados
+aun sin userId verificable. Se conserva la autorización técnica
+necesaria para consultar el servicio, sin login propio, perfiles
+ni sincronización. El valor predeterminado no es un usuario
+ficticio. Si una configuración es ambigua, no unir registros
+históricos ni ampliar acceso. La política de retención y aislamiento
+se comprueba mediante cambio de proveedor/configuración, renovación
+de sesión y arranque frío, sin datos sensibles en registros.
+
+Las siguientes fronteras son conceptuales y no obligan a crear
+clases, nodos, interfaces ni un árbol nuevo:
+
+.. list-table:: Responsabilidades y evolución
+   :header-rows: 1
+   :widths: 20 43 37
+
+   * - Frontera
+     - Responsabilidad vigente
+     - Extensión eventual, no implementada
+   * - Provider
+     - Identidad/configuración técnica estable y disponibilidad;
+       no almacena progreso ni decide un perfil.
+     - Adaptadores adicionales sólo por necesidad aprobada.
+   * - Session
+     - Autorización técnica, renovación y época del dueño;
+       no es identidad persistente.
+     - Integración de autenticación propia sólo si Dirección
+       aprueba producto y política de acceso independientes.
+   * - Profile
+     - Contexto local predeterminado implícito; sin selector,
+       registro ni entidad de usuario.
+     - Perfiles múltiples/infantil, ámbito de preferencias y
+       gestión de identidad, sólo tras autorización.
+   * - Persistence
+     - Identidad local estable, esquema, límites, escritura/lectura,
+       limpieza explícita y migración conservadora.
+     - Sincronización remota, resolución de conflictos y
+       migraciones multiperfil sólo bajo diseño y autorización
+       nuevos; no se reserva una API de red anticipadamente.
+   * - Playback
+     - Progreso confirmado, intento, posición y observadores;
+       consume contexto autorizado sin conocer login o secretos.
+     - Podría recibir preferencias de otro contexto futuro
+       mediante el contrato vigente, sin asumir cuenta humana.
+
+SRP distingue identidad estable de sesión volátil, decisión de
+perfil y dueño del intento. OCP y DIP se aplican en los puntos
+de decisión existentes: evitar que los consumidores de progreso,
+favoritos, historial y Video dependan directamente del campo
+userId o de particularidades del proveedor cuando no sean parte
+del contrato técnico. Mantener funciones y datos propios y
+admitir dobles de prueba; no incorporar contenedores de inyección,
+jerarquías de perfiles, servidores o capas genéricas por si acaso.
+KISS y YAGNI: conservar el monolito modular y resolver sólo la
+necesidad actual; evaluar extensión cuando exista un caso aprobado
+y evidencia de necesidad.
+
+El diseño no concede permisos nuevos, no introduce un servicio
+externo obligatorio ni cambia el hito LAB-0013. Las futuras
+preferencias por perfil, restricciones infantiles diferenciadas
+del PIN actual, sincronización y autenticación propia son opciones
+de evolución, no requisitos comprometidos. No modificar el alcance
+vigente para prepararlas ni declarar que existen.
