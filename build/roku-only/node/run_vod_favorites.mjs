@@ -29,7 +29,10 @@ const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParenta
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>{let fixture=readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8");if(homeShelf||recentLive||overview)fixture=fixture.replace(/^sub ApplyVodFilter\([^\n]*\)[\s\S]*?^end sub/m,"");return fixture;})];
 if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"));
 const overviewPath=join(source,"components/HomeScreen/HomeOverview.brs");
-if(existsSync(overviewPath)) code.push(readFileSync(overviewPath,"utf8"));
+if(existsSync(overviewPath)) {
+  code.push(readFileSync(overviewPath,"utf8"));
+  code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
+}
 code.push(`function CheckHomeOverview() as Boolean\nreturn ${overview}\nend function`,
  `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,

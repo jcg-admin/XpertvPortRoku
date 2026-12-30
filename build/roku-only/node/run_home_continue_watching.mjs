@@ -20,12 +20,15 @@ const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgres
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 if(removal) routines.push("HandleRemoteKey","IsSeries");
+const overview=join(source,"components/HomeScreen/HomeOverview.brs");
+const favoriteSource=readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8");
 const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
     ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
-    ...(removal?["VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8"),name)):[]),
+    ...["FavoriteVodRows","VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(favoriteSource,name)),
+    ...(existsSync(overview)?[readFileSync(overview,"utf8")]:[]),
     readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
     ...(removal?[
         extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),

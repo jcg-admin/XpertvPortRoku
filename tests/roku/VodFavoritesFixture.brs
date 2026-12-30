@@ -401,7 +401,8 @@ sub ExerciseHomeFavoriteShelves()
     m.top = {visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
     LoadCategoriesForSection()
     check_value("Inicio exposes both real typed VOD favorite shelves",true,FixtureHomeShelfIndex("favorite-movie")>=0 and FixtureHomeShelfIndex("favorite-series")>=0)
-    check_value("Empty Continue still falls back to genuine catalog",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
+    SelectHomeFavoriteFixtureShelf("explore")
+    check_value("Explore still requests genuine catalog when explicitly selected",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
     remote = m.remotePages
     SelectHomeFavoriteFixtureShelf("favorite-movie")
     check_value("Movie shelf is local and projects only admitted movies",true,m.remotePages=remote and m.items.Count()=2)

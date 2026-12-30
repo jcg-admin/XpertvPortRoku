@@ -1,0 +1,284 @@
+' Inicio reutiliza proyecciones y contratos de las colecciones reales.
+function HomeOverviewItemKey(kind as String, item as Dynamic) as String
+    if Type(item) <> "roAssociativeArray" then return ""
+    if kind = "continue" or kind = "recent"
+        title = HomeHistoryVodContentId(item)
+        parent = HomeHistoryVodParent(item)
+        if title = "" or parent = invalid then return ""
+        return FormatJson([kind,title,parent])
+    else if kind = "favorite-movie" or kind = "favorite-series"
+        if (kind = "favorite-movie" and VodFavoriteKind(item) <> "movie") or (kind = "favorite-series" and VodFavoriteKind(item) <> "series") then return ""
+        key = VodFavoriteKey(item)
+        if key <> "" then return FormatJson([kind,key])
+    else if kind = "recent-live" and item._historyLiveConfirmed = true
+        if item.channelCode <> invalid and item._historyColumnId <> invalid then return FormatJson([kind,item.channelCode,item.id,item._historyColumnId])
+    end if
+    return ""
+end function
+
+function BuildHomeOverviewRows() as Object
+    scope = CurrentWatchScope()
+    rows = []
+    if not IsWatchScope(scope) then return rows
+    for each source in [
+        {kind:"continue",label:"Continuar viendo",items:HomeContinueWatchingRows()}
+        {kind:"recent",label:"Vistos recientemente",items:HomeRecentWatchingRows()}
+        {kind:"favorite-movie",label:"Películas favoritas",items:FavoriteVodRows("movie")}
+        {kind:"favorite-series",label:"Series favoritas",items:FavoriteVodRows("series")}
+        {kind:"recent-live",label:"Últimos canales",items:HomeRecentLiveRows()}
+    ]
+        counts = {}
+        counts.SetModeCaseSensitive()
+        for each item in source.items
+            key = HomeOverviewItemKey(source.kind,item)
+            if key <> ""
+                if counts[key] = invalid then counts[key] = 0
+                counts[key]++
+            end if
+        end for
+        cards = []
+        for each item in source.items
+            key = HomeOverviewItemKey(source.kind,item)
+            if key <> ""
+                if counts[key] = 1 and SafeStr(item.name).Trim() <> "" then cards.Push({key:key,item:item})
+            end if
+            if cards.Count() >= 10 then exit for
+        end for
+        if cards.Count() > 0 then rows.Push({scope:scope,kind:source.kind,label:source.label,cards:cards})
+    end for
+    if scope <> CurrentWatchScope() then return []
+    return rows
+end function
+
+function HomeOverviewCategoryIndex(kind as String) as Integer
+    for i = 0 to m.categories.Count() - 1
+        if m.categories[i].homeShelf = kind then return i
+    end for
+    return -1
+end function
+
+function HomeOverviewCardIndex(row as Object, key as Dynamic) as Integer
+    if key = invalid then return 0
+    for i = 0 to row.cards.Count() - 1
+        if row.cards[i].key = key then return i
+    end for
+    return 0
+end function
+
+sub SetHomeOverviewFocus(rowIndex as Integer, cardIndex as Integer)
+    owner = m.homeOverview
+    if owner = invalid or rowIndex < 0 or rowIndex >= owner.rows.Count() then return
+    row = owner.rows[rowIndex]
+    if cardIndex < 0 or cardIndex >= row.cards.Count() then return
+    owner.rowIndex = rowIndex
+    owner.cardIndex = cardIndex
+    owner.selections[row.kind] = row.cards[cardIndex].key
+    if rowIndex < owner.topRow then owner.topRow = rowIndex
+    if rowIndex > owner.topRow + 1 then owner.topRow = rowIndex - 1
+    m.items = []
+    for each card in row.cards
+        m.items.Push(card.item)
+    end for
+    m.rawItems = m.items
+    m.gridIdx = cardIndex
+    m.rowOffset = 0
+end sub
+
+sub LoadHomeOverviewShelf(rows = invalid as Dynamic, preferred = invalid as Dynamic)
+    RetireCatalogItemTask()
+    m.vodCacheActiveKey = invalid
+    m.vodLoadingMore = false
+    m.vodTotal = invalid
+    m.vodPage = 0
+    m.pendingVodPage = invalid
+    scope = CurrentWatchScope()
+    if rows = invalid then rows = BuildHomeOverviewRows()
+    if not IsWatchScope(scope) or CurrentWatchScope() <> scope then rows = []
+    for each row in rows
+        if row.scope <> scope
+            rows = []
+            exit for
+        end if
+    end for
+    previous = m.homeOverview
+    selections = {}
+    selectedKind = ""
+    previousRow = 0
+    if previous <> invalid and previous.scope = scope
+        selections = previous.selections
+        previousRow = previous.rowIndex
+        if previousRow >= 0 and previousRow < previous.rows.Count() then selectedKind = previous.rows[previousRow].kind
+    end if
+    if preferred <> invalid and preferred.scope = scope
+        selectedKind = preferred.kind
+        selections[preferred.kind] = preferred.key
+    end if
+    m.homeOverview = {scope:scope,rows:rows,rowIndex:0,cardIndex:0,topRow:0,selections:selections}
+    m.items = [] : m.rawItems = []
+    m.gridIdx = 0 : m.rowOffset = 0
+    m.gridState = Tern(rows.Count() > 0,"ready","empty")
+    if rows.Count() > 0
+        chosen = previousRow
+        if chosen >= rows.Count() then chosen = rows.Count()-1
+        for i = 0 to rows.Count()-1
+            if rows[i].kind = selectedKind then chosen = i : exit for
+        end for
+        SetHomeOverviewFocus(chosen,HomeOverviewCardIndex(rows[chosen],selections[rows[chosen].kind]))
+    end if
+    m.tileGridSignature = ""
+    RenderHeader() : RenderCategories() : RenderGrid()
+    MaybeEnterPending()
+end sub
+
+sub MoveHomeOverview(direction as String)
+    owner = m.homeOverview
+    if owner = invalid or owner.scope <> CurrentWatchScope() then LoadHomeOverviewShelf() : return
+    rowIndex = owner.rowIndex
+    cardIndex = owner.cardIndex
+    if rowIndex < 0 or rowIndex >= owner.rows.Count() then return
+    if direction = "up"
+        if rowIndex > 0
+            rowIndex--
+        else
+            m.region = "cats"
+            RenderCategories() : RenderGrid()
+            return
+        end if
+    else if direction = "down" and rowIndex+1 < owner.rows.Count()
+        rowIndex++
+    else if direction = "left" and cardIndex > 0
+        cardIndex--
+    else if direction = "right" and cardIndex+1 < owner.rows[rowIndex].cards.Count()
+        cardIndex++
+    end if
+    if rowIndex <> owner.rowIndex then cardIndex = HomeOverviewCardIndex(owner.rows[rowIndex],owner.selections[owner.rows[rowIndex].kind])
+    SetHomeOverviewFocus(rowIndex,cardIndex)
+    RenderGrid()
+end sub
+
+sub RenderHomeOverview()
+    owner = m.homeOverview
+    if owner = invalid or owner.scope <> CurrentWatchScope() then ClearGridArea() : return
+    viewport = []
+    for rowIndex = owner.topRow to owner.topRow+1
+        if rowIndex >= owner.rows.Count() then exit for
+        row = owner.rows[rowIndex]
+        selected = HomeOverviewCardIndex(row,owner.selections[row.kind])
+        first = selected - GRID_COLS() + 1
+        if first < 0 then first = 0
+        cards = []
+        for idx = first to first + GRID_COLS()-1
+            if idx >= row.cards.Count() then exit for
+            cards.Push({index:idx,card:row.cards[idx]})
+        end for
+        viewport.Push({index:rowIndex,label:row.label,cards:cards})
+    end for
+    cardStep = TILE_W()+GRID_GAP()
+    if m.railExtraContentWidth <> invalid then cardStep += Int(m.railExtraContentWidth/(GRID_COLS()-1))
+    stamp = FormatJson([owner.scope,cardStep,viewport])
+    if m.homeOverviewRenderStamp = stamp and m.homeOverviewRendered <> invalid
+        for each visual in m.homeOverviewRendered
+            visual.frame.visible = m.region = "grid" and visual.row = owner.rowIndex and visual.card = owner.cardIndex
+        end for
+        return
+    end if
+    ClearGridArea()
+    m.homeOverviewRendered = []
+    m.homeOverviewRenderStamp = stamp
+    artHeight = CH_TILE_H()
+    cardHeight = artHeight + TILE_LABEL_H()
+    rowStep = cardHeight+66
+    for each projected in viewport
+        group = m.gridArea.CreateChild("Group")
+        group.translation = [0,(projected.index-owner.topRow)*rowStep]
+        heading = group.CreateChild("Label")
+        heading.text = projected.label
+        heading.font = ThemeFont(25,true)
+        heading.color = THEME_TEXT()
+        heading.width = 1200 : heading.height = 34
+        column = 0
+        for each entry in projected.cards
+            item = entry.card.item
+            tile = group.CreateChild("Group")
+            tile.translation = [column*cardStep,44]
+            surface = tile.CreateChild("Rectangle")
+            surface.width = TILE_W() : surface.height = cardHeight
+            surface.color = THEME_SURFACE()
+            artwork = tile.CreateChild("Poster")
+            SetupGridPoster(artwork,item,TILE_W(),artHeight,"scaleToFit")
+            title = tile.CreateChild("Label")
+            title.text = SafeStr(item.name)
+            title.translation = [10,artHeight]
+            title.width = TILE_W()-20 : title.height = TILE_LABEL_H()
+            title.ellipsisText = "..." : title.vertAlign = "center"
+            title.color = THEME_TEXT() : title.font = ThemeFont(18,true)
+            if item._homeWatchPosition <> invalid and item._homeWatchPosition > 0
+                title.height = 28
+                elapsed = Int(item._homeWatchPosition/60).ToStr()+" min"
+                if item._homeWatchPosition < 60 then elapsed = item._homeWatchPosition.ToStr()+" s"
+                progress = tile.CreateChild("Label")
+                progress.text = "Continuar · "+elapsed
+                progress.translation = [10,artHeight+28] : progress.width = TILE_W()-20 : progress.height = 24
+                progress.font = ThemeFont(15,false) : progress.color = THEME_ACCENT_LT()
+            end if
+            frame = tile.CreateChild("FocusFrame")
+            frame.translation = [-4,-4]
+            frame.frameWidth = TILE_W()+8 : frame.frameHeight = cardHeight+8
+            frame.visible = m.region = "grid" and owner.rowIndex = projected.index and owner.cardIndex = entry.index
+            m.homeOverviewRendered.Push({row:projected.index,card:entry.index,frame:frame})
+            column++
+        end for
+    end for
+end sub
+
+sub OpenHomeOverviewItem(index as Integer)
+    owner = m.homeOverview
+    scope = CurrentWatchScope()
+    if owner = invalid or owner.scope <> scope or not IsWatchScope(scope) then LoadHomeOverviewShelf() : return
+    if owner.rowIndex < 0 or owner.rowIndex >= owner.rows.Count() or index <> owner.cardIndex then return
+    source = owner.rows[owner.rowIndex]
+    key = owner.selections[source.kind]
+    current = BuildHomeOverviewRows()
+    found = false
+    for each row in current
+        if row.kind = source.kind
+            for each card in row.cards
+                if card.key = key then found = true
+            end for
+        end if
+    end for
+    shelf = HomeOverviewCategoryIndex(source.kind)
+    if not found or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf(current) : return
+    m.homeOverviewReturn = {scope:scope,kind:source.kind,key:key,navIdx:m.navIdx}
+    m.catIdx = shelf
+    LoadItemsForCurrentCategory()
+    target = -1
+    for idx = 0 to m.items.Count()-1
+        if HomeOverviewItemKey(source.kind,m.items[idx]) = key
+            if target >= 0
+                target = -1
+                exit for
+            end if
+            target = idx
+        end if
+    end for
+    if target < 0 or CurrentWatchScope() <> scope then RestoreHomeOverview() : return
+    m.region = "grid"
+    m.gridIdx = target
+    OpenItem(target)
+    if m.vodDetailMode = "" and not m.player.visible then RestoreHomeOverview()
+end sub
+
+function RestoreHomeOverview() as Boolean
+    origin = m.homeOverviewReturn
+    if origin = invalid then return false
+    if m.vodDetailMode <> "" or (m.player <> invalid and m.player.visible) then return false
+    m.homeOverviewReturn = invalid
+    if origin.scope <> CurrentWatchScope() or origin.navIdx <> m.navIdx or m.NAV[m.navIdx].id <> "home" then return false
+    overview = HomeOverviewCategoryIndex("overview")
+    if overview < 0 then return false
+    m.catIdx = overview
+    m.region = "grid"
+    LoadHomeOverviewShelf(invalid,origin)
+    return true
+end function

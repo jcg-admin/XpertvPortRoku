@@ -95,7 +95,9 @@ sub Main()
     m.remotePages = 0 : m.player = {visible:false}
     m.vodDetailOverlay = {visible:true}
     LoadCategoriesForSection()
-    check_value("Home exposes real continue and exploration choices", true, m.categories.Count() = 3 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore" and m.categories[2].homeShelf = "recent")
+    check_value("Home exposes overview plus existing real continue and exploration choices", true, m.categories.Count() = 4 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore" and m.categories[2].homeShelf = "recent" and m.categories[3].homeShelf = "overview")
+    m.catIdx=0
+    LoadItemsForCurrentCategory()
     check_value("Continue uses exact scoped incomplete unique history and progress", true, m.items.Count() = 2 and m.items[0].name = "Episode" and m.items[1].name = "Movie")
     check_value("Local shelf does not request catalog pages", 0,m.remotePages)
     check_value("Continuation progress is not fabricated", true, m.items.Count() = 2 and m.items[0]._homeWatchPosition = 42 and m.items[1]._homeWatchPosition = 15)
@@ -117,7 +119,7 @@ sub Main()
     check_value("Exploration still requests genuine catalog", 1,m.remotePages)
     LoadCategoriesForSection()
     m.opened = invalid : m.started = invalid : m.offered = invalid
-    if m.categories.Count() = 3
+    if m.categories.Count() >= 3
         m.catIdx = 2
         LoadItemsForCurrentCategory()
     end if
@@ -125,7 +127,7 @@ sub Main()
     check_value("Local recent shelf has no fabricated progress", true, m.items.Count() > 2 and m.items[2]._homeWatchPosition = invalid)
     check_value("Recent shelf loads without catalog request", 1,m.remotePages)
     check_value("Recent shelf does not start playback", invalid,m.started)
-    if m.categories.Count() = 3 and m.items.Count() > 0
+    if m.categories.Count() >= 3 and m.items.Count() > 0
         OpenItem(0)
         if m.opened <> invalid then StartVodDetailPlayback("choose")
     end if
@@ -136,12 +138,12 @@ sub Main()
     m.vodDetailOverlay = {visible:true,GetChildren:RecentFixtureChildren,RemoveChildren:RecentFixtureRemove}
     first = m.history.Shift()
     m.history.Push(first)
-    if m.categories.Count() = 3 and m.opened <> invalid then CloseVodDetail()
+    if m.categories.Count() >= 3 and m.opened <> invalid then CloseVodDetail()
     check_value("Closing actual detail returns to original local shelf and focus", true,m.top.focused and m.catIdx = 2 and m.region = "grid" and m.content.visible and m.rail.visible and not m.vodDetailOverlay.visible)
     selected = m.items[m.gridIdx]
     check_value("Return preserves exact episode when history ordering changes", true,selected <> invalid and selected.contentId = "same" and selected._historySeriesContentId = "season")
     m.scope = other : m.opened = invalid
-    if m.categories.Count() = 3 then OpenItem(m.gridIdx)
+    if m.categories.Count() >= 3 then OpenItem(m.gridIdx)
     check_value("Recent old scope rejects playback and refreshes own rows",true,m.opened = invalid and m.items.Count() = 1 and m.items[0].name = "Foreign")
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.history = [] : m.progress = []
