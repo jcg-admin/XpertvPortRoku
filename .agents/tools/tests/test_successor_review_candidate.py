@@ -203,6 +203,20 @@ class SuccessorCandidateTest(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
             self.git("checkout", "--", self.path)
+        for hidden in ("assume-unchanged", "skip-worktree"):
+            with self.subTest(hidden=hidden):
+                self.git("update-index", "--" + hidden, self.path)
+                try:
+                    clean_flagged = cli(json.dumps([self.candidate]))
+                    self.assertNotEqual(clean_flagged.returncode, 0)
+                    self.assertEqual(clean_flagged.stdout, "")
+                    (self.root / self.path).write_bytes(b"Hidden worktree change\n")
+                    result = cli(json.dumps([self.candidate]))
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                finally:
+                    self.git("update-index", "--no-" + hidden, self.path)
+                    self.git("checkout", "--", self.path)
         self.assertEqual(index.read_bytes(), before)
         self.assertEqual(self.git("status", "--short"), dirty)
 
@@ -231,6 +245,17 @@ class SuccessorCandidateTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.validate_successor_candidates(
                 self.root, self.units, [self.candidate], head=self.new)
+
+    def test_grafts_cannot_manufacture_candidate_ancestry(self):
+        tree = self.git("rev-parse", self.new + "^{tree}")
+        unrelated = self.git("commit-tree", tree, "-m", "Unrelated root")
+        self.git("checkout", "-q", "--detach", unrelated)
+        grafts = self.root / ".git/info/grafts"
+        grafts.write_text(unrelated + " " + self.old + "\n")
+        candidate = deepcopy(self.candidate)
+        candidate["successor"]["revision"] = unrelated
+        with self.assertRaises(ValueError):
+            self.check([candidate])
 
     def test_rejects_two_units_claiming_same_successor(self):
         self.units["XPR-KU-00002"] = deepcopy(self.units["XPR-KU-00001"])

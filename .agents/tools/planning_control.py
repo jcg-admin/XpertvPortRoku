@@ -93,6 +93,10 @@ def check_successor_candidates(root, source):
     require(Path(top).resolve() == root.resolve(), "Candidate audit repository mismatch")
 
     def clean():
+        entries = _candidate_git(root, "ls-files", "-v", "-z").split(b"\0")
+        require(not any(entry[:1] == b"S" or entry[:1].islower()
+                        for entry in entries if entry),
+                "Candidate audit rejects hidden tracked index flags")
         try:
             # Comparar cada frontera por separado: MM puede coincidir con HEAD.
             _candidate_git(root, "diff", "--cached", "--quiet", "--no-ext-diff",

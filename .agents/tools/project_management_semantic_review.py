@@ -56,7 +56,7 @@ def _candidate_git(root, *args):
         env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1",
                    GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0",
                    GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
-                   GIT_CONFIG_SYSTEM=os.devnull)
+                   GIT_CONFIG_SYSTEM=os.devnull, GIT_GRAFT_FILE=os.devnull)
         return subprocess.check_output(
             ["git", "--no-replace-objects", "-c", "protocol.allow=never",
              "-c", "core.fsmonitor=false", "-C", str(root), *args],
