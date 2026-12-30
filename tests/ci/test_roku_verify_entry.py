@@ -47,6 +47,7 @@ RUNNERS = (
     ("run_vod_return_origin.mjs", "green"),
     ("run_vod_retained_pause.mjs", "green"),
     ("run_vod_retained_detail.mjs", "green"),
+    ("run_vod_mini_viewport.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_watch_scope.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),

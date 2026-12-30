@@ -157,6 +157,7 @@ run_directed run_vod_seek_intent green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
+run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_watch_scope green
 run_directed run_vod_progress_projection green
