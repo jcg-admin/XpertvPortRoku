@@ -112,6 +112,8 @@ sub CheckPositionInReusedVideo()
     m.subPos = 0
     m.progress = 0
     m.vodRetryProgress = invalid
+    m.persistCalls = 0
+    if CheckPersistenceNotice() then m.video.state = "playing"
     OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:7}))
     check_value("Queued equal position cannot update captions or current retry progress", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
     m.subPos = 0
@@ -121,6 +123,7 @@ sub CheckPositionInReusedVideo()
     check_value("Missing context cannot publish a position on an epoch-aware observer", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
     OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:8}))
     check_value("Current fractional position updates display and current retry snapshot", true, m.progress = 7.5 and m.subPos = 7.5 and m.vodRetryProgress.position = 7 and m.vodRetryProgress.contentId = "current-title")
+    if CheckPersistenceNotice() then check_value("Only current epoch reaches persistence service", 1, m.persistCalls)
 end sub
 
 

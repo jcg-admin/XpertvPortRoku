@@ -65,6 +65,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackStatusProjection.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackTransportControls.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackMenuRows.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer.brs" />
   <children>

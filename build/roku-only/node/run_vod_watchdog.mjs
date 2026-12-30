@@ -84,6 +84,7 @@ if (enabled) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map(name => routine(watchdog, name)));
 }
 parts.push("function HasVodWatchdog() as Boolean\nreturn " + enabled + "\nend function");
+parts.push("sub ObserveVodWatchProgress(progress as Object, now as Integer)\nend sub");
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
 try {
   mkdirSync(join(dir, "components"));
