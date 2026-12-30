@@ -41,6 +41,7 @@ RUNNERS = (
     ("run_vod_control_focus.mjs", "green"),
     ("run_vod_seek_intent.mjs", "green"),
     ("run_vod_return_origin.mjs", "green"),
+    ("run_vod_retained_pause.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_portal_setup_ownership.mjs", "decoded-registration"),

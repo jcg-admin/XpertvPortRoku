@@ -151,6 +151,7 @@ run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
 run_directed run_vod_return_origin green
+run_directed run_vod_retained_pause green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
