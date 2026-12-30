@@ -36,7 +36,11 @@ sub RunSrt()
         return
     end if
     text = BytesToUtf8(ba)
-    if text = invalid or text = "" then
+    if text = invalid then
+        CompleteSubtitleTask("invalid_encoding", [])
+        return
+    end if
+    if text = "" then
         CompleteSubtitleTask("no_cues", [])
         return
     end if
@@ -49,7 +53,7 @@ sub CompleteSubtitleTask(resultCode as String, cues as Object)
     m.top.resultCode = resultCode
     m.top.cues = cues
 end sub
-function BytesToUtf8(ba as Object) as String
+function BytesToUtf8(ba as Object) as Dynamic
     n = ba.Count()
     start = 0
     if n >= 3 and ba[0] = 239 and ba[1] = 187 and ba[2] = 191 then start = 3
@@ -61,6 +65,8 @@ function BytesToUtf8(ba as Object) as String
         end for
         return sub_.ToAsciiString()
     end if
+    ' Una marca UTF-8 declara la codificación; no reinterpretar bytes corruptos.
+    if start = 3 then return invalid
     out = CreateObject("roByteArray")
     for i = start to n - 1
         b = ba[i]
