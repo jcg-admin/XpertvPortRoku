@@ -55,6 +55,15 @@ end sub
 
 sub RefreshPlaybackForeground()
     mode = m.top.displayMode
+    if mode = "vod-mini"
+        if m.spinner <> invalid
+            m.spinner.visible = false
+            m.spinner.control = "stop"
+        end if
+        if m.playbackStatus <> invalid then m.playbackStatus.visible = false
+        if m.liveStatus <> invalid then m.liveStatus.visible = false
+        return
+    end if
     menuOwnsForeground = m.osdMode = "vod" and m.menuOpen = true
     primaryVisible = false
     if m.playbackStatus <> invalid

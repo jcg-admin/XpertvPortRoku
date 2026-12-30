@@ -1756,7 +1756,7 @@ sub ClearAvFeedback()
     if m.avInfo <> invalid then m.avInfo.visible = false
 end sub
 sub ShowOSD()
-    if m.top.displayMode = "embedded"
+    if m.top.displayMode = "embedded" or m.top.displayMode = "vod-mini"
         m.osd.visible = false
         m.liveOsd.visible = false
         return
@@ -2352,7 +2352,7 @@ sub ApplySubSize()
 end sub
 
 function OpenPlayerMenu(mode = "" as String) as Boolean
-    if SafeStr(m.top.displayMode) = "embedded" then return false
+    if SafeStr(m.top.displayMode) = "embedded" or SafeStr(m.top.displayMode) = "vod-mini" then return false
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     if mode <> ""
