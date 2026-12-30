@@ -20,11 +20,17 @@ const checkDetailError = ["green", "detail-error-red"].includes(phase) || histor
 const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayableEpisodeId"] : [];
 const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
 const trace = app.includes("sub LogVodDetailTrace(") ? ["LogVodDetailTrace"] : [];
-const code = [...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const cacheHelpers = app.includes("sub ApplyVodDetailData(") ? ["ApplyVodDetailData","VodContentVersion"] : [];
+const code = [...cacheHelpers, ...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
 });
+if (cacheHelpers.length) {
+  code.push(readFileSync(join(dirname(source), "VodMetadataCache.brs"),"utf8"));
+  const scope = metadataSource("WatchPersistenceContext.brs");
+  for (const name of ["WatchContextId","IsWatchScope"]) code.push(scope.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"))[0]);
+}
 if (app.includes("AdmitVodEpisodes(")) {
   code.push(metadataSource("VodSeasonPresentation.brs"));
   for (const name of ["IsAvailableVodSeasonRow", "IsLocked", ...(app.includes("function HasVodSeasonRestrictionShape(") ? ["HasVodSeasonRestrictionShape"] : [])]) {

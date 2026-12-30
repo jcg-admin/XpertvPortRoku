@@ -50,6 +50,11 @@ end sub
 sub Main()
     m.failures = 0
     m.requests = []
+    if IncludeMetadataCache()
+        CheckMetadataCache()
+        print "FAILURES="; m.failures
+        return
+    end if
     if IncludeHorizontalRail()
         CheckHorizontalRail()
         print "FAILURES="; m.failures
@@ -326,4 +331,91 @@ sub CheckHorizontalRail()
     check_value("Up from first chapter returns to the season rail", "seasons", m.vodDetailRegion)
     HandleVodDetailKey("right")
     check_value("The rail does not wrap beyond its final season", 2, m.vodDetailSeasonIdx)
+end sub
+
+
+function CurrentWatchScope() as Dynamic
+    return m.testScope
+end function
+function IsHomeContinueShelf() as Boolean
+    return false
+end function
+
+sub CheckMetadataCache()
+    m.testScope = "v1:" + String(64, "a")
+    m.NAV = [{id:"series"}] : m.navIdx = 0
+    m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
+    m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
+    title = {contentId:"title",programType:"teleplay"}
+    OpenVodDetail(title)
+    stale = m.detailTask
+    data = {assetData:{title:"Series title",simpleProgramList:[{contentId:"first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"title",seasonNumber:1},{contentId:"second",seasonNumber:2}]}}
+    OnVodDetailResp(Reply(stale,data))
+    check_value("First series metadata uses the service", 1, m.requests.Count())
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
+    check_value("First season request admits its exact child", "second-episode", m.vodDetailSeasons[1].episodes[0].contentId)
+    m.vodDetailSeasons[1].episodes[0].name = "mutated"
+    CloseVodDetail()
+    OpenVodDetail(title)
+    check_value("Reopen same scoped title uses retained metadata with no request", true, m.requests.Count() = 2 and m.detailTask = invalid and m.vodDetailData <> invalid)
+    if m.detailTask <> invalid then OnVodDetailResp(Reply(m.detailTask,data))
+    check_value("Reopened series still identifies its two seasons", 2, m.vodDetailSeasons.Count())
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("OK")
+    check_value("Reopen same season takes no additional request", true, m.requests.Count() = 2 and m.detailTask = invalid)
+    if m.detailTask <> invalid then OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
+    check_value("Cached episode is isolated from later row mutation", "Second episode", m.vodDetailSeasons[1].episodes[0].name)
+    CloseVodDetail()
+    m.testScope = "v1:" + String(64, "b")
+    OpenVodDetail(title)
+    check_value("Changed scope requests its own metadata", true, m.detailTask <> invalid)
+    old = m.detailTask
+    m.testScope = "v1:" + String(64, "c")
+    OnVodDetailResp(Reply(old,data))
+    check_value("Metadata response after scope change cannot publish", true, m.vodDetailData = invalid and m.vodDetailSeasons.Count() = 0)
+    CloseVodDetail()
+    m.testScope = "v1:" + String(64, "a")
+    OpenVodDetail(title)
+    check_value("Returning to retired scope cannot reuse old entries", true, m.detailTask <> invalid)
+    OnVodDetailResp(Reply(stale,data))
+    check_value("Late old task cannot consume the replacement task", true, m.detailTask <> invalid and m.vodDetailData = invalid)
+    CloseVodDetail()
+    m.NAV = [{id:"movies"}]
+    movie = {contentId:"movie",programType:"movie"}
+    OpenVodDetail(movie)
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie",name:"A movie",description:"A synopsis",url:"https://fixture.invalid/video.m3u8",license:{token:"private-marker"},posterUrl:"https://fixture.invalid/image.jpg"}}))
+    serialized = FormatJson(m.vodMetadataCache)
+    check_value("Only approved display metadata survives in retained cache", true, Instr(1,serialized,"private-marker") = 0 and Instr(1,serialized,"video.m3u8") = 0 and Instr(1,serialized,"A synopsis") > 0)
+    CloseVodDetail()
+    count = m.requests.Count()
+    OpenVodDetail(movie)
+    check_value("Movie detail uses the same scoped cache without payload routes", true, count = m.requests.Count() and m.vodDetailData.description = "A synopsis" and m.vodDetailData.url = invalid)
+    CloseVodDetail()
+    for each entry in m.vodMetadataCache
+        entry.at = entry.at - 121
+    end for
+    OpenVodDetail(movie)
+    check_value("Expired metadata starts a fresh request", true, m.detailTask <> invalid and m.requests.Count() = count + 1)
+    OnVodDetailError(Reply(m.detailTask,invalid))
+    check_value("Error retry goes directly to the service", true, m.detailTask <> invalid and m.requests.Count() = count + 2)
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie",description:"New synopsis"}}))
+    CloseVodDetail()
+    OpenVodDetail(movie)
+    check_value("A fresh admitted response replaces the expired snapshot", true, m.detailTask = invalid and m.vodDetailData.description = "New synopsis")
+    CloseVodDetail()
+    for i = 1 to 5
+        id = "movie-" + i.ToStr()
+        OpenVodDetail({contentId:id})
+        OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:id,description:"Another synopsis"}}))
+        CloseVodDetail()
+    end for
+    check_value("Cache never retains more than four entries", 4, m.vodMetadataCache.Count())
+    OpenVodDetail({contentId:"movie-1"})
+    check_value("Least recently written entry was evicted", true, m.detailTask <> invalid)
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie-1",description:String(8193,"x")}}))
+    CloseVodDetail()
+    OpenVodDetail({contentId:"movie-1"})
+    check_value("Oversized field is not retained", true, m.detailTask <> invalid)
 end sub
