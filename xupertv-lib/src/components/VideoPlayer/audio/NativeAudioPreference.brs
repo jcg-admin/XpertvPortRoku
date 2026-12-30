@@ -1,5 +1,5 @@
 sub OnCurrentAudioTrack(event as Object)
-    if m.osdMode <> "vod" or m.menuOpen <> true then return
+    if m.osdMode <> "vod" then return
     state = m.vodPlaybackState
     if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
     if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
@@ -14,7 +14,8 @@ sub OnCurrentAudioTrack(event as Object)
     end if
     ' Un aviso antiguo no confirma la selección vigente; sólo proyectar el Video.
     if event.GetData() <> m.video.currentAudioTrack then return
-    RenderPlayerMenu()
+    if m.nativeAudioPreference <> invalid then ConfirmNativeAudioPreference()
+    if m.menuOpen = true then RenderPlayerMenu()
 end sub
 
 sub OnAvailableAudioTracks(event as Object)
@@ -33,6 +34,7 @@ sub OnAvailableAudioTracks(event as Object)
         if noticeInfo = invalid then return
         if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
     end if
+    if m.nativeAudioPreference <> invalid then RestoreNativeAudioPreference()
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub
@@ -147,3 +149,82 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
     end for
     return hasLanguageAnchor
 end function
+
+' La preferencia se deriva sólo de un idioma explícito, no de un nombre
+' de pista, metadato ordinal ni posición de inventario.
+function NativeAudioLanguageIdentity(value as Dynamic) as String
+    language = LCase(NativeAudioFieldText(value).Trim())
+    if language = "" or language = "und" then return ""
+    tag = CreateObject("roRegex", "^[a-z]{2,3}(-[a-z0-9]{2,8})*$", "")
+    if not tag.IsMatch(language) then return ""
+    aliases = {"es":"spa","esp":"spa","en":"eng","fr":"fra","fre":"fra","de":"deu","ger":"deu","pt":"por","ja":"jpn"}
+    if aliases.DoesExist(language) then language = aliases[language]
+    return language
+end function
+
+sub RememberNativeAudioRequest(requested as String)
+    m.nativeAudioPreference = invalid
+    if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return
+    if m.top.vodContentId = invalid or m.top.vodContentId = "" then return
+    tracks = m.video.availableAudioTracks
+    if Type(tracks) <> "roArray" then return
+    language = ""
+    matches = 0
+    for each track in tracks
+        if NativeAudioTrackId(track) = requested
+            matches += 1
+            language = NativeAudioLanguageIdentity(track.Language)
+        end if
+    end for
+    if matches <> 1 or language = "" then return
+    m.nativeAudioPreference = {generation:m.vodGen, contentId:m.top.vodContentId,
+        seriesId:m.top.vodSeriesContentId, attempt:m.audioMenuPlaybackSerial,
+        trackId:requested, language:language, confirmed:false}
+    ConfirmNativeAudioPreference()
+end sub
+
+function OwnsNativeAudioPreference(preference as Object) as Boolean
+    if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return false
+    if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
+    return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
+end function
+
+sub ConfirmNativeAudioPreference()
+    preference = m.nativeAudioPreference
+    if preference = invalid or not OwnsNativeAudioPreference(preference) then return
+    if preference.attempt <> m.audioMenuPlaybackSerial then return
+    current = m.video.currentAudioTrack
+    currentType = Type(current)
+    if currentType <> "String" and currentType <> "roString" then return
+    if current = preference.trackId then preference.confirmed = true
+end sub
+
+sub RestoreNativeAudioPreference()
+    preference = m.nativeAudioPreference
+    if preference = invalid or not OwnsNativeAudioPreference(preference) then return
+    if m.manualAudioSet <> true or preference.confirmed <> true or preference.attempt = m.audioMenuPlaybackSerial then return
+    if m.audioTracksHaveNoticeEpoch <> true then return
+    tracks = m.video.availableAudioTracks
+    if Type(tracks) <> "roArray" then return
+    candidate = ""
+    matches = 0
+    for each track in tracks
+        tid = NativeAudioTrackId(track)
+        if tid <> "" and NativeAudioLanguageIdentity(track.Language) = preference.language
+            candidate = tid
+            matches += 1
+        end if
+    end for
+    if matches <> 1 then return
+    identityCount = 0
+    for each track in tracks
+        if NativeAudioTrackId(track) = candidate then identityCount += 1
+    end for
+    if identityCount <> 1 then return
+    ' La confirmación histórica acredita el idioma elegido, no la pista
+    ' que está reproduciéndose ahora. Sólo una solicitud por intento.
+    preference.attempt = m.audioMenuPlaybackSerial
+    preference.trackId = candidate
+    current = m.video.currentAudioTrack
+    if current <> candidate then m.video.audioTrack = candidate
+end sub
