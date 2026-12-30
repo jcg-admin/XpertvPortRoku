@@ -29,6 +29,6 @@ try {
     const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
     assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
     process.stdout.write(result.stdout);
-    assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="red"?6:phase==="shelf-red"?1:phase==="shelf-green"?3:14);
-    assert.equal(result.stdout.match(/^FAIL /gm)?.length??0,phase==="red"?8:phase==="shelf-red"?2:0);
+    assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="red"?13:phase==="shelf-red"?1:phase==="shelf-green"?3:18);
+    assert.equal(result.stdout.match(/^FAIL /gm)?.length??0,phase==="red"?5:phase==="shelf-red"?2:0);
 } finally {rmSync(work,{recursive:true,force:true});}
