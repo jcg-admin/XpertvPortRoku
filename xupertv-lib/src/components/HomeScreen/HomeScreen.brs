@@ -520,6 +520,11 @@ sub LoadFavoriteShelf()
     kind = m.categories[m.catIdx].favoriteKind
     m.favoriteShelfScope = CurrentWatchScope()
     m.favoriteShelfIndex = m.catIdx
+    if m.pendingEnter = true
+        m.pendingEnter = false
+        m.region = "cats"
+    end if
+    RenderRail()
     if kind = "live"
         m.rawItems = []
         m.items = FavItems()
@@ -538,10 +543,6 @@ sub LoadFavoriteShelf()
         ApplyVodFilter(false)
     end if
     m.tileGridSignature = ""
-    if m.pendingEnter = true
-        m.pendingEnter = false
-        m.region = "cats"
-    end if
     RenderHeader() : RenderCategories() : RenderGrid()
     MaybeEnterPending()
 end sub
@@ -5459,6 +5460,11 @@ sub ChooseCat(i as Integer)
         return
     end if
     m.catIdx = i
+    ' La composición de Favoritos tipados recalcula el rail antes de pintar.
+    if m.NAV[m.navIdx].id = "favs" and cat.favoriteKind <> invalid
+        LoadItemsForCurrentCategory()
+        return
+    end if
     RenderCategories()
     LoadItemsForCurrentCategory()
 end sub

@@ -32,12 +32,13 @@ sub EnterContent()
     m.entered += 1
 end sub
 sub PreparePendingRail()
-    m.NAV = [{id:"home"}, {id:"movies"}]
+    m.NAV = [{id:"home"}, {id:"vod"}]
     m.navIdx = 1
     m.navCursor = 1
     m.region = "nav"
     m.gridState = "loading"
     m.pendingEnter = true
+    m.railToggleFocused = false
     m.entered = 0
 end sub
 sub CheckPendingRailIntent()
@@ -51,7 +52,17 @@ sub CheckPendingRailIntent()
     Move("down")
     m.gridState = "ready"
     MaybeEnterPending()
-    check_value("A blocked edge move keeps the active entry", 1, m.entered)
+    if CheckCompactRail()
+        check_value("Catalog last row selects explicit menu toggle and cancels pending entry",true,m.railToggleFocused and m.navCursor=1 and m.entered=0)
+        PreparePendingRail()
+        m.NAV[1].id = "vivo"
+        Move("down")
+        m.gridState = "ready"
+        MaybeEnterPending()
+        check_value("Live fixed rail blocks last-row move and keeps active entry",true,not m.railToggleFocused and m.entered=1)
+    else
+        check_value("A blocked edge move keeps the active entry", 1, m.entered)
+    end if
 end sub
 sub LoadVodPage(page as Integer)
     m.pages.Push(page)
@@ -108,6 +119,9 @@ sub VerifyEmbeddedPreview()
     m.player = {visible:true,menuOpen:false,channelCode:"active"}
     m.liveFullscreen = false
     m.vodDetailMode = ""
+    m.liveSearch = invalid
+    m.categories = [{columnId:10}]
+    m.catIdx = 0 : m.rowOffset = 0
     m.region = "preview"
     m.previewBtnIdx = 2
     m.tuned = []
@@ -123,3 +137,7 @@ sub VerifyEmbeddedPreview()
     HandleRemoteKey("OK")
     check_value("OK in the channel list explicitly tunes its selected row", true, m.tuned.Count() = 1 and m.player.channelCode = "candidate")
 end sub
+
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function

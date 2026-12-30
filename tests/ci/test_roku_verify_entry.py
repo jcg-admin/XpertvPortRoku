@@ -37,6 +37,7 @@ RUNNERS = (
     ("run_debug_screen_interaction.mjs", "green"),
     ("run_home_header_geometry.mjs", "green"),
     ("run_catalog_rail_compact.mjs", "green"),
+    ("run_catalog_rail_compact.mjs", "shelf-green"),
     ("run_live_catalog_layout.mjs", "green"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_catalog_viewport.mjs", "after"),
