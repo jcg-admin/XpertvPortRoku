@@ -22,9 +22,10 @@ function BuildRetainedSeasonRows(contentId as String, seriesId as String) as Obj
             id = SafeStr(row.contentId)
             if counts[id] = 1 and IsAvailableVodSeasonRow(row)
                 if id = contentId then origin = true
-                label = SafeStr(row.name).Trim()
-                if label = "" then label = SafeStr(row.title).Trim()
-                if label = "" then label = "Episodio " + (i+1).ToStr()
+                number = VodVisibleNumber(EpisodeNumberText(row), row.contentId)
+                fallback = "Episodio"
+                if number <> "" then fallback = fallback + " " + number
+                label = VodDetailTitle(row, invalid, fallback, VodSeriesHeading(m.vodDetailSeries, m.vodDetailSeriesData), VodVisibleNumber(SafeStr(season.key)), number)
                 if Len(label) > 45 then label = Left(label,42) + "..."
                 rows.Push({id:id,index:i,label:label})
             end if
