@@ -11,13 +11,13 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
     m.categoryFrames = [{},{},{},{},{},{},{},{}]
-    m.actionFrames = [{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -34,8 +34,12 @@ sub Main()
     onKeyEvent("back",true)
     onKeyEvent("down",true)
     onKeyEvent("OK",true)
-    check_value("Read-only category does not invoke an action", 0, m.activations)
-    for i = 1 to 4
+    check_value("Audio preference is reachable with explicit focus", true, m.settingsInActions and m.idx = 5 and m.actionFrames[5].visible and m.activations = 0)
+    onKeyEvent("back",true)
+    onKeyEvent("down",true)
+    onKeyEvent("OK",true)
+    check_value("Read-only Screen category does not invoke an action", true, not m.settingsInActions and m.activations = 0)
+    for i = 1 to 3
         onKeyEvent("down",true)
     end for
     check_value("Navigate to history and favorites without action", true, m.categoryIdx = 5 and m.categoryPanels[5].visible = true and not m.categoryPanels[0].visible and m.activations = 0)

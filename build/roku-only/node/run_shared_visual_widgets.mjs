@@ -12,7 +12,7 @@ function extract(code, name) {
   return value[0];
 }
 const settings = read("SettingsScreen.xml");
-for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 5]]) {
+for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 6]]) {
   for (let i = 0; i < total; i++) {
     const bg = settings.match(new RegExp(`<Rectangle id="${background}${i}" translation="([^"]+)" width="(\\d+)" height="(\\d+)"`));
     const focus = settings.match(new RegExp(`<FocusFrame id="${frame}${i}" translation="([^"]+)" frameWidth="(\\d+)" frameHeight="(\\d+)" visible="false"`));

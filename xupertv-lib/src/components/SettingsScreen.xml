@@ -17,6 +17,7 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
@@ -71,7 +72,12 @@
       <Label id="audioCapability" translation="[0,110]" width="1200" height="100" wrap="true" color="0xA4DEFFFF">
         <Font role="font" uri="font:SystemFontFile" size="23" />
       </Label>
-      <Label text="El idioma, los subtítulos y las pistas disponibles se consultan durante la reproducción." translation="[0,250]" width="1200" height="130" color="0xE2E8F0FF" wrap="true">
+      <Rectangle id="optBg5" translation="[0,250]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame5" translation="[0,250]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt5" text="Audio preferido: Automático · OK: Español" translation="[24,250]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+      <Label text="Preferencia local; se aplica si existe una pista identificable. Puedes elegir otra pista y los subtítulos durante la reproducción." translation="[0,350]" width="1200" height="130" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>
