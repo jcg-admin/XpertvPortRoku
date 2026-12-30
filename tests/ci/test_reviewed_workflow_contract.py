@@ -12,11 +12,27 @@ from reviewed_workflow_contract import admit, check_workflow, TARGET
 
 class WorkflowContractTest(unittest.TestCase):
     def test_permissions_are_checked(self):
-        valid = b"on: push\npermissions: {contents: read}\njobs: {verify: {runs-on: ubuntu-latest, steps: []}}\n"
-        check_workflow(valid)
-        for raw in (valid.replace(b"contents: read", b"contents: write"),
-                    valid.replace(b"on: push", b"on: pull_request_target"),
-                    valid.replace(b"jobs:", b"permissions: {}\njobs:")):
+        valid = dict(on={"push": {"branches": [TARGET.removeprefix("refs/heads/")]}},
+                     permissions={"contents": "read"},
+                     jobs={"verify": {"runs-on": "ubuntu-24.04",
+                                      "steps": [{"uses": "actions/checkout@" + "1"*40}]}})
+        serialize = lambda value: json.dumps(value).encode()
+        check_workflow(serialize(valid))
+        cases = [
+            {"on": "push"},
+            {"on": {"push": {"branches": ["**"]}}},
+            {"on": {"pull_request_target": {"branches": ["feature/experimental-media-engine"]}}},
+            {"permissions": {"contents": "write"}},
+            {"jobs": {"verify": {"runs-on": "self-hosted", "steps": []}}},
+            {"jobs": {"verify": {"runs-on": "${{ inputs.runner }}", "steps": []}}},
+            {"jobs": {"verify": {"runs-on": "ubuntu-24.04", "steps": [{"uses": "actions/checkout@v4"}]}}},
+            {"jobs": {"verify": {"uses": "other/project/.github/workflows/check.yml@" + "1"*40}}},
+            {"jobs": {"verify": {"runs-on": "ubuntu-24.04", "environment": "production", "steps": []}}},
+        ]
+        for patch in cases:
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                check_workflow(serialize({**valid, **patch}))
+        for raw in (b"on: push", serialize(valid).replace(b'"permissions":', b'"permissions": {}, "permissions":')):
             with self.assertRaises(ValueError):
                 check_workflow(raw)
 
@@ -36,7 +52,8 @@ class WorkflowContractTest(unittest.TestCase):
             file = ".github/workflows/reviewed-candidate-check.yml"
             path = repo / file
             path.parent.mkdir(parents=True)
-            content = b"on: push\npermissions: {}\njobs: {verify: {runs-on: ubuntu-latest, steps: []}}\n"
+            content = json.dumps(dict(on={"push": {"branches": [TARGET.removeprefix("refs/heads/")]}},
+                permissions={}, jobs={"verify": {"runs-on": "ubuntu-24.04", "steps": []}})).encode()
             path.write_bytes(content)
             git("add", file)
             git("commit", "-qm", "Review fixture workflow")
