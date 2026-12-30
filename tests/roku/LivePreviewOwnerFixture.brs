@@ -50,6 +50,7 @@ sub Main()
     CheckLiveCategorySearch()
     if IncludeLiveDialogOwnership() then CheckLiveDialogOwnership()
     CheckLiveSearchRestoredFocus()
+    if IncludeLiveDesignFocus() then CheckLiveDesignFocus()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -390,4 +391,43 @@ sub CheckLiveDialogOwnership()
     m.top.focus = false
     OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Replaced keyboard cannot steal focus or commit stale filter",true,m.liveSearchDialog = invalid and m.top.globalScene.dialog.IsSameNode(replacement) and not m.top.focus and not LiveCategorySearchActive())
+end sub
+
+function CountLiveFocus(group as Object, width as Integer, height as Integer) as Integer
+    result = 0
+    for each child in group.children
+        if child.kind = "FocusFrame" and child.frameWidth = width and child.frameHeight = height then result++
+    end for
+    return result
+end function
+
+sub CheckLiveDesignFocus()
+    PreparePreview(false)
+    m.region = "preview" : m.previewBtnIdx = 0
+    MakeLiveBrowser()
+    card = m.gridArea.children[0]
+    check_value("Primary action has a single rectangular control focus",1,CountLiveFocus(card,332,56))
+    check_value("Preview focus preserves active channel and labelled fullscreen action",true,m.opened.Count() = 0 and m.player.channelCode = "active" and HasCardText(card,"Pantalla completa"))
+    m.gridArea.children = []
+    m.region = "grid" : m.gridIdx = 1
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    row = list.children[4]
+    check_value("Focused channel row owns one rectangular control focus",1,CountLiveFocus(row,400,64))
+    check_value("Playing channel does not acquire browsing focus",0,CountLiveFocus(list.children[3],400,64))
+    m.gridArea.children = []
+    m.region = "grid_fav" : m.favs.candidate = true
+    MakeLiveBrowser()
+    row = m.gridArea.children[1].children[4]
+    check_value("Focused favorite uses the same rectangular focus component",1,CountLiveFocus(row,62,64))
+    darkGold = false
+    for each child in row.children
+        if child.color = "0x2E2410FF" or child.color = "0x382B0FFF" or child.color = "0x362A10FF" then darkGold = true
+    end for
+    check_value("No brown or gold surface indicates favorite focus",false,darkGold)
+    m.gridArea.children = []
+    m.region = "live_search"
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    check_value("Search control uses a rectangular focus component",1,CountLiveFocus(list,178,30))
 end sub
