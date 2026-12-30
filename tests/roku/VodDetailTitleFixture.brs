@@ -9,6 +9,7 @@ sub Main()
     CheckEpisodeRowAndDetail()
     CheckEpisodeIdentityLabels()
     CheckTechnicalEpisodePattern()
+    CheckEpisodeProgressMarker()
     CheckSynopsisProvenance()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
@@ -131,4 +132,41 @@ sub CheckTechnicalEpisodePattern()
     m.vodDetailOverlay.children = []
     OpenVodEpisodeDetail(generated)
     check_value("Episode detail matches the simplified row without changing identity", true, m.vodDetailOverlay.children[7].text = "Episodio 3" and m.vodDetailItem.contentId = "episode-a" and m.vodEpisodeParentId = "season-one")
+end sub
+
+function FakeWatchRegistry() as Object
+    return m.watchRegistry
+end function
+function WatchExists(key as String) as Boolean
+    return key = "watchProgress"
+end function
+function WatchRead(key as String) as String
+    m.reads += 1
+    return m.raw
+end function
+sub CheckEpisodeProgressMarker()
+    m.watchRegistry = {raw:FormatJson([{contentId:"chapter-a",seriesId:"season-a",position:30},{contentId:"chapter-b",seriesId:"season-b",position:40},{contentId:"chapter-c",seriesId:"season-a",position:20},{contentId:"chapter-c",seriesId:"season-a",position:40},{contentId:"chapter-d",seriesId:"season-a",position:0}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    series = {name:"Serie sintética",contentId:"series"}
+    episodes = [{contentId:"chapter-a",title:"Uno"},{contentId:"chapter-b",title:"Dos"},{contentId:"chapter-c",title:"Tres"},{contentId:"chapter-d",title:"Cuatro"}]
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-a",episodes:episodes}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    markers = []
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Continuar viendo" then markers.Push(child.translation[1])
+    end for
+    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 602)
+    check_value("A render reads progress once for all visible rows", 1, m.watchRegistry.reads)
+    m.vodDetailSeasons[0].seasonId = invalid
+    m.vodDetailOverlay.children = []
+    RenderVodDetail()
+    markerFound = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Continuar viendo" then markerFound = true
+    end for
+    check_value("An unknown season never claims progress or reads ambiguous records", true, not markerFound and m.watchRegistry.reads = 1)
+    m.watchRegistry = invalid
 end sub

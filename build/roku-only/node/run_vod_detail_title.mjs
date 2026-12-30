@@ -21,14 +21,14 @@ try {
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, read("source/VodMetadataPresentation.brs"), safeStr, tern,
+  writeFileSync(entry, [...helpers, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function THEME_/.test(line)), ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(19).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(22).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
