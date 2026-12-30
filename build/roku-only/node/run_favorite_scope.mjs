@@ -12,6 +12,12 @@ const code=["FavLoad","FavSave","ItemCode","HasValidCatalogIdentity","IsLocked",
 code.push(routine(home,"RetirePinContext")??"sub RetirePinContext()\nend sub");
 if (routine(home,"ReadFavoriteGroups")) code.push(routine(home,"ReadFavoriteGroups"));
 code.push(routine(utils,"SafeStr"),routine(context,"IsWatchScope"));
+if (routine(home,"RetirePinContext")) {
+ const retire=routine(home,"RetirePlaybackContext");
+ const start=routine(home,"OnStart");
+ assert.ok(retire.includes("RetirePinContext()"));
+ assert.match(start,/FavLoad\(true\)/);
+}
 const work=mkdtempSync(join(tmpdir(),"xpr-favorite-scope-"));
 try {
  const script=join(work,"Probe.brs");
@@ -20,5 +26,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(10).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(12).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

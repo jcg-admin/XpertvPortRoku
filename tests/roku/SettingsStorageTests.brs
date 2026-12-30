@@ -17,6 +17,7 @@ sub Main()
     ClearLocalFavorites()
     check_value("successful favorites deletion emits result", "favoritesCleared", m.top.action)
     check_value("favorites clear does not remove history", true, m.fixture.keys.DoesExist("history"))
+    check_value("explicit favorites clear removes scoped favorites", false, m.fixture.keys.DoesExist("favoritesScopedV1"))
 
     ResetRegistryFixture("", false)
     ClearLocalHistory()
@@ -28,7 +29,7 @@ sub ResetRegistryFixture(failedKey as String, flushSucceeds as Boolean)
     m.top = {action: ""}
     m.status = {}
     m.fixture = {
-        keys: {history: true, lastSearch: true, favorites: true}
+        keys: {history: true, lastSearch: true, favorites: true, favoritesScopedV1: true}
         failedKey: failedKey
         flushSucceeds: flushSucceeds
         Exists: FixtureExists

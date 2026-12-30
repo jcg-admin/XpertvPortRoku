@@ -218,7 +218,7 @@ sub ClearLocalHistory()
 end sub
 sub ClearLocalFavorites()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if DeleteLocalKeys(reg, ["favorites"])
+    if DeleteLocalKeys(reg, ["favorites", "favoritesScopedV1"])
         m.status.color = "0x34D399FF"
         m.status.text = "Lista de canales favoritos vaciada correctamente."
         m.top.action = "favoritesCleared"

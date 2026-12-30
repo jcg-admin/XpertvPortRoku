@@ -24,7 +24,7 @@ function SamePinOwner(other as Object) as Boolean
     return m.id = other.id
 end function
 function PinNode(id as String) as Object
-    return {id:id,removed:[],UnobserveField:RemovePinField,IsSameNode:SamePinOwner,control:"start",close:false}
+    return {id:id,removed:[],UnobserveField:RemovePinField,IsSameNode:SamePinOwner,control:"start",close:false,pin:"1234"}
 end function
 function ReplyNode() as Object
     return m.node
@@ -74,6 +74,14 @@ sub Main()
     m.scope = invalid
     FavLoad()
     check_value("Logout exposes no favorites", 0, m.favList.Count())
+    m.scope = a
+    m.reg.data.favoritesScopedV1 = FormatJson([{scope:a,items:[{channelCode:"one"}]},{scope:a,items:[{channelCode:"two"}]}])
+    corrupt = m.reg.data.favoritesScopedV1
+    FavLoad(true)
+    check_value("Ambiguous duplicate scope is denied", 0, m.favList.Count())
+    m.favList = [{channelCode:"unbound"}]
+    FavSave()
+    check_value("Ambiguous persisted groups are preserved", corrupt, m.reg.data.favoritesScopedV1)
     m.pinDlg = PinNode("pin")
     m.pinErrorDlg = PinNode("error")
     m.pinResetTimer = PinNode("timer")

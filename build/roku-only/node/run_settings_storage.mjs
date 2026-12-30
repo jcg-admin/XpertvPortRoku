@@ -29,11 +29,11 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-    assert.equal(outcomes.length, 8);
+    assert.equal(outcomes.length, 9);
     assert.deepEqual(outcomes.filter(([, kind]) => kind === "FAIL").map(([, , data]) => JSON.parse(data).label),
         phase === "red" ? ["partial history deletion is not reported as complete",
-            "failed favorites deletion is not reported as complete"] : []);
-    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red" ? 2 : 0}\\s*$`));
+            "failed favorites deletion is not reported as complete", "explicit favorites clear removes scoped favorites"] : []);
+    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red" ? 3 : 0}\\s*$`));
 } finally {
     rmSync(root, { recursive: true, force: true });
 }

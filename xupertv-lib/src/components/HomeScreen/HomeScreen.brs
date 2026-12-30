@@ -74,7 +74,8 @@ sub init()
     m.favToastTimer = invalid
     m.uiNotice      = ""
     m.uiNoticeTimer = invalid
-    FavLoad()
+    m.favoritesPersistenceSuspended = true
+    m.favoritesScope = invalid
     m.catCache    = {}
     m.itemCache   = {}
     m.vodCodecCache = CodecCache_Load()
@@ -236,6 +237,7 @@ sub OnStart(event as Object)
     if event.GetData() <> true then return
     if m.started
         if m.catalogContextNeedsReload = true
+            FavLoad(true)
             m.catalogContextNeedsReload = false
             m.top.sessionRenewed = false
             LoadCategoriesForSection()
@@ -255,6 +257,7 @@ sub OnStart(event as Object)
         return
     end if
     m.started = true
+    FavLoad(true)
     m.catalogContextNeedsReload = false
     m.top.SetFocus(true)
     m.region = "grid"
@@ -875,15 +878,39 @@ sub SavePendingLive()
     m.lastSavedSignature = sig
     m.startupRecord = data
 end sub
-sub FavLoad()
-    if m.favoritesPersistenceSuspended = true then return
+function ReadFavoriteGroups(reg as Object) as Dynamic
+    if reg = invalid then return invalid
+    if not reg.Exists("favoritesScopedV1") then return []
+    raw = reg.Read("favoritesScopedV1")
+    if Len(raw) > 32768 then return invalid
+    groups = ParseJSON(raw)
+    if Type(groups) <> "roArray" then return invalid
+    seen = {}
+    for each group in groups
+        if Type(group) <> "roAssociativeArray" then return invalid
+        if not IsWatchScope(group.scope) or Type(group.items) <> "roArray" then return invalid
+        if seen.DoesExist(group.scope) then return invalid
+        seen[group.scope] = true
+    end for
+    return groups
+end function
+
+sub FavLoad(reload = false as Boolean)
+    if m.favoritesPersistenceSuspended = true and not reload then return
     m.favList = []
     m.favs = {}
     m.favs.SetModeCaseSensitive()
+    m.favoritesScope = invalid
+    m.favoritesPersistenceSuspended = true
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if not reg.Exists("favorites") then return
-    arr = ParseJSON(reg.Read("favorites"))
-    if arr = invalid or Type(arr) <> "roArray" then return
+    groups = ReadFavoriteGroups(reg)
+    if groups = invalid then return
+    arr = []
+    for each group in groups
+        if group.scope = scope then arr = group.items
+    end for
     for each it in arr
         if Type(it) = "roAssociativeArray" and HasValidCatalogIdentity(it)
             code = ItemCode(it)
@@ -893,14 +920,28 @@ sub FavLoad()
             end if
         end if
     end for
+    m.favoritesScope = scope
+    m.favoritesPersistenceSuspended = false
 end sub
 sub FavSave()
     if m.favoritesPersistenceSuspended = true then return
+    scope = m.favoritesScope
+    if not IsWatchScope(scope) or CurrentWatchScope() <> scope then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    reg.Write("favorites", FormatJson(m.favList))
-    reg.Flush()
+    groups = ReadFavoriteGroups(reg)
+    if groups = invalid then return
+    out = [{scope:scope, items:m.favList}]
+    for each group in groups
+        if group.scope <> scope then out.Push(group)
+    end for
+    encoded = FormatJson(out)
+    ' No sobrescribir favoritos heredados ni desalojar otra cuenta por espacio.
+    if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
+    if reg.Write("favoritesScopedV1", encoded) then reg.Flush()
 end sub
+
 function FavItems() as Object
+    if m.favoritesPersistenceSuspended = true then return []
     out = []
     for each it in m.favList
         out.Push(it)
@@ -908,6 +949,7 @@ function FavItems() as Object
     return out
 end function
 function IsChannelFav(it as Object) as Boolean
+    if m.favoritesPersistenceSuspended = true then return false
     if it = invalid then return false
     code = ItemCode(it)
     return (code <> "" and m.favs[code] <> invalid)
@@ -981,6 +1023,7 @@ sub OnFavToastHide(event as Object)
     end if
 end sub
 function ToggleFavItem(it as Object) as Boolean
+    if m.favoritesPersistenceSuspended = true then return false
     if it = invalid or IsLocked(it) then return false
     code = ItemCode(it)
     if code = "" then return false
@@ -4057,6 +4100,7 @@ sub ClearFavoritesMemory()
     RenderRail() : RenderHeader() : RenderGrid()
 end sub
 sub ToggleFav()
+    if m.favoritesPersistenceSuspended = true then return
     if m.gridState <> "ready" then return
     navId = m.NAV[m.navIdx].id
     if (m.region <> "grid" and m.region <> "grid_fav" and m.region <> "preview") or IsVodSection(navId) or navId = "search" then return
@@ -4386,6 +4430,7 @@ sub OnPlayerMenuAction(event as Object)
             OpenFullLivePanel(false)
         end if
     else if act = "toggleFav"
+        if m.favoritesPersistenceSuspended = true then return
         if m.gridIdx >= 0 and m.gridIdx < m.items.Count()
             cur = m.items[m.gridIdx]
             if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
@@ -4995,12 +5040,12 @@ sub RetireCatalogContext()
     m.catalogContextNeedsReload = true
     m.vodCodecCache = {}
     m.vodAudioCache = {}
+    m.favList = []
+    m.favs = {}
+    m.favs.SetModeCaseSensitive()
+    m.favoritesScope = invalid
+    m.favoritesPersistenceSuspended = true
     if m.started
-        ' Los favoritos heredados no tienen cuenta verificada. No borrar el registro.
-        m.favList = []
-        m.favs = {}
-        m.favs.SetModeCaseSensitive()
-        m.favoritesPersistenceSuspended = true
         m.workingImageHosts = []
         m.workingImageHostSet = {}
         m.deadImageHosts = {}
@@ -5011,9 +5056,43 @@ sub RetireCatalogContext()
     end if
 end sub
 
+sub RetirePinContext()
+    ' No ejecutar PinCancel: la transición de cuenta no autoriza una ruta ni foco.
+    pin = m.pinDlg
+    errorDlg = m.pinErrorDlg
+    timer = m.pinResetTimer
+    m.pinDlg = invalid
+    m.pinErrorDlg = invalid
+    m.pinResetTimer = invalid
+    m.pinResetDlg = invalid
+    m.pinResetMessage = ""
+    m.pinEntry1 = ""
+    m.pinEntry2 = ""
+    m.pinMode = ""
+    m.pinContext = ""
+    m.adultPendingIdx = -1
+    m.adultPendingCat = -1
+    m.adultUnlocked = false
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    if pin <> invalid
+        pin.UnobserveField("buttonSelected")
+        pin.UnobserveField("wasClosed")
+        pin.close = true
+    end if
+    if errorDlg <> invalid
+        errorDlg.UnobserveField("buttonSelected")
+        errorDlg.UnobserveField("wasClosed")
+        errorDlg.close = true
+    end if
+end sub
+
 sub RetirePlaybackContext()
     ' Retirar antes de instalar otro contexto o volver a mostrar Home.
     RetireCatalogContext()
+    RetirePinContext()
     m.vodPlaybackScope = invalid
     if m.player <> invalid then m.player.episodeNavigation = {}
     RetireVodDetailWarning()

@@ -16,13 +16,14 @@ function read(path, names) {
   });
 }
 const home = "components/HomeScreen/HomeScreen.brs";
-const names = ["FavLoad", "ItemCode", "IsLocked"];
+const names = ["FavLoad", "ReadFavoriteGroups", "ItemCode", "IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source, home), "utf8"))) {
   names.push("HasValidCatalogIdentity");
 }
 const code = [
   ...read(home, names),
   ...read("source/ChannelUtilities.brs", ["SafeStr"]),
+  ...read("source/WatchPersistenceContext.brs", ["IsWatchScope"]),
   ...["FavoriteStorageFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
 ];
