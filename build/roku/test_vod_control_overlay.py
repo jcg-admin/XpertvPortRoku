@@ -1,0 +1,64 @@
+"""Geometría XML de controles VOD y sus indicadores; no prueba foco nativo."""
+import ast
+from pathlib import Path
+import unittest
+from xml.etree import ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAYER = ROOT / "xupertv-lib/src/components/VideoPlayer"
+
+
+def bounds(node):
+    x, y = ast.literal_eval(node.get("translation"))
+    return x, y, x + int(node.get("width")), y + int(node.get("height"))
+
+
+class VodControlOverlayTest(unittest.TestCase):
+    def setUp(self):
+        self.osd = ET.parse(PLAYER / "VideoPlayer.xml").find(".//Group[@id='osd']")
+
+    def node(self, name):
+        result = self.osd.find(f".//*[@id='{name}']")
+        self.assertIsNotNone(result, name)
+        return result
+
+    def test_integrated_panel_and_rows_stay_inside_safe_region(self):
+        panel = self.node("vodControlsPanel")
+        self.assertEqual(panel.get("color"), "0x081321F0")
+        px, py, pr, pb = bounds(panel)
+        self.assertTrue(64 <= px < pr <= 1856 and 670 <= py < pb <= 1026)
+        names = ("osdTitle", "osdProgram", "vodBarBoxBg", "vodSeekBackHint",
+                 "vodPlayPauseHint", "vodSeekForwardHint", "vodOptionsHint", "backHint", "avInfo")
+        for name in names:
+            x, y, right, bottom = bounds(self.node(name))
+            with self.subTest(name=name):
+                self.assertTrue(px <= x < right <= pr and py <= y < bottom <= pb)
+        self.assertLessEqual(bounds(self.node("avInfo"))[2], bounds(self.node("backHint"))[0])
+        timeline_bottom = bounds(self.node("vodBarBoxBg"))[-1]
+        self.assertTrue(all(bounds(self.node(name))[1] >= timeline_bottom
+                            for name in ("vodSeekBackHint", "vodPlayPauseHint", "vodSeekForwardHint")))
+        self.assertGreaterEqual(bounds(self.node("vodOptionsHint"))[1],
+                                bounds(self.node("vodPlayPauseHint"))[-1])
+
+    def test_explicit_hardware_hint_not_unimplemented_episode_action(self):
+        for name, text in (("vodSeekBackHint", "-15 s"),
+                           ("vodPlayPauseHint", "Play/Pausa"), ("vodSeekForwardHint", "+15 s"),
+                           ("vodOptionsHint", "OK: Audio / Subtítulos / Calidad / Opciones")):
+            self.assertIn(text, self.node(name).get("text"))
+        self.assertIsNone(self.osd.find(".//*[@id='vodPreviousEpisode']"))
+        self.assertIsNone(self.osd.find(".//*[@id='vodNextEpisode']"))
+
+    def test_knob_geometry_agrees_with_reset_and_projection(self):
+        track = self.node("progressBg")
+        halo, knob = self.node("progressKnobHalo"), self.node("progressKnob")
+        x, y, _, _ = bounds(track)
+        self.assertEqual(ast.literal_eval(halo.get("translation")), [x - 12, y - 8])
+        self.assertEqual(ast.literal_eval(knob.get("translation")), [x - 8, y - 4])
+        self.assertEqual(y, 823)
+        projection = (PLAYER / "vod/VodProgressPresentation.brs").read_text()
+        entry = (PLAYER / "VideoPlayer.brs").read_text()
+        self.assertIn(f"m.progressKnobHalo.translation = [{x} + fillW - 12, {y - 8}]", projection)
+        self.assertIn(f"m.progressKnob.translation = [{x} + fillW - 8, {y - 4}]", projection)
+        self.assertIn(f"m.progressKnobHalo.translation = [{x - 12}, {y - 8}]", entry)
+        self.assertIn(f"m.progressKnob.translation = [{x - 8}, {y - 4}]", entry)

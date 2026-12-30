@@ -89,11 +89,11 @@ sub UpdateVodProgress(posn as Dynamic)
         m.progressFill.width = fillW
         m.progressFill.visible = true
         if m.progressKnobHalo <> invalid
-            m.progressKnobHalo.translation = [428 + fillW - 12, 931]
+            m.progressKnobHalo.translation = [428 + fillW - 12, 815]
             m.progressKnobHalo.visible = true
         end if
         if m.progressKnob <> invalid
-            m.progressKnob.translation = [428 + fillW - 8, 935]
+            m.progressKnob.translation = [428 + fillW - 8, 819]
             m.progressKnob.visible = true
         end if
         if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = FmtTime(m.vodDuration)

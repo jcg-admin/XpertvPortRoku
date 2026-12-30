@@ -112,6 +112,7 @@
       </Label>
     </Group>
     <Group id="osd" visible="false">
+      <Rectangle id="vodControlsPanel" width="1792" height="356" translation="[64,670]" color="0x081321F0" />
       <!-- Scrims suaves estilo Cristal Minimalista Flotante -->
       <Rectangle color="0x08132178" width="1920" height="120" translation="[0,0]" />
       <Rectangle color="0x08132188" width="1920" height="430" translation="[0,650]" />
@@ -142,52 +143,66 @@
         failedBitmapUri="pkg:/images/ui/poster_placeholder.png" />
 
       <!-- Título y metadata flotando libres al lado de la portada -->
-      <Label id="osdTitle" text="" translation="[226,766]" width="1330" height="56" ellipsisText="..." color="0xFFFFFFFF" vertAlign="center">
+      <Label id="osdTitle" text="" translation="[226,680]" width="1330" height="56" ellipsisText="..." color="0xFFFFFFFF" vertAlign="center">
         <Font role="font" uri="font:BoldSystemFontFile" size="42" />
       </Label>
-      <Label id="osdProgram" text="Reproduciendo" translation="[226,826]" width="1330" height="34" ellipsisText="..." color="0xE2E8F0FF" vertAlign="center">
+      <Label id="osdProgram" text="Reproduciendo" translation="[226,741]" width="1330" height="34" ellipsisText="..." color="0xE2E8F0FF" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="22" />
       </Label>
 
       <!-- Píldora flotante de audio activo -->
-      <Poster id="vodAudioPillBorder" uri="pkg:/images/ui/badge_pill.9.png" width="276" height="42" translation="[1580,816]" blendColor="0x39BBFFCC" />
-      <Poster id="vodAudioPillBg" uri="pkg:/images/ui/badge_pill.9.png" width="272" height="38" translation="[1582,818]" blendColor="0x101F38D8" />
-      <Label id="vodAudioPillLbl" text="Español · HD" translation="[1582,818]" width="272" height="38" horizAlign="center" vertAlign="center" color="0xA4DEFFFF" ellipsisText="...">
+      <Poster id="vodAudioPillBorder" uri="pkg:/images/ui/badge_pill.9.png" width="276" height="42" translation="[1580,741]" blendColor="0x39BBFFCC" />
+      <Poster id="vodAudioPillBg" uri="pkg:/images/ui/badge_pill.9.png" width="272" height="38" translation="[1582,743]" blendColor="0x101F38D8" />
+      <Label id="vodAudioPillLbl" text="Español · HD" translation="[1582,743]" width="272" height="38" horizAlign="center" vertAlign="center" color="0xA4DEFFFF" ellipsisText="...">
         <Font role="font" uri="font:BoldSystemFontFile" size="18" />
       </Label>
 
       <!-- Cápsula flotante centrada cristal esmerilado con barra de progreso cian -->
-      <Poster id="vodBarBoxBorder" uri="pkg:/images/ui/card_white.9.png" width="1480" height="74" translation="[220,906]" blendColor="0xFFFFFF55" />
-      <Poster id="vodBarBoxBg" uri="pkg:/images/ui/card_white.9.png" width="1476" height="70" translation="[222,908]" blendColor="0x101F38DC" />
+      <Poster id="vodBarBoxBorder" uri="pkg:/images/ui/card_white.9.png" width="1480" height="74" translation="[220,790]" blendColor="0xFFFFFF55" />
+      <Poster id="vodBarBoxBg" uri="pkg:/images/ui/card_white.9.png" width="1476" height="70" translation="[222,792]" blendColor="0x101F38DC" />
 
-      <Poster id="vodPlayRing" uri="pkg:/images/ui/pill_white.9.png" width="50" height="50" translation="[238,918]" blendColor="0xFFFFFF55" />
-      <Poster id="vodPlayPillBg" uri="pkg:/images/ui/pill_white.9.png" width="46" height="46" translation="[240,920]" blendColor="0x174D76FF" />
-      <Poster id="vodPlayIcon" uri="pkg:/images/ui/play.png" width="20" height="20" loadWidth="24" loadHeight="24" translation="[254,933]" loadDisplayMode="scaleToFit" visible="false" />
+      <Poster id="vodPlayRing" uri="pkg:/images/ui/pill_white.9.png" width="50" height="50" translation="[892,870]" blendColor="0xFFFFFF55" />
+      <Poster id="vodPlayPillBg" uri="pkg:/images/ui/pill_white.9.png" width="46" height="46" translation="[894,872]" blendColor="0x174D76FF" />
+      <Poster id="vodPlayIcon" uri="pkg:/images/ui/play.png" width="20" height="20" loadWidth="24" loadHeight="24" translation="[908,885]" loadDisplayMode="scaleToFit" visible="false" />
       <Group id="vodPauseIcon" visible="true">
-        <Rectangle width="5" height="18" translation="[255,934]" color="0xFFFFFFFF" />
-        <Rectangle width="5" height="18" translation="[266,934]" color="0xFFFFFFFF" />
+        <Rectangle width="5" height="18" translation="[909,886]" color="0xFFFFFFFF" />
+        <Rectangle width="5" height="18" translation="[920,886]" color="0xFFFFFFFF" />
       </Group>
 
-      <Label id="vodElapsedLbl" text="0:00" translation="[304,925]" width="112" height="36" vertAlign="center" color="0xFFFFFFFF">
+      <Label id="vodElapsedLbl" text="0:00" translation="[304,809]" width="112" height="36" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
       </Label>
 
-      <Rectangle id="progressBg" width="1112" height="8" translation="[428,939]" color="0xFFFFFF38" />
-      <Rectangle id="progressFill" width="0" height="8" translation="[428,939]" color="0x39BBFFFF" />
-      <Rectangle id="progressKnobHalo" width="24" height="24" translation="[416,931]" color="0x39BBFFB0" visible="false" />
-      <Rectangle id="progressKnob" width="16" height="16" translation="[420,935]" color="0x39BBFFFF" visible="false" />
+      <Rectangle id="progressBg" width="1112" height="8" translation="[428,823]" color="0xFFFFFF38" />
+      <Rectangle id="progressFill" width="0" height="8" translation="[428,823]" color="0x39BBFFFF" />
+      <Rectangle id="progressKnobHalo" width="24" height="24" translation="[416,815]" color="0x39BBFFB0" visible="false" />
+      <Rectangle id="progressKnob" width="16" height="16" translation="[420,819]" color="0x39BBFFFF" visible="false" />
 
-      <Label id="vodTotalLbl" text="--:--" translation="[1554,925]" width="126" height="36" horizAlign="right" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="vodTotalLbl" text="--:--" translation="[1554,809]" width="126" height="36" horizAlign="right" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
       </Label>
 
-      <!-- Ayuda de control centrada debajo de la cápsula -->
-      <Label id="backHint" text="OK Men&#x00FA;   &#x00B7;   &#x00AB; Retroceder  &#x00B7;  Adelantar &#x00BB;   &#x00B7;   Play/Pausa   &#x00B7;   Atr&#x00E1;s Salir"
-        color="0xCBD5E1FF" translation="[220,1000]" width="1480" height="32" horizAlign="center" vertAlign="center">
+      <!-- Atajos del control físico; no se representan como botones enfocables. -->
+      <Label id="vodSeekBackHint" text="Retroceder -15 s" translation="[440,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Label id="vodPlayPauseHint" text="Play/Pausa" translation="[948,875]" width="216" height="36" color="0xE2E8F0FF" horizAlign="left" vertAlign="center">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Label id="vodSeekForwardHint" text="Adelantar +15 s" translation="[1180,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Label id="vodOptionsHint" text="OK: Audio / Subtítulos / Calidad / Opciones" translation="[220,936]" width="1480" height="40" color="0xA4DEFFFF" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+
+      <!-- Ayuda de control físico debajo de las opciones. -->
+      <Label id="backHint" text="Atrás: salir"
+        color="0xCBD5E1FF" translation="[1280,990]" width="420" height="32" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="20" />
       </Label>
 
-      <Label id="avInfo" text="" color="0xA4DEFFFF" translation="[226,722]" width="900" height="36" visible="false">
+      <Label id="avInfo" text="" color="0xA4DEFFFF" translation="[226,982]" width="900" height="36" visible="false">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
 
