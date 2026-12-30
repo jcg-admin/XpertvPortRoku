@@ -103,7 +103,7 @@ sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as In
     displayMode = "scaleToFill"
     if w > h then displayMode = "scaleToFit"
     SetupPoster(p, item, w, h, displayMode, detail)
-    if p.uri = "" then SetVodDetailPosterState("missing")
+    if p.uri = "" and m.vodDetailPosterState <> "error" then SetVodDetailPosterState("missing")
 end sub
 
 sub SetVodDetailPosterState(state as String)
@@ -118,10 +118,17 @@ sub SetVodDetailPosterState(state as String)
         end if
     end if
     label = m.vodDetailPosterLabel
-    if label <> invalid then label.visible = state = "missing"
+    if label <> invalid
+        label.visible = state = "missing" or state = "error"
+        if state = "error"
+            label.text = "Portada no disponible"
+            if m.vodDetailPoster <> invalid and m.vodDetailPoster.width > m.vodDetailPoster.height then label.text = "Imagen panorámica no disponible"
+        end if
+    end if
 end sub
 
 sub RetireVodDetailPoster()
+    RetireVodDetailArtworkDeadline()
     p = m.vodDetailPoster
     m.vodDetailPoster = invalid
     m.vodDetailPosterKey = invalid
@@ -348,7 +355,14 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
     end if
     observed = p.ObserveField("loadStatus", "OnPosterLoadStatus")
     if p.ownedVodDetail = true
-        if observed <> true then return
+        if observed <> true
+            FailVodDetailArtwork(p)
+            return
+        end if
+        if not ArmVodDetailArtworkDeadline(p)
+            FailVodDetailArtwork(p)
+            return
+        end if
         SetVodDetailPosterState("loading")
     end if
     p.uri = urls[0]
@@ -360,11 +374,16 @@ sub OnPosterLoadStatus(event as Object)
     if p.ownedVodDetail = true
         if m.vodDetailPoster = invalid or not m.vodDetailPoster.IsSameNode(p) then return
         if m.vodDetailOverlay = invalid or not m.vodDetailOverlay.visible then return
+        if m.vodDetailPosterState <> "loading" then return
     end if
     st = SafeStr(event.GetData())
     if p.ownedVodDetail = true
         if p.uri = "" or p.loadStatus <> st then return
-        if st = "ready" then SetVodDetailPosterState("ready")
+        if st = "ready"
+            p.UnobserveField("loadStatus")
+            RetireVodDetailArtworkDeadline()
+            SetVodDetailPosterState("ready")
+        end if
     end if
     if st = "ready"
         curHost = UrlHost(p.uri)
@@ -394,9 +413,7 @@ sub OnPosterLoadStatus(event as Object)
             p.uri = cur
         end if
     else if p.ownedVodDetail = true
-        p.UnobserveField("loadStatus")
-        p.uri = ""
-        SetVodDetailPosterState("missing")
+        FailVodDetailArtwork(p)
     end if
 end sub
 
@@ -497,11 +514,62 @@ end function
 function ReattachVodDetailPoster(g as Object,layout as Object) as Dynamic
     p = m.vodDetailPoster
     if p = invalid or m.vodDetailPosterKey = invalid then return invalid
-    if m.vodDetailPosterState <> "loading" and m.vodDetailPosterState <> "ready" and m.vodDetailPosterState <> "missing" then return invalid
+    if m.vodDetailPosterState <> "loading" and m.vodDetailPosterState <> "ready" and m.vodDetailPosterState <> "missing" and m.vodDetailPosterState <> "error" then return invalid
     key = VodDetailArtworkReuseKey(layout)
     if key = invalid or key <> m.vodDetailPosterKey then return invalid
-    if m.vodDetailPosterState <> "missing" and p.uri = "" then return invalid
+    if m.vodDetailPosterState <> "missing" and m.vodDetailPosterState <> "error" and p.uri = "" then return invalid
     ' Conservar el nodo exacto, su URI y su observador; no afirmar caché HTTP.
     if g.AppendChild(p) = true then return p
     return invalid
 end function
+
+
+function ArmVodDetailArtworkDeadline(p as Object) as Boolean
+    if m.vodDetailArtworkTimer <> invalid then return false
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.duration = 15
+    timer.repeat = false
+    if timer.ObserveField("fire", "OnVodDetailArtworkDeadline") <> true
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+        return false
+    end if
+    m.vodDetailArtworkTimer = timer
+    m.vodDetailArtworkTimerPoster = p
+    timer.control = "start"
+    return true
+end function
+
+sub RetireVodDetailArtworkDeadline()
+    timer = m.vodDetailArtworkTimer
+    m.vodDetailArtworkTimer = invalid
+    m.vodDetailArtworkTimerPoster = invalid
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+end sub
+
+sub FailVodDetailArtwork(p as Object)
+    if m.vodDetailPoster = invalid or not m.vodDetailPoster.IsSameNode(p) then return
+    RetireVodDetailArtworkDeadline()
+    p.UnobserveField("loadStatus")
+    p.uri = ""
+    SetVodDetailPosterState("error")
+end sub
+
+sub OnVodDetailArtworkDeadline(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.vodDetailArtworkTimer = invalid then return
+    if not timer.IsSameNode(m.vodDetailArtworkTimer) then return
+    p = m.vodDetailArtworkTimerPoster
+    if p = invalid or m.vodDetailPoster = invalid or not m.vodDetailPoster.IsSameNode(p)
+        RetireVodDetailArtworkDeadline()
+        return
+    end if
+    if m.vodDetailPosterState <> "loading"
+        RetireVodDetailArtworkDeadline()
+        return
+    end if
+    FailVodDetailArtwork(p)
+end sub

@@ -73,7 +73,7 @@ sub NewProgressFixture()
     m.vodRetryProgress = invalid
     m.vodRetrySeek = invalid
     m.vodRetrySnapshot = invalid
-    m.video = { position:45.75, duration:110, content:{}, key:"renderer", IsSameNode:MatchVodPortalTask }
+    m.video = { position:45.75, duration:110, state:"playing", content:{}, key:"renderer", IsSameNode:MatchVodPortalTask }
     for each key in ["osd", "liveOsd", "osdTitle", "osdCategory", "osdProgram", "osdChNumber", "osdLogo", "liveBadge", "liveBadgeLbl", "directoBadge", "directoLbl", "progressFill", "content", "rail", "liveCatOverlay", "vodDetailOverlay"]
         m[key] = { visible:false }
     end for

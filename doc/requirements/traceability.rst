@@ -224,9 +224,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 1a5e03cc y 51bc8571: portada/sinopsis. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
-     - Portada/sinopsis y mini pausada cb55fed8; 5bc53f3c composición de ficha con arte panorámico explícito del dueño y fallback vertical, regiones independientes y marco rectangular; layout46/46 y poster13/13. Favorito multimedia implementado parcial previo. Falta experiencia integral, imagen/z-order y mando físicos NOT_RUN.
-     - HomeScreen, VodDetailLayout, CatalogPosterArtwork, VodFavorites. 5bc53f3c → PR43; c2eb40e2 → PR40.
-     - Layout46, poster13, panorámico explícito 400×225 y fallback vertical 400×600; no imagen real. Catalog/SceneGraph: revisar ficha completa y acciones reales, arte/placeholder y retorno. Frame/mando físico NOT_RUN.
+     - Portada/sinopsis y mini pausada cb55fed8; 5bc53f3c composición de ficha con arte panorámico explícito del dueño y fallback vertical, regiones independientes y marco rectangular; layout46/46 y poster13/13. Favorito multimedia implementado parcial previo. Falta experiencia integral, imagen/z-order y mando físicos NOT_RUN. b8835fce añade plazo nativo one-shot de 15 s a arte de ficha, compartido entre fallback/repaint; fallo o vencimiento estado no disponible y retiro de propietario, 28/28 dirigidos.
+     - HomeScreen, VodDetailLayout, CatalogPosterArtwork, VodFavorites. 5bc53f3c → PR43; c2eb40e2 → PR40. b8835fce → sexto local.
+     - Layout46, poster13, panorámico explícito 400×225 y fallback vertical 400×600; no imagen real. Catalog/SceneGraph: revisar ficha completa y acciones reales, arte/placeholder y retorno. Frame/mando físico NOT_RUN. Deadline observado por dobles; no se acredita tiempo físico ni HTTP.
    * - UX-04 / P0
      - parcial, mini retenido implementado
      - live-vod-attempt-state / Video/Architecture
@@ -266,9 +266,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - lab-vod-buffering-overlay / Video/Network
      - 83cf08e8 y 7da30a3c: indicación seek/carga local. Distinguir arranque, espera y recuperación; error terminal, conservar progreso.
-     - Watchdog y proyección inicial/rebuffer integrados: run_vod_watchdog mature-recovery-green, run_playback_status_projection foreground/rebuffer, run_vod_first_error; LAB0012 rebuffer22. Falta transición completa fallo/recuperación con progreso confirmado y mensajes acotados por fuentes; físico NOT_RUN.
-     - VodPlaybackWatchdog, VodVariantRecovery, PlaybackStatusProjection. 83cf08e8 → integración histórica anterior a PR40; run_vod_watchdog/mature-recovery-green vigente en PR42.
-     - Spinner/rebuffer proyectados; no imagen o primer avance físico. Video/Network: inducir error autorizado y recuperación con plazo, progreso y mensaje exactos. Físico NOT_RUN.
+     - Watchdog y proyección inicial/rebuffer integrados: run_vod_watchdog mature-recovery-green, run_playback_status_projection foreground/rebuffer, run_vod_first_error; LAB0012 rebuffer22. Falta transición completa fallo/recuperación con progreso confirmado y mensajes acotados por fuentes; físico NOT_RUN. efe8e18d conserva último punto jugando y usa muestra recibida en buffering sólo para referencia del mismo watchdog, sin renovar plazo ni presupuesto. 19/19 posición/watchdog; aviso near-end16/16 separado.
+     - VodPlaybackWatchdog, VodVariantRecovery, PlaybackStatusProjection. 83cf08e8 → integración histórica anterior a PR40; run_vod_watchdog/mature-recovery-green vigente en PR42. VideoPlayer.OnPosition/Watchdog, efe8e18d → sexto local.
+     - Spinner/rebuffer proyectados; no imagen o primer avance físico. Video/Network: inducir error autorizado y recuperación con plazo, progreso y mensaje exactos. Físico NOT_RUN. Video/Network: comprobar llegada y primer avance real tras rebuffer, no confundir muestras de posición con reproducción.
    * - VID-05 / P0
      - parcial
      - native-media-selection / Media
@@ -280,16 +280,16 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - storage-preferences-boundary / Library/Video
      - LAB0011 reinicio reportado; d0010cb4 y 0025d7bd elección/posición/duración local. Reabrir/reiniciar con minuto confirmado; cero explícito o sin dato.
-     - PR39 elección/progreso; contexto proveedor26/26 y retención7/7. 184d8d36 retira únicamente progreso incompleto seleccionado, diálogo Cancelar primero y revalidación contexto/título/temporada/posición; 20/20, 125 vecinos separados. Reapertura/reinicio y almacenamiento físico NOT_RUN.
-     - WatchPersistenceContext, VodWatchProgress, HomeContinueWatching, HomeScreen. ab019c4d/16c5f81d/b141818e → PR40, 184d8d36 → cuarto local.
-     - Home shelf y diálogo retirar: fixture20, no pantalla física. Library/Video: verificar reinicio/reapertura, migración/fallo, minuto y borrar sólo progreso. LAB0011 FAIL; posterior NOT_RUN.
+     - PR39 elección/progreso; contexto proveedor26/26 y retención7/7. 184d8d36 retira únicamente progreso incompleto seleccionado, diálogo Cancelar primero y revalidación contexto/título/temporada/posición; 20/20, 125 vecinos separados. Reapertura/reinicio y almacenamiento físico NOT_RUN. efe8e18d impide persistir posición y consumir recuperación mientras pausa/buffering o watchdog pendiente; lluvia de avisos no cambia punto confirmado. Misma población19/19.
+     - WatchPersistenceContext, VodWatchProgress, HomeContinueWatching, HomeScreen. ab019c4d/16c5f81d/b141818e → PR40, 184d8d36 → cuarto local. efe8e18d → sexto local.
+     - Home shelf y diálogo retirar: fixture20, no pantalla física. Library/Video: verificar reinicio/reapertura, migración/fallo, minuto y borrar sólo progreso. LAB0011 FAIL; posterior NOT_RUN. Persistencia física y regreso real pendientes.
    * - RES-02 / P0
      - parcial
      - live-vod-attempt-state / Video/Audio
      - Propiedad, elección y progreso locales en 4b4ee655. Cambiar calidad/audio y error preserva pausa, posición/pistas; aviso retirado rechazado.
-     - 7077c3cd conserva renderer pausado y difiere cambio calidad/fuente TS hasta Play explícito del dueño; usa posición confirmada si seek pendiente, 9 dirigidos y42 vecinos. Restauración idioma/audio/subs local; continuidad y render nativos físicos NOT_RUN.
-     - VideoPlayer, VodRouteContext, NativeAudioPreference, CaptionTrackSelection. 7077c3cd/ba9c4f75 → PR40.
-     - Pausa/selección proyectadas con dobles; no continuidad audiovisual observada. Video/Audio: combinar cambio calidad/audio/subtítulo/formato, seek pendiente y error/cancelación. Físico NOT_RUN.
+     - 7077c3cd conserva renderer pausado y difiere cambio calidad/fuente TS hasta Play explícito del dueño; usa posición confirmada si seek pendiente, 9 dirigidos y42 vecinos. Restauración idioma/audio/subs local; continuidad y render nativos físicos NOT_RUN. efe8e18d conserva punto antes de rebuffer y espera avance real jugando para confirmar; no altera seek propietario ni promete continuidad nativa.
+     - VideoPlayer, VodRouteContext, NativeAudioPreference, CaptionTrackSelection. 7077c3cd/ba9c4f75 → PR40. efe8e18d → sexto local.
+     - Pausa/selección proyectadas con dobles; no continuidad audiovisual observada. Video/Audio: combinar cambio calidad/audio/subtítulo/formato, seek pendiente y error/cancelación. Físico NOT_RUN. Físico NOT_RUN.
    * - AUD-01 / P0
      - parcial
      - audio-track-ownership / Audio
@@ -329,16 +329,16 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail inicialmente sin destinos acreditados; TO-BE destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - Navegación adyacente y modo temporizado previos. d0928fc6/f474e6b7 proyectan aviso no modal últimos10 s de tiempo multimedia confirmado, foco explícito y cancelación del dueño exacto; productor14/14, Home97/97 separados. No es reloj de pared; dispositivo NOT_RUN.
-     - VodNearEndNotice, HomeVodNearEndNotice, HomeScreen, VodWatchProgress. d0928fc6/f474e6b7 → cuarto local.
-     - Producer14 y Home97 con aviso/foco simulado. Video/Catalog: revisar cancelación exacta, opción explícita y fin real, sin confundir tiempo de pared; mando/físico NOT_RUN.
+     - Navegación adyacente y modo temporizado previos. d0928fc6/f474e6b7 proyectan aviso no modal últimos10 s de tiempo multimedia confirmado, foco explícito y cancelación del dueño exacto; productor14/14, Home97/97 separados. No es reloj de pared; dispositivo NOT_RUN. 87b1afec/efe8e18d evitan reactivar aviso near-end al reproducir la misma muestra de posición de buffering; sólo avance jugando permite volver a proyectar (16/16).
+     - VodNearEndNotice, HomeVodNearEndNotice, HomeScreen, VodWatchProgress. d0928fc6/f474e6b7 → cuarto local. efe8e18d → sexto local.
+     - Producer14 y Home97 con aviso/foco simulado. Video/Catalog: revisar cancelación exacta, opción explícita y fin real, sin confundir tiempo de pared; mando/físico NOT_RUN. Aviso/foco y continuidad temporal en Roku físicos NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
-     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN. bd00fa90 reutiliza un Poster nativo dueño idéntico y conserva estado/observador sin reasignar URI, 27/27; reemplaza cambios de dueño/arte/geometría y retiro.
-     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43. CatalogPosterArtwork/VodDetailLayout bd00fa90 → quinto local.
-     - run_grid_artwork_state14, spinner viewport; no visual integral de todas portadas/logos/backdrops. Catalog/SceneGraph: carga/ausente/error, preservación foco y concurrencia. Físico NOT_RUN. Fixture reuse27; sin medir carga real ni latencia.
+     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN. bd00fa90 reutiliza un Poster nativo dueño idéntico y conserva estado/observador sin reasignar URI, 27/27; reemplaza cambios de dueño/arte/geometría y retiro. b8835fce timer15 s único antes de solicitud, conserva plazo al cambiar candidato/fallback o repintar; fallo de asignación/vencimiento retira URI y muestra no disponible, no spinner perpetuo. 28/28.
+     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43. CatalogPosterArtwork/VodDetailLayout bd00fa90 → quinto local. CatalogPosterArtwork/VodDetailLayout b8835fce → sexto local.
+     - run_grid_artwork_state14, spinner viewport; no visual integral de todas portadas/logos/backdrops. Catalog/SceneGraph: carga/ausente/error, preservación foco y concurrencia. Físico NOT_RUN. Fixture reuse27; sin medir carga real ni latencia. No se mide tiempo real por evento sintético; imágenes/red/foco físicos NOT_RUN.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
@@ -392,8 +392,8 @@ decisiones independientes y todavía no otorgadas.
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado, PR37–40/42/43 integrados; PR43 merge e5d51fe8 y árbol exacto9935, CI hospedada PASS. 9d373b48 integra localmente tres frentes P0 con resultados dirigidos y compilación separada; combinado/hosted exactos pendientes, no aprobación integral. RTM VISTA PREVIA y LAB-0013 no seleccionado. Cuarto fc816728 CI local exacta PASS, sin PR hospedado abierto al registro. Quinto 9c80adce local, fcc9ca78 QA de alcance169; full exacto pendiente.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), cuarto 9d373b48 local; candidato fc816728 CI local exacta PASS, sin hosted al registro; quinto 9c80adce local. fc816728 cuarto local; 9c80adce quinto local.
+     - LAB-0010–12 inmutables. PR44 merge7c404369, CI hospedada 52700510465 PASS. Quinto 891b4458 integra baseline verificado local; sexto 2b0a6601 incorpora deadlines/posición con pruebas dirigidas, combined exacto y hosted nuevos pendientes. RTM VISTA PREVIA; LAB-0013 no seleccionado.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), cuarto 9d373b48 local; candidato fc816728 CI local exacta PASS, sin hosted al registro; quinto 9c80adce local. fc816728 cuarto local; 9c80adce quinto local. PR44 7c404369 (fc816728 alcance cuarto); quinto891b4458 local, sexto2b0a6601 local.
      - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
@@ -952,3 +952,43 @@ dinámico; su población no sustituye el CI combinado de 9c80adce.
 Proveedor, interacción/imagen/audio/subtítulos físicos NOT_RUN.
 LAB-0013 no seleccionado y RTM VISTA PREVIA; no cambio de
 reservas administrativas.
+
+Sexto incremento: límites de arte y posición confirmada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PR 44 integrado en develop 7c404369 con CI hospedada
+52700510465 PASS, correspondiente a su alcance cuarto. El
+corte quinto 891b4458 integra ese baseline con los avances
+locales siguientes; sexto 2b0a6601cf0b95cc07b75ded4693d22d707ecd1d
+agrega las verificaciones dirigidas que se describen a continuación.
+No transferir el resultado hospedado a estos cortes locales.
+
+b8835fce arma un Timer nativo one-shot de 15 s antes de pedir
+el arte de ficha y mantiene el mismo plazo durante los fallback
+y repintado del nodo retenido. El éxito/fallo/cierre retira el
+Timer y observador; si no se puede armar el Timer o vence,
+retira URI pendiente y muestra estado no disponible estático,
+distinto de ausencia de fuente. Callback del Poster/Timer
+retirado no altera el dueño actual. 28/28 dirigidos (incluye
+los casos expandidos), modos previos default13/13 y reuse27/27
+separados; vecinos arte episodio9, forma5, catálogo19, grid14,
+layout46 y caché31. No se mide HTTP, descarga efectiva ni
+duración real a partir de un fire sintético.
+
+efe8e18d conserva el último punto observado en reproducción
+efectiva y no avanza persistencia o presupuestos durante pausa,
+buffering o watchdog pendiente. Una posición recibida en
+buffering sólo actualiza la referencia del mismo plazo, sin
+rearmarlo, y no reemplaza el punto válido de reintento. Sólo un
+nuevo avance jugando permite confirmar recuperación y restaurar
+el aviso de episodio, sin usar la misma muestra de buffering
+como reproducción nueva. RED posición14P5F a GREEN19/19;
+near-end15P1F a 16/16; vecinos 12/13/12 posición, 37 seek,
+14 aviso, 17/16/18/17/14 watchdog y 16/13/13 watchdog
+adicionales, 31/34/21 menu-readiness, poblaciones distintas.
+El arnés de reintento representa estado playing para sus casos
+positivos, sin retirar sus oráculos previos (2d101c58).
+No se acredita reloj del firmware, imagen, avance real,
+audibilidad ni presentación de subtítulos. Proveedor/físico
+NOT_RUN; verificación combinada y hosted del nuevo corte
+pendientes. No se selecciona LAB-0013, RTM VISTA PREVIA.
