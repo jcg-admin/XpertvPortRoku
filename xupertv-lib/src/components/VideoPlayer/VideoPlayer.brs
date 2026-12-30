@@ -2688,6 +2688,40 @@ function GetAudioChoices() as Object
             if tsItems.Count() > 0 then return tsItems
         end if
     end if
+    ' Conservar sólo las etiquetas del último inventario nativo válido del
+    ' mismo intento; nunca ofrecer IDs retirados como opciones seleccionables.
+    ownedRoster = m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodGen <> invalid and m.audioMenuPlaybackSerial <> invalid
+    if ownedRoster
+        saved = m.nativeAudioMenuRoster
+        if saved <> invalid
+            if saved.generation <> m.vodGen or saved.attempt <> m.audioMenuPlaybackSerial
+                m.nativeAudioMenuRoster = invalid
+                saved = invalid
+            end if
+        end if
+        if items.Count() > 1
+            menuLabels = []
+            for each item in items
+                menuLabels.Push(item.label)
+            end for
+            m.nativeAudioMenuRoster = {generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,labels:menuLabels}
+        else if items.Count() = 0 and saved <> invalid and m.video <> invalid
+            reportedFormat = LCase(NativeAudioFieldText(m.video.audioFormat).Trim())
+            if reportedFormat = "none"
+                m.nativeAudioMenuRoster = invalid
+            else
+                for each label in saved.labels
+                    items.Push({kind:"pending",trackId:"",label:label + " · Actualizando…",active:false})
+                end for
+                return items
+            end if
+        else if items.Count() = 1
+            ' Un inventario explícito de una pista sí es seleccionable.
+            m.nativeAudioMenuRoster = invalid
+        end if
+    else
+        m.nativeAudioMenuRoster = invalid
+    end if
     if items.Count() = 0
         lblDef = "Por defecto"
         if m.video <> invalid
