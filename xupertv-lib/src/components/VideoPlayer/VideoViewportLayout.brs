@@ -12,16 +12,25 @@ sub OnDisplayMode(event as Object)
         m.video.height = 588
         m.osd.visible = false
         m.liveOsd.visible = false
-        m.spinner.translation = [832, 410]
-        if m.playbackStatus <> invalid then m.playbackStatus.translation = [622, 510]
     else
         m.playerBg.translation = [0, 0]
         m.playerBg.width = 1920
         m.playerBg.height = 1080
         if m.videoFrame <> invalid then m.videoFrame.clippingRect = [0, 0, 1920, 1080]
         ApplyScreenFormat()
-        m.spinner.translation = [920, 398]
-        if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
+    end if
+    ' El viewport visible, no el Video ampliado por zoom, posee la geometría.
+    if m.spinner <> invalid
+        size = m.spinner.spinnerSize
+        if size = invalid or size <= 0 then size = 80
+        origin = m.playerBg.translation
+        centerX = origin[0] + m.playerBg.width / 2
+        centerY = origin[1] + m.playerBg.height / 2
+        m.spinner.translation = [centerX - size / 2, centerY - size / 2]
+        m.spinner.clippingRect = [0, 0, size, size]
+        if m.playbackStatus <> invalid
+            m.playbackStatus.translation = [centerX - 240, centerY + size / 2 + 24]
+        end if
     end if
     RefreshPlaybackForeground()
 end sub

@@ -37,7 +37,7 @@ class PlaybackStatusLayoutTest(unittest.TestCase):
         self.assertEqual(bounds(self.panel), (0, 0, 480, 78))
         view = ET.parse(COMPONENTS / "VideoPlayer.xml")
         status = view.find(".//PlaybackStatusOverlay[@id='playbackStatus']")
-        self.assertEqual(status.get("translation"), "[720, 590]")
+        self.assertEqual(status.get("translation"), "[720, 604]")
         self.assertEqual(status.get("visible"), "false")
         aliases = {f.get("id"): f.get("alias") for f in self.overlay.findall("./interface/field")}
         self.assertEqual(aliases, {"message": "statusLabel.text", "hint": "hintLabel.text"})
