@@ -240,6 +240,7 @@ run_directed run_home_continue_watching green
 run_directed run_home_continue_watching overview-return
 run_directed run_home_continue_watching legacy-descriptor-green
 run_directed run_home_continue_watching remove-progress
+run_directed run_home_progress_readback green
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight

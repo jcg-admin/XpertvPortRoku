@@ -129,6 +129,7 @@ RUNNERS = (
     ("run_home_continue_watching.mjs", "overview-return"),
     ("run_home_continue_watching.mjs", "legacy-descriptor-green"),
     ("run_home_continue_watching.mjs", "remove-progress"),
+    ("run_home_progress_readback.mjs", "green"),
     ("run_home_continue_watching.mjs", "overview-options-green"),
     ("run_search_navigation_restore.mjs", "green"),
     ("run_search_navigation_restore.mjs", "inflight"),
