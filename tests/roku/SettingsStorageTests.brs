@@ -44,6 +44,7 @@ sub Main()
 end sub
 sub ResetRegistryFixture(failedKey as String, flushSucceeds as Boolean)
     m.scope = "account-a"
+    m.settingsStorageRecovery = invalid
     m.top = {action:"",SetFocus:FixtureFocus}
     m.status = {}
     m.fixture = {keys:{history:"legacy-history",lastSearch:"legacy-search",favorites:"legacy-favorites",historyScopedV1:"[{""_historyScope"":""account-a""},{""_historyScope"":""account-b""},{""legacy"":true}]",watchProgress:"[{""scope"":""account-a""},{""scope"":""account-b""},{""legacy"":true}]",favoritesScopedV1:"[{""scope"":""account-a"",""items"":[]},{""scope"":""account-b"",""items"":[]}]"},failedKey:failedKey,flushSucceeds:flushSucceeds,writes:0,Exists:FixtureExists,Delete:FixtureDelete,Read:FixtureRead,Write:FixtureWrite,Flush:FixtureFlush}
