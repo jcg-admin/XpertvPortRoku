@@ -8,6 +8,7 @@ import {tmpdir} from "node:os";
 const [source,brs,mode]=process.argv.slice(2);
 const removal=mode==="remove-progress";
 const overviewReturn=mode==="overview-return";
+const legacy=mode.startsWith("legacy-descriptor-");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","CloseVodDetail","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
 const extras=["HomeContinueWatchingRows","IsHomeShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem","HomeRecentWatchingRows","LoadHomeRecentShelf","IsCurrentHomeRecentItem","OpenHomeRecentItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem"];
@@ -27,6 +28,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
+    `function IncludeLegacyDescriptor() as Boolean\nreturn ${legacy}\nend function`,
     `function IncludeOverviewReturn() as Boolean\nreturn ${overviewReturn}\nend function`,
     `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
     ...["FavoriteVodRows","VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(favoriteSource,name)),
@@ -43,6 +45,7 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:overviewReturn?3:21);
-  assert.doesNotMatch(result.stdout,/^FAIL /m);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="legacy-descriptor-red"?1:legacy?4:removal?20:overviewReturn?3:21);
+  if(mode==="legacy-descriptor-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,3);
+  else assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}

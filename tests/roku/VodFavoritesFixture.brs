@@ -139,6 +139,11 @@ sub Main()
         print "FAILURES="; m.failures
         return
     end if
+    if CheckOverviewSingle()
+        ExerciseOverviewSingle()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckOverviewFilter()
         ExerciseOverviewFilter()
         print "FAILURES=";m.failures
@@ -811,4 +816,25 @@ sub ExerciseOverviewFilter()
     m.vodFilter="all"
     rows=BuildHomeOverviewRows()
     check_value("All-content preference restores real VOD and Live",true,rows.Count()=2 and rows[0].kind="recent" and rows[1].kind="recent-live")
+end sub
+
+sub ExerciseOverviewSingle()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope : m.captureOverviewRoute=true
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.player={visible:false,channelCode:""} : m.vodDetailMode=""
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7}]
+    m.fixtureProgress=[]
+    LoadCategoriesForSection()
+    valid=false
+    if IsHomeShelf("overview") then valid=m.homeOverview.rows.Count()=1 and m.homeOverview.rows[0].kind="recent-live"
+    check_value("A single genuine local row is shown by default",true,valid)
+    check_value("One local row needs no remote catalog or automatic tune",true,m.remotePages=0 and m.tunes=0)
+    OpenItem(m.gridIdx)
+    check_value("Explicit single-row card uses actual native Live route",true,m.tunes=1 and IsHomeShelf("recent-live"))
+    m.fixtureHistory=[] : m.player.visible=false : m.homeOverviewReturn=invalid : m.remotePages=0
+    LoadCategoriesForSection()
+    check_value("No genuine rows still falls back to real exploration",true,IsHomeShelf("explore") and m.remotePages=1)
 end sub
