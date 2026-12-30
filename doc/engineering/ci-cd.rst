@@ -1348,3 +1348,74 @@ bloqueada y ninguna escritura remota. Los resultados son
 locales/simulados; no acreditan inscripción real, merge alojado,
 borrado ni cambio de protecciones. No requieren introducir
 credenciales en el expediente.
+
+Integración ordinaria exacta, sin inscripción mutable
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El incremento posterior a PR #55 introduce un mecanismo POSIX
+que no inscribe un PR en una espera con head mutable::
+
+    sh build/ci/branch_flow.sh pr-merge WORK_BRANCH FULL_HEAD \
+        FULL_BASE PR_NUMBER REVIEWER CONFINEMENT_RULESET
+
+Sin --apply devuelve el plan observado y no escribe. Con --apply,
+sólo procede una solicitud REST de merge con SHA esperado, método
+merge y previa aprobación decisiva del revisor independiente sobre
+el mismo head, CI y aplicación verificadora vinculadas al PR/base,
+política strict y actor confinado. Una respuesta incierta sólo
+habilita lectura del estado real, nunca reintento ciego, rollback
+o eliminación manual. La confirmación comprueba dos padres, árbol
+exacto, ascendencia hacia develop y retiro nativo de rama; una
+referencia cambiada se conserva.
+
+La cualificación local de 67e71f02 obtuvo 22/22 controles dirigidos,
+84/84 suite Git (incluye esos 22) y 4/4 entradas POSIX. Revisión
+independiente de Quality aprobada. El mecanismo no sustituye la
+autorización del publicador privilegiado.
+
+Activación administrativa pendiente
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+La configuración observada al verificar el incremento no satisface
+todavía las precondiciones para una escritura automatizada. Dirección
+debe disponer una identidad de integración dedicada, sin bypass en
+las reglas, distinta del revisor y del autor del PR. Permisos mínimos
+a comprobar: Contents escritura, Pull requests lectura, Actions y
+Checks lectura, Metadata lectura; el actor debe poder identificarse
+mediante GET /user, sin entregar el valor de la credencial a chat.
+El revisor independiente deberá tener autoridad real de escritura
+sobre el repositorio y aprobar el head exacto; no se inventan
+identidades independientes cuando varios agentes usan una cuenta.
+
+En el Ruleset develop 30831070, verificar al menos una aprobación,
+dismiss stale approvals y require approval of most recent push;
+conservar merge único, verify de la aplicación 15368, base al día,
+resolución de hilos y ausencia de bypass. Mantener intactos el
+Ruleset permanente 30762239 y el publicador protegido.
+
+La API REST de merge no ofrece comparación atómica de la rama base.
+Para evitar que una retarget concurrente alcance otro carril, se
+requiere una regla de actualización activa para todas las ramas
+(~ALL), excluyendo sólo refs/heads/develop, con
+update_allows_fetch_and_merge desactivado y el actor integrador sin
+bypass. Antes de activar debe verificarse que las identidades
+existentes expresamente autorizadas del receptor, experimentación
+y publicador conserven su operación legítima. No se concede bypass
+al integrador ni se reduce otra protección. Proporcionar el ID real
+de ese ruleset al comando; un ejemplo no es autoridad.
+
+Finalmente, la metadata nativa de GitHub Actions del run
+52771941535 observado para PR #55 devolvió pull_requests vacío,
+aunque el check verify aprobó. El integrador requiere asociación
+única exacta de PR, base, head y suite. Si la API no la expone en
+el carril autorizado, se necesita un recibo hospedado verificable
+del evento PR (repositorio, número, base, head, run/intento, suite),
+con revisión de la escritura privilegiada correspondiente. No se
+habilita el flujo automático sólo por HEAD_PASS.
+
+Hasta acreditar esas condiciones la escritura automatizada se
+rechaza; las revisiones y merges ordinarios con SHA esperado
+siguen bajo el carril ya autorizado y su revisión independiente.
+Este incremento no modifica rulesets, configuración remota,
+workflows ni el publicador, y no acredita ejecución hospedada
+del comando de integración automática.
