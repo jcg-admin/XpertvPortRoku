@@ -12,6 +12,7 @@ const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), 
 const extract = (body, name) =>
   body.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
 const bodies = [extract(scene, "OnSessionStale"), extract(scene, "OnRenewActive"), extract(scene, "OnRenewError"), retry];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) bodies.push(extract(scene,"RetireOwnedPlaybackContext"));
 assert.ok(bodies.every(Boolean));
 if (scene.includes("BuildVerifiedWatchScope(")) bodies.push(readFileSync(join(dirname(sceneFile),"../source/WatchPersistenceContext.brs"),"utf8"));
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-stale-recovery-"));

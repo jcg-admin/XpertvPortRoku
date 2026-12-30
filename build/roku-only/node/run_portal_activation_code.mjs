@@ -7,12 +7,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "storage-red", "green"].includes(phase));
 const scene = readFileSync(join(sourceRoot, "components", "MainScene.brs"), "utf8");
 const utilities = readFileSync(join(sourceRoot, "source", "ChannelUtilities.brs"), "utf8");
 const extract = (body, kind, name) =>
   body.match(new RegExp("^" + kind + " " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end " + kind, "m"))?.[0];
 const steps = ["RegisterAccount", "OnRenewSnToken", "OnRenewActive"];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) steps.push("RetireOwnedPlaybackContext");
 const bodies = [...steps.map((name) => extract(scene, "sub", name)),
   ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
 assert.ok(bodies.every(Boolean));
@@ -51,9 +52,20 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?13:scopeEnabled?11:8).fill("PASS");
-  assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
+  if (phase === "storage-red") {
+    const marks = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+    assert.equal(marks.length,17);
+    assert.deepEqual(marks.filter(([,state])=>state==="FAIL").map(([, ,row])=>JSON.parse(row).label),[
+      "Rejected technical session save cannot advance Home",
+      "Rejected session storage must not migrate watch rows",
+      "Rejected activation keeps previous technical session",
+      "Unavailable technical identity prevents activation transport",
+    ]);
+  } else {
+    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?17:scopeEnabled?11:8).fill("PASS");
+    assert.deepEqual(outcomes, expected);
+    assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
+  }
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

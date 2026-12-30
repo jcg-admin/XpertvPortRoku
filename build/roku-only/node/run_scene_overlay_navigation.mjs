@@ -16,7 +16,9 @@ const routine = (code, symbol) => {
   assert.ok(match, symbol);
   return match[0];
 };
-const bodies = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"].map((symbol) => routine(scene, symbol));
+const symbols = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) symbols.push("RetireOwnedPlaybackContext");
+const bodies = symbols.map((symbol) => routine(scene, symbol));
 if (xml.includes("pkg:/source/" + name)) {
   bodies.push(read("source/" + name));
   assert.doesNotMatch(scene, /m\.(settingsScreen|debugScreen)\.SetFocus\(true\)/);
