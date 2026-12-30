@@ -46,7 +46,7 @@ if (categorySwitch) symbols.push("LoadItemsForCurrentCategory");
 if (partialBack) symbols.push("MoveBack", "HasRetainedLiveCategoryStatus", "CanRetainLivePreview", "HasActiveLivePreview", "IsLocked", "IsLivePreviewCategoryProtected");
 if (partialBack || totalContract) symbols.push("Move");
 if (app.includes("ResolveHomeSignalOwner(")) symbols.push("ResolveHomeSignalOwner");
-if (app.includes("function IsHomeContinueShelf(")) symbols.push("IsHomeContinueShelf");
+if (app.includes("function IsHomeShelf(")) symbols.push("IsHomeShelf");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("CurrentVodPageCacheKey(")) {
