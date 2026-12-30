@@ -123,3 +123,158 @@ fuentes de ejecución distinguen:
 Conservar las huellas, revisiones y resultados en sus registros de
 evidencia originales. No se modifica el estado de aceptación de
 C05/C06, los criterios de autonomía ni BLD07 por esta conciliación.
+
+Conciliación del rediseño integral Dirección v1.0.0
+--------------------------------------------------
+
+Mapa inicial de las 27 etiquetas de verificación de la sección 12 del
+despacho de Dirección del 29 de diciembre de 2026; corte de lectura
+77b7ad0afce61c1a2c8ca25da8bc3e497693b016. No son IDs nuevos de RTM.
+Cada clave pertenece al backlog modular vigente, con su PBI y tarea padre
+ya registrados. El propietario formal es XPR-COORD-01 según ese registro;
+la especialidad indicada es el carril propuesto, no una reasignación.
+Los criterios TO-BE requieren adjudicación independiente.
+
+LAB-0011 conserva PASS físico parcial de instalación/arranque y los fallos
+comunicados por Dirección. LAB-0012: fuentes 2629b7a4, herramientas 06d7791b,
+cuatro admisiones, host 10/lib 123, 62 GREEN/3 RED esperados, 402 controles
+y replay 362/362. PR 33 integrado en develop 3f5cf6c8; VM NOT_RUN y
+aceptación física pendiente. Los commits posteriores de progreso, controles,
+sinopsis y último canal no se atribuyen al instalable LAB-0012. Véase
+:doc:`/engineering/ci-cd` y :doc:`/quality/qualification-register`.
+
+Inventario privado de la sesión: 14 nombres base solicitados, 13
+localizados y 14 archivos WEBP (una copia de nombre repetido cuya
+identidad no se supone igual). Uno permanece ausente tras dos búsquedas.
+La lectura de píxeles de evidencia física seleccionada no fue autorizada
+por el alcance de acceso; sólo se cotejó metadato. Los conceptos visuales
+se revisaron por separado; no equivalen a evidencia física. Los fallos
+se atribuyen al reporte de Dirección, no a una inspección de píxeles.
+
+Clasificación AS-IS por inspección y evidencia local previa o fallo físico
+reportado, no nueva campaña ejecutada. Se descartan autoplay al foco,
+controles sin destino, búfer/porcentaje inventados y Bridge obligatorio,
+según la autorización; no se descarta el objetivo funcional si requiere
+una alternativa soportada.
+
+.. list-table:: Etiquetas del despacho y disposición por alcance
+   :header-rows: 1
+   :widths: 12 20 24 44
+
+   * - Etiqueta / prioridad
+     - AS-IS
+     - Clave / especialidad
+     - Evidencia y TO-BE
+   * - UX-01 / P0
+     - parcial
+     - startup-remote-config-boundary / App/Network
+     - Bootstrap/error local; LAB0011 instalación y arranque parciales. Recuperación sesión/red, sin espera indefinida ni acceso no autorizado.
+   * - UX-02 / P0
+     - parcial
+     - scenegraph-navigation-controls / SceneGraph/Quality
+     - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
+   * - UX-03 / P0
+     - parcial
+     - lab-vod-detail-poster-fallback / Catalog/SceneGraph
+     - 1a5e03cc y 51bc8571: portada/sinopsis; mini no acreditado. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
+   * - UX-04 / P0
+     - nuevo
+     - live-vod-attempt-state / Video/Architecture
+     - Live embebido y arranque VOD existentes; mini VOD no demostrado. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
+   * - UX-05 / P0
+     - parcial
+     - application-state-restoration / Catalog/Video
+     - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
+   * - VID-01 / P0
+     - defecto físico abierto
+     - playback-track-controls / Video
+     - LAB0011 fallo reportado; dc3a9047 usa transporte existente. Play/Pause directo una operación sin menú, con OSD oculto o visible.
+   * - VID-02 / P0
+     - defecto físico abierto
+     - lab-vod-compatible-startup / Video/Media
+     - LAB0011 VOD-002; 8977481d y 83cf08e8 distinguen intención y posición. Seek ambos sentidos y ráfagas, aterrizaje, tolerancia y continuidad observados.
+   * - VID-03 / P0
+     - parcial
+     - playback-source-recovery / Video
+     - run_finite_seek.mjs y run_seek_context.mjs existentes. Pausa/búfer y near-end: destino acotado, sin herencia de título.
+   * - VID-04 / P0
+     - parcial
+     - lab-vod-buffering-overlay / Video/Network
+     - 83cf08e8 y 7da30a3c: indicación seek/carga local. Distinguir arranque, espera y recuperación; error terminal, conservar progreso.
+   * - VID-05 / P0
+     - parcial
+     - native-media-selection / Media
+     - Selección declarada/nativa y ensayos HLS/MP4/TS sintéticos. Matriz AVC/HEVC por equipos, no asumir decode ni dependencia Bridge.
+   * - RES-01 / P0
+     - defecto físico abierto
+     - storage-preferences-boundary / Library/Video
+     - LAB0011 reinicio reportado; d0010cb4 y 0025d7bd elección/posición/duración local. Reabrir/reiniciar con minuto confirmado; cero explícito o sin dato.
+   * - RES-02 / P0
+     - parcial
+     - live-vod-attempt-state / Video/Audio
+     - Propiedad, elección y progreso locales en 4b4ee655. Cambiar calidad/audio y error preserva pausa, posición/pistas; aviso retirado rechazado.
+   * - AUD-01 / P0
+     - defecto físico abierto
+     - audio-track-ownership / Audio
+     - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
+   * - AUD-02 / P0
+     - defecto físico abierto
+     - audio-track-ownership / Audio/Media
+     - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
+   * - SUB-01 / P0
+     - defecto físico abierto
+     - subtitle-position-boundary / Audio
+     - LAB0011 subtítulos no visibles; arneses SRT/UTF8. Cues visibles, sincronizados y ajustables; apagar sin residuos.
+   * - SUB-02 / P0
+     - parcial
+     - subtitle-position-boundary / Audio/Video
+     - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
+   * - SER-01 / P0
+     - parcial
+     - catalog-presentation-transform / Catalog
+     - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
+   * - SER-02 / P0
+     - nuevo
+     - catalog-state-boundary / Catalog/Video
+     - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
+   * - CAT-01 / P0
+     - parcial
+     - lab-vod-detail-poster-fallback / Catalog/SceneGraph
+     - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
+   * - CAT-02 / P0
+     - parcial
+     - catalog-pagination-owner / Catalog/Library
+     - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
+   * - CAT-03 / P0
+     - parcial
+     - catalog-pagination-owner / Catalog
+     - PR31 comunicado; run_search_result_owner.mjs dueño local. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
+   * - HOME-01 / P1
+     - nuevo
+     - application-state-restoration / Catalog/Library
+     - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
+   * - LIVE-01 / P1
+     - parcial
+     - scenegraph-navigation-controls / Catalog/SceneGraph
+     - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
+   * - SET-01 / P1
+     - parcial
+     - storage-preferences-boundary / SceneGraph/Library
+     - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
+   * - SET-02 / P1
+     - parcial
+     - connectivity-diagnostics-provenance / Network/SceneGraph
+     - Internet informado y confirmaciones existentes. Diagnóstico por etapa autorizado, limpiar caché no borra progreso/favoritos.
+   * - SEC-01 / P0
+     - existente válido local, cobertura parcial
+     - parental-policy-boundary / Security/Portal
+     - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
+   * - QUAL-01 / P0
+     - existente válido por corte
+     - architecture-rtm-boundary / Build/Quality
+     - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
+
+Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
+→ C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
+pendiente. Sin aceptación, cambio BLD07, publicación de artefactos ni
+aprobación protegida del publicador.
