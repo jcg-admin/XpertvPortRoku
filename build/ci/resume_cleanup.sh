@@ -30,8 +30,8 @@ fail() { echo "$1" >&2; exit 2; }
 [ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 2 ] || fail 'Duplicate cleanup reference'
 while IFS="$tab" read -r ref old destination expected_target; do
   case "$ref:$destination" in
-    refs/heads/intake/dot/resume-verified-autonomy-progressive:refs/heads/feature/experimental-media-engine|\
-    refs/heads/intake/dot/resume-verified-autonomy-native-product:refs/heads/develop) ;;
+    refs/heads/intake/dot/resume-verified-native-publisher-source:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-native-publisher-materialization:refs/heads/develop) ;;
     *) fail 'Reference outside explicit redundant staging scope' ;;
   esac
   observed=$(git_safe ls-remote "$url" "$ref")
