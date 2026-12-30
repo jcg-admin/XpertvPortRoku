@@ -352,7 +352,37 @@ function RestoreSearchNavigation() as Boolean
 end function
 
 sub ClearRetiredSearchView()
+    ' Un cambio de contexto retira también la ficha y el renderer que la
+    ' búsqueda abrió; reiniciar resultados dentro del mismo ámbito no lo hace.
+    ownerChanged = m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    restoreFocus = false
     RetireSearchTask()
+    if ownerChanged
+        m.vodPlaybackScope = invalid
+        m.lastVodPlaybackItem = invalid
+        m.vodRetrySnapshot = invalid
+        m.vodErrorActive = false
+        m.vodErrorDetail = invalid
+        if m.player <> invalid then m.player.episodeNavigation = {}
+        if m.pinDlg <> invalid or m.pinVodDetailOwner <> invalid or m.vodDetailPinGrant <> invalid then RetirePinContext()
+        if m.codecWarningDlg <> invalid then RetireCodecWarning()
+        if m.vodDetailMode <> invalid and m.vodDetailMode <> ""
+            restoreFocus = true
+            CloseVodDetail(false)
+        end if
+        if m.player <> invalid
+            if m.player.visible or m.vodRetainedDetail <> invalid
+                restoreFocus = true
+                ClosePlayer(false)
+            end if
+        end if
+        m.vodDetailItem = invalid
+        m.vodDetailData = invalid
+        m.vodDetailSeries = invalid
+        m.vodDetailSeriesData = invalid
+        m.vodDetailSeasons = []
+        m.vodDetailLoading = false
+    end if
     m.searchSnapshot = invalid
     m.searchViewScope = invalid
     m.searchViewScopeBound = false
@@ -372,6 +402,9 @@ sub ClearRetiredSearchView()
     m.region = "grid"
     m.tileGridSignature = ""
     RenderHeader() : RenderCategories() : RenderGrid()
+    if restoreFocus and m.top <> invalid
+        if m.top.visible = true then m.top.SetFocus(true)
+    end if
 end sub
 
 function SearchTypeFilterValue() as String
