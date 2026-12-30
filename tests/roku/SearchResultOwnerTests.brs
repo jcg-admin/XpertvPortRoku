@@ -394,3 +394,6 @@ sub CheckRetiredFirstPageRecovery()
     if requested then OnSearchResp(ResultEvent(m.searchTask, "fixed_movie_and_series"))
     check_value("Resuming a retired first-page retry keeps the existing query", true, requested and m.searchRequests.Count() = 3 and m.searchRequests[2].page = 1 and m.searchPage = 1 and m.items.Count() = 2)
 end sub
+
+sub RenderCategories()
+end sub

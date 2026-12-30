@@ -1748,7 +1748,15 @@ sub RenderCategories()
         if m.region = "cats" then RenderLiveCategories()
         return
     end if
-    if nav.id = "history" or nav.id = "settings" or nav.id = "search"
+    if nav.id = "search"
+        if m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and SafeStr(m.searchQuery).Trim() <> ""
+            RenderSearchTypeTabs()
+        else
+            m.catRow.visible = false
+        end if
+        return
+    end if
+    if nav.id = "history" or nav.id = "settings"
         m.catRow.visible = false
         return
     end if
@@ -2155,11 +2163,23 @@ sub RenderGrid()
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
         if livePreviewLoading then m.activeLiveLoadingView = stateView
+        typeFilteredEmpty = false
+        if nav.id = "search" and m.gridState = "empty" and m.rawItems <> invalid
+            if m.rawItems.Count() > 0 and (m.searchTypeFilter = "movies" or m.searchTypeFilter = "series")
+                typeFilteredEmpty = true
+                expectedKind = Tern(m.searchTypeFilter = "movies", "resourceList", "seriesList")
+                for each row in m.rawItems
+                    if row._searchResultKind = expectedKind then typeFilteredEmpty = false
+                end for
+            end if
+        end if
         stateView.CallFunc("PresentCatalogState", {
             state: m.gridState
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
             isHistory: nav.id = "history"
+            isSearch: nav.id = "search"
+            searchTypeFiltered: typeFilteredEmpty
             isFilteredEmpty: m.gridState = "empty" and IsVodFilterContext() and m.vodFilter <> "all" and m.rawItems <> invalid and m.rawItems.Count() > 0
             errorDetail: m.errorDetail
             tileHeight: Tern(IsVodSection(nav.id) or nav.id = "search" or nav.id = "history", POSTER_TILE_H(), CH_TILE_H())
@@ -2685,6 +2705,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
     if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count() then previousRow = m.items[m.gridIdx]
     previousIndex = m.gridIdx
     isHistory = m.NAV[m.navIdx].id = "history"
+    isSearch = m.NAV[m.navIdx].id = "search"
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then isHistory = true
     filtered = []
     for each it in m.rawItems
@@ -2695,6 +2716,10 @@ sub ApplyVodFilter(keepSelection as Boolean)
         else if m.vodFilter = "only_h264"
             if c <> "H.264/AVC" then keep = false
         end if
+        if isSearch
+            if m.searchTypeFilter = "movies" and it._searchResultKind <> "resourceList" then keep = false
+            if m.searchTypeFilter = "series" and it._searchResultKind <> "seriesList" then keep = false
+        end if
         if keep then filtered.Push(it)
     end for
     m.items = filtered
@@ -2704,7 +2729,26 @@ sub ApplyVodFilter(keepSelection as Boolean)
         m.gridState = "empty"
     else
         m.gridState = "ready"
-        m.gridIdx = ResolveCatalogSelection(filtered, previousRow, previousIndex, keepSelection, isHistory, ItemCode)
+        if isSearch
+            m.gridIdx = 0
+            if previousRow <> invalid and SafeStr(previousRow.contentId) <> ""
+                oldKey = FormatJson([previousRow._searchResultKind, SafeStr(previousRow.contentId)])
+                rawMatches = 0 : visibleMatches = 0 : candidate = 0
+                for each row in m.rawItems
+                    if FormatJson([row._searchResultKind, SafeStr(row.contentId)]) = oldKey then rawMatches++
+                end for
+                for i = 0 to filtered.Count() - 1
+                    row = filtered[i]
+                    if FormatJson([row._searchResultKind, SafeStr(row.contentId)]) = oldKey
+                        visibleMatches++
+                        candidate = i
+                    end if
+                end for
+                if rawMatches = 1 and visibleMatches = 1 then m.gridIdx = candidate
+            end if
+        else
+            m.gridIdx = ResolveCatalogSelection(filtered, previousRow, previousIndex, keepSelection, isHistory, ItemCode)
+        end if
         EnsureRowVisible()
     end if
 end sub
@@ -5455,6 +5499,9 @@ function HandleRemoteKey(key as String) as Boolean
         if not embeddedLive then return true
     end if
     if m.vodDetailMode <> "" then return HandleVodDetailKey(key)
+    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true
+        if HandleSearchTypeKey(key) then return true
+    end if
     if key = "play" and (m.region = "grid" or m.region = "cats")
         if RetryFailedVodPage() then return true
     end if
@@ -5595,7 +5642,7 @@ sub Select_()
         else if m.gridState = "error"
             if m.NAV[m.navIdx].id = "search"
                 if SafeStr(m.lastSearch).Trim() <> ""
-                    RunSearch(m.lastSearch)
+                    RunSearch(m.lastSearch, true)
                 else
                     ShowSearchDialog()
                 end if

@@ -182,5 +182,41 @@ sub CheckSearchTypeNavigation()
     HandleRemoteKey("up")
     m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     HandleRemoteKey("right")
-    check_value("Scope change clears filter and results before another action", true, m.searchTypeFilter = "all" and m.items.Count() = 0 and m.searchQuery = "" and m.requests.Count() = 0)
+    check_value("Scope change clears filter and results before another action", true, m.searchTypeFilter = "all" and m.items.Count() = 0 and m.searchQuery = "" and m.region = "grid" and m.requests.Count() = 0)
+    PrepareSearch()
+    m.searchTypeFilter = "series"
+    RunSearch(m.searchQuery, true)
+    check_value("Retry of the same owned query preserves the selected type", true, m.searchTypeFilter = "series" and m.searchTypeCursor = 2 and m.requests.Count() = 1)
+    RunSearch("new query")
+    check_value("A new query does not inherit a stale type filter", true, m.searchTypeFilter = "all" and m.searchTypeCursor = 0 and m.searchQuery = "new query")
+    CheckSearchTypeTabProjection()
+end sub
+
+function NewSearchNode(kind as String) as Object
+    node = {kind:kind,children:[],CreateChild:NewSearchNode}
+    m.children.Push(node)
+    return node
+end function
+function THEME_ACCENT() as String
+    return "selected"
+end function
+function THEME_SURFACE() as String
+    return "surface"
+end function
+function THEME_TEXT() as String
+    return "text"
+end function
+function THEME_MUTED() as String
+    return "muted"
+end function
+function ThemeFont(size as Integer, bold as Boolean) as String
+    return ""
+end function
+sub CheckSearchTypeTabProjection()
+    m.catRow = {children:[],CreateChild:NewSearchNode}
+    m.region = "search_filters" : m.searchTypeFilter = "movies" : m.searchTypeCursor = 2
+    RenderSearchTypeTabs()
+    tabs = m.catRow.children
+    check_value("All three actual search type controls are visible", true, tabs.Count() = 4 and tabs[0].children[1].text = "Todos" and tabs[1].children[1].text = "Películas" and tabs[2].children[2].text = "Series")
+    check_value("Selected movie surface and focused series frame remain distinct", true, tabs[1].children[0].color = "selected" and tabs[2].children[0].color = "surface" and tabs[2].children[1].kind = "FocusFrame" and tabs[2].children[1].frameWidth = 222)
 end sub

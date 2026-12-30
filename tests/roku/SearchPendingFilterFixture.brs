@@ -162,3 +162,6 @@ sub CheckDemandSearchPaging()
     ended = RequestMoreSearchResults()
     check_value("A new empty query cannot inherit old rows or pagination", true, not ended and m.items.Count() = 0 and m.gridState = "empty" and FormatJson(m.pages) = "[1,2,3,3,1]")
 end sub
+
+sub RenderCategories()
+end sub
