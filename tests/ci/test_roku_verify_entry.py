@@ -102,6 +102,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "metadata-cache"),
     ("run_vod_season_ids.mjs", "detail-inflight-green"),
     ("run_vod_detail_title.mjs", "green"),
+    ("run_vod_detail_title.mjs", "episode-cards"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
     ("run_history_list_identity.mjs", "descriptor"),

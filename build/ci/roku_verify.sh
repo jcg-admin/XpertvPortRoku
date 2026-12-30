@@ -225,6 +225,7 @@ run_directed run_vod_season_ids horizontal-rail
 run_directed run_vod_season_ids metadata-cache
 run_directed run_vod_season_ids detail-inflight-green
 run_directed run_vod_detail_title green
+run_directed run_vod_detail_title episode-cards
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope
 run_directed run_history_list_identity descriptor
