@@ -51,7 +51,9 @@ function VodNextEpisodeOfferEnabled() as Boolean
 end function
 function FakeNextDialog() as Dynamic
     if m.failDialog then return invalid
-    return {serial:3,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,close:false}
+    if m.promptSerial = invalid then m.promptSerial = 3
+    m.promptSerial++
+    return {serial:m.promptSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,close:false}
 end function
 function ObserveFakeDialog(field as String, callback as String) as Boolean
     return true
@@ -128,8 +130,21 @@ sub Main()
         if cause = "cancel" then selection = 0
         if cause = "back" then field = "wasClosed"
         NotifyNextChoice(dialog,selection,field)
-        check_value("No playback on " + cause, true, m.started = invalid and m.vodDetailWarning = invalid)
+        expectedCloses = 1
+        if cause = "title" then expectedCloses = 0
+        check_value("No playback on " + cause, true, m.started = invalid and m.vodDetailWarning = invalid and m.closes = expectedCloses)
     end for
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    retiredDialog = m.vodDetailWarning
+    if retiredDialog <> invalid then RetireVodDetailWarning()
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    activeDialog = m.vodDetailWarning
+    NotifyNextChoice(retiredDialog,1,"buttonSelected")
+    check_value("Retired prompt cannot authorize a new prompt", true, m.started = invalid and activeDialog <> invalid and activeDialog.IsSameNode(m.vodDetailWarning))
+    NotifyNextChoice(activeDialog,0,"buttonSelected")
+    check_value("Cancel closes the active prompt exactly once", true, m.closes = 1 and m.vodDetailWarning = invalid and m.started = invalid)
     PrepareAutoFixture()
     m.player.receipt = invalid
     NotifyTerminal("finished",m.player)
