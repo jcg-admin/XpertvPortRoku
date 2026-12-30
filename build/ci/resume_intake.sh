@@ -24,7 +24,7 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        experimental-explicit-tracks:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-explicit-tracks) ;;
+        experimental-explicit-tracks-reconciled:refs/heads/feature/experimental-media-engine:refs/heads/feature/experimental-explicit-tracks) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$base" = f8ccce6612d6661e1969bae09db5e59d33e89320 ] || fail "Exact reviewed base differs"
