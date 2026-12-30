@@ -13,6 +13,16 @@ end function
 sub CompleteFixtureTerminal(state as String, now as Integer)
 ${terminal ? "FinalizeVodWatchProgress(state,now)" : ""}
 end sub`;
+if (terminal) {
+  const player = readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
+  const state = player.match(/^sub OnVideoState\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
+  const stop = player.match(/^sub OnControlChanged\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
+  const notice = state.indexOf("FinalizeVodWatchProgress(state,");
+  assert.ok(notice > state.indexOf("if not src.IsSameNode(m.video)") &&
+    notice > state.indexOf("noticeInfo.playbacknoticeepoch") &&
+    notice < state.indexOf('SetVodPlaybackState("PLAYBACK_FINISHED")'));
+  assert.ok(stop.indexOf('FinalizeVodWatchProgress("stop",') < stop.indexOf("m.vodGen = m.vodGen + 1"));
+}
 const root = mkdtempSync(join(tmpdir(),"xpr-watch-progress-"));
 try {
   const script = join(root,"probe.brs");
@@ -23,6 +33,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,18);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,27);
   assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(root,{recursive:true,force:true});}

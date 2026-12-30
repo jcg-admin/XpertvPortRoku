@@ -82,6 +82,8 @@ sub SeekBy(secs as Integer)
         end if
     end if
     m.vodAltProbeProgress = invalid
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressConfirmed = invalid
     m.video.seek = target
     ' La barra lee la posicion observada por Video, no el destino solicitado.
 end sub

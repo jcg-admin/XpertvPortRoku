@@ -93,5 +93,47 @@ sub Main()
     before = m.registry.writes
     if HasWatchTerminal() then CompleteFixtureTerminal("finished",223)
     check_value("Duplicate finish cannot write twice", before, m.registry.writes)
+    ' Nuevo intento con avance comprobado, pero no se acepta otro propietario.
+    m.registry.raw = ""
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressLastWrite = invalid
+    p.position = 98
+    ObserveVodWatchProgress(p,240)
+    p.position = 99
+    ObserveVodWatchProgress(p,241)
+    before = m.registry.writes
+    m.rendererVodTitle = "different"
+    CompleteFixtureTerminal("finished",242)
+    check_value("A different renderer cannot mark completion", before, m.registry.writes)
+    m.rendererVodTitle = "chapter-two"
+    m.audioMenuPlaybackSerial = 4
+    CompleteFixtureTerminal("finished",243)
+    check_value("A retired attempt cannot mark completion", before, m.registry.writes)
+    m.audioMenuPlaybackSerial = 3
+    m.videoStateHasNoticeEpoch = false
+    CompleteFixtureTerminal("finished",244)
+    check_value("A finish without notice epoch is not sufficient", before, m.registry.writes)
+    m.videoStateHasNoticeEpoch = true
+    m.video.duration = 101
+    CompleteFixtureTerminal("finished",245)
+    check_value("A changed duration cannot mark completion", before, m.registry.writes)
+    m.video.duration = 100
+    m.vodWatchProgressSample = invalid
+    p.position = 40
+    ObserveVodWatchProgress(p,250)
+    p.position = 41
+    ObserveVodWatchProgress(p,251)
+    CompleteFixtureTerminal("finished",252)
+    check_value("Early terminal never infers completion", before, m.registry.writes)
+    m.video.state = "paused"
+    CompleteFixtureTerminal("paused",253)
+    check_value("Pause inside cadence does not write again", before, m.registry.writes)
+    CompleteFixtureTerminal("paused",257)
+    check_value("Pause saves confirmed advance after cadence", 41, ParseJson(m.registry.raw)[0].position)
+    afterPause = m.registry.writes
+    CompleteFixtureTerminal("stop",258)
+    check_value("Stop does not repeat saved pause or retain owner", true, afterPause = m.registry.writes and m.vodWatchProgressConfirmed = invalid)
+    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
+    check_value("Duplicate completed and legacy identity cannot offer resume", invalid, ReadVodWatchPosition("finished",""))
     print "FAILURES=";m.failures
 end sub
