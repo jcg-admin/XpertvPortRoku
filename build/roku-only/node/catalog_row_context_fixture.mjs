@@ -9,6 +9,8 @@ export function catalogRowContextSupport(source, parts) {
     const actual=body.match(/^function VodCatalogRowContextAllowed\([^\n]*\n[\s\S]*?^end function/m);
     if (!actual || parts.some(part=>/^function VodCatalogRowContextAllowed\(/m.test(part))) return [];
     const support=[actual[0]];
+    const local=body.match(/^function CatalogRowLocalScopeAllowed\([^\n]*\n[\s\S]*?^end function/m);
+    if (local && !parts.some(part=>/^function CatalogRowLocalScopeAllowed\(/m.test(part))) support.push(local[0]);
     if (!parts.some(part=>/^function IsWatchScope\(/m.test(part))) {
         const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
         const validator=scope.match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m);

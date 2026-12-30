@@ -243,11 +243,11 @@ sub RenderHomeOverview()
     end for
 end sub
 
-sub OpenHomeOverviewItem(index as Integer)
+function EnterHomeOverviewShelf(index as Integer, intent as String) as Integer
     owner = m.homeOverview
     scope = CurrentWatchScope()
-    if owner = invalid or owner.scope <> scope or not IsWatchScope(scope) then LoadHomeOverviewShelf() : return
-    if owner.rowIndex < 0 or owner.rowIndex >= owner.rows.Count() or index <> owner.cardIndex then return
+    if owner = invalid or owner.scope <> scope or not IsWatchScope(scope) then LoadHomeOverviewShelf() : return -1
+    if owner.rowIndex < 0 or owner.rowIndex >= owner.rows.Count() or index <> owner.cardIndex then return -1
     source = owner.rows[owner.rowIndex]
     key = owner.selections[source.kind]
     items = []
@@ -261,8 +261,8 @@ sub OpenHomeOverviewItem(index as Integer)
         if HomeOverviewItemKey(source.kind,item) = key and HomeOverviewFilterAdmits(source.kind,item) then matches++
     end for
     shelf = HomeOverviewCategoryIndex(source.kind)
-    if matches <> 1 or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf() : return
-    m.homeOverviewReturn = {scope:scope,kind:source.kind,key:key,navIdx:m.navIdx}
+    if matches <> 1 or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf() : return -1
+    m.homeOverviewReturn = {scope:scope,kind:source.kind,key:key,navIdx:m.navIdx,shelf:shelf,intent:intent}
     m.catIdx = shelf
     LoadItemsForCurrentCategory()
     target = -1
@@ -275,17 +275,73 @@ sub OpenHomeOverviewItem(index as Integer)
             target = idx
         end if
     end for
-    if target < 0 or CurrentWatchScope() <> scope then RestoreHomeOverview() : return
+    if target < 0 or CurrentWatchScope() <> scope then RestoreHomeOverview() : return -1
     m.region = "grid"
     m.gridIdx = target
+    return target
+end function
+
+sub OpenHomeOverviewItem(index as Integer)
+    target = EnterHomeOverviewShelf(index,"open")
+    if target < 0 then return
     OpenItem(target)
     if m.vodDetailMode = "" and not m.player.visible then RestoreHomeOverview()
+end sub
+
+sub ShowHomeOverviewOptions()
+    if m.top.visible <> true or m.region <> "grid" or m.gridState <> "ready" then return
+    if m.vodDetailMode <> "" or m.vodRetainedDetail <> invalid then return
+    if m.player = invalid or m.player.visible then return
+    scene = m.top.GetScene()
+    if scene = invalid or scene.dialog <> invalid then return
+    if EnterHomeOverviewShelf(m.gridIdx,"options") < 0 then return
+    origin = m.homeOverviewReturn
+    if origin = invalid then return
+    if origin.kind = "continue"
+        ShowHomeContinueOptions()
+    else if origin.kind = "recent-live"
+        item = m.items[m.gridIdx]
+        if LiveFavoriteRestrictionAllowed(item)
+            added = ToggleFavItem(item)
+            if added = invalid
+                ShowUiNotice("No se pudo guardar Favoritos")
+            else
+                ShowUiNotice(Tern(added,"Agregado a Favoritos","Quitado de Favoritos"))
+            end if
+        end if
+    else
+        ShowVodFavoriteOptions()
+    end if
+    RestoreHomeOverviewOptions()
+end sub
+
+sub RestoreHomeOverviewOptions()
+    origin = m.homeOverviewReturn
+    if origin = invalid or origin.intent <> "options" then return
+    if m.homeContinueDialog <> invalid or m.vodFavoriteDialog <> invalid then return
+    if origin.shelf <> m.catIdx or origin.navIdx <> m.navIdx then
+        m.homeOverviewReturn = invalid
+        return
+    end if
+    if origin.scope <> CurrentWatchScope()
+        m.homeOverviewReturn = invalid
+        overview = HomeOverviewCategoryIndex("overview")
+        if overview >= 0 and m.NAV[m.navIdx].id = "home"
+            m.homeOverview = invalid
+            m.catIdx = overview
+            m.region = "grid"
+            LoadHomeOverviewShelf()
+        end if
+        return
+    end if
+    RestoreHomeOverview()
 end sub
 
 function RestoreHomeOverview() as Boolean
     origin = m.homeOverviewReturn
     if origin = invalid then return false
     if m.vodDetailMode <> "" or (m.player <> invalid and m.player.visible) then return false
+    if origin.intent = "options" and (m.homeContinueDialog <> invalid or m.vodFavoriteDialog <> invalid) then return false
     m.homeOverviewReturn = invalid
     if origin.scope <> CurrentWatchScope() or origin.navIdx <> m.navIdx or m.NAV[m.navIdx].id <> "home" then return false
     overview = HomeOverviewCategoryIndex("overview")

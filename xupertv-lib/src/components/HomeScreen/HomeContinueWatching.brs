@@ -114,6 +114,11 @@ sub OnHomeContinueOptions(event as Object)
     if dlg = invalid or m.homeContinueDialog = invalid or not dlg.IsSameNode(m.homeContinueDialog) then return
     owner = m.homeContinueChoice
     RetireHomeContinueDialog()
+    ApplyHomeContinueChoice(owner,event)
+    RestoreHomeOverviewOptions()
+end sub
+
+sub ApplyHomeContinueChoice(owner as Dynamic,event as Object)
     if owner = invalid or event.GetField() <> "buttonSelected" then return
     current = CurrentHomeContinueOwner()
     if current = invalid then return

@@ -161,7 +161,7 @@ run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after
-run_directed run_category_rail_layout after
+run_directed run_category_rail_layout rectangular-green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green
@@ -178,6 +178,7 @@ run_directed run_vod_favorites overview-green
 run_directed run_vod_favorites overview-read-green
 run_directed run_vod_favorites overview-filter-green
 run_directed run_vod_favorites overview-single-green
+run_directed run_vod_favorites overview-options-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
@@ -232,6 +233,7 @@ run_directed run_home_continue_watching green
 run_directed run_home_continue_watching overview-return
 run_directed run_home_continue_watching legacy-descriptor-green
 run_directed run_home_continue_watching remove-progress
+run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
 run_directed run_search_scope_return green
@@ -284,6 +286,7 @@ run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
 run_directed run_catalog_row_scope green
+run_directed run_live_catalog_row_scope green
 run_directed run_season_row_scope green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green

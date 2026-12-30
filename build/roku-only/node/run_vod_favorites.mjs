@@ -7,7 +7,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green","overview-options-red","overview-options-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
 const overview=phase.startsWith("overview-");
@@ -16,7 +16,7 @@ const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgres
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));assert.ok(m,n);return m[0];};
 const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","ToggleFav","ToggleFavItem","GetCatId","HandleRemoteKey","IsHomeShelf","IsVodFilterContext","IsCatAdult"];
-for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem","HomeRecentWatchingRows","LoadHomeRecentShelf","OpenHomeRecentItem","IsCurrentHomeRecentItem","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"])
+for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","ApplyVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem","HomeRecentWatchingRows","LoadHomeRecentShelf","OpenHomeRecentItem","IsCurrentHomeRecentItem","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"])
   if(new RegExp("^(sub|function) "+n+"\\(","m").test(home))names.push(n);
 for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(new RegExp("^function "+n+"\\(","m").test(home)) names.push(n);
 if(overview) names.push("Move","Select_");
@@ -37,6 +37,8 @@ if(existsSync(overviewPath)) {
   code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
 }
 code.push(`function CheckFavoriteStorage() as Boolean\nreturn ${phase.startsWith("storage-")}\nend function`,
+ `function CheckOverviewFavoriteOptions() as Boolean\nreturn ${phase.startsWith("overview-options-")}\nend function`,
+ `function CheckOverviewFavoriteOptionsExtended() as Boolean\nreturn ${phase==="overview-options-green"}\nend function`,
  `function CheckOverviewSingle() as Boolean\nreturn ${phase.startsWith("overview-single-")}\nend function`,
  `function CheckOverviewFilter() as Boolean\nreturn ${phase.startsWith("overview-filter-")}\nend function`,
  `function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
@@ -54,6 +56,9 @@ assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,
 if(phase.startsWith("storage-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","PASS"]:Array(15).fill("PASS"));
+} else if(phase.startsWith("overview-options-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase.endsWith("-red")?[...Array(4).fill("FAIL"),"PASS"]:Array(8).fill("PASS"));
 } else if(phase.startsWith("overview-single-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,phase.endsWith("-red")?["FAIL","FAIL","FAIL","PASS"]:Array(4).fill("PASS"));

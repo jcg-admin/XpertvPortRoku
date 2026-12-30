@@ -2468,3 +2468,48 @@ aunque se corrigió la diferencia entre compilador histórico
 y plan actual. La falta del ancestro operativo y la RTM en
 VISTA PREVIA conservan su condición independiente. No se
 sustituyen antecedentes ni se genera otro workbook.
+
+Complemento de navegación y alcance local
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte material 173f273fc515ef62b9382f48d31247bc3b440908
+parte del PR 62 integrado en d3bc6f89 y conserva las 27
+etiquetas, 19 claves, 23 P0 y cuatro P1. Verificación dirigida
+independiente, no física:
+
+* HOME-01/UX-05/RES-01: 45bde8fb RED 1P/4F en Favoritos/Live
+  y 1P/3F en Continuar; fcc9fe8a GREEN 8/8 y 7/7 ampliados.
+  Options reutiliza acciones existentes por identidad y ámbito;
+  Cancelar y Back recuperan el origen, la mutación recompone
+  filas reales, y el diálogo retirado o ámbito cambiado no
+  consume ni restaura otro propietario. No inicia reproducción
+  o consulta remota ni elimina historial ajeno al progreso.
+* UX-02: 61bc5615 RED 7P/4F a 9b5d1821 GREEN 11/11. Marco
+  rectangular compartido y fondo alineado sólo en la categoría
+  enfocada, chips seleccionados sin foco y comportamiento Live
+  e Historial conservados. Medición de nodos, no de píxeles
+  físicos ni de toda la interfaz HD/FHD.
+* SEC-01/CAT-02/LIVE-01: d7d06dfe RED 1P/9F a d1ca902a
+  GREEN 10/10. Categorías y canales aceptan filas ordinarias
+  sin marcador o propias del ámbito; preservan restricciones
+  legítimas. Respuesta sólo ajena no es vacío válido ni
+  sustituye caché/vista/foco previamente admitidos. Se verifican
+  alias alternativo, retiro y ámbito ausente. Vecinos catálogo
+  9/9 y temporada 9/9; no acredita entrega real del proveedor,
+  tráfico HTTP ni rendimiento físico.
+
+Conservar 20 I-F, tres I-D y cuatro P-R mientras siga pendiente
+la aceptación: UX-02 P-R requiere auditoría visual transversal,
+CAT-02 y SEC-01 sus contratos y matrices integrales, QUAL-01
+la verificación y admisiones del corte exacto. HOME-01 mantiene
+I-D por datos reales restantes, no por la brecha de Options
+corregida. Las verificaciones dirigidas no se suman como cobertura.
+
+7530838d incorpora cuatro disposiciones documentales (00020–
+00023) de comparación binaria histórica, sin nuevo build ni
+equivalencia de PE. b380f918 separa arranque y persistencia
+históricos del Modelo B vigente: carga local y sesión técnica,
+no autenticación propia. XPR-KU-00011 continúa conciliación
+de revisión P1, no disposición automática; XPR-KU-00057
+permanece P0. Conservar denominadores 493/436, ancestro ausente
+y RTM VISTA PREVIA. No se genera otro libro.

@@ -331,3 +331,24 @@ Preservar los laboratorios anteriores. La verificación física
 sus autorizaciones independientes. DevOps mantiene separadas
 las pruebas locales de la autenticación/publicación real y
 del publicador privilegiado. No se programan ejecuciones futuras.
+
+Complemento de continuidad después del PR 62
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte 173f273fc515ef62b9382f48d31247bc3b440908 incorpora
+las correcciones verificadas de opciones contextuales de Inicio,
+foco de categorías y admisión Live, y revisiones documentales
+acotadas. Véase :doc:`/requirements/traceability`. Se conserva
+la distribución de aceptación anterior (20 I-F, tres I-D,
+cuatro P-R); no se transforma una prueba dirigida en aceptación.
+
+SceneGraph/Quality continúan el contraste transversal UX-02;
+Catalog/Library/Quality y Security conservan los criterios de
+cierre de CAT-02 y SEC-01. Build/Quality aplica los controles de
+QUAL-01 al corte exacto. Los resultados nativos, la cualificación
+por dispositivo y el motor experimental permanecen separados.
+No cambia el estado de LAB-0014 ni se modifican los anteriores.
+Se conservan instalación, aceptación y promoción independientes.
+PM/BA y Documentation mantienen la conciliación de revisión
+XPR-KU-00057 y XPR-KU-00011 en el registro existente, sin
+sustituir su evidencia ni emitir RTM definitiva.
