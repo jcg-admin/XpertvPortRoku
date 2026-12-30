@@ -17,11 +17,24 @@ sub SetPlaybackUiState(state as String)
             m.spinner.control = "stop"
         end if
     end if
+    ' Un seek pendiente y acreditado por el temporizador vigente mantiene
+    ' el aro; la espera normal, la recuperacion y el error conservan su aviso.
+    pendingOwnedSeek = false
+    if state = "buffering" and m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodSourceInstalled = true
+        if m.vodWatchTimer <> invalid and m.vodRebufferSeekTarget <> invalid and m.vodRetryProgress <> invalid
+            timer = m.vodWatchTimer
+            progress = m.vodRetryProgress
+            if timer.watchKind = "buffering" and timer.vodGeneration = m.vodGen and timer.playbackAttempt = m.audioMenuPlaybackSerial
+                pendingOwnedSeek = progress.generation = m.vodGen and progress.attempt = m.audioMenuPlaybackSerial and progress.position <> invalid and progress.position > 0
+                pendingOwnedSeek = pendingOwnedSeek and SafeStr(progress.contentId) <> "" and SafeStr(progress.contentId) = SafeStr(m.top.vodContentId) and SafeStr(progress.seriesId) = SafeStr(m.top.vodSeriesContentId)
+            end if
+        end if
+    end if
     status = ""
     if state = "loading"
         status = "Preparando reproducción…"
     else if state = "buffering"
-        status = "Cargando contenido…"
+        if not pendingOwnedSeek then status = "Cargando contenido…"
     else if state = "recovering"
         status = "Probando otra fuente…"
     else if state = "timeout"
@@ -34,7 +47,7 @@ sub SetPlaybackUiState(state as String)
     if m.playbackStatus <> invalid
         m.playbackStatus.message = status
         hint = ""
-        if busy and m.osdMode = "vod" and m.menuOpen <> true then hint = "Atrás: cancelar"
+        if busy and not pendingOwnedSeek and m.osdMode = "vod" and m.menuOpen <> true then hint = "Atrás: cancelar"
         m.playbackStatus.hint = hint
     end if
     RefreshPlaybackForeground()

@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green", "phases-red", "phases-green", "menu-red", "menu-green", "foreground-red", "foreground-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
+assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green", "phases-red", "phases-green", "menu-red", "menu-green", "foreground-red", "foreground-green", "rebuffer-red", "rebuffer-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/PlaybackStatusProjection.brs");
 const layout = read("components/VideoPlayer/VideoViewportLayout.brs");
@@ -34,7 +34,9 @@ const fixture = readFileSync(new URL("PlaybackStatusProjectionFixture.brs", impo
 const menu = phase.startsWith("menu-");
 const foreground = phase.startsWith("foreground-");
 const playerMenu = phases || menu || foreground ? read("components/VideoPlayer/VideoPlayer.brs") : "";
+const rebuffer = phase.startsWith("rebuffer-");
 const parts = [
+  `function CheckEstablishedRebuffer() as Boolean\nreturn ${rebuffer}\nend function`,
   ...(phases || menu || foreground ? [routine(playerMenu, "OpenPlayerMenu"), routine(playerMenu, "ClosePlayerMenu"),
     "sub RenderPlayerMenu()\nend sub", "sub RetireOsdTimer()\nend sub",
     "function Tern(condition as Boolean, yes as String, no as String) as String\nif condition then return yes\nreturn no\nend function"] : []),
@@ -72,6 +74,7 @@ try {
   if (menu) expected.push(...(phase === "menu-red" ? ["FAIL","FAIL","FAIL","PASS","FAIL","PASS"] : Array(6).fill("PASS")));
   if (foreground) expected.push(...(phase === "foreground-red"
     ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")));
+  if (rebuffer) expected.push("PASS", "PASS", phase === "rebuffer-red" ? "FAIL" : "PASS", ...Array(6).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((state) => state === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
