@@ -141,6 +141,7 @@ run_directed run_favorite_storage green
 run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
 run_directed run_live_last_channel_owner green
+run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
@@ -159,6 +160,7 @@ run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
+run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
