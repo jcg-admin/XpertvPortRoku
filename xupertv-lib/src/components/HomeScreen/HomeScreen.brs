@@ -1618,6 +1618,7 @@ sub ClearGridArea()
     loadingView = m.activeLiveLoadingView
     m.activeLiveLoadingView = invalid
     if loadingView <> invalid then loadingView.CallFunc("PresentCatalogState", {state:"clear"})
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = ""
@@ -1825,6 +1826,7 @@ sub MakeTileGrid(isPoster as Boolean)
         return
     end if
 
+    if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1, 0))
     m.renderedTiles = []
     m.tileGridSignature = sig
@@ -1869,7 +1871,11 @@ sub MakeTileGrid(isPoster as Boolean)
         ph.loadDisplayMode = "scaleToFit"
 
         img = tile.CreateChild("Poster")
-        SetupPoster(img, it, TILE_W(), tileH, Tern(isPoster, "scaleToFill", "scaleToFit"))
+        if isPoster
+            SetupGridPoster(img, it, TILE_W(), tileH, "scaleToFill")
+        else
+            SetupPoster(img, it, TILE_W(), tileH, "scaleToFit")
+        end if
 
         codecBg = invalid
         codecLbl = invalid
