@@ -152,6 +152,7 @@ sub OnVodOsdVisibilityChanged(event as Object)
     if m.osd.visible
         m.subGroup.translation = [0, -320]
     else
+        if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         m.subGroup.translation = [0, 0]
     end if
 end sub
