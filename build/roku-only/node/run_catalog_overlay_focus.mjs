@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 const [source, brs] = process.argv.slice(2);
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
@@ -21,7 +21,7 @@ try {
     ...["CatalogOverlayFocusFixture.brs", "check_value.brs"].map(
       name => readFileSync(new URL(name, fixtures), "utf8"))
   ].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", root, entry], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", root, entry], {encoding: "utf8", timeout: 15000});
   console.log(result.stdout);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

@@ -1,9 +1,9 @@
 /** Reproduce el relevo de setup con nodos y transporte dobles. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
 assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green", "envelope-red", "envelope-green", "conflict-green", "privacy-green", "registration-red", "registration-green", "decoded-registration"].includes(phase));
@@ -24,7 +24,7 @@ try {
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
         .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-") + "\n    m.checkEnvelopeDiagnosis = " + phase.startsWith("envelope-") + "\n    m.checkConflictDiagnosis = " + (phase === "conflict-green") + "\n    m.checkPrivateError = " + (phase === "privacy-green") + "\n    m.checkRegistration = " + phase.startsWith("registration-") + "\n    m.checkDecodedRegistration = " + (phase === "decoded-registration"))),
   ].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
+  const result = runDirectedBrs(interpreter, ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

@@ -1,9 +1,9 @@
 /** Ejecuta la selección manual real sin decodificador ni dispositivo. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 const [source, interpreter, phase] = process.argv.slice(2);
 assert.ok(source && interpreter && ["red", "green", "menu-red", "menu-green", "route-red", "route-green", "ownership-red", "ownership-green"].includes(phase));
@@ -23,7 +23,7 @@ try {
     ...(menu ? [code.match(/^function GetAudioChoices\([^\n]*\n[\s\S]*?^end function/m)?.[0],
       read("NativeAudioMenuConfirmationFixture.brs")] : ["sub CheckMenuConfirmation()\nend sub"]),
     read("../../../tests/roku/check_value.brs")].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", work, entry],
+  const result = runDirectedBrs(interpreter, ["-r", work, entry],
     { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
