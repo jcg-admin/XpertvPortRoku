@@ -29,7 +29,7 @@ end sub
 sub RenderGrid()
     m.renderedError = m.vodErrorActive
 end sub
-sub StartVodDetailPlayback()
+sub StartVodDetailPlayback(choice = "start" as String)
     m.detailStarts = m.detailStarts + 1
 end sub
 sub DoOpenItem(idx as Integer)

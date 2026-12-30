@@ -249,10 +249,14 @@ sub OnVodContentSet(event as Object)
     m.top.vodRetryRequest = {}
     retryPosition = 0
     if type(retry) = "roAssociativeArray"
-        ' STOP revoca la generación fallida antes de que el usuario confirme el reintento.
-        if retry.generation <> invalid and retry.generation + 1 = m.vodGen
-            if retry.contentId = contentId and retry.seriesId = SafeStr(m.top.vodSeriesContentId)
-                if retry.position <> invalid and retry.position > 0 then retryPosition = Int(retry.position)
+        if retry.mode = "resume"
+            retryPosition = ResolveExplicitVodResume(retry, contentId, SafeStr(m.top.vodSeriesContentId))
+        else
+            ' STOP revoca la generación fallida antes de que el usuario confirme el reintento.
+            if retry.generation <> invalid and retry.generation + 1 = m.vodGen
+                if retry.contentId = contentId and retry.seriesId = SafeStr(m.top.vodSeriesContentId)
+                    if retry.position <> invalid and retry.position > 0 then retryPosition = Int(retry.position)
+                end if
             end if
         end if
     end if

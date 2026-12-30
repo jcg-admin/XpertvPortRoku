@@ -132,7 +132,7 @@ sub VerifyNewDetailDoesNotInheritError()
     check_value("New detail opens the intended title", true, m.vodDetailItem.contentId = "new" and m.vodDetailMode = "movie")
 end sub
 
-sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
     m.played = {item:item, seriesMode:seriesMode, seriesId:seriesId}
 end sub
 sub CheckHistoryEpisodeContext()
