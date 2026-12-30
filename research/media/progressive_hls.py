@@ -216,9 +216,11 @@ def verify_first_segment(ffprobe, path, advertised):
     video_start = Fraction(frames[0]) * 90_000
     video_end = (Fraction(frames[-1]) + Fraction(1, 30)) * 90_000
     for identity, timestamps in audio.items():
-        # 25 ms cubre una unidad AAC y el redondeo, no sincronía perceptual.
-        if (abs(timestamps[0] - video_start) > 2250
-                or abs(timestamps[-1] + AAC_FRAME_TICKS - video_end) > 2250):
+        # 25 ms cubre una unidad AAC y el redondeo de un extremo faltante.
+        # El solape previo o posterior no equivale a ausencia de audio;
+        # este criterio de cobertura tampoco acredita sincronía perceptual.
+        if (timestamps[0] - video_start > 2250
+                or video_end - (timestamps[-1] + AAC_FRAME_TICKS) > 2250):
             raise ValueError(f"{identity}: inconsistent AAC boundary")
     return residual
 
