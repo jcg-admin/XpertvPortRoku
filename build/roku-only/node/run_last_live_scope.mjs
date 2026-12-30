@@ -3,7 +3,7 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase="green"]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const utils=readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
@@ -16,10 +16,11 @@ code.push(...["FindLiveCategory","BeginLiveStartup","FindStartupChannel","LiveSt
 const work=mkdtempSync(join(tmpdir(),"xpr-last-live-scope-"));
 try {
  const script=join(work,"Probe.brs");
+ code.push(`function TestFailedStorage() as Boolean\nreturn ${phase.startsWith("storage-")}\nend function`);
  writeFileSync(script,[...code,...["LastLiveScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(13).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase==="storage-red"?[...Array(13).fill("PASS"),"FAIL","PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL"]:Array(phase==="storage-green"?22:13).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
