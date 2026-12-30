@@ -2213,3 +2213,168 @@ la campaña previa; no se autoriza recrear LAB-0013 ni emitir
 un laboratorio por cada arreglo. La RTM continúa VISTA PREVIA
 por el objeto histórico ausente; no se altera el denominador
 original ni se exporta otro libro por esta conciliación.
+
+
+Conciliación del candidato material sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte de fuentes local d3b85f9a9dbe162175fba4cfdec91aa0b9e6aa1d
+integra las correcciones despachadas después de 1a2dc732 y registra
+sus nuevos controles en CI. La conciliación anterior se conserva
+como antecedente, no como resultado actual. Las evidencias dirigidas
+permiten actualizar el alcance observado; no acreditan por sí solas
+la CI hospedada del corte, su admisión, instalación o aceptación.
+Quality Gate deberá verificar exactamente el candidato combinado.
+Los laboratorios 0010 a 0013 no se reconstruyen ni modifican.
+
+La tabla siguiente mantiene los mismos 27 criterios (23 P0, cuatro
+P1) y 19 claves canónicas. I-F (20) significa alcance implementado
+localmente y pendiente de cualificación física de lo verificado;
+I-D (3) conserva además una dependencia de datos, fuente o capacidad
+real; P-R (4) requiere revisión transversal o admisión sin otro RED
+confirmado. No se detectó un nuevo P-E en las poblaciones revisadas
+tras las correcciones; no se garantiza ausencia exhaustiva de
+defectos ni se cambia el estado formal de aceptación de ninguna fila.
+Los criterios de revisión y físico permanecen abiertos: 17 P0 I-F,
+dos P0 I-D, cuatro P0 P-R; tres P1 I-F y un P1 I-D.
+
+.. list-table:: Estado sucesor por clave y etiqueta
+   :header-rows: 1
+
+   * - Clave canónica
+     - Etiqueta y estado técnico
+     - Resultado/condición pendiente
+   * - startup-remote-config-boundary
+     - UX-01 P0 I-F
+     - Rechazo de almacenamiento, recuperación y restablecimiento técnico verificados por alcance. R1: disponibilidad, arranque en frío y recuperación real, sin login.
+   * - scenegraph-navigation-controls
+     - UX-02 P0 P-R; LIVE-01 P1 I-F
+     - Foco único de grid/guía, navegación y Live directo. R2/R8: geometría integral, otras categorías/pantallas y R1/R8 sintonía real. RenderCategories todavía usa la textura de foco anterior; revisar coherencia estática sin inferir píxeles físicos.
+   * - lab-vod-detail-poster-fallback
+     - UX-03 P0 I-D; CAT-01 P0 I-F
+     - Arte Live con dueño y timeout complementa portada, detalle, episodio; R2/R3/R5/R8 arte y lectura efectiva. Relacionados sólo con datos reales disponibles.
+   * - live-vod-attempt-state
+     - UX-04 P0 I-F; RES-02 P0 I-F
+     - Se preserva el contrato mini/full/continuidad anterior. R5/R10 renderer, minuto y pistas efectivas, presión de recursos y audio no oculto.
+   * - application-state-restoration
+     - UX-05 P0 I-F; HOME-01 P1 I-D
+     - Inicio con favoritos tipados y últimos canales confirmados, selección deliberada. R2/R5/R10 foco/regreso y retiro; no inventar recientes del proveedor o recomendaciones sin datos.
+   * - playback-track-controls
+     - VID-01 P0 I-F
+     - Se preserva el control propietario Play/Pause. R4 efecto físico del mando.
+   * - lab-vod-compatible-startup
+     - VID-02 P0 I-F
+     - Seek solicitado distinto de avance confirmado. R4 llegada y tolerancia por medio real.
+   * - playback-source-recovery
+     - VID-03 P0 I-F
+     - Sucesión de fuente y recuperación Live sin cambiar canal directo. R4/R8 interrupción y reintento reales.
+   * - lab-vod-buffering-overlay
+     - VID-04 P0 I-F
+     - Watchdog de origen restituido en CI; no se infiere porcentaje de búfer. R4/R5 primer avance, plazo y mensaje terminal.
+   * - native-media-selection
+     - VID-05 P0 I-D
+     - Se preserva selección nativa, perfil/codec y variante según capacidad. R5 3940MX/3930RW, medios AVC/HEVC disponibles; no forzar 4K ni exigir Bridge.
+   * - storage-preferences-boundary
+     - RES-01 P0 I-F; SET-01 P1 I-F
+     - Restauración de último canal e historial confirmado, controles previos de preferencia y avance. R9/R10 persistencia tras arranque y lectura efectiva.
+   * - audio-track-ownership
+     - AUD-01 P0 I-F; AUD-02 P0 I-F
+     - Inventario/selección efectiva lógica, sin prueba de audibilidad. R6 idioma ofrecido/solicitado/activo/audible.
+   * - subtitle-position-boundary
+     - SUB-01 P0 I-F; SUB-02 P0 I-F
+     - Caché y lectura/análisis acotados, retiro propietario y selección completa. R6 visibilidad, sincronía, modo real y Off.
+   * - catalog-presentation-transform
+     - SER-01 P0 I-F
+     - Tarjeta, ficha y lista retenida sin numeración inventada. R3/R7 identidad, foco y metadatos reales.
+   * - catalog-state-boundary
+     - SER-02 P0 I-F
+     - Se conserva sucesor legítimo y aviso según duración conocida. R7 cancelación y final efectivo.
+   * - catalog-pagination-owner
+     - CAT-02 P0 P-R; CAT-03 P0 I-F
+     - Límites por región, caché de subtítulos, hosts y metadatos/control de solicitudes. R3/R9 dedup/precarga sólo cuando viable; revisar contrato transversal, sin inferir HTTP ni bytes nativos. R3 búsqueda/filtros/retorno.
+   * - parental-policy-boundary
+     - SEC-01 P0 P-R
+     - Negativos concretos de registro, identidad, autorización técnica, historial y retiro corregidos. R8/R10, matriz integral y eventual evidencia adversa no observada; sin login ni perfil propio.
+   * - architecture-rtm-boundary
+     - QUAL-01 P0 P-R
+     - Candidato material local preparado; verificar compilación y controles exactos, CI hospedada/admisiones dos fases. R1 y campaña física independientes.
+   * - connectivity-diagnostics-provenance
+     - SET-02 P1 I-F
+     - Diagnóstico reciente sanitizado, observado y retirado al cambiar contexto; limpieza temporal según contrato. R9 datos por etapa, DNS/HTTP/CDN desconocidos si no observados.
+
+Evidencia dirigida del corte sucesor
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* UX-02: e2ffc1d4 RED 3 PASS/4 FAIL a 7b98ba10 GREEN 7/7
+  independiente. Un marco por foco en grid y guía, estrella y
+  canal activo distintos; las pruebas locales de nodos no son
+  capturas ni cualificación HD/FHD. Revisar las demás pantallas.
+* CAT-01/02: 026cd3e2 a 432ac323 (RED 1 PASS/5 FAIL, GREEN
+  13/13 reportados), logo Live y fallback por dueño y plazo.
+  Los eventos retirados no llenan hints; no medir memoria/HTTP
+  por el solo hecho de conservar Poster. Revisión y composición
+  del candidato aún deben mantener las obligaciones transversales.
+* SUB-01/02 y CAT-02: 8e210d44 RED 13 PASS/8 FAIL a 0ccd45f1
+  GREEN 21/21 independiente; cuatro entradas, 120 s y límites
+  lógicos 8192 cues, 262144 unidades de texto y URL 4096. Las
+  cues seleccionadas no se truncan ni se pierden por la expulsión.
+  f7e0bf62 RED 26 PASS/10 FAIL a 8a84a29f GREEN 36/36:
+  rechazo de documento completo, archivo 1 MiB, texto decodificado
+  3145728 unidades, 16384 bloques, 8192 cues y 16384 unidades por
+  cue. Verifica longitud de lectura y reconsulta el tamaño; no
+  identifica sustitución del mismo tamaño ni limita la descarga
+  GetToFile. El retiro del temporal se solicita, no acredita
+  eliminación física ante falla de filesystem. Regresiones
+  de asignación 27, codificación 26, lectura 25, caché 14,
+  dueño 12, URL 14 y seek 18 independientes, no aditivas.
+* SER-01: 4dcc4bdb a 7bc12396; verificación independiente
+  títulos 46/46, tarjetas 16/16 y menú/lista retenida 8/8 y
+  20/20. Número sólo corroborado, etiqueta neutral Episodio
+  sin inventar ordinal; no se alteran ID, sucesor ni foco.
+* HOME-01/LIVE-01: 6411a0d2 a 2064ddbd GREEN 14/14
+  independientes, Favoritos VOD por identidad/ámbito. 6c74c5e3
+  a 800da165 historial confirmado 13/13; 82b75be9 RED 1 PASS/6 FAIL a 76a83cfb GREEN 10/10: sólo canales
+  confirmados, públicos, no duplicados y del ámbito vigente,
+  selección explícita sin consultar o sintonizar por foco.
+  1bdd9a28 a cb0b0642, dueño RED 10P/5F a 15/15 y
+  recuperación RED 8P/3F a 11/11, un reintento del canal
+  directo, sin sintonizar otro. 2b18280d a ccb5ba0e,
+  teclas RED 0/6 a 6/6 y menú RED 7P/2F a 9/9; normal
+  Live/VOD 7/7 y navegación 16/16. Home/Historial Live no se
+  clasifican VOD, regreso al origen y menú real sin guía no
+  aplicable; ninguna prueba acredita imagen/audio físicos.
+* SEC-01/RES-01/UX-01: bd89b0c5, 4a3a0a08 a dc2c8095
+  protegen registro técnico y lectura; 10db4678, 416f626a
+  a ae1bafba exigen persistencia e identidad antes de activar
+  y migrar. 47ed4b8a desde d8a3f82c RED 8P/8F a 18/18
+  independiente; cooldown genérico requiere Write/Flush/readback,
+  expiración explícita conserva su regla; límites 24, señal
+  12 y extracción de contexto 6/1 independientes. a763aa96
+  a b7355181 corrigen último canal, candidato 22 controles;
+  a00335e6 a 9455ba4e confirma reset técnico antes de Setup.
+  1d5b4af1 RED 8P/6F a 6d2fe9a1 GREEN 14/14 independiente:
+  restaura bytes o ausencia por escritura rechazada/readback
+  contradictorio; no flush si restauración no confirmada,
+  incertidumbre impide mostrar recientes. Historial confirmado
+  12, ámbito 17, descriptor 18 y restricciones 34 conservados.
+  No equivale a durabilidad física ni a atomicidad de registro.
+* SET-02: 750475de a 9127c8fa (RED 18P/5F, GREEN 23/23,
+  historial14/14). 2cc96c8c a 4b1e08c9 corrigen retiro
+  de observación del contexto también en Ajustes visible;
+  sólo códigos admitidos, no URL/credencial. No confundir
+  observación pasada con estado activo ni inventar DNS/CDN.
+* VID-03/04 y QUAL-01: 3b75df00 extrae la implementación
+  real StreamFormatForUrl para recuperar arnés watchdog
+  previamente incompleto. Independientemente 23/23 tanto con
+  fuentes de 1a2dc732 como de 3b75df00, warm 18/18; sin
+  cambiar aserciones. d3b85f9a incorpora controles de historial
+  confirmado y verifica el orden de ejecución; no suma las
+  poblaciones ni sustituye las compuertas.
+
+La preparación documental y experimental conservan sus líneas
+independientes: los 190 pendientes proyectados del candidato
+documental 6f06a8ca (493 unidades, cohorte 436) requieren su
+propia integración y recálculo. No se modifica el censo histórico
+233 del último libro ni se presenta un nuevo Excel. El ancestro
+13aae673e58e478e7b4d98e19ac7b72e5c5384dc sigue no disponible;
+RTM VISTA PREVIA. No se trasladan resultados Linux a Roku.
