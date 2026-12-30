@@ -267,6 +267,8 @@ sub CheckSeasonOrder()
 end sub
 
 sub CheckEpisodeOrder()
+    grouped = BuildVodSeasonGroups([{contentId:"ten",season:"special",episodeNumber:10},{contentId:"one",season:"bonus",episodeNumber:1},{contentId:"two",season:"special",episodeNumber:2}], EpisodeSeasonKey)
+    check_value("Ordering chapters preserves first-seen unknown season groups", true, grouped[0].key = "special" and grouped[1].key = "bonus" and grouped[0].episodes[0].contentId = "two")
     m.requests = []
     m.vodDetailItem = {contentId:"series-root"} : m.vodDetailSeries = m.vodDetailItem
     m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"

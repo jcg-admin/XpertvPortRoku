@@ -43,7 +43,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "episode-order" ? 16 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
   assert.match(result.stdout, mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
