@@ -9,6 +9,7 @@ const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs")
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 const retire=routine(home,"RetireCatalogContext")??"sub RetireCatalogContext()\nend sub";
 const code=[retire,routine(home,"RetireCatalogItemTask"),routine(search,"RetireSearchTask"),routine(home,"OnVodItemsResp"),routine(home,"OnCategoriesResp"),routine(home,"OnItemsResp"),routine(search,"TakeOwnedSearchTask"),...["FavLoad","FavSave"].map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeFavoriteRegistry()"))];
+for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(new RegExp("^function "+n+"\\(","m").test(home)) code.push(routine(home,n));
 assert.ok(code.every(Boolean));
 if (routine(home,"RetireCatalogContext")) {
  const context=routine(home,"RetirePlaybackContext");
