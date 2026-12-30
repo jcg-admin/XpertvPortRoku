@@ -1,0 +1,58 @@
+function SamePreferenceVideo(other as Object) as Boolean
+    return other.id = m.id
+end function
+function PreferenceNoticeNode() as Object
+    return m.node
+end function
+function PreferenceNoticeInfo() as Object
+    return {playbackNoticeEpoch:m.epoch}
+end function
+function PreferenceNoticeData() as String
+    return m.value
+end function
+function MakePreferenceNotice(node as Object, epoch as Integer, value as String) as Object
+    return {node:node,epoch:epoch,value:value,GetRoSGNode:PreferenceNoticeNode,
+        GetInfo:PreferenceNoticeInfo,GetData:PreferenceNoticeData}
+end function
+sub AutoSelectSpanishAudio()
+    ' La prueba no ejecuta la política automática.
+end sub
+sub RenderPlayerMenu()
+end sub
+sub FlashAV(message as String)
+    m.feedback = message
+end sub
+sub Main()
+    m.failures = 0
+    m.osdMode = "vod"
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.vodGen = 3
+    m.audioMenuPlaybackSerial = 7
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.audioTracksHaveNoticeEpoch = true
+    m.currentAudioTrackHasNoticeEpoch = true
+    m.video = {id:1,IsSameNode:SamePreferenceVideo,content:{},playbackNoticeEpoch:7,
+        currentAudioTrack:"spa",audioTrack:"spa",
+        availableAudioTracks:[{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]}
+    ApplyAudioChoice({kind:"native",trackId:"eng",label:"Inglés"})
+    check_value("Actual manual entry requests without claiming effective language", true, m.video.audioTrack = "eng" and m.feedback = "Audio solicitado: Inglés" and m.nativeAudioPreference <> invalid and not m.nativeAudioPreference.confirmed)
+    m.video.currentAudioTrack = "eng"
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,7,"eng"))
+    check_value("Effective renderer notice confirms the owned manual choice", true, m.nativeAudioPreference.confirmed and m.nativeAudioPreference.language = "eng")
+    m.audioMenuPlaybackSerial = 8
+    m.video.playbackNoticeEpoch = 8
+    m.video.audioTrack = "new-spa"
+    m.video.currentAudioTrack = "new-spa"
+    m.video.availableAudioTracks = [{Track:"new-spa",Language:"spa"},{Track:"new-eng",Language:"eng"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,8,""))
+    check_value("Actual successor roster restores requested ID without asserting effective playback", true, m.video.audioTrack = "new-eng" and m.video.currentAudioTrack = "new-spa")
+    m.audioMenuPlaybackSerial = 9
+    m.video.playbackNoticeEpoch = 9
+    m.video.audioTrack = "new-spa"
+    m.video.availableAudioTracks = [{Track:"x-eng",Language:"eng"}]
+    m.top.vodContentId = "other"
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,9,""))
+    check_value("Actual another-title roster cannot restore prior selection", "new-spa", m.video.audioTrack)
+    print "FAILURES=";m.failures
+end sub
