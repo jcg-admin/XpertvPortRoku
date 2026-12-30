@@ -235,6 +235,12 @@ end sub
 sub OnStart(event as Object)
     if event.GetData() <> true then return
     if m.started
+        if m.catalogContextNeedsReload = true
+            m.catalogContextNeedsReload = false
+            m.top.sessionRenewed = false
+            LoadCategoriesForSection()
+            return
+        end if
         if m.historyScopeNeedsReload = true and m.NAV[m.navIdx].id = "history"
             m.top.sessionRenewed = false
             LoadCategoriesForSection()
@@ -249,6 +255,7 @@ sub OnStart(event as Object)
         return
     end if
     m.started = true
+    m.catalogContextNeedsReload = false
     m.top.SetFocus(true)
     m.region = "grid"
     m.startupActive = true
@@ -768,6 +775,12 @@ sub OnItemsResp(event as Object)
     ContinueLiveResume()
 end sub
 sub OnVodItemsResp(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.itemTask = invalid then return
+    if not m.itemTask.IsSameNode(sender) or not IsVodSection(m.NAV[m.navIdx].id) then return
+    m.itemTask = invalid
+    sender.UnobserveField("rawResp")
+    sender.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     items = []
     seen = {}
@@ -863,6 +876,7 @@ sub SavePendingLive()
     m.startupRecord = data
 end sub
 sub FavLoad()
+    if m.favoritesPersistenceSuspended = true then return
     m.favList = []
     m.favs = {}
     m.favs.SetModeCaseSensitive()
@@ -881,6 +895,7 @@ sub FavLoad()
     end for
 end sub
 sub FavSave()
+    if m.favoritesPersistenceSuspended = true then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
     reg.Write("favorites", FormatJson(m.favList))
     reg.Flush()
@@ -4897,13 +4912,112 @@ function ResumeRetainedVodDetail() as Boolean
     return true
 end function
 
+sub RetireCatalogContext()
+    ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
+    columns = m.catTask
+    m.catTask = invalid
+    if columns <> invalid
+        columns.UnobserveField("rawResp")
+        columns.UnobserveField("error")
+        columns.control = "STOP"
+    end if
+    RetireCatalogItemTask()
+    RetireSearchTask()
+    dlg = m.searchDlg
+    m.searchDlg = invalid
+    if dlg <> invalid
+        dlg.UnobserveField("text")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        dlg.close = true
+    end if
+    probe = m.codecProbeTask
+    m.codecProbeTask = invalid
+    m.codecResultOwner = invalid
+    if probe <> invalid
+        probe.UnobserveField("probeResult")
+        probe.UnobserveField("done")
+        probe.control = "STOP"
+    end if
+    timer = m.codecProbeTimer
+    m.codecProbeTimer = invalid
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    m.codecProbeGen = m.codecProbeGen + 1
+    m.codecGridScope = invalid
+    m.codecProbeTaskScope = invalid
+    m.codecGridAttempted = {}
+    m.catCache = {}
+    m.itemCache = {}
+    m.catCacheOrder = []
+    m.itemCacheOrder = []
+    m.categories = []
+    m.rawItems = []
+    m.items = []
+    m.savedGrid = invalid
+    m.gridState = "empty"
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.catIdx = 0
+    m.savedLiveCatIdx = 1
+    m.liveCatCursor = 0
+    m.pendingEnter = false
+    m.vodLoadingMore = false
+    m.vodPage = 0
+    m.vodTotal = invalid
+    m.pendingVodPage = invalid
+    m.searchQuery = ""
+    m.searchText = ""
+    m.searchTargetIdx = invalid
+    m.lastSearch = invalid
+    m.searchPendingPage = invalid
+    m.searchPage = 0
+    m.searchPageFailed = false
+    m.searchPartialPageAdvanced = false
+    m.searchExhausted = true
+    m.liveSessionChannelId = ""
+    m.liveSessionCatId = ""
+    m.startupRecord = invalid
+    m.lastSavedSignature = ""
+    m.resumeLiveOnLoad = false
+    m.startupActive = false
+    m.startupPlayback = false
+    m.startupTriedCats = {}
+    m.pendingLiveSave = invalid
+    m.livePreviewOwner = invalid
+    m.switchingLive = false
+    m.fullPanelWaiting = false
+    m.fullPanelPositions = {}
+    m.historyRenderScope = invalid
+    m.historyScopeNeedsReload = false
+    m.catalogContextNeedsReload = true
+    m.vodCodecCache = {}
+    m.vodAudioCache = {}
+    if m.started
+        ' Los favoritos heredados no tienen cuenta verificada. No borrar el registro.
+        m.favList = []
+        m.favs = {}
+        m.favs.SetModeCaseSensitive()
+        m.favoritesPersistenceSuspended = true
+        m.workingImageHosts = []
+        m.workingImageHostSet = {}
+        m.deadImageHosts = {}
+        m.navIdx = 0
+        m.navCursor = 0
+        m.section = "home"
+        m.region = "nav"
+    end if
+end sub
+
 sub RetirePlaybackContext()
     ' Retirar antes de instalar otro contexto o volver a mostrar Home.
+    RetireCatalogContext()
     m.vodPlaybackScope = invalid
     if m.player <> invalid then m.player.episodeNavigation = {}
     RetireVodDetailWarning()
     RetireCodecWarning()
-    ClosePlayer(false)
     RetireVodDetailTask()
     RetireVodDetailProbe()
     RetireVodDetailPoster()
@@ -4917,9 +5031,16 @@ sub RetirePlaybackContext()
     m.vodRetrySnapshot = invalid
     m.lastVodPlaybackItem = invalid
     m.vodEpisodeParentId = ""
+    m.vodDetailLoading = false
+    m.vodErrorActive = false
+    m.vodErrorDetail = invalid
     m.adultUnlocked = false
+    ClosePlayer(false)
     if m.vodDetailOverlay <> invalid
         m.vodDetailOverlay.visible = false
         m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
+    end if
+    if m.gridArea <> invalid
+        RenderRail() : RenderHeader() : RenderCategories() : RenderGrid()
     end if
 end sub
