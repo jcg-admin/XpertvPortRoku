@@ -996,7 +996,7 @@ sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
         if tokens.Count() > 1
             if m.vodTargetAudioIdx >= 0
                 useProxy = true
-            else
+            else if AudioLanguagePreference() = "automatic"
                 audStr = ""
                 if m.vodVariants <> invalid and m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
                     audStr = SafeStr(m.vodVariants[m.vodVariantIdx].audioInfo)
