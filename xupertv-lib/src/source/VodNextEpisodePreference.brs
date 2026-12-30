@@ -1,20 +1,37 @@
-function VodNextEpisodeOfferEnabled() as Boolean
+function VodNextEpisodeMode() as String
     reg = CreateObject("roRegistrySection", "xuper_prefs")
-    if reg = invalid then return false
-    if not reg.Exists("vodNextEpisodeOffer") then return false
-    return reg.Read("vodNextEpisodeOffer") = "1"
+    if reg = invalid then return "off"
+    if not reg.Exists("vodNextEpisodeOffer") then return "off"
+    value = reg.Read("vodNextEpisodeOffer")
+    if value = "1" then return "ask"
+    if value = "2" then return "auto"
+    return "off"
 end function
 
-function SaveVodNextEpisodeOffer(enabled as Boolean) as Boolean
+function VodNextEpisodeOfferEnabled() as Boolean
+    return VodNextEpisodeMode() <> "off"
+end function
+
+function SaveVodNextEpisodeMode(mode as String) as Boolean
+    if mode <> "off" and mode <> "ask" and mode <> "auto" then return false
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     if reg = invalid then return false
+    previous = "0"
+    if reg.Exists("vodNextEpisodeOffer") then previous = reg.Read("vodNextEpisodeOffer")
     value = "0"
-    if enabled then value = "1"
+    if mode = "ask" then value = "1"
+    if mode = "auto" then value = "2"
     if not reg.Write("vodNextEpisodeOffer", value) then return false
-    return reg.Flush()
+    if reg.Flush() then return true
+    ' No presentar el modo nuevo tras un guardado fallido.
+    reg.Write("vodNextEpisodeOffer", previous)
+    reg.Flush()
+    return false
 end function
 
 function VodNextEpisodeOfferLabel() as String
-    if VodNextEpisodeOfferEnabled() then return "Ofrecer siguiente episodio: Activado"
-    return "Ofrecer siguiente episodio: Desactivado"
+    mode = VodNextEpisodeMode()
+    if mode = "ask" then return "Siguiente episodio: Preguntar · OK: Automático"
+    if mode = "auto" then return "Siguiente episodio: Automático (10 s) · OK: Desactivar"
+    return "Siguiente episodio: Desactivado · OK: Preguntar"
 end function
