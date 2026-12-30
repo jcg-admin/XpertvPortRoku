@@ -56,3 +56,13 @@ playlet-0.48.11.tar.gz SHA-256
 02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca
 VideoPlayer/VideoContentJob, separación de selección y renderer.
 No documentan API para codificar/transcodificar desde canal Roku.
+
+Revisión independiente precisó la identidad final:
+RED 3c098a04b2c9fd7f4d7beb069b9a6cecb5f918aa (un FAIL), otro
+TARGETDURATION conservaba los mismos segmentos tras ENDLIST.
+GREEN 53a58dbeed0a0275387269529352bfc3781a8f51 (14/14 suite
+test_progressive_hls) fija SHA-256 de bytes exactos del manifiesto
+cerrado. Durante publicación sólo se compara el prefijo admitido.
+Otra ejecución real completa/cancelada de esa revisión:
+linux-progressive-endlist-identity.json; el recibo previo corresponde
+exclusivamente a 279621f8 y se conserva. Roku sigue NOT_RUN.

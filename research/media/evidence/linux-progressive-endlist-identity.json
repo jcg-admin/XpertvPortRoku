@@ -1,0 +1,30 @@
+{
+  "scope": "paced_local_linux_fixture",
+  "architecture": "x86_64",
+  "complete": {
+    "first_segment_seconds": 2.2082,
+    "producer_seconds": 5.6738,
+    "first_segment_before_exit": true,
+    "first_segment_decoded_frames": 60,
+    "first_segment_decoded_audio_tracks": 2,
+    "process_reaped": true,
+    "frames": 180,
+    "segments": 3,
+    "aac_residual_ticks": 15,
+    "producer_cpu_seconds": 1.623,
+    "producer_peak_rss_kib": 41612,
+    "workspace_released": true
+  },
+  "cancel": {
+    "first_segment_seconds": 2.0662,
+    "producer_seconds": 2.1805,
+    "first_segment_before_exit": true,
+    "first_segment_decoded_frames": 60,
+    "first_segment_decoded_audio_tracks": 2,
+    "process_reaped": true,
+    "workspace_released": true
+  },
+  "client_playback": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "roku": "NOT_RUN"
+}

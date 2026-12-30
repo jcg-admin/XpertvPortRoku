@@ -782,3 +782,12 @@ Roku. El cambio permanece en la investigación Linux separada.
 Cliente, aceleración, ARM físico y Roku siguen NOT_RUN, sin
 instalación, modificación de dispositivo ni dependencia del
 producto.
+
+La revisión independiente encontró que cambiar TARGETDURATION
+después de ENDLIST podía conservar los mismos registros semánticos
+de segmento. El nuevo control fija la huella SHA-256 de los bytes
+exactos del manifiesto cerrado; mientras crece, sólo exige que se
+conserve el prefijo admitido. RED/GREEN 3c098a04/53a58dbe,
+14/14 pruebas progresivas y recibo de la nueva corrida separado
+en research/media/evidence/linux-progressive-endlist-identity.json.
+No se atribuye al dispositivo ni al corte productivo.
