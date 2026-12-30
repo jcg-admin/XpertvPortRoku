@@ -108,6 +108,9 @@ def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observe
         raw = stream.read(MAX_BUNDLE + 1)
     require(0 < len(raw) <= MAX_BUNDLE and digest(raw) == record["bundle_sha256"],
             "Reviewed workflow bundle bytes differ")
+    header = raw.split(b"\n\n", 1)[0].splitlines()
+    prerequisites = [line.split(b" ", 1)[0] for line in header if line.startswith(b"-")]
+    require(prerequisites == [b"-" + anchor.encode()], "Reviewed workflow bundle prerequisite differs")
     with TemporaryDirectory(prefix="xpr-reviewed-workflow-") as work:
         root = Path(work)
         quarantine = root / "quarantine.git"

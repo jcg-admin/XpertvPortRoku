@@ -60,6 +60,19 @@ class WorkflowContractTest(unittest.TestCase):
                               {"allowed_paths": set()}, {"observed_target": anchor}):
                 with self.subTest(overrides=overrides), self.assertRaises(ValueError):
                     run(**overrides)
+            original = json.loads(manifest.read_text())
+            self.assertEqual(git("for-each-ref", "refs/xpr/"), "")
+            for change, pattern in (
+                ({"sha256": "0" * 64}, "blob audit differs"),
+                ({"path": ".github/workflows/workflow-publication.yml"}, "Unapproved"),
+                ({"path": "build/ci/reviewed_workflow_contract.py"}, "Unapproved"),
+            ):
+                changed = json.loads(json.dumps(original))
+                changed["commits"][0]["changes"][0].update(change)
+                manifest.write_text(json.dumps(changed))
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, pattern):
+                    run(pin=sha(manifest.read_bytes()), allowed_paths={file, change.get("path", file)})
+            manifest.write_text(json.dumps(original))
             bundle.write_bytes(bundle.read_bytes()+b"changed")
             with self.assertRaises(ValueError):
                 run()
