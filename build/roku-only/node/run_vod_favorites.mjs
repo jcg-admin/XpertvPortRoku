@@ -6,7 +6,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
@@ -27,7 +27,8 @@ const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParenta
    ...((homeShelf||recentLive)?[routine(home,"ApplyVodFilter"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8")]:[]),
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>{let fixture=readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8");if(homeShelf||recentLive)fixture=fixture.replace(/^sub ApplyVodFilter\([^\n]*\)[\s\S]*?^end sub/m,"");return fixture;})];
 if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"));
-code.push(`function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
+code.push(`function CheckFavoriteStorage() as Boolean\nreturn ${phase.startsWith("storage-")}\nend function`,
+ `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,
  `function CheckHomeFavoriteShelves() as Boolean\nreturn ${homeShelf}\nend function`,
  `function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith("live-descriptor-")}\nend function`,
@@ -37,7 +38,10 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
 try{code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-if(phase.startsWith("direct-key-")) {
+if(phase.startsWith("storage-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL"]:Array(12).fill("PASS"));
+} else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));
 } else if(recentLive) {

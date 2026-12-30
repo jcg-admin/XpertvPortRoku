@@ -18,9 +18,23 @@ end function
 function RegistryWrite(key as String,value as String) as Boolean
     if m.reject then return false
     m.data[key] = value
+    if m.mutatingRejects <> invalid and m.mutatingRejects > 0
+        m.mutatingRejects--
+        return false
+    end if
+    if m.corruptWrite = true
+        m.corruptWrite = false
+        m.data[key] = "[]"
+    end if
+    return true
+end function
+function RegistryDelete(key as String) as Boolean
+    m.data.Delete(key)
     return true
 end function
 function RegistryFlush() as Boolean
+    if m.flushes = invalid then m.flushes = 0
+    m.flushes++
     return m.rejectFlush <> true
 end function
 function FixtureRegistry() as Object
@@ -109,6 +123,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckFavoriteStorage()
+        ExerciseFavoriteStorage()
+        print "FAILURES="; m.failures
+        return
+    end if
     if CheckDirectLiveKeys()
         ExerciseDirectLiveKeys()
         print "FAILURES="; m.failures
@@ -536,4 +555,54 @@ sub ExerciseDirectLiveKeys()
     m.livePreviewOwner.item={channelCode:"wrong"}
     HandleRemoteKey("OK")
     check_value("Contradictory channel owner cannot open menu",0,m.player.calls.Count())
+end sub
+
+
+sub ExerciseFavoriteStorage()
+    a = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope = a
+    prior = FormatJson([{scope:a,items:[{channelCode:"a",name:"A"}],vodItems:[{contentId:"movie",name:"Movie",_vodFavKind:"movie"}]},{scope:b,items:[{channelCode:"b",name:"B"}]}])
+    m.reg = {data:{favoritesScopedV1:prior},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush,reject:false,mutatingRejects:0,flushes:0}
+    m.categories = [{id:10,name:"Canales"}]
+    m.catIdx = 0
+    FavLoad(true)
+    check_value("Initial scoped collections are admitted",true,m.favList.Count()=1 and m.vodFavList.Count()=1)
+    m.reg.mutatingRejects=1
+    m.reg.flushes=0
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Rejected Live write restores exact prior bytes",true,outcome=invalid and m.reg.data.favoritesScopedV1=prior)
+    check_value("Rejected Live write flushes only exact restoration",1,m.reg.flushes)
+    FavLoad(true)
+    check_value("Reload after rejected Live save cannot expose candidate",true,m.favList.Count()=1 and m.favs.new=invalid)
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.mutatingRejects=1
+    m.reg.flushes=0
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Rejected VOD write restores both context collections",true,vod="error" and m.reg.data.favoritesScopedV1=prior)
+    check_value("Rejected VOD write flushes only restored raw",1,m.reg.flushes)
+    FavLoad(true)
+    check_value("Reload after rejected VOD save cannot expose candidate",1,m.vodFavList.Count())
+    m.reg.data.favoritesScopedV1=prior
+    FavLoad(true)
+    m.reg.mutatingRejects=2
+    m.reg.flushes=0
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Unconfirmed restoration never intentionally flushes",0,m.reg.flushes)
+    m.scope=b
+    FavLoad(true)
+    check_value("Other scope does not consume unsettled shared collection",true,m.favoritesPersistenceSuspended=true and m.favList.Count()=0 and m.reg.flushes=0)
+    m.scope=a
+    FavLoad(true)
+    check_value("Same scope can verify restoration before loading old favorites",true,m.favoritesPersistenceSuspended=false and m.favList.Count()=1 and m.vodFavList.Count()=1 and m.reg.data.favoritesScopedV1=prior)
+    m.reg.corruptWrite=true
+    m.reg.flushes=0
+    vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
+    check_value("Inconsistent successful write is rejected and restored",true,vod="error" and m.reg.data.favoritesScopedV1=prior and m.reg.flushes=1)
+    m.reg.data={}
+    FavLoad(true)
+    m.reg.mutatingRejects=1
+    outcome=ToggleFavItem({channelCode:"new",name:"New"})
+    check_value("Rejected initial write restores absent collection",true,outcome=invalid and not m.reg.Exists("favoritesScopedV1"))
 end sub
