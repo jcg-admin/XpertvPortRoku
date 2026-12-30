@@ -2634,3 +2634,35 @@ adjudicación no concedida del objeto inmutable 56b162a6; no es
 un impedimento para cambios ordinarios verificados en develop.
 RTM VISTA PREVIA; 135 unidades pendientes declaradas (99 semánticas,
 36 conciliación), 493 unidades y cohorte 436 sin cambios.
+
+Continuidad de episodios retenidos y propiedad del modal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local 28b84f7a1bcb99b0a2ceabff12b978df652c3f3f,
+integración de a2192e99866bc48af138018d4542a9239b758794
+y 27fd8d19. H21/SER-02 y SER-01 mantienen su vínculo con
+la navegación explícita, la identidad exacta y el retorno al
+contenido retenido. a28d6833 reproduce la colisión de identidad
+de episodios; 27fd8d19 conserva identificadores sin confundir
+filas equivalentes por presentación. 612088bf reproduce
+eventos no terminales o ajenos al modal; a2192e99 exige cierre
+verdadero o botón admitido y, para aceptar el siguiente episodio,
+la titularidad del diálogo visible. Un cierre falso no cancela
+la solicitud de temporada vigente.
+
+PM reprodujo en el corte local combinado las pruebas dirigidas
+retained-identity-green (31/31) y episode-modal-green (88/88)
+sobre doble BrightScript, sin agregar sus poblaciones.
+28b84f7a incorpora ambas fases a la entrada de verificación
+Roku. 5e302bbc corrige el arnés de admisión de búsqueda para
+cargar los validadores reales requeridos por la rutina del
+corte, preservando aserciones anteriores y compatibilidad con
+el contrato histórico. Catalog row scope green: 9/9 en el
+mismo corte local. No se cambia implementación productiva
+con esa reparación del arnés.
+
+No se adjudican SER-01, SER-02 ni UX-04 por estas pruebas;
+los recorridos de reproducción efectiva, datos del proveedor,
+regresión integral de la revisión y CI hospedada mantienen sus
+comprobaciones independientes. No reemplaza evidencia física
+ni modifica LAB-0013 o el NO-GO de LAB-0014.

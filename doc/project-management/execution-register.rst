@@ -475,3 +475,15 @@ publicar una rama temporal con los controles descritos en
 a Coordinación y QA. Esta intervención se propone, no se reporta
 como ejecutada. No se ha intentado escritura remota durante el
 diagnóstico.
+
+Siguiente continuidad de episodios: el candidato local
+28b84f7a1bcb99b0a2ceabff12b978df652c3f3f conserva 111 commits
+alcanzables fuera de develop 00d89a1e, incluidos merges.
+Catalog/Video y QA conservan H21, SER-01/02 y UX-04 en curso:
+identidades retenidas y notificaciones terminales por dueño
+del modal verificadas en controles dirigidos del corte (31/31,
+88/88), y reparación del arnés de búsqueda 9/9. Véase
+:doc:`../requirements/traceability` para los OID exactos y
+las fases incorporadas al carril Roku. Regresión integral de
+candidato, CI hospedada y cualificación física se verifican
+por separado. No altera la custodia o la disposición LAB-0014.
