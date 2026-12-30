@@ -144,6 +144,7 @@ run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
+run_directed run_vod_resume_choice green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \

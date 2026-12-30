@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
@@ -17,7 +17,7 @@ const temp=mkdtempSync(join(tmpdir(),"xpr-resume-choice-"));
 try {
   const file=join(temp,"probe.brs");
   writeFileSync(file,[routine,...homeRoutines,...["VodResumeChoiceFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
-  const result=spawnSync(resolve(brs),["-r",temp,file],{encoding:"utf8",timeout:15000});
+  const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
