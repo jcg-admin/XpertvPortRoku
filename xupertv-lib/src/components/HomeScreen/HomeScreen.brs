@@ -656,9 +656,12 @@ end function
 
 sub RememberVodPageCache(key as Dynamic, now as Integer)
     if key = invalid or key <> CurrentVodPageCacheKey() then return
-    if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
-    if m.vodPage < 1 or m.vodTotal <= 0 or m.rawItems = invalid then return
-    if m.rawItems.Count() = 0 or m.rawItems.Count() > 128 or m.rawItems.Count() > m.vodTotal then return
+    if m.vodPage < 1 or m.rawItems = invalid then return
+    if m.rawItems.Count() = 0 or m.rawItems.Count() > 128 then return
+    if m.vodTotal <> invalid
+        if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
+        if m.vodTotal <= 0 or m.rawItems.Count() > m.vodTotal then return
+    end if
     ' Instantánea independiente: nunca comparte las filas que MergeVodPageRows modifica.
     encoded = FormatJson(m.rawItems)
     if Type(encoded) <> "String" and Type(encoded) <> "roString" then return
@@ -675,6 +678,16 @@ sub RememberVodPageCache(key as Dynamic, now as Integer)
     end if
     m.vodCacheActiveKey = key
     m.vodPageCacheOrder = StoreCatalogCacheEntry(m.vodPageCache, m.vodPageCacheOrder, key, entry, 4)
+end sub
+
+sub MarkVodCacheRetry(key as Dynamic, page as Dynamic)
+    if key = invalid or m.vodPageCache = invalid or key <> CurrentVodPageCacheKey() then return
+    if Type(page) <> "Integer" and Type(page) <> "roInt" then return
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key or entry.page <> m.vodPage or page <> entry.page + 1 then return
+    ' Conservar el tiempo de la última respuesta válida; cancelar no renueva caché.
+    entry.retryPage = page
+    RememberVodCacheFocus()
 end sub
 
 function RestoreVodPageCache(now as Integer) as Boolean
@@ -702,6 +715,8 @@ function RestoreVodPageCache(now as Integer) as Boolean
     m.vodTotal = entry.total
     m.vodAutoFetchCount = 0
     m.vodFailedPage = invalid
+    if (Type(entry.retryPage) = "Integer" or Type(entry.retryPage) = "roInt") and entry.retryPage = entry.page + 1 then m.vodFailedPage = entry.retryPage
+    m.pendingVodPage = invalid
     m.vodRetryInFlight = false
     ' Aplicar el filtro actual sin reentrar la paginación durante la restauración.
     m.vodLoadingMore = true
@@ -786,10 +801,10 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
     m.vodTotal = progress.total
-    if cacheKey <> invalid and progress.advanced then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
+    if cacheKey <> invalid then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
     ' Conserva el bloqueo durante EnsureRowVisible y su llamada de paginación.
     ApplyVodFilter(true)
     m.vodLoadingMore = false
@@ -833,6 +848,7 @@ sub FinishVodPageFailure(detail as Dynamic)
         SetGridError("filter", detail)
     else
         m.vodFailedPage = m.pendingVodPage
+        if m.vodPageCache <> invalid then MarkVodCacheRetry(CurrentVodPageCacheKey(), m.vodFailedPage)
         if m.gridState = "loading"
             ' La página falló, pero el filtro sigue activo sobre las filas válidas.
             m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
@@ -4721,6 +4737,9 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
+    if m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
+        MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
+    end if
     m.vodPageRequestKey = invalid
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
@@ -4964,6 +4983,9 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub ChooseCat(i as Integer)
     if i < 0 or i >= m.categories.Count() then return
+    if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
+        MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
+    end if
     cat = m.categories[i]
     if m.NAV[m.navIdx].id = "favs" and cat.favoriteKind <> invalid and i <> m.catIdx
         if m.player.visible then ClosePlayer(false)

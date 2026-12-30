@@ -16,8 +16,8 @@ end sub
 function RestoreVodPageCache(now as Integer) as Boolean
  return false
 end function`);
-code.push(routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"));
-for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible"]) {
+code.push(routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
+for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible","MarkVodCacheRetry"]) {
  const block=routine(home,name);
  if (block) code.push(block);
 }
@@ -42,5 +42,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(24).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(31).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

@@ -32,8 +32,14 @@ sub ArrangeCache()
     m.rawItems=[{contentId:"first",name:"Original"}]
     m.vodPage=1
     m.vodTotal=50
+    m.vodLoadingMore=false
+    m.seriesMode=false
+    m.vodFilter="all"
+    m.vodFailedPage=invalid
     m.itemTask=invalid
     m.applied=0
+    m.parses=0
+    m.retired=0
 end sub
 sub Main()
     m.failures=0
@@ -62,7 +68,8 @@ sub Main()
     m.vodPage=2
     m.vodTotal=invalid
     RememberVodPageCache(firstKey,230)
-    check_value("Unknown total does not replace expired snapshot", false, RestoreVodPageCache(231))
+    check_value("Unknown total retains admitted rows and real next-page owner", true, RestoreVodPageCache(231) and m.rawItems.Count() = 1 and m.rawItems[0].contentId = "new" and m.vodPage = 2 and m.vodTotal = invalid)
+    check_value("Restored unknown total does not automatically request a page", true,m.itemTask = invalid and m.vodLoadingMore = false)
     m.vodTotal=50
     RememberVodPageCache(firstKey,232)
     m.itemTask={id:"pending"}
@@ -89,6 +96,56 @@ sub Main()
     m.itemTask=invalid
     LoadItemsForCurrentCategory(false)
     check_value("Explicit retry bypasses fresh cache and requests page one", 1, m.loads)
+    ArrangeCache()
+    key = CurrentVodPageCacheKey()
+    m.rawItems = [{contentId:"cached"}] : m.items = m.rawItems
+    m.vodPage = 1 : m.vodTotal = invalid : m.gridIdx = 0 : m.rowOffset = 0
+    RememberVodPageCache(key,500)
+    m.vodPageRequestKey = key
+    m.vodLoadingMore = true : m.pendingVodPage = 2
+    m.itemTask = {id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,control:"RUN"}
+    OnVodPageError({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData})
+    m.rawItems = [] : m.items = []
+    m.vodFailedPage = invalid
+    check_value("Owned failed page is restored as explicit same-page retry", true,RestoreVodPageCache(501) and m.rawItems.Count() = 1 and m.vodFailedPage = 2 and m.vodPage = 1 and m.vodTotal = invalid)
+    m.loads = 0
+    check_value("Restored failure only loads when explicitly retried", true,RetryFailedVodPage() and m.loads = 1 and m.lastLoadedPage = 2)
+    check_value("Failure metadata cannot refresh old cache lifetime", false,RestoreVodPageCache(621))
+    ArrangeCache()
+    key = CurrentVodPageCacheKey()
+    m.rawItems = [{contentId:"cancelled"}] : m.items = m.rawItems
+    m.vodPage = 1 : m.vodTotal = invalid : m.gridIdx = 0 : m.rowOffset = 0
+    RememberVodPageCache(key,650)
+    m.vodPageRequestKey = key
+    m.vodLoadingMore = true : m.pendingVodPage = 2
+    retired = {id:"cancel",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,control:"RUN"}
+    m.itemTask = retired
+    RetireCatalogItemTask()
+    m.rawItems = [] : m.items = []
+    check_value("Real cancellation retains prior bounded page and retry owner", true,retired.control = "STOP" and RestoreVodPageCache(651) and m.rawItems.Count() = 1 and m.vodFailedPage = 2 and m.vodTotal = invalid)
+    ArrangeCache()
+    key = CurrentVodPageCacheKey()
+    m.rawItems = [{contentId:"cached"}] : m.items = m.rawItems
+    m.vodPage = 1 : m.vodTotal = invalid : m.gridIdx = 0 : m.rowOffset = 0
+    RememberVodPageCache(key,700)
+    m.vodPageRequestKey = key
+    m.vodLoadingMore = true : m.pendingVodPage = 2
+    m.itemTask = {id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,control:"RUN"}
+    OnVodPageResp({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData,payload:{assetList:[]}})
+    m.rawItems = [] : m.items = []
+    now = CreateObject("roDateTime").AsSeconds()
+    check_value("Explicit empty response caches genuine exhaustion", true,RestoreVodPageCache(now) and m.vodPage = 2 and m.vodTotal = 1 and m.rawItems.Count() = 1 and m.vodFailedPage = invalid)
+    ArrangeCache()
+    m.rawItems = [{contentId:"old-shelf"}] : m.items = m.rawItems
+    m.vodPage = 1 : m.vodTotal = invalid : m.gridIdx = 0 : m.rowOffset = 0
+    m.loads = 0 : m.player = {visible:false}
+    key = CurrentVodPageCacheKey()
+    RememberVodPageCache(key,CreateObject("roDateTime").AsSeconds())
+    m.vodPageRequestKey = key : m.vodLoadingMore = true : m.pendingVodPage = 2
+    m.itemTask = {id:"old-category",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,control:"RUN"}
+    ChooseCat(1)
+    ChooseCat(0)
+    check_value("Switching away and back restores unknown-total rows and exact retry without refetch", true,m.loads = 1 and m.rawItems.Count() = 1 and m.rawItems[0].contentId = "old-shelf" and m.vodFailedPage = 2 and m.vodTotal = invalid)
     ArrangeCache()
     currentKey=CurrentVodPageCacheKey()
     m.rawItems=[]
@@ -153,16 +210,13 @@ sub Main()
     print "FAILURES=";m.failures
 end sub
 
-sub RetireCatalogItemTask()
-    m.retired++
-    m.itemTask=invalid
-    m.vodPageRequestKey=invalid
-end sub
+
 function IsFavCat(cat as Object) as Boolean
     return false
 end function
 sub LoadVodPage(page as Integer)
     m.loads++
+    m.lastLoadedPage = page
 end sub
 
 function SamePageOwner(other as Object) as Boolean
@@ -171,10 +225,11 @@ end function
 function EventNode() as Object
     return m.node
 end function
-function EventData() as Object
-    return {}
+function EventData() as Dynamic
+    if m.payload <> invalid then return m.payload
+    return "timeout_11s"
 end function
-function Api_ParseOp(data as Object) as Object
+function Api_ParseOp(data as Dynamic) as Dynamic
     m.parses++
     return data
 end function
@@ -186,4 +241,23 @@ function VisRows() as Integer
     return 2
 end function
 sub MaybeLoadMoreVod()
+end sub
+
+sub UnobservePage(field as String)
+end sub
+function Api_LicenseGone(detail as Dynamic) as Boolean
+    return false
+end function
+sub SetGridError(scope as String,detail as Dynamic)
+    m.gridState = "error"
+end sub
+function Tern(value as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
+    if value then return yes
+    return no
+end function
+
+function IsCatAdult(cat as Object) as Boolean
+    return false
+end function
+sub RenderCategories()
 end sub
