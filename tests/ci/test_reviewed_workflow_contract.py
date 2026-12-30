@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -36,6 +37,7 @@ class WorkflowContractTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_workflow(raw)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux protected publisher only; NOT_RUN")
     def test_pinned_bundle_admission(self):
         with TemporaryDirectory() as temp:
             p = Path(temp)
@@ -126,8 +128,14 @@ class WorkflowContractTest(unittest.TestCase):
                 with self.subTest(change=change), self.assertRaisesRegex(ValueError, pattern):
                     run(pin=sha(manifest.read_bytes()), allowed_paths={file, change.get("path", file)})
             manifest.write_text(json.dumps(original))
-            git("commit", "--amend", "--reset-author", "-qm", "Wrong fixture author",
-                "-m", "Exercise a rejected identity.")
+            subprocess.run(
+                ["git", "-C", str(repo), "commit", "--amend", "--reset-author", "-qm",
+                 "Wrong fixture author", "-m", "Exercise a rejected identity."],
+                check=True, env={**os.environ, "GIT_AUTHOR_NAME": "Wrong Fixture",
+                                 "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+                                 "GIT_COMMITTER_NAME": "jcg-admin",
+                                 "GIT_COMMITTER_EMAIL": "169318663+jcg-admin@users.noreply.github.com"})
+            self.assertEqual(git("show", "-s", "--format=%ae", "HEAD"), "fixture@example.invalid")
             wrong = git("rev-parse", "HEAD")
             bundle.unlink()
             git("bundle", "create", str(bundle), TARGET, "^" + anchor)
