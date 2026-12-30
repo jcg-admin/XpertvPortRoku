@@ -13,13 +13,17 @@ const routine=(body,name)=>{
   const match=body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b","m"));
   assert.ok(match,name); return match[0];
 };
+const append=routine(read("components/HomeScreen/SearchCatalog.brs"),"AppendSearchRows");
+const searchSupport=[];
+if(append.includes("HasPlayableEpisodeId(")) searchSupport.push(routine(home,"HasPlayableEpisodeId"));
+if(append.includes("WatchContextId(")) searchSupport.push(routine(read("source/WatchPersistenceContext.brs"),"WatchContextId"));
 const code=[
   restrictionShape(read("source/ProtocolAndParentalControls.brs"),home,true),
   routine(home,"IsLocked"),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
   routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),
   read("source/VodCatalogPageData.brs"),
-  routine(read("components/HomeScreen/SearchCatalog.brs"),"AppendSearchRows"),
+  append, ...searchSupport,
   ...["CatalogRowScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))
 ];
 const dir=mkdtempSync(join(tmpdir(),"xpr-catalog-row-scope-"));
