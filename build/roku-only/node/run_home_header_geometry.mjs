@@ -20,7 +20,12 @@ function overlaps(a,b) {
     a[1] < b[1]+b[3] && b[1] < a[1]+a[3];
 }
 const hardware = origin("hardwareSummary");
-const first = ["hardwareModel", "hardwareResolution"].map(id => bounds(id, hardware));
+const first = ["hardwareModel", "hardwareAvcLabel", "hardwareHevcLabel", "hardwareResolution"]
+  .map(id => bounds(id, hardware));
+for (const id of ["avcIndicator", "hevcIndicator"]) {
+  const [x,y] = origin(id);
+  first.push([hardware[0]+x, hardware[1]+y, 20,20]);
+}
 const clock = bounds("clockPillBorder"), eyebrow = bounds("eyebrow");
 const compat = ["hardwareCompat1", "hardwareCompat2"].map(id => bounds(id, hardware));
 // RenderHeader in Live mode fixes sectionSub to [0,88], 1044x26.
@@ -35,4 +40,11 @@ for (const scale of [1,2/3]) {
   for (const region of simultaneous)
     assert.ok(region[0]+headerOrigin[0] >= 0 && region[0]+region[2]+headerOrigin[0] <= 1920*scale);
 }
-console.log("PASS FHD/HD header regional geometry");
+for (let i=0; i<10; i++) {
+  const bg=attributes("navBg"+i), frame=attributes("navFrame"+i);
+  assert.equal(frame.frameWidth,bg.width);
+  assert.equal(frame.frameHeight,bg.height);
+  assert.equal(frame.visible,"false");
+  assert.equal(frame.translation ?? "[0,0]",bg.translation ?? "[0,0]");
+}
+console.log("PASS FHD/HD header and bounded rail frames");
