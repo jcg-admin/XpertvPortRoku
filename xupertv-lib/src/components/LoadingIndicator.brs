@@ -1,5 +1,9 @@
 sub init()
     m.busySpinner = m.top.FindNode("busySpinner")
+    if m.busySpinner <> invalid
+        poster = m.busySpinner.poster
+        if poster <> invalid then poster.ObserveField("loadStatus", "OnSpinnerArtworkReady")
+    end if
     OnSpinnerSizeChanged()
 end sub
 
@@ -40,4 +44,13 @@ sub OnSpinnerSizeChanged()
     end if
     poster.width = size
     poster.height = size
+end sub
+
+sub OnSpinnerArtworkReady()
+    ' Conservar las dimensiones declaradas si el arte nativo termina después.
+    if m.busySpinner = invalid then return
+    poster = m.busySpinner.poster
+    if poster = invalid or poster.loadStatus <> "ready" then return
+    if m.top.spinnerSize = invalid or m.top.spinnerSize <= 0 then return
+    OnSpinnerSizeChanged()
 end sub

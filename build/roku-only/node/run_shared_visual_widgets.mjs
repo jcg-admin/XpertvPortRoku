@@ -11,6 +11,9 @@ function extract(code, name) {
   assert.ok(value, name);
   return value[0];
 }
+assert.match(read("LoadingIndicator.brs"),
+  /poster\.ObserveField\("loadStatus", "OnSpinnerArtworkReady"\)/,
+  "Artwork callback is wired to the native BusySpinner poster");
 const settings = read("SettingsScreen.xml");
 const setup = read("SetupScreen.xml");
 const setupSpinner = setup.match(/<LoadingIndicator id="setupSpinner"[^>]*>/)?.[0];
