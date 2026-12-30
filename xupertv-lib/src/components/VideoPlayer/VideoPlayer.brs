@@ -2201,9 +2201,12 @@ function FmtTime(s as Integer) as String
     h = s \ 3600
     mn = (s mod 3600) \ 60
     sec = s mod 60
-    ss = Right("0" + sec.ToStr(), 2)
+    ss = sec.ToStr()
+    if sec < 10 then ss = "0" + ss
     if h > 0
-        return h.ToStr() + ":" + Right("0" + mn.ToStr(), 2) + ":" + ss
+        mm = mn.ToStr()
+        if mn < 10 then mm = "0" + mm
+        return h.ToStr() + ":" + mm + ":" + ss
     end if
     return mn.ToStr() + ":" + ss
 end function
