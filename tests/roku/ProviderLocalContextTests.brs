@@ -17,6 +17,10 @@ function MigrationRead(key as String) as String
     return m.data[key]
 end function
 function MigrationWrite(key as String, value as String) as Boolean
+    m.writeCalls++
+    for each attempt in m.failWriteAttempts
+        if m.writeCalls = attempt then return false
+    end for
     if m.failKey = key
         m.failKey = ""
         return false
@@ -25,9 +29,43 @@ function MigrationWrite(key as String, value as String) as Boolean
     return true
 end function
 function MigrationFlush() as Boolean
+    m.flushCalls++
+    for each attempt in m.failFlushAttempts
+        if m.flushCalls = attempt then return false
+    end for
+    m.durable = FormatJson(m.data)
     return true
 end function
+function MigrationGlobalHasField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+function MigrationGlobalSetField(field as String,value as Dynamic) as Boolean
+    if value = true and m.rejectTrue = true then return false
+    if value = true and m.lieTrue = true then return true
+    if value = false and m.rejectFalse = true then return false
+    m[field] = value
+    return true
+end function
+function MigrationGlobalAddFields(fields as Object) as Boolean
+    if m.rejectAdd = true then return false
+    if m.lieAdd = true then return true
+    for each field in fields
+        m[field] = fields[field]
+    end for
+    return true
+end function
+sub ResetMigrationAttempt(history as Object,favorites as Object,live as Object,progress as Object)
+    m.watchStorageUnavailable = false
+    m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failKey = ""
+    m.registry.failWriteAttempts = []
+    m.registry.failFlushAttempts = []
+    m.registry.durable = FormatJson(m.registry.data)
+end sub
 sub Main()
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
     m.failures = 0
     m.authorized = true
     first = BuildVerifiedWatchScope({userId:"technical-one",portalCode:"provider"},"provider")
@@ -61,7 +99,7 @@ sub Main()
     favorites = [{scope:oldScope,items:[{id:"favorite"}]}]
     live = [{scope:oldScope,provider:"provider",channelId:"one"}]
     progress = [{scope:oldScope,contentId:"one",position:42}]
-    m.registry = {data:{historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)},failKey:"",Exists:MigrationExists,Read:MigrationRead,Write:MigrationWrite,Flush:MigrationFlush}
+    m.registry = {data:{historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)},failKey:"",writeCalls:0,flushCalls:0,failWriteAttempts:[],failFlushAttempts:[],Exists:MigrationExists,Read:MigrationRead,Write:MigrationWrite,Flush:MigrationFlush}
     before = FormatJson(m.registry.data)
     m.registry.failKey = "favoritesScopedV1"
     pending = MigrateLegacyWatchContext("provider",first)
@@ -102,5 +140,101 @@ sub Main()
     MigrateLegacyWatchContext("provider",first)
     check_value("Existing local destination never merges legacy rows",before,m.registry.data.historyScopedV1)
     check_value("Mixed source and destination requires conservative recovery",invalid,PlanLocalWatchMigration(before,"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+    ' Una segunda falla al restaurar no debe consolidar la migración parcial.
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failKey = ""
+    m.registry.failWriteAttempts = [2,3]
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+    m.registry.failFlushAttempts = []
+    m.registry.durable = FormatJson(m.registry.data)
+    before = m.registry.durable
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Repeated rollback rejection retains exact pending scope",oldScope,pending)
+    check_value("Partial migration rollback is never flushed",0,m.registry.flushCalls)
+    check_value("Partial rollback does not consolidate staged data",true,before=m.registry.durable)
+    m.session = {portalCode:"provider",userId:"technical-two",watchScope:first,watchMigrationScope:pending,watchMigrationBinding:WatchMigrationBinding(pending,first)}
+    check_value("Uncertain storage does not authorize watch data",invalid,CurrentWatchScope())
+    RetryCachedWatchMigration()
+    check_value("Uncertain storage prevents another migration in same runtime",0,m.registry.flushCalls)
+    check_value("Uncertain storage preserves pending marker",pending,m.session.watchMigrationScope)
+    check_value("Uncertain storage retires shared global watch access",true,m.global.xprWatchStorageUnavailable=true)
+    m.watchStorageUnavailable = false
+    check_value("Another component cannot read uncertain storage",invalid,CurrentWatchScope())
+    ' Simular otro runtime: el guard en memoria no limita recuperación en frío.
+    m.watchStorageUnavailable = false
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false}
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failWriteAttempts = []
+    m.registry.failFlushAttempts = [1]
+    m.registry.durable = before
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Failed initial flush restores and confirms original values",true,m.registry.flushCalls=2 and m.registry.durable=before)
+    check_value("Confirmed rollback keeps proven legacy context readable",oldScope,CurrentWatchScope())
+    check_value("Confirmed rollback retains migration marker",oldScope,pending)
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failFlushAttempts = [1,2]
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Failed rollback flush retains migration marker",oldScope,pending)
+    check_value("Failed rollback flush denies uncertain watch storage",invalid,CurrentWatchScope())
+    check_value("Existing global field is retired on uncertain flush",true,m.global.xprWatchStorageUnavailable=true)
+    ' No modificar el registro si el guard compartido no puede reservarse.
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,rejectAdd:true}
+    before = m.registry.durable
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Rejected global allocation retains migration marker",oldScope,pending)
+    check_value("Rejected global allocation prevents registry mutation",true,m.registry.writeCalls=0 and m.registry.flushCalls=0 and m.registry.durable=before)
+    check_value("Unmodified storage retains proven legacy access",oldScope,CurrentWatchScope())
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false,rejectTrue:true}
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Rejected guard reservation retains migration marker",oldScope,pending)
+    check_value("Rejected guard reservation prevents registry mutation",true,m.registry.writeCalls=0 and m.registry.flushCalls=0 and m.registry.durable=before)
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false,rejectFalse:true}
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Confirmed migration may settle despite failed guard release",invalid,pending)
+    m.session = {portalCode:"provider",watchScope:first}
+    check_value("Failed guard release does not publish access",invalid,CurrentWatchScope())
+    m.watchStorageUnavailable = false
+    check_value("Failed guard release still denies another component",invalid,CurrentWatchScope())
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false,rejectFalse:true}
+    m.registry.failWriteAttempts = [2]
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Confirmed rollback retains exact pending binding",oldScope,pending)
+    check_value("Confirmed rollback with stuck guard denies access",invalid,CurrentWatchScope())
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = invalid
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Missing global guard retains previous binding without writes",true,pending=oldScope and m.registry.writeCalls=0 and m.registry.flushCalls=0)
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,lieAdd:true}
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Unobserved allocation cannot start migration",true,pending=oldScope and m.registry.writeCalls=0 and m.registry.flushCalls=0)
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false,lieTrue:true}
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Unobserved reservation cannot start migration",true,pending=oldScope and m.registry.writeCalls=0 and m.registry.flushCalls=0)
+
+    ResetMigrationAttempt(history,favorites,live,progress)
+    m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:"unknown"}
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Unknown global guard type cannot start migration",true,pending=oldScope and m.registry.writeCalls=0 and m.registry.flushCalls=0)
+    check_value("Unknown shared guard type denies watch access",invalid,CurrentWatchScope())
     print "FAILURES="; m.failures
 end sub

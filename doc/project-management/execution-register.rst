@@ -152,3 +152,18 @@ estricta de 64 hojas, 122,964 celdas, 166 fórmulas sin error y tres
 continuaciones lógicas, así como 233 unidades pendientes y el
 ancestro histórico no disponible. No se modifica el libro de
 forma directa ni se exporta de nuevo sin cambio material.
+
+Correcciones reproducidas durante la campaña física
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La campaña LAB-0013 no bloquea los frentes independientes.
+PM/BA conserva los identificadores de alcance AUD-02,
+SUB-02, SEC-01, RES-01 y UX-01: Media/Video corrigen la
+confirmación de idioma cuando el inventario llega tarde;
+Security/Library restringen el acceso a almacenamiento
+incierto antes de mutarlo y App separa esa condición de
+la renovación técnica. Los RED/GREEN y sus límites se
+registran en :doc:`/requirements/traceability`; Quality
+verifica las poblaciones independientes. No se atribuye
+evidencia nueva al paquete admitido. Ningún nuevo laboratorio
+se genera por esta corrección ni se anticipa aceptación física.

@@ -28,6 +28,9 @@ end sub
 function CurrentWatchScope() as Dynamic
     return m.cachedWatchScope
 end function
+function WatchStorageUnavailable() as Boolean
+    return m.cachedWatchStorageUnavailable = true
+end function
 sub RegisterAccount()
     m.activationStartedAfterHome = m.homeScreen.visible = true and m.homeScreen.start = true
     m.renewing = true
@@ -45,6 +48,7 @@ end function
 sub ResetStartup(cached as Boolean)
     m.cachedSession = cached
     m.cachedWatchScope = "existing-fixture-scope"
+    m.cachedWatchStorageUnavailable = false
     m.renewing = false
     m.portalRenewalRequired = false
     m.retryTimer = invalid
@@ -200,4 +204,14 @@ sub VerifyStartupScopeRecovery()
     FinishIntro()
     check_value("Fresh activated startup does not add a second repair for absent scope", true, m.activationEntries = 1 and m.homeScreen.visible)
     check_value("Fresh technical activation does not retry an unrelated cached migration", 0, m.cachedMigrationAttempts)
+
+    ResetStartup(true)
+    m.cachedWatchScope = invalid
+    m.cachedWatchStorageUnavailable = true
+    InitScene()
+    FinishIntro()
+    check_value("Uncertain watch storage preserves technical authorization", true, m.authDone and m.homeScreen.visible and m.authReads=1)
+    check_value("Uncertain watch storage must not force technical renewal", 0, m.activationEntries)
+    TryEnterHome()
+    check_value("Uncertain storage consumes startup repair without registration", true, not m.startupScopeRecoveryPending and m.activationEntries=0)
 end sub
