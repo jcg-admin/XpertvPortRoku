@@ -4,11 +4,9 @@
 Producto
 ========
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+:Alcance: organización técnica del producto; no constituye aprobación comercial.
 
-Identidad, alcance técnico y evolución sin nuevas decisiones comerciales.
+Identidad y evolución del canal autónomo, con evidencia local y física separadas.
 
 .. toctree::
    :maxdepth: 1
