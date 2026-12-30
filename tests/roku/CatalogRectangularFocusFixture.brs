@@ -20,7 +20,7 @@ function SafeStr(value as Dynamic) as String
     return value.ToStr()
 end function
 sub SetupPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String)
-    node.width = w : node.height = h
+    node.width = w : node.height = h : node.loadDisplayMode = mode
 end sub
 sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String, container = invalid as Dynamic, retireOnHide = false as Boolean)
     SetupPoster(node,item,w,h,mode)
@@ -79,7 +79,9 @@ sub Main()
     MakeTileGrid(true)
     frames=VisibleFrames(m.gridArea.children[0])
     valid=false
-    if frames.Count()=1 then valid=FrameMatches(frames[0],-4,-4,TILE_W()+8,POSTER_TILE_H()+TILE_LABEL_H()+8)
+    expectedHeight = POSTER_TILE_H()
+    if UsesSafeGridLayout() then expectedHeight = 326
+    if frames.Count()=1 then valid=FrameMatches(frames[0],-4,-4,TILE_W()+8,expectedHeight+TILE_LABEL_H()+8)
     check_value("Catalog renders one rectangular frame outside the selected poster",true,valid)
     check_value("Initially unfocused row has no visible frame",0,VisibleFrames(m.gridArea.children[1]).Count())
     m.gridIdx=1
@@ -104,5 +106,37 @@ sub Main()
     if frames.Count()=1 then valid=FrameMatches(frames[0],522,0,58,64)
     check_value("Right to favorite outlines only the star cell",true,valid)
     check_value("Presentation cannot retune or move active channel",1,m.gridIdx)
+    if IncludeSafeGridLayout() then CheckSafePosterGrid()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckSafePosterGrid()
+    m.navIdx = 0 : m.region = "grid" : m.gridIdx = 9 : m.rowOffset = 0
+    m.items = []
+    for index = 0 to 14
+        m.items.Push({contentId:index.ToStr(),name:"Título " + index.ToStr()})
+    end for
+    m.gridArea = NewVisual("Group") : m.gridArea.translation = [40,250]
+    m.railLayoutWidth = 300 : m.railExtraContentWidth = 0
+    m.tileGridSignature = ""
+    MakeTileGrid(true)
+    last = m.gridArea.children[9]
+    frame = VisibleFrames(last)[0]
+    bottom = m.gridArea.translation[1] + last.translation[1] + frame.translation[1] + frame.frameHeight
+    check_value("Expanded poster grid maintains the bottom safe margin including focus",true,bottom <= 1040 and m.gridArea.children.Count() = 10)
+    check_value("Poster projection retains aspect-preserving fill and identity",true,last.children[2].loadDisplayMode = "scaleToFill" and m.renderedTiles[9].key = "9")
+    m.railLayoutWidth = 152 : m.railExtraContentWidth = 148
+    MakeTileGrid(true)
+    compact = m.gridArea.children[9]
+    compactFrame = VisibleFrames(compact)[0]
+    compactRight = m.railLayoutWidth + m.gridArea.translation[0] + compact.translation[0] + compactFrame.translation[0] + compactFrame.frameWidth
+    check_value("Rail-width change reforms the same ten cards without clipping",true,compact.translation[0] > last.translation[0] and compactRight <= 1880 and m.renderedTiles[9].key = "9" and m.gridArea.children.Count() = 10)
+    m.gridArea.translation = [40,270]
+    MakeTileGrid(true)
+    reflow = m.gridArea.children[9]
+    reflowFrame = VisibleFrames(reflow)[0]
+    check_value("Grid origin change reduces height and invalidates old render geometry",true,reflowFrame.frameHeight < compactFrame.frameHeight and m.gridArea.translation[1] + reflow.translation[1] + reflowFrame.translation[1] + reflowFrame.frameHeight <= 1040)
+    m.rowOffset = 1 : m.gridIdx = 14
+    MakeTileGrid(true)
+    check_value("Scrolling retains exact row offset and selected identity",true,m.renderedTiles[0].idx = 5 and m.renderedTiles[9].idx = 14 and m.renderedTiles[9].key = "14" and VisibleFrames(m.gridArea).Count() = 1)
 end sub

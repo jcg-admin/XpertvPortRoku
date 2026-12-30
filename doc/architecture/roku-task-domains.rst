@@ -442,7 +442,15 @@ dentro del área segura. Para Live se centra el indicador sobre la
 huella de video de la vista previa existente, sin banda opaca;
 el contenedor retira explícitamente cualquier indicador antes de
 reemplazar el área. La composición física, incluida la escala
-aplicada por firmware, permanece sin cualificar. El verificador de fronteras comprueba ubicación,
+aplicada por firmware, permanece sin cualificar. El colaborador
+``components/HomeScreen/CatalogTileLayout.brs`` calcula el espacio
+de las portadas del catálogo incluyendo los cuatro píxeles del
+marco, rótulo y separación. Con el origen lógico usual, los 790
+píxeles disponibles para dos filas requieren limitar la imagen a
+326 píxeles de altura. La firma de renderizado incorpora las
+dimensiones calculadas para recrear las tarjetas cuando cambia el
+área, sin cambiar el número de columnas, el desplazamiento o la
+selección. Live conserva su presentación específica. El verificador de fronteras comprueba ubicación,
 declaración y consumidor exclusivos; los arneses de reproducción
 histórica conservan la selección explícita de la ruta antigua si
 el corte reproducido aún la utiliza.

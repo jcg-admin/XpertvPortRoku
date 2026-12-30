@@ -1,11 +1,11 @@
 /** Verifica los nodos de foco creados por catálogo y guía de Vivo. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
-import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,mode="green"]=process.argv.slice(2);
-assert.ok(["red","green"].includes(mode));
+assert.ok(["red","green","layout-red"].includes(mode));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const names=["MakeTileGrid","RenderFullLivePanel","ApplyTileCodecBadge","CategoryDisplayName","VisRows","IsVodSection"];
@@ -14,6 +14,12 @@ const routines=names.map(name=>{
     assert.ok(result,name);
     return result[0];
 });
+const modulePath="components/HomeScreen/CatalogTileLayout.brs";
+const boundedLayout=existsSync(join(source,modulePath));
+const includeLayout=boundedLayout || mode==="layout-red";
+if(boundedLayout) routines.push(read(modulePath));
+routines.push(`function IncludeSafeGridLayout() as Boolean\nreturn ${includeLayout}\nend function`,
+              `function UsesSafeGridLayout() as Boolean\nreturn ${boundedLayout}\nend function`);
 const theme=read("source/VisualTheme.brs").replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m,"");
 const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
 const work=mkdtempSync(join(tmpdir(),"xpr-catalog-rectangular-focus-"));
@@ -24,5 +30,7 @@ try {
     assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
     process.stdout.write(result.stdout);
     const outcomes=[...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-    assert.deepEqual(outcomes,mode==="red"?["FAIL","PASS","FAIL","PASS","FAIL","FAIL","PASS"]:Array(7).fill("PASS"));
+    const legacy=mode==="red"?["FAIL","PASS","FAIL","PASS","FAIL","FAIL","PASS"]:Array(7).fill("PASS");
+    const layout=mode==="layout-red"?["FAIL","PASS","FAIL","FAIL","PASS"]:Array(5).fill("PASS");
+    assert.deepEqual(outcomes,includeLayout?[...legacy,...layout]:legacy);
 } finally {rmSync(work,{recursive:true,force:true});}
