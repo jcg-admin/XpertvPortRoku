@@ -114,6 +114,7 @@ sub SeekBy(secs as Integer)
     ' Un destino idéntico no reemplaza la reanudación ni el intento actual.
     if target = base then return
     if target = posn and prior = invalid then return
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodRetrySeek = invalid
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid
         if m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial

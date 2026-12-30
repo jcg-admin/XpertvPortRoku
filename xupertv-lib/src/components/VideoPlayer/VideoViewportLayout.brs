@@ -1,6 +1,7 @@
 sub OnDisplayMode(event as Object)
     mode = SafeStr(event.GetData())
     if mode <> SafeStr(m.top.displayMode) then return
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     if mode = "vod-mini"
         if CanPresentVodRetainedPause(SafeStr(m.top.vodContentId), SafeStr(m.top.vodSeriesContentId)) then ApplyVodMiniViewport()
         return
