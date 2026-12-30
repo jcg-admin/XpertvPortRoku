@@ -32,7 +32,7 @@ for (const scale of [1, 2/3]) {
   for (const rect of [status,cancellation])
     assert.equal((rect[0]+rect[2]/2)*scale, 960*scale, "Setup text centered");
 }
-for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 10]]) {
+for (const [background, frame, total] of [["categoryBg", "categoryFrame", 8], ["optBg", "optFrame", 11]]) {
   for (let i = 0; i < total; i++) {
     const bg = settings.match(new RegExp(`<Rectangle id="${background}${i}" translation="([^"]+)" width="(\\d+)" height="(\\d+)"`));
     const focus = settings.match(new RegExp(`<FocusFrame id="${frame}${i}" translation="([^"]+)" frameWidth="(\\d+)" frameHeight="(\\d+)" visible="false"`));
