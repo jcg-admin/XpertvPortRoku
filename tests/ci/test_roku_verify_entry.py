@@ -54,7 +54,7 @@ RUNNERS = (
     ("run_vod_seek_intent.mjs", "green"),
     ("run_vod_seek_burst.mjs", "green"),
     ("run_vod_pause_ownership.mjs", "green"),
-    ("run_vod_unknown.mjs", "deferred-green"),
+    ("run_vod_unknown.mjs", "deferred-rejected-green"),
     ("run_vod_return_origin.mjs", "green"),
     ("run_vod_retained_pause.mjs", "green"),
     ("run_vod_retained_detail.mjs", "green"),

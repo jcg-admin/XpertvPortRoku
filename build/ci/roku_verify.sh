@@ -165,7 +165,7 @@ run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
 run_directed run_vod_seek_burst green
 run_directed run_vod_pause_ownership green
-run_directed run_vod_unknown deferred-green
+run_directed run_vod_unknown deferred-rejected-green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
