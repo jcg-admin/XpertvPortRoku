@@ -16,3 +16,12 @@ La referencia metodológica examinada es ehangor, rama develop. Se reutiliza el 
 * `Relaciones semánticas <https://github.com/NestorMonroy/ehangor/blob/develop/doc/knowledge-base/traceability/semantic-relations.rst>`_.
 
 La estrategia y los logs examinados están descritos en :doc:`/engineering/documentation-strategy`.
+
+Para referencias técnicas ya autorizadas, consulta
+:doc:`/standards/references-and-external-research` (procedencia,
+uso y límites de Library) y
+:doc:`/engineering/multiplatform-reference-custody` (inventario
+canónico de custodia). La interpretación de las referencias para la
+separación anfitrión/biblioteca está en
+:doc:`/architecture/roku-task-domains`. No se duplican fuentes ni
+se infiere aceptación de producto por consultar una referencia.
