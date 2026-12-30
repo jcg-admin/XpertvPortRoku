@@ -287,18 +287,38 @@ sub CheckLiveCategorySearch()
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
     OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
     check_value("Late keyboard result cannot replace another category search", true,m.liveSearch.query = "missing" and not LiveCategorySearchActive() and m.player.channelCode = "active")
+    m.catIdx = 0
+    HandleRemoteKey("OK")
+    oldDlg = m.liveSearchDialog.node
+    oldDlg.text = "old scope"
+    RetireLiveCategorySearchDialog()
+    m.liveSearch = invalid
+    m.testScope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    HandleRemoteKey("OK")
+    newDlg = m.liveSearchDialog.node
+    check_value("Replacement scope search has no inherited text", true,newDlg.text = "" and oldDlg.close = true and oldDlg.detached = 2)
+    OnLiveCategorySearchButton({node:oldDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode})
+    check_value("Old dialog callbacks never accept or retire the replacement owner", true,m.liveSearchDialog.node.IsSameNode(newDlg) and not m.liveSearchDialog.accepted and not newDlg.close)
+    newDlg.text = "active"
+    OnLiveCategorySearchButton({node:newDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode})
+    check_value("New scope keyboard admits only new text and restores input focus", true,m.liveSearchDialog = invalid and m.liveSearch.query = "active" and m.gridIdx = 0 and m.top.focus and newDlg.detached = 2)
 end sub
 function IsHomeShelf(kind = "" as String) as Boolean
     return false
 end function
 
 function MakeLiveSearchKeyboard() as Object
-    return {text:"",ObserveField:LiveSearchObserve,UnobserveField:LiveSearchUnobserve,IsSameNode:LiveSearchSameNode,token:"keyboard"}
+    if m.keyboardSeq = invalid then m.keyboardSeq = 0
+    m.keyboardSeq++
+    return {text:"",ObserveField:LiveSearchObserve,UnobserveField:LiveSearchUnobserve,IsSameNode:LiveSearchSameNode,token:m.keyboardSeq,close:false,detached:0}
 end function
 function LiveSearchObserve(field as String, callback as String) as Boolean
     return true
 end function
 sub LiveSearchUnobserve(field as String)
+    m.detached++
 end sub
 function LiveSearchSameNode(other as Object) as Boolean
     return m.token = other.token
