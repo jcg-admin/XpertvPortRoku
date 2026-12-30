@@ -209,10 +209,10 @@ sub Main()
     check_value("Focus metadata does not replace an active request", "pending-focus", m.itemTask.id)
     ArrangeCache()
     key=CurrentVodPageCacheKey()
-    m.rawItems=[{contentId:"private-page",name:"Visible",url:"https://fixture.invalid/video.m3u8",license:{token:"private-marker"},posterUrl:"https://fixture.invalid/art.jpg"}]
+    m.rawItems=[{contentId:"private-page",name:"Visible",programType:"movie",type:"1",contentVersion:"version-2",url:"https://fixture.invalid/video.m3u8",license:{token:"private-marker"},posterUrl:"https://fixture.invalid/art.jpg"}]
     RememberVodPageCache(key,800)
     check_value("Page retention excludes playback and license payloads",true,Instr(1,FormatJson(m.vodPageCache[key]),"private-marker")=0 and Instr(1,FormatJson(m.vodPageCache[key]),"video.m3u8")=0)
-    check_value("Allowed page presentation remains restorable",true,RestoreVodPageCache(801) and m.rawItems[0].name="Visible" and m.rawItems[0].posterUrl="https://fixture.invalid/art.jpg")
+    check_value("Allowed page presentation remains restorable",true,RestoreVodPageCache(801) and m.rawItems[0].contentId="private-page" and m.rawItems[0].programType="movie" and m.rawItems[0].type="1" and m.rawItems[0].contentVersion="version-2" and m.rawItems[0].name="Visible" and m.rawItems[0].posterUrl="https://fixture.invalid/art.jpg")
     m.rawItems=[{contentId:"foreign",name:"Foreign",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
     RememberVodPageCache(key,802)
     check_value("Contradictory scoped row cannot replace last valid page",true,RestoreVodPageCache(803) and m.rawItems[0].contentId="private-page")
