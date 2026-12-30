@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from openpyxl import load_workbook
+from project_management_text_continuation import verify_observed_continuation
 
 FIRST = 6
 RANGE = re.compile(r"(?:'([^']+)'|([^!]+))!\$([A-Z]+)\$(\d+):\$([A-Z]+)\$(\d+)")
@@ -120,6 +121,8 @@ def main():
     book = load_workbook(args.workbook)
     cached = load_workbook(args.recalculated, data_only=True)
     assert book.sheetnames == cached.sheetnames == list(sheets)
+    for version in (book, cached):
+        verify_observed_continuation(data, lambda name, row, col: version[name].cell(row, col).value)
     checked_cells = 0
     for name, sheet in sheets.items():
         if name == "Dashboard":
@@ -148,6 +151,7 @@ def main():
         "data_cells_compared": checked_cells,
         "dashboard_formulas_verified": checked_formulas,
         "formula_errors": errors,
+        "logical_continuations_verified": len(data.get("logical_long_cells", [])),
         "candidate_sha256": hashlib.sha256(args.recalculated.read_bytes()).hexdigest(),
         "audit": data["summary"]["requirements_audit"],
     }, indent=2))
