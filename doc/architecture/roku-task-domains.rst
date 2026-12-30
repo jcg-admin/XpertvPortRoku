@@ -308,7 +308,7 @@ por propietario, generación o intento según su contrato. Mantén la
 presentación y las decisiones de usuario fuera del worker. En
 particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
 del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
-es compartido: no se duplica para autenticación, catálogo y reproducción.
+es compartido: no se duplica para inicialización técnica, catálogo y reproducción.
 
 El sondeo de códec vive bajo ``HomeScreen/``, no bajo
 ``VideoPlayer/``. Portal conserva la frontera compartida ``portal/``.
@@ -559,3 +559,102 @@ Dentro de ``playlet-lib/src/components/`` se observa:
 La adaptación es la propiedad del código y la cercanía de los
 colaboradores, no copiar el árbol completo, sus complementos de
 BrighterScript, su sistema de trabajos ni sus servicios.
+
+Contexto técnico de persistencia sin cuentas propias
+---------------------------------------------------
+
+Dirección aclaró el 30 de diciembre de 2026 que la arquitectura
+del canal no incorpora login, registro, cuentas propias, perfiles
+ni autenticación adicional. La inicialización y renovación de
+sesión del proveedor son fronteras técnicas; no constituyen un
+servicio de identidad humana de XPR. La privacidad y autorización
+de recursos y el PIN parental se mantienen.
+
+La identidad de persistencia prevista para datos locales debe ser
+estable por contexto técnico autorizado del proveedor/configuración,
+incluido el caso sin identificador verificable de usuario. No
+derivarla de credenciales, tokens, sesión volátil o URLs privadas.
+Separar identidad persistente del dueño/época de peticiones
+asíncronas: renovar sesión no debe borrar progreso ni permitir
+un callback retirado; cambiar contexto debe retirar dueño y
+evitar mezclar datos. No migrar registros ambiguos. Los arneses
+previos de scope/account conservan su alcance histórico; no
+demuestran el fallback de identidad hasta que Engineering y
+Quality lo implementen y verifiquen en el corte exacto.
+
+Evolución deliberada de contextos (Dirección, 00:14)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**AS-IS al corte integrado 5f79d730:** la infraestructura de
+persistencia existente verifica un alcance derivado de datos del
+proveedor. En ``WatchPersistenceContext.brs``, BuildVerifiedWatchScope
+y CurrentWatchScope aún consultan el campo técnico userId de la
+sesión. En PortalSessionState se usa en la validación y carga de
+datos de sesión del proveedor. Esto caracteriza el contrato actual,
+no establece un requisito de cuenta XPR ni de identidad humana;
+tampoco demuestra que la persistencia local funcione sin ese campo.
+
+**TO-BE vigente:** una aplicación autónoma con contexto local
+predeterminado, estable por proveedor/configuración autorizados
+aun sin userId verificable. Se conserva la autorización técnica
+necesaria para consultar el servicio, sin login propio, perfiles
+ni sincronización. El valor predeterminado no es un usuario
+ficticio. Si una configuración es ambigua, no unir registros
+históricos ni ampliar acceso. La política de retención y aislamiento
+se comprueba mediante cambio de proveedor/configuración, renovación
+de sesión y arranque frío, sin datos sensibles en registros.
+
+Las siguientes fronteras son conceptuales y no obligan a crear
+clases, nodos, interfaces ni un árbol nuevo:
+
+.. list-table:: Responsabilidades y evolución
+   :header-rows: 1
+   :widths: 20 43 37
+
+   * - Frontera
+     - Responsabilidad vigente
+     - Extensión eventual, no implementada
+   * - Provider
+     - Identidad/configuración técnica estable y disponibilidad;
+       no almacena progreso ni decide un perfil.
+     - Adaptadores adicionales sólo por necesidad aprobada.
+   * - Session
+     - Autorización técnica, renovación y época del dueño;
+       no es identidad persistente.
+     - Integración de autenticación propia sólo si Dirección
+       aprueba producto y política de acceso independientes.
+   * - Profile
+     - Contexto local predeterminado implícito; sin selector,
+       registro ni entidad de usuario.
+     - Perfiles múltiples/infantil, ámbito de preferencias y
+       gestión de identidad, sólo tras autorización.
+   * - Persistence
+     - Identidad local estable, esquema, límites, escritura/lectura,
+       limpieza explícita y migración conservadora.
+     - Sincronización remota, resolución de conflictos y
+       migraciones multiperfil sólo bajo diseño y autorización
+       nuevos; no se reserva una API de red anticipadamente.
+   * - Playback
+     - Progreso confirmado, intento, posición y observadores;
+       consume contexto autorizado sin conocer login o secretos.
+     - Podría recibir preferencias de otro contexto futuro
+       mediante el contrato vigente, sin asumir cuenta humana.
+
+SRP distingue identidad estable de sesión volátil, decisión de
+perfil y dueño del intento. OCP y DIP se aplican en los puntos
+de decisión existentes: evitar que los consumidores de progreso,
+favoritos, historial y Video dependan directamente del campo
+userId o de particularidades del proveedor cuando no sean parte
+del contrato técnico. Mantener funciones y datos propios y
+admitir dobles de prueba; no incorporar contenedores de inyección,
+jerarquías de perfiles, servidores o capas genéricas por si acaso.
+KISS y YAGNI: conservar el monolito modular y resolver sólo la
+necesidad actual; evaluar extensión cuando exista un caso aprobado
+y evidencia de necesidad.
+
+El diseño no concede permisos nuevos, no introduce un servicio
+externo obligatorio ni cambia el hito LAB-0013. Las futuras
+preferencias por perfil, restricciones infantiles diferenciadas
+del PIN actual, sincronización y autenticación propia son opciones
+de evolución, no requisitos comprometidos. No modificar el alcance
+vigente para prepararlas ni declarar que existen.

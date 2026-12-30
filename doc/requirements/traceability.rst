@@ -157,150 +157,166 @@ controles sin destino, búfer/porcentaje inventados y Bridge obligatorio,
 según la autorización; no se descarta el objetivo funcional si requiere
 una alternativa soportada.
 
+Conciliación de Dirección, 30 de diciembre de 2026: se inspeccionaron
+las 27 etiquetas del despacho v1.0.0 contra la referencia integrada
+5f79d730fea95788e2391b26ed7e2b5cee0ab5d5 (PR37–39) y su
+planificación inmediata 33adbf2c. Los OID del corte integrado citados
+en la tabla se comprueban en develop; los antecedentes de informes
+con otra identidad Git se conservan como referencias históricas, no
+como pines de admisión. Las pruebas dirigidas se vinculan
+por alcance, no se proclama una nueva campaña ejecutada por esta
+revisión documental. La integración reconocida de Dirección no
+equivale a aceptación. En todas las filas, aceptación pendiente;
+la física posterior permanece NOT_RUN salvo los antecedentes de
+LAB-0011, conservados como observaciones históricas. LAB-0013 no
+seleccionado, ni construido ni admitido. Las verificaciones sólo
+posibles en dispositivo no impiden construir una vez cumplidos los
+P0 de implementación técnicamente ejecutables y los gates vigentes.
+
 .. list-table:: Etiquetas del despacho y disposición por alcance
    :header-rows: 1
    :widths: 10 13 21 30 26
 
    * - Etiqueta / prioridad
-     - AS-IS
+     - Implementación al corte
      - Clave / especialidad
      - Evidencia y TO-BE
-     - Dimensiones al nuevo corte
+     - Evidencia integrada y alcance residual
    * - UX-01 / P0
      - parcial
      - startup-remote-config-boundary / App/Network
-     - Bootstrap/error local; LAB0011 instalación y arranque parciales. Recuperación sesión/red, sin espera indefinida ni acceso no autorizado.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 PASS físico parcial; posterior NOT_RUN; aceptación pendiente.
+     - Bootstrap/error local; LAB0011 instalación y arranque parciales. Inicialización técnica y recuperación proveedor/red sin login propio, espera indefinida ni acceso no autorizado.
+     - Bootstrap local, activación/propiedad y reintento Portal integrados (run_embedded_library_bootstrap, run_owned_cold_startup, run_portal_activation_owner, run_portal_retry_rearm). Falta recorrido enlazado de inicialización técnica, disponibilidad del proveedor/red perdida/restablecida, cancelación y estados claros de recuperación/error. LAB0011 arranque PASS parcial; físico posterior NOT_RUN. App/Portal/Network.
    * - UX-02 / P0
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
      - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - Foco, overlay, viewport y sidebar integrados; run_catalog_overlay_focus, run_spinner_viewport, run_vod_mini_viewport, run_settings_sidebar. Falta comparación visual transversal de todas las pantallas, tokens y texto largo; HD/FHD, salida 4K y mando físico NOT_RUN.
    * - UX-03 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
-     - 1a5e03cc y 51bc8571: portada/sinopsis; mini era pendiente al corte anterior. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
-     - 5620a742 incorpora apertura de ficha 16:9 para Video nativo retenido y pausado; sin confirmar imagen visible. QA local dirigida; z-order/HD/FHD y Roku físico NOT_RUN.
+     - 1a5e03cc y 51bc8571: portada/sinopsis. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
+     - Portada/sinopsis y apertura mini pausada cb55fed8 integradas. run_vod_detail_poster, run_vod_detail_title, run_vod_mini_viewport. Falta ficha cinematográfica inicial panorámica/placeholder, favorito película/serie, acciones contextuales sustentadas y composición completa; frame/z-order físico NOT_RUN.
    * - UX-04 / P0
-     - parcial
+     - parcial, mini retenido implementado
      - live-vod-attempt-state / Video/Architecture
      - Live embebido y arranque VOD existentes. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
-     - 0047450f/3ef41067: apertura mini sólo del dueño de pausa confirmada; restaurar fullscreen antes de reanudar, conservar foco y transporte separados. Viewport 9/9, dueño retenido 18/18 (5 mini incluidos); no acredita frame físico.
+     - PR37–39: pausa confirmada, apertura retenida, restauración fullscreen antes de reanudar; viewport9/9, retained18/18 (5 mini). run_vod_return_origin y run_vod_retained_detail. Falta recorrido con cambio de pista/error/recreación y presión de recursos; frame, sonido y minuto físico NOT_RUN. No autoplay en ficha.
    * - UX-05 / P0
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
-     - PR37 y dc24aecd/9bbeeadc revocan reproducción (69/69 previo); 88e40550 catálogo/búsqueda 13/13. e2fbd011 restaura ID único y offset acotado de VOD en alcance vigente (24/24); duplicado/ausente vuelve al primero. Físico NOT_RUN.
+     - Revocación reproducción69/69, catálogo/búsqueda13/13 y foco VOD ID único24/24 integrados. Falta retornar consulta/filtros/foco/scroll completo en todas las vistas, cancelación/límite y guardado/liberación al salir; físico NOT_RUN.
    * - VID-01 / P0
-     - defecto físico abierto
+     - implementado localmente
      - playback-track-controls / Video
      - LAB0011 fallo reportado; dc3a9047 usa transporte existente. Play/Pause directo una operación sin menú, con OSD oculto o visible.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - Transporte directo y foco integrados: dc3a9047, run_vod_control_focus, run_player_options y run_video_position_owner. Falta comprobar entrada real PLAY/PAUSE con OSD visible/oculto y teclado remoto; fallo LAB0011 histórico, físico posterior NOT_RUN.
    * - VID-02 / P0
-     - defecto físico abierto
+     - parcial
      - lab-vod-compatible-startup / Video/Media
      - LAB0011 VOD-002; 8977481d y 83cf08e8 distinguen intención y posición. Seek ambos sentidos y ráfagas, aterrizaje, tolerancia y continuidad observados.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - Seek por intención/posición observada integrado, run_finite_seek observed-green y run_vod_seek_intent; 7 casos seek de LAB0012. Falta tolerancia por fuente, ráfagas, continuidad real y confirmar que VOD-002 no se dispara indebidamente; fallo LAB0011, posterior NOT_RUN.
    * - VID-03 / P0
      - parcial
      - playback-source-recovery / Video
      - run_finite_seek.mjs y run_seek_context.mjs existentes. Pausa/búfer y near-end: destino acotado, sin herencia de título.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - Guardas de seek durante pausa, startup y destino acotado: run_finite_seek, run_vod_seek_intent, run_video_position_owner. Falta recorrido combinado pausa/búfer/near-end con preservación de intención y duración desconocida; físico NOT_RUN.
    * - VID-04 / P0
      - parcial
      - lab-vod-buffering-overlay / Video/Network
      - 83cf08e8 y 7da30a3c: indicación seek/carga local. Distinguir arranque, espera y recuperación; error terminal, conservar progreso.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - Watchdog y proyección inicial/rebuffer integrados: run_vod_watchdog mature-recovery-green, run_playback_status_projection foreground/rebuffer, run_vod_first_error; LAB0012 rebuffer22. Falta transición completa fallo/recuperación con progreso confirmado y mensajes acotados por fuentes; físico NOT_RUN.
    * - VID-05 / P0
      - parcial
      - native-media-selection / Media
      - Selección declarada/nativa y ensayos HLS/MP4/TS sintéticos. Matriz AVC/HEVC por equipos, no asumir decode ni dependencia Bridge.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - DirectPlay y evidencia codec/altura/AVC integrados: run_codec_identity, run_vod_score_capability, run_avc_capability_evidence, run_vod_variant_height. Loopback histórico 4 formatos ≠ decodificación Roku. Falta selección efectiva AVC/HEVC por variante real, límites equipo y autonomía; físico NOT_RUN. Spike transcode separado.
    * - RES-01 / P0
-     - defecto físico abierto
+     - parcial
      - storage-preferences-boundary / Library/Video
      - LAB0011 reinicio reportado; d0010cb4 y 0025d7bd elección/posición/duración local. Reabrir/reiniciar con minuto confirmado; cero explícito o sin dato.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - Registry contexto técnico verificable, elección reanudar/reiniciar, progreso observado: run_vod_watch_scope, run_vod_resume_choice, run_vod_watch_progress; LAB0012 12 progreso/21 elección. Falta consumidor Inicio/retirar progreso y reapertura real/reinicio canal, fallo LAB0011 histórico; posterior NOT_RUN.
    * - RES-02 / P0
      - parcial
      - live-vod-attempt-state / Video/Audio
      - Propiedad, elección y progreso locales en 4b4ee655. Cambiar calidad/audio y error preserva pausa, posición/pistas; aviso retirado rechazado.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - Dueño, posición, retirada y recuperación integrados: run_native_audio_request, run_terminal_video_renewal, run_video_position_owner, run_vod_watch_scope. Falta recorrido calidad/audio/subtítulo/formato/error que preserve pausa, minuto y pistas efectivas sin avisos retirados; físico NOT_RUN.
    * - AUD-01 / P0
-     - defecto físico abierto
+     - parcial
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - 87682a2c resumen muestra pista observada o no confirmada, distingue inventario disponible y pendiente: 12/12 local. Audio oído/idioma físico y aceptación pendientes.
+     - run_native_audio_request route/menu/ownership, run_audio_tracks_owner effective-green y resumen 87682a2c 12/12 integrados. Falta cambio audible con posición/pausa preservada y recuperación de selección fallida; fallo físico LAB0011 histórico, posterior NOT_RUN.
    * - AUD-02 / P0
-     - defecto físico abierto
+     - parcial
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - 87682a2c resumen VOD observado 12/12 local; no transfiere prueba de cambio real de pista, audibilidad ni idioma en serie. Físico NOT_RUN.
+     - Misma frontera nativa con pistas por ID, inventario y marca efectiva; run_ts_audio_roster anchor-green, run_audio_tracks_owner. Falta recorrido por episodio, cambio de fuente y audio audible/idioma real; no sumar 12/12 resumen como segunda campaña. LAB0011 fallo, posterior NOT_RUN.
    * - SUB-01 / P0
-     - defecto físico abierto
+     - parcial
      - subtitle-position-boundary / Audio
      - LAB0011 subtítulos no visibles; arneses SRT/UTF8. Cues visibles, sincronizados y ajustables; apagar sin residuos.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - SRT lifecycle/cache/encoding, payload, selección y status integrados; BOM UTF-8 malformado rechazado. Falta flujo de descarga autorizada/render, tamaño/offset persistible y verificación perceptual; LAB0011 no visible, físico posterior NOT_RUN.
    * - SUB-02 / P0
      - parcial
      - subtitle-position-boundary / Audio/Video
      - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
-     - dd5e1487 conserva selección y offset SRT, pero limpia texto/cursor con playhead desconocido: 8/8 local. Sin acreditar sincronía, visibilidad física ni aceptación.
+     - 61df1fbf reloj no observado limpia texto/cursor sin perder selección/offset, 8/8; run_caption_clock, run_caption_roster, run_subtitle_lifecycle. Falta zona segura/OSD y sincronía real durante seek, audio/calidad y cambio episodio; físico NOT_RUN.
    * - SER-01 / P0
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - b3028b25 rail horizontal y foco de temporadas, carga sólo al confirmar destino: 7/7 dirigidos y poblaciones vecinas 124/124 y 40/40 separadas. Geometría/foco físicos NOT_RUN.
+     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. Falta fila de episodios panorámica/arte, metadatos y retorno visual de temporada exacta, lista desde reproductor; físico NOT_RUN.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
-     - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 4e1a3ef1 modo opt-in 10 s; 609d1b9c/7158b6a0 navegan límites de temporadas adyacentes ya cargadas mediante padre+hijo exactos: Home59/59, menú12/12, progreso45/45 separados. a5afebe6 añade carga asíncrona de temporada adyacente conocida con dueño validado: Home73/73, menú13/13, terminal47/47. 8267527b caracteriza el extremo original antes de admitir: Home84/84 y regresiones47/47, poblaciones separadas. Físico NOT_RUN.
+     - Rail inicialmente sin destinos acreditados; TO-BE destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
+     - Manual/fin con opt-in temporizado10s, previa confirmación; temporada adyacente cargada y resolución itemData a5afebe6, límite estricto8267527b Home84/84, regresiones47/47. Falta aviso antes del fin fiable por posición (no cuenta regresiva tras fin como equivalente), cancelación/seek/pausa/OSD y físico NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
-     - f3cb242a integra estado de arte del grid con dueño: QA 14/14 local. No acredita toda la carga de catálogo ni el dispositivo; integración pública del corte pendiente.
+     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - 26f29dab instantáneas VOD por cuenta/columna/género, 4 entradas/128 filas/120 s (16/16); e2fbd011 restaura foco de ID único y offset acotado (24/24), fallback primer elemento si duplicado/ausente. Rendimiento/red/físico pendientes.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
-     - PR31 comunicado; run_search_result_owner.mjs dueño local. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - PR31 integrado; run_search_result_owner.mjs. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
+     - PR31 recuperación de página parcial y dueño de consulta integrados; run_search_result_owner y SearchCatalog. Falta experiencia integral con consulta visible, filtros y retorno de resultados/foco/scroll; sugerencias sólo reales, privacidad y fallo de página; físico NOT_RUN.
    * - HOME-01 / P1
-     - nuevo
+     - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - PR36 previo; 8107b887/d49ae892 historial por cuenta 17/17 previo; 27937ed1 favoritos por cuenta y PIN retirado en alcance 12/12. Consumidor Inicio integral y UX física pendientes; no aceptación.
+     - Identidad por contexto técnico, historial17/17, favoritos/PIN12/12, progreso y elección ya integrados. HomeScreen LoadCategoriesForSection/RenderHeader aún usa catálogo Recomendados, no rail Continuar viendo; faltan consumidor, retirar progreso, filas reales y favoritos multimedia. El aislamiento previo es parcial; falta el contexto estable sin ID de usuario de la nueva directiva, además de privacidad/físico.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
      - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
-     - 96f64476 último canal confirmado por cuenta verificada, restaura sólo cuenta vigente y bloquea escritura obsoleta: 13/13, vecinos 10/15/25. Conserva legado; no acredita la restauración en Roku físico.
+     - Último canal por contexto técnico 2921d4f5 13/13 y vecinos10/15/25 integrados, run_last_live_scope, run_live_item_observer_owner. Falta vista previa/composición completa y búsqueda canal, imagen/sonido/avance y foco; entrada Favoritos aún puede sintonizar automáticamente. Físico NOT_RUN.
    * - SET-01 / P1
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
-     - 5f979047 borrado explícito sólo de cuenta verificada vigente 13/13, preserva otras cuentas y legado. 86c1af89 preferencia de oferta episódica apagada por defecto, Ajustes 11/11 y preferencia 8/8. Verificación física pendiente.
+     - Ocho categorías, Device info, modo episodio off/ask/auto y borrado de contexto técnico 13/13 integrados. SettingsScreen HighlightSettings/ActivateSetting exponen cinco acciones. Faltan preferencias reales de reanudar, intervalo seek, calidad, audio/subs, formato/pantalla y caché; retorno y persistencia física NOT_RUN.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
      - Internet informado y confirmaciones existentes. Diagnóstico por etapa autorizado, limpiar caché no borra progreso/favoritos.
-     - El borrado explícito de datos por cuenta (5f979047, 13/13) conserva otros contextos y claves legadas. No equivale a verificar diagnóstico de conectividad, borrado exclusivo de caché ni ejecución física.
+     - ShowConnectionSnapshot / BuildSettingsConnectionPresentation separan enlace e Internet informado; borrado explícito contexto técnico conserva otros/legado. Falta diagnóstico por etapa Portal/CDN/Video y limpieza exclusiva de caché sin tocar progreso/favoritos. Físico NOT_RUN.
    * - SEC-01 / P0
-     - existente válido local, cobertura parcial
+     - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 27937ed1 y 24085b76: favoritos desde frío por cuenta y retiro PIN al revocar contexto, 12/12 dirigidos; 88e40550 catálogo revocado, 13/13. Aislamiento transversal y físico pendientes.
+     - Revocación reproducción69/69, catálogo13/13, historial17/17, favoritos/PIN12/12, borrar contexto13/13 integrados. Faltan favoritos por tipo/identidad, comprobar restricciones en nuevos consumidores/cache/arte/recomendados y contextos A/B mismo ID; sin divulgar secretos. Físico NOT_RUN.
    * - QUAL-01 / P0
-     - existente válido por corte
+     - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado; PR38 integrado cb41985d. RTM ce13b73c strict PASS/VISTA PREVIA. ae841d93 sólo evidencia dirigida; full combinado/hosted y físico pendientes, LAB-0013 no seleccionado.
+     - LAB0010–12 inmutables; LAB0012 admisiones4 y construcción privada validada. PR37–39 integrados develop5f79d730, no equivalen a nuevo candidato. RTM ce13b73c strict PASS/VISTA PREVIA, ancestro ausente. LAB0013 requiere P0 ejecutables, CI combinada, gates; construcción independiente de físico NOT_RUN. No aceptación.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -439,3 +455,62 @@ ambiguos sin exigir metadatos ausentes: Home84/84, regresiones de
 temporadas47/47, BSC132 y Gate2/2; no se suman. No hubo proveedor
 ni Roku físico.
 No se selecciona LAB-0013.
+
+Brechas funcionales de la nueva inspección
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se contrastaron los puntos de entrada reales con las 19 claves de
+planificación existentes, sin asignar nuevos IDs. En HomeScreen,
+LoadCategoriesForSection usa VOD_GENRES para Inicio y RenderHeader
+lo titula Recomendados; la elección Continuar viendo de una ficha
+no crea un consumidor Inicio. FavItems/ToggleFavItem y la sección
+Favoritos operan como canales: falta identidad por tipo multimedia,
+acciones y vista de películas/series sin sintonía al entrar.
+SearchCatalog cubre propiedad y paginación; ShowSearchDialog es
+un diálogo de entrada, no prueba de composición integrada ni de
+retorno de filtro/foco. Las cachés Live y VOD no cubren por sí mismas
+portadas, metadatos de ficha/episodio, búsquedas ni deduplicación
+de solicitudes en curso. SettingsScreen declara ocho paneles,
+pero HighlightSettings/ActivateSetting exponen cinco acciones:
+no acreditar los controles que el diseño aún no implementa.
+
+HomeScreen OfferVodNextEpisode se consume desde finalización
+confirmada; el modo temporizado no demuestra aviso anticipado
+basado en posición y duración confiables ni retiro al seek hacia
+atrás. La mini apertura pausada no acredita movimiento en mini
+(opcional) ni frame físico. Para Audio/Video, la observación
+efectiva de pista y el reloj SRT son necesarios, no suficientes:
+separar implementación de aplicación/recuperación de la
+medición nativa perceptual. Para el sistema visual, revisar todas
+las pantallas contra composición, jerarquía, dimensiones, foco,
+legibilidad, carga y comportamiento adaptable; la implementación
+de funciones subyacentes no basta. No publicar capturas privadas.
+Véase :doc:`/quality/recovery-verification` para criterios físicos.
+
+La RTM sigue VISTA PREVIA por el ancestro requerido ausente
+13aae673e58e478e7b4d98e19ac7b72e5c5384dc; no bloquear ingeniería
+productiva por esa reconciliación ni modificar el libro directamente.
+
+Aclaración de producto de Dirección (00:12)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+XPR no implementa ni requiere login, registro, cuentas propias,
+perfiles de usuario ni autenticación adicional. En UX-01 la
+autenticación histórica se interpreta únicamente como inicialización
+técnica, disponibilidad del proveedor y conectividad conforme a
+las interfaces autorizadas. SEC-01 conserva autorización técnica,
+privacidad y control parental, no una identidad de usuario propia.
+Los identificadores obtenidos del proveedor/configuración son
+contextos técnicos, nunca prueba de una cuenta humana.
+
+La persistencia local debe funcionar sin un identificador verificable
+de usuario: usar un contexto estable del proveedor/configuración
+que no incluya credenciales, tokens, sesión volátil ni URL privada.
+La recuperación técnica de sesión no es login ni registro. No
+migrar silenciosamente registros legados ambiguos ni mezclar
+contextos. La implementación y las pruebas de la nueva regla de
+persistencia están pendientes de verificación independiente: las
+pruebas anteriores llamadas account o scope corresponden a su
+contrato previo de aislamiento técnico y no acreditan esta
+ampliación. Ajustes, Inicio, historial, favoritos, progreso, último
+canal, caché y reproducción deben operar sin requerir login.

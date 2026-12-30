@@ -124,6 +124,30 @@ duplicadas. Esta práctica adapta el seguimiento de las áreas de
 enfoque del Estándar (sección 4.5, pp. 87–92) y el ajuste del proceso
 de la Guía (sección 3, pp. 200–209).
 
+Delimitación evolutiva de identidad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La directiva de Dirección (30 de diciembre, 00:14) separa el
+AS-IS técnico, el TO-BE vigente sin login ni perfiles y las
+opciones de evolución. El Sprint Goal conserva la operación
+Roku autónoma con contexto local predeterminado del proveedor/
+configuración, sin exigir userId para persistencia local. La
+revisión y asignación del criterio corresponde a las claves
+existentes UX-01, UX-05, RES-01, HOME-01 y SEC-01; no crear un
+backlog paralelo ni un requisito nuevo.
+
+Autenticación propia, perfiles múltiples/infantil, preferencias
+por perfil y sincronización remota son posibilidades de producto
+que requieren decisión de Dirección, análisis de valor/riesgo,
+requisitos y priorización independientes antes de implementar.
+No son entregables del sprint ni prerrequisitos de LAB-0013.
+El modelo conceptual de fronteras se conserva en
+:doc:`/architecture/roku-task-domains`. La definición de terminado
+del trabajo actual exige persistencia, aislamiento y renovación
+técnica sin login, no un sistema de usuarios a futuro. Mantener
+la RTM como VISTA PREVIA mientras el ancestro requerido no se
+resuelva; no modificar los antecedentes por esta aclaración.
+
 .. toctree::
    :maxdepth: 1
 
