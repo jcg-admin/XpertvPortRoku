@@ -50,14 +50,26 @@ sub Main()
     m.top = {busy:false,visible:true}
     m.setupSpinner = {control:"start"}
     m.busyGroup = {visible:true}
+    m.setupPanel = {translation:[260,756],width:1400,height:242,visible:true}
+    m.setupHint = {translation:[380,836],width:1160,height:108,text:"",visible:true}
+    m.statusBusyTranslation = [380,836]
+    m.statusBusyHeight = 108
     OnSetupBusyChanged()
     check_value("Idle setup retires the spinner and cancellation hint", true, m.setupSpinner.control = "stop" and not m.busyGroup.visible)
-    m.top.busy = true
+    check_value("Cached session without a status has no empty panel", true, not m.setupPanel.visible and not m.setupHint.visible)
+    m.setupHint.text = "Conexión cancelada. Presiona OK para reintentar."
     OnSetupBusyChanged()
+    check_value("Recovery message is visible and centered in idle panel", true, m.setupPanel.visible and m.setupHint.visible and m.setupHint.translation[1] = 780 and m.setupHint.height = 194)
+    check_value("Recovery keeps cancellation hidden and text unchanged", true, not m.busyGroup.visible and m.setupHint.text = "Conexión cancelada. Presiona OK para reintentar.")
+    m.top.busy = true
+    m.setupHint.text = "Conectando con XuperTV..."
+    OnSetupBusyChanged()
+    check_value("New attempt restores separate status band", true, m.setupHint.translation[1] = 836 and m.setupHint.height = 108 and m.setupPanel.visible)
     check_value("Visible busy setup starts its spinner", true, m.setupSpinner.control = "start" and m.busyGroup.visible)
     m.top.visible = false
     OnSetupBusyChanged()
     check_value("Hidden setup retires even if busy is still true", true, m.setupSpinner.control = "stop" and not m.busyGroup.visible)
+    check_value("Hidden setup hides its panel and text independently", true, not m.setupPanel.visible and not m.setupHint.visible)
     m.top.visible = true
     OnSetupBusyChanged()
     check_value("Returning to a busy setup restores visual feedback", true, m.setupSpinner.control = "start" and m.busyGroup.visible)
