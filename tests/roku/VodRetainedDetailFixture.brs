@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return m.fixtureScope
+end function
 function FixtureTimer() as Object
     return {id:"timer",control:"",ObserveField:ObserveTimer,UnobserveField:UnobserveTimer,IsSameNode:SameNode}
 end function
@@ -69,6 +72,8 @@ sub StartVodDetailPlayback(choice as String)
     m.newStarts++
 end sub
 sub ArrangeDetail()
+    m.fixtureScope = "account-a"
+    m.vodPlaybackScope = m.fixtureScope
     m.player = {id:"player",visible:true,control:"",vodContentId:"episode",vodSeriesContentId:"season",CallFunc:PlayerCall,IsSameNode:SameNode,admit:true,requests:0,resumes:0,commits:0,vodRetainedPauseStatus:"idle"}
     m.lastVodPlaybackItem = {contentId:"episode"}
     m.lastVodPlaybackSeriesMode = true
@@ -141,5 +146,15 @@ sub Main()
     m.vodEpisodeParentId = "other"
     HandleRemoteKey("back")
     check_value("Same episode ID in another season cannot retain renderer", true, m.player.requests = 0 and m.player.control = "stop")
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    m.fixtureScope = "account-b"
+    ConfirmDetail()
+    check_value("Account replacement rejects late pause despite same IDs", true, m.player.control = "stop" and m.vodRetainedDetail = invalid)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.fixtureScope = invalid
+    check_value("Logout rejects retained resume despite same IDs", false, ResumeRetainedVodDetail())
     print "FAILURES=";m.failures
 end sub

@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return m.fixtureScope
+end function
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
@@ -36,6 +39,8 @@ sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
 end sub
 sub Main()
     m.failures = 0
+    m.fixtureScope = "account-a"
+    m.vodPlaybackScope = m.fixtureScope
     m.vodDetailMode = "episode"
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 1
     m.vodDetailSeasons = [{seasonId:"season",loaded:true,episodes:[{contentId:"a"},{contentId:"b"},{contentId:"c"}]}]
@@ -58,6 +63,13 @@ sub Main()
     OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
     check_value("Stale attempt cannot navigate", true, m.started = invalid)
     action.epoch = 7
+    m.fixtureScope = "account-b"
+    OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Other account cannot use old episode action with identical IDs", true, m.started = invalid)
+    m.fixtureScope = invalid
+    OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Logout cannot use old episode action", true, m.started = invalid)
+    m.fixtureScope = "account-a"
     OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
     check_value("Manual next commits old progress and launches the exact episode", true, m.started.id = "c" and m.started.parent = "season" and m.player.saved[0] = "b" and m.player.saved[1] = "season" and m.vodDetailEpisodeIdx = 2 and m.vodDetailItem.contentId = "c")
     m.started = invalid
