@@ -36,6 +36,7 @@ if (available && existsSync(join(source, favoritePath))) {
   const sources = [
     [home, ["IsSeries", "IsLocked", "HasVodSeasonRestrictionShape", "IsAvailableVodSeasonRow"]],
     [read(favoritePath), ["VodFavoriteKey", "VodFavoriteKind", "VodFavoriteLabel"]],
+    [read("components/HomeScreen/HistoryDescriptor.brs"), ["HistoryDescriptorText"]],
     [read("components/HomeScreen/HomeContinueWatching.brs"), ["HomeHistoryVodContentId"]],
     [read("components/VideoPlayer/vod/VodWatchProgress.brs"), ["IsWatchProgressId"]]
   ];

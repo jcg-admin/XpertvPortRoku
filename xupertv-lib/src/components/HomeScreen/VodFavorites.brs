@@ -110,8 +110,8 @@ end function
 
 function VodFavoriteLabel(item as Object) as String
     for each field in ["name", "title"]
-        value = item[field]
-        if Type(value) = "String" or Type(value) = "roString"
+        value = HistoryDescriptorText(item[field],512)
+        if value <> invalid
             text = value.Trim()
             if text <> "" and text <> HomeHistoryVodContentId(item) then return text
         end if
@@ -127,10 +127,8 @@ function ProjectVodFavoriteDescriptor(item as Object, kind as String) as Dynamic
     ' Identidad y clasificación necesarias para pedir una ficha vigente.
     ' El grupo externo ya vincula el contexto; no persistir rutas ni licencias.
     descriptor = {contentId:id,name:name,_vodFavKind:kind}
-    programType = item.programType
-    if Type(programType) = "String" or Type(programType) = "roString"
-        if Len(programType) <= 32 then descriptor.programType = programType
-    end if
+    programType = HistoryDescriptorText(item.programType,32)
+    if programType <> invalid then descriptor.programType = programType
     if item._searchResultKind = "seriesList" or item._searchResultKind = "resourceList" then descriptor._searchResultKind = item._searchResultKind
     kindType = LCase(Type(item.type))
     if kindType = "string" or kindType = "rostring" or kindType = "integer" or kindType = "roint"
@@ -141,18 +139,27 @@ function ProjectVodFavoriteDescriptor(item as Object, kind as String) as Dynamic
     ' Las demás se recuperan al solicitar la ficha; nunca copiar URLs de video.
     for each field in ["posterUrl","showIconUrl","showPosterUrl","coverUrl","imageUrl"]
         url = item[field]
-        if Type(url) = "String" or Type(url) = "roString"
-            if Len(url) <= 512 and (Left(LCase(url),8) = "https://" or Left(LCase(url),7) = "http://")
-                plain = Instr(1,url,"?") = 0 and Instr(1,url,"#") = 0 and Instr(1,url,"@") = 0 and Instr(1,url," ") = 0
-                for i = 1 to Len(url)
-                    if Asc(Mid(url,i,1)) < 32 then plain = false : exit for
-                end for
-                if plain
-                    descriptor.posterUrl = url
-                    exit for
-                end if
-            end if
+        if IsVodFavoriteArtwork(url)
+            descriptor.posterUrl = url
+            exit for
         end if
     end for
     return descriptor
+end function
+
+
+function IsVodFavoriteArtwork(value as Dynamic) as Boolean
+    if not VodCacheArtwork(value) then return false
+    if value = "" then return false
+    ' La portada necesita autoridad y ruta, no sólo una extensión aparente.
+    authorityStart = 8
+    if Left(LCase(value),8) = "https://" then authorityStart = 9
+    pathStart = Instr(authorityStart,value,"/")
+    if pathStart <= authorityStart or pathStart = Len(value) then return false
+    if Instr(authorityStart,value,"://") > 0 then return false
+    for i = 1 to Len(value)
+        octet = Asc(Mid(value,i,1))
+        if octet < 32 or octet = 127 then return false
+    end for
+    return true
 end function
