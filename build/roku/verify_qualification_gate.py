@@ -91,6 +91,8 @@ REVIEWED_RECIPE_FILES = (
     "build/roku/laboratory_profiles.py", "build/roku/lab0011-profile.json",
     "build/roku/lab0011_qualification.py",
     "build/roku/lab0012-profile.json", "build/roku/lab0012_qualification.py",
+    "build/roku/lab0013-profile.json", "build/roku/lab0013-cases.json",
+    "build/roku/lab0013_qualification.py",
 )
 
 
