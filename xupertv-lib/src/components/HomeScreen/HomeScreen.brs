@@ -1494,7 +1494,8 @@ sub HistoryAdd(it as Object, kind as String)
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return
     if kind <> "live" and kind <> "vod" then return
-    if not HasValidCatalogIdentity(it) or IsLocked(it) then return
+    if not HasValidCatalogIdentity(it) or not HasVodSeasonRestrictionShape(it) then return
+    if IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
     end if

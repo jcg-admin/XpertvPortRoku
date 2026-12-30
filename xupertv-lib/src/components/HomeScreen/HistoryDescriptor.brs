@@ -21,7 +21,8 @@ function ProjectHistoryDescriptor(item as Object, kind as String, scope as Strin
     if kind <> "live" and kind <> "vod" then return invalid
     if item._historyScope <> invalid and item._historyScope <> scope then return invalid
     if item._homeContinueScope <> invalid and item._homeContinueScope <> scope then return invalid
-    if not IsAvailableVodSeasonRow(item) then return invalid
+    if not HasVodSeasonRestrictionShape(item) then return invalid
+    if IsLocked(item) then return invalid
     descriptor = {_historyKind:kind,_historyScope:scope}
     fields = ["contentId"]
     if kind = "live" then fields = ["channelCode","contentId","id"]
