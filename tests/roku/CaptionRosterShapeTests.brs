@@ -96,6 +96,8 @@ sub Main()
     check_value("External overlay keeps its own selection", true, picks[1].active)
     check_value("External overlay does not also mark a native track", false, picks[3].active)
     CheckCaptionProjectionNotices()
+    if CheckCaptionRestore() then CheckCaptionLanguageRestore()
+    if CheckCaptionRemember() then CheckCaptionRememberedRequest()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -155,4 +157,71 @@ sub CheckCaptionProjectionNotices()
     m.menuOpen = false
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "globalCaptionMode", "Off", 8))
     check_value("Closed menu remains unchanged", 2, m.menuRefreshes)
+end sub
+
+sub CheckCaptionLanguageRestore()
+    m.menuOpen = false
+    m.vodGen = 9
+    m.audioMenuPlaybackSerial = 10
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodSourceInstalled = true
+    m.subLangIdx = -1
+    m.nativeSubTrack = "old-eng"
+    m.video = {identity:"current",IsSameNode:SameCaptionVideo,playbackNoticeEpoch:10,content:{},HasField:CaptionFixtureHasField,
+        subtitleTrack:"old-eng",currentSubtitleTrack:"old-eng",globalCaptionMode:"On",
+        availableSubtitleTracks:[{Track:"old-eng",Language:"eng"}]}
+    m.currentSubtitleTrackHasNoticeEpoch = true
+    m.globalCaptionModeHasNoticeEpoch = true
+    m.availableSubtitleTracksHasNoticeEpoch = true
+    m.nativeCaptionPreference = {generation:9,contentId:"title",seriesId:"series",attempt:10,trackId:"old-eng",language:"eng",confirmed:false}
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","old-eng",10))
+    check_value("Owned effective caption confirms selected language even with menu closed", true, m.nativeCaptionPreference.confirmed)
+    m.nativeCaptionPreference.confirmed = true
+    m.audioMenuPlaybackSerial = 11
+    m.video.playbackNoticeEpoch = 11
+    m.video.globalCaptionMode = "When mute"
+    m.video.subtitleTrack = "new-spa"
+    m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"new-spa",Language:"spa"},{Track:"new-eng",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",11))
+    check_value("Confirmed caption is restored on successor without changing conditional mode", true, m.video.subtitleTrack = "new-eng" and m.video.globalCaptionMode = "When mute")
+    m.audioMenuPlaybackSerial = 12
+    m.video.playbackNoticeEpoch = 12
+    m.video.globalCaptionMode = "Off"
+    m.video.subtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"later-eng",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"globalCaptionMode","Off",12))
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",12))
+    check_value("System Off revokes restoration without writing another track", true, m.video.globalCaptionMode = "Off" and m.video.subtitleTrack = "new-spa" and m.nativeCaptionPreference = invalid)
+end sub
+
+sub CheckCaptionRememberedRequest()
+    m.video.globalCaptionMode = "On"
+    m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"later-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    ApplySubChoice({kind:"native",trackId:"later-eng",label:"Inglés"})
+    check_value("Actual native request remembers language but remains unconfirmed", true, m.nativeCaptionPreference <> invalid and not m.nativeCaptionPreference.confirmed and m.video.subtitleTrack = "later-eng")
+    m.audioMenuPlaybackSerial = 13
+    m.video.playbackNoticeEpoch = 13
+    m.video.subtitleTrack = "spa"
+    m.video.availableSubtitleTracks = [{Track:"eng-next",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",13))
+    check_value("Unconfirmed caption request cannot restore language to successor", "spa", m.video.subtitleTrack)
+    m.video.currentSubtitleTrack = "eng-next"
+    ApplySubChoice({kind:"native",trackId:"eng-next",label:"Inglés"})
+    check_value("Already effective actual native choice remembers confirmed language", true, m.nativeCaptionPreference.confirmed and m.nativeCaptionPreference.language = "eng")
+    m.audioMenuPlaybackSerial = 14
+    m.video.playbackNoticeEpoch = 14
+    m.video.subtitleTrack = "spa"
+    m.video.availableSubtitleTracks = [{Track:"eng-a",Language:"eng"},{Track:"eng-b",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",14))
+    check_value("Two same-language native candidates do not restore by ordinal", "spa", m.video.subtitleTrack)
+    m.video.availableSubtitleTracks = [{Track:"eng-c",Language:"eng"}]
+    m.top.vodContentId = "other"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",14))
+    check_value("Another title cannot restore native CC", "spa", m.video.subtitleTrack)
+    ApplySubChoice({kind:"off",label:"Off"})
+    check_value("Explicit Off drops remembered language and disables native captions", true, m.nativeCaptionPreference = invalid and m.video.globalCaptionMode = "Off")
 end sub
