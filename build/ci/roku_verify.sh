@@ -178,6 +178,7 @@ run_directed run_codec_metadata_conflict green
 run_directed run_vod_track_number green
 run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
+run_directed run_vod_score_capability green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 printf '%s\n' 'Directed Roku ownership and recovery checks passed (separate from session replay)'

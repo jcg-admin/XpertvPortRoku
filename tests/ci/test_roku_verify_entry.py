@@ -57,6 +57,7 @@ RUNNERS = (
     ("run_vod_track_number.mjs", "green"),
     ("run_vod_dimension_evidence.mjs", "green"),
     ("run_avc_capability_evidence.mjs", "green"),
+    ("run_vod_score_capability.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
 )
