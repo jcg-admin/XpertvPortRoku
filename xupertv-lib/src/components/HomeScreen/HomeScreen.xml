@@ -7,6 +7,7 @@
     <field id="recentVodErrors" type="array" />
     <field id="hardwareInfo" type="assocarray" />
     <field id="showSettings" type="boolean" alwaysNotify="true" />
+    <function name="RetirePlaybackContext" />
     <function name="ClearHistoryMemory" />
     <function name="RefreshHistoryScope" />
     <function name="ClearFavoritesMemory" />

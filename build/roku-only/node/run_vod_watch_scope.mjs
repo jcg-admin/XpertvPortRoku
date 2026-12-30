@@ -22,7 +22,8 @@ const body=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress
 if (existsSync(path)) {
   const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
   const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
-  assert.match(scene,/watchScope:\s*BuildVerifiedWatchScope\(data, portalCode\)/);
+  assert.match(scene,/nextWatchScope = BuildVerifiedWatchScope\(data, portalCode\)/);
+  assert.match(scene,/watchScope:\s*nextWatchScope/);
   assert.match(player,/m\.vodWatchAttemptScope = CurrentWatchScope\(\)/);
   for (const xml of ["MainScene.xml","LibraryRoot.xml","HomeScreen/HomeScreen.xml","VideoPlayer/VideoPlayer.xml"])
     assert.match(readFileSync(join(source,"components",xml),"utf8"),/pkg:\/source\/WatchPersistenceContext\.brs/);

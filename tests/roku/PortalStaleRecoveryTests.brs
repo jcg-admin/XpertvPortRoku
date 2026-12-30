@@ -1,3 +1,8 @@
+function v4a25() as Object
+    return {}
+end function
+sub FixtureRetirePlayback(name as String)
+end sub
 function FixtureEventData() as Dynamic
     return m.payload
 end function
@@ -68,7 +73,7 @@ sub Main()
     m.hasLocalContext = true
     m.top = {sessionStale:true}
     m.setupScreen = {}
-    m.homeScreen = {}
+    m.homeScreen = {CallFunc:FixtureRetirePlayback}
     m.enteredHome = true
 
     RenewFailed("timeout_11s")

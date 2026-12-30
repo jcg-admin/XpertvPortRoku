@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return m.fixtureScope
+end function
 function SameRenderer(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -5,6 +8,8 @@ function Renderer(id as String) as Object
     return {id:id,IsSameNode:SameRenderer,state:"playing",content:{},control:"play",playbackNoticeEpoch:4}
 end function
 sub ArrangeRetainedPause()
+    m.fixtureScope = "account-a"
+    m.vodWatchAttemptScope = m.fixtureScope
     m.top = {vodContentId:"episode",vodSeriesContentId:"season",vodRetainedPauseStatus:"idle"}
     m.video = Renderer("current")
     m.osdMode = "vod"

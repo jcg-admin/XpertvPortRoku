@@ -1,3 +1,11 @@
+function v4a26() as Boolean
+    return false
+end function
+function v4a25() as Object
+    return {}
+end function
+sub FixtureRetirePlayback(name as String)
+end sub
 function MakeActivationNode(id as String) as Object
     return {id:id, IsSameNode:SameFixtureNode, UnobserveField:DetachFixtureField, fields:{rawResp:true,error:true}, detached:[], scene:m}
 end function
@@ -66,7 +74,7 @@ sub ResetActivationOwner()
     m.candidate = MakeActivationNode("active")
     m.actTask = m.candidate
     m.retryTimer = invalid
-    m.homeScreen = {}
+    m.homeScreen = {CallFunc:FixtureRetirePlayback}
     m.setupScreen = {}
     m.clearedBeforeDetach = true
     m.noObserversAtParse = false

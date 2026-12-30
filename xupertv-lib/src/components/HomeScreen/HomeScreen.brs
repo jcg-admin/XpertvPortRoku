@@ -3457,6 +3457,7 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
+    m.vodPlaybackScope = CurrentWatchScope()
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode
     m.lastVodPlaybackSeriesId = seriesId
@@ -3703,6 +3704,7 @@ end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    m.vodPlaybackScope = invalid
     if m.vodRetainedDetail <> invalid
         m.vodRetainedDetail = invalid
         RetireVodRetainedPauseTimer()
@@ -4336,6 +4338,7 @@ function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoc
 end function
 
 sub OnVodEpisodeAction(event as Object)
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
     sender = event.GetRoSGNode()
     if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
     if not m.player.visible or (m.player.state <> "playing" and m.player.state <> "paused") then return
@@ -4794,6 +4797,7 @@ end function
 ' La ficha sólo recupera control cuando Video confirma la pausa de su dueño.
 function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     if owner = invalid or m.vodDetailItem = invalid then return false
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return false
     if m.vodDetailMode <> "movie" and m.vodDetailMode <> "episode" then return false
     if m.vodDetailMode <> owner.mode then return false
     detailSeries = ""
@@ -4876,7 +4880,10 @@ end sub
 function ResumeRetainedVodDetail() as Boolean
     owner = m.vodRetainedDetail
     if owner = invalid then return false
-    if owner.phase <> "paused" or not RetainedVodDetailMatches(owner) then return false
+    if owner.phase <> "paused" or not RetainedVodDetailMatches(owner)
+        ClosePlayer(false)
+        return false
+    end if
     if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then return false
     m.vodRetainedDetail = invalid
     RetireVodRetainedPauseTimer()
@@ -4889,3 +4896,30 @@ function ResumeRetainedVodDetail() as Boolean
     m.top.SetFocus(true)
     return true
 end function
+
+sub RetirePlaybackContext()
+    ' Retirar antes de instalar otro contexto o volver a mostrar Home.
+    m.vodPlaybackScope = invalid
+    if m.player <> invalid then m.player.episodeNavigation = {}
+    RetireVodDetailWarning()
+    RetireCodecWarning()
+    ClosePlayer(false)
+    RetireVodDetailTask()
+    RetireVodDetailProbe()
+    RetireVodDetailPoster()
+    m.vodSeasonRequest = invalid
+    m.vodDetailMode = ""
+    m.vodDetailItem = invalid
+    m.vodDetailSeries = invalid
+    m.vodDetailData = invalid
+    m.vodDetailSeriesData = invalid
+    m.vodDetailSeasons = []
+    m.vodRetrySnapshot = invalid
+    m.lastVodPlaybackItem = invalid
+    m.vodEpisodeParentId = ""
+    m.adultUnlocked = false
+    if m.vodDetailOverlay <> invalid
+        m.vodDetailOverlay.visible = false
+        m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
+    end if
+end sub
