@@ -185,12 +185,12 @@ una alternativa soportada.
      - nuevo
      - live-vod-attempt-state / Video/Architecture
      - Live embebido y arranque VOD existentes; mini VOD no demostrado. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
-     - Parcial local: b81625b4 propiedad pausa retenida; no integrada a GitHub al corte; QA dirigida pendiente de integración completa. Mini pendiente. Físico posterior NOT_RUN; aceptación pendiente.
+     - PR37 integrado: pausa retenida. Después, 5c6feca8/deba19aa conservan dueño y retorno a ficha, sin mini visible real. QA local de reproducción; compuesto/hosted y físico posteriores pendientes.
    * - UX-05 / P0
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - PR37 integrado; dc24aecd/9bbeeadc revocan contexto de reproducción al cambiar cuenta. QA local de alcance 69/69; no acredita restauración completa ni ejecución física.
    * - VID-01 / P0
      - defecto físico abierto
      - playback-track-controls / Video
@@ -255,12 +255,12 @@ una alternativa soportada.
      - nuevo
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - Implementación del destino/auto pendiente; sin GitHub ni QA del criterio completo. Físico posterior NOT_RUN; aceptación pendiente.
+     - 50d07861 integra navegación manual anterior/siguiente en misma temporada con destino autorizado; auto-next, cruce de temporada y aviso cancelable pendientes. QA local de reproducción; GitHub/físico posterior pendientes.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - f3cb242a integra estado de arte del grid con dueño: QA 14/14 local. No acredita toda la carga de catálogo ni el dispositivo; integración pública del corte pendiente.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
@@ -275,7 +275,7 @@ una alternativa soportada.
      - nuevo
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - Par parcial GitHub PR36; dependencia contexto no resuelta, consumidor no implementado; QA de identidad, no de HOME completo. Físico posterior NOT_RUN; aceptación pendiente.
+     - PR36 previo; 8107b887 y d49ae892 separan historial por cuenta (17/17 local). Consumidor Inicio completo, favoritos por cuenta y migración/UX transversal pendientes; no aceptación.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
@@ -295,12 +295,12 @@ una alternativa soportada.
      - existente válido local, cobertura parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - Controles existentes parciales; GitHub parcial; QA previa no acredita aislamiento de cuentas. Físico posterior NOT_RUN; aceptación pendiente.
+     - Controles parciales; 8107b887 y dc24aecd validan historial y revocación de reproducción por cuenta en alcance dirigido. Favoritos requieren frente separado; no acredita aislamiento transversal ni físico.
    * - QUAL-01 / P0
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 construcción privada verificada; PR33–36 integrados, CI reportada; LAB-0013 no seleccionado. Físico posterior NOT_RUN; aceptación pendiente.
+     - LAB-0012 construcción privada verificada; PR33–37 integrados. El corte 9bbeeadc sólo tiene QA dirigida de los alcances citados, no verificación combinada/hosted. LAB-0013 no seleccionado; físico NOT_RUN.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -310,7 +310,7 @@ aprobación protegida del publicador.
 Prioridades efectivas y dimensiones (Dirección, completitud)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Corte de conciliación d87c185434f129e0941074e237b5007bb1c0f67d.
+Corte de conciliación previo d87c185434f129e0941074e237b5007bb1c0f67d.
 PR 36 quedó integrado a develop en 1ba45951; la nueva propiedad local
 de pausa retenida no acredita aún mini/full completo. Las dimensiones
 de la columna adicional distinguen el alcance parcial de implementación,
@@ -328,3 +328,19 @@ No se crean PBI ni IDs RTM paralelos. El backlog conserva propietarios
 y dependencias; cada implementación se reserva antes de editar.
 No se selecciona LAB-0013 por un PR aislado: requiere alcance integral
 técnicamente ejecutable, P0 resueltos, verificación combinada y gates.
+
+Inspección local complementaria
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PR 37 quedó integrado a develop en b761d3a0. En el corte posterior
+9bbeeadcf656b3a790914517c5bd61631da58e04, Calidad verificó 69/69
+controles dirigidos de reproducción (retorno retenido a ficha, dueño
+del intento y cambio de cuenta, entre otros), 17/17 de historial por
+cuenta y 14/14 de estados de arte del grid. Son tres ámbitos y no una
+campaña combinada de aceptación. La navegación episódica manual
+anterior/siguiente se limita a destinos de la misma temporada; no
+acredita auto-next. La ficha con dueño retenido y reproducción pausada
+oculta no equivale a minirreproductor visible. Aún se requiere verificar
+el aislamiento de favoritos, la experiencia integral de Inicio y el
+recorrido físico de los criterios P0. CI combinada y publicación del
+corte posterior pendientes; físico NOT_RUN y LAB-0013 no seleccionado.
