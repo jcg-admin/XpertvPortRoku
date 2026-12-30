@@ -11,6 +11,7 @@
     <function name="ClearHistoryMemory" />
     <function name="RefreshHistoryScope" />
     <function name="ClearFavoritesMemory" />
+    <function name="ClearTemporaryCatalogCache" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ClockDisplay.brs" />
@@ -25,6 +26,7 @@
   <script type="text/brightscript" uri="pkg:/source/VodMetadataPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodSeasonPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodResumePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalRouting.brs" />
@@ -41,6 +43,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeVodNearEndNotice.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeRetainedEpisodeList.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodMetadataCache.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/TemporaryCatalogCache.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HistoryDescriptor.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodFavorites.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveFavorites.brs" />

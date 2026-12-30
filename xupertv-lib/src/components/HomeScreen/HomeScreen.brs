@@ -3850,10 +3850,17 @@ function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynami
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return invalid
     m.vodDetailWarning = dlg
-    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position}
+    choices = ["resume","start","cancel"]
+    labels = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    if VodResumePreference() = "start"
+        choices = ["start","resume","cancel"]
+        labels = ["Reproducir desde el principio", "Continuar viendo", "Cancelar"]
+    end if
+    ' Conservar el significado de la selección aunque cambie la preferencia.
+    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position, choices:choices}
     dlg.title = "Continuar viendo"
     dlg.message = ["Tienes progreso guardado para este contenido."]
-    dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    dlg.buttons = labels
     if not dlg.ObserveField("buttonSelected", "OnVodResumeChoice") or not dlg.ObserveField("wasClosed", "OnVodResumeChoice")
         RetireVodDetailWarning()
         return invalid
@@ -3879,12 +3886,14 @@ sub OnVodResumeChoice(event as Object)
     end if
     if event.GetField() = "buttonSelected"
         selected = event.GetData()
-        if selected = 0
-            StartVodDetailPlayback("resume", request)
-            return
-        else if selected = 1
-            StartVodDetailPlayback("start", request)
-            return
+        if selected = 0 or selected = 1
+            if request.choices <> invalid
+                choice = request.choices[selected]
+                if choice = "resume" or choice = "start"
+                    StartVodDetailPlayback(choice, request)
+                    return
+                end if
+            end if
         end if
     end if
     m.top.SetFocus(true)
