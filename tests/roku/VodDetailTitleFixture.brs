@@ -10,6 +10,7 @@ sub Main()
     CheckEpisodeIdentityLabels()
     CheckTechnicalEpisodePattern()
     CheckEpisodeProgressMarker()
+    CheckHorizontalSeasonGeometry()
     CheckDetailPosterBorder()
     CheckCatalogCodecBadge()
     CheckSynopsisProvenance()
@@ -169,7 +170,7 @@ sub CheckEpisodeProgressMarker()
     for each child in m.vodDetailOverlay.children
         if child.text = "Continuar viendo" then markers.Push(child.translation[1])
     end for
-    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 602)
+    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 704)
     check_value("A render reads progress once for all visible rows", 1, m.watchRegistry.reads)
     m.vodDetailSeasons[0].seasonId = invalid
     m.vodDetailOverlay.children = []
@@ -365,4 +366,33 @@ sub CheckSynopsisReaderOwnership()
     RenderVodDetail()
     check_value("Foreground player keeps poster retirement and hides detail", true, not m.vodDetailOverlay.visible and m.posterRetireCount = before + 1)
     m.player = invalid
+end sub
+
+sub CheckHorizontalSeasonGeometry()
+    series = {name:"Serie sintética",contentId:"root"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
+    m.vodDetailLoading = false : m.vodDetailSeasonIdx = 6 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = []
+    for i = 1 to 9
+        m.vodDetailSeasons.Push({key:Str(i).Trim(),seasonId:invalid,episodes:[{contentId:"chapter",title:"Capítulo"}]})
+    end for
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    rail = []
+    safe = true
+    for each child in m.vodDetailOverlay.children
+        if Type(child.text) = "String" or Type(child.text) = "roString"
+            if Left(child.text,10) = "Temporada "
+                rail.Push(child.text)
+                if child.translation[1] <> 570 or child.translation[0] < 104 or child.translation[0] + child.width > 1710 then safe = false
+            end if
+        end if
+    end for
+    check_value("Only five consecutive seasons are drawn within the horizontal rail", true, safe and rail.Join(",") = "Temporada 5,Temporada 6,Temporada 7,Temporada 8,Temporada 9")
+    episodeBelow = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Capítulo" then episodeBelow = child.translation[1] >= 676
+    end for
+    check_value("Selected season chapters appear below the rail", true, episodeBelow)
 end sub
