@@ -2790,6 +2790,7 @@ sub ApplyAudioChoice(it as Object)
                 if NativeAudioTrackId(track) = requested then matches += 1
             end for
             if matches <> 1 then return
+            RememberNativeAudioRequest(requested)
         end if
         m.manualAudioSet = true
         m.video.audioTrack = requested
@@ -2809,6 +2810,7 @@ sub ApplyAudioChoice(it as Object)
             if idxType <> "Integer" and idxType <> "roInt" then return
             if Type(m.tsAudioTracks) <> "roArray" then return
             if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
+            m.nativeAudioPreference = invalid
         end if
         m.manualAudioSet = true
         m.vodTargetAudioIdx = it.idx

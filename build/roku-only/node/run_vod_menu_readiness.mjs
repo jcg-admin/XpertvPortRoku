@@ -17,6 +17,13 @@ const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = ["OnVodSlbResp", "OnVodLicResp", "DetachVodPortalTask", "FailVodPortalSelection",
   "TryStartVod", "VodVariantScore", "GetQualityChoices", "VodQualityOptionLabel", "VodQualityShort",
   "ApplyAudioChoice", "SwitchVodVariantByIndex", "CurPos"].map((name) => routine(player, name));
+const preference = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
+if (player.includes("RememberNativeAudioRequest(requested)")) {
+  parts.push(...["RememberNativeAudioRequest", "NativeAudioLanguageIdentity",
+    "ConfirmNativeAudioPreference", "OwnsNativeAudioPreference"].map(name => routine(preference, name)));
+}
+parts.push(read("source/NativeAudioTracks.brs"));
+
 let oldFixture = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
   .split("sub Main()")[0];
 const taskFixture = here("VodPortalHandoffFixture.brs").split("sub Main()")[0];
@@ -40,8 +47,7 @@ if (pendingMenu || qualitySummary) {
   parts.push(...["ActiveLabelOf", "BuildPlayerMenuRows"].map(name => routine(rows, name)),
     ...["GetAudioChoices", "GetActiveAudioTrackId", "ApplySubItemChoice", "SubSizeConfigs"].map(name => routine(player, name)),
     routine(read("components/VideoPlayer/VideoViewportLayout.brs"), "ScreenFormats"),
-    routine(read("source/VisualTheme.brs"), "Tern"),
-    read("source/NativeAudioTracks.brs"));
+    routine(read("source/VisualTheme.brs"), "Tern"));
 }
 const captions = read("components/VideoPlayer/subtitles/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
