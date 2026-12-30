@@ -12,9 +12,22 @@ function RetainedVodPauseOwnerMatches(owner as Dynamic) as Boolean
     return m.vodGen = owner.generation and m.audioMenuPlaybackSerial = owner.attempt and m.video.playbackNoticeEpoch = owner.epoch
 end function
 
-function RequestVodRetainedPause(contentId as String, seriesId as String) as Boolean
+function CanRequestRetainedSeasonList(contentId as String, seriesId as String) as Boolean
+    if contentId = "" or seriesId = "" or m.video = invalid or m.video.state <> "playing" then return false
+    if m.vodRetainedPause <> invalid or m.top.displayMode <> "fullscreen" then return false
+    epoch = m.video.playbackNoticeEpoch
+    if Type(epoch) <> "Integer" and Type(epoch) <> "roInt" then return false
+    owner = {renderer:m.video,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,epoch:epoch,contentId:contentId,seriesId:seriesId}
+    return RetainedVodPauseOwnerMatches(owner)
+end function
+
+function RequestVodRetainedPause(contentId as String, seriesId as String, episodeList = invalid as Dynamic) as Boolean
     ' Solicitar no acredita pausa ni autoriza ocultar o mover el Video.
     if contentId = "" or m.video = invalid then return false
+    if episodeList <> invalid
+        if Type(episodeList) <> "roAssociativeArray" or not CanRequestRetainedSeasonList(contentId,seriesId) then return false
+        if episodeList.generation <> m.vodGen or episodeList.attempt <> m.audioMenuPlaybackSerial or episodeList.rendererEpoch <> m.video.playbackNoticeEpoch then return false
+    end if
     epoch = m.video.playbackNoticeEpoch
     if Type(epoch) <> "Integer" and Type(epoch) <> "roInt" then return false
     owner = {renderer:m.video, generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, epoch:epoch, contentId:contentId, seriesId:seriesId}
