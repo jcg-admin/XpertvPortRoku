@@ -57,6 +57,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
 end sub
 sub Main()
     m.failures = 0
+    if IncludeRemoveProgress()
+        CheckRemoveProgress()
+        return
+    end if
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     m.history = [
@@ -116,3 +120,28 @@ sub Main()
     check_value("Empty continuation remains understandable without fake recommendations", true,m.categories.Count() = 2 and m.catIdx = 1)
     check_value("Empty continuation does not fabricate rows", 0,m.items.Count())
 end sub
+
+sub CycleVodFilter()
+    m.filterCycles++
+end sub
+sub ShowVodFavoriteOptions()
+end sub
+sub CheckRemoveProgress()
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.NAV = [{id:"home",vodCol:76177,label:"Inicio"}] : m.navIdx = 0 : m.catIdx = 0
+    m.categories = [{homeShelf:"continue",tag:""}]
+    m.history = [{_historyScope:m.scope,_historyKind:"vod",contentId:"same",name:"Episode",_historySeriesMode:true,_historySeriesContentId:"season"}]
+    m.progress = [{scope:m.scope,contentId:"same",seriesId:"season",position:42}]
+    m.items = HomeContinueWatchingRows()
+    m.homeContinueScope = m.scope
+    m.player = {visible:false} : m.region = "grid" : m.gridState = "ready" : m.gridIdx = 0
+    m.vodDetailMode = "" : m.filterCycles = 0
+    m.top = {visible:true,GetScene:RemoveFixtureScene}
+    m.scene = {}
+    HandleRemoteKey("options")
+    dlg = m.scene.dialog
+    check_value("Options on a real Continue episode offers cancel-first removal", true, dlg <> invalid and dlg.buttons[0] = "Cancelar" and dlg.buttons[1] = "Quitar progreso")
+end sub
+function RemoveFixtureScene() as Object
+    return m.scene
+end function
