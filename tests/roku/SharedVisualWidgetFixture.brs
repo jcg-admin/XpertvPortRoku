@@ -27,5 +27,19 @@ sub Main()
     m.top.spinnerSize = 0
     OnSpinnerSizeChanged()
     check_value("Relinquishing explicit size restores native dimensions", true, m.busySpinner.poster.width = 37 and m.busySpinner.poster.height = 41 and m.busySpinner.control = "start")
+    m.top = {busy:false,visible:true}
+    m.setupSpinner = {control:"start"}
+    m.busyGroup = {visible:true}
+    OnSetupBusyChanged()
+    check_value("Idle setup retires the spinner and cancellation hint", true, m.setupSpinner.control = "stop" and not m.busyGroup.visible)
+    m.top.busy = true
+    OnSetupBusyChanged()
+    check_value("Visible busy setup starts its spinner", true, m.setupSpinner.control = "start" and m.busyGroup.visible)
+    m.top.visible = false
+    OnSetupBusyChanged()
+    check_value("Hidden setup retires even if busy is still true", true, m.setupSpinner.control = "stop" and not m.busyGroup.visible)
+    m.top.visible = true
+    OnSetupBusyChanged()
+    check_value("Returning to a busy setup restores visual feedback", true, m.setupSpinner.control = "start" and m.busyGroup.visible)
     print "FAILURES=";m.failures
 end sub

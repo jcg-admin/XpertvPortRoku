@@ -19,6 +19,7 @@ sub Main()
     m.NAV = [{id:"vod"}]
     m.navIdx = 0
     m.pagination = 0
+    m.vodTotal = 100
     CheckGrid(9, 0, 0, "Last tile in visible row does not scroll")
     CheckGrid(10, 0, 1, "First tile below viewport scrolls one row")
     CheckGrid(4, 3, 0, "Movement above viewport restores selected row")
@@ -28,5 +29,8 @@ sub Main()
     CheckChannel(11, 0, 1, "Twelfth Live channel scrolls one row")
     CheckChannel(2, 4, 2, "Live movement upward restores selected row")
     check_value("Live viewport does not trigger VOD pagination", 4, m.pagination)
+    m.vodTotal = invalid
+    CheckGrid(10, 0, 1, "Unknown total still keeps the selected tile visible")
+    check_value("Unknown totals do not automatically request another page", 4, m.pagination)
     print "FAILURES="; m.failures
 end sub

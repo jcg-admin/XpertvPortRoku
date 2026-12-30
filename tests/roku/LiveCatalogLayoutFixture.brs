@@ -46,6 +46,7 @@ sub Main()
     m.NAV = [{id:"vivo", label:"TV en vivo"}, {id:"home", label:"Inicio"}]
     m.navIdx = 0
     m.categories = []
+    m.catIdx = 0
     m.items = []
     m.rawItems = []
     m.gridState = "loading"
