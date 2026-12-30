@@ -57,8 +57,7 @@ function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dyna
     return previousTotal
 end function
 
-function VodCatalogRowContextAllowed(row as Dynamic) as Boolean
-    if not HasVodSeasonRestrictionShape(row) then return false
+function CatalogRowLocalScopeAllowed(row as Object) as Boolean
     ' El proveedor no requiere marcadores locales. Si una fila los declara,
     ' no mostrarla ni combinarla bajo un contexto distinto o no comprobado.
     if row._historyScope <> invalid or row._homeContinueScope <> invalid
@@ -73,6 +72,11 @@ function VodCatalogRowContextAllowed(row as Dynamic) as Boolean
         if CurrentWatchScope() <> scope then return false
     end if
     return true
+end function
+
+function VodCatalogRowContextAllowed(row as Dynamic) as Boolean
+    if not HasVodSeasonRestrictionShape(row) then return false
+    return CatalogRowLocalScopeAllowed(row)
 end function
 
 function IsMergeableVodRow(row as Dynamic) as Boolean

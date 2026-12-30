@@ -40,6 +40,8 @@ if (app.includes("AdmitVodEpisodes(")) {
     const validator = context.match(/^function VodCatalogRowContextAllowed\([^\n]*\)[\s\S]*?^end function/m);
     assert.ok(validator,"VodCatalogRowContextAllowed");
     code.push(validator[0]);
+    const local=context.match(/^function CatalogRowLocalScopeAllowed\([^\n]*\)[\s\S]*?^end function/m);
+    if (local) code.push(local[0]);
   }
   const restriction = metadataSource("ProtocolAndParentalControls.brs");
   code.push(restriction.match(/^function HasVodSeasonRestrictionShape\([^\n]*\)[\s\S]*?^end function/m)[0]);

@@ -160,6 +160,7 @@ RUNNERS = (
     ("run_catalog_cache.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_row_scope.mjs", "green"),
+    ("run_live_catalog_row_scope.mjs", "green"),
     ("run_season_row_scope.mjs", "green"),
     ("run_catalog_context_retirement.mjs", "green"),
     ("run_vod_detail_poster.mjs", "green"),
