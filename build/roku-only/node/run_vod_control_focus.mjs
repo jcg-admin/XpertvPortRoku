@@ -10,11 +10,12 @@ const player=readFileSync(join(folder,"VideoPlayer.brs"),"utf8");
 const path=join(folder,"VodControlFocus.brs");
 const routines=existsSync(path)?readFileSync(path,"utf8"):"function HandleVodControlKey(key as String) as Boolean\nreturn false\nend function";
 const hide=player.match(/^sub HideOSD\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
-assert.ok(hide);
+const retire=player.match(/^sub RetireOsdTimer\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
+assert.ok(hide && retire);
 const temp=mkdtempSync(join(tmpdir(),"xpr-control-focus-"));
 try {
   const file=join(temp,"Probe.brs");
-  writeFileSync(file,[routines,hide,...["VodControlFocusFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
+  writeFileSync(file,[routines,hide,retire,...["VodControlFocusFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);
@@ -26,5 +27,5 @@ try {
     assert.match(xml,/uri="pkg:\/components\/VideoPlayer\/VodControlFocus\.brs"/);
     assert.match(xml,/<Rectangle id="vodControlHighlight"[^>]*visible="false"/);
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),Array(11).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),Array(16).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}
