@@ -13,11 +13,16 @@ const route = phase.startsWith("route-");
 const menu = phase.startsWith("menu-") || route;
 const method = code.match(/^sub ApplyAudioChoice\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
 assert.ok(method);
+const preference = readFileSync(join(source, "components/VideoPlayer/audio/NativeAudioPreference.brs"), "utf8");
+const selectedPreference = ["RememberNativeAudioRequest", "NativeAudioLanguageIdentity",
+  "ConfirmNativeAudioPreference", "OwnsNativeAudioPreference"]
+  .map(name => preference.match(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1\r?$`, "mi"))?.[0])
+  .filter(Boolean);
 const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-native-audio-request-"));
 try {
   const entry = join(work, "Probe.brs");
-  writeFileSync(entry, [method, `function CheckAudioRoutes() as Boolean\nreturn ${route}\nend function`, read("NativeAudioRequestFixture.brs"),
+  writeFileSync(entry, [method, ...selectedPreference, `function CheckAudioRoutes() as Boolean\nreturn ${route}\nend function`, read("NativeAudioRequestFixture.brs"),
     `function CheckNativeAudioOwnership() as Boolean\nreturn ${ownership}\nend function`,
     readFileSync(join(source, "source/NativeAudioTracks.brs"), "utf8"),
     ...(menu ? [code.match(/^function GetAudioChoices\([^\n]*\n[\s\S]*?^end function/m)?.[0],
