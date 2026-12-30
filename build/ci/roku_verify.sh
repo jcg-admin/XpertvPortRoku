@@ -140,6 +140,10 @@ run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_vod_watchdog mature-recovery-green
+run_directed run_finite_seek observed-green
+run_directed run_playback_status_projection rebuffer-green
+run_directed run_video_position_owner persist-owner
+run_directed run_vod_watch_progress green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
@@ -161,12 +165,16 @@ run_directed run_catalog_poster_shape episode-art-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-malformed-green
 run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids season-order-green
+run_directed run_vod_season_ids episode-order
+run_directed run_vod_detail_title green
+run_directed run_catalog_state_view green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
 printf '%s\n' 'Directed Roku catalog observer retirement'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
+run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_payload green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
