@@ -161,6 +161,7 @@ run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
+run_directed run_live_preview_owner dialog-owner-green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
@@ -261,10 +262,12 @@ printf '%s\n' 'Directed Roku first-page partial recovery'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" partial-group-green
 run_directed run_catalog_poster_shape episode-art-green
+run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-malformed-green
 run_directed run_vod_season_ids artwork-green
+run_directed run_vod_season_ids art-chain-green
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_season_ids horizontal-rail
@@ -294,6 +297,7 @@ run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
 run_directed run_vod_detail_poster deadline
 run_directed run_episode_artwork_state green
+run_directed run_episode_artwork_state art-chain-load
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
