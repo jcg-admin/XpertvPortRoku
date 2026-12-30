@@ -46,6 +46,7 @@ sub Main()
     m.audio = []
     rows = BuildPlayerMenuRows()
     check_value("Playing exposes pause and default audio if no row is active", true, rows[0].val = "Pausar" and rows[2].val = "Por defecto")
+    if m.checkEpisodeNavigation then CheckEpisodeNavigationMenu()
     if m.checkSummary then
         CheckVodAudioSummary()
     end if
@@ -95,4 +96,19 @@ sub CheckVodAudioSummary()
     m.audio = [{kind:"pending",label:"Actualizando pistas…",active:false}]
     UpdateVodOsdMeta()
     check_value("A pending source still reports that tracks are updating", "Actualizando pistas… · 1080p", m.vodAudioPillLbl.text)
+end sub
+
+sub CheckEpisodeNavigationMenu()
+    m.top.vodContentId = "child" : m.top.vodSeriesContentId = "season"
+    m.top.episodeNavigation = {epoch:3,contentId:"child",seriesId:"season",previousId:"prior",nextId:""}
+    m.vodSourceInstalled = true : m.vodIgnoreTerminal = false
+    rows = BuildPlayerMenuRows()
+    check_value("Only an actual available neighbor is offered", true, rows.Count() = 8 and rows[7].id = "previousEpisode" and rows[7].episode.targetId = "prior" and rows[7].episode.epoch = 3)
+    m.vodSourceInstalled = false
+    check_value("Loading source exposes no actionable neighbor", 7, BuildPlayerMenuRows().Count())
+    m.vodSourceInstalled = true : m.top.episodeNavigation.nextId = "following"
+    rows = BuildPlayerMenuRows()
+    check_value("Both available episode routes carry their exact owner", true, rows.Count() = 9 and rows[8].id = "nextEpisode" and rows[8].episode.targetId = "following" and rows[8].episode.seriesId = "season")
+    m.top.vodContentId = "other"
+    check_value("A retired origin cannot advertise a neighbor", 7, BuildPlayerMenuRows().Count())
 end sub

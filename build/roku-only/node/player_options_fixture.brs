@@ -50,6 +50,7 @@ sub Main()
     handled = HandleMenuKey("back")
     check_value("Back returns to the menu parent", "", m.menuSubMode)
     check_value("Back keeps the parent menu open", true, m.top.menuOpen)
+    if CheckEpisodeMenuAction() then CheckEpisodeActionEmission()
     if CheckMenuPauseOwner() then CheckMenuPauseAdmission()
     if CheckTrackPanel() then CheckTrackPanelFocus()
     print "FAILURES="; m.failures.ToStr()
@@ -152,4 +153,19 @@ sub CheckTrackPanelRender()
     check_value("Native panel projects both column headings simultaneously", true, audioTitle and subsTitle)
     check_value("Only observed native track receives active mark, not unknown or pending", true, confirmed and not falseConfirmation)
     check_value("All track panel nodes remain in FHD bounds", true, inside)
+end sub
+
+sub CheckEpisodeActionEmission()
+    m.menuOpen = true : m.top.menuOpen = true : m.menuSubMode = "" : m.menuCursor = 0
+    request = {epoch:4,contentId:"child",seriesId:"season",targetId:"next",direction:"next"}
+    m.rows = [{id:"nextEpisode",episode:request,hasSub:false}]
+    m.menuRows = m.rows
+    handled = HandleMenuKey("OK")
+    check_value("OK emits the concrete episode envelope and closes its menu", true, handled and not m.top.menuOpen and m.top.episodeAction.targetId = "next" and m.top.episodeAction.epoch = 4)
+    m.menuOpen = true : m.top.menuOpen = true : m.menuCursor = 0
+    m.top.episodeAction = invalid : m.top.menuAction = ""
+    m.menuRows = [{id:"nextEpisode",episode:request,hasSub:false}]
+    m.rows = [{id:"exit",hasSub:false}]
+    handled = HandleMenuKey("OK")
+    check_value("Retired episode row cannot turn into an exit or another action", true, handled and m.top.menuOpen and m.top.episodeAction = invalid and m.top.menuAction = "")
 end sub
