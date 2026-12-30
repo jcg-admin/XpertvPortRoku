@@ -479,6 +479,28 @@ ejecutar código del PR con permisos de escritura, y fijar por SHA
 la definición confiable. Un control local del contrato no prueba
 la política efectiva del ambiente alojado.
 
+Piloto local de broker y transporte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En el corte ``c5c52cfb`` se verificaron 20 controles Linux (15 del
+broker y su entrada integrada, dos de contrato y tres de transporte)
+con y sin las variables de identidad Git exportadas. La prueba
+integrada usa cuarentena real, un portador sintético y API/push
+simulados. Rechaza claves heredadas al intérprete no confiable;
+la entrada limita el entorno y carga sólo módulos de confianza.
+Verifica identidad y etapa antes de emitir, revoca al terminar y
+reconoce el reintento exacto sin emitir otro token. La plantilla
+permanece inerte, fuera de los workflows activos.
+
+Este piloto limita la admisión a candidatos nombrados de workflow,
+con contenido JSON dentro del subconjunto YAML permitido, revisión
+externa fijada y un destino desechable. No admite por defecto nuevos
+historiales multi-padre o nuevos pines suministrados por la carga.
+Falta una política que emita admisiones mediante revisión confiable
+independiente y pruebas alojadas con una App realmente instalada.
+El controlador ya publicado y su ancla no se modificaron. No se usó
+una credencial real ni consta publicación autenticada del piloto.
+
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
