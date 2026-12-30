@@ -2393,6 +2393,7 @@ sub RetireVodDetailTask()
 end sub
 sub OpenVodDetail(item as Object)
     m.vodSynopsisExpanded = false
+    m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
     m.vodErrorActive = false
     RetireVodDetailTask()
@@ -2526,6 +2527,7 @@ sub OnVodDetailError(event as Object)
 end sub
 sub CloseVodDetail()
     m.vodSynopsisExpanded = false
+    m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
     RetireVodDetailPoster()
     RetireVodDetailWarning()
@@ -2544,17 +2546,35 @@ sub CloseVodDetail()
     m.top.SetFocus(true)
 end sub
 sub RenderVodDetail()
-    RetireVodDetailPoster()
     g = m.vodDetailOverlay
     if m.player <> invalid and m.player.visible
+        m.vodSynopsisExpanded = false
+        m.vodSynopsisReader = invalid
         g.visible = false
         return
     end if
+    wasExpanded = m.vodSynopsisExpanded = true
+    canRead = wasExpanded and m.vodDetailMode <> "" and not m.vodErrorActive and not m.vodDetailLoading and m.vodSeasonRequest = invalid
+    if canRead
+        item = m.vodDetailItem
+        if m.vodDetailMode = "series" then item = m.vodDetailSeries
+        currentSynopsis = VodSynopsis(item, m.vodDetailData)
+        canRead = currentSynopsis <> ""
+        if canRead
+            m.vodSynopsisText = currentSynopsis
+            if m.vodSynopsisReader <> invalid
+                if m.vodSynopsisReader.text <> currentSynopsis then m.vodSynopsisReader.text = currentSynopsis
+                return
+            end if
+        end if
+    end if
+    RetireVodDetailPoster()
     m.vodResumeHint = invalid
+    m.vodSynopsisReader = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
-    if m.vodSynopsisExpanded = true and not m.vodErrorActive and not m.vodDetailLoading and m.vodSeasonRequest = invalid
+    if canRead
         bg = g.CreateChild("Rectangle")
         bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
         heading = g.CreateChild("Label")
@@ -2563,6 +2583,7 @@ sub RenderVodDetail()
         reader = g.CreateChild("ScrollableText")
         reader.translation = [150, 200] : reader.width = 1620 : reader.height = 690
         reader.text = m.vodSynopsisText : reader.font = ThemeFont(24, false) : reader.color = THEME_TEXT()
+        m.vodSynopsisReader = reader
         reader.SetFocus(true)
         footer = g.CreateChild("Label")
         footer.translation = [150, 920] : footer.width = 1620 : footer.height = 54
@@ -2571,6 +2592,7 @@ sub RenderVodDetail()
     end if
     m.vodSynopsisExpanded = false
     m.vodSynopsisText = ""
+    if wasExpanded then m.top.SetFocus(true)
     bg = g.CreateChild("Rectangle")
     bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
     cardBorder = g.CreateChild("Poster")
@@ -2827,6 +2849,7 @@ sub RenderVodSeriesDetail(g as Object)
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
     m.vodSynopsisExpanded = false
+    m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
     m.vodDetailSeriesData = m.vodDetailData
     m.vodDetailItem = ep
@@ -2843,6 +2866,7 @@ sub OpenVodEpisodeDetail(ep as Object)
 end sub
 sub ReturnToVodSeriesDetail()
     m.vodSynopsisExpanded = false
+    m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
     RetireVodDetailProbe()
     m.vodDetailMode = "series"
