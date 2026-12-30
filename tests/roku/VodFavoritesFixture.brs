@@ -75,7 +75,9 @@ function DialogMatches(other as Object) as Boolean
     return m.serial = other.serial
 end function
 function FixtureDialog() as Object
-    return {serial:3,IsSameNode:DialogMatches,ObserveField:ObserveDialog,UnobserveField:UnobserveDialog,close:false}
+    if m.dialogSerial = invalid then m.dialogSerial = 3
+    m.dialogSerial++
+    return {serial:m.dialogSerial,IsSameNode:DialogMatches,ObserveField:ObserveDialog,UnobserveField:UnobserveDialog,close:false}
 end function
 function ObserveDialog(field as String,callback as String) as Boolean
     return true
@@ -91,9 +93,9 @@ end function
 function EventField() as String
     return "buttonSelected"
 end function
-sub SelectFavoriteAction(dialog as Dynamic)
+sub SelectFavoriteAction(dialog as Dynamic, selected = 1 as Integer)
     if dialog = invalid then return
-    OnVodFavoriteChoice({node:dialog,value:1,GetRoSGNode:EventNode,GetData:EventData,GetField:EventField})
+    OnVodFavoriteChoice({node:dialog,value:selected,GetRoSGNode:EventNode,GetData:EventData,GetField:EventField})
 end sub
 sub CycleVodFilter()
     m.filters++
@@ -111,6 +113,9 @@ sub Main()
     LoadCategoriesForSection()
     check_value("Favorites exposes separate channels movies and series", true,m.categories.Count() = 3 and m.categories[1].favoriteKind = "movie" and m.categories[2].favoriteKind = "series")
     check_value("Opening Favorites never tunes a channel automatically", 0,m.tunes)
+    OpenItem(0)
+    check_value("Explicit channel selection alone tunes the favorite", true,m.tunes > 0)
+    m.tunes = 0
     if m.categories.Count() > 1 then ChooseCat(1)
     check_value("Movie favorites expose only allowed exact kind", true,m.items.Count() = 1 and m.items[0].name = "Movie")
     if m.categories.Count() > 1 then OpenItem(0)
@@ -124,6 +129,30 @@ sub Main()
     check_value("Favorite requires explicit cancel-first dialog", true,dialog <> invalid and dialog.buttons[0] = "Cancelar")
     SelectFavoriteAction(dialog)
     check_value("Explicit favorite persists VOD without touching channel list", true,m.vodFavList <> invalid and m.vodFavList.Count() = 3 and m.favList.Count() = 1)
+    m.top.scene.dialog = invalid
+    m.items = [{contentId:"cancelled",name:"Cancel"}]
+    ShowVodFavoriteOptions()
+    cancelledDialog = m.vodFavoriteDialog
+    SelectFavoriteAction(cancelledDialog,0)
+    check_value("Cancel never stores a favorite", true,m.vodFavList.Count() = 3 and m.vodFavoriteDialog = invalid)
+    m.top.scene.dialog = invalid
+    ShowVodFavoriteOptions()
+    fresh = m.vodFavoriteDialog
+    SelectFavoriteAction(cancelledDialog)
+    check_value("Retired dialog cannot authorize the replacement", true,m.vodFavoriteDialog <> invalid and m.vodFavoriteDialog.IsSameNode(fresh) and m.vodFavList.Count() = 3)
+    m.items = [{contentId:"changed",name:"Changed"}]
+    SelectFavoriteAction(fresh)
+    check_value("Changed selected identity cannot save prior choice", 3,m.vodFavList.Count())
+    m.top.scene.dialog = invalid
+    m.items = [{contentId:"blocked",name:"Blocked",restricted:"1"}]
+    ShowVodFavoriteOptions()
+    check_value("Protected title offers no favorite action", invalid,m.vodFavoriteDialog)
+    m.items = [{contentId:"failure",name:"Storage failure"}]
+    m.reg.reject = true
+    ShowVodFavoriteOptions()
+    SelectFavoriteAction(m.vodFavoriteDialog)
+    check_value("Failed persistence does not change visible favorite count", true,m.vodFavList.Count() = 3 and m.notice = "No se pudo guardar Favoritos")
+    m.reg.reject = false
     FavSave()
     groups = ParseJson(m.reg.data.favoritesScopedV1)
     check_value("Live save retains same scoped movie and series collection", true,groups[0].vodItems <> invalid and groups[0].vodItems.Count() = 3)
