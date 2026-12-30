@@ -18,7 +18,7 @@ function routine(name) {
     return matches[0][0].replace('CreateObject("roRegistrySection", "jglcustoms")', "FixtureRegistry()");
 }
 
-const parts = ["ClearLocalHistory", "ClearLocalFavorites"].map(routine);
+const parts = ["ClearLocalHistory", "ClearLocalFavorites", "OnConfirmChoice", "CloseConfirm"].map(routine);
 for (const name of ["DeleteLocalKeys", "PrepareScopedRemoval", "ClearScopedCollections"]) if (code.includes("function "+name+"(")) parts.push(routine(name));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-storage-"));
 try {
@@ -32,9 +32,9 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-    assert.equal(outcomes.length, 12);
+    assert.equal(outcomes.length, 13);
     const failures=outcomes.filter(([,kind])=>kind==="FAIL");
-    if(phase==="red") assert.equal(failures.length,7);
+    if(phase==="red") assert.equal(failures.length,8);
     else assert.deepEqual(failures,[]);
     assert.match(result.stdout,new RegExp(`FAILURES= ${failures.length}\\s*$`));
 } finally {
