@@ -1481,9 +1481,11 @@ function HistoryItems() as Object
     safe = []
     for each item in items
         if Type(item) = "roAssociativeArray" and item._historyScope = scope
-            if HasValidCatalogIdentity(item) and not IsLocked(item)
-                safe.Push(item)
-                if safe.Count() >= 10 then exit for
+            if HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item)
+                if not IsLocked(item)
+                    safe.Push(item)
+                    if safe.Count() >= 10 then exit for
+                end if
             end if
         end if
     end for
@@ -1509,7 +1511,13 @@ sub HistoryAdd(it as Object, kind as String)
     out = [copy]
     ownCount = 1
     for each old in history
-        if Type(old) = "roAssociativeArray" and old._historyScope = scope and HasValidCatalogIdentity(old) and not IsLocked(old)
+        eligible = false
+        if Type(old) = "roAssociativeArray" and old._historyScope = scope
+            if HasValidCatalogIdentity(old) and HasVodSeasonRestrictionShape(old)
+                eligible = not IsLocked(old)
+            end if
+        end if
+        if eligible
             oldKey = ItemCode(old)
             if kind = "vod" then oldKey = SafeStr(old.contentId)
             sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
