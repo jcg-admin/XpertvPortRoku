@@ -8,8 +8,9 @@ internal static class BridgeHlsReadiness
     private const int TsPacketBytes = 188;
     private const string DurationTag = "#EXTINF:";
 
-    internal static bool IsReadable(string playlist, string segmentPath)
+    internal static bool IsReadable(string playlist, string segmentPath, Func<bool> current = null)
     {
+        if (current != null && !current()) return false;
         try
         {
             // No basta con que el directorio informe un tamaño positivo.
@@ -22,12 +23,26 @@ internal static class BridgeHlsReadiness
                 if (length < 3 * TsPacketBytes || length % TsPacketBytes != 0 ||
                     !IsPlaylistReady(playlist) ||
                     (length <= 2048 && !HasSingleFinalEndList(playlist))) return false;
-                for (long offset = 0; offset < length; offset += TsPacketBytes)
+                // Leer bloques alineados para verificar todos los paquetes sin
+                // retener la sesión ni recorrer un archivo retirado.
+                var block = new byte[TsPacketBytes * 256];
+                long remaining = length;
+                while (remaining > 0)
                 {
-                    segment.Position = offset;
-                    if (segment.ReadByte() != 0x47) return false;
+                    if (current != null && !current()) return false;
+                    int count = (int)Math.Min(remaining, block.Length);
+                    int filled = 0;
+                    while (filled < count)
+                    {
+                        int read = segment.Read(block, filled, count - filled);
+                        if (read == 0 || (current != null && !current())) return false;
+                        filled += read;
+                    }
+                    for (int offset = 0; offset < count; offset += TsPacketBytes)
+                        if (block[offset] != 0x47) return false;
+                    remaining -= count;
                 }
-                return segment.Length == length;
+                return segment.Length == length && (current == null || current());
             }
         }
         catch (IOException) { return false; }

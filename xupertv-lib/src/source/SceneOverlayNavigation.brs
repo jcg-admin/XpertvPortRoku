@@ -27,3 +27,18 @@ sub ReturnFromOverlay(overlay as Object, homeScreen as Object)
     homeScreen.visible = true
     homeScreen.SetFocus(true)
 end sub
+
+function SceneHasVisibleOverlay(first as Dynamic, second as Dynamic) as Boolean
+    if first <> invalid
+        if first.visible = true then return true
+    end if
+    if second <> invalid
+        if second.visible = true then return true
+    end if
+    return false
+end function
+
+function ResumeDeferredHome(homeScreen as Object, pending as Dynamic) as Boolean
+    if pending = true then homeScreen.start = true
+    return false
+end function

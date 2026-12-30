@@ -1,0 +1,33 @@
+{
+  "base": "081206b0fd885dab5d03b0cbf25f993f0c91505d",
+  "scope": "Owned VOD page callback teardown on terminal result and retirement; synthetic transport only.",
+  "red": {
+    "passed": 52,
+    "failed": 5,
+    "log": "red.log"
+  },
+  "green": {
+    "passed": 57,
+    "failed": 0,
+    "log": "green.log"
+  },
+  "related": {
+    "recommend-green": 58,
+    "completed-owner-green": 54,
+    "observer-green": 64,
+    "category-retirement": 54,
+    "category-switch-green": 59,
+    "partial-back-green": 55,
+    "live-item-observer-owner": 8
+  },
+  "toolchain": {
+    "node": "22.16.0",
+    "brs": "0.45.0"
+  },
+  "limitations": [
+    "No authorized provider network call",
+    "No package construction",
+    "No physical Roku observation"
+  ],
+  "decision": "Local synthetic evidence of callback detachment only. Roku physical resource reclamation not measured."
+}

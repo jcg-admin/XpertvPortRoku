@@ -116,3 +116,31 @@ class RecoveryTests(unittest.TestCase):
                                    (b"base\ncurrent", b"base\ncurrent")):
             with self.subTest(current=current, recovered=recovered), self.assertRaises(ValueError):
                 recovery.merge_document(b"base\n", current, recovered)
+
+    def test_cold_rerun_fetches_existing_target_and_checks_advertised_oid(self):
+        previous = "1" * 40
+        anchor = recovery.EXPERIMENT
+        for fetched in (previous, "2" * 40):
+            with self.subTest(fetched=fetched):
+                git = Mock()
+                git.side_effect = lambda *args: (
+                    next(fetch_heads) if args == ("rev-parse", "FETCH_HEAD")
+                    else f"{recovery.WORKFLOW} {recovery.TARGET}"
+                    if args[:2] == ("bundle", "list-heads") else "")
+                fetch_heads = iter((anchor, fetched))
+                with patch.object(recovery, "remote_tip", side_effect=[anchor, previous]), \
+                        patch.object(recovery, "snapshot_bundle"), \
+                        patch.object(recovery, "validate_anchor"), \
+                        patch.object(recovery, "validate_original"), \
+                        patch.object(recovery, "verify_flow_range"), \
+                        patch.object(recovery, "validate_target", return_value=anchor) as validate:
+                    if fetched == previous:
+                        self.assertEqual(recovery.prepare(Path("."), git, {}, Path("/fixture.bundle"), anchor),
+                                         previous)
+                        validate.assert_called_once_with(git, previous, {})
+                    else:
+                        with self.assertRaisesRegex(ValueError, "target changed"):
+                            recovery.prepare(Path("."), git, {}, Path("/fixture.bundle"), anchor)
+                        validate.assert_not_called()
+                git.assert_any_call("fetch", "--no-tags", "--no-recurse-submodules", "origin",
+                                    recovery.TARGET)

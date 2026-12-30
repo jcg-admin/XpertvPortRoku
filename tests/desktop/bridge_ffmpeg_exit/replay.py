@@ -43,7 +43,10 @@ def main():
                        + source[start:stop] + "\n}\n" + observer
                        + "\nprivate bool ReadStartupExit(Process proc, long owner, string enc) {\n"
                        + readiness_exit + "\nreturn true;\n}\n"
-                       + "private bool PublishReady(Process proc, long owner) {" + ready_body + "}\n}\n", encoding="utf-8")
+                       + "private sealed class FixtureClock { internal long ElapsedMilliseconds; }\n"
+                       + "private bool PublishReady(Process proc, long owner, long elapsed = 0, long deadline = 1) {\n"
+                       + "var budget = new FixtureClock { ElapsedMilliseconds = elapsed };\n"
+                       + "do {" + ready_body + "} while (false);\nreturn false;\n}\n}\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")

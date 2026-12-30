@@ -432,7 +432,11 @@ sub LoadVodPage(page as Integer)
     cat = m.categories[m.catIdx]
     previousTask = m.itemTask
     m.itemTask = invalid
-    if previousTask <> invalid then previousTask.control = "STOP"
+    if previousTask <> invalid
+        previousTask.UnobserveField("rawResp")
+        previousTask.UnobserveField("error")
+        previousTask.control = "STOP"
+    end if
     m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
     if m.itemTask = invalid
         FinishVodPageFailure("operation_unavailable")
@@ -454,6 +458,10 @@ end sub
 sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    finishedTask = m.itemTask
+    m.itemTask = invalid
+    finishedTask.UnobserveField("rawResp")
+    finishedTask.UnobserveField("error")
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
@@ -463,7 +471,6 @@ sub OnVodPageResp(event as Object)
         return
     end if
     newItems = data.assetList
-    m.itemTask = invalid
     previousCount = m.rawItems.Count()
     MergeVodPageRows(m.rawItems, newItems)
     m.vodPage = m.pendingVodPage
@@ -497,6 +504,10 @@ end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    finishedTask = m.itemTask
+    m.itemTask = invalid
+    finishedTask.UnobserveField("rawResp")
+    finishedTask.UnobserveField("error")
     if Api_LicenseGone(event.GetData()) then return
     FinishVodPageFailure(event.GetData())
 end sub
@@ -3754,7 +3765,11 @@ sub RetireCatalogItemTask()
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
-    if previousTask <> invalid then previousTask.control = "STOP"
+    if previousTask <> invalid
+        previousTask.UnobserveField("rawResp")
+        previousTask.UnobserveField("error")
+        previousTask.control = "STOP"
+    end if
 end sub
 sub SuspendCatalogForSettings()
     sectionId = m.NAV[m.navIdx].id

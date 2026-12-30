@@ -110,7 +110,8 @@ printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 portal_source=$work/portal
 mkdir -p "$portal_source/components" "$portal_source/source"
 for member in components/MainScene.brs components/PortalRetrySchedule.brs \
-    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs manifest; do
+    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs \
+    source/SceneOverlayNavigation.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
@@ -128,6 +129,7 @@ run_directed() {
 }
 # Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
 run_directed run_scene_overlay_navigation green
+run_directed run_scene_overlay_resume green
 run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_preference_lifecycle green
@@ -153,6 +155,9 @@ run_directed run_vod_season_ids season-order-green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
+printf '%s\n' 'Directed Roku catalog observer retirement'
+"$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
 run_directed run_subtitle_payload green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
@@ -160,6 +165,9 @@ run_directed run_audio_menu_format green
 run_directed run_caption_roster green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
+run_directed run_codec_metadata_conflict green
+run_directed run_vod_track_number green
+run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
