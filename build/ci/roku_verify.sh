@@ -189,6 +189,7 @@ run_directed run_portal_stored_session allocation
 run_directed run_home_continue_watching green
 run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
+run_directed run_search_navigation_restore inflight
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
@@ -200,6 +201,8 @@ printf '%s\n' 'Directed Roku registration response ownership'
     "$work_native/source/components/MainScene.brs" setup-keys
 "$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
     "$work_native/source/components/MainScene.brs" terminal-denial
+"$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
+    "$work_native/source/components/MainScene.brs" backoff-cycle-green
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green
