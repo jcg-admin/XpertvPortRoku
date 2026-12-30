@@ -99,11 +99,14 @@ sub Main()
     check_value("Explicit selection enters actual detail for exact episode", true,m.opened <> invalid and m.opened._historySeriesContentId = "season")
     if m.opened <> invalid then StartVodDetailPlayback("choose")
     check_value("Detail offers resume for actual episode parent", true,m.offered <> invalid and m.offered[0] = "same" and m.offered[1] = "season")
+    check_value("No playback starts before explicit resume", invalid,m.started)
+    if m.opened <> invalid then StartVodDetailPlayback("resume",{mode:"resume",scope:m.scope,contentId:"same",seriesId:"season",position:42})
+    check_value("Accepted resume hands off exact scoped episode and position", true,m.started <> invalid and m.started.contentId = "same" and m.started.seriesId = "season" and m.started.retry.position = 42)
     m.opened = invalid
     m.scope = other
     OpenItem(0)
     check_value("Account context change rejects previously visible row", invalid,m.opened)
-    check_value("Account context change removes old progress rows", 0,m.items.Count())
+    check_value("Namespace change exposes only the new scoped row", true,m.items.Count() = 1 and m.items[0].name = "Foreign")
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.catIdx = 1
     if m.categories.Count() > 1 then LoadItemsForCurrentCategory()

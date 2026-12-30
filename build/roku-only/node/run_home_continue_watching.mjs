@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","HasVodSeasonRestrictionShape","HasValidCatalogIdentity"];
+const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
 const extras=["HomeContinueWatchingRows","IsHomeContinueShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"];
 for(const name of extras) if(home.includes(" "+name+"(") && new RegExp("^(function|sub) "+name+"\\(","m").test(home)) routines.push(name);
 const extract=(text,name)=>{
@@ -25,6 +25,6 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,11);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,13);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}
