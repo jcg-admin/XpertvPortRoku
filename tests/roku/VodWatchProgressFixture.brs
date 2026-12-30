@@ -46,5 +46,13 @@ sub Main()
     ObserveVodWatchProgress(p,141)
     check_value("Route-like identities are not persisted", 2, m.registry.writes)
     check_value("No route metadata enters registry", true, Instr(1,m.registry.raw,"https") = 0)
+    ' Un proceso/reproductor nuevo conserva sólo la evidencia del registro.
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressLastWrite = invalid
+    check_value("Fresh session reads exact title and series", 81, ReadVodWatchPosition("chapter-one", "series-one"))
+    check_value("Same episode ID in another series does not match", invalid, ReadVodWatchPosition("chapter-one", "series-other"))
+    check_value("Invalid identity cannot retrieve progress", invalid, ReadVodWatchPosition("https://fixture.invalid", ""))
+    m.registry.raw = "[{""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
+    check_value("Out-of-horizon record is not offered", invalid, ReadVodWatchPosition("chapter-one", "series-one"))
     print "FAILURES=";m.failures
 end sub
