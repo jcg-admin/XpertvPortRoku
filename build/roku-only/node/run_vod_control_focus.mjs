@@ -1,6 +1,6 @@
 /** Verifica navegación real del control VOD con renderer y nodos sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync,existsSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
@@ -15,7 +15,7 @@ const temp=mkdtempSync(join(tmpdir(),"xpr-control-focus-"));
 try {
   const file=join(temp,"Probe.brs");
   writeFileSync(file,[routines,hide,...["VodControlFocusFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
-  const result=spawnSync(resolve(brs),["-r",temp,file],{encoding:"utf8",timeout:15000});
+  const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);
   if (existsSync(path)) {
