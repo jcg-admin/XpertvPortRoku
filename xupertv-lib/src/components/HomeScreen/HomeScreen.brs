@@ -3847,9 +3847,11 @@ sub RenderVodDetail()
     else if m.vodDetailLoading
         indicator = g.CreateChild("LoadingIndicator")
         indicator.translation = [122, 745]
+        indicator.spinnerSize = 48 : indicator.centerWidth = 48 : indicator.centerHeight = 48
         indicator.control = "start"
         loading = g.CreateChild("Label")
-        loading.translation = [202, 763] : loading.width = 330 : loading.height = 40
+        loading.translation = [202, 745] : loading.width = 330 : loading.height = 48
+        loading.vertAlign = "center"
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub

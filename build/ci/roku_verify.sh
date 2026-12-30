@@ -306,6 +306,8 @@ run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
 run_directed run_vod_detail_poster deadline
+"$node" build/roku-only/node/run_vod_detail_loading.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs"
 run_directed run_episode_artwork_state green
 run_directed run_episode_artwork_state art-chain-load
 printf '%s\n' 'Directed Roku grouped recommendations'

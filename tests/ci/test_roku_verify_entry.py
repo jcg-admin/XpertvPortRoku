@@ -181,6 +181,7 @@ RUNNERS = (
     ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_detail_poster.mjs", "reuse"),
     ("run_vod_detail_poster.mjs", "deadline"),
+    ("run_vod_detail_loading.mjs", "green"),
     ("run_episode_artwork_state.mjs", "green"),
     ("run_episode_artwork_state.mjs", "art-chain-load"),
     ("run_vod_partial_page.mjs", "recommend-green"),
@@ -319,6 +320,11 @@ case "$1" in
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_vod_detail_loading.mjs)
+    [ "$#" -eq 3 ] && [ "$2" = "$EXPECTED_BRS" ] &&
+        [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
+    printf '%s %s\n' "${1##*/}" green >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&

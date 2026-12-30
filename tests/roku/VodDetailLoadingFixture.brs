@@ -41,6 +41,7 @@ sub Main()
         RenderVodDetail()
         check_value("Pending detail starts a visible indicator: " + detailMode, 1, ActiveIndicators())
     end for
+    CheckDetailLoadingGeometry()
     m.vodDetailLoading = false
     RenderVodDetail()
     check_value("Resolved detail removes the pending indicator", 0, ActiveIndicators())
@@ -58,4 +59,25 @@ sub Main()
     RenderVodDetail()
     check_value("Leaving playback can still reveal the updated detail", true, m.vodDetailOverlay.visible)
     print "FAILURES="; m.failures
+end sub
+
+sub CheckDetailLoadingGeometry()
+    indicator = invalid : label = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "LoadingIndicator" then indicator = child
+        if child.kind = "Label" then label = child
+    end for
+    bounded = false : aligned = false : separated = false
+    if indicator <> invalid and label <> invalid
+        if indicator.spinnerSize <> invalid and indicator.centerWidth <> invalid and indicator.centerHeight <> invalid
+            bounded = indicator.spinnerSize = 48 and indicator.centerWidth = 48 and indicator.centerHeight = 48
+            separated = label.translation[0] >= indicator.translation[0] + indicator.centerWidth + 24
+        end if
+        aligned = label.translation[1] = indicator.translation[1] and label.height = 48 and label.vertAlign = "center"
+    end if
+    check_value("Detail loading has an explicit spinner box",true,bounded)
+    check_value("Detail loading text aligns with the spinner box",true,aligned)
+    check_value("Detail loading text stays outside the spinner box",true,separated)
+end sub
+sub RetireVodDetailPoster()
 end sub
