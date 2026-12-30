@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green", "terminal-red", "terminal-green", "effective-green", "restore-red", "restore-green", "override-red", "override-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green", "terminal-red", "terminal-green", "effective-green", "restore-red", "restore-green", "override-red", "override-green", "roster-confirmation-red", "roster-confirmation-green"].includes(phase),
   "Usage: node run_audio_tracks_owner.mjs SOURCE BRS red|green|epoch-red|epoch-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -25,8 +25,10 @@ const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/V
 const effective = phase === "effective-green";
 const restore = phase.startsWith("restore-");
 const override = phase.startsWith("override-");
+const rosterConfirmation = phase.startsWith("roster-confirmation-");
 const parts = [routine(audio, "OnAvailableAudioTracks"),
-  (effective || restore || override) ? routine(audio, "OnCurrentAudioTrack") : "sub OnCurrentAudioTrack(event as Object)\nend sub",
+  (effective || restore || override || rosterConfirmation) ? routine(audio, "OnCurrentAudioTrack") : "sub OnCurrentAudioTrack(event as Object)\nend sub",
+  `function CheckAudioRosterConfirmation() as Boolean\nreturn ${rosterConfirmation}\nend function`,
   `function CheckAudioOverride() as Boolean\nreturn ${override}\nend function`,
   `function CheckAudioRemember() as Boolean\nreturn ${phase === "restore-green"}\nend function`,
   `function CheckAudioRestore() as Boolean\nreturn ${restore}\nend function`,
@@ -35,7 +37,7 @@ const parts = [routine(audio, "OnAvailableAudioTracks"),
   `function CheckAudioNoticeEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`,
   readFileSync(new URL("AudioTracksOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (phase === "restore-green" || override) {
+if (phase === "restore-green" || override || rosterConfirmation) {
   parts.push(...["NativeAudioLanguageIdentity","RememberNativeAudioRequest","OwnsNativeAudioPreference","ConfirmNativeAudioPreference","RestoreNativeAudioPreference"].map(name => routine(audio, name)));
   parts.push(read("source/NativeAudioTracks.brs"));
 }
@@ -61,6 +63,8 @@ try {
     "restore-green": Array(15).fill("PASS"),
     "override-red": [...Array(7).fill("PASS"),"FAIL","FAIL"],
     "override-green": Array(9).fill("PASS"),
+    "roster-confirmation-red": [...Array(11).fill("PASS"), "FAIL", "FAIL", "PASS"],
+    "roster-confirmation-green": Array(14).fill("PASS"),
   }[phase];
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
