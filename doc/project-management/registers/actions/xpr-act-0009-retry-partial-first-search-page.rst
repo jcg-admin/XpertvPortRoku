@@ -26,3 +26,10 @@ posteriores, vacías y restringidas. No usar proveedor ni datos reales.
 Relevo: SHA base/punta, evidencia dirigida y vecina, mbox y huella,
 límites y revisión independiente. Sin aceptación, publicación,
 instalación, ejecución física ni cambio a stage.
+
+POST: 65c75fd3d7b51b850ea21858eebd084775622eea, RED 43/48 a
+GREEN 48/48; interrupción de reintento RED 48/50 a GREEN 50/50.
+Seis modos vecinos: 41, 40, 40, 43, 41 y 35. Primera página mixta
+retiene filas y reintenta el mismo cursor tras demanda/cancelación.
+Sólo tres rutas reservadas; Git Gate y diff PASS. Sin proveedor,
+nativo ni aceptación; revisión de integración pendiente.

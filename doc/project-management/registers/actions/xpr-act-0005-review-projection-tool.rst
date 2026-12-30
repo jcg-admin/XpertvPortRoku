@@ -29,3 +29,24 @@ Avance sobre d62cba7f: el modelo produjo 63 hojas y 11902 filas,
 320 rutas auditadas, 493 unidades y 233 pendientes; persiste la
 limitación de ancestro no disponible. Escritor y verificación de
 libro pendientes; no se cierra ACT0005 ni se publican resultados.
+
+Bloqueo comprobado: modelo 63 hojas/11902 filas (vista previa por
+ancestro no disponible); escritor y recálculo PASS. Verificador
+estricto FAIL: Modular Backlog M43 contiene 38860 unidades UTF-16
+y Sprint Backlog I10 35927, superiores a 32767; LibreOffice retiene
+sólo 32767. No publicar libro inválido ni truncar JSON autoritativo.
+
+PRE de reparación P0: Quality/Build (activate_media), verificador
+independiente XPR-COORD-01. Base d62cba7f y resultado de ejecución
+anterior. Reserva exclusivamente .agents/tools/project_management.py,
+project_management_verify_workbook.py, project_management_text_continuation.py
+y pruebas correspondientes. Conservar texto lógico completo, primera
+porción representable y hoja generada Text Continuations con clave de
+hoja/fila/campo/registro/parte, reconstrucción exacta y ordenada.
+DoD: prueba RED/GREEN del límite y verificador de reconstrucción
+estricta incluyendo parte faltante/alterada/duplicada; conservar
+población lógica y fórmulas, no cambiar denominadores ni convertir
+apéndice en autoridad. Regenerar y verificar realmente en revisión
+exacta nueva; no publicar hasta PASS. Dependencias: escritor y
+recalculador locales disponibles y modelo actual. Relevo: mbox,
+SHA, libro/recibo privado si válido y limitaciones.

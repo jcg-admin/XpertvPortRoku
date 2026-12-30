@@ -20,3 +20,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
    /project-management/registers/actions/xpr-act-0007-verify-native-audio-observation
    /project-management/registers/actions/xpr-act-0008-audit-documentary-consistency
    /project-management/registers/actions/xpr-act-0009-retry-partial-first-search-page
+   /project-management/registers/actions/xpr-act-0010-correct-audited-active-boundaries
