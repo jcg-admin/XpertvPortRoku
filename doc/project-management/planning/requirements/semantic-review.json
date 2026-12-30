@@ -1731,6 +1731,55 @@
       "indexed_sha256": "c6e49c29fdaa3b3dec1ed5be3faff3d769e3294a4092caa17db3ddbfe61e1b99",
       "disposition": "scope_boundary",
       "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Límites de las vistas estáticas: no PlantUML cualificado, ejecución nativa ni aceptación equivalentes. La transición Roku-only posterior se rige por decisiones nuevas; no revoca ni transforma esta evidencia histórica."
+    },
+    {
+      "unit": "XPR-KU-00139",
+      "path": "doc/architecture/structure-detail.rst",
+      "indexed_sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Replay de structure.py sobre 21c9c841 y 561b6bd: discrepancias de 8,704/8,755 y 8,704/8,875 filas; el extractor agrupa firmas léxicas, ámbitos XML y referencias no resueltas. La captura no es grafo dinámico ni justifica eliminar rutinas sin llamador estático; no es inventario actual de Modelo B."
+    },
+    {
+      "unit": "XPR-KU-00158",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "eaabb147165413561400b8f1159fb62e6e6238bc99fa2fad79612ed37354d316",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Replay de transports.py sobre 21c9c841: 428/428 filas pero +75/-75; sobre 561b6bd: 428/426 y +171/-173. La operación localizada distingue esperas, creación y cierre; no permite medir latencia, TLS, cierre efectivo ni retención nativa. El inventario pertenece al árbol histórico."
+    },
+    {
+      "unit": "XPR-KU-00162",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "d77883de8d35f9a3008a465be279f07eb191b350ec1f8e9570bb9318a80b1d5b",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Cotejo del log research/runs/loopback.log (última revisión 9bdfecd5) y oráculo Exchange en loopback.py: siete conexiones con EOF, respuesta del segmento 404 después de stop y ping posterior 200; longitud y bytes son condiciones del oráculo con dobles de sesión. No reejecutado en esta revisión; no confirma terminación FFmpeg, Windows físico ni Roku."
+    },
+    {
+      "unit": "XPR-KU-00409",
+      "path": "doc/architecture/structure-detail.rst",
+      "indexed_sha256": "992171a5113c38470866ce87eee811861ba8542062180732b37a0aec6b04d30a",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Se repitió structure.py sin alterar el catálogo en 21c9c841: 8,704/8,755, +2,069/-2,018; SHA-256 de captura 52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d y observación ddc1444cc8447db350490201a37038f106e79b351eb86b84c3331ee1c6a78df3 coinciden con evidence Q03-03 (11/11 archivos de manifiesto íntegros). Privado 6bfe2e27 no materializado; su igualdad se conserva sólo como resultado histórico referido. No se cierra adjudicación técnica."
+    },
+    {
+      "unit": "XPR-KU-00410",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "b66ea60c3d8fb9b947c6a8effbc6fe6a82e3e5c4fa488c0ecdfc1e2f54f22a4f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Se repitió transports.py en 21c9c841: 428/428, +75/-75; SHA-256 de captura dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03 y observación 2d74d21d4082f180b0e4dc433839972623c91e67d39513943bad59d8d884d584 coinciden con Q03-03. Total igual no implica identidad. Privado 6bfe2e27 no materializado; la igualdad referida no se volvió a probar. No se aprueba transporte ni se regenera catálogo."
+    },
+    {
+      "unit": "XPR-KU-00429",
+      "path": "doc/architecture/structure-detail.rst",
+      "indexed_sha256": "f59a1f0d9f457d2812a77f7f2373c347ecab788a8ada00a398147e2fa6b0ea43",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Replay independiente de structure.py en 561b6bd y c41db008: 8,704/8,875 +2,457/-2,286; ambas observaciones SHA-256 7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20. Q03-04 (15/15 archivos íntegros) conserva 1,297 pares únicos, 169/3 no emparejados y 991/986 ambiguos; 1,273 pares con línea corroborada según provenance retenido. Correspondencia léxica no equivale a comportamiento; adjudicación pendiente."
+    },
+    {
+      "unit": "XPR-KU-00430",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "2dc7e42008f09b95576c181ccc6e503c500d5f601ac152f832730a95b5761724",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 948ba36c: Replay independiente de transports.py en 561b6bd y c41db008: 428/426 +171/-173; observaciones SHA-256 02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4 coinciden. Q03-04 conserva 129 pares únicos, 12/9 no emparejados y 30/35 ambiguos; 128 pares con línea corroborada según provenance retenido; no se infiere conexión, cancelación ni recurso liberado. No se autoriza regenerar catálogo."
     }
   ],
   "bounded_replay": {
