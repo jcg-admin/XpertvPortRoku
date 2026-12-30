@@ -129,6 +129,19 @@ if (phase === "uhd-green") {
 RouteCase("Known rejected AV1 cannot start without optional Bridge", false, "", [Variant("AV1")], "", 0, 0)
 check_value("Known rejected AV1 identifies exhausted compatible variants", "vod_no_compatible_variant", m.top.lastErrorDetail)`, 6]);
 }
+if (player.includes("VodQualityPreference()")) {
+  const preference = read("source/VodQualityPreference.brs");
+  parts.push(preference.replace('CreateObject("roRegistrySection", "xuper_prefs")', "QualityRegistry()"));
+  parts.push(`function QualityRegistry() as Object
+return {Exists:QualityExists, Read:QualityRead, qualityPreference:m.qualityPreference}
+end function
+function QualityExists(key as String) as Boolean
+return m.qualityPreference <> invalid
+end function
+function QualityRead(key as String) as Dynamic
+return m.qualityPreference
+end function`);
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   for (const [name, body, count] of cases) {

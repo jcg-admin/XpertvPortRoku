@@ -114,6 +114,7 @@ parts.push(`function CheckManualTrackOwnership() as Boolean\nreturn ${trackOwner
 parts.push(`function CheckPendingBridgeCaptions() as Boolean\nreturn ${caption}\nend function`);
 parts.push(`function CheckVodProbeStop() as Boolean\nreturn ${probeStop}\nend function`);
 parts.push("sub ObserveVodWatchProgress(progress as Object, now as Integer)\nend sub");
+if (player.includes("VodQualityPreference()")) parts.push(readFileSync(join(source, "source/VodQualityPreference.brs"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-menu-readiness-"));
 try {
   const entry = join(dir, "Probe.brs");

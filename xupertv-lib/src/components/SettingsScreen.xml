@@ -20,6 +20,7 @@
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/ScreenModePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodQualityPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
@@ -65,6 +66,11 @@
       <Rectangle id="optBg6" translation="[0,518]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame6" translation="[0,518]" frameWidth="1200" frameHeight="58" visible="false" />
       <Label id="opt6" text="Intervalo de avance/retroceso: 15 s · OK: 30 s" translation="[24,518]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg11" translation="[0,588]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame11" translation="[0,588]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt11" text="Calidad inicial VOD: Automática" translation="[24,588]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
