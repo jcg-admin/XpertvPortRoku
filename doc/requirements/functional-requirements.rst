@@ -41,8 +41,9 @@ SK05, AT03, AT04 y AS01–AS03 son caracterizaciones que requieren adjudicar exp
 Requisito arquitectónico autorizado del TO-BE
 =============================================
 
-**XPR-REQ-TOBE-ROKU-AUTONOMY**: el canal autentica, consulta el catálogo y
-reproduce contenido compatible mediante la red disponible en el Roku.
+**XPR-REQ-TOBE-ROKU-AUTONOMY**: el canal inicializa el acceso técnico
+autorizado al proveedor, consulta el catálogo y reproduce contenido
+compatible mediante la red disponible en el Roku.
 Durante la reproducción no requiere computadora externa, IP privada
 fija, Bridge, FFmpeg ni Installer. El registro estructurado
 roku-operational-autonomy.json conserva la decisión, sus cinco criterios
@@ -77,3 +78,23 @@ casos nativos. Preparar o verificar un paquete embebido tampoco
 demuestra los cinco resultados. La campaña LAB-0010 y su adjudicación
 se conservan en :doc:`/quality/recovery-verification`; no se transfiere
 aceptación de un laboratorio anterior.
+
+Límite de identidad de producto (Dirección, 30 de diciembre de 2026)
+------------------------------------------------------------------
+
+El canal no exige login, registro, cuentas propias, perfiles de
+usuario ni autenticación adicional. La sesión del proveedor es
+un contrato técnico de operación, no identidad humana. Los cinco
+criterios históricos mantienen sus IDs y evidencia; UX-01 se
+observa por inicialización técnica, disponibilidad y recuperación
+de red/proveedor. Para SEC-01, conservar autorización técnica,
+privacidad y restricciones parentales sin convertir un ID técnico
+en cuenta de usuario.
+
+Progreso, historial, favoritos, ajustes, último canal, caché y
+Continuar viendo funcionan sin login. Si falta identificador
+verificable, la identidad de persistencia prevista es un contexto
+estable de proveedor/configuración; nunca credencial, token,
+identificador volátil de sesión ni URL privada. No se acredita
+implementación hasta comprobar su contrato, persistencia,
+aislamiento y regresión. No crear un requisito ni un ID paralelo.

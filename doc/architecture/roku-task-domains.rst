@@ -308,7 +308,7 @@ por propietario, generación o intento según su contrato. Mantén la
 presentación y las decisiones de usuario fuera del worker. En
 particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
 del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
-es compartido: no se duplica para autenticación, catálogo y reproducción.
+es compartido: no se duplica para inicialización técnica, catálogo y reproducción.
 
 El sondeo de códec vive bajo ``HomeScreen/``, no bajo
 ``VideoPlayer/``. Portal conserva la frontera compartida ``portal/``.
@@ -559,3 +559,25 @@ Dentro de ``playlet-lib/src/components/`` se observa:
 La adaptación es la propiedad del código y la cercanía de los
 colaboradores, no copiar el árbol completo, sus complementos de
 BrighterScript, su sistema de trabajos ni sus servicios.
+
+Contexto técnico de persistencia sin cuentas propias
+---------------------------------------------------
+
+Dirección aclaró el 30 de diciembre de 2026 que la arquitectura
+del canal no incorpora login, registro, cuentas propias, perfiles
+ni autenticación adicional. La inicialización y renovación de
+sesión del proveedor son fronteras técnicas; no constituyen un
+servicio de identidad humana de XPR. La privacidad y autorización
+de recursos y el PIN parental se mantienen.
+
+La identidad de persistencia prevista para datos locales debe ser
+estable por contexto técnico autorizado del proveedor/configuración,
+incluido el caso sin identificador verificable de usuario. No
+derivarla de credenciales, tokens, sesión volátil o URLs privadas.
+Separar identidad persistente del dueño/época de peticiones
+asíncronas: renovar sesión no debe borrar progreso ni permitir
+un callback retirado; cambiar contexto debe retirar dueño y
+evitar mezclar datos. No migrar registros ambiguos. Los arneses
+previos de scope/account conservan su alcance histórico; no
+demuestran el fallback de identidad hasta que Engineering y
+Quality lo implementen y verifiquen en el corte exacto.
