@@ -33,6 +33,7 @@ RUNNERS = (
     ("run_home_header_geometry.mjs", "green"),
     ("run_live_catalog_layout.mjs", "green"),
     ("run_catalog_viewport.mjs", "after"),
+    ("run_category_rail_layout.mjs", "after"),
     ("run_settings_connection.mjs", "refresh"),
     ("run_settings_preference_lifecycle.mjs", "green"),
     ("run_settings_storage.mjs", "green"),
