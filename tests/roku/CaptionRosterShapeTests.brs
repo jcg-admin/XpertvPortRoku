@@ -95,5 +95,64 @@ sub Main()
     picks = GetSubChoices()
     check_value("External overlay keeps its own selection", true, picks[1].active)
     check_value("External overlay does not also mark a native track", false, picks[3].active)
+    CheckCaptionProjectionNotices()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub RenderPlayerMenu()
+    m.menuRefreshes++
+    m.projected = GetSubChoices()
+end sub
+
+function SameCaptionVideo(other as Object) as Boolean
+    return m.identity = other.identity
+end function
+
+function CaptionNoticeNode() as Object
+    return m.src
+end function
+function CaptionNoticeField() as String
+    return m.fieldName
+end function
+function CaptionNoticeData() as String
+    return m.value
+end function
+function CaptionNoticeInfo() as Object
+    return {playbackNoticeEpoch:m.epoch}
+end function
+function MakeCaptionNotice(node as Object, fieldName as String, value as String, epoch as Integer) as Object
+    return {src:node, fieldName:fieldName, value:value, epoch:epoch,
+        GetRoSGNode:CaptionNoticeNode, GetField:CaptionNoticeField,
+        GetData:CaptionNoticeData, GetInfo:CaptionNoticeInfo}
+end function
+
+sub CheckCaptionProjectionNotices()
+    m.menuOpen = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.subLangIdx = -1
+    m.nativeSubTrack = ""
+    m.vodSubs = []
+    m.currentSubtitleTrackHasNoticeEpoch = true
+    m.globalCaptionModeHasNoticeEpoch = true
+    m.video = {identity:"current", IsSameNode:SameCaptionVideo, playbackNoticeEpoch:8,
+        content:{}, currentSubtitleTrack:"spa", globalCaptionMode:"On",
+        availableSubtitleTracks:[{Track:"eng"},{Track:"spa"}]}
+    m.menuRefreshes = 0
+    other = {identity:"old", IsSameNode:SameCaptionVideo}
+    OnCaptionProjectionChanged(MakeCaptionNotice(other, "currentSubtitleTrack", "spa", 8))
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "currentSubtitleTrack", "spa", 7))
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "currentSubtitleTrack", "eng", 8))
+    check_value("Retired epoch and superseded track cannot refresh captions", 0, m.menuRefreshes)
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "currentSubtitleTrack", "spa", 8))
+    check_value("Current effective caption refreshes only its selected row", true, m.menuRefreshes = 1 and m.projected[2].active and not m.projected[1].active)
+    m.video.globalCaptionMode = "Off"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "globalCaptionMode", "Off", 8))
+    check_value("System Off refreshes caption selection without writing Video", true, m.menuRefreshes = 2 and m.projected[0].active and not m.projected[2].active)
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "globalCaptionMode", "Off", 8))
+    check_value("Terminal notice cannot refresh captions", 2, m.menuRefreshes)
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.menuOpen = false
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video, "globalCaptionMode", "Off", 8))
+    check_value("Closed menu remains unchanged", 2, m.menuRefreshes)
 end sub
