@@ -225,6 +225,7 @@ run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
+run_directed run_vod_detail_poster reuse
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green
