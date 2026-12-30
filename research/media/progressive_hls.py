@@ -14,6 +14,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
+from aac_timeline import check_aac_timeline
 from run_synthetic_media_matrix import (
     check_display_aspect, check_observed_aac_segments, check_segments, check_timeline,
     check_video_shape, invoke, observe_segment_aac,
@@ -208,6 +209,8 @@ def verify_first_segment(ffprobe, path, advertised):
     audio = observe_segment_aac(ffprobe, path)
     if {language for _, language in audio} != {"eng", "spa"} or not all(audio.values()):
         raise ValueError("Expected two decoded AAC tracks in first segment")
+    # Acreditar continuidad antes de publicar listo, incluso si se cancela.
+    return check_aac_timeline([audio], set(audio), clock_tolerance=90)
 
 
 def verify_segments(ffprobe, published):
@@ -240,13 +243,14 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                  str(root / "fixture.m3u8")],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=benchmark)
             first_ready = None
+            first_audio_residual = None
             try:
                 while time.monotonic() - started < CLOCK_LIMIT:
                     if process.poll() is not None:
                         break
                     published = history.observe()
                     if published and first_ready is None:
-                        verify_first_segment(ffprobe, *published[0])
+                        first_audio_residual = verify_first_segment(ffprobe, *published[0])
                         if process.poll() is not None:
                             raise ValueError("First segment was not observed during production")
                         first_ready = time.monotonic() - started
@@ -266,7 +270,8 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
         row = dict(first_segment_seconds=round(first_ready, 4),
                    producer_seconds=round(finished, 4),
                    first_segment_before_exit=True, first_segment_decoded_frames=60,
-                   first_segment_decoded_audio_tracks=2, process_reaped=True)
+                   first_segment_decoded_audio_tracks=2,
+                   first_segment_aac_residual_ticks=first_audio_residual, process_reaped=True)
         if not cancel:
             published = history.observe()
             if not history.ended:
