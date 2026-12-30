@@ -350,8 +350,8 @@ sub CheckLiveSearchRestoredFocus()
     list = m.gridArea.children[1]
     searchFocused = false
     for each child in list.children
-        if child.kind = "Rectangle" and child.translation <> invalid
-            if child.translation[0] = 216 and child.translation[1] = 0 and child.color = "0xFFFFFFFF" then searchFocused = true
+        if child.kind = "FocusFrame" and child.translation <> invalid
+            if child.translation[0] = 218 and child.translation[1] = 2 and child.frameWidth = 178 and child.frameHeight = 30 then searchFocused = true
         end if
     end for
     check_value("Restored nonmatching base row renders search focus without changing owner", true,searchFocused and m.gridIdx = 0 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
