@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs]=process.argv.slice(2);
@@ -15,7 +15,9 @@ const extract=(text,name)=>{
 };
 const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const parts=[...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
+    ...(existsSync(projection) ? [readFileSync(projection,"utf8")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
     ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
