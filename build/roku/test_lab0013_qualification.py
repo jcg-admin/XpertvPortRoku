@@ -42,3 +42,27 @@ class Lab0013Tests(unittest.TestCase):
             reviewed_cases({})
         with self.assertRaises(ValueError):
             reviewed_cases({"unknown executable": {"rows": [], "summaries": []}})
+
+    def test_reviewed_manifest_includes_three_distinct_red_trees(self):
+        from lab0013_qualification import CASES_PATH, COHORTS, reviewed_cases
+        cases = reviewed_cases(json.loads(CASES_PATH.read_bytes()))
+        self.assertEqual(len({red for _, _, red in COHORTS if red}), 3)
+        self.assertEqual(sum(row[0] == "FAIL" for entry in cases.values() for row in entry["rows"]), 9)
+        reduced = dict(cases)
+        reduced.pop(next(iter(reduced)))
+        with self.assertRaises(ValueError):
+            reviewed_cases(reduced)
+
+    def test_versioned_profile_is_pending_or_selects_only_exact_cut(self):
+        from laboratory_profiles import REDESIGN_PROFILE_PATH
+        from lab0013_qualification import PRIMARY_RED
+        record = json.loads(REDESIGN_PROFILE_PATH.read_bytes())
+        if record["source_revision"] is None:
+            self.assertIsNone(record["red_revision"])
+        else:
+            selected = select_laboratory(record["source_revision"])
+            self.assertEqual(selected.laboratory, "LAB-0013")
+            self.assertEqual(selected.red_revision, PRIMARY_RED)
+            self.assertEqual(selected.source_revision, record["source_revision"])
+        with self.assertRaises(ValueError):
+            select_laboratory("f" * 40)

@@ -163,6 +163,9 @@ def evidence_run(revision, phase, root):
         elif profile.functional_recipe == "native-playback-continuity-v1":
             from lab0012_qualification import playback_continuity
             functional = playback_continuity(profile, sources, good, red, node, brs, env)
+        elif profile.functional_recipe == "integral-redesign-v1":
+            from lab0013_qualification import integral_redesign
+            functional = integral_redesign(profile, sources, good, red, node, brs, env)
         else:
             raise ValueError("Unqualified or pending functional recipe")
         if profile.functional_recipe != "subtitle-handoff-v1":
@@ -205,6 +208,9 @@ def evidence_run(revision, phase, root):
         if profile.functional_recipe == "native-playback-continuity-v1":
             recipes += tuple(ROOT / "build/roku" / name for name in
                              ("lab0012-profile.json", "lab0012_qualification.py"))
+        if profile.functional_recipe == "integral-redesign-v1":
+            recipes += tuple(ROOT / "build/roku" / name for name in
+                             ("lab0013-profile.json", "lab0013-cases.json", "lab0013_qualification.py"))
         recipe_receipt = {path.name: digest(path) for path in recipes}
         outcomes = {
             "functional_red_green": functional,

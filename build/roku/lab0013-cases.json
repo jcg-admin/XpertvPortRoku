@@ -1,0 +1,1462 @@
+{
+  "run_subtitle_lifecycle:seek-clock-red": {
+    "rows": [
+      [
+        "PASS",
+        "Retired task neither displays nor fills cache"
+      ],
+      [
+        "PASS",
+        "Owned result releases its observer and task"
+      ],
+      [
+        "PASS",
+        "Owned result caches cues and draws fractional position"
+      ],
+      [
+        "PASS",
+        "Queued duplicate cannot erase current caption"
+      ],
+      [
+        "PASS",
+        "Cached selection draws new position without creating a task"
+      ],
+      [
+        "PASS",
+        "Off clears caption and shadow without discarding title cache"
+      ],
+      [
+        "PASS",
+        "Empty owned result hides captions and emits notice"
+      ],
+      [
+        "PASS",
+        "Title reset retires pending task and invalidates title cache"
+      ],
+      [
+        "PASS",
+        "Completed subtitle ownership is consumed before observer detachment"
+      ],
+      [
+        "PASS",
+        "A duplicate empty completion cannot flash an error beside valid captions"
+      ],
+      [
+        "FAIL",
+        "Queued resume keeps cues but not the pre-seek caption"
+      ],
+      [
+        "FAIL",
+        "A cache hit during unconfirmed startup seek hides the old cue"
+      ],
+      [
+        "PASS",
+        "After seek completes the owned position restores the cues"
+      ],
+      [
+        "FAIL",
+        "Current manual seek hides the pre-seek cue"
+      ],
+      [
+        "FAIL",
+        "Current retry seek hides the retained position"
+      ],
+      [
+        "PASS",
+        "Retired manual and retry owners do not suppress the current clock"
+      ],
+      [
+        "FAIL",
+        "Retired title renderer cannot project an old cue"
+      ],
+      [
+        "PASS",
+        "Owned replacement renderer displays only its current cue"
+      ]
+    ],
+    "summaries": [
+      5
+    ]
+  },
+  "run_subtitle_lifecycle:seek-clock-green": {
+    "rows": [
+      [
+        "PASS",
+        "Retired task neither displays nor fills cache"
+      ],
+      [
+        "PASS",
+        "Owned result releases its observer and task"
+      ],
+      [
+        "PASS",
+        "Owned result caches cues and draws fractional position"
+      ],
+      [
+        "PASS",
+        "Queued duplicate cannot erase current caption"
+      ],
+      [
+        "PASS",
+        "Cached selection draws new position without creating a task"
+      ],
+      [
+        "PASS",
+        "Off clears caption and shadow without discarding title cache"
+      ],
+      [
+        "PASS",
+        "Empty owned result hides captions and emits notice"
+      ],
+      [
+        "PASS",
+        "Title reset retires pending task and invalidates title cache"
+      ],
+      [
+        "PASS",
+        "Completed subtitle ownership is consumed before observer detachment"
+      ],
+      [
+        "PASS",
+        "A duplicate empty completion cannot flash an error beside valid captions"
+      ],
+      [
+        "PASS",
+        "Queued resume keeps cues but not the pre-seek caption"
+      ],
+      [
+        "PASS",
+        "A cache hit during unconfirmed startup seek hides the old cue"
+      ],
+      [
+        "PASS",
+        "After seek completes the owned position restores the cues"
+      ],
+      [
+        "PASS",
+        "Current manual seek hides the pre-seek cue"
+      ],
+      [
+        "PASS",
+        "Current retry seek hides the retained position"
+      ],
+      [
+        "PASS",
+        "Retired manual and retry owners do not suppress the current clock"
+      ],
+      [
+        "PASS",
+        "Retired title renderer cannot project an old cue"
+      ],
+      [
+        "PASS",
+        "Owned replacement renderer displays only its current cue"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_initial_native_priority:quality-red": {
+    "rows": [
+      [
+        "PASS",
+        "unknown native before unsupported Bridge selected"
+      ],
+      [
+        "PASS",
+        "unknown native before unsupported Bridge direct"
+      ],
+      [
+        "PASS",
+        "unknown native before unsupported Bridge bridge"
+      ],
+      [
+        "PASS",
+        "known native over Bridge selected"
+      ],
+      [
+        "PASS",
+        "known native over Bridge direct"
+      ],
+      [
+        "PASS",
+        "known native over Bridge bridge"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback selected"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback direct"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback bridge"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge selected"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge terminal"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge class"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge direct"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge bridge"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge selected"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge direct"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge bridge"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware selected"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware direct"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware bridge"
+      ],
+      [
+        "PASS",
+        "Native quality preference selected"
+      ],
+      [
+        "PASS",
+        "Native quality preference direct"
+      ],
+      [
+        "PASS",
+        "Native quality preference bridge"
+      ],
+      [
+        "FAIL",
+        "Preferred 720p is selected"
+      ],
+      [
+        "PASS",
+        "Unselected 1080p remains available"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD selected"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD direct"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD bridge"
+      ],
+      [
+        "PASS",
+        "Known native retains priority"
+      ]
+    ],
+    "summaries": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "run_initial_native_priority:quality-green": {
+    "rows": [
+      [
+        "PASS",
+        "unknown native before unsupported Bridge selected"
+      ],
+      [
+        "PASS",
+        "unknown native before unsupported Bridge direct"
+      ],
+      [
+        "PASS",
+        "unknown native before unsupported Bridge bridge"
+      ],
+      [
+        "PASS",
+        "known native over Bridge selected"
+      ],
+      [
+        "PASS",
+        "known native over Bridge direct"
+      ],
+      [
+        "PASS",
+        "known native over Bridge bridge"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback selected"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback direct"
+      ],
+      [
+        "PASS",
+        "incompatible Bridge fallback bridge"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge selected"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge terminal"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge class"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge direct"
+      ],
+      [
+        "PASS",
+        "unsupported AV1 without Bridge bridge"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge selected"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge direct"
+      ],
+      [
+        "PASS",
+        "unknown AV1 without Bridge bridge"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware selected"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware direct"
+      ],
+      [
+        "PASS",
+        "AV1-only Bridge with HEVC-capable hardware bridge"
+      ],
+      [
+        "PASS",
+        "Native quality preference selected"
+      ],
+      [
+        "PASS",
+        "Native quality preference direct"
+      ],
+      [
+        "PASS",
+        "Native quality preference bridge"
+      ],
+      [
+        "PASS",
+        "Preferred 720p is selected"
+      ],
+      [
+        "PASS",
+        "Unselected 1080p remains available"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD selected"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD direct"
+      ],
+      [
+        "PASS",
+        "Compatibility precedes preferred UHD bridge"
+      ],
+      [
+        "PASS",
+        "Known native retains priority"
+      ]
+    ],
+    "summaries": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "run_vod_resume_choice:red": {
+    "rows": [
+      [
+        "PASS",
+        "Exact explicit request resolves saved seconds"
+      ],
+      [
+        "PASS",
+        "Different title cannot consume earlier request"
+      ],
+      [
+        "PASS",
+        "Different season cannot consume earlier request"
+      ],
+      [
+        "PASS",
+        "A changed record cannot consume stale choice"
+      ],
+      [
+        "PASS",
+        "Retry is not explicit resume"
+      ],
+      [
+        "PASS",
+        "Stored progress offers choice without starting"
+      ],
+      [
+        "PASS",
+        "Only the containing Scene owns the native dialog"
+      ],
+      [
+        "PASS",
+        "Retirement removes both field observers before closure"
+      ],
+      [
+        "PASS",
+        "Continue sends one title-scoped request"
+      ],
+      [
+        "PASS",
+        "Repeated callback cannot start twice"
+      ],
+      [
+        "PASS",
+        "Restart sends no resume request"
+      ],
+      [
+        "PASS",
+        "Changing title revokes earlier choice"
+      ],
+      [
+        "PASS",
+        "Replacement retires both old observers"
+      ],
+      [
+        "PASS",
+        "Retired callback cannot consume successor"
+      ],
+      [
+        "PASS",
+        "Explicit retirement clears successor observers"
+      ],
+      [
+        "PASS",
+        "Observer registration failure cannot publish an unowned dialog"
+      ],
+      [
+        "PASS",
+        "Unavailable chooser keeps detail, focus and feedback"
+      ],
+      [
+        "PASS",
+        "Retry offers chooser again and clears notice"
+      ],
+      [
+        "PASS",
+        "Unavailable dialog allocation cannot restart saved content"
+      ],
+      [
+        "PASS",
+        "Unavailable containing Scene cannot restart saved content"
+      ],
+      [
+        "PASS",
+        "No saved progress still starts normally"
+      ],
+      [
+        "PASS",
+        "Account change rejects old dialog even for same position"
+      ],
+      [
+        "PASS",
+        "Account change rejects earlier explicit request"
+      ],
+      [
+        "FAIL",
+        "Preferred start is presented first without starting"
+      ],
+      [
+        "FAIL",
+        "Opened dialogue retains the meaning of its selected index"
+      ],
+      [
+        "FAIL",
+        "Explicit start never sends a resume request"
+      ],
+      [
+        "PASS",
+        "Cancellation starts nothing regardless of preference"
+      ]
+    ],
+    "summaries": [
+      3
+    ]
+  },
+  "run_vod_resume_choice:green": {
+    "rows": [
+      [
+        "PASS",
+        "Exact explicit request resolves saved seconds"
+      ],
+      [
+        "PASS",
+        "Different title cannot consume earlier request"
+      ],
+      [
+        "PASS",
+        "Different season cannot consume earlier request"
+      ],
+      [
+        "PASS",
+        "A changed record cannot consume stale choice"
+      ],
+      [
+        "PASS",
+        "Retry is not explicit resume"
+      ],
+      [
+        "PASS",
+        "Stored progress offers choice without starting"
+      ],
+      [
+        "PASS",
+        "Only the containing Scene owns the native dialog"
+      ],
+      [
+        "PASS",
+        "Retirement removes both field observers before closure"
+      ],
+      [
+        "PASS",
+        "Continue sends one title-scoped request"
+      ],
+      [
+        "PASS",
+        "Repeated callback cannot start twice"
+      ],
+      [
+        "PASS",
+        "Restart sends no resume request"
+      ],
+      [
+        "PASS",
+        "Changing title revokes earlier choice"
+      ],
+      [
+        "PASS",
+        "Replacement retires both old observers"
+      ],
+      [
+        "PASS",
+        "Retired callback cannot consume successor"
+      ],
+      [
+        "PASS",
+        "Explicit retirement clears successor observers"
+      ],
+      [
+        "PASS",
+        "Observer registration failure cannot publish an unowned dialog"
+      ],
+      [
+        "PASS",
+        "Unavailable chooser keeps detail, focus and feedback"
+      ],
+      [
+        "PASS",
+        "Retry offers chooser again and clears notice"
+      ],
+      [
+        "PASS",
+        "Unavailable dialog allocation cannot restart saved content"
+      ],
+      [
+        "PASS",
+        "Unavailable containing Scene cannot restart saved content"
+      ],
+      [
+        "PASS",
+        "No saved progress still starts normally"
+      ],
+      [
+        "PASS",
+        "Account change rejects old dialog even for same position"
+      ],
+      [
+        "PASS",
+        "Account change rejects earlier explicit request"
+      ],
+      [
+        "PASS",
+        "Preferred start is presented first without starting"
+      ],
+      [
+        "PASS",
+        "Opened dialogue retains the meaning of its selected index"
+      ],
+      [
+        "PASS",
+        "Explicit start never sends a resume request"
+      ],
+      [
+        "PASS",
+        "Cancellation starts nothing regardless of preference"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_settings_vod_resume:green": {
+    "rows": [
+      [
+        "PASS",
+        "Absent preference retains the existing resume first ordering"
+      ],
+      [
+        "PASS",
+        "Unrecognized preference retains resume confirmation"
+      ],
+      [
+        "PASS",
+        "Actual settings action stores start as first option"
+      ],
+      [
+        "PASS",
+        "Actual settings action reports the saved value"
+      ],
+      [
+        "PASS",
+        "Status explains confirmation remains mandatory"
+      ],
+      [
+        "PASS",
+        "Failed write preserves effective action"
+      ],
+      [
+        "PASS",
+        "Failed write is not reported as saved"
+      ],
+      [
+        "PASS",
+        "Failed flush restores prior mode"
+      ],
+      [
+        "PASS",
+        "A speculative automatic action cannot be persisted"
+      ],
+      [
+        "PASS",
+        "Other page cannot change the setting"
+      ],
+      [
+        "PASS",
+        "Hidden settings cannot change the setting"
+      ],
+      [
+        "PASS",
+        "Return to original explicit ordering persists"
+      ],
+      [
+        "PASS",
+        "Return status names the saved option"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_settings_vod_quality:green": {
+    "rows": [
+      [
+        "PASS",
+        "Absent preference remains automatic"
+      ],
+      [
+        "PASS",
+        "Malformed registry value remains automatic"
+      ],
+      [
+        "PASS",
+        "Actual action persists the next quality"
+      ],
+      [
+        "PASS",
+        "Actual action shows persisted value"
+      ],
+      [
+        "PASS",
+        "Status qualifies preference with capabilities"
+      ],
+      [
+        "PASS",
+        "Next setting persists 720p"
+      ],
+      [
+        "PASS",
+        "Failed write preserves effective quality"
+      ],
+      [
+        "PASS",
+        "Failed write is not reported as saved"
+      ],
+      [
+        "PASS",
+        "Failed flush restores previous preference"
+      ],
+      [
+        "PASS",
+        "Invalid value is rejected"
+      ],
+      [
+        "PASS",
+        "Other page cannot alter preference"
+      ],
+      [
+        "PASS",
+        "Hidden settings cannot alter preference"
+      ],
+      [
+        "PASS",
+        "Target height outranks nearby known height"
+      ],
+      [
+        "PASS",
+        "Automatic retains original score ordering"
+      ],
+      [
+        "PASS",
+        "Unknown height does not claim target quality"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_composite_vod_journey:green": {
+    "rows": [
+      [
+        "PASS",
+        "Confirmed advance has current owner and bounded write"
+      ],
+      [
+        "PASS",
+        "Queue quality keeps paused route"
+      ],
+      [
+        "PASS",
+        "Actual Home closes after committing exact origin"
+      ],
+      [
+        "PASS",
+        "Explicit return persists confirmed position not renderer snapshot"
+      ],
+      [
+        "PASS",
+        "Return consumes the confirmed attempt"
+      ],
+      [
+        "PASS",
+        "Actual stop retires deferred choice and video"
+      ],
+      [
+        "PASS",
+        "STOP does not duplicate forced return write"
+      ],
+      [
+        "PASS",
+        "Repeated Home close does not commit again"
+      ],
+      [
+        "PASS",
+        "Retired quality callback cannot dispatch on successor"
+      ],
+      [
+        "PASS",
+        "Request retained pause before owned notice"
+      ],
+      [
+        "PASS",
+        "Confirmed retained attempt remains resumable"
+      ],
+      [
+        "PASS",
+        "Retained close revokes both owners and prevents stale resume"
+      ],
+      [
+        "PASS",
+        "Retained close persisted only the existing confirmed position"
+      ],
+      [
+        "PASS",
+        "Owned paused audio choice is queued before context changes"
+      ],
+      [
+        "PASS",
+        "Changed context does not publish former owner's progress"
+      ],
+      [
+        "PASS",
+        "Scope retirement cannot launch deferred audio"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_parental_pin_lock:green": {
+    "rows": [
+      [
+        "PASS",
+        "Valid PIN when unlocked"
+      ],
+      [
+        "PASS",
+        "Wrong PIN when unlocked"
+      ],
+      [
+        "PASS",
+        "Active lock remains enforced inside verification"
+      ],
+      [
+        "PASS",
+        "Active lock reports remaining time"
+      ],
+      [
+        "PASS",
+        "Expired lock permits correct PIN"
+      ],
+      [
+        "PASS",
+        "Expired lock retired"
+      ],
+      [
+        "PASS",
+        "Malformed lock never authorizes PIN"
+      ],
+      [
+        "PASS",
+        "Malformed lock preserved for diagnosis"
+      ],
+      [
+        "PASS",
+        "Corrupt attempt counter cannot clear lockout"
+      ],
+      [
+        "PASS",
+        "Fifth failure activates durable lock"
+      ],
+      [
+        "PASS",
+        "Lock still rejects correct PIN"
+      ],
+      [
+        "PASS",
+        "Failed persistence reports conservative lock"
+      ],
+      [
+        "PASS",
+        "Failed persistence cannot authorize subsequent PIN"
+      ],
+      [
+        "PASS",
+        "Shared storage failure rejects a second component"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_vod_episode_navigation:green": {
+    "rows": [
+      [
+        "PASS",
+        "Boundary action binds equal child ID to a different season"
+      ],
+      [
+        "PASS",
+        "Wrong target season never starts"
+      ],
+      [
+        "PASS",
+        "Next season starts exact child and parent after preserving progress"
+      ],
+      [
+        "PASS",
+        "Previous season selects its last chapter without confusing IDs"
+      ],
+      [
+        "PASS",
+        "Confirmed completion crosses only an admitted season boundary"
+      ],
+      [
+        "PASS",
+        "No invented cross-season child for protected"
+      ],
+      [
+        "PASS",
+        "No invented cross-season child for duplicate"
+      ],
+      [
+        "PASS",
+        "No invented cross-season child for gap"
+      ],
+      [
+        "PASS",
+        "No invented cross-season child for unknown"
+      ],
+      [
+        "PASS",
+        "No invented cross-season child for unloaded"
+      ],
+      [
+        "PASS",
+        "Unloaded adjacent season issues exact itemData request only"
+      ],
+      [
+        "PASS",
+        "Owned season result starts first admitted ordered chapter"
+      ],
+      [
+        "PASS",
+        "Duplicate result cannot launch playback"
+      ],
+      [
+        "PASS",
+        "Confirmed completed episode loads before starting successor"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects account"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects title"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects wrong-parent"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects cancel"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects protected"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects stopped"
+      ],
+      [
+        "PASS",
+        "Unloaded season rejects duplicate"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses child-season"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses child-parent"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses detail-season"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses locked-edge"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses malformed-edge"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses duplicate-number"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses duplicate-raw-id"
+      ],
+      [
+        "PASS",
+        "Raw boundary refuses unknown-restricted-edge"
+      ],
+      [
+        "PASS",
+        "Valid ordered edge allows restricted interior to remain excluded"
+      ],
+      [
+        "PASS",
+        "Previous season cannot skip its restricted last raw chapter"
+      ],
+      [
+        "PASS",
+        "Previous season uses known last chapter without invented metadata"
+      ],
+      [
+        "PASS",
+        "Retired season task cannot consume a different request"
+      ],
+      [
+        "PASS",
+        "New owned task starts current chapter"
+      ],
+      [
+        "PASS",
+        "Preference change while loading cannot start automatically"
+      ],
+      [
+        "PASS",
+        "Auto opt-in displays ten seconds and starts one timer"
+      ],
+      [
+        "PASS",
+        "A duplicate tick cannot decrement a second time"
+      ],
+      [
+        "PASS",
+        "No episode starts before the last displayed second"
+      ],
+      [
+        "PASS",
+        "Owned zero countdown starts only the admitted successor"
+      ],
+      [
+        "PASS",
+        "Retired final timer cannot start twice"
+      ],
+      [
+        "PASS",
+        "Timed next retires on cancel"
+      ],
+      [
+        "PASS",
+        "Timed next retires on back"
+      ],
+      [
+        "PASS",
+        "Timed next retires on account"
+      ],
+      [
+        "PASS",
+        "Timed next retires on title"
+      ],
+      [
+        "PASS",
+        "Timed next retires on mode"
+      ],
+      [
+        "PASS",
+        "Timed next retires on protected"
+      ],
+      [
+        "PASS",
+        "Timed next retires on scene"
+      ],
+      [
+        "PASS",
+        "Timed next retires on hidden"
+      ],
+      [
+        "PASS",
+        "Timed next retires on allocation"
+      ],
+      [
+        "PASS",
+        "A retired timer cannot shorten a different countdown"
+      ],
+      [
+        "PASS",
+        "Explicit play now consumes timer before playback"
+      ],
+      [
+        "PASS",
+        "Replacement timer failure cancels instead of advancing"
+      ],
+      [
+        "PASS",
+        "Manual offer never arms a timer"
+      ],
+      [
+        "PASS",
+        "Default disabled closes without offering or starting"
+      ],
+      [
+        "PASS",
+        "Enabled offers cancel first without starting playback"
+      ],
+      [
+        "PASS",
+        "Duplicate finish retains one owned prompt"
+      ],
+      [
+        "PASS",
+        "Explicit next starts exactly admitted episode"
+      ],
+      [
+        "PASS",
+        "Duplicate confirmation cannot start again"
+      ],
+      [
+        "PASS",
+        "No playback on cancel"
+      ],
+      [
+        "PASS",
+        "No playback on back"
+      ],
+      [
+        "PASS",
+        "No playback on account"
+      ],
+      [
+        "PASS",
+        "No playback on title"
+      ],
+      [
+        "PASS",
+        "No playback on disabled"
+      ],
+      [
+        "PASS",
+        "No playback on protected"
+      ],
+      [
+        "PASS",
+        "No playback on allocation"
+      ],
+      [
+        "PASS",
+        "Retired prompt cannot authorize a new prompt"
+      ],
+      [
+        "PASS",
+        "Cancel closes the active prompt exactly once"
+      ],
+      [
+        "PASS",
+        "Unconfirmed finish closes instead of advancing"
+      ],
+      [
+        "PASS",
+        "Changed account cannot advance"
+      ],
+      [
+        "PASS",
+        "STOP never advances"
+      ],
+      [
+        "PASS",
+        "Retired renderer cannot advance or close"
+      ],
+      [
+        "PASS",
+        "Last episode closes instead of crossing season"
+      ],
+      [
+        "PASS",
+        "Now protected next closes instead of advancing"
+      ],
+      [
+        "PASS",
+        "Both actual neighbors resolve with exact ownership"
+      ],
+      [
+        "PASS",
+        "Retired player cannot navigate"
+      ],
+      [
+        "PASS",
+        "Stale attempt cannot navigate"
+      ],
+      [
+        "PASS",
+        "Other account cannot use old episode action with identical IDs"
+      ],
+      [
+        "PASS",
+        "Logout cannot use old episode action"
+      ],
+      [
+        "PASS",
+        "Manual next commits old progress and launches the exact episode"
+      ],
+      [
+        "PASS",
+        "Duplicate action is retired before new playback"
+      ],
+      [
+        "PASS",
+        "Manual previous saves the current episode and starts its distinct predecessor"
+      ],
+      [
+        "PASS",
+        "A protected neighboring chapter is never selected"
+      ],
+      [
+        "PASS",
+        "An ambiguous neighboring chapter is never selected"
+      ],
+      [
+        "PASS",
+        "Beginning of a season has no fake previous episode"
+      ]
+    ],
+    "summaries": []
+  },
+  "run_native_audio_request:ownership-green": {
+    "rows": [
+      [
+        "PASS",
+        "Requested English does not confirm effective playback"
+      ],
+      [
+        "PASS",
+        "Absent effective field cannot confirm the request"
+      ],
+      [
+        "PASS",
+        "Observed effective English can be shown as current"
+      ],
+      [
+        "PASS",
+        "A pending source accepts no stale request or notice"
+      ],
+      [
+        "PASS",
+        "Live retains existing manual feedback"
+      ],
+      [
+        "PASS",
+        "An old menu ID cannot select a replacement track"
+      ],
+      [
+        "PASS",
+        "A duplicate current ID cannot select an ambiguous track"
+      ],
+      [
+        "PASS",
+        "A unique current ID without codec information stays selectable"
+      ]
+    ],
+    "summaries": [
+      0
+    ]
+  },
+  "run_home_continue_watching:green": {
+    "rows": [
+      [
+        "PASS",
+        "Home exposes real continue and exploration choices"
+      ],
+      [
+        "PASS",
+        "Continue uses exact scoped incomplete unique history and progress"
+      ],
+      [
+        "PASS",
+        "Local shelf does not request catalog pages"
+      ],
+      [
+        "PASS",
+        "Continuation progress is not fabricated"
+      ],
+      [
+        "PASS",
+        "Explicit selection enters actual detail for exact episode"
+      ],
+      [
+        "PASS",
+        "Detail offers resume for actual episode parent"
+      ],
+      [
+        "PASS",
+        "No playback starts before explicit resume"
+      ],
+      [
+        "PASS",
+        "Accepted resume hands off exact scoped episode and position"
+      ],
+      [
+        "PASS",
+        "Account context change rejects previously visible row"
+      ],
+      [
+        "PASS",
+        "Namespace change exposes only the new scoped row"
+      ],
+      [
+        "PASS",
+        "Exploration still requests genuine catalog"
+      ],
+      [
+        "PASS",
+        "Recent VOD reads real unique admitted local history"
+      ],
+      [
+        "PASS",
+        "Local recent shelf has no fabricated progress"
+      ],
+      [
+        "PASS",
+        "Recent shelf loads without catalog request"
+      ],
+      [
+        "PASS",
+        "Recent shelf does not start playback"
+      ],
+      [
+        "PASS",
+        "Recent episode chooses exact historical parent without autoplay"
+      ],
+      [
+        "PASS",
+        "Closing actual detail returns to original local shelf and focus"
+      ],
+      [
+        "PASS",
+        "Return preserves exact episode when history ordering changes"
+      ],
+      [
+        "PASS",
+        "Recent old scope rejects playback and refreshes own rows"
+      ],
+      [
+        "PASS",
+        "Empty continuation remains understandable without fake recommendations"
+      ],
+      [
+        "PASS",
+        "Empty continuation does not fabricate rows"
+      ]
+    ],
+    "summaries": []
+  },
+  "run_home_continue_watching:remove-progress": {
+    "rows": [
+      [
+        "PASS",
+        "Options on a real Continue episode offers cancel-first removal"
+      ],
+      [
+        "PASS",
+        "Cancel closes the prompt without editing progress"
+      ],
+      [
+        "PASS",
+        "Closing dialog without choosing cannot remove progress"
+      ],
+      [
+        "PASS",
+        "Changing selected row rejects earlier confirmation"
+      ],
+      [
+        "PASS",
+        "Scope change rejects earlier confirmation"
+      ],
+      [
+        "PASS",
+        "Write failure keeps progress and visible card"
+      ],
+      [
+        "PASS",
+        "An unconfirmed write mutation is rolled back to owned prior bytes"
+      ],
+      [
+        "PASS",
+        "Flush failure restores previous bytes and keeps the card"
+      ],
+      [
+        "PASS",
+        "A changed position is not removed by an old prompt"
+      ],
+      [
+        "PASS",
+        "Ambiguous records cannot be removed by a stale prompt"
+      ],
+      [
+        "PASS",
+        "Confirmation removes only selected scoped child and parent"
+      ],
+      [
+        "PASS",
+        "Actual shelf refresh keeps movie and other season"
+      ],
+      [
+        "PASS",
+        "History and favorites are unchanged and no playback starts"
+      ],
+      [
+        "PASS",
+        "Successful removal reports truthful outcome"
+      ],
+      [
+        "PASS",
+        "Duplicate confirmation cannot remove a second entry"
+      ],
+      [
+        "PASS",
+        "Movie keeps existing favorite and filter choices"
+      ],
+      [
+        "PASS",
+        "Filter remains independent from destructive removal"
+      ],
+      [
+        "PASS",
+        "Hidden screen cannot apply an earlier confirmation"
+      ],
+      [
+        "PASS",
+        "Movie removal uses empty parent without deleting episode"
+      ],
+      [
+        "PASS",
+        "Removing the last eligible card leaves a truthful empty shelf"
+      ]
+    ],
+    "summaries": []
+  }
+}

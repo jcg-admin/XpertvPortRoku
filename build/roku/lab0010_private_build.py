@@ -193,7 +193,8 @@ def build_private(custody, toolchain, baseline, tools_revision, phase, *, revisi
     for name in ("lab0010_private_build.py", "lab0010_qualification.py",
                  "verify_qualification_gate.py", "laboratory_profiles.py",
                  "lab0011-profile.json", "lab0011_qualification.py", "lab0012-profile.json",
-                 "lab0012_qualification.py", "lab0010_source_delta.py"):
+                 "lab0012_qualification.py", "lab0010_source_delta.py",
+                 "lab0013-profile.json", "lab0013-cases.json", "lab0013_qualification.py"):
         path = f"build/roku/{name}"
         actual = ROOT / path
         if actual.resolve(strict=True) != actual or actual.read_bytes() != git(
