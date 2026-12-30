@@ -92,5 +92,25 @@ sub Main()
     m.player.state = "error"
     OnPlayerState(Notice(m.player,"error"))
     check_value("Retired embedded failure keeps current pending restore", true, m.pendingLiveSave <> invalid and m.switchingLive)
+    if IncludeConfirmedHistory()
+        ArrangeLiveLast()
+        m.historyCalls = 0
+        m.pendingLiveSave.historyItem = {channelCode:"successor-code",id:"successor",_historyColumnId:7,name:"Canal"}
+        m.player.stateGeneration = 2
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Retired owner cannot confirm a history row",0,m.historyCalls)
+        m.player.stateGeneration = 3
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Current playback confirms exact history row",true,m.historyCalls=1 and m.historyConfirmed=true and m.historyItem.channelCode="successor-code")
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Repeated playback callback does not confirm a second row",1,m.historyCalls)
+    end if
     print "FAILURES="; m.failures
+end sub
+
+sub HistoryAdd(item as Object, kind as String, confirmed=false as Boolean)
+    if kind <> "live" then return
+    m.historyCalls++
+    m.historyConfirmed=confirmed
+    m.historyItem=item
 end sub
