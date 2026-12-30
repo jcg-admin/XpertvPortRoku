@@ -48,6 +48,7 @@ sub Main()
     if CheckExpandedPhases() then CheckPlaybackPhases()
     if CheckMenuOverlay() then CheckMenuOwnsForeground()
     if CheckForegroundOwner() then CheckBothStatusLayersHonorMenu()
+    if CheckEstablishedRebuffer() then CheckOwnedRebufferPresentation()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -141,4 +142,38 @@ sub CheckBothStatusLayersHonorMenu()
     check_value("Closing options restores an eligible secondary notice", true, m.liveStatus.visible)
     SetPlaybackUiState("error")
     check_value("Primary terminal status has priority over the notice", true, m.playbackStatus.visible and not m.liveStatus.visible)
+end sub
+
+sub CheckOwnedRebufferPresentation()
+    m.osdMode = "vod"
+    m.top.displayMode = "fullscreen"
+    m.top.statusMessage = ""
+    m.top.vodContentId = "title"
+    m.top.vodSeriesContentId = "series"
+    m.menuOpen = false
+    m.vodGen = 12
+    m.audioMenuPlaybackSerial = 3
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodRetryProgress = {generation:12, attempt:3, contentId:"title", seriesId:"series", position:45}
+    CheckProjection("buffering", "Cargando contenido…", true)
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    CheckProjection("buffering", "Cargando contenido…", true)
+    m.vodWatchTimer = {vodGeneration:12, playbackAttempt:3, watchKind:"buffering"}
+    m.vodRebufferSeekTarget = 60
+    SetPlaybackUiState("buffering")
+    check_value("Known pending VOD seek keeps spinner but no generic banner or hint", true, m.spinner.visible and m.spinner.control = "start" and not m.playbackStatus.visible and m.playbackStatus.message = "" and m.playbackStatus.hint = "")
+    m.vodWatchTimer.playbackAttempt = 2
+    CheckProjection("buffering", "Cargando contenido…", true)
+    m.vodWatchTimer.playbackAttempt = 3
+    m.vodRetryProgress.contentId = "retired"
+    CheckProjection("buffering", "Cargando contenido…", true)
+    m.vodRetryProgress.contentId = "title"
+    m.vodSourceInstalled = false
+    CheckProjection("buffering", "Cargando contenido…", true)
+    m.vodSourceInstalled = true
+    CheckProjection("recovering", "Probando otra fuente…", true)
+    CheckProjection("timeout", "Tiempo de espera agotado", false)
+    m.osdMode = "live"
+    CheckProjection("buffering", "Cargando contenido…", true)
 end sub
