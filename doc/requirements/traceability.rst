@@ -159,122 +159,172 @@ una alternativa soportada.
 
 .. list-table:: Etiquetas del despacho y disposición por alcance
    :header-rows: 1
-   :widths: 12 20 24 44
+   :widths: 10 13 21 30 26
 
    * - Etiqueta / prioridad
      - AS-IS
      - Clave / especialidad
      - Evidencia y TO-BE
+     - Dimensiones al nuevo corte
    * - UX-01 / P0
      - parcial
      - startup-remote-config-boundary / App/Network
      - Bootstrap/error local; LAB0011 instalación y arranque parciales. Recuperación sesión/red, sin espera indefinida ni acceso no autorizado.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 PASS físico parcial; posterior NOT_RUN; aceptación pendiente.
    * - UX-02 / P0
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
      - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - UX-03 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 1a5e03cc y 51bc8571: portada/sinopsis; mini no acreditado. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - UX-04 / P0
      - nuevo
      - live-vod-attempt-state / Video/Architecture
      - Live embebido y arranque VOD existentes; mini VOD no demostrado. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
+     - Parcial local: b81625b4 propiedad pausa retenida; no integrada a GitHub al corte; QA dirigida pendiente de integración completa. Mini pendiente. Físico posterior NOT_RUN; aceptación pendiente.
    * - UX-05 / P0
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - VID-01 / P0
      - defecto físico abierto
      - playback-track-controls / Video
      - LAB0011 fallo reportado; dc3a9047 usa transporte existente. Play/Pause directo una operación sin menú, con OSD oculto o visible.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - VID-02 / P0
      - defecto físico abierto
      - lab-vod-compatible-startup / Video/Media
      - LAB0011 VOD-002; 8977481d y 83cf08e8 distinguen intención y posición. Seek ambos sentidos y ráfagas, aterrizaje, tolerancia y continuidad observados.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - VID-03 / P0
      - parcial
      - playback-source-recovery / Video
      - run_finite_seek.mjs y run_seek_context.mjs existentes. Pausa/búfer y near-end: destino acotado, sin herencia de título.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - VID-04 / P0
      - parcial
      - lab-vod-buffering-overlay / Video/Network
      - 83cf08e8 y 7da30a3c: indicación seek/carga local. Distinguir arranque, espera y recuperación; error terminal, conservar progreso.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - VID-05 / P0
      - parcial
      - native-media-selection / Media
      - Selección declarada/nativa y ensayos HLS/MP4/TS sintéticos. Matriz AVC/HEVC por equipos, no asumir decode ni dependencia Bridge.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - RES-01 / P0
      - defecto físico abierto
      - storage-preferences-boundary / Library/Video
      - LAB0011 reinicio reportado; d0010cb4 y 0025d7bd elección/posición/duración local. Reabrir/reiniciar con minuto confirmado; cero explícito o sin dato.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - RES-02 / P0
      - parcial
      - live-vod-attempt-state / Video/Audio
      - Propiedad, elección y progreso locales en 4b4ee655. Cambiar calidad/audio y error preserva pausa, posición/pistas; aviso retirado rechazado.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - AUD-01 / P0
      - defecto físico abierto
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - AUD-02 / P0
      - defecto físico abierto
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - SUB-01 / P0
      - defecto físico abierto
      - subtitle-position-boundary / Audio
      - LAB0011 subtítulos no visibles; arneses SRT/UTF8. Cues visibles, sincronizados y ajustables; apagar sin residuos.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
    * - SUB-02 / P0
      - parcial
      - subtitle-position-boundary / Audio/Video
      - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SER-01 / P0
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SER-02 / P0
      - nuevo
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
+     - Implementación del destino/auto pendiente; sin GitHub ni QA del criterio completo. Físico posterior NOT_RUN; aceptación pendiente.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
      - PR31 comunicado; run_search_result_owner.mjs dueño local. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - HOME-01 / P1
      - nuevo
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
+     - Par parcial GitHub PR36; dependencia contexto no resuelta, consumidor no implementado; QA de identidad, no de HOME completo. Físico posterior NOT_RUN; aceptación pendiente.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
      - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SET-01 / P1
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
      - Internet informado y confirmaciones existentes. Diagnóstico por etapa autorizado, limpiar caché no borra progreso/favoritos.
+     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SEC-01 / P0
      - existente válido local, cobertura parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
+     - Controles existentes parciales; GitHub parcial; QA previa no acredita aislamiento de cuentas. Físico posterior NOT_RUN; aceptación pendiente.
    * - QUAL-01 / P0
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
+     - LAB-0012 construcción privada verificada; PR33–36 integrados, CI reportada; LAB-0013 no seleccionado. Físico posterior NOT_RUN; aceptación pendiente.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
 pendiente. Sin aceptación, cambio BLD07, publicación de artefactos ni
 aprobación protegida del publicador.
+
+Prioridades efectivas y dimensiones (Dirección, completitud)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte de conciliación d87c185434f129e0941074e237b5007bb1c0f67d.
+PR 36 quedó integrado a develop en 1ba45951; la nueva propiedad local
+de pausa retenida no acredita aún mini/full completo. Las dimensiones
+de la columna adicional distinguen el alcance parcial de implementación,
+integración, QA y cualificación física; no trasladan una campaña
+global a cada criterio. Aceptación por Dirección permanece separada.
+
+Las 12 etiquetas P0 ratificadas se enlazan a diez ítems que pasan
+de P1 a P0. Los trabajos mixtos conservan prioridades por criterio:
+HOME-01, LIVE-01 y SET-01 mantienen P1 donde no bloquean un P0.
+La resolución de identidad/namespace autorizado para HOME-01 se
+despacha como dependencia P0 de UX-05/RES-01/SEC-01, con Portal,
+Library, Architecture y Security; migración conservadora, rechazo de
+ambigüedad y pruebas de cambio/cierre de cuenta antes del consumidor.
+No se crean PBI ni IDs RTM paralelos. El backlog conserva propietarios
+y dependencias; cada implementación se reserva antes de editar.
+No se selecciona LAB-0013 por un PR aislado: requiere alcance integral
+técnicamente ejecutable, P0 resueltos, verificación combinada y gates.
