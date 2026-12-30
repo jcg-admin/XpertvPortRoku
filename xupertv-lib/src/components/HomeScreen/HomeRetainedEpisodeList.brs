@@ -1,6 +1,6 @@
 function BuildRetainedSeasonRows(contentId as String, seriesId as String) as Object
     rows = []
-    if not HasPlayableEpisodeId(contentId) or not HasPlayableEpisodeId(seriesId) then return rows
+    if not WatchContextId(contentId) or not WatchContextId(seriesId) then return rows
     if m.vodDetailMode <> "episode" or m.vodDetailSeries = invalid or m.vodDetailItem = invalid then return rows
     if SafeStr(m.vodDetailItem.contentId) <> contentId or SafeStr(m.vodEpisodeParentId) <> seriesId then return rows
     if m.vodDetailLoading = true or m.vodSeasonRequest <> invalid or m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return rows
@@ -8,11 +8,14 @@ function BuildRetainedSeasonRows(contentId as String, seriesId as String) as Obj
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
     if season.loaded <> true or SafeStr(season.seasonId) <> seriesId or Type(season.episodes) <> "roArray" then return rows
     counts = {}
+    counts.SetModeCaseSensitive()
     for each row in season.episodes
         if Type(row) = "roAssociativeArray" and HasPlayableEpisodeId(row.contentId)
             id = SafeStr(row.contentId)
-            if counts[id] = invalid then counts[id] = 0
-            counts[id]++
+            if WatchContextId(id)
+                if counts[id] = invalid then counts[id] = 0
+                counts[id]++
+            end if
         end if
     end for
     origin = false
@@ -20,7 +23,7 @@ function BuildRetainedSeasonRows(contentId as String, seriesId as String) as Obj
         row = season.episodes[i]
         if Type(row) = "roAssociativeArray" and HasPlayableEpisodeId(row.contentId)
             id = SafeStr(row.contentId)
-            if counts[id] = 1 and IsAvailableVodSeasonRow(row)
+            if WatchContextId(id) and counts[id] = 1 and IsAvailableVodSeasonRow(row)
                 if id = contentId then origin = true
                 number = VodVisibleNumber(EpisodeNumberText(row), row.contentId)
                 fallback = "Episodio"

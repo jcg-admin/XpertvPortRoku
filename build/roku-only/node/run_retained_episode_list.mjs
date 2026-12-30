@@ -41,6 +41,7 @@ try {
         const lifecycle=run("home",[
             restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
             ...catalogRowContextSupport(source,[]),
+            routine(readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8"),"WatchContextId"),
             ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","IsHomeShelf",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
