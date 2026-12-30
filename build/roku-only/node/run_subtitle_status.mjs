@@ -9,7 +9,7 @@ assert.ok(["red", "green", "receipt-red", "receipt-green", "read-red", "read-gre
 const script = readFileSync(join(source, "components/VideoPlayer/subtitles/SubtitleTask.brs"), "utf8");
 const fetch = script.match(/^sub RunSrt\(\)[\s\S]*?^end sub$/m)[0]
     .replaceAll("CreateObject(", "NewFixtureObject(")
-    .replace("DeleteFile(", "RemoveFixtureFile(");
+    .replaceAll("DeleteFile(", "RemoveFixtureFile(");
 const completion = script.match(/^sub CompleteSubtitleTask\([^\n]*\)[\s\S]*?^end sub$/m)?.[0] ?? "";
 const xml = readFileSync(join(source, "components/VideoPlayer/subtitles/SubtitleTask.xml"), "utf8");
 const checkAllocation = phase === "allocation-green";

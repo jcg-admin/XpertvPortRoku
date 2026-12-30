@@ -279,6 +279,7 @@ run_directed run_caption_clock green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green
+run_directed run_subtitle_status body-budget-green
 run_directed run_audio_menu_format green
 run_directed run_native_audio_request route-green
 run_directed run_native_audio_request menu-green
