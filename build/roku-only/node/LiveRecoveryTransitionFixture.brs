@@ -49,6 +49,7 @@ sub Main()
     OnRecoveryTransition(event)
     check_value("Timer cannot reopen after failure", 2, m.opened.Count())
     if CheckRecoveryObserver() then VerifyRecoveryObserverFailure()
+    if CheckDirectRecovery() then VerifyDirectRecovery()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -70,4 +71,34 @@ sub VerifyRecoveryObserverFailure()
     RecoveryQueue("timeout_startup")
     check_value("A rejected recovery observer cannot leave a transition pending", true, m.recoveryState = "FAILED" and m.recoveryTimer = invalid)
     check_value("An unobservable transition stops instead of promising another channel", true, m.player.control = "stop" and Instr(1, m.player.statusMessage, "No se pudo reintentar") > 0)
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+sub VerifyDirectRecovery()
+    m.opened=[]
+    m.gridIdx=0
+    m.items=[{id:"original",channelCode:"a"},{id:"successor",channelCode:"b"}]
+    m.livePreviewOwner={directSelection:true,generation:7,scope:CurrentWatchScope(),item:m.items[0]}
+    m.player={control:"play",statusMessage:"",visible:true,channelCode:"a"}
+    m.liveFullscreen=true
+    m.recoveryGeneration=7
+    m.recoveryState="RECOVERING"
+    m.recoveryWasPlaying=false
+    m.recoveryRetryUsed=false
+    m.recoveryTried={original:true}
+    m.recoveryTimer={identity:"direct",generation:7,isSameNode:SameTimer}
+    event={GetRoSGNode:ReadTimer,timer:m.recoveryTimer}
+    OnRecoveryTransition(event)
+    check_value("Direct channel retries same owner even before first playing",true,m.opened.Count()=1 and m.opened[0].idx=0 and m.recoveryRetryUsed)
+    OnRecoveryTransition(event)
+    check_value("Exhausted direct retry cannot tune neighboring history channel",true,m.opened.Count()=1 and m.recoveryState="FAILED" and m.player.control="stop")
+    m.opened=[] : m.recoveryState="RECOVERING"
+    m.recoveryTimer={identity:"next",generation:7,isSameNode:SameTimer}
+    event.timer=m.recoveryTimer
+    m.livePreviewOwner.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.recoveryRetryUsed=false
+    OnRecoveryTransition(event)
+    check_value("Retired scope cannot start any new direct playback",0,m.opened.Count())
 end sub

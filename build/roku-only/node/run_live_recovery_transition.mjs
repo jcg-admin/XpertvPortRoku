@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, mode = "green"] = process.argv.slice(2);
-assert.ok(["green", "observer"].includes(mode));
+assert.ok(["green", "observer", "direct-red", "direct-green"].includes(mode));
 assert.ok(source && brs, "Usage: node run_live_recovery_transition.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const recovery = readFileSync(join(source, "components/HomeScreen/LivePlaybackRecovery.brs"), "utf8");
@@ -25,6 +25,7 @@ const parts = [
   readFileSync(new URL("LiveRecoveryTransitionFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
+parts.push("function CheckDirectRecovery() as Boolean\nreturn "+mode.startsWith("direct-")+"\nend function");
 parts.push("function CheckRecoveryObserver() as Boolean\nreturn " + (mode === "observer") + "\nend function");
 if (mode === "observer") {
   parts.push(routine(recovery, "RecoveryQueue").replace('CreateObject("roSGNode", "Timer")', "MakeRejectedRecoveryTimer()"));
@@ -42,9 +43,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(mode === "observer" ? 10 : 8).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY " + outcomes.length + " PASS 0 FAIL");
+  assert.deepEqual(outcomes,mode==="direct-red"?[...Array(8).fill("PASS"),"FAIL","FAIL","FAIL"]:Array(mode === "observer" ? 10 : mode==="direct-green"?11:8).fill("PASS"));
+  assert.match(result.stdout, mode==="direct-red"?/FAILURES= 3\s*$/:/FAILURES= 0\s*$/);
+  console.log("SUMMARY " + outcomes.filter(row=>row==="PASS").length + " PASS " + outcomes.filter(row=>row==="FAIL").length + " FAIL");
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
