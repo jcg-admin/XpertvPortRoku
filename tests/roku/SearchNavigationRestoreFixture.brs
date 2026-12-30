@@ -63,9 +63,6 @@ function Api_ParseOp(value as String) as Dynamic
     if m.response <> invalid then return m.response
     return {resourceResult:{resourceList:[]}}
 end function
-function WatchContextId(value as Dynamic) as Boolean
-    return Type(value) = "String" and value <> ""
-end function
 function GRID_COLS() as Integer
     return 2
 end function

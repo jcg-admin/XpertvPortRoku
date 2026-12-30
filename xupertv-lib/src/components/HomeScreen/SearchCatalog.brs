@@ -187,10 +187,13 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     for each row in rows
         if IsMergeableVodRow(row)
             if HasVodSeasonRestrictionShape(row)
-                validGroup = true
                 if IsLocked(row)
+                    ' Una fila bloqueada confirma que la página no está vacía,
+                    ' pero nunca se presenta sin autorización.
+                    validGroup = true
                     evidence.hasRestrictedRows = true
-                else
+                else if HasPlayableEpisodeId(row.contentId) and WatchContextId(SafeStr(row.contentId))
+                    validGroup = true
                     allowedRows.Push(row)
                 end if
             end if
@@ -291,7 +294,7 @@ sub RememberSearchNavigation()
         complete = true
         for each row in m.rawItems
             item = VodCacheMetadataRow(row,false)
-            if item = invalid or not IsMergeableVodRow(row) or not WatchContextId(SafeStr(row.contentId))
+            if item = invalid or not IsMergeableVodRow(row) or not HasPlayableEpisodeId(row.contentId) or not WatchContextId(SafeStr(row.contentId))
                 complete = false
                 exit for
             end if
@@ -347,7 +350,7 @@ function RestoreSearchNavigation() as Boolean
     allowed = []
     for each row in rows
         if IsMergeableVodRow(row) and (row._searchResultKind = "resourceList" or row._searchResultKind = "seriesList")
-            if HasVodSeasonRestrictionShape(row) and not IsLocked(row) then allowed.Push(row)
+            if HasVodSeasonRestrictionShape(row) and not IsLocked(row) and HasPlayableEpisodeId(row.contentId) and WatchContextId(SafeStr(row.contentId)) then allowed.Push(row)
         end if
     end for
     if entry.scope <> CurrentWatchScope() then return false

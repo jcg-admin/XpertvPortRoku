@@ -37,6 +37,13 @@ for (const name of ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPag
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "m"));
   if (implementation) nodes.push(implementation);
 }
+if (nodes.some(node => node[0].includes("HasPlayableEpisodeId(row.contentId)"))) {
+  for (const [name, content] of [["HasPlayableEpisodeId", source],["WatchContextId", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")]]) {
+    const match = content.match(new RegExp("^(function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"));
+    assert.ok(match,name);
+    nodes.push(match);
+  }
+}
 const shape = restrictionShape(readFileSync(join(sharedSourceDirectory,"ProtocolAndParentalControls.brs"),"utf8"),source,true);
 if (shape) nodes.push([shape]);
 const utilities = readFileSync(join(sharedSourceDirectory, "ChannelUtilities.brs"), "utf8");

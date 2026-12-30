@@ -33,6 +33,12 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-search-filter-"));
 try {
   const fixtures = ["SearchPendingFilterFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
+  if (blocks.some(block => block.includes("HasPlayableEpisodeId(row.contentId)"))) {
+    blocks.push(...routines("HomeScreen",["HasPlayableEpisodeId"]));
+    const helper = readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8").match(/^function WatchContextId\([^\n]*\)[\s\S]*?^end function/m);
+    assert.ok(helper);
+    blocks.push(helper[0]);
+  }
   if (blocks.some(block => block.includes("MergeVodPageRows("))) {
     blocks.push(readFileSync(join(source, "source/VodCatalogPageData.brs"), "utf8"));
   }

@@ -34,15 +34,15 @@ function Api_ParseOp(value as String) as Object
     if value = "omitted_groups" then return {}
     if value = "fully_locked" then return {resourceResult:{resourceList:[{isLock:true}]}}
     if value = "blocked_rows"
-        return {resourceResult:{resourceList:[{title:"Pelicula"}, {title:"Bloqueado", isLock:true}]}, seriesResult:{seriesList:[{title:"Restringida", restricted:"1"}, {title:"Serie"}]}}
+        return {resourceResult:{resourceList:[{contentId:"film",title:"Pelicula"}, {title:"Bloqueado", isLock:true}]}, seriesResult:{seriesList:[{title:"Restringida", restricted:"1"}, {contentId:"series",title:"Serie"}]}}
     end if
     if value = "mixed_fixture"
-        return {resourceResult:{resourceList:[{title:"Pelicula"}, 17]}, seriesResult:{seriesList:[{title:"Serie"}]}}
+        return {resourceResult:{resourceList:[{contentId:"film",title:"Pelicula"}, 17]}, seriesResult:{seriesList:[{contentId:"series",title:"Serie"}]}}
     end if
     if value = "malformed_group"
-        return {resourceResult:{resourceList:[{title:"Pelicula"}]}, seriesResult:{seriesList:{bad:{title:"No es una lista"}}}}
+        return {resourceResult:{resourceList:[{contentId:"film",title:"Pelicula"}]}, seriesResult:{seriesList:{bad:{title:"No es una lista"}}}}
     end if
-    return {resourceResult:{resourceList:[{title:value}]}}
+    return {resourceResult:{resourceList:[{contentId:value.Replace(" ","-"),title:value}]}}
 end function
 function Api_LicenseGone(code as String) as Boolean
     m.licenseChecks += 1
