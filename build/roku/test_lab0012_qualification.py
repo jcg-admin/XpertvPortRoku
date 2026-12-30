@@ -17,7 +17,7 @@ def transcript(cohort, phase):
 
 class Lab0012Tests(unittest.TestCase):
     def test_exact_cases_and_independent_red(self):
-        self.assertEqual(sum(len(c.labels) for c in COHORTS), 41)
+        self.assertEqual(sum(len(c.labels) for c in COHORTS), 62)
         self.assertEqual(sum(len(c.failures) for c in COHORTS), 3)
         self.assertEqual(len({c.red for c in COHORTS if c.red}), 2)
         for cohort in COHORTS:

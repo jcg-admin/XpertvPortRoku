@@ -864,6 +864,16 @@ o navegación físicamente observados. El loopback multimedia y el
 delta Git se vuelven a comprobar por fase; esta muestra dirigida
 no constituye la admisión integral del laboratorio.
 
+En el sucesor de preparación ``6c4bf325``, se añadieron 21
+controles GREEN de elección explícita de continuidad: identidad del
+título/temporada, propiedad y retiro de diálogo, opción de principio
+y rechazo de una elección no disponible. La repetición dirigida
+completa produjo 62 GREEN y los mismos tres fallos RED esperados
+de seek y carga. La evidencia RED de la elección no se integra a
+la receta como otro commit ancestral: la última corrección combina
+cambio y pruebas. No se atribuyen fallos adicionales a un objeto Git
+que no los contiene.
+
 Para la ejecución privada futura, seleccionar externamente el OID
 completo de herramientas revisadas, que debe incluir el perfil,
 receta nueva y fuente productiva ancestral. Verificar checkout

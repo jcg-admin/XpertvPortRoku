@@ -52,6 +52,30 @@ PROGRESS_LABELS = (
     "Out-of-horizon record is not offered",
 )
 
+RESUME_LABELS = (
+    "Exact explicit request resolves saved seconds",
+    "Different title cannot consume earlier request",
+    "Different season cannot consume earlier request",
+    "A changed record cannot consume stale choice",
+    "Retry is not explicit resume",
+    "Stored progress offers choice without starting",
+    "Only the containing Scene owns the native dialog",
+    "Retirement removes both field observers before closure",
+    "Continue sends one title-scoped request",
+    "Repeated callback cannot start twice",
+    "Restart sends no resume request",
+    "Changing title revokes earlier choice",
+    "Replacement retires both old observers",
+    "Retired callback cannot consume successor",
+    "Explicit retirement clears successor observers",
+    "Observer registration failure cannot publish an unowned dialog",
+    "Unavailable chooser keeps detail, focus and feedback",
+    "Retry offers chooser again and clears notice",
+    "Unavailable dialog allocation cannot restart saved content",
+    "Unavailable containing Scene cannot restart saved content",
+    "No saved progress still starts normally",
+)
+
 
 @dataclass(frozen=True)
 class Cohort:
@@ -78,6 +102,12 @@ COHORTS = (
     Cohort(NODE + "run_vod_watch_progress.mjs", TESTS + "VodWatchProgressFixture.brs",
            ("components/VideoPlayer/vod/VodWatchProgress.brs",),
            PROGRESS_LABELS, (), None, ""),
+    Cohort(NODE + "run_vod_resume_choice.mjs", TESTS + "VodResumeChoiceFixture.brs",
+           ("components/VideoPlayer/vod/VodWatchProgress.brs",
+            "components/HomeScreen/HomeScreen.brs",
+            "components/VideoPlayer/VideoPlayer.xml",
+            "components/VideoPlayer/VideoPlayer.brs"),
+           RESUME_LABELS, (), None, ""),
 )
 
 
@@ -118,6 +148,6 @@ def playback_continuity(profile, scripts, good, red, node, brs, env):
             input_hashes[revision] = input_hashes.get(revision, {}) | {
                 name: digest(directory / name) for name in cohort.sources
             }
-    return dict(red_revision=profile.red_revision, red_fail=3, green_pass=41,
-                logs=results, scope="Owned seek, loading and watch progress; physical NOT_RUN",
+    return dict(red_revision=profile.red_revision, red_fail=3, green_pass=62,
+                logs=results, scope="Owned seek, loading, watch progress and explicit resume; physical NOT_RUN",
                 recipe_inputs_sha256=recipe_inputs, source_inputs_sha256=input_hashes)
