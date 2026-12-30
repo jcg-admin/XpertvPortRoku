@@ -37,7 +37,7 @@ sub RetireVodDetailProbe()
 end sub
 sub ProbeDetailItemCodec(item as Object, seriesMode as Boolean, seriesId as String)
 end sub
-sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
     m.played = {chapter:item.contentId, parent:seriesId}
 end sub
 sub SetFocus(value as Boolean)

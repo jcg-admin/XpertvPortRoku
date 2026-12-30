@@ -26,7 +26,7 @@ function FixtureChildren(count as Integer, first as Integer) as Object
 end function
 sub RemoveChildren(nodes as Object)
 end sub
-sub StartVodDetailPlayback()
+sub StartVodDetailPlayback(choice = "start" as String)
     m.starts += 1
 end sub
 sub ResetWarning()

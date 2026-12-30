@@ -78,3 +78,12 @@ function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dyna
     end for
     return position
 end function
+
+function ResolveExplicitVodResume(request as Dynamic, contentId as String, seriesId as String) as Integer
+    if Type(request) <> "roAssociativeArray" then return 0
+    if Type(request.position) <> "Integer" and Type(request.position) <> "roInt" then return 0
+    if request.mode <> "resume" or request.contentId <> contentId or request.seriesId <> seriesId then return 0
+    position = ReadVodWatchPosition(contentId, seriesId)
+    if position = invalid or position <> request.position then return 0
+    return position
+end function

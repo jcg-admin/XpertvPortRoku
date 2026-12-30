@@ -2800,7 +2800,7 @@ sub ReturnToVodSeriesDetail()
     m.vodDetailRegion = "episodes"
     RenderVodDetail()
 end sub
-sub StartVodDetailPlayback()
+sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid as Dynamic)
     it = m.vodDetailItem
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
@@ -2810,8 +2810,62 @@ sub StartVodDetailPlayback()
         seriesPlayback = true
         seriesId = SafeStr(it._historySeriesContentId)
     end if
-    m.vodDetailOverlay.visible = false
-    StartVodPlayback(it, seriesPlayback, seriesId)
+    if choice = "choose"
+        if OfferVodResumeChoice(SafeStr(it.contentId), seriesId) then return
+    end if
+    if selectedResume <> invalid
+        if selectedResume.contentId <> SafeStr(it.contentId) or selectedResume.seriesId <> seriesId then return
+    end if
+    if choice = "resume"
+        if selectedResume = invalid then return
+        m.vodDetailOverlay.visible = false
+        StartVodPlayback(it, seriesPlayback, seriesId, selectedResume)
+    else
+        m.vodDetailOverlay.visible = false
+        StartVodPlayback(it, seriesPlayback, seriesId)
+    end if
+end sub
+function OfferVodResumeChoice(contentId as String, seriesId as String) as Boolean
+    position = ReadVodWatchPosition(contentId, seriesId)
+    if position = invalid then return false
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return false
+    RetireVodDetailWarning()
+    m.vodDetailWarning = dlg
+    m.vodResumeChoice = {mode:"resume", contentId:contentId, seriesId:seriesId, position:position}
+    dlg.title = "Continuar viendo"
+    dlg.message = ["Tienes progreso guardado para este contenido."]
+    dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    if not dlg.ObserveField("buttonSelected", "OnVodResumeChoice") or not dlg.ObserveField("wasClosed", "OnVodResumeChoice")
+        RetireVodDetailWarning()
+        return false
+    end if
+    scene = m.top.GetScene()
+    if scene = invalid
+        RetireVodDetailWarning()
+        return false
+    end if
+    scene.dialog = dlg
+    return true
+end function
+sub OnVodResumeChoice(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.vodDetailWarning = invalid then return
+    if not dlg.IsSameNode(m.vodDetailWarning) then return
+    request = m.vodResumeChoice
+    RetireVodDetailWarning()
+    if request = invalid or not m.vodDetailOverlay.visible then return
+    if event.GetField() = "buttonSelected"
+        selected = event.GetData()
+        if selected = 0
+            StartVodDetailPlayback("resume", request)
+            return
+        else if selected = 1
+            StartVodDetailPlayback("start", request)
+            return
+        end if
+    end if
+    m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
     ' El historial no identifica cuál fuente se resolverá en esta reproducción.
@@ -2829,7 +2883,7 @@ sub PlayVodDetail()
         m.top.GetScene().dialog = dlg
         return
     end if
-    StartVodDetailPlayback()
+    StartVodDetailPlayback("choose")
 end sub
 sub OnVodDetailWarning(event as Object)
     dlg = event.GetRoSGNode()
@@ -2838,12 +2892,13 @@ sub OnVodDetailWarning(event as Object)
     accepted = (event.GetField() = "buttonSelected" and event.GetData() = 0)
     RetireVodDetailWarning()
     if accepted
-        StartVodDetailPlayback()
+        StartVodDetailPlayback("choose")
     else
         m.top.SetFocus(true)
     end if
 end sub
 sub RetireVodDetailWarning()
+    m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
     if dlg = invalid then return
