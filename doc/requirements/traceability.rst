@@ -255,7 +255,7 @@ una alternativa soportada.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 4e1a3ef1 modo opt-in 10 s; 609d1b9c/7158b6a0 navegan límites de temporadas adyacentes ya cargadas mediante padre+hijo exactos: Home59/59, menú12/12, progreso45/45 separados. a5afebe6 añade carga asíncrona de temporada adyacente conocida con dueño validado: Home73/73, menú13/13, terminal47/47. Físico NOT_RUN.
+     - 4e1a3ef1 modo opt-in 10 s; 609d1b9c/7158b6a0 navegan límites de temporadas adyacentes ya cargadas mediante padre+hijo exactos: Home59/59, menú12/12, progreso45/45 separados. a5afebe6 añade carga asíncrona de temporada adyacente conocida con dueño validado: Home73/73, menú13/13, terminal47/47. 8267527b caracteriza el extremo original antes de admitir: Home84/84 y regresiones47/47, poblaciones separadas. Físico NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -433,5 +433,9 @@ itemData del Task y diálogo propietarios revalida cuenta, título,
 época y modo, ordena el hijo admitido y retira observadores/STOP
 al cancelar; el aviso retirado no actúa. Home 73/73, menú 13/13,
 terminal nativo simulado 47/47, BSC 132 y Gate 5/5. No se suman a
-las poblaciones anteriores; no hubo proveedor ni Roku físico.
+las poblaciones anteriores. 8267527b rechaza metadatos explícitos
+contradictorios y extremos originales restringidos, malformados o
+ambiguos sin exigir metadatos ausentes: Home84/84, regresiones de
+temporadas47/47, BSC132 y Gate2/2; no se suman. No hubo proveedor
+ni Roku físico.
 No se selecciona LAB-0013.

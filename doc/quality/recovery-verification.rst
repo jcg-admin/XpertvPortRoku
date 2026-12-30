@@ -1316,7 +1316,10 @@ las huellas anteriores para validar otro ZIP.
        vigentes antes de iniciar. Cancelar durante la espera o sustituir
        cuenta/título: retirar la petición; ningún aviso tardío inicia
        reproducción ni cambia progreso. Si el dato es inválido o no
-       hay hijo permitido, no inventar un destino. No atribuir el
+       hay hijo permitido, no inventar un destino. Repetir con metadatos
+       explícitos contradictorios o un capítulo restringido o ambiguo
+       ubicado en el extremo original: no saltar ese límite. Ausencia
+       de metadatos opcionales no implica conflicto. No atribuir el
        PASS sintético a respuesta real de proveedor ni a Roku.
      - Preferencia/modo antes/después de reabrir, opción focal, tiempo
        observado de expiración/cancelación, posición final, número de
