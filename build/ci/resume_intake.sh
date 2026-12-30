@@ -24,10 +24,10 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        integral-subtitle-artwork:refs/heads/develop:refs/heads/feature/integral-subtitle-artwork) ;;
+        integral-playback-recovery:refs/heads/develop:refs/heads/feature/integral-playback-recovery) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
-    [ "$base" = 7c4043690e7ae991e5426b913fb1c12c4a7626ac ] || fail "Exact reviewed base differs"
+    [ "$base" = 142c8db0a6623ef0a6d639c26dadc4a13b68b66e ] || fail "Exact reviewed base differs"
     case "$head:$sha:$carrier:$size:$commits" in *PENDING*) fail "Reviewed payload identity is pending" ;; esac
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
     g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor:refs/anchors/$lane"
