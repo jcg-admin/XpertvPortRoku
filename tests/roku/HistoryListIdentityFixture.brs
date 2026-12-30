@@ -79,6 +79,8 @@ sub Main()
         HistoryAdd({contentId:"shared",name:"Unknown parent two",_historySeriesMode:true}, "vod")
         check_value("Unresolved episode parents cannot collapse known or unknown rows", "vod:Unknown parent two,vod:Unknown parent one,vod:Season A revisited,vod:Movie using the same code,vod:Season B chapter", DescribeHistory())
     end if
+    if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
+    if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
     if IncludeHistoryScopeCase()
         m.registry.data = {}
         a = m.historyScope
@@ -132,4 +134,65 @@ sub ClosePlayer(restoreFocus = true as Boolean)
 end sub
 sub RenderGrid()
     m.scopeRenders++
+end sub
+
+function ReadVodWatchSnapshot() as Object
+    return m.progress
+end function
+
+sub CheckHistoryDescriptor()
+    a = m.historyScope
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    historical = {_historyScope:b,_historyKind:"vod",contentId:"foreign",name:"Foreign",opaque:{legacy:"unchanged"}}
+    ownOld = {_historyScope:a,_historyKind:"vod",contentId:"old",name:"Earlier",opaque:{legacy:"unchanged"}}
+    m.registry.data.historyScopedV1 = FormatJson([historical,ownOld])
+    item = {contentId:"chapter",name:"Episode",programType:"movie",type:1,_historySeriesMode:true,_historySeriesContentId:"season", posterUrl:"https://fixture.invalid/art.jpg",url:"https://fixture.invalid/route.m3u8",headers:{token:"secret-value"},license:{value:"private-value"},opaque:{deep:[1,2]}}
+    HistoryAdd(item,"vod")
+    rows = ParseJson(m.registry.data.historyScopedV1)
+    check_value("New VOD writes contain display identity, never playback payload", true, rows[0].url = invalid and rows[0].headers = invalid and rows[0].license = invalid and rows[0].opaque = invalid)
+    check_value("Exact episode identity, classification and approved art remain", true, rows[0].contentId = "chapter" and rows[0]._historySeriesContentId = "season" and rows[0]._historySeriesMode = true and rows[0].name = "Episode" and rows[0].posterUrl = "https://fixture.invalid/art.jpg")
+    check_value("Prior same-scope and foreign rows retain legacy content", true, rows[1].opaque.legacy = "unchanged" and rows[2].opaque.legacy = "unchanged")
+    m.progress = [{scope:a,contentId:"chapter",seriesId:"season",position:42}]
+    continued = HomeContinueWatchingRows()
+    check_value("Actual continuation reads saved descriptor and retains exact parent", true, continued.Count() = 1 and continued[0]._historySeriesContentId = "season" and continued[0]._homeWatchPosition = 42 and continued[0].headers = invalid)
+    item.name = "Mutated later"
+    check_value("Stored title is independent from original mutable catalog row", "Episode", HistoryItems()[0].name)
+    HistoryAdd({channelCode:"live",id:"api-live",name:"Live",_historyColumnId:76182,channelUrl:"https://fixture.invalid/live.m3u8",logo:"https://fixture.invalid/logo.jpg",posterUrl:"https://fixture.invalid/logo.jpg?token=private"},"live")
+    rows = HistoryItems()
+    check_value("Live identity and category remain but signed art and routes do not", true, rows[0].channelCode = "live" and rows[0].id = "api-live" and rows[0]._historyColumnId = 76182 and rows[0].channelUrl = invalid and rows[0].posterUrl = invalid)
+    before = m.registry.data.historyScopedV1
+    m.historyScope = b
+    HistoryAdd(continued[0],"vod")
+    check_value("A stale continuation cannot be rebound to another scope", before, m.registry.data.historyScopedV1)
+    check_value("Changed scope only reads its own legacy history", "vod:Foreign", DescribeHistory())
+    m.historyScope = a
+    before = m.registry.data.historyScopedV1
+    HistoryAdd({contentId:"https://fixture.invalid/secret",name:"Not an identifier"},"vod")
+    HistoryAdd({contentId:"malformed",name:"Protected shape",restricted:{bad:true}},"vod")
+    check_value("URL identities and malformed restriction shapes cannot be stored", before, m.registry.data.historyScopedV1)
+    HistoryAdd({contentId:"scope-old",name:"Stale legacy",_historyScope:b},"vod")
+    check_value("Foreign history cannot be rebound even without a continuation marker", before, m.registry.data.historyScopedV1)
+    HistoryAdd({contentId:"new-movie",title:"Movie via title",posterUrl:"https://fixture.invalid/stream.m3u8",showPosterUrl:"https://fixture.invalid/movie.png",type:"1"},"vod")
+    rows = HistoryItems()
+    check_value("Name fallback and public image candidate exclude playback-like artwork", true, rows[0].name = "Movie via title" and rows[0].posterUrl = "https://fixture.invalid/movie.png" and rows[0].type = "1")
+    HistoryAdd({contentId:"chapter",name:"Another season",_historySeriesMode:true,_historySeriesContentId:"season-two"},"vod")
+    check_value("New descriptors with matching child preserve separate parents", true, HistoryItems()[0]._historySeriesContentId = "season-two" and HomeContinueWatchingRows()[0]._historySeriesContentId = "season")
+end sub
+
+sub CheckLegacyRestrictions()
+    scope = m.historyScope
+    malformed = {contentId:"bad",name:"Opaque legacy row",_historyKind:"vod",_historyScope:scope,restricted:{unknown:true},opaque:{legacy:"retained"}}
+    valid = {contentId:"good",name:"Prior valid",_historyKind:"vod",_historyScope:scope}
+    m.registry.data.historyScopedV1 = FormatJson([malformed,valid])
+    check_value("Malformed legacy restriction cannot break or enter history view", "vod:Prior valid", DescribeHistory())
+    m.progress = [{scope:scope,contentId:"bad",seriesId:"",position:12}]
+    check_value("Malformed legacy row cannot produce a continuation card", 0, HomeContinueWatchingRows().Count())
+    HistoryAdd({contentId:"new",name:"New valid"},"vod")
+    check_value("A valid new write survives a malformed legacy neighbor", "vod:New valid,vod:Prior valid", DescribeHistory())
+    stored = ParseJson(m.registry.data.historyScopedV1)
+    preserved = false
+    for each row in stored
+        if row.contentId = "bad" then preserved = FormatJson(row) = FormatJson(malformed)
+    end for
+    check_value("Private malformed legacy record is preserved without alteration", true, preserved)
 end sub

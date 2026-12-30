@@ -9,7 +9,7 @@ assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
 const themed = read("source/VisualTheme.brs");
-const helpers = ["RenderVodDetail", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"].map(name => {
+const helpers = ["RenderVodDetail", "RenderVodMiniBackdrop", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"].map(name => {
   const match = home.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, name);
   return match[0];
@@ -22,14 +22,14 @@ try {
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
   const scopeCheck = read("source/WatchPersistenceContext.brs").match(/^function IsWatchScope\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function THEME_/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(40).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(46).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

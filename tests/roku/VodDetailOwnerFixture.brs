@@ -51,6 +51,7 @@ function Tern(c as Boolean, yes as String, no as String) as String
     return no
 end function
 sub ResetDetail()
+    m.NAV = [{id:"movies"}] : m.navIdx = 0
     m.detailTask = FixtureTask("current")
     m.vodDetailData = {title:"current"}
     m.vodDetailItem = {contentId:"current"}
@@ -195,3 +196,7 @@ sub CheckSearchSeriesDetailKind()
     OpenVodDetail({contentId:"explicit-movie", programType:"movie", _searchResultKind:"seriesList"})
     check_value("Search fallback never overrides an explicit program type", true, m.vodDetailMode = "movie" and m.lastRequestArgs.itemType = "1")
 end sub
+
+function CurrentWatchScope() as Dynamic
+    return invalid
+end function

@@ -14,11 +14,12 @@ const helper = (code, name) => {
   assert.ok(match, name);
   return match[0];
 };
-const names = ["BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
+const names = ["OpenVodDetail", "IsSeries", "VodContentVersion", "ApplyVodDetailData", "ApplyVodSeasonData","BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
   "TakeVodDetailTask", "RetireVodDetailTask", "StartVodDetailRequest", "HasPlayableEpisodeId",
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
 const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "HasVodSeasonRestrictionShape", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
+  `function IncludeMetadataCache() as Boolean\nreturn ${mode === "metadata-cache"}\nend function`,
   `function IncludeHorizontalRail() as Boolean\nreturn ${mode === "horizontal-rail"}\nend function`,
   `function IncludeEpisodeOrder() as Boolean\nreturn ${mode === "episode-order"}\nend function`,
   `function IncludeSeasonOrder() as Boolean\nreturn ${mode.startsWith("season-order-")}\nend function`,
@@ -29,6 +30,8 @@ const code = [
   ...names.map(name => helper(home, name)),
   ...helpers.filter(name => home.includes(name + "(")).map(name => helper(home, name)),
   read("source/VodSeasonPresentation.brs"),
+  read("components/HomeScreen/VodMetadataCache.brs"),
+  ...["IsWatchScope","WatchContextId"].map(name => helper(read("source/WatchPersistenceContext.brs"),name)),
   ...["VodRawValue","VodTextValue", "ChooseVodSynopsis", "VodSynopsisText"].map(name => helper(read("source/VodMetadataPresentation.brs"),name)),
   helper(read("source/ChannelUtilities.brs"),"SafeStr"),
   ...["VodSeasonIdsFixture.brs","check_value.brs"].map(name =>
@@ -44,7 +47,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.deepEqual(outcomes, mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(16).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 18 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
   assert.match(result.stdout, mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));

@@ -138,6 +138,7 @@ run_directed run_settings_sidebar green
 run_directed run_shared_visual_widgets green
 run_directed run_settings_storage_diagnostic green
 run_directed run_settings_audio_preference green
+run_directed run_settings_seek_preference green
 run_directed run_home_header_geometry green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
@@ -164,6 +165,7 @@ run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
 run_directed run_vod_seek_burst green
+run_directed run_vod_seek_burst interval-green
 run_directed run_vod_pause_ownership green
 run_directed run_vod_unknown deferred-rejected-green
 run_directed run_vod_return_origin green
@@ -207,9 +209,12 @@ run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_season_ids horizontal-rail
+run_directed run_vod_season_ids metadata-cache
 run_directed run_vod_detail_title green
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope
+run_directed run_history_list_identity descriptor
+run_directed run_history_list_identity legacy-restrictions
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_catalog_cache green

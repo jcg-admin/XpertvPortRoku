@@ -15,7 +15,8 @@ sub OnTransport(event as Object)
     else if cmd = "cyclesub"
         CycleSub()
     else if cmd = "seekfwd" or cmd = "seekback"
-        if cmd = "seekfwd" then SeekBy(15) else SeekBy(-15)
+        stepSeconds = SeekIntervalPreference()
+        if cmd = "seekfwd" then SeekBy(stepSeconds) else SeekBy(-stepSeconds)
     else if cmd = "sublater"
         NudgeSub(0.5)
     else if cmd = "subearlier"

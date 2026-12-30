@@ -22,7 +22,9 @@ const read = (...names) => {
 };
 const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
 const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
-const parts = [routine(transport, "OnTransport"), ...guard,
+const preference = transport.includes("SeekIntervalPreference()")
+  ? [read("source/SeekIntervalPreference.brs").replaceAll('CreateObject("roRegistrySection", "xuper_prefs")', "invalid")] : [];
+const parts = [routine(transport, "OnTransport"), ...guard, ...preference,
   readFileSync(new URL("seek_context_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
