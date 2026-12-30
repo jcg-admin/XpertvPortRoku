@@ -178,8 +178,8 @@ function RemoveHomeWatchProgress(owner as Object) as Boolean
     if Len(encoded) > 8192 or reg.Read("watchProgress") <> raw then return false
     if CurrentWatchScope() <> owner.scope then return false
     wrote = reg.Write("watchProgress",encoded)
-    if wrote and CurrentWatchScope() = owner.scope
-        if reg.Flush() and CurrentWatchScope() = owner.scope then return true
+    if wrote and CurrentWatchScope() = owner.scope and reg.Read("watchProgress") = encoded
+        if reg.Flush() and CurrentWatchScope() = owner.scope and reg.Read("watchProgress") = encoded then return true
     end if
     ' Restaurar solamente nuestra escritura; no sustituir cambios de otro dueño.
     if reg.Read("watchProgress") = encoded
