@@ -817,3 +817,34 @@ research/media/evidence/linux-progressive-first-aac-continuity.json.
 No acredita sincronización entre pistas, audio perceptible,
 latencia de cliente, aceleración, ARM físico o Roku. No se
 modifica el producto ni se genera instalable.
+
+
+Cobertura AAC del intervalo inicial
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dos mutaciones FFmpeg dejan 60 cuadros AVC y dos idiomas AAC con
+cadencia continua, pero recortan el principio o final de la pista
+española. RED fb24e866 reproduce los dos falsos positivos. La primera
+corrección 639cc76a pasa 16/16 controles dirigidos, pero el ensayo
+progresivo real falla: el audio copiado de MKV inicia 2999.97 ticks
+antes del video y termina 1305 ticks después, por lo que sí cubre
+el intervalo. RED ae969120 conserva este rechazo incorrecto.
+
+GREEN 18b4233f mantiene la tolerancia de 2250 ticks (25 ms) de
+cobertura faltante al principio o al final, sin confundir solape con
+ausencia de audio. Se conservan las exigencias de cadencia y roster.
+Las 17 pruebas dirigidas pasan, incluidos ambos recortes y la nueva
+prueba real del solape. Este criterio es de cobertura del fixture
+CFR/AAC, no una medición de sincronización perceptual.
+
+Nueva corrida separada en Linux x86-64: 180 cuadros, tres TS y
+residual AAC inicial y final de 15 ticks. Disponibilidad 2.3916 s,
+fin 5.733 s, CPU 1.61 s y RSS máximo 42448 KiB del productor
+completo. En la corrida cancelada, disponibilidad 2.3232 s y
+fin 2.6905 s; se recoge el proceso y libera el espacio propio en
+ambos casos. Se conservan tanto el fallo intermedio como las
+observaciones y la corrida final en
+research/media/evidence/linux-progressive-initial-aac-coverage.txt
+y .json. No se repiten las campañas 300/600 s en este incremento.
+Cliente, hardware, ARM físico y Roku físico NOT_RUN; sin cambio
+productivo, instalable o aceptación otorgada.
