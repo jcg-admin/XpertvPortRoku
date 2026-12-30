@@ -2207,6 +2207,55 @@
       "indexed_sha256": "8ac03d6782872e402b50e699edcce0034f98e6d6447f6fbe9b42e8283a5c9a19",
       "disposition": "retained_historical",
       "basis": "Revisión documental sobre e58f9f27: Disposition y msbuild-comparison coord0030 conservan ocho perfiles y 682/682 registros CIL exactos frente a Roslyn, hash total PE distinto; ocho construcciones MSBuild y cuatro pares, evidencia provisional. Rechazo de fixture Installer 2P/9F y TDD D04 acotado, sin OTA/X01; no se volvió a ejecutar Roslyn, MSBuild o Windows, no se transfiere admisión al producto vigente."
+    },
+    {
+      "unit": "XPR-KU-00050",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "bdd958252b222282670f112cf6ac1f66a2cf14f96e70b3d9806dc2ea4f9f698e",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 57993034: El tramo reubicado conserva la receta de recuperación histórica de babc36ba: build/recover.sh clona local sin hardlinks, acepta prepare/build y compara checksums esperadas. El target 977f4da existe, aunque recover.sh pertenece al corte posterior que lo recupera. No se ejecutó constructor, bootstrap, instalación ni se afirma que ésta sea la receta Modelo B vigente."
+    },
+    {
+      "unit": "XPR-KU-00051",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "699d824136412b02f4026af4c41fb10abebc48990e678ecf8a6ebf2ec6dbdc35",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57993034: Tramo reubicado exacto. Exec02 reproducibility/diagnostic.json fijan 977f4da y cinco artefactos idénticos por perfil; status32 conserva 31 exit0 y compare1, contracts.log nueve alterados, inventario extra y recurso diferente rechazados. Los 164 cuerpos y métricas se verificaron como datos; no se repitió build ni se extiende N4/N5 a otro corte."
+    },
+    {
+      "unit": "XPR-KU-00052",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "b29325546f08ef259ea4b0c7f1c3566ab5d9ec107001335ff2ebf8e6ce32cc1f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57993034: Exec03 optimized/diagnostic fijan 1d46b10 y cinco artefactos iguales por perfil; ambos installer logs contienen 39 ok=True y cero fallas. Isolation.log registra ZIP y ambos PE idénticos con señuelos en los dos perfiles. Tramo reubicado íntegro, sin reejecución de compilación, arnés .NET, procesos o Windows; N5 permanece parcial."
+    },
+    {
+      "unit": "XPR-KU-00053",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "7df5b812e6c1dccdfad5a8338947dd60ee6d5eb5a3e288ea4a01e5634bbe223b",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57993034: Exec04 optimized/diagnostic fijan 8d59c27 y cinco artefactos idénticos por perfil; qualification.log conserva 46 ventanas y 39 contratos Installer por perfil y SHA-256 de Channel.zip d5c1447c. Status 45/46 y compare1. Tramo reubicado íntegro; cotejo de registros no es nuevo build o reproducción física, no se transfiere N4/N5."
+    },
+    {
+      "unit": "XPR-KU-00054",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "f53c0e151c9cd9fb56f5356430115d8d65191e5864d978fcb7b1724909b57425",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57993034: Exec05 optimized/diagnostic fijan 9b99313 y cinco artefactos idénticos por perfil; ambos channel.log declaran 46 ventanas y SHA-256 de Channel.zip 53dde0c8, ambos installer logs 39 ok=True. Status50 conserva 49 exit0/compare1. Tramo reubicado íntegro, evidencia Linux histórica sin nuevo build, Windows/net48 físico, Wine/Mono ni Roku."
+    },
+    {
+      "unit": "XPR-KU-00055",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "b788c0da2fbee0188dcc739c9d85b215f16876174232a584cc709bf45afebf56",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 57993034: Tramo reubicado íntegro remite a build-engineering y la reconstrucción coord0014 de ART-001–004; los perfiles originales y cuatro proyectos candidatos inc0009 se cotejaron por separado. No cambia procedimiento original ni crea otro N4; MSBuild era una vía candidata en ese corte, no autoridad actual del Modelo B."
+    },
+    {
+      "unit": "XPR-KU-00114",
+      "path": "doc/quality/experiments/probe.rst",
+      "indexed_sha256": "d2ee91764540df95307f7cf42c43067a72cb3c123ee7e93dd30378f5c611dc71",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 57993034: En 69f16db ProbeHlsManifest retorna ante evento invalid sin cancelar; el CodecProbeTask vigente en este corte solicita AsyncCancel al vencer. Probe.log preserva baseline12/13 (timeout falla) y corrección13/13, casos rango, temporal y ProbeOp. No se reejecutó probe.py ni se acreditó cierre de transferencia, fuga, TLS o señal física."
     }
   ],
   "bounded_replay": {
