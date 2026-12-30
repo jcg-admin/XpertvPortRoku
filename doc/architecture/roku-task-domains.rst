@@ -692,3 +692,16 @@ técnico crudo. No se amplía la capa a perfiles, identidad de
 usuario, sincronización remota ni autenticación propia. La
 integración de ese candidato y la verificación física se
 adjudican por separado.
+
+En la integración local posterior 621ae1df, la proyección de
+Continuar viendo de b141818e y 5aa64610 se ubica junto a su
+consumidor en ``components/HomeScreen/HomeContinueWatching.brs``;
+HomeScreen.xml importa el colaborador y HomeScreen conserva la
+lectura/validación de contexto, foco y despacho de navegación.
+El colaborador proyecta historia admitida y progreso incompleto,
+no inicia reproducción ni escribe registro; CatalogSelection
+compartido conserva sus bytes mediante 34927d67. SearchCatalog
+continúa como colaborador del mismo propietario; su recuperación
+se verifica por separado. Esta propiedad concreta ejemplifica SRP
+sin crear una capa de perfiles. El corte local contiene los cambios,
+pero no acredita todavía una campaña combinada ni CI hospedada.
