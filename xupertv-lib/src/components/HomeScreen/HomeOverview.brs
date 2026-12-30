@@ -20,12 +20,15 @@ function BuildHomeOverviewRows() as Object
     scope = CurrentWatchScope()
     rows = []
     if not IsWatchScope(scope) then return rows
+    history = HistoryItems()
+    progress = []
+    if history.Count() > 0 then progress = ReadVodWatchSnapshot()
     for each source in [
-        {kind:"continue",label:"Continuar viendo",items:HomeContinueWatchingRows()}
-        {kind:"recent",label:"Vistos recientemente",items:HomeRecentWatchingRows()}
+        {kind:"continue",label:"Continuar viendo",items:ProjectHomeContinueWatching(history,progress,scope,IsAvailableVodSeasonRow)}
+        {kind:"recent",label:"Vistos recientemente",items:ProjectHomeRecentWatching(history,scope,IsAvailableVodSeasonRow)}
         {kind:"favorite-movie",label:"Películas favoritas",items:FavoriteVodRows("movie")}
         {kind:"favorite-series",label:"Series favoritas",items:FavoriteVodRows("series")}
-        {kind:"recent-live",label:"Últimos canales",items:HomeRecentLiveRows()}
+        {kind:"recent-live",label:"Últimos canales",items:HomeRecentLiveRows(history)}
     ]
         counts = {}
         counts.SetModeCaseSensitive()
@@ -238,17 +241,18 @@ sub OpenHomeOverviewItem(index as Integer)
     if owner.rowIndex < 0 or owner.rowIndex >= owner.rows.Count() or index <> owner.cardIndex then return
     source = owner.rows[owner.rowIndex]
     key = owner.selections[source.kind]
-    current = BuildHomeOverviewRows()
-    found = false
-    for each row in current
-        if row.kind = source.kind
-            for each card in row.cards
-                if card.key = key then found = true
-            end for
-        end if
+    items = []
+    if source.kind = "continue" then items = HomeContinueWatchingRows()
+    if source.kind = "recent" then items = HomeRecentWatchingRows()
+    if source.kind = "favorite-movie" then items = FavoriteVodRows("movie")
+    if source.kind = "favorite-series" then items = FavoriteVodRows("series")
+    if source.kind = "recent-live" then items = HomeRecentLiveRows()
+    matches = 0
+    for each item in items
+        if HomeOverviewItemKey(source.kind,item) = key then matches++
     end for
     shelf = HomeOverviewCategoryIndex(source.kind)
-    if not found or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf(current) : return
+    if matches <> 1 or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf() : return
     m.homeOverviewReturn = {scope:scope,kind:source.kind,key:key,navIdx:m.navIdx}
     m.catIdx = shelf
     LoadItemsForCurrentCategory()

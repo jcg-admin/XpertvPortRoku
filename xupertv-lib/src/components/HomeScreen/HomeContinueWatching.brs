@@ -214,14 +214,15 @@ end function
 
 ' La colección sigue usando el historial existente; sólo recibe reproducciones
 ' Live confirmadas, nunca los intentos legados ni datos de otro contexto.
-function HomeRecentLiveRows() as Object
+function HomeRecentLiveRows(history = invalid as Dynamic) as Object
     rows = []
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) or m.homeRecentLiveStorageUncertain = true then return rows
     counts = {}
     counts.SetModeCaseSensitive()
     candidates = []
-    for each item in HistoryItems()
+    if history = invalid then history = HistoryItems()
+    for each item in history
         if Type(item) = "roAssociativeArray" and item._historyScope = scope and item._historyKind = "live"
             if Type(item._historyLiveConfirmed) = "Boolean" or Type(item._historyLiveConfirmed) = "roBoolean"
                 if item._historyLiveConfirmed and HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item) and not IsLocked(item)

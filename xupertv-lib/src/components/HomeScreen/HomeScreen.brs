@@ -402,7 +402,14 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
             LoadHomeOverviewShelf(overview)
             return
         end if
-        rows = HomeContinueWatchingRows()
+        rows = []
+        for each row in overview
+            if row.kind = "continue"
+                for each card in row.cards
+                    rows.Push(card.item)
+                end for
+            end if
+        end for
         m.catIdx = 0
         if rows.Count() = 0 then m.catIdx = 1
         RenderHeader() : RenderCategories()
