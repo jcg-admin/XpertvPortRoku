@@ -194,3 +194,60 @@ El inventario sigue en 493 unidades, cohorte original 436,
 ancestro histórico ausente y la RTM VISTA PREVIA no se
 sustituyen. No se generan otras exportaciones por esta
 comprobación. Véase :doc:`/project-management/planning/requirements-reconciliation`.
+
+
+Continuidad autorizada y revisión integral del alcance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reconoce en 1a2dc732d34866470d935b89e349f8790f549047
+los PR #53 a #55, 33 commits de trabajo, tres merges y CI
+hospedada aprobada, incluida la posterior al último merge.
+Reconoce por alcance los cuatro arreglos reproducidos:
+Audio 14/14, subtítulos 40/40, persistencia 60/60 y arranque
+17/17. No se atribuyen al ZIP LAB-0013 ni constituyen aceptación
+funcional o cualificación física.
+
+PM/BA mantienen los 27 criterios/19 claves existentes y
+prioridades 23 P0/4 P1. En :doc:`/requirements/traceability`
+se distinguen 13 alcances materializados pendientes de físico,
+dos además condicionados por datos/medio/capacidad, nueve
+parciales por brechas locales comprobables y tres parciales por
+revisión adicional/admisión sin otro defecto confirmado. La
+clasificación usa el mapa canónico, backlog, código exacto,
+despachos y resumen especializado de la revisión de Quality
+del rediseño v1.0.0; falta cotejo directo íntegro PM/BA por
+denegación de acceso al original en Library. Registrar ese
+impedimento acotado sin detener las asignaciones ejecutables.
+
+Coordinación distribuye los siguientes trabajos por propiedad
+de archivos: foco único y arte Live, caché de subtítulos/hosts,
+número de episodio, persistencia ordinaria adversa, filas
+reales de Inicio/Live y diagnóstico por etapa. Quality verifica
+cada RED/GREEN, regresiones y candidato exacto independientemente;
+PM libera la dependencia para el siguiente trabajo verificable.
+No se duplican tareas ni criterios por una clave compartida.
+Los resultados observados se actualizan por entrega, sin declarar
+defectos por falta de dispositivo ni inventar disponibilidad.
+
+La automatización de PR ordinarios aún requiere demostrar
+identidad y carreras seguras. DevOps/Security mantienen ese
+carril separado del experimental y del publicador protegido;
+no se autoriza alterar Git Gate ni sustituir protección por CI.
+Documentation/BA/Quality mantienen revisión semántica real y
+conciliación por ID de las 233 pendientes del último censo
+reconocido (197 semánticas/36 de revisión); la identidad
+XPR-KU-00057 y XPR-KU-00291 por sí sola no adjudica su contenido.
+La recuperación del ancla histórica continúa por fuentes
+legítimas independientes; RTM VISTA PREVIA, sin otra exportación
+por esta clasificación.
+
+La campaña de LAB-0013 sigue independiente e inmutable.
+Se autoriza preparar el siguiente candidato integral y,
+ante incremento material revisado, tramitar LAB-0014 con sus
+propias admisiones bajo el Quality Gate vigente. No se exige
+esperar LAB-0013 ni se emite otro paquete por cada arreglo.
+Instalación, aceptación, promoción y publicación estable
+continúan reservadas a Dirección. Aplicar continuidad efectiva
+hasta completar el alcance local ejecutable o documentar
+impedimentos externos específicos, no detenerse sólo por
+entregar un incremento intermedio.
