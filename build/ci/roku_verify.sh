@@ -275,6 +275,7 @@ run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
+run_directed run_vod_terminal_error home-retry
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
 run_directed run_caption_roster override-green

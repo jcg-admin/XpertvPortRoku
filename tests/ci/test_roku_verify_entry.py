@@ -146,6 +146,7 @@ RUNNERS = (
     ("run_terminal_video_renewal.mjs", "handoff"),
     ("run_terminal_video_renewal.mjs", "context"),
     ("run_terminal_video_renewal.mjs", "state-rejection-green"),
+    ("run_vod_terminal_error.mjs", "home-retry"),
     ("run_caption_roster.mjs", "green"),
     ("run_caption_roster.mjs", "restore-green"),
     ("run_caption_roster.mjs", "override-green"),
