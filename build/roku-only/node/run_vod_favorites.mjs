@@ -6,7 +6,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","overview-red","overview-green","overview-read-red","overview-read-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
 const overview=phase.startsWith("overview-");
@@ -34,7 +34,8 @@ if(existsSync(overviewPath)) {
   code.push(readFileSync(overviewPath,"utf8"));
   code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
 }
-code.push(`function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
+code.push(`function CheckOverviewFilter() as Boolean\nreturn ${phase.startsWith("overview-filter-")}\nend function`,
+ `function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
  `function CheckHomeOverview() as Boolean\nreturn ${phase==="overview-green"||phase==="overview-red"}\nend function`,
  `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,
@@ -46,7 +47,10 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
 try{code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-if(phase.startsWith("overview-read-")) {
+if(phase.startsWith("overview-filter-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase.endsWith("-red")?["FAIL","PASS"]:Array(2).fill("PASS"));
+} else if(phase.startsWith("overview-read-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(2).fill(phase.endsWith("-red")?"FAIL":"PASS"));
 } else if(overview) {

@@ -118,6 +118,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckOverviewFilter()
+        ExerciseOverviewFilter()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckOverviewReads()
         ExerciseOverviewReads()
         print "FAILURES=";m.failures
@@ -711,4 +716,16 @@ sub ExerciseOverviewReads()
     before=m.overviewHistoryReads
     OpenItem(m.gridIdx)
     check_value("Explicit selection revalidates only its real source before route",true,m.overviewHistoryReads-before<=3 and m.opened<>invalid)
+end sub
+
+sub ExerciseOverviewFilter()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.scope=scope : m.vodFilter="only_h264"
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"vod",contentId:"unknown",name:"Unknown codec"},{_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7}]
+    m.fixtureProgress=[]
+    rows=BuildHomeOverviewRows()
+    check_value("Explicit video filter hides unknown VOD but not confirmed Live",true,rows.Count()=1 and rows[0].kind="recent-live")
+    m.vodFilter="all"
+    rows=BuildHomeOverviewRows()
+    check_value("All-content preference restores real VOD and Live",true,rows.Count()=2 and rows[0].kind="recent" and rows[1].kind="recent-live")
 end sub
