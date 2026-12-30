@@ -178,6 +178,11 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("ClearHistoryMemory")
     else if action = "favoritesCleared"
         m.homeScreen.CallFunc("ClearFavoritesMemory")
+    else if action = "temporaryCacheClear"
+        scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")
+        if scope = invalid then return
+        result = m.homeScreen.CallFunc("ClearTemporaryCatalogCache", scope)
+        m.settingsScreen.CallFunc("ShowTemporaryCacheResult", result)
     else if action = "close"
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)

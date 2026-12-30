@@ -264,3 +264,8 @@ POST: punta experimental comprobada f8ccce6612d6661e1969bae09db5e59d33e89320
 tras PR #25, CI experimental 52716941219 SUCCESS; verificación y
 limpieza 52717303258 SUCCESS. #28 se concilia sobre la línea
 resultante; no se atribuye el resultado a otros PR.
+
+POST: avance experimental PR #28 a 1fe67699ac5d828365cd5da1108f0329c3a84635;
+padres f8ccce66 y be025f25, head original 65166f0d ancestral.
+CI 52718420380 y limpiezas 52718754332/52718997880 SUCCESS.
+Conservar rama experimental independiente, no promover producto.

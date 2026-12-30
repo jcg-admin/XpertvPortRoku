@@ -17,7 +17,7 @@ function routine(name, optional = false, text = home) {
 }
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "IsHomeShelf", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
-code.push('function CurrentWatchScope() as Dynamic\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
+code.push('function CurrentWatchScope() as Dynamic\nif m.testScope <> invalid then return m.testScope\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
 code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
 if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),routine("WatchContextId",false,read("source/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
@@ -32,6 +32,11 @@ code.push(routine("MakeLiveBrowser"));
 if (registered) code.push(routine("RenderLiveBrowser", false, read(viewModule)));
 const viewport = read("source/CatalogViewport.brs");
 code.push(viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
+if(xml.includes("LiveCategorySearch.brs")) {
+  code.push(read("components/HomeScreen/LiveCategorySearch.brs").replace('CreateObject("roSGNode","KeyboardDialog")','MakeLiveSearchKeyboard()'));
+  code.push(viewport.match(/^function CatalogViewportOffset\([^\n]*\)[\s\S]*?^end function/m)[0]);
+}
+
 const theme = read("source/VisualTheme.brs");
 for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad", "CanRetainLivePreview", "HasRetainedLiveCategoryStatus"]) code.push(routine(name, true));
 code.push(...theme.split("\n").filter(line => /^function (THEME_|POSTER_TILE_H|CH_TILE_H)/.test(line)));
@@ -47,7 +52,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(25).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(38).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});
