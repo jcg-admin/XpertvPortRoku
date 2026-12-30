@@ -5,7 +5,8 @@ set -f
 
 usage() {
     printf '%s\n' 'Usage: sh build/ci/branch_flow.sh plan|apply BRANCH FULL_COMMIT' \
-        '       sh build/ci/branch_flow.sh pr WORK_BRANCH FULL_COMMIT TITLE' >&2
+        '       sh build/ci/branch_flow.sh pr WORK_BRANCH FULL_COMMIT TITLE' \
+        '       sh build/ci/branch_flow.sh pr-audit WORK_BRANCH FULL_HEAD FULL_BASE PR_NUMBER' >&2
     exit 2
 }
 
@@ -18,6 +19,7 @@ case "$head" in ''|*[!0-9a-f]*) usage ;; esac
 case "$action" in
     plan|apply) [ "$#" -eq 3 ] || usage ;;
     pr) [ "$#" -eq 4 ] || usage ;;
+    pr-audit) [ "$#" -eq 5 ] || usage ;;
     *) usage ;;
 esac
 
@@ -31,6 +33,9 @@ export GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0
 python=$(sh build/ci/python_path.sh "${PYTHON:-python3}")
 unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
 helper=.agents/tools/branch_flow.py
+if [ "$action" = pr-audit ]; then
+    exec "$python" -B "$helper" pr-audit "$branch" "$head" "$4" "$5"
+fi
 if [ "$action" = pr ]; then
     exec "$python" -B "$helper" pr "$branch" "$head" "$4"
 fi

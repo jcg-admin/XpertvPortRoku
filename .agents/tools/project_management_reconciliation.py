@@ -8,8 +8,6 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import PurePosixPath
 
-from jsonschema import Draft202012Validator
-
 CONTROL = "doc/project-management/planning/requirements/reconciliation.json"
 REGISTRY = "doc/knowledge-base/registry.json"
 INDEX = "doc/knowledge-base/index.json"
@@ -695,6 +693,8 @@ def operating_ancestor_status(root, required, revision):
 
 def validate_reconciliation(root, sheets, table_rows):
     """Extiende el modelo histórico sin sustituir los controles existentes."""
+    from jsonschema import Draft202012Validator
+
     catalog = read(root, CONTROL)
     schema = read(root, "doc/project-management/planning/schemas/requirements-reconciliation.schema.json")
     Draft202012Validator(schema).validate(catalog)
