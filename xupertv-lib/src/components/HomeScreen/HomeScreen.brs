@@ -2915,6 +2915,7 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
         if offered then return
     end if
     if selectedResume <> invalid
+        if selectedResume.scope = invalid or selectedResume.scope <> CurrentWatchScope() then return
         if selectedResume.contentId <> SafeStr(it.contentId) or selectedResume.seriesId <> seriesId then return
     end if
     if choice = "resume"
@@ -2927,13 +2928,16 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
     end if
 end sub
 function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynamic
+    scope = CurrentWatchScope()
+    if scope = invalid then return false
     position = ReadVodWatchPosition(contentId, seriesId)
     if position = invalid then return false
+    if scope <> CurrentWatchScope() then return invalid
     RetireVodDetailWarning()
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return invalid
     m.vodDetailWarning = dlg
-    m.vodResumeChoice = {mode:"resume", contentId:contentId, seriesId:seriesId, position:position}
+    m.vodResumeChoice = {mode:"resume", scope:scope, contentId:contentId, seriesId:seriesId, position:position}
     dlg.title = "Continuar viendo"
     dlg.message = ["Tienes progreso guardado para este contenido."]
     dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
@@ -2956,6 +2960,10 @@ sub OnVodResumeChoice(event as Object)
     request = m.vodResumeChoice
     RetireVodDetailWarning()
     if request = invalid or not m.vodDetailOverlay.visible then return
+    if request.scope = invalid or request.scope <> CurrentWatchScope()
+        m.top.SetFocus(true)
+        return
+    end if
     if event.GetField() = "buttonSelected"
         selected = event.GetData()
         if selected = 0

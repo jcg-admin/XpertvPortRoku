@@ -27,7 +27,9 @@ if (terminal) {
 const root = mkdtempSync(join(tmpdir(),"xpr-watch-progress-"));
 try {
   const script = join(root,"probe.brs");
-  writeFileSync(script,[body,adapter,...["VodWatchProgressFixture.brs","check_value.brs"].map(name =>
+  const scope = readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8").match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)?.[0];
+  assert.ok(scope);
+  writeFileSync(script,[scope,body,adapter,...["VodWatchProgressFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);

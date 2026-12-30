@@ -12,6 +12,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalValueFormatting.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/SceneOverlayNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/components/PortalRetrySchedule.brs" />

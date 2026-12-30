@@ -14,6 +14,7 @@ function IsWatchProgressRecord(record as Dynamic) as Boolean
     if not IsWatchProgressId(record.contentId, false) or not IsWatchProgressId(record.seriesId, true) then return false
     if Type(record.position) <> "Integer" and Type(record.position) <> "roInt" then return false
     if record.position <= 0 or record.position > 86400 then return false
+    if record.scope <> invalid and not IsWatchScope(record.scope) then return false
     if record.duration <> invalid
         if Type(record.duration) <> "Integer" and Type(record.duration) <> "roInt" then return false
         if record.duration < record.position or record.duration > 86400 then return false
@@ -37,13 +38,13 @@ end function
 
 function SameWatchAttempt(previous as Object, current as Object) as Boolean
     if previous = invalid or current = invalid then return false
-    return previous.generation = current.generation and previous.attempt = current.attempt and previous.contentId = current.contentId and previous.seriesId = current.seriesId
+    return previous.scope = current.scope and previous.generation = current.generation and previous.attempt = current.attempt and previous.contentId = current.contentId and previous.seriesId = current.seriesId
 end function
 
 sub ObserveVodWatchProgress(progress as Object, now as Integer)
     ' Un salto o primera muestra no confirma reproducción del intento.
-    current = {contentId:progress.contentId, seriesId:progress.seriesId, generation:progress.generation, attempt:progress.attempt, position:progress.position}
-    if not IsWatchProgressRecord(current)
+    current = {scope:m.vodWatchAttemptScope, contentId:progress.contentId, seriesId:progress.seriesId, generation:progress.generation, attempt:progress.attempt, position:progress.position}
+    if not IsWatchScope(current.scope) or not IsWatchProgressRecord(current)
         m.vodWatchProgressSample = invalid
         m.vodWatchProgressConfirmed = invalid
         return
@@ -65,7 +66,7 @@ sub ObserveVodWatchProgress(progress as Object, now as Integer)
         m.vodWatchProgressConfirmed = invalid
         return
     end if
-    confirmed = {contentId:current.contentId, seriesId:current.seriesId, generation:current.generation, attempt:current.attempt, position:current.position}
+    confirmed = {scope:current.scope, contentId:current.contentId, seriesId:current.seriesId, generation:current.generation, attempt:current.attempt, position:current.position}
     if current.duration <> invalid and current.duration = previous.duration then confirmed.duration = current.duration
     m.vodWatchProgressConfirmed = confirmed
     SaveVodWatchProgress(confirmed, now, false)
@@ -73,13 +74,14 @@ end sub
 
 function ProjectWatchRecord(record as Object) as Object
     result = {contentId:record.contentId, seriesId:record.seriesId, position:record.position}
+    if IsWatchScope(record.scope) then result.scope = record.scope
     if record.duration <> invalid then result.duration = record.duration
     if record.completed = true then result.completed = true
     return result
 end function
 
 sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean)
-    if not IsWatchProgressRecord(progress) then return
+    if not IsWatchProgressRecord(progress) or not IsWatchScope(progress.scope) then return
     if m.vodWatchProgressLastWrite <> invalid
         if now < m.vodWatchProgressLastWrite
             m.vodWatchProgressLastWrite = now
@@ -87,6 +89,7 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
         end if
         if not terminal and now - m.vodWatchProgressLastWrite < 15 then return
     end if
+    if progress.scope <> CurrentWatchScope() then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return
     records = ReadVodWatchRecords(reg)
@@ -94,13 +97,13 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
     ' Sólo identidad, segundos y evidencia explícita de término. No URL ni respuesta.
     if records.Count() > 0 and IsWatchProgressRecord(records[0])
         prior = ProjectWatchRecord(records[0])
-        if prior.contentId = current.contentId and prior.seriesId = current.seriesId and prior.position = current.position and prior.duration = current.duration and prior.completed = current.completed then return
+        if prior.scope = current.scope and prior.contentId = current.contentId and prior.seriesId = current.seriesId and prior.position = current.position and prior.duration = current.duration and prior.completed = current.completed then return
     end if
     out = [current]
     for each record in records
         if out.Count() >= 10 then exit for
         if IsWatchProgressRecord(record)
-            if record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
+            if record.scope <> progress.scope or record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
                 out.Push(ProjectWatchRecord(record))
             end if
         end if
@@ -164,16 +167,24 @@ end function
 function ReadVodWatchSnapshot() as Object
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return []
-    return ReadVodWatchRecords(reg)
+    scope = CurrentWatchScope()
+    if scope = invalid then return []
+    out = []
+    for each record in ReadVodWatchRecords(reg)
+        if IsWatchProgressRecord(record) and record.scope = scope then out.Push(record)
+    end for
+    return out
 end function
 
 function FindVodWatchPosition(records as Object, contentId as Dynamic, seriesId as Dynamic) as Dynamic
     if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+    scope = CurrentWatchScope()
+    if scope = invalid then return invalid
     position = invalid
     found = false
     for each record in records
         if IsWatchProgressRecord(record)
-            if record.contentId = contentId and record.seriesId = seriesId
+            if record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
                 if found then return invalid
                 found = true
                 if record.completed <> true then position = record.position
@@ -193,6 +204,7 @@ function ResolveExplicitVodResume(request as Dynamic, contentId as String, serie
     if Type(request) <> "roAssociativeArray" then return 0
     if Type(request.position) <> "Integer" and Type(request.position) <> "roInt" then return 0
     if request.mode <> "resume" or request.contentId <> contentId or request.seriesId <> seriesId then return 0
+    if request.scope = invalid or request.scope <> CurrentWatchScope() then return 0
     position = ReadVodWatchPosition(contentId, seriesId)
     if position = invalid or position <> request.position then return 0
     return position

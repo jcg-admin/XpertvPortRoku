@@ -247,6 +247,7 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    m.vodWatchAttemptScope = CurrentWatchScope()
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
@@ -1048,6 +1049,7 @@ end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
+    m.vodWatchAttemptScope = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
     ResetSubContent()
@@ -2230,6 +2232,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodWatchAttemptScope = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())

@@ -55,6 +55,7 @@ const progress = probeStop || ["progress-red", "progress", "bounded-red", "bound
 if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
+  parts.push("function CurrentWatchScope() as Dynamic\nreturn invalid\nend function");
   parts.push(routine(read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "ResetSubContent"));
   if (read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs").includes("function CreateSubtitleCache(")) parts.push(routine(read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "CreateSubtitleCache"));
   parts.push(routine(read("source/ChannelUtilities.brs"), "IsValidStr"));

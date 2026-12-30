@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
 function FakeWatchRegistry() as Object
     return m.registry
 end function
@@ -17,6 +20,7 @@ function ProgressFlush() as Boolean
 end function
 sub Main()
     m.failures = 0
+    m.vodWatchAttemptScope = CurrentWatchScope()
     m.registry = {raw:"", writes:0, Exists:ProgressExists, Read:ProgressRead, Write:ProgressWrite, Flush:ProgressFlush}
     p = {contentId:"chapter-one",seriesId:"series-one",generation:1,attempt:1,position:0}
     ObserveVodWatchProgress(p,100)
@@ -52,9 +56,9 @@ sub Main()
     check_value("Fresh session reads exact title and series", 81, ReadVodWatchPosition("chapter-one", "series-one"))
     check_value("Same episode ID in another series does not match", invalid, ReadVodWatchPosition("chapter-one", "series-other"))
     check_value("Invalid identity cannot retrieve progress", invalid, ReadVodWatchPosition("https://fixture.invalid", ""))
-    m.registry.raw = "[{""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""chapter-one"",""seriesId"":""series-one"",""position"":86401}]"
     check_value("Out-of-horizon record is not offered", invalid, ReadVodWatchPosition("chapter-one", "series-one"))
-    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
     m.vodWatchProgressLastWrite = invalid
@@ -64,12 +68,12 @@ sub Main()
     ObserveVodWatchProgress(p,201)
     record = ParseJson(m.registry.raw)[0]
     check_value("Consecutive observations preserve exact known duration", true, record.duration = 100 and record.position = 95 and record.completed <> true)
-    check_value("Legacy record remains readable", 12, ReadVodWatchPosition("legacy",""))
-    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true}]"
+    check_value("Bound position-only record remains readable", 12, ReadVodWatchPosition("legacy",""))
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true}]"
     check_value("Explicit completion is not offered for resume", invalid, ReadVodWatchPosition("finished",""))
-    m.registry.raw = "[{""contentId"":""invalid"",""seriesId"":"""",""position"":99,""duration"":40,""completed"":true}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""invalid"",""seriesId"":"""",""position"":99,""duration"":40,""completed"":true}]"
     check_value("Contradictory duration is not offered", invalid, ReadVodWatchPosition("invalid",""))
-    m.registry.raw = "[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""legacy"",""seriesId"":"""",""position"":12}]"
     p.position = 98
     ObserveVodWatchProgress(p,220)
     p.position = 99
@@ -133,7 +137,7 @@ sub Main()
     afterPause = m.registry.writes
     CompleteFixtureTerminal("stop",258)
     check_value("Stop does not repeat saved pause or retain owner", true, afterPause = m.registry.writes and m.vodWatchProgressConfirmed = invalid)
-    m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
+    m.registry.raw = "[{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""scope"":""v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
     check_value("Duplicate completed and legacy identity cannot offer resume", invalid, ReadVodWatchPosition("finished",""))
     m.registry.raw = ""
     m.vodWatchProgressSample = invalid
