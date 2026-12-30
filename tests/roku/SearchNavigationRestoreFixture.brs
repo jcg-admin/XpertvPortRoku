@@ -48,6 +48,19 @@ end sub
 sub Unobserve(field as String)
     m.detached++
 end sub
+function SameTask(other as Object) as Boolean
+    return m.key = other.key
+end function
+function EventNode() as Object
+    return m.node
+end function
+function EventData() as String
+    return "fixture"
+end function
+function Api_ParseOp(value as String) as Dynamic
+    m.parses++
+    return {resourceResult:{resourceList:[]}}
+end function
 function WatchContextId(value as Dynamic) as Boolean
     return Type(value) = "String" and value <> ""
 end function
@@ -60,8 +73,10 @@ sub PrepareSearch()
     m.navIdx = 0 : m.navCursor = 0 : m.section = "search" : m.region = "grid"
     m.searchQuery = "owned query" : m.lastSearch = m.searchQuery
     m.searchViewScope = m.scope
+    m.searchViewScopeBound = true
+    m.parses = 0
     m.searchPage = 2 : m.searchPendingPage = 3 : m.searchExhausted = false : m.searchPageFailed = false
-    m.searchTask = {control:"RUN",UnobserveField:Unobserve,detached:0}
+    m.searchTask = {key:"owned",IsSameNode:SameTask,control:"RUN",UnobserveField:Unobserve,detached:0}
     m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"},{contentId:"same",_searchResultKind:"resourceList"},{contentId:"same",_searchResultKind:"seriesList"}]
     m.items = m.rawItems
     m.gridIdx = 2 : m.rowOffset = 1 : m.vodFilter = "all" : m.gridState = "ready"
@@ -100,4 +115,24 @@ sub Main()
     end if
     check_value("Explicit search edit remains accessible", 1,m.keyboards)
     check_value("Search edit does not discard the restored row", true,m.items.Count() = 3 and m.gridIdx = 2)
+    PrepareSearch()
+    task = m.searchTask
+    m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    OnSearchResp({node:task,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Namespace changes retire current task before parsing", true,m.parses = 0 and m.searchTask = invalid and task.control = "STOP" and m.items.Count() = 0)
+    PrepareSearch()
+    m.rawItems = [] : m.items = [] : m.searchPage = 0 : m.searchPendingPage = 1 : m.gridState = "loading"
+    SetSection(1)
+    m.navCursor = 0
+    EnterContent()
+    check_value("Cancelled first page restores explicit retry rather than loading forever", true,m.navIdx = 0 and m.gridState = "error" and m.searchPage = 0 and m.requests.Count() = 0)
+    PrepareSearch()
+    for i = 1 to 130
+        m.rawItems.Push({contentId:"extra" + i.ToStr(),_searchResultKind:"resourceList"})
+    end for
+    SetSection(1)
+    m.navCursor = 0
+    EnterContent()
+    check_value("Oversized snapshot keeps query but never pretends partial rows are complete", true,m.navIdx = 0 and m.gridState = "error" and m.rawItems.Count() = 0 and m.searchQuery = "owned query" and m.searchExhausted = false)
+
 end sub

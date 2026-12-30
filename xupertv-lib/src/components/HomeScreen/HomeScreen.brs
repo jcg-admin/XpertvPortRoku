@@ -356,6 +356,21 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         MaybeEnterPending()
         return
     end if
+    if nav.id = "search"
+        m.categories = []
+        if not RestoreSearchNavigation()
+            if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+                m.searchQuery = ""
+                m.lastSearch = invalid
+                m.searchViewScopeBound = false
+            end if
+            m.rawItems = [] : m.items = []
+            m.gridIdx = 0 : m.rowOffset = 0
+            m.gridState = "empty"
+        end if
+        RenderHeader() : RenderCategories() : RenderGrid()
+        return
+    end if
     if nav.id = "settings"
         m.categories = []
         m.items = []
@@ -1500,6 +1515,9 @@ sub RenderHeader()
         m.titleAccent.visible = false
         m.catRow.translation = [20, 110]
         m.gridArea.translation = [0, 0]
+    else if nav.id = "search"
+        m.sectionTitle.text = "Buscar"
+        if SafeStr(m.searchQuery).Trim() <> "" then m.sectionTitle.text = "Buscar: " + SafeStr(m.searchQuery)
     else if nav.id = "history"
         m.sectionTitle.text = "Vistos recientemente"
     else if nav.id = "settings"
@@ -3801,6 +3819,10 @@ sub OpenItem(idx as Integer)
         OpenHomeContinueItem(it)
         return
     end if
+    if nav.id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+        ClearRetiredSearchView()
+        return
+    end if
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
     if vodContext and not m.seriesMode
@@ -4447,7 +4469,9 @@ sub ClearHistoryMemory()
         end if
         RenderRail() : RenderHeader() : RenderGrid()
     end if
+    m.searchSnapshot = invalid
     m.lastSearch = invalid
+    if m.NAV[m.navIdx].id = "search" then ClearRetiredSearchView()
 end sub
 function IsViewingFavorites(sectionId as String) as Boolean
     return (sectionId = "favs" or (sectionId = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
@@ -4559,6 +4583,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.NAV[m.navIdx].id = "search" then RememberSearchNavigation()
     if i <> m.navIdx
         RetireCatalogItemTask()
         previousNoticeTimer = m.uiNoticeTimer
@@ -4600,6 +4625,10 @@ sub EnterContent()
     if m.region = "nav" and m.navCursor <> m.navIdx
         target = m.NAV[m.navCursor]
         if target.id = "search"
+            if m.searchSnapshot <> invalid and SearchSnapshotAvailable()
+                SetSection(m.navCursor)
+                return
+            end if
             m.searchTargetIdx = m.navCursor
             ShowSearchDialog()
             return
@@ -4665,6 +4694,10 @@ sub MaybeEnterPending()
     if m.gridState = "ready" and m.region = "nav" and m.navCursor = m.navIdx then EnterContent()
 end sub
 sub ShowSearchDialog()
+    if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+        m.lastSearch = invalid
+        m.searchSnapshot = invalid
+    end if
     dlg = CreateObject("roSGNode", "KeyboardDialog")
     dlg.title = "Buscar pelicula o serie (escribe y pulsa Buscar o Back)"
     dlg.buttons = ["Buscar", "Cancelar"]
@@ -4687,6 +4720,8 @@ sub ShowSearchDialog()
         return
     end if
     m.searchDlg = dlg
+    m.searchDialogScope = CurrentWatchScope()
+    m.searchDialogScopeBound = true
     m.top.GetScene().dialog = dlg
 end sub
 sub OnSearchText(event as Object)
@@ -4717,6 +4752,11 @@ sub OnSearchClosed(event as Object)
     m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     target = m.searchTargetIdx
     m.searchTargetIdx = invalid
+    if m.searchDialogScopeBound = true and m.searchDialogScope <> CurrentWatchScope()
+        m.searchDialogScopeBound = false
+        return
+    end if
+    m.searchDialogScopeBound = false
     if not cancel and term <> invalid and Len(term.Trim()) > 0
         if target <> invalid
             if target <> m.navIdx
@@ -5102,6 +5142,10 @@ sub OnPlayerMenuAction(event as Object)
     end if
 end sub
 function HandleRemoteKey(key as String) as Boolean
+    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+        ClearRetiredSearchView()
+        return true
+    end if
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf()
         if m.homeContinueScope <> CurrentWatchScope()
             if m.player.visible then ClosePlayer(false)
@@ -5699,6 +5743,10 @@ sub RetireCatalogContext()
     m.vodPage = 0
     m.vodTotal = invalid
     m.pendingVodPage = invalid
+    m.searchSnapshot = invalid
+    m.searchViewScope = invalid
+    m.searchViewScopeBound = false
+    m.searchDialogScopeBound = false
     m.searchQuery = ""
     m.searchText = ""
     m.searchTargetIdx = invalid

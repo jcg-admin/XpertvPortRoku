@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
 function EventNode() as Object
     return m.sender
 end function
@@ -95,7 +98,7 @@ sub CheckCatalogCancel(dialog as Object)
     m.searchDlg = dialog
     m.searchCancel = false
     dialog.text = "do not submit"
-    m.itemTask = {control:"RUN"}
+    m.itemTask = {control:"RUN",UnobserveField:ClearWatch,removed:[]}
     m.catTask = {control:"RUN"}
     m.rawItems = [{contentId:"retained"}]
     m.gridIdx = 0 : m.rowOffset = 2
@@ -167,7 +170,7 @@ sub ResetSearchSetup(deniedField as String)
     m.searchDlg = invalid
     m.top.scene = {}
     m.top.focusCount = 0
-    m.itemTask = {control:"RUN"}
+    m.itemTask = {control:"RUN",UnobserveField:ClearWatch,removed:[]}
     m.catTask = {control:"RUN"}
     m.vodFailedPage = 2
     m.submitted = []
