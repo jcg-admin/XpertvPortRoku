@@ -62,3 +62,6 @@ sub CharacterizeNewVodTitle()
     ApplyAudioChoice({ kind:"variant", varIdx:target, label:"fixture" })
     check_value("Audio picks cannot open another rendition of the new title", true, m.directCalls = 1 and m.top.vodContentId = "new-title" and not m.manualAudioSet and m.vodVariantIdx = oldIndex)
 end sub
+
+sub RetireVodDetailPoster()
+end sub

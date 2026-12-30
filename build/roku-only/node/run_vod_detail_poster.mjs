@@ -1,6 +1,6 @@
 /** Ejercita las rutas de arte VOD con nodos sintéticos; no abre imágenes. */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -15,6 +15,12 @@ for (const name of ["RenderVodPlayableDetail", "RenderVodSeriesDetail"]) {
   const body = home.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"));
   assert.ok(body && body[0].includes(usesDetailHelper ? "SetupVodDetailPoster(poster, item, data," : "SetupPoster(poster, item,"));
 }
+if (artwork.includes("sub RetireVodDetailPoster(")) {
+  for (const name of ["RenderVodDetail", "CloseVodDetail", "StartVodPlayback"]) {
+    const body = home.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"));
+    assert.ok(body && body[0].includes("RetireVodDetailPoster()"), name);
+  }
+}
 const baselineAdapter = `sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as Integer, h as Integer)
     SetupPoster(p, item, w, h, "scaleToFill")
 end sub`;
@@ -26,12 +32,12 @@ try {
   const fixtures = ["VodDetailPosterFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
   writeFileSync(script, [artwork, safeStr[0], ...(usesDetailHelper ? [] : [baselineAdapter]), ...fixtures].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(brs, ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(6).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(11).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

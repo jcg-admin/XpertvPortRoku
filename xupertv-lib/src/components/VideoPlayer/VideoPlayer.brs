@@ -249,10 +249,14 @@ sub OnVodContentSet(event as Object)
     m.top.vodRetryRequest = {}
     retryPosition = 0
     if type(retry) = "roAssociativeArray"
-        ' STOP revoca la generación fallida antes de que el usuario confirme el reintento.
-        if retry.generation <> invalid and retry.generation + 1 = m.vodGen
-            if retry.contentId = contentId and retry.seriesId = SafeStr(m.top.vodSeriesContentId)
-                if retry.position <> invalid and retry.position > 0 then retryPosition = Int(retry.position)
+        if retry.mode = "resume"
+            retryPosition = ResolveExplicitVodResume(retry, contentId, SafeStr(m.top.vodSeriesContentId))
+        else
+            ' STOP revoca la generación fallida antes de que el usuario confirme el reintento.
+            if retry.generation <> invalid and retry.generation + 1 = m.vodGen
+                if retry.contentId = contentId and retry.seriesId = SafeStr(m.top.vodSeriesContentId)
+                    if retry.position <> invalid and retry.position > 0 then retryPosition = Int(retry.position)
+                end if
             end if
         end if
     end if
@@ -300,18 +304,18 @@ sub OnVodContentSet(event as Object)
     m.progressFill.width = 0
     m.progressFill.visible = true
     if m.progressKnob <> invalid
-        m.progressKnob.translation = [420, 935]
+        m.progressKnob.translation = [420, 819]
         m.progressKnob.visible = false
     end if
     if m.progressKnobHalo <> invalid
-        m.progressKnobHalo.translation = [416, 931]
+        m.progressKnobHalo.translation = [416, 815]
         m.progressKnobHalo.visible = false
     end if
     if m.vodElapsedLbl <> invalid then m.vodElapsedLbl.text = "0:00"
     if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = "--:--"
     m.uiPaused = false
     backHint = m.top.FindNode("backHint")
-    if backHint <> invalid then backHint.text = "OK Menú   ·   « Retroceder  ·  Adelantar »   ·   Play/Pausa   ·   Atrás Salir"
+    if backHint <> invalid then backHint.text = "Atrás: salir"
     m.vodUrls           = invalid
     m.vodUrlHeaders     = invalid
     m.slbDataVod        = invalid
@@ -1484,10 +1488,14 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
     m.videoStateHasNoticeEpoch = stateWithEpoch
     m.audioTracksHaveNoticeEpoch = false
     m.currentAudioTrackHasNoticeEpoch = false
+    m.currentSubtitleTrackHasNoticeEpoch = false
+    m.globalCaptionModeHasNoticeEpoch = false
     m.audioFormatHasNoticeEpoch = false
     m.videoFormatHasNoticeEpoch = false
     m.positionHasNoticeEpoch = false
     if hasEpoch
+        m.currentSubtitleTrackHasNoticeEpoch = renderer.ObserveField("currentSubtitleTrack", "OnCaptionProjectionChanged", ["playbackNoticeEpoch"])
+        m.globalCaptionModeHasNoticeEpoch = renderer.ObserveField("globalCaptionMode", "OnCaptionProjectionChanged", ["playbackNoticeEpoch"])
         m.currentAudioTrackHasNoticeEpoch = renderer.ObserveField("currentAudioTrack", "OnCurrentAudioTrack", ["playbackNoticeEpoch"])
         m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
         m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
@@ -1497,6 +1505,8 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
     if m.positionHasNoticeEpoch <> true then renderer.ObserveField("position", "OnPosition")
     if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
     if m.audioFormatHasNoticeEpoch <> true then renderer.ObserveField("audioFormat", "OnAudioFormat")
+    if m.currentSubtitleTrackHasNoticeEpoch <> true then renderer.ObserveField("currentSubtitleTrack", "OnCaptionProjectionChanged")
+    if m.globalCaptionModeHasNoticeEpoch <> true then renderer.ObserveField("globalCaptionMode", "OnCaptionProjectionChanged")
     if m.currentAudioTrackHasNoticeEpoch <> true then renderer.ObserveField("currentAudioTrack", "OnCurrentAudioTrack")
     if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
     return observesState = true
@@ -1523,11 +1533,11 @@ function RenewTerminalVodRenderer() as Boolean
     ' La sustitución sólo toma posesión si puede informar su estado.
     if not ObserveVideoRenderer(replacement, true) then return false
     m.video = invalid
-    for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack"]
+    for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack", "currentSubtitleTrack", "globalCaptionMode"]
         previous.UnobserveField(field)
     end for
     if not m.videoFrame.ReplaceChild(replacement, index)
-        for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack"]
+        for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack", "currentSubtitleTrack", "globalCaptionMode"]
             replacement.UnobserveField(field)
         end for
         m.video = previous
@@ -1628,7 +1638,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.currentAudioTrackHasNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.currentAudioTrackHasNoticeEpoch = true or m.currentSubtitleTrackHasNoticeEpoch = true or m.globalCaptionModeHasNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
@@ -2153,8 +2163,10 @@ sub OnPosition(event as Object)
             ' Los campos del próximo título pueden adelantarse al cambio de Video.
             rendererOwnsTitle = m.rendererVodTitle = invalid or (title = SafeStr(m.rendererVodTitle) and series = SafeStr(m.rendererVodSeries))
             if rendererOwnsTitle
-                m.vodRetryProgress = { contentId:title, seriesId:series,
+                sample = { contentId:title, seriesId:series,
                     generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
+                m.vodRetryProgress = sample
+                if m.video.state = "playing" then ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
             end if
         end if
     end if
@@ -2855,6 +2867,20 @@ function HandleMenuKey(key as String) as Boolean
         if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
         if m.menuSubCursor < 0 then m.menuSubCursor = 0
 
+        trackPanel = m.osdMode = "vod" and (m.menuSubMode = "audio" or m.menuSubMode = "subs")
+        if trackPanel and ((key = "right" and m.menuSubMode = "audio") or (key = "left" and m.menuSubMode = "subs"))
+            if m.menuSubMode = "audio" then m.menuSubMode = "subs" else m.menuSubMode = "audio"
+            m.menuSubItems = GetSubListForMode(m.menuSubMode)
+            m.menuSubCursor = 0
+            for i = 0 to m.menuSubItems.Count() - 1
+                if m.menuSubItems[i].active = true then m.menuSubCursor = i : exit for
+            end for
+            m.menuAudioDirty = false
+            m.menuSubtitleDirty = false
+            RenderPlayerMenu()
+            return true
+        end if
+        if trackPanel and (key = "left" or key = "right") then return true
         if key = "back" or key = "left"
             m.menuSubMode = ""
             RenderPlayerMenu()
@@ -2875,7 +2901,7 @@ function HandleMenuKey(key as String) as Boolean
             chosen = m.menuSubItems[m.menuSubCursor]
             subMode = m.menuSubMode
             ApplySubItemChoice(subMode, chosen)
-            if subMode <> "subcfg"
+            if subMode <> "subcfg" and not trackPanel
                 m.menuSubMode = ""
             end if
             RenderPlayerMenu()
@@ -2959,6 +2985,10 @@ sub RenderPlayerMenu()
     if m.menuSubMode <> "subs"
         m.menuSubtitleKey = ""
         m.menuSubtitleDirty = false
+    end if
+    if m.osdMode = "vod" and (m.menuSubMode = "audio" or m.menuSubMode = "subs")
+        RenderTrackPanel()
+        return
     end if
     MAIN_W = 810
     SUB_W  = 590
@@ -3130,4 +3160,88 @@ sub RenderPlayerMenu()
             slbl.color = Tern(sfoc, "0xFFFFFFFF", Tern(sact, THEME_ACCENT_LT(), "0xE2E8F0FF"))
         end for
     end if
+end sub
+
+' Ambas columnas proyectan inventarios reales; sólo una recibe el control.
+sub RenderTrackPanel()
+    m.menuSubItems = GetSubListForMode(m.menuSubMode)
+    if m.menuSubMode = "audio"
+        currentKey = AudioMenuKey(m.menuSubItems)
+        if m.menuAudioKey <> "" and m.menuAudioKey <> currentKey then m.menuAudioDirty = true
+        m.menuAudioKey = currentKey
+    else
+        RememberSubtitleMenu()
+    end if
+
+    if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
+    if m.menuSubCursor < 0 then m.menuSubCursor = 0
+    for each mode in ["audio", "subs"]
+        columnX = 185
+        title = "AUDIO"
+        if mode = "subs"
+            columnX = 975
+            title = "SUBTÍTULOS"
+        end if
+        activeColumn = m.menuSubMode = mode
+        items = GetSubListForMode(mode)
+        if activeColumn then items = m.menuSubItems
+        panel = m.playerMenu.CreateChild("Rectangle")
+        panel.translation = [columnX, 150]
+        panel.width = 760 : panel.height = 780
+        panel.color = "0x101F38FF"
+        accent = m.playerMenu.CreateChild("Rectangle")
+        accent.translation = [columnX + 24, 180]
+        accent.width = 5 : accent.height = 40
+        accent.color = Tern(activeColumn, THEME_ACCENT(), THEME_MUTED())
+        header = m.playerMenu.CreateChild("Label")
+        header.translation = [columnX + 43, 180]
+        header.width = 690 : header.height = 40
+        header.font = FormatMenuText("", 28, true)
+        header.color = THEME_ACCENT_LT()
+        header.text = title
+
+        cursor = 0
+        if activeColumn
+            cursor = m.menuSubCursor
+        else
+            for i = 0 to items.Count() - 1
+                if items[i].active = true then cursor = i : exit for
+            end for
+        end if
+        first = cursor - 3
+        if first < 0 then first = 0
+        maxFirst = items.Count() - 7
+        if maxFirst < 0 then maxFirst = 0
+        if first > maxFirst then first = maxFirst
+        last = first + 6
+        if last >= items.Count() then last = items.Count() - 1
+        for j = first to last
+            item = items[j]
+            y = 240 + (j - first) * 78
+            focused = activeColumn and j = cursor
+            bg = m.playerMenu.CreateChild("Rectangle")
+            bg.translation = [columnX + 24, y]
+            bg.width = 712 : bg.height = 68
+            bg.color = Tern(focused, "0x174D76FF", "0x081321FF")
+            label = m.playerMenu.CreateChild("Label")
+            label.translation = [columnX + 45, y]
+            label.width = 670 : label.height = 68
+            label.font = FormatMenuText("", 23, focused)
+            label.vertAlign = "center" : label.ellipsisText = "..."
+            label.color = Tern(focused, "0xFFFFFFFF", "0xE2E8F0FF")
+            prefix = ""
+            if item.active = true and item.pending <> true
+                if item.kind = "native" then prefix = "Activa: "
+                if item.kind = "srt" or item.kind = "tsidx" or item.kind = "off" then prefix = "Seleccionada: "
+            end if
+            label.text = prefix + SafeStr(item.label)
+        end for
+    end for
+    hint = m.playerMenu.CreateChild("Label")
+    hint.translation = [185, 860]
+    hint.width = 1550 : hint.height = 45
+    hint.font = FormatMenuText("", 21, false)
+    hint.color = THEME_ACCENT_LT()
+    hint.text = "Izquierda/Derecha Columna   ·   Arriba/Abajo Pista   ·   OK Aplicar   ·   Atrás Volver"
+    hint.horizAlign = "center"
 end sub

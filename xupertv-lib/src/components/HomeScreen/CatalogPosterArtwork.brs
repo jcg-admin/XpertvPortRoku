@@ -70,14 +70,61 @@ function ExpandPosterFallbacks(rawUrls as Object) as Object
 end function
 
 sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as Integer, h as Integer)
-    placeholder = "pkg:/images/ui/poster_placeholder.png"
-    p.loadingBitmapUri = placeholder
-    p.failedBitmapUri = placeholder
+    if p = invalid then return
+    RetireVodDetailPoster()
     p.AddField("ownedVodDetail", "boolean", false)
     p.ownedVodDetail = true
     m.vodDetailPoster = p
+    m.vodDetailPosterSpinner = p.CreateChild("BusySpinner")
+    if m.vodDetailPosterSpinner <> invalid
+        spinner = m.vodDetailPosterSpinner
+        spinner.visible = false
+        spinner.control = "stop"
+        spinner.uri = "theme:ActionHudSpinner"
+        spinner.translation = [Int((w - 52) / 2), Int((h - 52) / 2)]
+        spinner.poster.width = 52
+        spinner.poster.height = 52
+    end if
+    m.vodDetailPosterLabel = p.CreateChild("Label")
+    if m.vodDetailPosterLabel <> invalid
+        label = m.vodDetailPosterLabel
+        label.text = "Sin portada"
+        label.color = "0xA4DEFFFF"
+        label.width = w
+        label.height = 40
+        label.translation = [0, Int((h - 40) / 2)]
+        label.horizAlign = "center"
+        label.vertAlign = "center"
+        label.font = "font:SmallSystemFont"
+        label.visible = false
+    end if
     SetupPoster(p, item, w, h, "scaleToFill", detail)
-    if p.uri = "" then p.uri = placeholder
+    if p.uri = "" then SetVodDetailPosterState("missing")
+end sub
+
+sub SetVodDetailPosterState(state as String)
+    spinner = m.vodDetailPosterSpinner
+    if spinner <> invalid
+        spinner.visible = state = "loading"
+        if spinner.visible
+            spinner.control = "start"
+        else
+            spinner.control = "stop"
+        end if
+    end if
+    label = m.vodDetailPosterLabel
+    if label <> invalid then label.visible = state = "missing"
+end sub
+
+sub RetireVodDetailPoster()
+    p = m.vodDetailPoster
+    m.vodDetailPoster = invalid
+    if p <> invalid
+        if p.fallbackUrls <> invalid then p.UnobserveField("loadStatus")
+    end if
+    SetVodDetailPosterState("retired")
+    m.vodDetailPosterSpinner = invalid
+    m.vodDetailPosterLabel = invalid
 end sub
 
 sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, displayMode as String, detail = invalid as Dynamic)
@@ -112,7 +159,11 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
     p.fallbackIdx = 0
     p.retried = false
     p.origHost = UrlHost(rawUrls[0])
-    p.ObserveField("loadStatus", "OnPosterLoadStatus")
+    observed = p.ObserveField("loadStatus", "OnPosterLoadStatus")
+    if p.ownedVodDetail = true
+        if observed <> true then return
+        SetVodDetailPosterState("loading")
+    end if
     p.uri = urls[0]
 end sub
 
@@ -124,6 +175,10 @@ sub OnPosterLoadStatus(event as Object)
         if m.vodDetailOverlay = invalid or not m.vodDetailOverlay.visible then return
     end if
     st = SafeStr(event.GetData())
+    if p.ownedVodDetail = true
+        if p.uri = "" or p.loadStatus <> st then return
+        if st = "ready" then SetVodDetailPosterState("ready")
+    end if
     if st = "ready"
         curHost = UrlHost(p.uri)
         if curHost <> "" and m.workingImageHostSet <> invalid and m.workingImageHostSet[curHost] = invalid
@@ -141,14 +196,20 @@ sub OnPosterLoadStatus(event as Object)
     nextIdx = p.fallbackIdx + 1
     if nextIdx < urls.Count()
         p.fallbackIdx = nextIdx
+        if p.ownedVodDetail = true then SetVodDetailPosterState("loading")
         p.uri = urls[nextIdx]
     else if not p.retried
         p.retried = true
         cur = SafeStr(urls[0])
         if cur <> ""
+            if p.ownedVodDetail = true then SetVodDetailPosterState("loading")
             p.uri = ""
             p.uri = cur
         end if
+    else if p.ownedVodDetail = true
+        p.UnobserveField("loadStatus")
+        p.uri = ""
+        SetVodDetailPosterState("missing")
     end if
 end sub
 

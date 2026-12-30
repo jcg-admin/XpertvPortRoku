@@ -66,7 +66,7 @@ end function
 function RemoveRenderer(node as Object) as Boolean
     if m.rejectMount then return false
     m.removed = node
-    m.cleanRemoval = node.content = invalid and node.control = "stop" and node.unobserved.Count() = 6
+    m.cleanRemoval = node.content = invalid and node.control = "stop" and node.unobserved.Count() = 8
     return true
 end function
 sub SetupRenderer(state as String)
@@ -120,8 +120,8 @@ sub Main()
     original = m.video
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Terminal direct attempt installs a different renderer", "replacement", m.video.identity)
-    check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 6 and original.observers.Count() = 0)
-    check_value("Replacement inherits viewport and six observers", true, m.video.observers <> invalid and m.video.observers.Count() = 6 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340 and m.video.translation[1] = 146)
+    check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 8 and original.observers.Count() = 0)
+    check_value("Replacement inherits viewport and eight observers", true, m.video.observers <> invalid and m.video.observers.Count() = 8 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340 and m.video.translation[1] = 146)
     check_value("Replacement occupies the same slot between siblings", true, m.videoFrame.children.Count() = 3 and m.videoFrame.children[0].identity = "before" and m.videoFrame.children[1].IsSameNode(m.video) and m.videoFrame.children[2].identity = "after")
     check_value("VOD enables trick play but keeps native UI disabled", true, m.video.enableUI = false and m.video.enableTrickPlay = true and m.video.notificationInterval = 0.1)
     check_value("One install enters normal playback and watchdog", true, m.video.control = "play" and m.watchdogs = 1 and m.playWrites = 1 and m.audioMenuPlaybackSerial = 4 and m.projection = "loading")
@@ -136,7 +136,7 @@ sub Main()
     SetupRenderer("error")
     m.videoFrame.rejectMount = true
     PlayUrl("synthetic", invalid, false, "mp4")
-    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 3 and m.videoFrame.children[0].identity = "before" and m.videoFrame.children[1].identity = "original" and m.videoFrame.children[2].identity = "after" and m.video.observers.Count() = 6)
+    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 3 and m.videoFrame.children[0].identity = "before" and m.videoFrame.children[1].identity = "original" and m.videoFrame.children[2].identity = "after" and m.video.observers.Count() = 8)
     check_value("Rejected replacement performs exactly one launch write", 1, m.playWrites)
     SetupRenderer("finished")
     PlayUrl("synthetic", invalid, false, "mp4")
@@ -173,7 +173,7 @@ sub Main()
         original.state = "playing"
         DispatchFreshRendererState(original, "playing")
         check_value("A fresh notice dispatches after subscription rollback", true, m.projection = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING")
-        check_value("The mounted renderer observes the six production fields", true, wired.state = "OnVideoState" and wired.position = "OnPosition" and wired.videoFormat = "OnVideoFormat" and wired.audioFormat = "OnAudioFormat" and wired.availableAudioTracks = "OnAvailableAudioTracks" and wired.currentAudioTrack = "OnCurrentAudioTrack")
+        check_value("The mounted renderer observes the eight production fields", true, wired.state = "OnVideoState" and wired.position = "OnPosition" and wired.videoFormat = "OnVideoFormat" and wired.audioFormat = "OnAudioFormat" and wired.availableAudioTracks = "OnAvailableAudioTracks" and wired.currentAudioTrack = "OnCurrentAudioTrack" and wired.currentSubtitleTrack = "OnCaptionProjectionChanged" and wired.globalCaptionMode = "OnCaptionProjectionChanged")
     end if
     if CheckQueuedNoticeContext()
         SetupRenderer("finished")

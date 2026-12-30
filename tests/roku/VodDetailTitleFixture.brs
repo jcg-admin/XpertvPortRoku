@@ -7,6 +7,11 @@ sub Main()
     CheckTitle("A different detail identity cannot name the selected series", "series", {contentId:"series"}, {contentId:"other",name:"Wrong title"}, "Sin título")
     CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Sin título")
     CheckEpisodeRowAndDetail()
+    CheckEpisodeIdentityLabels()
+    CheckTechnicalEpisodePattern()
+    CheckEpisodeProgressMarker()
+    CheckDetailPosterBorder()
+    CheckCatalogCodecBadge()
     CheckSynopsisProvenance()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
@@ -15,7 +20,7 @@ sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic,
     m.vodDetailSeasons = [] : m.vodErrorActive = false : m.vodDetailLoading = false
     m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     RenderVodDetail()
-    check_value(label, expected, m.vodDetailOverlay.children[7].text)
+    check_value(label, expected, FixtureDetailText("title"))
 end sub
 function NewNode(kind as String) as Object
     node = {kind:kind}
@@ -58,7 +63,7 @@ sub CheckEpisodeRowAndDetail()
     check_value("Series row shows the chapter title alias with its episode number", true, rowFound)
     m.vodDetailOverlay.children = []
     OpenVodEpisodeDetail(episode)
-    check_value("Opening the same row preserves its title and season parent", true, m.vodDetailOverlay.children[7].text = "Chapter alias" and m.vodEpisodeParentId = "season")
+    check_value("Opening the same row preserves its title and season parent", true, FixtureDetailText("title") = "Chapter alias" and m.vodEpisodeParentId = "season")
 end sub
 
 sub CheckSynopsisProvenance()
@@ -68,15 +73,165 @@ sub CheckSynopsisProvenance()
     m.vodDetailItem = {title:"Episode"} : m.vodDetailData = invalid
     m.vodDetailOverlay.children = []
     RenderVodDetail()
-    check_value("Episode labels inherited narrative as a series synopsis", "Sinopsis de la serie: Descripción general.", m.vodDetailOverlay.children[9].text)
+    check_value("Episode labels inherited narrative as a series synopsis", "Sinopsis de la serie: Descripción general.", FixtureDetailText("synopsis"))
     m.vodDetailItem.description = "Descripción del episodio."
     m.vodDetailOverlay.children = []
     RenderVodDetail()
-    check_value("An episode synopsis takes precedence and stays unlabeled", "Descripción del episodio.", m.vodDetailOverlay.children[9].text)
+    check_value("An episode synopsis takes precedence and stays unlabeled", "Descripción del episodio.", FixtureDetailText("synopsis"))
     m.vodDetailItem = m.vodDetailSeries
     m.vodDetailData = m.vodDetailSeriesData
     m.vodDetailMode = "series" : m.vodDetailSeasons = []
     m.vodDetailOverlay.children = []
     RenderVodDetail()
-    check_value("The original synopsis on the series page stays unchanged", "Descripción general.", m.vodDetailOverlay.children[9].text)
+    check_value("The original synopsis on the series page stays unchanged", "Descripción general.", FixtureDetailText("synopsis"))
+end sub
+
+sub CheckEpisodeIdentityLabels()
+    episode = {name:"opaque-chapter-id",contentId:"opaque-chapter-id",episodeNumber:"opaque-chapter-id",seasonNumber:"opaque-season-id"}
+    series = {name:"Series",contentId:"series"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"opaque-season-id",name:"Temporada opaque-season-id",episodes:[episode],seasonId:"season"}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    found = false : leaked = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Episodio 1" then found = true
+        if Instr(1, SafeStr(child.text), "opaque-") > 0 then leaked = true
+    end for
+    check_value("Series list falls back to visible episode ordinal without technical identifiers", true, found and not leaked)
+    m.vodDetailOverlay.children = []
+    OpenVodEpisodeDetail(episode)
+    leaked = false
+    for each child in m.vodDetailOverlay.children
+        if Instr(1, SafeStr(child.text), "opaque-") > 0 then leaked = true
+    end for
+    check_value("Episode detail uses the same fallback, preserving playback parent and child identities", true, not leaked and FixtureDetailText("title") = "Episodio 1" and m.vodEpisodeParentId = "season" and m.vodDetailItem.contentId = "opaque-chapter-id")
+    check_value("Human title alias outranks a technical identifier", "Capítulo real", VodDetailTitle({contentId:"code", name:"code", title:"Capítulo real"}, invalid))
+end sub
+
+sub CheckTechnicalEpisodePattern()
+    series = {name:"Serie sintética Temporada 2",seasonNumber:2,contentId:"series"}
+    generated = {name:"Serie sintética T1_3",episodeNumber:3,seasonNumber:1,contentId:"episode-a"}
+    human = {name:"Serie sintética T1_4",title:"Título real",episodeNumber:4,seasonNumber:1,contentId:"episode-b"}
+    distinct = {name:"Serie sintética T1_99",episodeNumber:5,seasonNumber:1,contentId:"episode-c"}
+    unrelated = {name:"Otra serie T1_6",episodeNumber:6,seasonNumber:1,contentId:"episode-d"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-one",episodes:[generated,human,distinct,unrelated]}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    labels = {}
+    for each child in m.vodDetailOverlay.children
+        if child.text <> invalid then labels[SafeStr(child.text)] = true
+    end for
+    check_value("Series heading is distinct from the selected season", true, labels.DoesExist("Serie sintética") and labels.DoesExist("Temporada 1") and not labels.DoesExist("Serie sintética Temporada 2"))
+    check_value("A corroborated provider episode pattern becomes an episode label", true, labels.DoesExist("Episodio 3") and not labels.DoesExist("E3  ·  Serie sintética T1_3"))
+    check_value("A real title alias survives a technical generated name", true, labels.DoesExist("E4  ·  Título real"))
+    check_value("Different number or unrelated prefix is not rewritten", true, labels.DoesExist("E5  ·  Serie sintética T1_99") and labels.DoesExist("E6  ·  Otra serie T1_6"))
+    m.vodDetailOverlay.children = []
+    OpenVodEpisodeDetail(generated)
+    check_value("Episode detail matches the simplified row without changing identity", true, FixtureDetailText("title") = "Episodio 3" and m.vodDetailItem.contentId = "episode-a" and m.vodEpisodeParentId = "season-one")
+end sub
+
+function FakeWatchRegistry() as Object
+    return m.watchRegistry
+end function
+function WatchExists(key as String) as Boolean
+    return key = "watchProgress"
+end function
+function WatchRead(key as String) as String
+    m.reads += 1
+    return m.raw
+end function
+sub CheckEpisodeProgressMarker()
+    m.watchRegistry = {raw:FormatJson([{contentId:"chapter-a",seriesId:"season-a",position:30},{contentId:"chapter-b",seriesId:"season-b",position:40},{contentId:"chapter-c",seriesId:"season-a",position:20},{contentId:"chapter-c",seriesId:"season-a",position:40},{contentId:"chapter-d",seriesId:"season-a",position:0}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    series = {name:"Serie sintética",contentId:"series"}
+    episodes = [{contentId:"chapter-a",title:"Uno"},{contentId:"chapter-b",title:"Dos"},{contentId:"chapter-c",title:"Tres"},{contentId:"chapter-d",title:"Cuatro"}]
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-a",episodes:episodes}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    markers = []
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Continuar viendo" then markers.Push(child.translation[1])
+    end for
+    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 602)
+    check_value("A render reads progress once for all visible rows", 1, m.watchRegistry.reads)
+    m.vodDetailSeasons[0].seasonId = invalid
+    m.vodDetailOverlay.children = []
+    RenderVodDetail()
+    markerFound = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "Continuar viendo" then markerFound = true
+    end for
+    check_value("An unknown season never claims progress or reads ambiguous records", true, not markerFound and m.watchRegistry.reads = 1)
+    m.watchRegistry = invalid
+end sub
+
+sub RetireVodDetailPoster()
+end sub
+
+function FixtureDetailText(kind as String) as String
+    x = 560 : y = 104
+    if m.vodDetailMode = "series" then x = 410 : y = 96
+    if kind = "synopsis"
+        y = 238
+        if m.vodDetailMode = "series" then y = 212
+    end if
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Label" and child.translation <> invalid
+            if child.translation[0] = x and child.translation[1] = y then return child.text
+        end if
+    end for
+    return ""
+end function
+
+sub CheckDetailPosterBorder()
+    for each mode in ["movie", "series"]
+        m.vodDetailItem = {name:"Poster"} : m.vodDetailSeries = m.vodDetailItem : m.vodDetailData = invalid
+        m.vodDetailMode = mode : m.vodDetailRegion = "play"
+        m.vodDetailSeasons = [] : m.vodErrorActive = false : m.vodDetailLoading = false
+        m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+        RenderVodDetail()
+        count = 0 : outer = invalid : inner = invalid : artwork = invalid
+        for each child in m.vodDetailOverlay.children
+            if child.translation <> invalid and child.translation[0] >= 96 and child.translation[0] <= 104 and child.translation[1] >= 84 and child.translation[1] <= 92
+                if child.color = "0x39BBFFFF" or child.color = "0x39BBFFDD" or child.blendColor = "0x39BBFFFF"
+                    count += 1
+                    outer = child
+                else if child.kind = "Rectangle"
+                    inner = child
+                else if child.kind = "Poster" and child.translation[0] = 104 and child.translation[1] = 92
+                    artwork = child
+                end if
+            end if
+        end for
+        width = 400 : height = 600
+        if mode = "series" then width = 260 : height = 390
+        valid = false
+        if count = 1 and outer <> invalid and inner <> invalid and artwork <> invalid
+            valid = outer.kind = "Rectangle" and outer.color = "0x39BBFFFF" and outer.translation[0] = 100 and outer.translation[1] = 88 and outer.width = width + 8 and outer.height = height + 8 and inner.translation[0] = 104 and inner.translation[1] = 92 and inner.width = width and inner.height = height
+        end if
+        check_value(mode + " poster has one rectangular four-pixel border", true, valid)
+    end for
+end sub
+
+sub CheckCatalogCodecBadge()
+    bg = {} : label = {}
+    m.top = {hardwareInfo:{hevc:true}}
+    ApplyTileCodecBadge(bg, label, "H.265/HEVC")
+    check_value("HEVC-capable device receives a neutral codec label, not a playback check", true, label.text = "HEVC" and label.color = "0xE4E7EDFF")
+    m.top.hardwareInfo = invalid
+    ApplyTileCodecBadge(bg, label, "H.265/HEVC")
+    check_value("Unknown capabilities receive a neutral label without inferred 4K", true, label.text = "HEVC" and label.color = "0xE4E7EDFF")
+    m.top.hardwareInfo = {hevc:false}
+    ApplyTileCodecBadge(bg, label, "H.265/HEVC")
+    check_value("Explicit HEVC rejection retains warning color without asserting 4K", true, label.text = "HEVC" and label.color = "0xFF6B7DFF")
+    ApplyTileCodecBadge(bg, label, "H.264/AVC")
+    check_value("AVC metadata does not claim playback success either", true, label.text = "H.264" and label.color = "0xE4E7EDFF")
 end sub

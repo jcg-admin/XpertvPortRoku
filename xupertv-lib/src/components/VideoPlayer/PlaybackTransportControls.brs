@@ -83,6 +83,5 @@ sub SeekBy(secs as Integer)
     end if
     m.vodAltProbeProgress = invalid
     m.video.seek = target
-    UpdateVodProgress(target)
-    FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")
+    ' La barra lee la posicion observada por Video, no el destino solicitado.
 end sub

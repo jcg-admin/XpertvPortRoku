@@ -157,9 +157,15 @@ def evidence_run(revision, phase, root):
         sources, good, red = work / "scripts", work / "green", work / "red"
         if profile.functional_recipe == "subtitle-handoff-v1":
             functional = legacy_functional(profile, sources, good, red, node, brs, env)
-        else:
+        elif profile.functional_recipe == "native-subtitle-recovery-v1":
             from lab0011_qualification import native_subtitle_recovery
             functional = native_subtitle_recovery(profile, sources, good, red, node, brs, env)
+        elif profile.functional_recipe == "native-playback-continuity-v1":
+            from lab0012_qualification import playback_continuity
+            functional = playback_continuity(profile, sources, good, red, node, brs, env)
+        else:
+            raise ValueError("Unqualified or pending functional recipe")
+        if profile.functional_recipe != "subtitle-handoff-v1":
             for name in (MEDIA_RUNNER,):
                 write(sources, name, git_blob(revision, name, env))
             for name in PLAYBACK_FILES:
@@ -196,6 +202,9 @@ def evidence_run(revision, phase, root):
         if profile.functional_recipe != "subtitle-handoff-v1":
             recipes += tuple(ROOT / "build/roku" / name for name in
                              ("laboratory_profiles.py", "lab0011-profile.json", "lab0011_qualification.py"))
+        if profile.functional_recipe == "native-playback-continuity-v1":
+            recipes += tuple(ROOT / "build/roku" / name for name in
+                             ("lab0012-profile.json", "lab0012_qualification.py"))
         recipe_receipt = {path.name: digest(path) for path in recipes}
         outcomes = {
             "functional_red_green": functional,

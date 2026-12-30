@@ -178,28 +178,67 @@ function VodSecondaryLine(item as Object, data as Dynamic) as String
     return out
 end function
 
-function VodDetailTitle(item as Dynamic, detail as Dynamic) as String
+function VodDetailTitle(item as Dynamic, detail as Dynamic, fallback = "Sin título" as String, seriesTitle = "" as String, seasonNumber = "" as String, episodeNumber = "" as String) as String
     if Type(item) = "roAssociativeArray"
-        title = FirstVodTitleText(item)
+        title = FirstVodTitleText(item, seriesTitle, seasonNumber, episodeNumber)
         if title <> "" then return title
     end if
     if Type(detail) = "roAssociativeArray"
         if Type(item) = "roAssociativeArray" and item.contentId <> invalid and detail.contentId <> invalid
-            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then return "Sin título"
+            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then return fallback
         end if
-        title = FirstVodTitleText(detail)
+        title = FirstVodTitleText(detail, seriesTitle, seasonNumber, episodeNumber)
         if title <> "" then return title
     end if
-    return "Sin título"
+    return fallback
 end function
-function FirstVodTitleText(source as Object) as String
+function FirstVodTitleText(source as Object, seriesTitle = "" as String, seasonNumber = "" as String, episodeNumber = "" as String) as String
     for each field in ["name", "title"]
         value = source[field]
         kind = LCase(Type(value))
         if kind = "string" or kind = "rostring"
             text = value.Trim()
-            if text <> "" then return text
+            if text <> "" and text <> SafeStr(source.contentId) and not IsGeneratedVodEpisodeTitle(text, seriesTitle, seasonNumber, episodeNumber) then return text
         end if
     end for
     return ""
+end function
+
+function VodVisibleNumber(text as String, identity = invalid as Dynamic) as String
+    text = text.Trim()
+    if text = SafeStr(identity) then return ""
+    for i = 1 to Len(text)
+        if Instr(1, "0123456789", Mid(text, i, 1)) = 0 then return ""
+    end for
+    return text
+end function
+
+function CanonicalVodNumber(text as String) as String
+    text = VodVisibleNumber(text)
+    while Len(text) > 1 and Left(text, 1) = "0"
+        text = Mid(text, 2)
+    end while
+    return text
+end function
+
+function IsGeneratedVodEpisodeTitle(text as String, seriesTitle as String, seasonNumber as String, episodeNumber as String) as Boolean
+    if seriesTitle = "" or seriesTitle = "Sin título" then return false
+    season = CanonicalVodNumber(seasonNumber)
+    episode = CanonicalVodNumber(episodeNumber)
+    if season = "" or episode = "" then return false
+    prefix = seriesTitle + " T"
+    if Left(text, Len(prefix)) <> prefix then return false
+    parts = Mid(text, Len(prefix) + 1).Split("_")
+    if parts.Count() <> 2 then return false
+    return CanonicalVodNumber(parts[0]) = season and CanonicalVodNumber(parts[1]) = episode
+end function
+
+function VodSeriesHeading(item as Object, detail as Dynamic) as String
+    title = VodDetailTitle(item, detail)
+    number = VodVisibleNumber(VodTextValue(detail, item, ["seasonNumber", "season", "seasonNum", "seasonNo"]))
+    if number = "" then return title
+    for each suffix in [" - Temporada " + number, " Temporada " + number]
+        if Len(title) > Len(suffix) and Right(title, Len(suffix)) = suffix then return Left(title, Len(title) - Len(suffix)).Trim()
+    end for
+    return title
 end function

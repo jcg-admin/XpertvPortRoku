@@ -1963,24 +1963,18 @@ sub ApplyTileCodecBadge(bg as Object, lbl as Object, codecText as String)
         lbl.visible = false
         return
     end if
-    hevcSupported = (m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = true)
+    ' La etiqueta declara un códec, no una reproducción ni resolución comprobada.
+    bg.blendColor = "0x081321EB"
+    lbl.color = "0xE4E7EDFF"
     if codecText = "H.264/AVC"
-        bg.blendColor = "0x0A3628EB"
-        lbl.color = "0x34D399FF"
-        lbl.text = "H.264 ✓"
+        lbl.text = "H.264"
     else if codecText = "H.265/HEVC"
-        if hevcSupported
-            bg.blendColor = "0x0A3628EB"
-            lbl.color = "0x34D399FF"
-            lbl.text = "HEVC ✓"
-        else
+        lbl.text = "HEVC"
+        if m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = false
             bg.blendColor = "0x45121CEB"
             lbl.color = "0xFF6B7DFF"
-            lbl.text = "HEVC · 4K"
         end if
     else
-        bg.blendColor = "0x081321EB"
-        lbl.color = "0xE4E7EDFF"
         lbl.text = codecText.Replace("H.264/", "").Replace("H.265/", "")
     end if
     bg.visible = true
@@ -2528,13 +2522,14 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail()
+    RetireVodDetailPoster()
     RetireVodDetailWarning()
     RetireVodDetailTask()
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     RetireVodDetailProbe()
     m.vodDetailMode = ""
-    m.vodDetailPoster = invalid
+    m.vodResumeHint = invalid
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
     m.seriesMode = false
@@ -2544,12 +2539,13 @@ sub CloseVodDetail()
     m.top.SetFocus(true)
 end sub
 sub RenderVodDetail()
+    RetireVodDetailPoster()
     g = m.vodDetailOverlay
     if m.player <> invalid and m.player.visible
         g.visible = false
         return
     end if
-    m.vodDetailPoster = invalid
+    m.vodResumeHint = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
@@ -2585,19 +2581,28 @@ end sub
 sub RenderVodPlayableDetail(g as Object)
     item = m.vodDetailItem
     data = m.vodDetailData
-    pRing = g.CreateChild("Poster")
-    pRing.uri = "pkg:/images/ui/card_white.9.png"
-    pRing.translation = [97, 85] : pRing.width = 414 : pRing.height = 614 : pRing.blendColor = "0x39BBFFFF"
     posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFDD"
+    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
     pBg = g.CreateChild("Rectangle")
-    pBg.translation = [103, 91] : pBg.width = 402 : pBg.height = 602 : pBg.color = "0x081321FF"
+    pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, item, data, 400, 600)
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
-    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
+    fallback = "Sin título"
+    seriesHeading = "" : selectedSeason = "" : declaredEpisode = ""
+    if m.vodDetailMode = "episode"
+        number = VodVisibleNumber(EpisodeNumberText(item), item.contentId)
+        declaredEpisode = number
+        if m.vodDetailSeasons.Count() > 0 and m.vodDetailSeasonIdx >= 0 and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count()
+            selectedSeason = VodVisibleNumber(SafeStr(m.vodDetailSeasons[m.vodDetailSeasonIdx].key))
+            if m.vodDetailSeries <> invalid then seriesHeading = VodSeriesHeading(m.vodDetailSeries, m.vodDetailSeriesData)
+        end if
+        if number = "" and m.vodDetailEpisodeIdx <> invalid and m.vodDetailSeasons.Count() > 0 then number = (m.vodDetailEpisodeIdx + 1).ToStr()
+        if number <> "" then fallback = "Episodio " + number
+    end if
+    title.text = VodDetailTitle(item, data, fallback, seriesHeading, selectedSeason, declaredEpisode) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
     meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
@@ -2612,7 +2617,7 @@ sub RenderVodPlayableDetail(g as Object)
     synopsis.wrap = true : synopsis.maxLines = 10
     AddVodTechnicalTags(g, item, data, 560, 570)
     if m.vodDetailMode = "episode"
-        ep = EpisodeNumberText(item) : season = EpisodeSeasonKey(item)
+        ep = VodVisibleNumber(EpisodeNumberText(item), item.contentId) : season = VodVisibleNumber(EpisodeSeasonKey(item))
         episodeLine = ""
         if season <> "" then episodeLine = "Temporada " + season
         if ep <> ""
@@ -2644,23 +2649,21 @@ sub RenderVodPlayableDetail(g as Object)
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
+    m.vodResumeHint = hint
 end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
     data = m.vodDetailData
-    pRing = g.CreateChild("Poster")
-    pRing.uri = "pkg:/images/ui/card_white.9.png"
-    pRing.translation = [97, 85] : pRing.width = 274 : pRing.height = 404 : pRing.blendColor = "0x39BBFFFF"
     posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x39BBFFDD"
+    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x39BBFFFF"
     pBg = g.CreateChild("Rectangle")
-    pBg.translation = [103, 91] : pBg.width = 262 : pBg.height = 392 : pBg.color = "0x081321FF"
+    pBg.translation = [104, 92] : pBg.width = 260 : pBg.height = 390 : pBg.color = "0x081321FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupVodDetailPoster(poster, item, data, 260, 390)
     title = g.CreateChild("Label")
     title.translation = [410, 96] : title.width = 1340 : title.height = 68
-    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
+    title.text = VodSeriesHeading(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
     meta = g.CreateChild("Label")
     meta.translation = [410, 164] : meta.width = 1340 : meta.height = 34
     meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_ACCENT_LT()
@@ -2704,7 +2707,12 @@ sub RenderVodSeriesDetail(g as Object)
         row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
         label = g.CreateChild("Label")
         label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
-        label.text = SafeStr(m.vodDetailSeasons[i].name) : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
+        seasonLabel = "Temporada sin número"
+        group = m.vodDetailSeasons[i]
+        if group.key = "" and group.seasonId = invalid then seasonLabel = "Episodios"
+        number = VodVisibleNumber(SafeStr(group.key), group.seasonId)
+        if number <> "" then seasonLabel = "Temporada " + number
+        label.text = seasonLabel : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
     end for
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
@@ -2729,6 +2737,12 @@ sub RenderVodSeriesDetail(g as Object)
     if firstEp < 0 then firstEp = 0
     lastEp = firstEp + 5
     if lastEp >= eps.Count() then lastEp = eps.Count() - 1
+    watchRecords = []
+    watchSeasonId = ""
+    if HasPlayableEpisodeId(season.seasonId)
+        watchSeasonId = SafeStr(season.seasonId)
+        watchRecords = ReadVodWatchSnapshot()
+    end if
     for i = firstEp to lastEp
         ep = eps[i]
         y = 570 + (i - firstEp) * 70
@@ -2746,13 +2760,27 @@ sub RenderVodSeriesDetail(g as Object)
         thumb = g.CreateChild("Poster")
         thumb.translation = [482, y + 6]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
-        epNo = EpisodeNumberText(ep)
-        epName = VodDetailTitle(ep, invalid)
-        if epNo <> "" then epName = "E" + epNo + "  ·  " + epName
+        epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
+        epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
+        if epName = ""
+            if epNo = "" then epNo = (i + 1).ToStr()
+            epName = "Episodio " + epNo
+        else if epNo <> ""
+            epName = "E" + epNo + "  ·  " + epName
+        end if
         label = g.CreateChild("Label")
         label.translation = [586, y] : label.width = 820 : label.height = 62
         label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
+        if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
+            watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
+            if watchPosition <> invalid
+                label.height = 32
+                marker = g.CreateChild("Label")
+                marker.translation = [586, y + 32] : marker.width = 820 : marker.height = 26
+                marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
+            end if
+        end if
         codec = VodCodecForItem(ep)
         if codec <> ""
             tag = g.CreateChild("Label")
@@ -2784,7 +2812,7 @@ sub ReturnToVodSeriesDetail()
     m.vodDetailRegion = "episodes"
     RenderVodDetail()
 end sub
-sub StartVodDetailPlayback()
+sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid as Dynamic)
     it = m.vodDetailItem
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
@@ -2794,8 +2822,69 @@ sub StartVodDetailPlayback()
         seriesPlayback = true
         seriesId = SafeStr(it._historySeriesContentId)
     end if
-    m.vodDetailOverlay.visible = false
-    StartVodPlayback(it, seriesPlayback, seriesId)
+    if choice = "choose"
+        if m.vodResumeHint <> invalid then m.vodResumeHint.text = "OK Reproducir  ·  Atrás Regresar"
+        offered = OfferVodResumeChoice(SafeStr(it.contentId), seriesId)
+        if offered = invalid
+            if m.vodResumeHint <> invalid then m.vodResumeHint.text = "No se pudo mostrar la opción. OK: reintentar"
+            m.top.SetFocus(true)
+            return
+        end if
+        if offered then return
+    end if
+    if selectedResume <> invalid
+        if selectedResume.contentId <> SafeStr(it.contentId) or selectedResume.seriesId <> seriesId then return
+    end if
+    if choice = "resume"
+        if selectedResume = invalid then return
+        m.vodDetailOverlay.visible = false
+        StartVodPlayback(it, seriesPlayback, seriesId, selectedResume)
+    else
+        m.vodDetailOverlay.visible = false
+        StartVodPlayback(it, seriesPlayback, seriesId)
+    end if
+end sub
+function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynamic
+    position = ReadVodWatchPosition(contentId, seriesId)
+    if position = invalid then return false
+    RetireVodDetailWarning()
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return invalid
+    m.vodDetailWarning = dlg
+    m.vodResumeChoice = {mode:"resume", contentId:contentId, seriesId:seriesId, position:position}
+    dlg.title = "Continuar viendo"
+    dlg.message = ["Tienes progreso guardado para este contenido."]
+    dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
+    if not dlg.ObserveField("buttonSelected", "OnVodResumeChoice") or not dlg.ObserveField("wasClosed", "OnVodResumeChoice")
+        RetireVodDetailWarning()
+        return invalid
+    end if
+    scene = m.top.GetScene()
+    if scene = invalid
+        RetireVodDetailWarning()
+        return invalid
+    end if
+    scene.dialog = dlg
+    return true
+end function
+sub OnVodResumeChoice(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.vodDetailWarning = invalid then return
+    if not dlg.IsSameNode(m.vodDetailWarning) then return
+    request = m.vodResumeChoice
+    RetireVodDetailWarning()
+    if request = invalid or not m.vodDetailOverlay.visible then return
+    if event.GetField() = "buttonSelected"
+        selected = event.GetData()
+        if selected = 0
+            StartVodDetailPlayback("resume", request)
+            return
+        else if selected = 1
+            StartVodDetailPlayback("start", request)
+            return
+        end if
+    end if
+    m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
     ' El historial no identifica cuál fuente se resolverá en esta reproducción.
@@ -2813,7 +2902,7 @@ sub PlayVodDetail()
         m.top.GetScene().dialog = dlg
         return
     end if
-    StartVodDetailPlayback()
+    StartVodDetailPlayback("choose")
 end sub
 sub OnVodDetailWarning(event as Object)
     dlg = event.GetRoSGNode()
@@ -2822,12 +2911,13 @@ sub OnVodDetailWarning(event as Object)
     accepted = (event.GetField() = "buttonSelected" and event.GetData() = 0)
     RetireVodDetailWarning()
     if accepted
-        StartVodDetailPlayback()
+        StartVodDetailPlayback("choose")
     else
         m.top.SetFocus(true)
     end if
 end sub
 sub RetireVodDetailWarning()
+    m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
     if dlg = invalid then return
@@ -2912,6 +3002,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
+                OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
                     trace.admitted = episodes.Count()
@@ -3154,6 +3245,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode

@@ -141,3 +141,34 @@ de restauración anterior.
   ``docs/unit-test-framework.md`` y ``samples/RSGTestsExample/README.md``,
   orienta sobre aislamiento y traza de pruebas. No sustituye el lock,
   no actualiza BrighterScript y no constituye prueba nativa.
+
+
+Contraste funcional de Hydra webOS
+---------------------------------
+
+Se leyó de forma selectiva la copia autorizada en Library
+``XUPER-HYDRA-PORT-WEBOS-3.1.182.tar.gz``, SHA-256
+``fa327c77cc17bd1557413f0b219dbd99c61f1a105e87af793cdef63c7c9b8fc8``.
+Los siguientes miembros bajo ``tests/`` aportan casos de contraste,
+no evidencia de ejecución de XPR:
+
+* ``vod-resume-position.test.js`` (39–99) y
+  ``vod-seek-landing.test.js`` (40–85): distinguir pausa/posición
+  guardada, seek solicitado frente al obtenido, y cancelar al cambiar
+  de título. El comportamiento de compensación webOS no impone
+  repetir seeks ni cambiar el búfer nativo Roku.
+* ``smooth-seek.test.js`` (63–116): límites ante keyframes, duración
+  contradictoria y lecturas fallidas. No trasladar su procesamiento
+  MPEG-TS/HTTP a Roku ni introducir FFmpeg externo.
+* ``episode-list-art.test.js`` (26–35),
+  ``episode-list-focus.test.js`` (38–45) y
+  ``playback-reopen-and-posters.test.js`` (43–85): preservar foco,
+  portadas y continuidad al cerrar/reabrir. No prueba negociación
+  con Portal ni navegación real de XPR.
+* ``search-screen.test.js`` (28–51, 97–125): limitar caché de portadas,
+  preservar filas al recibir respuestas tardías y distinguir espera
+  de resultado vacío. No copiar la estrategia de paginación webOS.
+
+Sólo lectura de los miembros citados; los tests de referencia no se
+ejecutaron ni se copiaron al producto. XPR conserva sus contratos
+SceneGraph y pruebas dirigidas propias.

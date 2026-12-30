@@ -1,0 +1,51 @@
+function Tern(value as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if value then return yes
+    return no
+end function
+function THEME_ACCENT() as String
+    return "0x174D76FF"
+end function
+sub ActivateSetting()
+    m.activated = m.idx
+    m.activations++
+end sub
+sub Main()
+    m.failures = 0
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{}]
+    m.categoryLabels = [{},{},{},{},{},{},{},{}]
+    m.categoryBgs = [{},{},{},{},{},{},{},{}]
+    m.categoryPanels = [{},{},{},{},{},{},{},{}]
+    m.top = {action:""}
+    m.status = {text:""}
+    m.idx = 0
+    m.categoryIdx = 0
+    m.settingsInActions = false
+    m.activations = 0
+    m.activated = -1
+    HighlightSettings()
+    check_value("Only reproduction panel visible initially", true, m.categoryPanels[0].visible = true and m.categoryPanels[1].visible = false)
+    onKeyEvent("OK",true)
+    check_value("Read-only category does not invoke an action", 0, m.activations)
+    for i = 1 to 5
+        onKeyEvent("down",true)
+    end for
+    check_value("Navigate to history and favorites without action", true, m.categoryIdx = 5 and m.categoryPanels[5].visible = true and not m.categoryPanels[0].visible and m.activations = 0)
+    onKeyEvent("OK",true)
+    check_value("OK enters actions without destructive invocation", true, m.settingsInActions and m.idx = 0 and m.activations = 0)
+    onKeyEvent("down",true)
+    check_value("Only favorites is next in history category", 1, m.idx)
+    onKeyEvent("down",true)
+    check_value("Action navigation cannot leave its category", 1, m.idx)
+    onKeyEvent("OK",true)
+    check_value("Existing favorites action is invoked by explicit OK", true, m.activations = 1 and m.activated = 1)
+    onKeyEvent("left",true)
+    onKeyEvent("down",true)
+    onKeyEvent("right",true)
+    check_value("Parental category routes existing PIN index", true, m.categoryIdx = 6 and m.idx = 2 and m.activations = 1)
+    onKeyEvent("back",true)
+    check_value("Back from actions returns sidebar without closing", true, not m.settingsInActions and m.top.action = "")
+    onKeyEvent("back",true)
+    check_value("Back from sidebar closes Settings", "close", m.top.action)
+    print "FAILURES=";m.failures
+end sub

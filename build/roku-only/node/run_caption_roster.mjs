@@ -25,7 +25,7 @@ try {
   process.stdout.write(run.stdout);
   const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, status, row]) => [status, JSON.parse(row).label]);
-  assert.equal(outcomes.length, 23);
+  assert.equal(outcomes.length, 28);
   const expected = phase === "red" ? [
     "System selected native track is active without local request",
     "System caption mode On does not report Off",

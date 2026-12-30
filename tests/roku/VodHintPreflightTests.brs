@@ -21,7 +21,7 @@ end sub
 function FakeScene() as Object
     return {}
 end function
-sub StartVodPlayback(it as Object, seriesPlayback as Boolean, seriesId as String)
+sub StartVodPlayback(it as Object, seriesPlayback as Boolean, seriesId as String, retry = invalid as Dynamic)
     m.calls = m.calls + 1
     m.itemId = it.id
 end sub

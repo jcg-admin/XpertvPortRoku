@@ -91,6 +91,7 @@ sub Main()
     if CheckNativeCaptionReset() then CheckReusedVideoCaptionTrack()
     if CheckCaptionRoster() then CheckNativeAndExternalRoster()
     if CheckCycleOwner() then CheckCaptionModeOwnership()
+    if CheckCachedSubtitleProjection() then CheckCacheMenuRefresh()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -218,4 +219,34 @@ sub CheckNativeAndExternalRoster()
     m.srtTask = owned
     OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:owned, cues:[]})
     check_value("An empty owned SRT is not retained as selected", -1, m.subLangIdx)
+end sub
+
+sub RenderPlayerMenu()
+    m.menuRefreshes++
+end sub
+
+sub CheckCacheMenuRefresh()
+    ResetSubContent()
+    m.menuOpen = true
+    m.menuRefreshes = 0
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    m.nextSubtitleTask = invalid
+    m.subCache["owned.srt"] = [{s:0.5,e:1.0,t:"Cached cue"}]
+    LoadSub("owned.srt")
+    check_value("Cached SRT refreshes an open menu at fractional playhead", true, m.menuRefreshes = 1 and m.subLabel.text = "Cached cue" and m.srtTask = invalid)
+    m.menuOpen = false
+    before = m.menuRefreshes
+    LoadSub("owned.srt")
+    check_value("Cached SRT does not redraw a closed menu", true, m.menuRefreshes = before and m.subLabel.text = "Cached cue")
+    m.menuOpen = true
+    m.subLangIdx = 1
+    before = m.menuRefreshes
+    LoadSub("missing.srt")
+    check_value("Missing task clears pending choice in open menu", true, m.menuRefreshes = before + 1 and m.subLangIdx = -1 and not m.subGroup.visible)
+    m.nextSubtitleTask = {ObserveField:ObserveFixtureCues, observeAccepted:false}
+    m.subLangIdx = 1
+    before = m.menuRefreshes
+    LoadSub("rejected.srt")
+    check_value("Rejected observer clears pending choice in open menu", true, m.menuRefreshes = before + 1 and m.subLangIdx = -1 and m.srtTask = invalid)
 end sub
