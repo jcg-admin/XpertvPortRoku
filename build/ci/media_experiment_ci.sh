@@ -47,14 +47,18 @@ git fsck --strict --no-dangling
 python3 -B .agents/tools/git_gate.py "$base..$2"
 python3 -B -m unittest discover -s tests/ci -p 'test_media_experiment*.py'
 
+for tool in node ffmpeg ffprobe; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        printf 'Missing experimental tool: %s\n' "$tool" >&2
+        exit 127
+    fi
+done
 node=$(command -v node)
 [ "$("$node" --version)" = v22.16.0 ] ||
     { printf '%s\n' 'Expected Node 22.16.0' >&2; exit 2; }
 node_dir=$(CDPATH='' cd "$(dirname "$node")" && pwd -P)
 PATH=$node_dir:$PATH
 export PATH
-command -v ffmpeg >/dev/null
-command -v ffprobe >/dev/null
 ffmpeg -version
 ffprobe -version
 

@@ -41,6 +41,60 @@ class MediaExperimentWorkflowTests(unittest.TestCase):
         for action in re.findall(r"uses: ([^\n]+)", self.workflow):
             self.assertRegex(action, r"@\w{40}\s+# ")
 
+    def test_hosted_media_tools_are_prepared_before_verification(self):
+        self.assertLess(self.workflow.index("      - name: Prepare hosted experimental media tools"),
+                        self.workflow.index("      - name: Verify exact experimental head"))
+        text = re.search(
+            r"^      - name: Prepare hosted experimental media tools\n(.*?)(?=^      - |\Z)",
+            self.workflow, re.M | re.S,
+        )
+        self.assertIsNotNone(text)
+        script = textwrap.dedent(text[1].split("        run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            trace = root / "trace"
+            def executable(name, body):
+                path = root / name
+                path.write_text("#!/bin/sh\n" + body, encoding="utf-8")
+                path.chmod(0o755)
+
+            for name in ("node", "npm", "ffmpeg", "ffprobe"):
+                executable(name, "exit 0\n")
+            executable("sudo", """set -eu
+printf '%s\\n' "$*" >> "$TRACE"
+case "$*" in
+    *'apt-get update') exit 0 ;;
+    *'apt-get install'*)
+        [ "${INSTALL_FAIL:-0}" = 0 ] || exit 7
+        printf '#!/bin/sh\\nexit 0\\n' > "$PATH/ffprobe"
+        /bin/chmod +x "$PATH/ffprobe"
+        ;;
+    *) exit 9 ;;
+esac
+""")
+            def run(**env):
+                return subprocess.run(
+                    ["/bin/sh", "-c", script], capture_output=True, text=True,
+                    env=dict(os.environ, PATH=str(root), TRACE=str(trace), **env),
+                    timeout=10,
+                )
+
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(trace.exists())
+            (root / "ffprobe").unlink()
+            result = run(INSTALL_FAIL="1")
+            self.assertEqual(result.returncode, 7, result.stderr)
+            self.assertFalse((root / "ffprobe").exists())
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((root / "ffprobe").exists())
+            self.assertIn("apt-get install -y --no-install-recommends ffmpeg", trace.read_text())
+            (root / "node").unlink()
+            result = run()
+            self.assertEqual(result.returncode, 127, result.stderr)
+            self.assertIn("Missing hosted experimental tool: node", result.stderr)
+
     def select(self, base=BASE, head=HEAD):
         selection = re.search(r"^      - name: Select exact experimental sources\n(.*?)(?=^      - |\Z)",
                               self.workflow, re.M | re.S)

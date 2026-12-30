@@ -52,6 +52,22 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22.16.0'
+      - name: Prepare hosted experimental media tools
+        shell: sh
+        run: |
+          set -eu
+          if ! command -v ffmpeg >/dev/null 2>&1 ||
+             ! command -v ffprobe >/dev/null 2>&1; then
+            printf '%s\n' 'Installing FFmpeg tools from the Ubuntu package repositories'
+            sudo -n apt-get update
+            sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
+          fi
+          for tool in node npm ffmpeg ffprobe; do
+            if ! command -v "$tool" >/dev/null 2>&1; then
+              printf 'Missing hosted experimental tool: %s\n' "$tool" >&2
+              exit 127
+            fi
+          done
       - name: Verify exact experimental head without packaging
         shell: sh
         env:
