@@ -50,6 +50,21 @@ class BranchFlowEntryTest(unittest.TestCase):
                  "TRACE": str(self.trace), **environment},
         )
 
+    def test_pr_merge_entry_delegates_without_git_push(self):
+        args = ["sh", "build/ci/branch_flow.sh", "pr-merge", "feature/one",
+                HEAD, BASE, "53", "quality", "12345"]
+        environment = {**os.environ, "PATH": str(self.bin) + os.pathsep + os.environ["PATH"],
+                       "TRACE": str(self.trace)}
+        for suffix in ([], ["--apply"]):
+            result = subprocess.run(args + suffix, cwd=self.root, capture_output=True,
+                                    text=True, timeout=20, env=environment)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.trace.read_text(), "pr-merge\npr-merge\n")
+        result = subprocess.run(args + ["--wrong"], cwd=self.root, capture_output=True,
+                                text=True, timeout=20, env=environment)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.trace.read_text(), "pr-merge\npr-merge\n")
+
     def test_plan_does_not_push(self):
         result = self.run_flow("plan")
         self.assertEqual(result.returncode, 0, result.stderr)
