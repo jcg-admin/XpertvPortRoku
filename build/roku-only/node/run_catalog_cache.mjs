@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 const [source, interpreter, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const code = readFileSync(source, "utf8");
+const home = statSync(source).isDirectory() ? join(source, "components/HomeScreen/HomeScreen.brs") : source;
+const code = readFileSync(home, "utf8");
 const parts = ["OnItemsResp", "LiveCategoryArray", "StoreCatalogCacheEntry"].map(name =>
     code.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"))?.[0]).filter(Boolean);
 assert.ok(parts.length >= 2);
