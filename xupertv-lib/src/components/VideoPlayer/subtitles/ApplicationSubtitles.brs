@@ -167,6 +167,7 @@ sub OnSrtParsed(event as Object)
         notice = "Subtítulo vacío"
         if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
         if resultCode = "transport_error" then notice = "No hubo conexión para cargar los subtítulos"
+        if resultCode = "transport_timeout" then notice = "Se agotó la espera de los subtítulos"
         if resultCode = "http_error" then notice = "El servidor no entregó los subtítulos"
         if resultCode = "missing_source" then notice = "No hay una fuente de subtítulos disponible"
         if resultCode = "local_read_error" then notice = "No se pudieron leer los subtítulos descargados"

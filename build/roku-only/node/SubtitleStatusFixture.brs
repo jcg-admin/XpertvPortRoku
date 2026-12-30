@@ -1,7 +1,11 @@
 function NewFixtureObject(name as String) as Object
     if name = "roUrlTransfer"
         if m.noTransfer = true then return invalid
-        return { SetCertificatesFile: IgnoreString, InitClientCertificates: IgnoreCall, SetUrl: IgnoreString, GetToFile: FetchFile, GetToString: FetchText, fetches:m.fetches, status:m.status, emptyResponse:m.emptyResponse }
+        return { SetCertificatesFile: IgnoreString, InitClientCertificates: IgnoreCall, SetUrl: IgnoreString, GetToFile: FetchFile, GetToString: FetchText, SetMessagePort: IgnorePort, AsyncGetToFile: BeginAsyncFile, AsyncCancel: CancelAsyncFile, GetIdentity: TransferIdentity, fetches:m.fetches, status:m.status, emptyResponse:m.emptyResponse, refuseStart:m.refuseStart, cancellations:m.cancellations }
+    end if
+    if name = "roMessagePort"
+        if m.noPort = true then return invalid
+        return {}
     end if
     if name = "roFileSystem" then return { Stat: ReadFixtureStat, info:m.payloadInfo, afterInfo:m.payloadAfter, stats:m.statRequests }
     if m.noBytes = true then return invalid
@@ -11,6 +15,37 @@ sub IgnoreString(arg as String)
 end sub
 sub IgnoreCall()
 end sub
+sub IgnorePort(port as Object)
+end sub
+function TransferIdentity() as Integer
+    return 27
+end function
+function BeginAsyncFile(path as String) as Boolean
+    m.fetches.Push("file")
+    return not m.refuseStart
+end function
+function CancelAsyncFile() as Boolean
+    m.cancellations.Push("cancel")
+    return true
+end function
+function FixtureEventCode() as Integer
+    return m.code
+end function
+function FixtureEventId() as Integer
+    return m.owner
+end function
+function FixtureEventKind() as Integer
+    return m.eventKind
+end function
+function FixtureEventType(event as Dynamic) as String
+    if event = invalid then return "Invalid"
+    return event.kind
+end function
+function WaitSubtitleFixture(timeout as Integer, port as Object) as Dynamic
+    m.waits.Push(timeout)
+    if m.noEvent then return invalid
+    return {kind:m.eventType,owner:m.eventOwner,eventKind:m.eventKind,code:m.status,GetSourceIdentity:FixtureEventId,GetInt:FixtureEventKind,GetResponseCode:FixtureEventCode}
+end function
 function FetchFile(path as String) as Integer
     m.fetches.Push("file")
     return m.status
@@ -124,6 +159,7 @@ sub Main()
         check_value("Invalid declared encoding reports distinct failure and no cues", true, m.top.resultCode = "invalid_encoding" and m.top.cues.Count() = 0 and m.fetches.Join("|") = "file")
     end if
     if m.checkPayloadBudget then CheckBodyBudget()
+    if m.checkDeadline then CheckTransferDeadline()
     print "FAILURES="; m.failures
 end sub
 
@@ -133,6 +169,14 @@ sub PrepareBodyFixture(size as Integer)
     m.readOk = true
     m.noTransfer = false
     m.noBytes = false
+    m.noPort = false
+    m.refuseStart = false
+    m.noEvent = false
+    m.eventType = "roUrlEvent"
+    m.eventOwner = 27
+    m.eventKind = 1
+    m.waits = []
+    m.cancellations = []
     m.payloadInfo = {type:"file", size:size}
     m.payloadAfter = invalid
     m.byteCount = size
@@ -202,4 +246,38 @@ sub CheckBodyBudget()
     m.customText = String(3145729, "x")
     RunSrt()
     check_value("Expanded decoded text is bounded", true, BodyRejected("payload_too_large"))
+end sub
+
+sub CheckTransferDeadline()
+    PrepareBodyFixture(100)
+    m.noEvent = true
+    RunSrt()
+    check_value("Transfer deadline cancels once and publishes timeout",true,BodyRejected("transport_timeout") and m.cancellations.Count()=1 and m.waits.Count()=1 and m.waits[0]=15000 and m.statRequests.Count()=0)
+    PrepareBodyFixture(100)
+    m.eventOwner = 99
+    RunSrt()
+    check_value("Foreign completion cannot deliver subtitles",true,BodyRejected("transport_error") and m.cancellations.Count()=1 and m.statRequests.Count()=0)
+    PrepareBodyFixture(100)
+    m.eventKind = 2
+    RunSrt()
+    check_value("Nonfinal response cannot deliver subtitles",true,BodyRejected("transport_error") and m.cancellations.Count()=1 and m.statRequests.Count()=0)
+    PrepareBodyFixture(100)
+    m.eventType = "roSGNodeEvent"
+    RunSrt()
+    check_value("Unexpected event cannot deliver subtitles",true,BodyRejected("transport_error") and m.cancellations.Count()=1 and m.statRequests.Count()=0)
+    PrepareBodyFixture(100)
+    m.refuseStart = true
+    RunSrt()
+    check_value("Failed start never waits or reads bytes",true,BodyRejected("transport_error") and m.waits.Count()=0 and m.cancellations.Count()=0 and m.statRequests.Count()=0)
+    PrepareBodyFixture(100)
+    m.noPort = true
+    RunSrt()
+    check_value("Missing message port cannot start transfer",true,m.top.resultCode="transport_error" and m.fetches.Count()=0 and m.waits.Count()=0 and m.removals=0)
+    PrepareBodyFixture(100)
+    RunSrt()
+    check_value("Owned completion preserves cues and bounded wait",true,m.top.resultCode="ready" and m.top.cues.Count()=1 and m.waits.Count()=1 and m.waits[0]=15000 and m.cancellations.Count()=0 and m.removals=1)
+    PrepareBodyFixture(100)
+    m.status=403
+    RunSrt()
+    check_value("Owned HTTP rejection preserves classification and no retry",true,BodyRejected("access_denied") and m.cancellations.Count()=0 and m.statRequests.Count()=0)
 end sub

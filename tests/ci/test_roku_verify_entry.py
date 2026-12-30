@@ -171,6 +171,7 @@ RUNNERS = (
     ("run_subtitle_status.mjs", "allocation-green"),
     ("run_subtitle_status.mjs", "encoding-green"),
     ("run_subtitle_status.mjs", "body-budget-green"),
+    ("run_subtitle_status.mjs", "deadline-green"),
     ("run_audio_menu_format.mjs", "green"),
     ("run_native_audio_request.mjs", "route-green"),
     ("run_native_audio_request.mjs", "menu-green"),
