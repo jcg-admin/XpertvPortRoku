@@ -59,6 +59,19 @@ end function
 
 function IsMergeableVodRow(row as Dynamic) as Boolean
     if not HasVodSeasonRestrictionShape(row) then return false
+    ' El proveedor no requiere marcadores locales. Si una fila los declara,
+    ' no mostrarla ni combinarla bajo un contexto distinto o no comprobado.
+    if row._historyScope <> invalid or row._homeContinueScope <> invalid
+        scope = CurrentWatchScope()
+        if not IsWatchScope(scope) then return false
+        for each field in ["_historyScope","_homeContinueScope"]
+            owner = row[field]
+            if owner <> invalid
+                if not IsWatchScope(owner) or owner <> scope then return false
+            end if
+        end for
+        if CurrentWatchScope() <> scope then return false
+    end if
     identityType = Type(row.contentId)
     return identityType <> "roAssociativeArray" and identityType <> "roArray"
 end function
