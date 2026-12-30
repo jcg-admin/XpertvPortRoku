@@ -69,6 +69,7 @@ RUNNERS = (
     ("run_portal_stored_session.mjs", "shape"),
     ("run_portal_stored_session.mjs", "allocation"),
     ("run_home_continue_watching.mjs", "green"),
+    ("run_home_continue_watching.mjs", "remove-progress"),
     ("run_search_navigation_restore.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
