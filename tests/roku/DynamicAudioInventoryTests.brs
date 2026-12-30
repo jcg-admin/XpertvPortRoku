@@ -65,7 +65,7 @@ sub Main()
         m.manualAudioSet = false : m.autoAudioPicked = false
         AutoSelectSpanishAudio()
         rows = GetAudioChoices()
-        check_value(mode + ": preference does not filter five uniquely identified native rows", true, rows.Count() = 5 and rows[0].label = "Português" and rows[1].label = "Español" and rows[2].label = "English" and rows[3].label = "Japonés" and rows[4].trackId = "unknown")
+        check_value(mode + ": preference does not filter five uniquely identified native rows", true, rows.Count() = 5 and rows[0].label = "Portugués" and rows[1].label = "Español" and rows[2].label = "Inglés" and rows[3].label = "Japonés" and rows[4].trackId = "unknown")
         check_value(mode + ": automatic request is not a current-track confirmation", true, ActiveInventoryId(rows) = "" and m.video.audioTrack <> "other")
         for each row in rows
             m.video.currentAudioTrack = "other"

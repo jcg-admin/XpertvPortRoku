@@ -1045,9 +1045,9 @@ function SingleLangName(code as String) as String
     if Instr(1, c, "latino") > 0 or Instr(1, c, "latam") > 0 or c = "419" then return "Español Latino"
     if Instr(1, c, "castellano") > 0 then return "Español (Cast.)"
     if c = "es" or c = "spa" or c = "esp" or Instr(1, c, "espa") > 0 or Instr(1, c, "spanish") > 0 then return "Español"
-    if c = "en" or c = "eng" or Instr(1, c, "english") > 0 then return "English"
-    if c = "pt" or c = "por" or Instr(1, c, "portug") > 0 or Instr(1, c, "brasil") > 0 then return "Português"
-    if c = "fr" or c = "fra" or c = "fre" then return "Français"
+    if c = "en" or c = "eng" or Instr(1, c, "english") > 0 then return "Inglés"
+    if c = "pt" or c = "por" or Instr(1, c, "portug") > 0 or Instr(1, c, "brasil") > 0 then return "Portugués"
+    if c = "fr" or c = "fra" or c = "fre" then return "Francés"
     if c = "ja" or c = "jpn" then return "Japonés"
     if c = "" then return "Idioma"
     return UCase(c)
@@ -2641,6 +2641,17 @@ function GetAudioChoices() as Object
         end for
         if m.osdMode <> "vod" and curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
+    ' Dos pistas del mismo idioma pueden ser independientes. Mostrar un
+    ' ordinal de presentación sin cambiar la identidad de selección.
+    labels = {}
+    for each item in items
+        if not labels.DoesExist(item.label) then labels[item.label] = 0
+        labels[item.label]++
+    end for
+    for i = 0 to items.Count() - 1
+        item = items[i]
+        if labels[item.label] > 1 then item.label += " · Pista " + (i + 1).ToStr()
+    end for
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
         ' El catálogo describe idiomas, no un inventario de pistas del transporte.

@@ -19,7 +19,7 @@ const parts=[audio,prefs,metadata,read("source/NativeAudioTracks.brs"),read("sou
     ...["GetAudioChoices","ApplyAudioChoice","VodMenuSourcePending","VodVariantAudioTokens",
         "GetActiveAudioTrackId","LangName","SingleLangName","CurPos"].map(name=>routine(player,name)),
     ...["DynamicAudioInventoryTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
-parts.push("function CheckSameLanguageChoices() as Boolean\nreturn " + phase.startsWith("same-language-") + "\nend function");
+parts.push("function CheckSameLanguageChoices() as Boolean\nreturn " + (phase === "green" || phase.startsWith("same-language-")) + "\nend function");
 const work=mkdtempSync(join(tmpdir(),"xpr-dynamic-audio-"));
 try {
     const entry=join(work,"Probe.brs");
@@ -31,6 +31,6 @@ try {
     process.stdout.write(result.stdout);
     const outcomes=[...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
     const expected=[...Array(14).fill("PASS"),...Array(4).fill(phase === "red" ? "FAIL" : "PASS")];
-    if (phase.startsWith("same-language-")) expected.push("PASS",phase.endsWith("-red")?"FAIL":"PASS",phase.endsWith("-red")?"FAIL":"PASS","PASS","PASS");
+    if (phase === "green" || phase.startsWith("same-language-")) expected.push("PASS",phase.endsWith("-red")?"FAIL":"PASS",phase.endsWith("-red")?"FAIL":"PASS","PASS","PASS");
     assert.deepEqual(outcomes,expected);
 } finally {rmSync(work,{recursive:true,force:true});}
