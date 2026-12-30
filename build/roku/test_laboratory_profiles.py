@@ -47,7 +47,7 @@ class LaboratoryProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unqualified or pending"):
             select_laboratory("d" * 40)
 
-    def test_unimplemented_recipe_cannot_be_selected_by_editing_profile(self):
+    def test_unapproved_red_cannot_be_selected_by_editing_profile(self):
         from laboratory_profiles import NEXT_PROFILE_PATH
         import json
         from unittest.mock import patch
@@ -62,5 +62,5 @@ class LaboratoryProfileTests(unittest.TestCase):
             return read_bytes(path)
 
         with patch.object(type(NEXT_PROFILE_PATH), "read_bytes", read_override):
-            with self.assertRaisesRegex(ValueError, "Unqualified or pending LAB-0012 functional recipe"):
+            with self.assertRaisesRegex(ValueError, "Unqualified or pending LAB-0012 RED"):
                 select_laboratory("d" * 40)
