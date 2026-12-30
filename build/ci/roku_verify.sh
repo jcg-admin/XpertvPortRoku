@@ -184,6 +184,7 @@ run_directed run_history_list_identity scope
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_catalog_cache green
+run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \

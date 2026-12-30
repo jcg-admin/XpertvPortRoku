@@ -65,6 +65,7 @@ RUNNERS = (
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),
+    ("run_catalog_context_retirement.mjs", "green"),
     ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
