@@ -35,6 +35,7 @@
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
     <function name="CommitVodReturnProgress" />
+    <function name="TakeVodCompletedEpisode" />
     <field id="vodRetainedPauseStatus" type="string" value="idle" />
     <function name="RequestVodRetainedPause" />
     <function name="CancelVodRetainedPause" />

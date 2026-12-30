@@ -248,6 +248,7 @@ sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
     m.vodWatchAttemptScope = CurrentWatchScope()
+    m.vodCompletedEpisode = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
     if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
@@ -1820,7 +1821,7 @@ sub OnVideoState(event as Object)
     end if
     if m.osdMode = "vod"
         ' Sólo un nuevo intento explícito puede volver a abrir un VOD terminal.
-        if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
+        if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then return
         ' El video sigue siendo de la sesión previa hasta la respuesta.
         if m.bridgeTask <> invalid then return
     end if

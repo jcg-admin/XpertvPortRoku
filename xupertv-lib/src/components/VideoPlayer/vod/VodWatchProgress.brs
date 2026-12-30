@@ -135,6 +135,16 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
         if duration = invalid or duration <> confirmed.duration then return
         if duration - confirmed.position > 2 then return
         confirmed.completed = true
+        navigation = m.top.episodeNavigation
+        if m.positionHasNoticeEpoch = true and confirmed.scope = CurrentWatchScope()
+            if Type(navigation) = "roAssociativeArray" and navigation.epoch <> invalid
+                if confirmed.contentId = navigation.contentId and confirmed.seriesId = navigation.seriesId and confirmed.seriesId <> ""
+                    if IsWatchProgressId(navigation.nextId, false) and navigation.nextId <> confirmed.contentId
+                        m.vodCompletedEpisode = {owner:confirmed, epoch:navigation.epoch, targetId:navigation.nextId}
+                    end if
+                end if
+            end if
+        end if
         m.vodWatchProgressConfirmed = invalid
         SaveVodWatchProgress(confirmed, now, true)
     else if state = "return"
@@ -208,4 +218,25 @@ function ResolveExplicitVodResume(request as Dynamic, contentId as String, serie
     position = ReadVodWatchPosition(contentId, seriesId)
     if position = invalid or position <> request.position then return 0
     return position
+end function
+
+
+function TakeVodCompletedEpisode() as Dynamic
+    ' Consumir la prueba antes de cambiar de título; no reutilizar registro.
+    completion = m.vodCompletedEpisode
+    m.vodCompletedEpisode = invalid
+    if completion = invalid then return invalid
+    owner = completion.owner
+    if not IsWatchScope(owner.scope) or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodWatchAttemptScope then return invalid
+    if m.osdMode <> "vod" or m.vodPlaybackState <> "PLAYBACK_FINISHED" or m.vodSourceInstalled <> true then return invalid
+    if m.video = invalid or m.video.content = invalid or m.video.state <> "finished" or m.top.state <> "finished" then return invalid
+    if m.vodGen <> owner.generation or m.audioMenuPlaybackSerial <> owner.attempt then return invalid
+    if m.rendererVodTitle <> owner.contentId or m.rendererVodSeries <> owner.seriesId then return invalid
+    if m.top.vodContentId <> owner.contentId or m.top.vodSeriesContentId <> owner.seriesId then return invalid
+    navigation = m.top.episodeNavigation
+    if Type(navigation) <> "roAssociativeArray" then return invalid
+    if navigation.epoch <> completion.epoch or navigation.contentId <> owner.contentId or navigation.seriesId <> owner.seriesId or navigation.nextId <> completion.targetId then return invalid
+    ' Revocar el aviso terminal antes de que Home asigne el sucesor.
+    m.top.state = "loading"
+    return {epoch:completion.epoch,contentId:owner.contentId,seriesId:owner.seriesId,targetId:completion.targetId,direction:"next"}
 end function
