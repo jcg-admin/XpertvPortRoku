@@ -215,3 +215,28 @@ Estas lecturas no acreditan tiempos, imagen ni audio físicos.
 
 No se ejecutaron los ejemplos ni se copiaron código, recursos o
 direcciones de medios.
+
+Centrado de indicadores y tamaño de la región
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la misma copia verificada de samples2 se consultaron los manifiestos
+y los siguientes miembros, sin ejecutar ni extraer activos:
+
+* ``media/PanelSet_and_Video.zip``, versión 1.0.2:
+  ``components/LoadingIndicator/LoadingIndicator.brs`` (28–44, 54–73,
+  88–96) observa dimensiones del padre, calcula proporciones y centra
+  el conjunto dentro de la región. No se trasladan animaciones.
+* ``ux components/widgets/BusySpinnerExample.zip``, versión 1.0.0:
+  ``components/busyspinnerscene.xml`` (15–25) observa la carga del
+  Poster nativo y usa sus dimensiones para centrar el spinner.
+* ``ux components/screen elements/layout_groups/LayoutGroupExample.zip``,
+  versión 1.0.0: ``components/layoutgroup.xml`` (14, 23–29) distingue
+  foco y cálculo de centro mediante rectángulos medidos.
+
+Aplicación propia en d6745279: caja nativa explícita sólo para el
+spinner de VideoPlayer, centrada respecto al viewport visible y no
+al Video ampliado por zoom, con separación del aviso. Los demás
+consumidores mantienen sus dimensiones predeterminadas. RED de
+geometría 2/5, GREEN 5/5 más dos controles de tamaño y control
+nativo simulado; no acredita dibujo, foco o rotación en Roku físico.
+No se copiaron código, recursos ni direcciones de los ejemplos.
