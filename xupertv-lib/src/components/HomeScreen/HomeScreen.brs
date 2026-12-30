@@ -1410,6 +1410,7 @@ function ReadLastLiveRows(reg as Object) as Dynamic
     return safe
 end function
 function LastLiveLoad() as Dynamic
+    if m.lastLivePersistenceSuspended = true then return invalid
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return invalid
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -1434,6 +1435,7 @@ end function
 sub SavePendingLive()
     data = m.pendingLiveSave
     m.pendingLiveSave = invalid
+    if m.lastLivePersistenceSuspended = true then return
     record = ProjectLastLiveRecord(data)
     if record = invalid then return
     if record.scope <> CurrentWatchScope() or record.provider <> LiveProviderId() then return
@@ -1441,10 +1443,6 @@ sub SavePendingLive()
     m.liveSessionChannelId = record.channelId
     m.liveSessionCatId = record.categoryId
     m.savedLiveCatIdx = m.catIdx
-    if sig = m.lastSavedSignature
-        if Type(data.historyItem) = "roAssociativeArray" and SafeStr(data.historyItem.channelCode) = record.channelCode then HistoryAdd(data.historyItem,"live",true)
-        return
-    end if
     reg = CreateObject("roRegistrySection", "jglcustoms")
     rows = ReadLastLiveRows(reg)
     if rows = invalid then return
@@ -1454,17 +1452,57 @@ sub SavePendingLive()
     end for
     encoded = FormatJson(out)
     ' Conserva el registro histórico sin asignarle una cuenta desconocida.
-    if Len(encoded) > 32768 or CurrentWatchScope() <> record.scope then return
+    if Len(encoded) > 32768 or CurrentWatchScope() <> record.scope or LiveProviderId() <> record.provider then return
+    existed = reg.Exists("lastLiveScopedV1")
     existing = ""
-    if reg.Exists("lastLiveScopedV1") then existing = reg.Read("lastLiveScopedV1")
-    if existing <> encoded
-        if not reg.Write("lastLiveScopedV1", encoded) then return
+    if existed then existing = reg.Read("lastLiveScopedV1")
+    if CurrentWatchScope() <> record.scope or LiveProviderId() <> record.provider then return
+    accepted = true
+    if not existed or existing <> encoded
+        accepted = reg.Write("lastLiveScopedV1", encoded)
     end if
-    if not reg.Flush() then return
+    if accepted then accepted = LastLiveRegistryMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = record.scope and LiveProviderId() = record.provider
+    if accepted then accepted = reg.Flush()
+    if accepted then accepted = LastLiveRegistryMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = record.scope and LiveProviderId() = record.provider
+    if not accepted
+        ' No dejar bytes provisionales como si fueran el canal confirmado.
+        if not RestoreLastLiveRegistry(reg,existed,existing)
+            m.lastLivePersistenceSuspended = true
+            m.startupRecord = invalid
+            m.lastSavedSignature = ""
+        end if
+        return
+    end if
     m.lastSavedSignature = sig
     m.startupRecord = record
-    if Type(data.historyItem) = "roAssociativeArray" and SafeStr(data.historyItem.channelCode) = record.channelCode then HistoryAdd(data.historyItem,"live",true)
+    if Type(data.historyItem) = "roAssociativeArray"
+        if SafeStr(data.historyItem.channelCode) = record.channelCode and LiveStableId(data.historyItem) = record.channelId
+            HistoryAdd(data.historyItem,"live",true)
+        end if
+    end if
 end sub
+function LastLiveRegistryMatches(reg as Object, existed as Boolean, raw as String) as Boolean
+    if reg.Exists("lastLiveScopedV1") <> existed then return false
+    if not existed then return true
+    return reg.Read("lastLiveScopedV1") = raw
+end function
+function RestoreLastLiveRegistry(reg as Object, existed as Boolean, raw as String) as Boolean
+    if not LastLiveRegistryMatches(reg,existed,raw)
+        restored = false
+        if existed
+            restored = reg.Write("lastLiveScopedV1",raw)
+        else
+            restored = reg.Delete("lastLiveScopedV1")
+        end if
+        if not restored then return false
+    end if
+    if not LastLiveRegistryMatches(reg,existed,raw) then return false
+    if not reg.Flush() then return false
+    return LastLiveRegistryMatches(reg,existed,raw)
+end function
+
 function ReadFavoriteGroups(reg as Object) as Dynamic
     if reg = invalid then return invalid
     if not reg.Exists("favoritesScopedV1") then return []

@@ -1,4 +1,5 @@
 function CurrentWatchScope() as Dynamic
+    if GetGlobalAA().fixtureScope <> invalid then return GetGlobalAA().fixtureScope
     return m.scope
 end function
 function LiveProviderId() as String
@@ -11,11 +12,34 @@ function RegistryRead(key as String) as String
     return m.data[key]
 end function
 function RegistryWrite(key as String, value as String) as Boolean
-    m.data[key] = value
     m.writes++
+    if m.rejectRestore = true and m.writes >= m.rejectRestoreAt then return false
+    m.data[key] = value
+    if m.changeScopeOnWrite = true then
+        m.changeScopeOnWrite = false
+        GetGlobalAA().fixtureScope = GetGlobalAA().successorScope
+    end if
+    if m.failWrite = true
+        m.failWrite = false
+        return false
+    end if
     return true
 end function
 function RegistryFlush() as Boolean
+    m.flushes++
+    if m.failFlush = true
+        m.failFlush = false
+        return false
+    end if
+    if m.corruptOnFlush = true
+        m.corruptOnFlush = false
+        m.data.lastLiveScopedV1 = "[]"
+    end if
+    return true
+end function
+function RegistryDelete(key as String) as Boolean
+    if m.rejectRestore = true then return false
+    m.data.Delete(key)
     return true
 end function
 function FakeRegistry() as Object
@@ -59,7 +83,7 @@ sub Main()
     a="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     b="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     legacy=FormatJson({provider:"provider",categoryId:"5",channelId:"legacy"})
-    m.registry={data:{lastLive:legacy},writes:0,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush}
+    m.registry={data:{lastLive:legacy},writes:0,flushes:0,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,Delete:RegistryDelete}
     m.scope=a
     check_value("Unbound legacy last channel is not restored", invalid, LastLiveLoad())
     ArrangeRecord(a,"7","channel-a")
@@ -99,5 +123,83 @@ sub Main()
     ArrangeRecord(a,"11","channel-a")
     SavePendingLive()
     check_value("Ambiguous persisted records remain untouched", corrupt, m.registry.data.lastLiveScopedV1)
+    if TestFailedStorage() then CheckFailedStorage(a,b,legacy)
     print "FAILURES=";m.failures
+end sub
+
+sub HistoryAdd(item as Object, kind as String, confirmed=false as Boolean)
+    m.historyCalls++
+end sub
+sub PrepareStorage(scope as String, legacy as String)
+    GetGlobalAA().fixtureScope = invalid
+    m.scope=scope
+    m.registry={data:{lastLive:legacy},writes:0,flushes:0,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,Delete:RegistryDelete}
+    m.lastSavedSignature=""
+    m.lastLivePersistenceSuspended=false
+    m.startupRecord=invalid
+    m.historyCalls=0
+end sub
+sub ArrangeStorage(scope as String, code as String)
+    ArrangeRecord(scope,"7",code)
+    m.pendingLiveSave.historyItem={id:"shared",channelCode:code}
+end sub
+sub CheckFailedStorage(a as String,b as String,legacy as String)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    SavePendingLive()
+    raw=m.registry.data.lastLiveScopedV1
+    sig=m.lastSavedSignature
+    ArrangeStorage(a,"second")
+    m.registry.failFlush=true
+    SavePendingLive()
+    loaded=LastLiveLoad()
+    check_value("Failed flush restores exact old singleton and confirmed marker",true,m.registry.data.lastLiveScopedV1=raw and loaded<>invalid and loaded.channelCode="first" and m.startupRecord.channelCode="first" and m.lastSavedSignature=sig and m.historyCalls=1)
+    ArrangeStorage(a,"second")
+    SavePendingLive()
+    check_value("Later actual confirmation retries from restored record",true,LastLiveLoad().channelCode="second" and m.historyCalls=2)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    m.registry.failFlush=true
+    SavePendingLive()
+    check_value("Failed first flush restores absent key",true,not m.registry.Exists("lastLiveScopedV1") and LastLiveLoad()=invalid and m.historyCalls=0)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    SavePendingLive()
+    raw=m.registry.data.lastLiveScopedV1
+    ArrangeStorage(a,"second")
+    m.registry.failWrite=true
+    SavePendingLive()
+    check_value("Write rejection after staging restores old bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1)
+    ArrangeStorage(a,"second")
+    m.registry.corruptOnFlush=true
+    SavePendingLive()
+    check_value("Readback mismatch restores old bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1)
+    ArrangeStorage(a,"first")
+    m.pendingLiveSave.historyItem.id="unrelated"
+    SavePendingLive()
+    check_value("Matching code but different stable ID cannot confirm history",1,m.historyCalls)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    SavePendingLive()
+    raw=m.registry.data.lastLiveScopedV1
+    ArrangeStorage(a,"second")
+    m.registry.failFlush=true
+    m.registry.rejectRestore=true
+    m.registry.rejectRestoreAt=3
+    SavePendingLive()
+    check_value("Uncertain rollback denies restore and clears startup",true,LastLiveLoad()=invalid and m.startupRecord=invalid and m.historyCalls=1 and m.registry.flushes=2)
+    writes=m.registry.writes
+    ArrangeStorage(a,"third")
+    SavePendingLive()
+    check_value("Uncertain rollback suspends later writes",true,m.registry.writes=writes and LastLiveLoad()=invalid)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    SavePendingLive()
+    raw=m.registry.data.lastLiveScopedV1
+    ArrangeStorage(a,"second")
+    GetGlobalAA().successorScope=b
+    m.registry.changeScopeOnWrite=true
+    SavePendingLive()
+    check_value("Scope changes during write prohibit confirmation and restore bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1 and LastLiveLoad()=invalid)
+    GetGlobalAA().fixtureScope=invalid
 end sub

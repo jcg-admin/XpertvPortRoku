@@ -33,7 +33,15 @@ function LiveRegistryWrite(key as String, raw as String) as Boolean
 end function
 function LiveRegistryFlush() as Boolean
     m.flushes++
-    return not m.refuseFlush
+    if m.refuseFlush
+        m.refuseFlush = false
+        return false
+    end if
+    return true
+end function
+function LiveRegistryDelete(key as String) as Boolean
+    m.raw = ""
+    return true
 end function
 sub ArrangeLiveLast()
     m.player = {id:"active",visible:true,state:"playing",stateGeneration:2,IsSameNode:PlayerSame}
@@ -45,8 +53,9 @@ sub ArrangeLiveLast()
     m.recoveryState = "LOADING"
     m.switchingLive = true
     m.startupPlayback = true
-    m.registry = {raw:"",writes:0,refuse:false,flushes:0,refuseFlush:false,Exists:LiveRegistryExists,Read:LiveRegistryRead,Write:LiveRegistryWrite,Flush:LiveRegistryFlush}
+    m.registry = {raw:"",writes:0,refuse:false,flushes:0,refuseFlush:false,Exists:LiveRegistryExists,Read:LiveRegistryRead,Write:LiveRegistryWrite,Flush:LiveRegistryFlush,Delete:LiveRegistryDelete}
     m.lastSavedSignature = ""
+    m.lastLivePersistenceSuspended = false
     m.pendingLiveSave = {scope:CurrentWatchScope(),provider:"fixture",categoryId:"7",channelId:"successor",channelCode:"successor-code",protected:false}
     m.catIdx = 1
 end sub
@@ -83,11 +92,11 @@ sub Main()
     m.registry.refuseFlush = true
     record = m.pendingLiveSave
     OnPlayerState(Notice(m.player,"playing"))
-    check_value("Failed flush leaves the signature unconfirmed", true, m.lastSavedSignature = "" and m.registry.flushes = 1)
+    check_value("Failed flush leaves the signature unconfirmed", true, m.lastSavedSignature = "" and m.registry.flushes = 2 and m.registry.raw = "")
     m.pendingLiveSave = record
     m.registry.refuseFlush = false
     OnPlayerState(Notice(m.player,"playing"))
-    check_value("A later confirmation retries flush even when bytes match", true, m.registry.flushes = 2 and m.registry.writes = 1 and m.lastSavedSignature <> "")
+    check_value("A later confirmation retries after restoring absent key", true, m.registry.flushes = 3 and m.registry.writes = 2 and m.lastSavedSignature <> "")
     ArrangeLiveLast()
     m.player.state = "error"
     OnPlayerState(Notice(m.player,"error"))
