@@ -2452,6 +2452,14 @@ sub MakeLiveBrowser(categoryStatus = "" as String)
         activePreview: activePreview, playingCode: playingCode, playerVisible: m.player.visible,
         canExpandPreview: canExpandPreview, canFavoritePreview: canFavoritePreview
     }
+    if categoryStatus = "" and m.NAV[m.navIdx].id = "vivo" and LiveCategorySearchOwner() <> invalid
+        result = LiveCategorySearchProjection()
+        view.searchAvailable = true
+        view.searchQuery = result.query
+        view.rows = result.rows
+        view.gridIdx = result.cursor
+        view.rowOffset = result.offset
+    end if
     RenderLiveBrowser(m.gridArea, view)
 end sub
 sub EnsureLiveChannelVisible()
@@ -5149,6 +5157,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.navIdx and m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     if i <> m.navIdx and m.NAV[m.navIdx].id = "search" then RememberSearchNavigation()
@@ -5352,6 +5361,7 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub ChooseCat(i as Integer)
     if i < 0 or i >= m.categories.Count() then return
+    if i <> m.catIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     if i <> m.catIdx then m.homeRecentScope = invalid
     if i <> m.catIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
@@ -5811,6 +5821,9 @@ function HandleRemoteKey(key as String) as Boolean
         if not embeddedLive then return true
     end if
     if m.vodDetailMode <> "" then return HandleVodDetailKey(key)
+    if m.NAV[m.navIdx].id = "vivo" and m.gridState = "ready" and not m.liveFullscreen
+        if HandleLiveCategorySearchKey(key) then return true
+    end if
     if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true
         if HandleSearchTypeKey(key) then return true
     end if
@@ -6371,6 +6384,8 @@ sub RetireCatalogContext()
     m.catCache = {}
     m.itemCache = {}
     m.liveCatalogCacheStamps = invalid
+    m.liveSearch = invalid
+    if m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     m.catCacheOrder = []
     m.itemCacheOrder = []
     m.vodPageCache = invalid
