@@ -109,6 +109,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckHomeFavoriteShelves()
+        ExerciseHomeFavoriteShelves()
+        print "FAILURES="; m.failures
+        return
+    end if
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     m.reg = {data:{favoritesScopedV1:FormatJson([{scope:m.scope,items:[{channelCode:"same",name:"Channel"}],vodItems:[{contentId:"same",name:"Movie",_vodFavKind:"movie"},{contentId:"same",name:"Series",programType:"teleplay",_vodFavKind:"series"},{contentId:"locked",name:"Locked",isLock:true,_vodFavKind:"movie"}]},{scope:other,items:[{channelCode:"other"}]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
@@ -323,4 +328,106 @@ sub ExerciseVodPreservation(other as String)
     end for
     check_value("Locked duplicate remains untouched and hidden",true,found)
     check_value("Other scope remains intact",FormatJson([foreign]),FormatJson(groups[1].vodItems))
+end sub
+
+
+' Catálogo de prueba: la única petición de exploración queda contada.
+function HomeContinueWatchingRows() as Object
+    return []
+end function
+function RestoreVodPageCache(now as Integer) as Boolean
+    return false
+end function
+sub LoadVodPage(page as Integer)
+    m.remotePages++
+end sub
+function VodCodecForItem(row as Object) as String
+    return ""
+end function
+sub EnsureRowVisible()
+end sub
+
+function FixtureHomeShelfIndex(shelf as String) as Integer
+    for idx = 0 to m.categories.Count()-1
+        if m.categories[idx].homeShelf = shelf then return idx
+    end for
+    return -1
+end function
+sub SelectHomeFavoriteFixtureShelf(shelf as String)
+    idx = FixtureHomeShelfIndex(shelf)
+    if idx < 0
+        ' Permite reproducir la ruta inexistente sin inventar filas productivas.
+        m.categories.Push({name:shelf,homeShelf:shelf,tag:""})
+        idx = m.categories.Count()-1
+    end if
+    m.catIdx = idx
+    LoadItemsForCurrentCategory()
+end sub
+
+sub ExerciseHomeFavoriteShelves()
+    scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope = scope
+    movie = {contentId:"same",name:"Movie",_vodFavKind:"movie"}
+    second = {contentId:"second",name:"Second movie",_vodFavKind:"movie"}
+    series = {contentId:"same",name:"Series",programType:"teleplay",_vodFavKind:"series"}
+    locked = {contentId:"locked",name:"Locked",isLock:true,_vodFavKind:"movie"}
+    foreign = {contentId:"foreign",name:"Other context",_vodFavKind:"movie"}
+    m.reg = {data:{favoritesScopedV1:FormatJson([{scope:scope,items:[{channelCode:"live",name:"Channel"}],vodItems:[movie,second,series,locked]},{scope:other,items:[],vodItems:[foreign]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
+    FavLoad(true)
+    m.NAV = [{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx = 0 : m.catIdx = 0 : m.gridIdx = 0 : m.rowOffset = 0 : m.region = "nav"
+    m.items = [] : m.rawItems = [] : m.vodFilter = "all" : m.remotePages = 0 : m.tunes = 0
+    m.player = {visible:false,channelCode:""}
+    m.top = {visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    LoadCategoriesForSection()
+    check_value("Inicio exposes both real typed VOD favorite shelves",true,FixtureHomeShelfIndex("favorite-movie")>=0 and FixtureHomeShelfIndex("favorite-series")>=0)
+    check_value("Empty Continue still falls back to genuine catalog",true,m.categories[m.catIdx].homeShelf="explore" and m.remotePages=1)
+    remote = m.remotePages
+    SelectHomeFavoriteFixtureShelf("favorite-movie")
+    check_value("Movie shelf is local and projects only admitted movies",true,m.remotePages=remote and m.items.Count()=2)
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    check_value("Movie shelf never exposes locked or foreign descriptors",true,m.items.Count()=2 and m.items[0].name="Movie" and m.items[1].name="Second movie")
+    remote = m.remotePages
+    SelectHomeFavoriteFixtureShelf("favorite-series")
+    check_value("Series shelf is local and distinguishes the same child ID",true,m.remotePages=remote and m.items.Count()=1 and m.items[0].name="Series")
+    if m.items.Count()<>1 then m.items=FavoriteVodRows("series") : m.rawItems=m.items : m.gridState="ready"
+    OpenItem(0)
+    check_value("Explicit Series choice opens detail instead of tuning",true,m.opened<>invalid and m.opened.name="Series" and m.tunes=0)
+    SelectHomeFavoriteFixtureShelf("favorite-movie")
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.gridIdx=1
+    reordered=m.vodFavList.Shift()
+    m.vodFavList.Push(reordered)
+    LoadItemsForCurrentCategory()
+    chosen=invalid
+    if m.gridIdx>=0 and m.gridIdx<m.items.Count() then chosen=m.items[m.gridIdx]
+    check_value("Returning to the local shelf preserves the selected content ID",true,chosen<>invalid and chosen.contentId="second")
+    if m.items.Count()<>2 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.gridIdx=0 : m.region="grid"
+    removedId=m.items[0].contentId
+    m.top.scene.dialog=invalid
+    ShowVodFavoriteOptions()
+    dlg=m.vodFavoriteDialog
+    check_value("Home favorite options are explicit and cancel-first",true,dlg<>invalid and dlg.buttons[0]="Cancelar" and dlg.buttons[1]="Quitar de Favoritos")
+    SelectFavoriteAction(dlg,0)
+    check_value("Cancel retains the favorite and no playback begins",true,FavoriteVodRows("movie").Count()=2 and m.tunes=0)
+    m.top.scene.dialog=invalid
+    ShowVodFavoriteOptions()
+    SelectFavoriteAction(m.vodFavoriteDialog)
+    stillVisible=false
+    for each row in m.items
+        if row.contentId=removedId then stillVisible=true
+    end for
+    check_value("Successful removal refreshes the visible Home favorite shelf",true,m.items.Count()=1 and not stillVisible)
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    check_value("Removal preserves series, Live and foreign context",true,FavoriteVodRows("series").Count()=1 and m.favList.Count()=1 and groups[1].vodItems[0].contentId="foreign")
+    if m.items.Count()<>1 then m.items=FavoriteVodRows("movie") : m.rawItems=m.items : m.gridState="ready"
+    m.scope=other : m.opened=invalid : m.gridIdx=0
+    OpenItem(0)
+    check_value("Local scope switch cannot open the previously visible favorite",invalid,m.opened)
+    check_value("Scope switch refreshes only the current context favorite rows",true,m.items.Count()=1 and m.items[0].contentId="foreign")
+    FavLoad(true)
+    LoadCategoriesForSection()
+    check_value("No empty Series shelf is invented for this context",true,FixtureHomeShelfIndex("favorite-series")<0 and m.tunes=0)
 end sub
