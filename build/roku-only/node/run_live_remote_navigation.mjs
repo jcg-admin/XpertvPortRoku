@@ -25,6 +25,7 @@ const parts = [
   readFileSync(new URL("LiveRemoteNavigationFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
+if(navigation.includes("LiveFavoriteRestrictionAllowed(")) parts.push(routine(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed"),routine(home,"HasVodSeasonRestrictionShape"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-remote-navigation-"));
 try {
   const program = join(dir, "probe.brs");

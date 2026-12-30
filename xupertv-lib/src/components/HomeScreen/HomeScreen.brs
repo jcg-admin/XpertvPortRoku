@@ -1291,18 +1291,26 @@ sub FavLoad(reload = false as Boolean)
         end if
     end for
     for each it in arr
-        if Type(it) = "roAssociativeArray" and HasValidCatalogIdentity(it)
-            code = ItemCode(it)
-            if code <> "" and not IsLocked(it) and m.favs[code] = invalid
-                m.favList.Push(it)
-                m.favs[code] = it
+        descriptor = ProjectLiveFavoriteDescriptor(it,scope)
+        if descriptor <> invalid
+            code = descriptor.channelCode
+            if m.favs[code] = invalid
+                m.favList.Push(descriptor)
+                m.favs[code] = descriptor
             end if
         end if
     end for
+    if CurrentWatchScope() <> scope
+        m.favList = []
+        m.favs = {}
+        m.vodFavList = []
+        m.vodFavs = {}
+        return
+    end if
     m.favoritesScope = scope
     m.favoritesPersistenceSuspended = false
 end sub
-function FavSave(candidate = invalid as Dynamic) as Boolean
+function FavSave(candidate = invalid as Dynamic, removedCode = invalid as Dynamic) as Boolean
     if m.favoritesPersistenceSuspended = true then return false
     scope = m.favoritesScope
     if not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
@@ -1311,15 +1319,20 @@ function FavSave(candidate = invalid as Dynamic) as Boolean
     reg = CreateObject("roRegistrySection", "jglcustoms")
     groups = ReadFavoriteGroups(reg)
     if groups = invalid then return false
-    entry = {scope:scope, items:candidate}
+    previous = []
+    entry = {scope:scope,items:[]}
     out = [entry]
     for each group in groups
         if group.scope <> scope
             out.Push(group)
-        else if group.vodItems <> invalid
-            entry.vodItems = group.vodItems
+        else
+            previous = group.items
+            if group.vodItems <> invalid then entry.vodItems = group.vodItems
         end if
     end for
+    merged = MergeLiveFavoriteRows(previous,candidate,removedCode,scope)
+    if merged = invalid then return false
+    entry.items = merged
     encoded = FormatJson(out)
     ' No desplazar otra cuenta ni confirmar el cambio antes del guardado.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return false
@@ -1341,7 +1354,7 @@ end function
 
 function FavItems() as Object
     if m.favoritesPersistenceSuspended = true then return []
-    if m.favoritesScope <> invalid and m.favoritesScope <> CurrentWatchScope() then return []
+    if m.favoritesScope = invalid or m.favoritesScope <> CurrentWatchScope() then return []
     out = []
     for each it in m.favList
         out.Push(it)
@@ -1349,7 +1362,7 @@ function FavItems() as Object
     return out
 end function
 function IsChannelFav(it as Object) as Boolean
-    if m.favoritesPersistenceSuspended = true then return false
+    if m.favoritesPersistenceSuspended = true or m.favoritesScope = invalid or m.favoritesScope <> CurrentWatchScope() then return false
     if it = invalid then return false
     code = ItemCode(it)
     return (code <> "" and m.favs[code] <> invalid)
@@ -1426,37 +1439,45 @@ end sub
 function ToggleFavItem(it as Object) as Dynamic
     scope = CurrentWatchScope()
     if m.favoritesPersistenceSuspended = true or not IsWatchScope(scope) or m.favoritesScope <> scope then return invalid
-    if it = invalid or IsLocked(it) or not HasValidCatalogIdentity(it) then return invalid
-    if it._historyScope <> invalid and it._historyScope <> scope then return invalid
-    code = ItemCode(it)
+    descriptor = ProjectLiveFavoriteDescriptor(it,scope)
+    if descriptor = invalid then return invalid
+    code = descriptor.channelCode
     if code = "" or m.favList = invalid then return invalid
     candidate = []
     removed = false
     for each existing in m.favList
-        if ItemCode(existing) = code
-            removed = true
-        else
-            candidate.Push(existing)
+        projected = ProjectLiveFavoriteDescriptor(existing,scope)
+        if projected <> invalid
+            if projected.channelCode = code
+                removed = true
+            else
+                candidate.Push(projected)
+            end if
         end if
     end for
     if not removed
-        copy = ParseJson(FormatJson(it))
-        if copy = invalid then return invalid
+        copy = descriptor
         if copy._favColumnId = invalid or CoerceInteger(copy._favColumnId) <= 0
             colId = 76182
             catNm = "TV en vivo"
             if m.catIdx >= 0 and m.catIdx < m.categories.Count() and not IsFavCat(m.categories[m.catIdx])
                 colId = GetCatId(m.categories[m.catIdx])
-                catNm = SafeStr(m.categories[m.catIdx].name)
-            else if it._historyColumnId <> invalid and CoerceInteger(it._historyColumnId) > 0
-                colId = CoerceInteger(it._historyColumnId)
+                label = LiveFavoriteText(m.categories[m.catIdx].name,128)
+                if label <> invalid then catNm = label
+            else
+                historyColumn = LiveFavoriteColumn(it._historyColumnId)
+                if historyColumn <> invalid then colId = historyColumn
             end if
-            copy["_favColumnId"] = colId
-            copy["_favCategoryName"] = catNm
+            safeColumn = LiveFavoriteColumn(colId)
+            if safeColumn <> invalid then copy["_favColumnId"] = safeColumn
+            safeCategory = LiveFavoriteText(catNm,128)
+            if safeCategory <> invalid then copy["_favCategoryName"] = safeCategory
         end if
         candidate.Unshift(copy)
     end if
-    if not FavSave(candidate) then return invalid
+    removedCode = invalid
+    if removed then removedCode = code
+    if not FavSave(candidate,removedCode) then return invalid
     if CurrentWatchScope() <> scope then return invalid
     m.favList = candidate
     m.favs = {}
@@ -2257,11 +2278,12 @@ end function
 function CanFavoriteLivePreview() as Boolean
     owner = m.livePreviewOwner
     if owner = invalid or owner.protected then return false
-    if SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) or IsLocked(owner.item) then return false
+    if not LiveFavoriteRestrictionAllowed(owner.item) then return false
+    if LiveFavoriteIdentity(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
     playingIdx = LivePreviewRow()
     if playingIdx = -2 then return false
     if playingIdx >= 0
-        if IsLocked(m.items[playingIdx]) or IsLivePreviewCategoryProtected() then return false
+        if not LiveFavoriteRestrictionAllowed(m.items[playingIdx]) or IsLivePreviewCategoryProtected() then return false
     end if
     return true
 end function
@@ -4802,7 +4824,7 @@ sub ToggleFav()
         owner = m.livePreviewOwner
         it = {}
         it.Append(owner.item)
-        if it._favColumnId = invalid or CoerceInteger(it._favColumnId) <= 0
+        if LiveFavoriteColumn(it._favColumnId) = invalid
             it["_favColumnId"] = owner.columnId
             it["_favCategoryName"] = owner.categoryName
         end if
@@ -4812,7 +4834,7 @@ sub ToggleFav()
         if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return
     end if
     if navId = "history" and SafeStr(it._historyKind) = "vod" then return
-    if IsLocked(it) then return
+    if not LiveFavoriteRestrictionAllowed(it) then return
     if ItemCode(it) = "" then return
     added = ToggleFavItem(it)
     if added = invalid

@@ -19,6 +19,7 @@ const code=[...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistry
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))];
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"),routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"));
 code.push(`function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith("live-descriptor-")}\nend function`,
  `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));

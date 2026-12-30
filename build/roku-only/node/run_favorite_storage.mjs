@@ -27,6 +27,11 @@ const code = [
   ...["FavoriteStorageFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
 ];
+if(readFileSync(join(source,home),"utf8").includes("ProjectLiveFavoriteDescriptor(")) {
+  code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),
+    ...read(home,["HasVodSeasonRestrictionShape"]),...read("source/WatchPersistenceContext.brs",["WatchContextId"]),
+    ...read("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]));
+}
 const lab = mkdtempSync(join(tmpdir(), "xpr-favorite-storage-"));
 try {
   const probe = join(lab, "Probe.brs");
