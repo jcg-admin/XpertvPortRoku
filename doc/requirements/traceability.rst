@@ -2378,3 +2378,19 @@ propia integración y recálculo. No se modifica el censo histórico
 233 del último libro ni se presenta un nuevo Excel. El ancestro
 13aae673e58e478e7b4d98e19ac7b72e5c5384dc sigue no disponible;
 RTM VISTA PREVIA. No se trasladan resultados Linux a Roku.
+
+Complemento local de SUB-01 y RES-01
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+88a815d3 reproduce siete fallas de espera y propiedad en la
+descarga de subtítulos (26 PASS, siete FAIL); 65ed6f76 valida
+33/33 y conserva los controles independientes de asignación,
+codificación, límites, selección y caché. El Task utiliza una
+sola transferencia asíncrona con plazo de 15 segundos, descarta
+eventos ajenos o no terminales, cancela y libera antes de
+limpiar, y presenta un estado de espera agotada depurado.
+No se acredita que el dispositivo real cancele o libere
+instantáneamente ni que renderice subtítulos; esas pruebas
+permanecen en la campaña física. La corrección de arnés
+4b244cab mantiene exacta la distinción diagnóstica en Ajustes
+y conserva las caracterizaciones históricas de conexión.
