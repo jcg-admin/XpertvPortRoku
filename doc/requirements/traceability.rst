@@ -100,3 +100,26 @@ Nota de cualificación XPR-TSK-ASIS-Q03-01
 CC08, CC19 y CC34 permanecen parciales: XML y referencias literales se verifican por revisión; aislamiento de compilación y activación legacy conservan sus límites.
 
 Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Vínculo del requisito autorizado con la evidencia de composición
+----------------------------------------------------------------
+
+Para la revisión de fuentes ``bb6163d95589e973b64990cfd47fb166c1a6cde4``,
+conservar la relación O1 → XPR-REQ-TOBE-ROKU-AUTONOMY →
+UC-01/UC-02 → C05/C06 en el registro estructurado existente. Las
+fuentes de ejecución distinguen:
+
+* ``build/ci/roku_verify.sh``: compilación app/lib independiente,
+  proyección plana de desarrollo y control de arranque con dobles.
+  No se atribuye cobertura física a ese resultado.
+* ``build/roku/embedded_library_build.py`` y
+  ``build/roku/embedded_host_build.py``: recetas que distinguen
+  archivo interior, archivo anfitrión y evidencias de cada fase;
+  requieren carril privado y compuertas vigentes. Su existencia no
+  confirma ejecución ni autoriza instalación o publicación estable.
+* ``research/media``: investigación aislada; no se suma a la evidencia
+  de los criterios nativos ni se incluye como insumo de LAB-0010.
+
+Conservar las huellas, revisiones y resultados en sus registros de
+evidencia originales. No se modifica el estado de aceptación de
+C05/C06, los criterios de autonomía ni BLD07 por esta conciliación.

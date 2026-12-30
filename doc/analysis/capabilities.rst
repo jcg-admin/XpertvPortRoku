@@ -71,3 +71,26 @@ de autoridad. El glosario y la correspondencia de técnicas de los
 apéndices A y B ayudan a elegir términos y controles; los apéndices
 C y D aportan contexto, no compuertas de XPR. Las páginas indicadas
 son los inicios de sección consignados en el índice del documento.
+
+Contraste con la composición y admisión actuales
+-----------------------------------------------
+
+Revisión de fuentes ``bb6163d95589e973b64990cfd47fb166c1a6cde4``:
+
+* CAP-01 y CAP-02: la biblioteca agrupa el Portal, la sesión y el
+  catálogo. La renovación y los dueños de respuestas se prueban con
+  eventos controlados; una sesión real sigue siendo un caso distinto.
+* CAP-03 y CAP-04: las rutas compatibles, el audio y los subtítulos
+  se verifican por controles de selección y estados. No se infiere
+  reproducción física, audio audible ni texto visible de esos controles.
+* CAP-06: la receta Modelo B separa verificación de archivo interior
+  y anfitrión; CI compila fuentes y prueba el flujo de activación
+  sintético. El ZIP, su instalación y su aceptación no se deducen
+  de un resultado de CI.
+* CAP-07: Bridge es complemento; el motor experimental Linux se conserva
+  fuera del producto. Un resultado del motor en Linux genérico o
+  emulado no cambia el soporte nativo ni los límites del canal.
+
+Los criterios vinculados y sus restricciones se conservan en
+:doc:`/requirements/functional-requirements` y el registro de
+autonomía estructurado; no se asignan nuevos IDs de capacidad.
