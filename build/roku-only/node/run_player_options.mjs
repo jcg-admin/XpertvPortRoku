@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green", "panel-red", "panel-green"].includes(phase),
   "Usage: node run_player_options.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -26,6 +26,8 @@ const pause = player.includes("TogglePlaybackPause(") ? (() => {
   return [routine(transport, "TogglePlaybackPause"), routine(transport, "PlaybackTransportAdmitted"), "sub FlashAV(message as String)\nend sub"];
 })() : [];
 const parts = [...pause,
+  phase === "panel-green" ? routine(player, "RenderTrackPanel") : "sub RenderTrackPanel()\nend sub",
+  `function CheckTrackPanel() as Boolean\nreturn ${phase.startsWith("panel-")}\nend function`,
   `function CheckMenuPauseOwner() as Boolean\nreturn ${phase.startsWith("pause-owner-")}\nend function`,routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
   readFileSync(new URL("player_options_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
@@ -42,6 +44,8 @@ try {
   const initialFails = phase === "red" ? 2 : 0;
   const expected = [...Array(initialFails).fill("FAIL"), ...Array(4-initialFails).fill("PASS")];
   if (phase.startsWith("pause-owner-")) expected.push(...Array(2).fill(phase.endsWith("-red") ? "FAIL" : "PASS"), "PASS");
+  if (phase.startsWith("panel-")) expected.push(...Array(4).fill(phase === "panel-red" ? "FAIL" : "PASS"));
+  if (phase === "panel-green") expected.push(...Array(3).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

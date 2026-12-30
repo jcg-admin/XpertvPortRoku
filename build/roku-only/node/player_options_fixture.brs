@@ -2,16 +2,30 @@ function BuildPlayerMenuRows() as Object
     return m.rows
 end function
 function GetSubListForMode(mode as String) as Object
+    if m.panelFixture = true
+        if mode = "audio" then return m.audioChoices
+        if mode = "subs" then return m.captionChoices
+    end if
     return [{id:"track",active:true}]
 end function
 function AudioMenuKey(rows as Object) as String
     return "fixture"
 end function
 sub RenderPlayerMenu()
+    if m.panelFixture = true
+        m.menuSubItems = GetSubListForMode(m.menuSubMode)
+        if m.menuSubMode = "audio" then m.menuAudioKey = AudioMenuKey(m.menuSubItems)
+        if m.menuSubMode = "subs" then m.menuSubtitleKey = SubtitleMenuKey(m.menuSubItems)
+    end if
 end sub
+function SubtitleMenuKey(items as Object) as String
+    return "fixture"
+end function
 sub QuickCycleRow(id as String, delta as Integer)
 end sub
 sub ApplySubItemChoice(mode as String, chosen as Object)
+    m.appliedMode = mode
+    m.appliedTrack = chosen.trackId
 end sub
 sub Main()
     m.failures = 0
@@ -37,6 +51,7 @@ sub Main()
     check_value("Back returns to the menu parent", "", m.menuSubMode)
     check_value("Back keeps the parent menu open", true, m.top.menuOpen)
     if CheckMenuPauseOwner() then CheckMenuPauseAdmission()
+    if CheckTrackPanel() then CheckTrackPanelFocus()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -57,4 +72,84 @@ sub CheckMenuPauseAdmission()
     m.video.state = "paused"
     handled = HandleMenuKey("OK")
     check_value("Menu pause row resumes an owned paused renderer", true, handled and m.video.control = "resume")
+end sub
+
+sub CheckTrackPanelFocus()
+    m.panelFixture = true
+    m.osdMode = "vod"
+    m.menuOpen = true
+    m.menuSubMode = "audio"
+    m.menuSubCursor = 0
+    m.rows = [{id:"audio",hasSub:true},{id:"subs",hasSub:true}]
+    m.audioChoices = [{kind:"native",trackId:"spa",label:"Español",active:true},{kind:"native",trackId:"eng",label:"Inglés"}]
+    m.captionChoices = [{kind:"off",trackId:"off",label:"Apagados",active:true},{kind:"srt",trackId:"srt",label:"SRT"}]
+    m.video = {content:{}}
+    m.appliedMode = ""
+    m.menuAudioDirty = false
+    m.menuSubtitleDirty = false
+    RenderPlayerMenu()
+    HandleMenuKey("right")
+    check_value("Right crosses from audio to captions without selecting", true, m.menuSubMode = "subs" and m.menuSubCursor = 0 and m.appliedMode = "")
+    HandleMenuKey("down")
+    HandleMenuKey("OK")
+    check_value("OK applies focused subtitle and keeps integrated panel open", true, m.menuSubMode = "subs" and m.appliedMode = "subs" and m.appliedTrack = "srt")
+    m.appliedMode = ""
+    HandleMenuKey("left")
+    check_value("Left crosses back to audio without selecting", true, m.menuSubMode = "audio" and m.menuSubCursor = 0 and m.appliedMode = "")
+    HandleMenuKey("back")
+    check_value("Back returns to playback menu without closing it", true, m.menuOpen and m.menuSubMode = "")
+    if m.appliedTrack = "srt" then CheckTrackPanelRender()
+
+end sub
+
+function CreatePanelChild(kind as String) as Object
+    child = {kind:kind}
+    m.children.Push(child)
+    return child
+end function
+function FormatMenuText(text as String, size as Integer, bold as Boolean) as Object
+    return {size:size}
+end function
+function Tern(condition as Boolean, first as Dynamic, second as Dynamic) as Dynamic
+    if condition then return first
+    return second
+end function
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function THEME_ACCENT() as String
+    return "0x174D76FF"
+end function
+function THEME_ACCENT_LT() as String
+    return "0xA4DEFFFF"
+end function
+function THEME_MUTED() as String
+    return "0x94A3B8FF"
+end function
+sub RememberSubtitleMenu()
+    m.menuSubtitleKey = SubtitleMenuKey(m.menuSubItems)
+end sub
+sub CheckTrackPanelRender()
+    m.menuSubMode = "audio"
+    m.menuSubCursor = 0
+    m.audioChoices.Push({kind:"pending",label:"Actualizando", active:true, pending:true})
+    m.audioChoices.Push({kind:"none",label:"Por defecto", active:true})
+    m.playerMenu = {children:[], CreateChild:CreatePanelChild}
+    RenderTrackPanel()
+    audioTitle = false : subsTitle = false : confirmed = false : falseConfirmation = false
+    inside = true
+    for each child in m.playerMenu.children
+        if child.text = "AUDIO" then audioTitle = true
+        if child.text = "SUBTÍTULOS" then subsTitle = true
+        if child.text = "Activa: Español" then confirmed = true
+        if child.text = "Activa: Inglés" or child.text = "Activa: Actualizando" or child.text = "Activa: Por defecto" then falseConfirmation = true
+        if child.translation <> invalid
+            if child.translation[0] < 0 or child.translation[0] + child.width > 1920 then inside = false
+            if child.translation[1] < 0 or child.translation[1] + child.height > 1080 then inside = false
+        end if
+    end for
+    check_value("Native panel projects both column headings simultaneously", true, audioTitle and subsTitle)
+    check_value("Only observed native track receives active mark, not unknown or pending", true, confirmed and not falseConfirmation)
+    check_value("All track panel nodes remain in FHD bounds", true, inside)
 end sub
