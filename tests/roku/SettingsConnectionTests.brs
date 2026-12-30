@@ -55,6 +55,8 @@ sub OpenPin(stage as String, title as String, message as String)
 end sub
 sub Main()
     m.failures = 0
+    expectedLimits = "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor."
+    if m.checkOwnedRuntimeLimits = true then expectedLimits = "Sin pruebas directas: DNS · HTTP · CDN. Portal y reproductor: estados locales declarados."
     m.diagnostic = {text:""}
     m.observability = {text:""}
     m.top = {FindNode:FixtureNode, diagnostic:m.diagnostic, observability:m.observability, otherLabel:{}}
@@ -71,7 +73,7 @@ sub Main()
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Online means cached Roku status only", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
     if m.checkSamples = true then check_value("A visible refresh samples Roku once", 1, device.samples)
-    check_value("Other layers are explicitly not observed", "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.", m.observability.text)
+    check_value("Other layers are explicitly not observed", expectedLimits, m.observability.text)
     m.device.online = false
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Offline stays distinct from Portal failure", "Internet (estado guardado por Roku): sin conexión.", m.diagnostic.text)
@@ -117,7 +119,7 @@ sub Main()
         device.online = invalid
         OnSettingsShown({GetData:FixtureVisibility,shown:true})
         check_value("An unavailable Internet sample is not a failed connection", "Red local: con enlace. Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
-        check_value("Local observations do not imply DNS or content status", "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.", m.observability.text)
+        check_value("Local observations do not imply DNS or content status", expectedLimits, m.observability.text)
     end if
     if m.checkRefresh
         m.top.visible = true
