@@ -246,22 +246,22 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - 92f32def restauración efectiva15/15 y entrada manual productiva4/4; 99e64201 preferencia real automática/español/inglés, solicitud única con idioma comprobado; 80e1602c seis guardas TS, sin forzar ordinal. Audio oído/posición/fallo físicos NOT_RUN.
+     - 92f32def restauración efectiva15/15 y entrada manual productiva4/4; 99e64201 preferencia real automática/español/inglés, solicitud única con idioma comprobado; 80e1602c seis guardas TS, sin forzar ordinal. Audio oído/posición/fallo físicos NOT_RUN. b8fc556d separa idioma, foco y marca de pista nativa efectiva/pendiente/no disponible, 17/17 panel local; no prueba audibilidad.
    * - AUD-02 / P0
      - parcial
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - Misma frontera nativa y preferencia, 80e1602c respeta elección explícita y usa heurística TS sólo modo automático (6). No duplica pruebas de película como serie; idioma real y audibilidad por episodio, cambio variante y recuperación físicos NOT_RUN.
+     - Misma frontera nativa y preferencia, 80e1602c respeta elección explícita y usa heurística TS sólo modo automático (6). No duplica pruebas de película como serie; idioma real y audibilidad por episodio, cambio variante y recuperación físicos NOT_RUN. Panel de b8fc556d distingue estado efectivo y elección sin inferir pista activa por foco; misma población 17/17, no sumarla.
    * - SUB-01 / P0
      - parcial
      - subtitle-position-boundary / Audio
      - LAB0011 subtítulos no visibles; arneses SRT/UTF8. Cues visibles, sincronizados y ajustables; apagar sin residuos.
-     - 089ab233: b653646a restaura selección nativa confirmada sin modificar modo global; seguimiento integrado local ba9c4f75 captions38/38, roster observer64 distintos. Off/SRT retiran preferencia; tamaño/offset, glifos y audibilidad/visibilidad físicos NOT_RUN.
+     - 089ab233: b653646a restaura selección nativa confirmada sin modificar modo global; seguimiento integrado local ba9c4f75 captions38/38, roster observer64 distintos. Off/SRT retiran preferencia; tamaño/offset, glifos y audibilidad/visibilidad físicos NOT_RUN. b8fc556d distingue SRT elegido, nativo activo y apagado mediante insignias; 17/17 panel compartido, no acredita glifos.
    * - SUB-02 / P0
      - parcial
      - subtitle-position-boundary / Audio/Video
      - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
-     - 7a387d35 conserva cues pero suprime texto con reloj retirado, pending clock13/13; a2fe5ac0 registra/retira observador roster en 089ab233, 64 distintos. Reloj/selección nativos con dobles, no sincronía real; zona segura y dispositivo NOT_RUN.
+     - 7a387d35 conserva cues pero suprime texto con reloj retirado, pending clock13/13; a2fe5ac0 registra/retira observador roster en 089ab233, 64 distintos. Reloj/selección nativos con dobles, no sincronía real; zona segura y dispositivo NOT_RUN. El panel conserva textos y foco separados de insignias efectivas; no acreditar sincronía por presentación local.
    * - SER-01 / P0
      - parcial
      - catalog-presentation-transform / Catalog
@@ -281,7 +281,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -641,3 +641,34 @@ No sumar a las poblaciones previas. La entrega está separada del
 corte 608c0af3, en recepción local por Coordinación; no atribuir
 CI combinada ni hosted antes de observar su nueva identidad.
 Físico NOT_RUN, no aceptación ni LAB-0013.
+
+Incremento local posterior al candidato 22511b86
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ff368a93310320478932bc33e4d3c649add6b22d, 537b4aff
+permite conservar filas válidas y página admitida en la caché VOD
+acotada (4 entradas, 128 filas, 120 s) cuando el total remoto es
+desconocido. Mantiene la identidad del contexto técnico/columna/
+género y el reintento explícito exacto tras fallo o cancelación;
+no renueva la edad de la instantánea por retirar una solicitud ni
+emite otra página al restaurarla. Sólo una respuesta válida puede
+acreditar agotamiento. RED expandido 25/31, GREEN 31/31. Vecinos
+de paginación 59/3/57/64/55/58/59 y de caché Live/retirada/Home/
+Search/favoritos 7/13/13/12/22, poblaciones distintas; BSC
+biblioteca 134 entradas conforme al recibo del especialista.
+No cubre aún la caché transversal de arte/ficha/temporadas ni
+mediciones de memoria, red o tiempo en Roku.
+
+b8fc556d proyecta insignias rectangulares independientes del foco
+y texto del idioma: ACTIVA sólo nativa confirmada, ELEGIDA para
+SRT o índice TS seleccionado, APAGADOS, CARGANDO o NO DISP. En ec287174, APAGADOS exige Off observado;
+SOLICITADO identifica una orden local no confirmada. El modo desconocido
+no acredita subtítulos apagados: 5/5 dirigidos, sin cambiar el modo CC.
+según estado propio. El foco no transfiere la marca efectiva;
+no se presenta SRT elegido como render nativo acreditado. RED
+11 PASS/6 FAIL a GREEN 17/17; vecinos 15/11/6/7 separados.
+El código y arneses están localmente integrados en ff368a93,
+sin nuevo resultado combinado ni hosted adjudicado al registrar.
+La CI hospedada de 22511b86 continúa aparte. La cualificación
+física de imagen/audio, legibilidad, sincronía y mando queda
+NOT_RUN; RTM VISTA PREVIA y LAB-0013 no seleccionado.

@@ -22,8 +22,13 @@ function BuildPlayerMenuRows() as Object
     audioVal = ActiveLabelOf(audioItems, audioFallback)
     if audioItems.Count() > 1 then audioVal = audioVal + " (" + audioItems.Count().ToStr() + ")"
     subVal = ActiveLabelOf(subItems, "Sin selección confirmada")
-    if subItems.Count() > 1 and subItems[0].active = true
-        subVal = "Apagados (" + (subItems.Count() - 1).ToStr() + " disp.)"
+    if subItems.Count() > 0 and subItems[0].active = true
+        if m.menuMode = "vod" and subItems[0].offConfirmed = false
+            subVal = "Sin selección confirmada"
+            if subItems[0].offRequested = true then subVal = "Apagado solicitado"
+        else if subItems.Count() > 1
+            subVal = "Apagados (" + (subItems.Count() - 1).ToStr() + " disp.)"
+        end if
     end if
 
     rows = []
