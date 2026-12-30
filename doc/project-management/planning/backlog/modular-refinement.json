@@ -188,7 +188,7 @@
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/VideoPlayer/vod/VodPlaybackWatchdog.brs",
         "build/roku-only/node/VodWatchdogFixture.brs",
-        "c02977b4b7e97ee3e4e07bb55000d881d2631c12"
+        "build/roku-only/node/run_vod_unknown.mjs"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -247,7 +247,7 @@
         "tests/roku/VodVariantHeightTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/source/SettingsCodecPresentation.brs",
-        "eaca2e27f17c6fa99efaf525ba00dd66715cdebc"
+        "build/roku-only/node/run_vod_score_capability.mjs"
       ],
       "kind": "workstream",
       "group": "media",
@@ -392,7 +392,7 @@
         "tests/roku/CaptionRosterShapeTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/VideoPlayer/subtitles/CaptionTrackSelection.brs",
-        "aa92961f2d3e5016f7e78bde1a133392f897fb30"
+        "build/roku-only/node/run_vod_pause_ownership.mjs"
       ],
       "kind": "workstream",
       "group": "tracks",
@@ -441,7 +441,7 @@
         "tests/roku/SceneOverlayNavigationTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/SettingsScreen.xml",
-        "00ebf11cbe0e9463ce43dcbc324e8b6b030c8f5d"
+        "build/roku-only/node/run_home_header_geometry.mjs"
       ],
       "kind": "workstream",
       "group": "navigation",
@@ -833,7 +833,7 @@
         "build/roku-only/node/run_native_audio_preference.mjs",
         "tests/roku/NativeAudioRosterShapeTests.brs",
         "doc/quality/recovery-verification.rst",
-        "80e1602ccf01bfbbb81a9689fb4cf9130e52201d"
+        "build/roku-only/node/run_audio_language_preference.mjs"
       ],
       "context": "xupertv-lib/src/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Audio / Video Engineering; revisión: Quality Engineering independiente. Reserva: Separar audio y calidad, pista efectiva y preferencia; conservar posición. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P0; decisión Dirección 29 dic, no crea requisito independiente."
@@ -880,7 +880,7 @@
         "tests/roku/CaptionRosterShapeTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/VideoPlayer/subtitles/SubtitleTask.brs",
-        "ba9c4f755e66d9e932ddb71ec569d21c403d5bf5"
+        "build/roku-only/node/run_caption_roster.mjs"
       ],
       "context": "xupertv-lib/src/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Video / Audio Engineering; revisión: Quality Engineering independiente. Reserva: CaptionTrackSelection.brs, ApplicationSubtitles.brs, SubtitleTask y pruebas: formatos temporales, codificación, respuesta HTTP, cargado/activo/renderizado, descartar sesión retirada; SRT/VTT y pistas embebidas sin certificar visibilidad. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P0; decisión Dirección 29 dic, no crea requisito independiente."
@@ -1014,7 +1014,7 @@
         "xupertv-app/src/components/BootstrapScene/BootstrapScene.brs",
         "tests/roku/EmbeddedLibraryBootstrapFixture.brs",
         "xupertv-lib/src/components/MainScene.brs",
-        "93ea519d888790124f88d6d2f80ec0b7bcb04a2c"
+        "build/roku-only/node/run_portal_setup_ownership.mjs"
       ],
       "context": "xupertv-lib/src/components/MainScene.brs",
       "disposition": "Conciliación 7bffa9c4: Avance local parcial comprobado, siguiente criterio pendiente. Responsable canónico: XPR-COORD-01; ejecución operativa: Portal Engineering / Network Engineering; verificación independiente: Quality Engineering. Reserva: PortalApi, PortalRouting, sesiones y transportes. Dependencias, entrada, Done y prueba permanecen en esta fila. Aceptación no otorgada."
@@ -1078,7 +1078,7 @@
         "build/roku-only/node/run_grid_probe_result.mjs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/source/VodCatalogPageData.brs",
-        "f1d7321d88f7909ff1034f2a6ee53d41de7054e4"
+        "build/roku-only/node/run_search_navigation_restore.mjs"
       ],
       "context": "xupertv-lib/src/components/HomeScreen/HomeScreen.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Catalog Engineering; revisión: Quality Engineering independiente. Reserva: Recomendados, caché o nueva frontera específica, no repetir corrección de SearchCatalog. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1154,7 +1154,7 @@
         "xupertv-lib/src/components/SettingsScreen.brs",
         "xupertv-lib/src/source/ProtocolAndParentalControls.brs",
         "xupertv-lib/src/components/MainScene.brs",
-        "c2eb40e22cc2da5b8359c5195e8a7415bcc748e6"
+        "build/roku-only/node/run_vod_favorites.mjs"
       ],
       "context": "xupertv-lib/src/source/SceneOverlayNavigation.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Roku App / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Ciclo de vida de preferencias y foco. PR18 ya protege callbacks tardíos de overlays. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1182,7 +1182,7 @@
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/SettingsScreen.brs",
         "xupertv-lib/src/source/ProtocolAndParentalControls.brs",
-        "99e64201df5fa64f8bdf7ba2d8705f9632e9f48c"
+        "build/roku-only/node/run_settings_storage_diagnostic.mjs"
       ],
       "context": "doc/architecture/current-flows-persistence-and-operations.rst",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress (avance local parcial). Responsable: XPR-COORD-01; ejecutor operativo: Roku App / Architecture Engineering; revisión: Quality Engineering independiente. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P1; decisión Dirección 29 dic, no crea requisito independiente."
@@ -1210,7 +1210,7 @@
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/SettingsScreen.brs",
         "xupertv-lib/src/source/ProtocolAndParentalControls.brs",
-        "bffadbdb0af0d585ae35139f46e26274fca59f70"
+        "build/roku-only/node/run_parental_pin_lock.mjs"
       ],
       "context": "xupertv-lib/src/source/ProtocolAndParentalControls.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress (avance local parcial). Responsable: XPR-COORD-01; ejecutor operativo: Architecture / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Diferenciar política, persistencia, confirmación y UI, sin probar operaciones destructivas sin permiso. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1508,8 +1508,7 @@
         "build/roku/verify_qualification_gate.py",
         "build/roku/test_qualification_gate.py",
         "build/roku/test_lab0010_private_build.py",
-        "doc/quality/recovery-verification.rst",
-        "d46a0b5719d51af9cce37d158c8eea5a3b328a5a"
+        "doc/quality/recovery-verification.rst"
       ],
       "context": "doc/architecture/target-architecture-and-evolution.rst",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Build / DevOps / Security Engineering; revisión: Quality Engineering independiente. Reserva: Productor y generador de evidencia revisados, ancla de herramientas confiable, contratos de ambas fases, pruebas negativas y sin publicar custodia privada. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P0; decisión Dirección 29 dic, no crea requisito independiente."
