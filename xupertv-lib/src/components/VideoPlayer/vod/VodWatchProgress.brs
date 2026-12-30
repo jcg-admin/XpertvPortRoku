@@ -141,8 +141,11 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
                 if confirmed.contentId = navigation.contentId and confirmed.seriesId = navigation.seriesId and confirmed.seriesId <> ""
                     targetSeries = navigation.nextSeriesId
                     if targetSeries = invalid then targetSeries = confirmed.seriesId
-                    if IsWatchProgressId(navigation.nextId, false) and IsWatchProgressId(targetSeries, false) and (navigation.nextId <> confirmed.contentId or targetSeries <> confirmed.seriesId)
-                        m.vodCompletedEpisode = {owner:confirmed, epoch:navigation.epoch, targetId:navigation.nextId, targetSeriesId:targetSeries}
+                    pending = navigation.nextPending = true
+                    hasChild = IsWatchProgressId(navigation.nextId, false) and (navigation.nextId <> confirmed.contentId or targetSeries <> confirmed.seriesId)
+                    hasSeason = pending and navigation.nextId = "" and targetSeries <> confirmed.seriesId
+                    if IsWatchProgressId(targetSeries, false) and ((not pending and hasChild) or hasSeason)
+                        m.vodCompletedEpisode = {owner:confirmed, epoch:navigation.epoch, targetId:navigation.nextId, targetSeriesId:targetSeries,pending:pending}
                     end if
                 end if
             end if
@@ -240,8 +243,8 @@ function TakeVodCompletedEpisode() as Dynamic
     if navigation.epoch <> completion.epoch or navigation.contentId <> owner.contentId or navigation.seriesId <> owner.seriesId or navigation.nextId <> completion.targetId then return invalid
     targetSeries = navigation.nextSeriesId
     if targetSeries = invalid then targetSeries = owner.seriesId
-    if targetSeries <> completion.targetSeriesId then return invalid
+    if targetSeries <> completion.targetSeriesId or (navigation.nextPending = true) <> completion.pending then return invalid
     ' Revocar el aviso terminal antes de que Home asigne el sucesor.
     m.top.state = "loading"
-    return {epoch:completion.epoch,contentId:owner.contentId,seriesId:owner.seriesId,targetId:completion.targetId,targetSeriesId:completion.targetSeriesId,direction:"next"}
+    return {epoch:completion.epoch,contentId:owner.contentId,seriesId:owner.seriesId,targetId:completion.targetId,targetSeriesId:completion.targetSeriesId,pending:completion.pending,direction:"next"}
 end function

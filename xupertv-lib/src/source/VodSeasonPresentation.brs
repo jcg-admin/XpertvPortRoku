@@ -223,7 +223,11 @@ function ResolveVodSeriesNeighbor(seasons as Object, seasonIndex as Integer, con
         if number = targetNumber then targetNumberCount += 1
     end for
     if sourceCount <> 1 or targetCount <> 1 or sourceNumberCount <> 1 or targetNumberCount <> 1 then return invalid
-    if targetSeason.loaded <> true or Type(targetSeason.episodes) <> "roArray" or targetSeason.episodes.Count() = 0 then return invalid
+    if targetSeason.loaded <> true
+        if Type(targetSeason.episodes) <> "roArray" or targetSeason.episodes.Count() <> 0 then return invalid
+        return {pending:true,seasonIndex:targetSeasonIndex,seriesId:targetSeries}
+    end if
+    if Type(targetSeason.episodes) <> "roArray" or targetSeason.episodes.Count() = 0 then return invalid
     targetIndex = 0
     if direction = -1 then targetIndex = targetSeason.episodes.Count() - 1
     target = targetSeason.episodes[targetIndex]
