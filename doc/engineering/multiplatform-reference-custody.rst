@@ -296,3 +296,23 @@ consumidores mantienen sus dimensiones predeterminadas. RED de
 geometría 2/5, GREEN 5/5 más dos controles de tamaño y control
 nativo simulado; no acredita dibujo, foco o rotación en Roku físico.
 No se copiaron código, recursos ni direcciones de los ejemplos.
+
+Catálogo, filas y lectura de texto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La misma copia verificada de ``samples2-master.tar.gz`` contiene los
+siguientes ejemplos, examinados de forma selectiva y sin ejecutarlos.
+``PosterGridExample.zip/components/postergridscene.xml`` vincula el
+foco inicial al grid y separa el lector de contenido. En
+``RowListExample.zip/components/rowlistcontent.xml`` y
+``rowlistscene.xml`` las filas se proyectan mediante nodos de contenido
+anidados; ``MarkupGridExample.zip/components/markupgridscene.xml`` y
+``markupgriditem.xml`` separan la vista del elemento de su colección.
+``ScrollableTextExample.zip/components/scrollabletextscene.xml``
+orienta la lectura con foco nativo. Ninguno constituye evidencia de
+navegación física, permisos, caché o aislamiento de sesión de XPR.
+
+La proyección Continuar viendo exige una identidad de cuenta o contexto
+autorizado comprobable. El incremento local conserva el par de IDs
+película/episodio y temporada en historial y foco; no crea filas de
+Inicio de otros contextos ni presenta duración o estado no observado.

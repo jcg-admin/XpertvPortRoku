@@ -1,6 +1,6 @@
 /** Verifica filas de historial con un registro sintético en memoria. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
@@ -38,7 +38,7 @@ const dir = mkdtempSync(join(tmpdir(),"xpr-history-identity-"));
 try {
   const program = join(dir,"Probe.brs");
   writeFileSync(program,code.join("\n"));
-  const result = spawnSync(resolve(brs),["-r",dir,program],{encoding:"utf8",timeout:15000});
+  const result = runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
