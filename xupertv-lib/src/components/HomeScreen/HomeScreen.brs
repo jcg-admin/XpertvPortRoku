@@ -5665,12 +5665,14 @@ sub MaybeEnterPending()
     if m.gridState = "ready" and m.region = "nav" and m.navCursor = m.navIdx then EnterContent()
 end sub
 sub ShowSearchDialog()
+    if m.searchDlg <> invalid then return
     if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
     dlg = CreateObject("roSGNode", "KeyboardDialog")
-    dlg.title = "Buscar pelicula o serie (escribe y pulsa Buscar o Back)"
+    if dlg = invalid then return
+    dlg.title = "Buscar películas o series"
     dlg.buttons = ["Buscar", "Cancelar"]
     if HistorySearchSuggestions().Count() > 0 then dlg.buttons = ["Buscar", "Cancelar", "Desde tu historial"]
     m.searchHistoryRequested = false
@@ -5679,7 +5681,8 @@ sub ShowSearchDialog()
         dlg.text = m.lastSearch
         m.searchText = m.lastSearch
     end if
-    m.searchCancel = false
+    m.searchCancel = true
+    m.searchDecision = ""
     dlg.ObserveField("text", "OnSearchText")
     buttonObserved = dlg.ObserveField("buttonSelected", "OnSearchButton")
     closeObserved = dlg.ObserveField("wasClosed", "OnSearchClosed")
@@ -5707,28 +5710,38 @@ sub OnSearchButton(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
+    if m.searchDecision <> invalid and m.searchDecision <> "" then return
     idx = event.GetData()
     if idx = 2 and dlg.buttons.Count() > 2
         m.searchHistoryRequested = true
-    else if idx <> 0 and idx <> 1
+        m.searchDecision = "history"
+        m.searchCancel = false
+    else if idx = 0
+        m.searchDecision = "search"
+        m.searchCancel = false
+    else if idx = 1
+        m.searchDecision = "cancel"
+        m.searchCancel = true
+    else
         return
     end if
-    if idx = 1 then m.searchCancel = true   ' "Cancelar"
     dlg.close = true
 end sub
 sub OnSearchClosed(event as Object)
+    if event.GetData() <> true then return
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
     term = dlg.text
+    decision = m.searchDecision
     cancel = m.searchCancel
+    m.searchDecision = ""
     fromHistory = m.searchHistoryRequested = true
     m.searchHistoryRequested = false
     m.searchDlg = invalid
     dlg.UnobserveField("text")
     dlg.UnobserveField("buttonSelected")
     dlg.UnobserveField("wasClosed")
-    m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     target = m.searchTargetIdx
     m.searchTargetIdx = invalid
     if m.searchDialogScopeBound = true and m.searchDialogScope <> CurrentWatchScope()
@@ -5736,11 +5749,15 @@ sub OnSearchClosed(event as Object)
         return
     end if
     m.searchDialogScopeBound = false
-    if fromHistory and not cancel
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    if scene.dialog <> invalid and not dlg.IsSameNode(scene.dialog) then return
+    m.top.SetFocus(true)
+    if decision = "history" and fromHistory and not cancel
         ShowHistorySearchSuggestions(target)
         return
     end if
-    if not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
+    if decision = "search" and not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
 end sub
 
 sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = false as Boolean)
