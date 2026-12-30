@@ -3,7 +3,8 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase="green"]=process.argv.slice(2);
+assert.ok(["green","live-descriptor-red","live-descriptor-green"].includes(phase));
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
@@ -18,9 +19,13 @@ const code=[...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistry
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))];
+code.push(`function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith("live-descriptor-")}\nend function`,
+ `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
 try{const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-assert.equal(r.stdout.match(/^PASS /gm)?.length,22);assert.doesNotMatch(r.stdout,/^FAIL /m);
+assert.equal(r.stdout.match(/^PASS /gm)?.length,phase==="live-descriptor-green"?33:phase==="live-descriptor-red"?25:22);
+if(phase==="live-descriptor-red") assert.equal(r.stdout.match(/^FAIL /gm)?.length,2);
+else assert.doesNotMatch(r.stdout,/^FAIL /m);
 }finally{rmSync(dir,{recursive:true,force:true});}

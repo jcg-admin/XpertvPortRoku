@@ -200,4 +200,49 @@ sub Main()
     FavLoad(true)
     check_value("Other technical context cannot load prior VOD favorites", true,m.vodFavList <> invalid and m.vodFavList.Count() = 0 and m.favList.Count() = 1)
     check_value("No VOD or channel starts from favorite list restoration", 0,m.tunes)
+    if CheckLiveDescriptor() then ExerciseLiveDescriptor(other)
+end sub
+
+sub ExerciseLiveDescriptor(other as String)
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    legacy={channelCode:"old",name:"Old",sourceUrl:"https://fixture.invalid/media?private=1",headers:{authorization:"fixture-private"},posterUrl:"https://fixture.invalid/art.png?private=1"}
+    foreign={channelCode:"foreign",name:"Other",opaque:{legacy:"preserve"}}
+    original=FormatJson([{scope:m.scope,items:[legacy],vodItems:[{contentId:"movie",name:"Movie",_vodFavKind:"movie"}]},{scope:other,items:[foreign]}])
+    m.reg.data.favoritesScopedV1=original
+    FavLoad(true)
+    check_value("Scoped legacy Live projection does not expose transport or signed artwork",true,m.favList.Count()=1 and m.favList[0].sourceUrl=invalid and m.favList[0].headers=invalid and m.favList[0].posterUrl=invalid)
+    check_value("Reading legacy favorites does not rewrite stored bytes",original,m.reg.data.favoritesScopedV1)
+    newItem={channelCode:"new",id:"api-id",name:"New",sourceUrl:"https://fixture.invalid/media?private=2",headers:{authorization:"fixture-private"},token:"fixture-token",showIconUrl:"https://fixture.invalid/safe.png",posterUrl:"http://fixture.invalid/unsafe.png",nested:{private:"fixture-private"}}
+    m.categories=[{id:10,name:"Canales"}]
+    m.catIdx=0
+    added=ToggleFavItem(newItem)
+    groups=ParseJson(m.reg.data.favoritesScopedV1)
+    row=groups[0].items[0]
+    check_value("Explicit Live addition persists only safe descriptor fields",true,added=true and row.channelCode="new" and row.id="api-id" and row.sourceUrl=invalid and row.headers=invalid and row.token=invalid and row.nested=invalid and row.posterUrl="https://fixture.invalid/safe.png")
+    check_value("Authorized identity and column survive for a fresh license request",true,row._favColumnId=10 and row._favCategoryName="Canales" and m.favs.new.channelCode="new")
+    check_value("Unrelated legacy and foreign records and VOD stay intact",true,FormatJson(groups[0].items[1])=FormatJson(legacy) and FormatJson(groups[1].items[0])=FormatJson(foreign) and groups[0].vodItems.Count()=1)
+    if CheckLiveDescriptorMalformed()
+        malformed={channelCode:"hidden",name:"Hidden",isLock:{nested:true},opaque:"retain"}
+        groups[0].items.Push(malformed)
+        m.reg.data.favoritesScopedV1=FormatJson(groups)
+        before=m.reg.data.favoritesScopedV1
+        FavLoad(true)
+        check_value("Nested restriction is hidden without rewriting historical bytes",true,m.favs.hidden=invalid and m.reg.data.favoritesScopedV1=before)
+        outcome=ToggleFavItem({channelCode:"blocked",name:"Blocked",restricted:{nested:true}})
+        check_value("Ambiguous parental metadata cannot be newly persisted",true,outcome=invalid and m.reg.data.favoritesScopedV1=before)
+        ToggleFavItem({channelCode:"third",name:"https://fixture.invalid/private?x=1",posterUrl:"https://fixture.invalid/media.mp4"})
+        groups=ParseJson(m.reg.data.favoritesScopedV1)
+        third=groups[0].items[0]
+        check_value("URL label and media-looking artwork never appear in new row",true,third.channelCode="third" and third.name="Canal" and third.posterUrl=invalid)
+        found=false
+        for each row in groups[0].items
+            if Type(row)="roAssociativeArray" and row.channelCode="hidden" then found=FormatJson(row)=FormatJson(malformed)
+        end for
+        check_value("Unrelated write preserves hidden malformed legacy row",true,found)
+        ToggleFavItem({channelCode:"old"})
+        check_value("Explicit removal removes only the admitted old identity",true,m.favs.old=invalid and m.favs.new<>invalid and m.favs.third<>invalid)
+        m.scope=other
+        FavLoad(true)
+        check_value("Foreign context gets only its own safe descriptor",true,m.favList.Count()=1 and m.favList[0].channelCode="foreign" and m.favList[0].opaque=invalid)
+    end if
 end sub
