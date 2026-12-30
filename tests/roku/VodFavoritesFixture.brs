@@ -43,6 +43,7 @@ end sub
 sub RenderCategories()
 end sub
 sub RenderGrid()
+    if m.captureOverviewRenderer = true and IsHomeShelf("overview") then RenderHomeOverview()
 end sub
 sub RenderRail()
 end sub
@@ -58,9 +59,11 @@ sub ContinueLiveResume()
 end sub
 sub PlayLiveItem(index as Integer,fullscreen as Boolean)
     m.tunes++
+    if m.captureOverviewRenderer then m.player.visible=true
 end sub
 sub OpenVodDetail(item as Object)
     m.opened = item
+    if m.captureOverviewRenderer then m.vodDetailMode="movie"
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
     m.player.visible = false
@@ -109,6 +112,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckHomeOverview()
+        ExerciseHomeOverview()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckDirectLiveKeys()
         ExerciseDirectLiveKeys()
         print "FAILURES="; m.failures
@@ -343,7 +351,8 @@ end sub
 
 ' Catálogo de prueba: la única petición de exploración queda contada.
 function HomeContinueWatchingRows() as Object
-    return []
+    if m.fixtureProgress = invalid then return []
+    return ProjectHomeContinueWatching(HistoryItems(),m.fixtureProgress,m.scope,IsAvailableVodSeasonRow)
 end function
 function RestoreVodPageCache(now as Integer) as Boolean
     return false
@@ -536,4 +545,101 @@ sub ExerciseDirectLiveKeys()
     m.livePreviewOwner.item={channelCode:"wrong"}
     HandleRemoteKey("OK")
     check_value("Contradictory channel owner cannot open menu",0,m.player.calls.Count())
+end sub
+
+function OverviewVisual(kind as String) as Object
+    return {kind:kind,children:[],CreateChild:CreateOverviewVisual}
+end function
+function CreateOverviewVisual(kind as String) as Object
+    child=OverviewVisual(kind)
+    m.children.Push(child)
+    return child
+end function
+sub ClearGridArea()
+    m.gridArea.children=[]
+    m.homeOverviewRenderStamp=invalid
+    m.homeOverviewRendered=invalid
+    m.overviewClears++
+end sub
+sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String,container=invalid as Dynamic,retireOnHide=true as Boolean)
+    node.width=w : node.height=h
+    m.overviewPosters++
+end sub
+function ThemeFont(size as Integer,bold as Boolean) as String
+    return ""
+end function
+function OverviewVisibleFrameCount(node as Object) as Integer
+    count=0
+    for each child in node.children
+        if child.kind="FocusFrame" and child.visible=true then count++
+        count+=OverviewVisibleFrameCount(child)
+    end for
+    return count
+end function
+sub ExerciseHomeOverview()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope
+    movie={contentId:"movie",name:"Movie",_vodFavKind:"movie"}
+    show={contentId:"series",name:"Series",programType:"teleplay",_vodFavKind:"series"}
+    m.reg={data:{favoritesScopedV1:FormatJson([{scope:scope,items:[],vodItems:[movie,show]},{scope:other,items:[],vodItems:[]}])},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,reject:false}
+    FavLoad(true)
+    m.NAV=[{id:"home",label:"Inicio",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.vodFilter="all" : m.remotePages=0 : m.tunes=0
+    m.captureOverviewRenderer=true : m.overviewClears=0 : m.overviewPosters=0
+    m.gridArea=OverviewVisual("Group") : m.player={visible:false,channelCode:""} : m.top={visible:true,GetScene:FixtureScene,scene:{dialog:invalid}}
+    m.vodDetailMode=""
+    m.fixtureHistory=[
+      {_historyScope:scope,_historyKind:"vod",contentId:"chapter",_historySeriesMode:true,_historySeriesContentId:"season",name:"Chapter"},
+      {_historyScope:scope,_historyKind:"vod",contentId:"other",name:"Other"},
+      {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
+      {_historyScope:scope,_historyKind:"live",channelCode:"attempt",name:"Attempt",_historyColumnId:7}]
+    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90}]
+    LoadCategoriesForSection()
+    overview=IsHomeShelf("overview")
+    check_value("Home starts with actual overview when multiple real rows exist",true,overview)
+    valid=false
+    if overview then valid=m.homeOverview.rows.Count()=5 and m.homeOverview.rows[0].kind="continue" and m.homeOverview.rows[4].kind="recent-live"
+    check_value("Overview composes real typed rows without fake recent channels",true,valid)
+    check_value("Initial overview requests no catalog or playback",true,m.remotePages=0 and m.tunes=0)
+    valid=false
+    if overview then valid=m.gridArea.children.Count()=2 and m.overviewPosters<=10 and OverviewVisibleFrameCount(m.gridArea)=1
+    check_value("Actual renderer presents two bounded rows and one focus",true,valid)
+    valid=false
+    if overview
+        before=m.overviewPosters
+        MoveHomeOverview("down")
+        valid=m.homeOverview.rowIndex=1 and m.overviewPosters=before and OverviewVisibleFrameCount(m.gridArea)=1
+    end if
+    check_value("Moving between visible rows does not recreate artwork",true,valid)
+    valid=false
+    if overview
+        MoveHomeOverview("right")
+        key=m.homeOverview.selections.recent
+        MoveHomeOverview("up")
+        MoveHomeOverview("down")
+        valid=m.homeOverview.cardIndex=1 and m.homeOverview.selections.recent=key and m.tunes=0
+    end if
+    check_value("Row focus restores its own exact card identity without playback",true,valid)
+    valid=false
+    if overview
+        OpenItem(m.gridIdx)
+        valid=m.opened<>invalid and m.opened.contentId="other" and IsHomeShelf("recent") and m.homeOverviewReturn<>invalid
+    end if
+    check_value("Explicit selected overview card enters existing scoped shelf/detail",true,valid)
+    valid=false
+    if overview
+        m.vodDetailMode=""
+        valid=RestoreHomeOverview() and IsHomeShelf("overview") and m.homeOverview.rowIndex=1 and m.homeOverview.cardIndex=1
+    end if
+    check_value("Final close restores exact overview origin and selected card",true,valid)
+    valid=false
+    if overview
+        m.scope=other
+        m.opened=invalid
+        OpenItem(m.gridIdx)
+        valid=m.opened=invalid and m.tunes=0
+    end if
+    check_value("Retired overview scope never opens prior content",true,valid)
 end sub
