@@ -3314,18 +3314,15 @@ sub RenderPlayerMenu()
         r = m.menuRows[i]
         ry = PANEL_Y + 114 + i * ROW_STEP
         foc = (i = m.menuCursor)
-        if foc and not hasSub
-            rRing = m.playerMenu.CreateChild("Poster")
-            rRing.uri = "pkg:/images/ui/pill_white.9.png"
-            rRing.translation = [PANEL_X + 24, ry - 2]
-            rRing.width = MAIN_W - 48 : rRing.height = ROW_H + 4
-            rRing.blendColor = "0x39BBFF66"
-        end if
-        rbg = m.playerMenu.CreateChild("Poster")
-        rbg.uri = "pkg:/images/ui/pill_white.9.png"
+        rbg = m.playerMenu.CreateChild("Rectangle")
         rbg.translation = [PANEL_X + 26, ry]
         rbg.width = MAIN_W - 52 : rbg.height = ROW_H
-        rbg.blendColor = Tern(foc, Tern(hasSub, "0x174D76EA", "0x174D76FF"), "0x101F38D8")
+        rbg.color = Tern(foc, Tern(hasSub, "0x174D76EA", "0x174D76FF"), "0x101F38D8")
+        if foc and not hasSub
+            rRing = m.playerMenu.CreateChild("FocusFrame")
+            rRing.translation = [PANEL_X + 22, ry - 4]
+            rRing.frameWidth = MAIN_W - 44 : rRing.frameHeight = ROW_H + 8
+        end if
 
         if foc
             rbar = m.playerMenu.CreateChild("Rectangle")
@@ -3416,18 +3413,15 @@ sub RenderPlayerMenu()
             sy = PANEL_Y + 114 + (j - startS) * ROW_STEP
             sfoc = (j = m.menuSubCursor)
             sact = (si.active = true and si.pending <> true)
-            if sfoc
-                srRing = m.playerMenu.CreateChild("Poster")
-                srRing.uri = "pkg:/images/ui/pill_white.9.png"
-                srRing.translation = [SUB_X + 22, sy - 2]
-                srRing.width = SUB_W - 44 : srRing.height = ROW_H + 4
-                srRing.blendColor = "0x39BBFF66"
-            end if
-            sbg = m.playerMenu.CreateChild("Poster")
-            sbg.uri = "pkg:/images/ui/pill_white.9.png"
+            sbg = m.playerMenu.CreateChild("Rectangle")
             sbg.translation = [SUB_X + 24, sy]
             sbg.width = SUB_W - 48 : sbg.height = ROW_H
-            sbg.blendColor = Tern(sfoc, "0x174D76FF", "0x101F38D8")
+            sbg.color = Tern(sfoc, "0x174D76FF", "0x101F38D8")
+            if sfoc
+                srRing = m.playerMenu.CreateChild("FocusFrame")
+                srRing.translation = [SUB_X + 20, sy - 4]
+                srRing.frameWidth = SUB_W - 40 : srRing.frameHeight = ROW_H + 8
+            end if
 
             prefix = Tern(sact, "Activa: ", "")
             slbl = m.playerMenu.CreateChild("Label")
@@ -3502,6 +3496,11 @@ sub RenderTrackPanel()
             bg.translation = [columnX + 24, y]
             bg.width = 712 : bg.height = 68
             bg.color = Tern(focused, "0x174D76FF", "0x081321FF")
+            if focused
+                trackFrame = m.playerMenu.CreateChild("FocusFrame")
+                trackFrame.translation = [columnX + 20, y - 4]
+                trackFrame.frameWidth = 720 : trackFrame.frameHeight = 76
+            end if
             badge = ""
             if item.pending = true or item.kind = "pending"
                 badge = "CARGANDO"
