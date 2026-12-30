@@ -81,7 +81,11 @@ sub Main()
     check_value("Unavailable panoramic artwork has its own placeholder", true, emptyWide.uri = "" and emptyWide.label.visible and emptyWide.label.text = "Sin imagen panorámica" and not emptyWide.spinner.visible)
     tile = NewPoster("grid")
     SetupPoster(tile, {posterUrl:catalog}, 160, 240, "scaleToFill")
-    check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
+    if RequiresArtworkOwner()
+        check_value("Unowned generic art starts neither a request nor animated children", true, tile.childCount = 0 and tile.uri <> catalog and tile.observed = invalid)
+    else
+        check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
+    end if
     if IncludeArtworkReuse() then CheckDetailArtworkReuse()
     if IncludeArtworkDeadline() then CheckDetailArtworkDeadline()
     print "FAILURES="; m.failures

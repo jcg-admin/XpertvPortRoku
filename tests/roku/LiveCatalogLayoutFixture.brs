@@ -24,6 +24,9 @@ function SafeStr(value as Dynamic) as String
 end function
 sub SetupPoster(node as Object, entry as Dynamic, width as Integer, height as Integer, mode as String)
 end sub
+sub SetupGridPoster(node as Object, item as Dynamic, width as Integer, height as Integer, mode as String)
+    SetupPoster(node,item,width,height,mode)
+end sub
 function IsVodFilterContext() as Boolean
     return false
 end function

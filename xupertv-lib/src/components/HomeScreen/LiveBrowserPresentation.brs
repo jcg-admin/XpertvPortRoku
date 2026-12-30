@@ -28,7 +28,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
 
     art = preview.CreateChild("Poster")
     art.translation = [307, 149]
-    SetupPoster(art, previewArtwork, 430, 290, "scaleToFit")
+    SetupGridPoster(art, previewArtwork, 430, 290, "scaleToFit")
 
     if not activePreview
         idleLabel = preview.CreateChild("Label")
@@ -269,7 +269,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
 
         logo = row.CreateChild("Poster")
         logo.translation = [46, 11]
-        SetupPoster(logo, channel, 50, 42, "scaleToFit")
+        SetupGridPoster(logo, channel, 50, 42, "scaleToFit")
 
         label = row.CreateChild("Label")
         label.text = SafeStr(channel.name)
