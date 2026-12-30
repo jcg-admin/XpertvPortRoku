@@ -136,6 +136,17 @@ sub Main()
     now = CreateObject("roDateTime").AsSeconds()
     check_value("Explicit empty response caches genuine exhaustion", true,RestoreVodPageCache(now) and m.vodPage = 2 and m.vodTotal = 1 and m.rawItems.Count() = 1 and m.vodFailedPage = invalid)
     ArrangeCache()
+    m.rawItems = [{contentId:"old-shelf"}] : m.items = m.rawItems
+    m.vodPage = 1 : m.vodTotal = invalid : m.gridIdx = 0 : m.rowOffset = 0
+    m.loads = 0 : m.player = {visible:false}
+    key = CurrentVodPageCacheKey()
+    RememberVodPageCache(key,CreateObject("roDateTime").AsSeconds())
+    m.vodPageRequestKey = key : m.vodLoadingMore = true : m.pendingVodPage = 2
+    m.itemTask = {id:"old-category",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,control:"RUN"}
+    ChooseCat(1)
+    ChooseCat(0)
+    check_value("Switching away and back restores unknown-total rows and exact retry without refetch", true,m.loads = 1 and m.rawItems.Count() = 1 and m.rawItems[0].contentId = "old-shelf" and m.vodFailedPage = 2 and m.vodTotal = invalid)
+    ArrangeCache()
     currentKey=CurrentVodPageCacheKey()
     m.rawItems=[]
     for i=1 to 129
@@ -244,3 +255,9 @@ function Tern(value as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
     if value then return yes
     return no
 end function
+
+function IsCatAdult(cat as Object) as Boolean
+    return false
+end function
+sub RenderCategories()
+end sub
