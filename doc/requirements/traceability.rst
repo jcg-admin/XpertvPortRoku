@@ -190,7 +190,7 @@ una alternativa soportada.
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
-     - PR37 integrado; dc24aecd/9bbeeadc revocan contexto de reproducción al cambiar cuenta. QA local de alcance 69/69; no acredita restauración completa ni ejecución física.
+     - PR37 integrado; dc24aecd/9bbeeadc revocan reproducción al cambiar cuenta (69/69 alcance previo); 88e40550 revoca catálogo y búsqueda, 13/13 dirigidos. Restauración integral y físico pendientes.
    * - VID-01 / P0
      - defecto físico abierto
      - playback-track-controls / Video
@@ -245,17 +245,17 @@ una alternativa soportada.
      - parcial
      - subtitle-position-boundary / Audio/Video
      - run_caption_overlap_seek.mjs y run_subtitle_lifecycle.mjs. Cambio pista, seek y episodio: cue dueño y zona segura, sin duplicar render.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - dd5e1487 conserva selección y offset SRT, pero limpia texto/cursor con playhead desconocido: 8/8 local. Sin acreditar sincronía, visibilidad física ni aceptación.
    * - SER-01 / P0
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
      - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
    * - SER-02 / P0
-     - nuevo
+     - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 50d07861 integra navegación manual anterior/siguiente en misma temporada con destino autorizado; auto-next, cruce de temporada y aviso cancelable pendientes. QA local de reproducción; GitHub/físico posterior pendientes.
+     - 50d07861 navegación manual; 416b25e8 auto-next tras fin nativo propio, misma temporada únicamente: Home 19/19, progreso 43/43, terminal 17/17, poblaciones separadas. Cruce de temporada/aviso cancelable y físico pendientes.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -265,7 +265,7 @@ una alternativa soportada.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - Caché Live acotada previa; 88e40550 retira dueños/filas/búsqueda y estado Live al cambiar cuenta (13/13 dirigidos). Rendimiento, caché VOD y físico pendientes.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -275,7 +275,7 @@ una alternativa soportada.
      - nuevo
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - PR36 previo; 8107b887 y d49ae892 separan historial por cuenta (17/17 local). Consumidor Inicio completo, favoritos por cuenta y migración/UX transversal pendientes; no aceptación.
+     - PR36 previo; 8107b887/d49ae892 historial por cuenta 17/17 previo; 27937ed1 favoritos por cuenta y PIN retirado en alcance 12/12. Consumidor Inicio integral y UX física pendientes; no aceptación.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
@@ -295,12 +295,12 @@ una alternativa soportada.
      - existente válido local, cobertura parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - Controles parciales; 8107b887 y dc24aecd validan historial y revocación de reproducción por cuenta en alcance dirigido. Favoritos requieren frente separado; no acredita aislamiento transversal ni físico.
+     - 27937ed1 y 24085b76: favoritos desde frío por cuenta y retiro PIN al revocar contexto, 12/12 dirigidos; 88e40550 catálogo revocado, 13/13. Aislamiento transversal y físico pendientes.
    * - QUAL-01 / P0
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 construcción privada verificada; PR33–37 integrados. El corte 9bbeeadc sólo tiene QA dirigida de los alcances citados, no verificación combinada/hosted. LAB-0013 no seleccionado; físico NOT_RUN.
+     - LAB-0012 construcción privada verificada y congelada; PR33–37 integrados. CI pública local PASS en candidato anterior 77a3d560; comprobación combinada/hosted de 24085b76 pendiente. LAB-0013 no seleccionado; físico NOT_RUN.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -344,3 +344,17 @@ oculta no equivale a minirreproductor visible. Aún se requiere verificar
 el aislamiento de favoritos, la experiencia integral de Inicio y el
 recorrido físico de los criterios P0. CI combinada y publicación del
 corte posterior pendientes; físico NOT_RUN y LAB-0013 no seleccionado.
+
+Al corte 24085b769c9c9d8f59b3740c9748860d2942b684, la nueva
+revocación de catálogo y búsqueda por cuenta tuvo 13/13 controles
+dirigidos. Favoritos por cuenta desde arranque frío y retiro de dueño
+PIN: 12/12. No se migran registros legados ambiguos. La reproducción
+automática del siguiente episodio usa un recibo de finalización del
+renderer vigente y un destino autorizado de la misma temporada:
+Home 19/19, progreso 43/43 y terminal 17/17, sin sumar poblaciones.
+Aún quedan preferencias/aviso cancelable y cruce de temporada por
+verificar. El reloj SRT ausente ya no se interpreta como minuto cero:
+8/8 casos, sin atribuir sincronía perceptual. El candidato anterior
+77a3d5604575e650aee16cca5ae96bbffe3a40b3 pasó CI pública local; no
+transfiere conformidad al corte 24085b76. Verificación combinada,
+hosted y físico pendientes; LAB-0013 continúa sin seleccionar.
