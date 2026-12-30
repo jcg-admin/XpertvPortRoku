@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"] = process.argv.slice(2);
-assert.ok(["red","rollback-red","guard-red","green"].includes(phase));
+assert.ok(["red","rollback-red","guard-red","marker-save-red","green"].includes(phase));
 const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
   "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
@@ -24,13 +24,14 @@ end function`);
 const work=mkdtempSync(join(tmpdir(),"xpr-provider-local-"));
 try {
   const script=join(work,"Probe.brs");
-  writeFileSync(script,[context,...["ProviderLocalContextTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  const checkMarker=["marker-save-red","green"].includes(phase);
+  writeFileSync(script,[context,"function CheckMarkerSaveRejection() as Boolean\nreturn "+checkMarker+"\nend function",...["ProviderLocalContextTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,60);
+  assert.equal(marks.length,checkMarker?66:60);
   const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
   if(phase==="green") assert.deepEqual(failed,[]);
   else if(phase==="red") assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));
@@ -61,4 +62,9 @@ try {
     ...guardFailures,
   ]);
   else if(phase==="guard-red") assert.deepEqual(failed,guardFailures);
+  else if(phase==="marker-save-red") assert.deepEqual(failed,[
+    "Unsettled marker cannot expose obsolete watch scope",
+    "Unsettled marker denies access across components",
+    "Unsettled marker waits for fresh runtime",
+  ]);
 } finally {rmSync(work,{recursive:true,force:true});}
