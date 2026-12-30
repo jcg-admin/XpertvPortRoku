@@ -95,9 +95,9 @@ Progreso, historial, favoritos, ajustes, último canal, caché y
 Continuar viendo funcionan sin login. Si falta identificador
 verificable, la identidad de persistencia prevista es un contexto
 estable de proveedor/configuración; nunca credencial, token,
-identificador volátil de sesión ni URL privada. No se acredita
-implementación hasta comprobar su contrato, persistencia,
-aislamiento y regresión. No crear un requisito ni un ID paralelo.
+identificador volátil de sesión ni URL privada. La implementación se comprueba por corte exacto,
+contrato, aislamiento y regresión; la persistencia física
+requiere evidencia separada. No crear un requisito ni un ID paralelo.
 
 La ausencia de userId no debe impedir las operaciones locales.
 Un campo homónimo requerido por un protocolo de proveedor se
