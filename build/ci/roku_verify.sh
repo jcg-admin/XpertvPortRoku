@@ -137,6 +137,8 @@ run_directed run_settings_device_presentation green
 run_directed run_settings_sidebar green
 run_directed run_shared_visual_widgets green
 run_directed run_settings_storage_diagnostic green
+run_directed run_settings_audio_preference green
+run_directed run_home_header_geometry green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green
@@ -233,6 +235,8 @@ run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
 run_directed run_audio_tracks_owner restore-green
+run_directed run_audio_language_preference green
+run_directed run_vod_ts_audio_preference green
 run_directed run_native_audio_preference_entry green
 run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
