@@ -2025,6 +2025,69 @@
       "indexed_sha256": "1804cbd2b9b7fb63120c7a0aff0d6ff821c34a4e570aac4096ab509d510bae3f",
       "disposition": "known_test_boundary",
       "basis": "Revisión documental sobre 66dfd3ca: Manifest R01-05 13/13 íntegro y replay test_hls_instance_identity.py idéntico en las once filas al test-results.json: ocho PASS_MODEL y tres NEGATIVE_REJECTED, siete casos retenidos/cuatro nuevos. behavior_preservation mantiene expectativas; el testigo hipotético y modelo local no demuestran que el origen lo exponga, equivalencia funcional, entrega ni cambio de política."
+    },
+    {
+      "unit": "XPR-KU-00058",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "f3a2e96ba20691cbe26a4f2760187967ccd2d284a8b21463b51a90c4fb58c432",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Los dos coverage.json retenidos identifican 76 y 88 métodos, 164 representados y pending-review, y huellas de representación independiente. Se verificaron los cuerpos CIL de los dos PE originales 1c03939f sin ejecutar binarios; no se comprobó ni expuso directorio privado de extracción, ni se afirma recuperación actual de sus bytes decompilados."
+    },
+    {
+      "unit": "XPR-KU-00059",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "f321768be1bcee184d84026b0692d9d9f3d34ef47b3a717c940fb0607d25a1e3",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: Coverage de Bridge/Installer: 38871/35631 bytes declarados de C#, 32/33 ordinarios, 3/3 constructores, 0/16 accesores y 41/36 generados; 164/164 cil coinciden con ManagedImage de los originales y con multiset managed.json. Los recibos fijan paquete ILSpy y opciones; no se ejecutó ILSpy, net48 o Roslyn ni se verificó la representación C# privada."
+    },
+    {
+      "unit": "XPR-KU-00060",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "9a92072f516621d7ce9c6a13ecc5ce818a0cbf17621ba306ef717533110f1b5b",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Semantics.json y coverage conservan tokens Bridge 0b/0d/0e/11 y Installer1f/25/2b con cuerpos exactos. Recurso único de Installer original extraído como datos por ManagedImage: 1480538 bytes y SHA-256 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64 igual al ZIP Manguangua del mismo corte. No valida semántica, reejecución de contratos ni disponibilidad de custodia privada."
+    },
+    {
+      "unit": "XPR-KU-00061",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "4bf7e1b2dece8487cd0dfed226f4b95844374792028ec554d972f52a8a32dfd8",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: Semantics exec04 retiene 164/164 hashes CIL comprobados en PE originales, niveles Bridge 15/52/9 e Installer34/46/8 L4/L5/L6. Las revisiones 69e04d3,1d46b10,5650277,8d59c27 existen; matrices y differential.log conservan diagnóstico de seis de 16 etiquetas y nueve casos XML/resumen, no se reejecutó arnés privado. L6 de método no acredita equivalencia integral ni ejecución del PE."
+    },
+    {
+      "unit": "XPR-KU-00085",
+      "path": "doc/engineering/source-document-inventory.rst",
+      "indexed_sha256": "801e687415e545c85c6283de52656d668352a4844138ee6d08a6ba13b57e54ac",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Se verificaron 48/48 destinos RST de las referencias del índice source-document-inventory. Es inventario de procedencia de fuentes reubicadas: enlace resoluble no adjudica significado, no prueba renderer/compilación ni implica nueva autoridad sobre el catálogo vigente."
+    },
+    {
+      "unit": "XPR-KU-00096",
+      "path": "doc/engineering/managed-inventory.rst",
+      "indexed_sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: managed.json conserva métricas Bridge76 métodos/4410 instrucciones/49 regiones/911 sitios de llamada e Installer88/3805/42/934. Se contrastó SHA-256 de ambos PE y multiset de cuerpos con ManagedImage local y coverage (164/164), no se reprodujo el decodificador dnfile/dncil/pefile ni análisis de referencias completo. Grafo estático y hash normalizado no implican ejecución, liberación ni equivalencia."
+    },
+    {
+      "unit": "XPR-KU-00186",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "9b0dd1440c6ea27bdaf72df902fffcc15b5e32452f5199294566f1a3d86f551f",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: semantic-baseline.json identifica 21c9c841 activo histórico y 510cd22f candidato con estado candidate_not_authorized. Ambas revisiones materializadas; se comprobaron blob y SHA-256 de 83 rutas en cada una. Esta base de inventario no autoriza la migración física o actualización de las autoridades vigentes."
+    },
+    {
+      "unit": "XPR-KU-00187",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "d3ffc91c54e0bb6dce7ce95b307bdef087c4815c2e84f679354638ee81255bb9",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre e775626c: Se verificaron 166 identidades de blobs/bytes sobre 21c9c841 y 510cd22f: 83 rutas, 60 RST/11 PlantUML/11 SVG/1 Python; 78 iguales y cinco RST distintos desktop_delta/duration/player_integration/reach/ts_proxy. La matriz conserva 303 registros de secciones, 206 referencias y 11 parejas de diagrama, no 303 requisitos ni render comprobado."
+    },
+    {
+      "unit": "XPR-KU-00190",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "indexed_sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Las bases 21c9c841 y fd0c16cb existen y la comparación coord-0030 conserva ocho perfiles y 682/682 registros CIL iguales; hashes PE completos distintos según disposition. Worker-control histórico distingue inc-0015 reportado e inc-0014 candidato de W02. No se repitió MSBuild/Roslyn ni se declaró procedencia de construcción, postimagen inc-0015 o aprobación de producto."
     }
   ],
   "bounded_replay": {
