@@ -277,4 +277,57 @@ sub CheckInflightSearch()
     SubmitInflightKeyboard("synthetic query")
     check_value("Identical pending query retains the first Task without STOP or new request", true, m.searchTask.IsSameNode(first) and first.control = "RUN" and first.detached = 0 and m.requests.Count() = 1)
     check_value("Repeated query reenters grid retaining selected type and loading owner", true, m.region = "grid" and m.searchTypeFilter = "series" and m.searchTypeCursor = 2 and m.gridState = "loading" and m.searchPendingPage = 1)
+    m.response = {resourceResult:{resourceList:[{contentId:"movie",title:"Movie"}]},seriesResult:{seriesList:[{contentId:"series",title:"Series"}]}}
+    OnSearchResp({node:first,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Original retained Task publishes once with selected result type", true, m.parses = 1 and m.searchTask = invalid and m.searchPage = 1 and m.rawItems.Count() = 2 and m.items.Count() = 1 and m.items[0].contentId = "series")
+    OnSearchResp({node:first,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Duplicate terminal callback cannot republish or parse", 1, m.parses)
+    RequestMoreSearchResults()
+    later = m.searchTask
+    count = m.requests.Count()
+    HandleRemoteKey("back")
+    HandleRemoteKey("OK")
+    SubmitInflightKeyboard("synthetic query")
+    nextTask = m.searchTask
+    check_value("Same term resubmission while page two is pending starts a new first page", true, not nextTask.IsSameNode(later) and later.control = "STOP" and m.requests.Count() = count + 1 and m.requests.Peek().args.page = 1)
+    HandleRemoteKey("back")
+    HandleRemoteKey("OK")
+    SubmitInflightKeyboard("Synthetic query")
+    changed = m.searchTask
+    check_value("Case-distinct query is not mistaken for an identical pending request", true, not changed.IsSameNode(nextTask) and nextTask.control = "STOP" and m.searchQuery = "Synthetic query")
+    beforeParses = m.parses
+    OnSearchResp({node:nextTask,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("A replaced term cannot consume the current query or parse late data", true, m.searchTask.IsSameNode(changed) and m.parses = beforeParses)
+    count = m.requests.Count()
+    RunSearch(m.searchQuery,true)
+    explicit = m.searchTask
+    check_value("Explicit retry flag bypasses dedup even with an identical pending page", true, not explicit.IsSameNode(changed) and changed.control = "STOP" and m.requests.Count() = count + 1)
+    OnSearchErr({node:explicit,GetRoSGNode:EventNode,GetData:EventData})
+    count = m.requests.Count()
+    HandleRemoteKey("OK")
+    recovered = m.searchTask
+    check_value("Actual OK after terminal error requests a fresh Task", true, recovered <> invalid and not recovered.IsSameNode(explicit) and m.requests.Count() = count + 1 and m.gridState = "loading")
+    m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    count = m.requests.Count()
+    RunSearch(m.searchQuery)
+    newScope = m.searchTask
+    check_value("Changed verified context must replace even an identical pending query", true, not newScope.IsSameNode(recovered) and recovered.control = "STOP" and m.searchViewScope = m.scope and m.requests.Count() = count + 1)
+    m.response = {resourceResult:"malformed",seriesResult:{seriesList:[{contentId:"retained",title:"Retained series"}]}}
+    OnSearchResp({node:newScope,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("A partial first-page response retains the valid group and explicit retry", true, m.searchPartialPageAdvanced = true and m.searchPage = 0 and m.searchPageFailed = true and m.items.Count() = 1)
+    RequestMoreSearchResults()
+    partial = m.searchTask
+    count = m.requests.Count()
+    HandleRemoteKey("back")
+    HandleRemoteKey("OK")
+    SubmitInflightKeyboard(m.searchQuery)
+    check_value("Same pending partial-page retry retains valid rows instead of discarding them", true, m.searchTask.IsSameNode(partial) and m.requests.Count() = count and m.rawItems.Count() = 1 and m.items[0].contentId = "retained" and m.searchPartialPageAdvanced = true and m.searchPendingPage = 1)
+    m.scope = invalid
+    count = m.requests.Count()
+    RunSearch(m.searchQuery)
+    unknownScope = m.searchTask
+    check_value("An unverified context never reuses another scope's request", true, not unknownScope.IsSameNode(partial) and partial.control = "STOP" and m.requests.Count() = count + 1)
+    count = m.requests.Count()
+    RunSearch(m.searchQuery)
+    check_value("No verified context never claims an identical pending owner", true, m.requests.Count() = count + 1 and unknownScope.control = "STOP")
 end sub
