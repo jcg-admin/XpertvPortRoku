@@ -104,6 +104,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "detail-inflight-green"),
     ("run_vod_detail_title.mjs", "green"),
     ("run_vod_detail_title.mjs", "episode-cards"),
+    ("run_vod_detail_owner_probe.mjs", "direct-admission"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
     ("run_history_list_identity.mjs", "descriptor"),
@@ -120,6 +121,7 @@ RUNNERS = (
     ("run_episode_artwork_state.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
+    ("run_vod_partial_page.mjs", "identity-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),
     ("run_subtitle_lifecycle.mjs", "pending-clock-green"),
@@ -236,7 +238,7 @@ case "$1" in
         [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
-  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs)
+  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
