@@ -18,7 +18,7 @@ const geometry=read("components/HomeScreen/VodDetailLayout.brs");
 const theme=read("source/VisualTheme.brs");
 const code=[
   ...["RenderVodDetail","RenderVodSeriesDetail","CloseVodDetail","EpisodeNumberText","HasPlayableEpisodeId"].map(n=>routine(home,n)),
-  ...["VodPanoramicSources","ResolveVodDetailLayout"].map(n=>routine(geometry,n)),
+  ...["VodPanoramicSources","ResolveVodDetailLayout","ResolveVodEpisodeCardViewport","VodEpisodeCardGeometry"].map(n=>routine(geometry,n)),
   read("source/VodMetadataPresentation.brs"),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
   routine(theme,"Tern"),
@@ -35,6 +35,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,18);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,19);
   assert.doesNotMatch(result.stdout,/^FAIL \{/m);
 } finally { rmSync(temp,{recursive:true,force:true}); }
