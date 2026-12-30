@@ -177,6 +177,36 @@ sub Main()
     p.position = 51
     ObserveVodWatchProgress(p,323)
     check_value("New genuine attempt can update saved progress", 51, ReadVodWatchPosition("chapter-two","series-one"))
+    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early"]
+        m.vodWatchProgressConfirmed = invalid
+        m.vodWatchProgressSample = invalid
+        m.vodWatchReturned = invalid
+        m.vodGen += 1
+        m.audioMenuPlaybackSerial += 1
+        p.generation = m.vodGen : p.attempt = m.audioMenuPlaybackSerial
+        p.position = 98
+        if mode = "early" then p.position = 40
+        ObserveVodWatchProgress(p,400)
+        p.position += 1
+        ObserveVodWatchProgress(p,401)
+        m.top.episodeNavigation = {epoch:7,contentId:"chapter-two",seriesId:"series-one",nextId:"chapter-three"}
+        if mode = "missing-next" then m.top.episodeNavigation.nextId = ""
+        m.vodPlaybackState = "PLAYBACK_PLAYING"
+        m.video.state = "finished"
+        m.top.state = "finished"
+        CompleteFixtureTerminal("finished",402)
+        m.vodPlaybackState = "PLAYBACK_FINISHED"
+        if mode = "retired" then m.vodGen += 1
+        if mode = "stopped" then m.video.state = "stopped"
+        if mode = "changed-owner" then m.top.episodeNavigation.epoch = 8
+        receipt = TakeFixtureCompletion()
+        if mode = "owned"
+            check_value("Owned completion offers exact next and retires terminal field", true, receipt <> invalid and receipt.targetId = "chapter-three" and receipt.epoch = 7 and m.top.state = "loading")
+            check_value("Completion receipt is consumed once", invalid, TakeFixtureCompletion())
+        else
+            check_value("Completion refuses " + mode, invalid, receipt)
+        end if
+    end for
     print "FAILURES=";m.failures
 end sub
 

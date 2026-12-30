@@ -26,11 +26,47 @@ end function
 function EventOwner() as Object
     return m.owner
 end function
-function EventPayload() as Object
+function EventPayload() as Dynamic
     return m.payload
 end function
-sub RecordPlayerCall(method as String, title as String, series as String)
+function RecordPlayerCall(method as String, title = "" as String, series = "" as String) as Dynamic
     if method = "CommitVodReturnProgress" then m.saved = [title,series]
+    if method = "TakeVodCompletedEpisode"
+        receipt = m.receipt
+        m.receipt = invalid
+        if receipt <> invalid then m.state = "loading"
+        return receipt
+    end if
+    return invalid
+end function
+sub ClosePlayer()
+    m.player.visible = false
+    m.closes++
+end sub
+function IsLiveSection(section as String) as Boolean
+    return false
+end function
+sub PrepareAutoFixture()
+    m.fixtureScope = "account-a" : m.vodPlaybackScope = m.fixtureScope
+    m.NAV = [{id:"series"}] : m.navIdx = 0
+    m.switchingLive = false
+    m.categories = [] : m.catIdx = -1
+    m.vodDetailMode = "episode"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 1
+    m.vodDetailSeasons = [{seasonId:"season",loaded:true,episodes:[{contentId:"a"},{contentId:"b"},{contentId:"c"}]}]
+    m.vodDetailItem = m.vodDetailSeasons[0].episodes[1]
+    m.vodDetailSeries = {contentId:"series"}
+    m.vodEpisodeParentId = "season"
+    m.lastVodPlaybackSeriesMode = true : m.lastVodPlaybackSeriesId = "season"
+    m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodEpisodeNavigationEpoch = 7
+    m.player = {serial:1,IsSameNode:NodeMatches,visible:true,state:"finished",vodContentId:"b",vodSeriesContentId:"season",CallFunc:RecordPlayerCall}
+    m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
+    m.player.receipt = {epoch:7,contentId:"b",seriesId:"season",targetId:"c",direction:"next"}
+    m.started = invalid : m.closes = 0
+end sub
+sub NotifyTerminal(state as String, owner as Object)
+    OnPlayerState({owner:owner,payload:state,GetRoSGNode:EventOwner,GetData:EventPayload})
 end sub
 sub RetireVodDetailProbe()
 end sub
@@ -39,6 +75,31 @@ sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
 end sub
 sub Main()
     m.failures = 0
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    check_value("Confirmed owned completion starts exactly the next episode", true, m.started <> invalid and m.started.id = "c" and m.closes = 0 and m.player.saved = invalid)
+    m.started = invalid
+    NotifyTerminal("finished",m.player)
+    check_value("Duplicate finished does not close the new playback", true, m.started = invalid and m.closes = 0)
+    PrepareAutoFixture()
+    m.player.receipt = invalid
+    NotifyTerminal("finished",m.player)
+    check_value("Unconfirmed finish closes instead of advancing", true, m.started = invalid and m.closes = 1)
+    PrepareAutoFixture()
+    m.fixtureScope = "account-b"
+    NotifyTerminal("finished",m.player)
+    check_value("Changed account cannot advance", true, m.started = invalid and m.closes = 1)
+    PrepareAutoFixture()
+    m.player.state = "stopped"
+    NotifyTerminal("stopped",m.player)
+    check_value("STOP never advances", true, m.started = invalid and m.closes = 1)
+    PrepareAutoFixture()
+    NotifyTerminal("finished",{serial:2,IsSameNode:NodeMatches})
+    check_value("Retired renderer cannot advance or close", true, m.started = invalid and m.closes = 0)
+    PrepareAutoFixture()
+    m.vodDetailSeasons[0].episodes[2].isLock = true
+    NotifyTerminal("finished",m.player)
+    check_value("Now protected next closes instead of advancing", true, m.started = invalid and m.closes = 1)
     m.fixtureScope = "account-a"
     m.vodPlaybackScope = m.fixtureScope
     m.vodDetailMode = "episode"
