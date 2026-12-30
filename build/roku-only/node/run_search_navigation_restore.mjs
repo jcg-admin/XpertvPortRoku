@@ -9,7 +9,7 @@ const [source,brs,mode]=process.argv.slice(2);
 const inflight=mode==="inflight";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
-const names=["HandleRemoteKey","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
+const names=["HandleRemoteKey","IsHomeShelf","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
 if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed");
 const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));

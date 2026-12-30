@@ -17,7 +17,7 @@ const temp=mkdtempSync(join(tmpdir(),"xpr-search-scope-return-"));
 try {
   const script=join(temp,"Probe.brs");
   writeFileSync(script,[
-    ...["HandleRemoteKey","CloseVodDetail","ClosePlayer"].map(n=>routine(home,n)),
+    ...["HandleRemoteKey","IsHomeShelf","CloseVodDetail","ClosePlayer"].map(n=>routine(home,n)),
     ...["RetireSearchTask","TakeOwnedSearchTask","ClearRetiredSearchView"].map(n=>routine(search,n)),
     ...["SearchScopeReturnFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))
   ].join("\n"));

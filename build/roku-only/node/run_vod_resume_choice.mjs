@@ -8,7 +8,7 @@ const module=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgre
 const routine=module.match(/^function ResolveExplicitVodResume\([^\n]*\n[\s\S]*?^end function/m)?.[0];
 assert.ok(routine,"Missing explicit resume contract");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const homeRoutines=["StartVodDetailPlayback","OfferVodResumeChoice","OnVodResumeChoice","RetireVodDetailWarning"].map(name=>{
+const homeRoutines=["StartVodDetailPlayback","IsHomeShelf","OfferVodResumeChoice","OnVodResumeChoice","RetireVodDetailWarning"].map(name=>{
   const method=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
   assert.ok(method,name);
   return method.replace('CreateObject("roSGNode", "StandardMessageDialog")',"FakeResumeDialog()");
