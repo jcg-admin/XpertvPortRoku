@@ -23,7 +23,7 @@ sub Main()
     m.shows = 0
     m.menus = 0
     m.top = {displayMode:"fullscreen", transport:"", FindNode:FindControlNode, nodes:{}}
-    m.top.nodes = {vodControlHighlight:{visible:false}, vodSeekBackHint:{translation:[440,875],width:400,height:36},vodPlayPauseHint:{translation:[948,875],width:216,height:36},vodSeekForwardHint:{translation:[1180,875],width:400,height:36},vodOptionsHint:{translation:[220,936],width:1480,height:40}}
+    m.top.nodes = {vodControlHighlight:{visible:false}, vodSeekBackHint:{translation:[440,875],width:400,height:36},vodPlayPauseHint:{translation:[948,875],width:216,height:36},vodPlayRing:{translation:[892,870],width:50,height:50},vodSeekForwardHint:{translation:[1180,875],width:400,height:36},vodOptionsHint:{translation:[800,936],width:320,height:40}}
     m.video = {state:"playing",content:{}}
     m.osd = {visible:false}
     m.liveOsd = {visible:false}
@@ -31,9 +31,9 @@ sub Main()
     m.vodSourceInstalled = true
     m.menuOpen = false
     check_value("Ordinary left before focus preserves existing physical route", false, HandleVodControlKey("left"))
-    check_value("Up reveals and focuses pause control", true, HandleVodControlKey("up") and m.top.nodes.vodControlHighlight.visible = true and m.top.nodes.vodControlHighlight.translation[0] = 948)
+    check_value("Up reveals and focuses pause control", true, HandleVodControlKey("up") and m.top.nodes.vodControlHighlight.visible = true and m.top.nodes.vodControlHighlight.translation[0] = 888 and m.top.nodes.vodControlHighlight.frameWidth = 280 and m.top.nodes.vodControlHighlight.frameHeight = 58)
     check_value("OK publishes existing pause transport", true, HandleVodControlKey("OK") and m.top.transport = "playpause")
-    check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1180)
+    check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1176 and m.top.nodes.vodControlHighlight.frameWidth = 408)
     check_value("OK publishes existing forward transport", true, HandleVodControlKey("OK") and m.top.transport = "seekfwd")
     check_value("Left twice selects back", true, HandleVodControlKey("left") and HandleVodControlKey("left") and HandleVodControlKey("OK") and m.top.transport = "seekback")
     check_value("Physical play key is not consumed by focus", false, HandleVodControlKey("play"))

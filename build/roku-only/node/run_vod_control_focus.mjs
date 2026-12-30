@@ -4,7 +4,8 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync,existsSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase="green"]=process.argv.slice(2);
+assert.ok(["green","geometry-red"].includes(phase));
 const folder=join(source,"components/VideoPlayer");
 const player=readFileSync(join(folder,"VideoPlayer.brs"),"utf8");
 const path=join(folder,"VodControlFocus.brs");
@@ -25,7 +26,12 @@ try {
     const xml=readFileSync(join(folder,"VideoPlayer.xml"),"utf8");
     assert.match(xml,/<function name="HandleVodControlKey"\s*\/>/);
     assert.match(xml,/uri="pkg:\/components\/VideoPlayer\/VodControlFocus\.brs"/);
-    assert.match(xml,/<Rectangle id="vodControlHighlight"[^>]*visible="false"/);
+    if (phase === "green") {
+      assert.match(xml,/<FocusFrame id="vodControlHighlight"[^>]*visible="false"/);
+      for (const [id,uri] of [["vodSeekBackIcon","seek_back"],["vodSeekForwardIcon","seek_forward"],["vodPlayIcon","play"],["vodPauseIcon","pause"],["vodOptionsIcon","menu"]]) {
+        assert.match(xml,new RegExp('<Poster id="' + id + '" uri="pkg:/images/ui/' + uri + '\\.png"'));
+      }
+    }
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),Array(16).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","PASS","FAIL",...Array(12).fill("PASS")]:Array(16).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}
