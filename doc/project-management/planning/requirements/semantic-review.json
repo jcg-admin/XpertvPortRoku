@@ -1800,7 +1800,7 @@
       "path": "doc/architecture/flows-detail.rst",
       "indexed_sha256": "efda675739b571139dfef652c1a14f58e3912c466fcd96f0cd910a74ff576bd5",
       "disposition": "retained_historical",
-      "basis": "Revisión documental sobre 82434d79: Cotejo estático de 8656d3b: 29bd4 OnStart/ShowHome y 17c82 OnStart muestran retorno por m.started; OnVodPageError libera carga y MaybeLoadMoreVod incrementa vodPage antes de solicitar. Son las causas documentadas F-01/F-02 en ese corte. Nombres y líneas de R01–R11 son localizadores históricos, no contratos del Modelo B ni prueba de que los defectos persistan; sin sesión real ni aceptación."
+      "basis": "Revisión documental sobre 82434d79: Cotejo estático de 8656d3b: 29bd4 ShowHome emite start y 17c82 OnStart retorna si m.started es verdadero; OnVodPageError libera carga y MaybeLoadMoreVod incrementa vodPage antes de solicitar. Son las causas documentadas F-01/F-02 en ese corte. Nombres y líneas de R01–R11 son localizadores históricos, no contratos del Modelo B ni prueba de que los defectos persistan; sin sesión real ni aceptación."
     },
     {
       "unit": "XPR-KU-00084",
