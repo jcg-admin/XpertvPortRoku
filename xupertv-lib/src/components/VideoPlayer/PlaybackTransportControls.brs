@@ -41,6 +41,10 @@ function TogglePlaybackPause(video as Dynamic, mode as Dynamic, pending as Boole
         if state = "paused"
             if m.vodDeferredSourceChoice <> invalid
                 if ResumeDeferredVodSourceChoice() then return true
+                FlashAV("Cambio no disponible")
+                if m.video = invalid then return false
+                if not video.IsSameNode(m.video) then return false
+                if video.state <> "paused" or video.content = invalid or m.vodSourceInstalled <> true or VodMenuSourcePending() then return false
             end if
             expected = "playing"
             command = "resume"
