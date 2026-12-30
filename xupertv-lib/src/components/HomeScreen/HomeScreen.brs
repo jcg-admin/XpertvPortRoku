@@ -482,6 +482,54 @@ function CurrentVodPageCacheKey() as Dynamic
     return FormatJson([scope,nav.id,nav.vodCol,tag])
 end function
 
+function VodCacheFocusId(row as Dynamic) as String
+    if Type(row) <> "roAssociativeArray" then return ""
+    kind = LCase(Type(row.contentId))
+    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return ""
+    id = SafeStr(row.contentId)
+    if not WatchContextId(id) then return ""
+    return id
+end function
+
+function UniqueVodCacheFocusIndex(rows as Dynamic, contentId as String) as Integer
+    if Type(rows) <> "roArray" or contentId = "" then return -1
+    found = -1
+    for i = 0 to rows.Count() - 1
+        if VodCacheFocusId(rows[i]) = contentId
+            if found >= 0 then return -1
+            found = i
+        end if
+    end for
+    return found
+end function
+
+sub RememberVodCacheFocus()
+    if m.vodCacheActiveKey = invalid or m.vodPageCache = invalid or m.vodCacheFocusRestoring = true then return
+    key = CurrentVodPageCacheKey()
+    if key = invalid or key <> m.vodCacheActiveKey then return
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key then return
+    if m.items = invalid or m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
+    id = VodCacheFocusId(m.items[m.gridIdx])
+    if UniqueVodCacheFocusIndex(m.items,id) <> m.gridIdx or UniqueVodCacheFocusIndex(m.rawItems,id) < 0
+        entry.focusId = invalid
+        entry.focusOffset = 0
+        return
+    end if
+    entry.focusId = id
+    entry.focusOffset = m.rowOffset
+end sub
+
+function HasCurrentVodCacheFocus() as Boolean
+    if m.vodCacheActiveKey = invalid or m.vodPageCache = invalid then return false
+    key = CurrentVodPageCacheKey()
+    if key = invalid or key <> m.vodCacheActiveKey then return false
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key or entry.focusId = invalid then return false
+    if m.items = invalid or m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return false
+    return UniqueVodCacheFocusIndex(m.items,entry.focusId) = m.gridIdx and UniqueVodCacheFocusIndex(m.rawItems,entry.focusId) >= 0
+end function
+
 sub RememberVodPageCache(key as Dynamic, now as Integer)
     if key = invalid or key <> CurrentVodPageCacheKey() then return
     if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
@@ -495,7 +543,13 @@ sub RememberVodPageCache(key as Dynamic, now as Integer)
         m.vodPageCache = {}
         m.vodPageCache.SetModeCaseSensitive()
     end if
+    previous = m.vodPageCache[key]
     entry = {key:key, storedAt:now, page:m.vodPage, total:m.vodTotal, rowsJson:encoded}
+    if previous <> invalid and previous.key = key
+        entry.focusId = previous.focusId
+        entry.focusOffset = previous.focusOffset
+    end if
+    m.vodCacheActiveKey = key
     m.vodPageCacheOrder = StoreCatalogCacheEntry(m.vodPageCache, m.vodPageCacheOrder, key, entry, 4)
 end sub
 
@@ -512,6 +566,10 @@ function RestoreVodPageCache(now as Integer) as Boolean
     end if
     rows = ParseJson(entry.rowsJson)
     if Type(rows) <> "roArray" or rows.Count() = 0 then return false
+    savedFocus = SafeStr(entry.focusId)
+    savedOffset = entry.focusOffset
+    m.vodCacheActiveKey = key
+    m.vodCacheFocusRestoring = true
     m.rawItems = rows
     m.items = []
     m.gridIdx = 0
@@ -524,6 +582,23 @@ function RestoreVodPageCache(now as Integer) as Boolean
     ' Aplicar el filtro actual sin reentrar la paginación durante la restauración.
     m.vodLoadingMore = true
     ApplyVodFilter(false)
+    selected = UniqueVodCacheFocusIndex(m.items,savedFocus)
+    if selected >= 0 and UniqueVodCacheFocusIndex(m.rawItems,savedFocus) >= 0
+        m.gridIdx = selected
+        rowsVisible = VisRows()
+        columns = GRID_COLS()
+        maxOffset = Int((m.items.Count() - 1) / columns) - rowsVisible + 1
+        if maxOffset < 0 then maxOffset = 0
+        if Type(savedOffset) = "Integer" or Type(savedOffset) = "roInt" then m.rowOffset = savedOffset
+        if m.rowOffset < 0 then m.rowOffset = 0
+        if m.rowOffset > maxOffset then m.rowOffset = maxOffset
+        EnsureRowVisible()
+    else
+        m.gridIdx = 0
+        m.rowOffset = 0
+    end if
+    m.vodCacheFocusRestoring = false
+    RememberVodCacheFocus()
     m.vodLoadingMore = false
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
@@ -681,6 +756,7 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
         if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
     end if
     RetireCatalogItemTask()
+    m.vodCacheActiveKey = invalid
     nav = m.NAV[m.navIdx]
     if m.categories.Count() = 0
         m.rawItems  = []
@@ -908,6 +984,7 @@ end function
 sub EnsureRowVisible()
     row = Int(m.gridIdx / GRID_COLS())
     m.rowOffset = CatalogViewportOffset(row, m.rowOffset, VisRows())
+    if m.vodCacheActiveKey <> invalid and m.vodCacheFocusRestoring <> true then RememberVodCacheFocus()
     if m.vodTotal <> invalid then MaybeLoadMoreVod()   ' paginación automática con total conocido
 end sub
 function GetCatId(cat as Object) as Integer
@@ -4448,7 +4525,9 @@ sub EnterContent()
     else if id = "home" or id = "history"
         if m.gridState <> "ready" or m.items.Count() = 0 then return
         m.region  = "grid"
-        if id = "home" or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+        retainedCached = false
+        if m.vodCacheActiveKey <> invalid then retainedCached = HasCurrentVodCacheFocus()
+        if (id = "home" and not retainedCached) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
             m.gridIdx = 0
             m.rowOffset = 0
         end if
@@ -4897,7 +4976,9 @@ sub Select_()
         else if m.gridState = "ready" and m.items.Count() > 0
             m.region  = "grid"
             retainedPartial = IsVodSection(m.NAV[m.navIdx].id) and m.vodFailedPage <> invalid
-            if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+            retainedCached = false
+            if m.vodCacheActiveKey <> invalid then retainedCached = HasCurrentVodCacheFocus()
+            if (not retainedPartial and not retainedCached) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
                 m.gridIdx = 0
                 m.rowOffset = 0
             end if
@@ -5326,6 +5407,8 @@ sub RetireCatalogContext()
     m.itemCacheOrder = []
     m.vodPageCache = invalid
     m.vodPageCacheOrder = []
+    m.vodCacheActiveKey = invalid
+    m.vodCacheFocusRestoring = false
     m.categories = []
     m.rawItems = []
     m.items = []

@@ -25,6 +25,13 @@ if (!routine(home,"RememberVodCacheFocus")) code.push("sub RememberVodCacheFocus
 const viewport=readFileSync(join(source,"source/CatalogViewport.brs"),"utf8");
 code.push(routine(viewport,"CatalogViewportOffset"),routine(context,"WatchContextId"));
 const response=routine(home,"OnVodPageResp");
+if (routine(home,"VodCacheFocusId")) {
+ const select=routine(home,"Select_");
+ const enter=routine(home,"EnterContent");
+ assert.match(select,/not retainedPartial and not retainedCached/);
+ assert.match(enter,/id = "home" and not retainedCached/);
+ assert.match(routine(home,"EnsureRowVisible"),/RememberVodCacheFocus\(\)/);
+}
 assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("VodPageValidationError("));
 assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveVodPageProgress("));
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
@@ -35,5 +42,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(22).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(24).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

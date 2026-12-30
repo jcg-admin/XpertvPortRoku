@@ -14,6 +14,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
         if item.contentId <> m.hiddenFocusId then m.items.Push(item)
     end for
     m.gridState="ready"
+    if m.items.Count()>0 then EnsureRowVisible()
     m.applied++
 end sub
 sub RenderHeader()
@@ -140,6 +141,15 @@ sub Main()
     check_value("Duplicate identity never restores ambiguous focus", true, m.gridIdx=0 and m.rowOffset=0)
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     check_value("Account transition cannot claim previous restored focus", false, HasCurrentVodCacheFocus())
+    oldKey=m.vodCacheActiveKey
+    beforeFocus=m.vodPageCache[oldKey].focusId
+    m.gridIdx=1
+    RememberVodCacheFocus()
+    check_value("Foreign context cannot mutate prior cached focus", beforeFocus, m.vodPageCache[oldKey].focusId)
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.itemTask={id:"pending-focus"}
+    RememberVodCacheFocus()
+    check_value("Focus metadata does not replace an active request", "pending-focus", m.itemTask.id)
     print "FAILURES=";m.failures
 end sub
 
