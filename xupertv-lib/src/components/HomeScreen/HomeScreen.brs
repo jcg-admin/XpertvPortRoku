@@ -3213,6 +3213,7 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
+    if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     RetireVodDetailPoster()
     RetireVodDetailWarning()
     RetireVodDetailTask()
@@ -3233,6 +3234,7 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     end if
 end sub
 sub RenderVodDetail()
+    if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     g = m.vodDetailOverlay
     miniRect = invalid
     if m.vodRetainedDetail <> invalid
@@ -3526,7 +3528,7 @@ sub RenderVodSeriesDetail(g as Object)
         end if
         thumb = g.CreateChild("Poster")
         thumb.translation = [116, y + 3]
-        SetupPoster(thumb, ep, 86, 50, "scaleToFill")
+        SetupEpisodePoster(thumb, ep, 86, 50, "scaleToFill")
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
         if epName = ""
@@ -3556,6 +3558,7 @@ sub RenderVodSeriesDetail(g as Object)
             tag.horizAlign = "right" : tag.vertAlign = "center"
         end if
     end for
+    if m.episodeArtworkOwners <> invalid then FinishEpisodeArtworkBatch()
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
     m.vodSynopsisExpanded = false
@@ -4108,6 +4111,7 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
+    if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
     m.vodPlaybackScope = CurrentWatchScope()
@@ -6177,6 +6181,7 @@ sub RetirePlaybackContext()
     RetireCodecWarning()
     RetireVodDetailTask()
     RetireVodDetailProbe()
+    if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     RetireVodDetailPoster()
     m.vodSeasonRequest = invalid
     m.vodDetailMode = ""
