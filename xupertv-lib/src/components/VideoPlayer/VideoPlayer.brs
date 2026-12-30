@@ -2623,19 +2623,34 @@ function GetAudioChoices() as Object
         if Type(tsList) = "roArray" and tsList.Count() > 1
             curTsIdx = m.tsActiveAudioIdx
             tsItems = []
+            pidCounts = {}
+            for each track in tsList
+                if Type(track) = "roAssociativeArray"
+                    pid = NativeAudioFieldText(track.pid)
+                    if pid <> ""
+                        if not pidCounts.DoesExist(pid) then pidCounts[pid] = 0
+                        pidCounts[pid] += 1
+                    end if
+                end if
+            end for
             for ti = 0 to tsList.Count() - 1
                 tk = tsList[ti]
-                tLang = SafeStr(tk.lang)
-                tLbl = SingleLangName(tLang)
-                if tLbl = "" or tLbl = "Idioma" then tLbl = "Audio " + (ti + 1).ToStr()
-                tsItems.Push({
-                    kind: "tsidx",
-                    idx: ti,
-                    label: tLbl + " (Pista " + (ti + 1).ToStr() + ")",
-                    active: (ti = curTsIdx)
-                })
+                if Type(tk) = "roAssociativeArray"
+                    pid = NativeAudioFieldText(tk.pid)
+                    if pid = "" or pidCounts[pid] = 1
+                        tLang = NativeAudioFieldText(tk.lang)
+                        tLbl = SingleLangName(tLang)
+                        if tLbl = "" or tLbl = "Idioma" or LCase(tLang.Trim()) = "und" then tLbl = "Audio " + (ti + 1).ToStr()
+                        tsItems.Push({
+                            kind: "tsidx",
+                            idx: ti,
+                            label: tLbl + " (Pista " + (ti + 1).ToStr() + ")",
+                            active: (ti = curTsIdx)
+                        })
+                    end if
+                end if
             end for
-            return tsItems
+            if tsItems.Count() > 0 then return tsItems
         end if
     end if
     if items.Count() = 0
@@ -2914,6 +2929,18 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
             if idxType <> "Integer" and idxType <> "roInt" then return
             if Type(m.tsAudioTracks) <> "roArray" then return
             if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
+            chosenTrack = m.tsAudioTracks[it.idx]
+            if Type(chosenTrack) <> "roAssociativeArray" then return
+            chosenPid = NativeAudioFieldText(chosenTrack.pid)
+            if chosenPid <> ""
+                matches = 0
+                for each track in m.tsAudioTracks
+                    if Type(track) = "roAssociativeArray"
+                        if NativeAudioFieldText(track.pid) = chosenPid then matches += 1
+                    end if
+                end for
+                if matches <> 1 then return
+            end if
             if m.video <> invalid and m.video.state = "paused" and not resumeApproved
                 pid = SafeStr(m.tsAudioTracks[it.idx].pid)
                 if pid = ""
@@ -2935,7 +2962,7 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
         if resumePos > 3 then m.pendingVodSeek = resumePos
         m.preserveSubsOnPlay = true
         if dispatch <> invalid then dispatch.accepted = true
-        FlashAV("Audio: " + SafeStr(it.label))
+        FlashAV("Audio solicitado: " + SafeStr(it.label))
         PlayVodUrlAt(m.vodUrlIdx)
     else
         FlashAV("Audio único disponible")
