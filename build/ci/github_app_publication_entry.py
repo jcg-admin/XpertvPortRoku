@@ -92,9 +92,14 @@ def admit_inputs(controller, publisher=None):
         snapshot_inputs(store, directory, carrier)
         require(checked_tips(CONTROLLER_ROOT, carrier_ref, carrier, anchor) == observed,
                 "Admission observation changed during input retrieval")
+        def scoped_publisher(quarantine, receipt):
+            require(checked_tips(CONTROLLER_ROOT, carrier_ref, carrier, anchor) == observed,
+                    "Admission observation changed before publication")
+            return publisher(quarantine, receipt)
+
         return admit(store, directory / "reviewed-workflow.json", directory / "reviewed-workflow.bundle",
                      pin=manifest, anchor=anchor, allowed_paths={path}, observed_target=observed,
-                     publisher=publisher)
+                     publisher=scoped_publisher if publisher is not None else None)
 
 
 def main():
