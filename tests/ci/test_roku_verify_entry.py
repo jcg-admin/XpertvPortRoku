@@ -29,6 +29,7 @@ RUNNERS = (
     ("run_settings_audio_preference.mjs", "green"),
     ("run_settings_seek_preference.mjs", "green"),
     ("run_settings_subtitle_presentation.mjs", "green"),
+    ("run_settings_screen_preference.mjs", "green"),
     ("run_home_header_geometry.mjs", "green"),
     ("run_live_catalog_layout.mjs", "green"),
     ("run_catalog_viewport.mjs", "after"),

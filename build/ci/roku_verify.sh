@@ -140,6 +140,7 @@ run_directed run_settings_storage_diagnostic green
 run_directed run_settings_audio_preference green
 run_directed run_settings_seek_preference green
 run_directed run_settings_subtitle_presentation green
+run_directed run_settings_screen_preference green
 run_directed run_home_header_geometry green
 run_directed run_live_catalog_layout green
 run_directed run_catalog_viewport after
