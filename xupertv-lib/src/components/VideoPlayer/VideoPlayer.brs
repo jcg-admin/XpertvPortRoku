@@ -1045,9 +1045,9 @@ function SingleLangName(code as String) as String
     if Instr(1, c, "latino") > 0 or Instr(1, c, "latam") > 0 or c = "419" then return "Español Latino"
     if Instr(1, c, "castellano") > 0 then return "Español (Cast.)"
     if c = "es" or c = "spa" or c = "esp" or Instr(1, c, "espa") > 0 or Instr(1, c, "spanish") > 0 then return "Español"
-    if c = "en" or c = "eng" or Instr(1, c, "english") > 0 then return "English"
-    if c = "pt" or c = "por" or Instr(1, c, "portug") > 0 or Instr(1, c, "brasil") > 0 then return "Português"
-    if c = "fr" or c = "fra" or c = "fre" then return "Français"
+    if c = "en" or c = "eng" or Instr(1, c, "english") > 0 then return "Inglés"
+    if c = "pt" or c = "por" or Instr(1, c, "portug") > 0 or Instr(1, c, "brasil") > 0 then return "Portugués"
+    if c = "fr" or c = "fra" or c = "fre" then return "Francés"
     if c = "ja" or c = "jpn" then return "Japonés"
     if c = "" then return "Idioma"
     return UCase(c)
@@ -1731,7 +1731,10 @@ end sub
 sub ApplyVodRetrySeek()
     retry = m.vodRetrySeek
     if retry = invalid or m.osdMode <> "vod" or m.vodSourceInstalled <> true then return
-    if retry.generation <> m.vodGen or retry.attempt <> m.audioMenuPlaybackSerial then return
+    if retry.generation <> m.vodGen or retry.attempt <> m.audioMenuPlaybackSerial
+        m.vodRetrySeek = invalid
+        return
+    end if
     if m.video.state <> "playing" or m.video.content = invalid then return
     duration = m.video.duration
     if duration = invalid or duration <= 0
@@ -1950,7 +1953,8 @@ sub OnVideoState(event as Object)
             ' Un aviso de reproducción sin avance no confirma el arranque.
             resumePending = m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid or (m.pendingVodSeek <> invalid and m.pendingVodSeek > 0)
             positionMissing = m.video.position = invalid and m.playingBridge <> true and m.bridgeUsed <> true
-            if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and (positionMissing or m.video.position = 0)
+            nativeSource = m.playingBridge <> true and m.bridgeUsed <> true
+            if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and (nativeSource or positionMissing or m.video.position = 0)
                 progress = m.vodRetryProgress
                 advanced = false
                 if progress <> invalid
@@ -1958,13 +1962,14 @@ sub OnVideoState(event as Object)
                 end if
                 if not advanced then ArmVodWatchdog("startup")
             else if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind <> "buffering"
-                retainedPosition = m.vodStartupRetainedPosition
-                newPosition = m.video.position <> invalid and m.video.position > 0
-                if retainedPosition <> invalid
-                    newPosition = m.video.position <> invalid and m.video.position > retainedPosition
-                end if
-                if m.vodWatchTimer.watchKind <> "startup" or (newPosition and not resumePending)
+                if m.vodWatchTimer.watchKind <> "startup"
                     RetireVodWatchdog()
+                else if not resumePending and m.vodStartupRetainedPosition = invalid
+                    ' Un estado playing con una sola posición positiva no
+                    ' confirma la continuidad ni reinicia el plazo de inicio.
+                    if m.vodStartupFreshSample = invalid and m.video.position <> invalid and m.video.position > 0
+                        m.vodStartupFreshSample = m.video.position
+                    end if
                 end if
             end if
         else if state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
@@ -2180,6 +2185,7 @@ sub OnPosition(event as Object)
             m.vodManualSeek = invalid
         end if
     end if
+    startupSeekConfirmed = false
     startupSeekBeforeNotice = m.vodStartupSeekAnchor
     resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
     retryWasPending = m.vodRetrySeek <> invalid
@@ -2200,6 +2206,7 @@ sub OnPosition(event as Object)
             if nearTarget then m.vodStartupSeekSample = posn
         else if posn > m.vodStartupSeekSample
             RetireVodWatchdog()
+            startupSeekConfirmed = true
         end if
     end if
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid and m.video.state = "buffering"
@@ -2216,6 +2223,16 @@ sub OnPosition(event as Object)
                     m.vodStartupRetainedPosition = posn
                 else if posn > m.vodStartupRetainedPosition
                     RetireVodWatchdog()
+                end if
+            end if
+        else if m.vodWatchTimer.watchKind = "startup" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
+            if not resumeQueued and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid and not manualSeekWasPending
+                if posn > 0
+                    if m.vodStartupFreshSample = invalid or posn < m.vodStartupFreshSample
+                        m.vodStartupFreshSample = posn
+                    else if posn >= m.vodStartupFreshSample + 1
+                        RetireVodWatchdog()
+                    end if
                 end if
             end if
         else if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
@@ -2240,13 +2257,20 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
+    startupWatchPending = false
     rebufferWatchPending = false
     if m.vodWatchTimer <> invalid
+        startupWatchPending = m.vodWatchTimer.watchKind = "startup" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
         rebufferWatchPending = m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
     end if
-    if not rebufferWatchPending and (not manualSeekWasPending or manualSeekArrival) and m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
+    if not startupWatchPending and not rebufferWatchPending and (not manualSeekWasPending or manualSeekArrival) and m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and m.playingBridge <> true and m.bridgeUsed <> true
-            if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid and m.vodStartupRetainedPosition = invalid
+            if startupSeekConfirmed
+                ' El aterrizaje y el avance posterior ya acreditaron el ciclo.
+                m.vodAltProbeClock = invalid
+                m.vodAltProbeGeneration = invalid
+                m.vodAltProbeProgress = invalid
+            else if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid and m.vodStartupRetainedPosition = invalid
                 if m.pendingVodSeek = invalid or m.pendingVodSeek <= 0
                     sample = m.vodAltProbeProgress
                     if manualSeekArrival or sample = invalid or sample.generation <> m.vodGen or sample.attempt <> m.audioMenuPlaybackSerial
@@ -2261,7 +2285,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if not rebufferWatchPending and not manualSeekWasPending and m.osdMode = "vod" and m.video.state = "playing" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued and not retryWasPending
+    if not startupWatchPending and not rebufferWatchPending and not manualSeekWasPending and m.osdMode = "vod" and m.video.state = "playing" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued and not retryWasPending
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             title = SafeStr(m.top.vodContentId)
@@ -2641,6 +2665,17 @@ function GetAudioChoices() as Object
         end for
         if m.osdMode <> "vod" and curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
+    ' Dos pistas del mismo idioma pueden ser independientes. Mostrar un
+    ' ordinal de presentación sin cambiar la identidad de selección.
+    labels = {}
+    for each item in items
+        if not labels.DoesExist(item.label) then labels[item.label] = 0
+        labels[item.label]++
+    end for
+    for i = 0 to items.Count() - 1
+        item = items[i]
+        if labels[item.label] > 1 then item.label += " · Pista " + (i + 1).ToStr()
+    end for
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
         ' El catálogo describe idiomas, no un inventario de pistas del transporte.
@@ -2676,6 +2711,40 @@ function GetAudioChoices() as Object
             end for
             if tsItems.Count() > 0 then return tsItems
         end if
+    end if
+    ' Conservar sólo las etiquetas del último inventario nativo válido del
+    ' mismo intento; nunca ofrecer IDs retirados como opciones seleccionables.
+    ownedRoster = m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodGen <> invalid and m.audioMenuPlaybackSerial <> invalid
+    if ownedRoster
+        saved = m.nativeAudioMenuRoster
+        if saved <> invalid
+            if saved.generation <> m.vodGen or saved.attempt <> m.audioMenuPlaybackSerial
+                m.nativeAudioMenuRoster = invalid
+                saved = invalid
+            end if
+        end if
+        if items.Count() > 1
+            menuLabels = []
+            for each item in items
+                menuLabels.Push(item.label)
+            end for
+            m.nativeAudioMenuRoster = {generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,labels:menuLabels}
+        else if items.Count() = 0 and saved <> invalid and m.video <> invalid
+            reportedFormat = LCase(NativeAudioFieldText(m.video.audioFormat).Trim())
+            if reportedFormat = "none"
+                m.nativeAudioMenuRoster = invalid
+            else
+                for each label in saved.labels
+                    items.Push({kind:"pending",trackId:"",label:label + " · Actualizando…",active:false})
+                end for
+                return items
+            end if
+        else if items.Count() = 1
+            ' Un inventario explícito de una pista sí es seleccionable.
+            m.nativeAudioMenuRoster = invalid
+        end if
+    else
+        m.nativeAudioMenuRoster = invalid
     end if
     if items.Count() = 0
         lblDef = "Por defecto"

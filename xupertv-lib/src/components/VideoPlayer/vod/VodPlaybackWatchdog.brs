@@ -37,6 +37,7 @@ end sub
 sub RetireVodWatchdog()
     timer = m.vodWatchTimer
     m.vodWatchTimer = invalid
+    m.vodStartupFreshSample = invalid
     m.vodStartupRetainedPosition = invalid
     m.vodStartupSeekAnchor = invalid
     m.vodStartupSeekOrigin = invalid
@@ -57,13 +58,6 @@ sub OnVodWatchdog(event as Object)
     resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
     retry = m.vodRetrySeek
     retryPending = retry <> invalid and retry.generation = timer.vodGeneration and retry.attempt = timer.playbackAttempt
-    startupSeekUnconfirmed = timer.watchKind = "startup" and (m.vodStartupSeekAnchor <> invalid or resumeQueued or retryPending)
-    startupPositionUnconfirmed = false
-    if timer.watchKind = "startup" and m.vodStartupRetainedPosition <> invalid
-        if m.video <> invalid
-            startupPositionUnconfirmed = m.video.position = invalid or m.video.position <= m.vodStartupRetainedPosition
-        end if
-    end if
     rebufferSeekPending = m.vodRebufferSeekTarget <> invalid
     RetireVodWatchdog()
     if m.osdMode <> "vod" or m.video = invalid then return
@@ -83,7 +77,6 @@ sub OnVodWatchdog(event as Object)
     if timer.watchKind = "buffering" and state <> "buffering" and state <> "playing" then return
     position = m.video.position
     positivePosition = position <> invalid and position > 0
-    if state = "playing" and timer.watchKind = "startup" and positivePosition and not startupSeekUnconfirmed and not startupPositionUnconfirmed then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" or state = "stopped" or state = "stopping" then return
     ' Una recuperación madura admite sólo una alternativa directa explícita de
     ' la selección vigente; no reinicia plazos ni reemplaza un seek manual.
@@ -116,7 +109,7 @@ sub OnVodWatchdog(event as Object)
         end if
     end if
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
-    beforeAdvance = not positivePosition or startupSeekUnconfirmed or startupPositionUnconfirmed
+    beforeAdvance = timer.watchKind = "startup" or not positivePosition
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     matureRecoveryActive = m.vodMatureRecoveryGeneration = m.vodGen and m.vodMatureRecoveryVariant = m.vodVariantIdx

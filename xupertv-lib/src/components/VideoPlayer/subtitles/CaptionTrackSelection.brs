@@ -80,6 +80,7 @@ function GetSubChoices() as Object
     if m.video <> invalid then st = m.video.availableSubtitleTracks
     if Type(st) = "roArray"
         nIdx = 0
+        nativeLabelCounts = {}
         identityCounts = CaptionIdentityCounts(st)
         effectiveTrack = CaptionFieldText(m.video.currentSubtitleTrack)
         for each t in st
@@ -95,14 +96,24 @@ function GetSubChoices() as Object
                         if lbl <> "" then lbl = lbl + " (" + desc + ")" else lbl = desc
                     end if
                     if lbl = "" then lbl = "CC " + (nIdx + 1).ToStr()
+                    lbl += " (CC)"
+                    if not nativeLabelCounts.DoesExist(lbl) then nativeLabelCounts[lbl] = 0
+                    nativeLabelCounts[lbl]++
                     items.Push({
                         kind: "native",
                         trackId: tid,
-                        label: lbl + " (CC)",
+                        label: lbl,
                         active: (nativeEnabled and effectiveTrack = tid)
                     })
                     nIdx = nIdx + 1
                 end if
+            end if
+        end for
+        ordinal = 0
+        for each item in items
+            if item.kind = "native"
+                ordinal++
+                if nativeLabelCounts[item.label] > 1 then item.label += " · Pista " + ordinal.ToStr()
             end if
         end for
     end if
