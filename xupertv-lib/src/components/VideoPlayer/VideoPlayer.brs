@@ -1642,6 +1642,9 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
+    m.vodWatchPriorDuration = m.video.duration
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressConfirmed = invalid
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
@@ -2010,6 +2013,9 @@ sub OnVideoState(event as Object)
             return
         end if
     end if
+    if m.vodWatchProgressConfirmed <> invalid and (state = "paused" or state = "finished")
+        FinalizeVodWatchProgress(state, CreateObject("roDateTime").AsSeconds())
+    end if
     if state = "playing" or state = "error" or state = "closed" then m.playingVod = false
     if m.osdMode = "vod"
         if state = "error" or state = "finished" or state = "stopped" or state = "closed" then m.vodRetrySeek = invalid
@@ -2166,7 +2172,16 @@ sub OnPosition(event as Object)
                 sample = { contentId:title, seriesId:series,
                     generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
                 m.vodRetryProgress = sample
-                if m.video.state = "playing" then ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
+                if m.video.state = "playing"
+                    if m.rendererVodTitle = title and m.rendererVodSeries = series
+                        duration = m.video.duration
+                        if duration = invalid or duration <> m.vodWatchPriorDuration
+                            m.vodWatchPriorDuration = invalid
+                            sample.duration = duration
+                        end if
+                    end if
+                    ObserveVodWatchProgress(sample, CreateObject("roDateTime").AsSeconds())
+                end if
             end if
         end if
     end if
@@ -2198,6 +2213,9 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())
+        m.vodWatchProgressConfirmed = invalid
+        m.vodWatchProgressSample = invalid
         m.vodObservedRouteFormat = invalid
         retiringProbe = m.probeTask
         m.probeTask = invalid
