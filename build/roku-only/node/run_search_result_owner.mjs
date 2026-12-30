@@ -55,7 +55,7 @@ try {
       if (!laterPageCase) fixture = fixture.replace("    CheckBlockedLaterPageContinuation()\n", "");
       if (phase !== "blocked-first-page") fixture = fixture.replace("    CheckBlockedFirstPageContinuation()\n", "");
       if (!observerCase) fixture = fixture.replace("    CheckSearchObserverFailure()\n", "");
-      if (phase !== "partial-group-green") fixture = fixture.replace("    CheckPartialSearchGroups()\n", "");
+      if (phase !== "partial-group-green") fixture = fixture.replace("    CheckPartialSearchGroups()\n", "").replace("    CheckFirstPagePartialRecovery()\n", "").replace("    CheckRetiredFirstPageRecovery()\n", "");
       if (!phase.startsWith("nested-id-")) fixture = fixture.replace("    CheckMalformedSearchIdentities()\n", "");
       if (phase === "red" || phase === "retry-red") {
         fixture = fixture.replace(/    ConfigureFixture\("search"\)\n    OnSearchResp\(ResultEvent\(m.searchTask, "duplicate_hits"\)\)[\s\S]*?(?=    print "FAILURES=")/, "");
@@ -79,7 +79,7 @@ try {
   } else {
     assert.deepEqual(rows, observerCase ? [...Array(35).fill("PASS"), ...Array(8).fill(phase === "observer-red" ? "FAIL" : "PASS")] : phase === "retry-red" ?
       [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : phase === "dedup-red" ? [...Array(33).fill("PASS"), "FAIL", "FAIL"] : phase === "nested-id-red" ? [...Array(35).fill("PASS"), "FAIL", "FAIL", "PASS"] :
-        Array(phase === "partial-growth" ? 41 : phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 42 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
+        Array(phase === "partial-growth" ? 41 : phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 50 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});

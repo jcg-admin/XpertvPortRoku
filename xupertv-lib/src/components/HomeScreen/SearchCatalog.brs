@@ -2,6 +2,7 @@ sub RetireSearchTask()
     previousTask = m.searchTask
     m.searchTask = invalid
     if previousTask <> invalid
+        if m.searchPartialPageAdvanced = true then m.searchPageFailed = true
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")
         previousTask.control = "STOP"
@@ -40,14 +41,15 @@ end sub
 
 function RequestMoreSearchResults() as Boolean
     if m.NAV[m.navIdx].id <> "search" or m.searchTask <> invalid then return false
-    if m.searchPage = invalid or m.searchPage < 1 or m.searchExhausted = true then return false
+    if m.searchPage = invalid or m.searchExhausted = true then return false
+    if m.searchPage < 1 and not (m.searchPageFailed = true and m.searchPartialPageAdvanced = true) then return false
     LoadSearchPage(m.searchPage + 1)
     return true
 end function
 
 function SearchPageNotice() as String
     if m.NAV[m.navIdx].id <> "search" then return ""
-    if m.searchTask <> invalid and m.searchPendingPage <> invalid and m.searchPendingPage > 1
+    if m.searchTask <> invalid and m.searchPendingPage <> invalid and (m.searchPendingPage > 1 or m.searchPartialPageAdvanced = true)
         return "Cargando más resultados…"
     end if
     if m.searchPageFailed = true then return "Resultados parciales · Reintenta cargar más"
@@ -76,7 +78,7 @@ sub LoadSearchPage(page as Integer)
         return
     end if
     searchTask.control = "RUN"
-    if page > 1 then RenderHeader()
+    if page > 1 or m.searchPartialPageAdvanced = true then RenderHeader()
 end sub
 sub OnSearchResp(event as Object)
     if not TakeOwnedSearchTask(event) then return
@@ -98,10 +100,20 @@ sub OnSearchResp(event as Object)
         FinishSearchPageFailure(page, "invalid_response")
         return
     end if
-    if page = 1
+    keepSelection = page > 1 or m.searchPartialPageAdvanced = true
+    if page = 1 and m.searchPartialPageAdvanced <> true
         m.rawItems = items
         m.gridIdx = 0
         m.rowOffset = 0
+        if malformedGroup
+            m.searchPage = 0
+            m.searchExhausted = false
+            m.searchPartialPageAdvanced = true
+            ApplyVodFilter(false)
+            FinishSearchPageFailure(page, "invalid_response")
+            RenderGrid()
+            return
+        end if
         m.searchExhausted = items.Count() = 0 and not pageEvidence.hasRestrictedRows
         m.searchPartialPageAdvanced = false
     else
@@ -123,7 +135,7 @@ sub OnSearchResp(event as Object)
     end if
     m.searchPage = page
     m.searchPageFailed = false
-    ApplyVodFilter(page > 1)
+    ApplyVodFilter(keepSelection)
     RenderHeader() : RenderGrid()
 end sub
 function AppendSearchRows(items as Object, group as Dynamic, listField as String, evidence as Object) as Boolean
@@ -165,7 +177,7 @@ end sub
 
 sub FinishSearchPageFailure(page as Integer, detail as Dynamic)
     m.searchPendingPage = invalid
-    if page = 1
+    if page = 1 and m.searchPartialPageAdvanced <> true
         SetGridError("search", detail)
     else
         m.searchPageFailed = true
