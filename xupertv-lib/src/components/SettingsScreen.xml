@@ -179,13 +179,13 @@
       <Label text="XuperTV conserva preferencias, historial y favoritos en el almacenamiento local del dispositivo." translation="[0,100]" width="1200" height="120" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label text="Entradas registradas del contexto local vigente:" translation="[0,250]" width="1200" height="44" color="0xE2E8F0FF" wrap="true">
+      <Label text="Registros guardados del contexto local (no títulos visibles):" translation="[0,250]" width="1200" height="44" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Label id="storageSnapshot" text="Contexto local no disponible." translation="[0,306]" width="1200" height="90" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
-      <Label text="No mide espacio de disco ni uso de caché. Se conservan historial, favoritos, progreso y preferencias." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
+      <Label text="Son registros, no espacio de disco, tamaño de caché ni cantidad de títulos reanudables. Limpiar caché conserva tus datos." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg13" translation="[0,558]" width="1200" height="58" color="0x101F38FF" />
