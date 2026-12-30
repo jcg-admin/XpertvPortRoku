@@ -200,7 +200,11 @@ sub Main()
     FavLoad(true)
     check_value("Other technical context cannot load prior VOD favorites", true,m.vodFavList <> invalid and m.vodFavList.Count() = 0 and m.favList.Count() = 1)
     check_value("No VOD or channel starts from favorite list restoration", 0,m.tunes)
-    if CheckLiveDescriptor() then ExerciseLiveDescriptor(other)
+    if CheckLiveDescriptor()
+        ExerciseLiveDescriptor(other)
+    else
+        ExerciseVodDescriptor(other)
+    end if
 end sub
 
 sub ExerciseLiveDescriptor(other as String)
@@ -245,4 +249,27 @@ sub ExerciseLiveDescriptor(other as String)
         FavLoad(true)
         check_value("Foreign context gets only its own safe descriptor",true,m.favList.Count()=1 and m.favList[0].channelCode="foreign" and m.favList[0].opaque=invalid)
     end if
+end sub
+
+sub ExerciseVodDescriptor(other as String)
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    FavLoad(true)
+    before = m.reg.data.favoritesScopedV1
+    check_value("URL label cannot create a favorite", "error", ToggleVodFavorite({contentId:"url-label",name:"https://fixture.invalid/video.mp4"}))
+    oversized = String(513,"A")
+    check_value("Oversized label cannot create a favorite", "error", ToggleVodFavorite({contentId:"long-label",name:oversized}))
+    check_value("Control in label cannot create a favorite descriptor", invalid, ProjectVodFavoriteDescriptor({contentId:"control-label",name:"Film"+Chr(10)+"Other"}, "movie"))
+    check_value("Rejected labels preserve registry bytes", before,m.reg.data.favoritesScopedV1)
+    descriptor = ProjectVodFavoriteDescriptor({contentId:"safe",name:"https://fixture.invalid/secret",title:"  Real title  ",posterUrl:"https://fixture.invalid/video.m3u8",showIconUrl:"https://fixture.invalid/video.mp4",coverUrl:"https://fixture.invalid/cover.PNG",programType:"https://fixture.invalid"}, "movie")
+    check_value("Unsafe labels fall through to valid trimmed title", "Real title", descriptor.name)
+    check_value("Media URLs never substitute for image artwork", "https://fixture.invalid/cover.PNG", descriptor.posterUrl)
+    check_value("Classification must not persist URL-like metadata", invalid, descriptor.programType)
+    descriptor = ProjectVodFavoriteDescriptor({contentId:"safe",name:"Film",posterUrl:"https:///missing.jpg",showIconUrl:"https://fixture.invalid/"+Chr(1)+"cover.jpg",showPosterUrl:"https://.jpg",coverUrl:"https://fixture.invalid/path.jpg?access=private",imageUrl:"https://fixture.invalid/ok.webp"}, "movie")
+    check_value("Malformed or credential-bearing artwork falls through", "https://fixture.invalid/ok.webp", descriptor.posterUrl)
+    before = m.reg.data.favoritesScopedV1
+    check_value("Foreign scope cannot store projected favorite", "error",ToggleVodFavorite({contentId:"foreign",name:"Foreign",_historyScope:other}))
+    check_value("Foreign scope preserves registry bytes", before,m.reg.data.favoritesScopedV1)
+    check_value("Valid image survives actual scoped persistence", "added", ToggleVodFavorite({contentId:"safe-art",name:"Safe art",posterUrl:"https://fixture.invalid/cover.jpeg"}))
+    FavLoad(true)
+    check_value("Cold reload preserves valid image only", "https://fixture.invalid/cover.jpeg", m.vodFavList[0].posterUrl)
 end sub

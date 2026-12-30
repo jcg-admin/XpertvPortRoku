@@ -16,17 +16,19 @@ const extra=join(source,"components/HomeScreen/VodFavorites.brs");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const code=[...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
    routine(watch,"IsWatchProgressId"),routine(scope,"IsWatchScope"),
+   routine(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),"HistoryDescriptorText"),
+   routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"),
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))];
-if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"),routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"));
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"));
 code.push(`function CheckLiveDescriptor() as Boolean\nreturn ${phase.startsWith("live-descriptor-")}\nend function`,
  `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
 try{const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-assert.equal(r.stdout.match(/^PASS /gm)?.length,phase==="live-descriptor-green"?33:phase==="live-descriptor-red"?25:22);
+assert.equal(r.stdout.match(/^PASS /gm)?.length,phase==="live-descriptor-green"?33:phase==="live-descriptor-red"?25:34);
 if(phase==="live-descriptor-red") assert.equal(r.stdout.match(/^FAIL /gm)?.length,2);
 else assert.doesNotMatch(r.stdout,/^FAIL /m);
 }finally{rmSync(dir,{recursive:true,force:true});}
