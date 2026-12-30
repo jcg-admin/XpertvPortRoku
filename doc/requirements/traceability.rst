@@ -2513,3 +2513,44 @@ no autenticación propia. XPR-KU-00011 continúa conciliación
 de revisión P1, no disposición automática; XPR-KU-00057
 permanece P0. Conservar denominadores 493/436, ancestro ausente
 y RTM VISTA PREVIA. No se genera otro libro.
+
+Complemento del sistema de foco y frontera de distribución
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte material db8161a282f5b20246671f18d921e4f0746efe5c,
+posterior al PR 63 integrado en b0e795fb. UX-02 conserva P0 P-R:
+los siguientes controles independientes corrigen diferencias
+concretas de foco sin acreditar geometría física transversal.
+
+* Live: d008401c RED 6P/5F a 42087b65 GREEN 11/11. Marco
+  rectangular único en el cursor, incluido Favoritos; colores
+  de contraste, marca de restricción, selección no enfocada y
+  ventana de doce filas conservados. No cambia la sintonía.
+* Reproductor: b92cff9e RED 4P/7F a 50036386 GREEN 11/11.
+  Marco único en menú, submenú y panel de pistas. Etiquetas
+  activa/Off y propietario del inventario separados del foco;
+  cierre retira nodos visuales. No cambia eventos, acciones,
+  selección efectiva de audio ni renderización de subtítulos.
+
+5c2675d2 identifica en XPR-KU-00015 la frontera material del
+Modelo B: anfitrión y biblioteca con manifiestos propios,
+biblioteca local embebida y recetas interna/externa separadas.
+La revisión independiente verifica fuentes y la identidad del
+tramo 1–95, SHA-256
+58bf8b012f7bce3462c3213307ae0d4bde3149bbd8f96f28a3968aec798c63b1.
+Se conservan el examen histórico, las admisiones independientes
+y la conciliación P1 pendiente; no constituye aceptación de la
+unidad, nueva construcción ni ejecución nativa acreditada.
+
+Sin cambiar las 27 etiquetas, 19 claves, 23 P0 y cuatro P1:
+20 I-F, tres I-D y cuatro P-R. La auditoría visual de todas
+las pantallas y la campaña física por dispositivo permanecen
+pendientes; no combinar sus resultados con pruebas de nodos.
+
+El primer CI del PR 65 (52809797087) no aprobó el arnés de
+opciones: los nuevos nodos FocusFrame declaran frameWidth y
+frameHeight, no las dimensiones de Rectangle. 9f6c1ab8 conserva
+todas las aserciones previas y mide cada nodo según su interfaz,
+incluyendo dimensiones positivas y límites FHD. No modifica
+el código productivo ni convierte este control en evidencia
+de píxeles físicos.

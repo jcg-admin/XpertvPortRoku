@@ -352,3 +352,20 @@ Se conservan instalación, aceptación y promoción independientes.
 PM/BA y Documentation mantienen la conciliación de revisión
 XPR-KU-00057 y XPR-KU-00011 en el registro existente, sin
 sustituir su evidencia ni emitir RTM definitiva.
+
+Cierre del incremento visual acotado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte db8161a282f5b20246671f18d921e4f0746efe5c: SceneGraph y
+Roku/Video Engineering completan correcciones verificadas de foco
+en categorías Live y menús del reproductor. Las dos poblaciones
+dirigidas 11/11 y 11/11 se mantienen separadas; las verificaciones
+del oráculo visual no acreditan aceptación HD/FHD, decodificación,
+audibilidad ni subtítulos visibles.
+
+La revisión de Architecture y Documentation de la frontera
+material del Modelo B conserva XPR-KU-00015 P1 pendiente de
+conciliación. PM/BA mantiene las 27 etiquetas/19 claves y sus
+estados técnicos. Quality conserva la comparación visual y
+funcional física, SEC-01/CAT-02 sus condiciones de cierre y
+QUAL-01 las admisiones exactas; no se cambia LAB-0014.

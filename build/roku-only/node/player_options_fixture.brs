@@ -131,6 +131,10 @@ end function
 sub RememberSubtitleMenu()
     m.menuSubtitleKey = SubtitleMenuKey(m.menuSubItems)
 end sub
+function IsPanelDimension(value as Dynamic) as Boolean
+    kind = LCase(Type(value))
+    return kind = "integer" or kind = "roint" or kind = "longinteger" or kind = "rolonginteger" or kind = "float" or kind = "rofloat" or kind = "double" or kind = "rodouble"
+end function
 sub CheckTrackPanelRender()
     m.menuSubMode = "audio"
     m.menuSubCursor = 0
@@ -147,8 +151,19 @@ sub CheckTrackPanelRender()
         if child.text = "Activa: Inglés" or child.text = "Activa: Actualizando" or child.text = "Activa: Por defecto" then falseConfirmation = true
         if child.text = "ACTIVA" and child.translation[0] < 900 and child.translation[1] <> 240 then falseConfirmation = true
         if child.translation <> invalid
-            if child.translation[0] < 0 or child.translation[0] + child.width > 1920 then inside = false
-            if child.translation[1] < 0 or child.translation[1] + child.height > 1080 then inside = false
+            width = child.width : height = child.height
+            if child.kind = "FocusFrame"
+                width = child.frameWidth : height = child.frameHeight
+            end if
+            if not IsPanelDimension(width) or not IsPanelDimension(height)
+                inside = false
+            else if not IsPanelDimension(child.translation[0]) or not IsPanelDimension(child.translation[1])
+                inside = false
+            else
+                if width <= 0 or height <= 0 then inside = false
+                if child.translation[0] < 0 or child.translation[0] + width > 1920 then inside = false
+                if child.translation[1] < 0 or child.translation[1] + height > 1080 then inside = false
+            end if
         end if
     end for
     check_value("Native panel projects both column headings simultaneously", true, audioTitle and subsTitle)

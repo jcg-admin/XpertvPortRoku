@@ -159,6 +159,7 @@ run_directed run_catalog_rectangular_focus green
 run_directed run_grid_direction after
 run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
+run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
@@ -351,6 +352,7 @@ run_directed run_player_menu_rows caption-summary-green
 run_directed run_player_menu_rows direct-live-green
 run_directed run_player_menu_rows effective-summary-green
 run_directed run_player_menu_rows episode-navigation
+run_directed run_player_menu_focus green
 run_directed run_player_options panel-green
 run_directed run_player_options badge-green
 run_directed run_caption_off_badge green
