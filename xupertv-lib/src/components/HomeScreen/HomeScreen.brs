@@ -3527,10 +3527,8 @@ sub RenderVodSeriesDetail(g as Object)
         return
     end if
     if m.vodDetailEpisodeIdx >= eps.Count() then m.vodDetailEpisodeIdx = 0
-    firstEp = m.vodDetailEpisodeIdx - 3
-    if firstEp < 0 then firstEp = 0
-    lastEp = firstEp + 4
-    if lastEp >= eps.Count() then lastEp = eps.Count() - 1
+    viewport = ResolveVodEpisodeCardViewport(eps.Count(),m.vodDetailEpisodeIdx)
+    firstEp = viewport.first : lastEp = viewport.last
     watchRecords = []
     watchSeasonId = ""
     if HasPlayableEpisodeId(season.seasonId)
@@ -3539,18 +3537,24 @@ sub RenderVodSeriesDetail(g as Object)
     end if
     for i = firstEp to lastEp
         ep = eps[i]
-        y = 676 + (i - firstEp) * 62
+        card = VodEpisodeCardGeometry(i-firstEp)
+        x = card.x : y = card.y
         focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
         row = g.CreateChild("Rectangle")
-        row.translation = [104, y] : row.width = 1604 : row.height = 56
+        row.translation = [x,y] : row.width = card.width : row.height = card.height
         row.color = Tern(focused, THEME_ACCENT(), "0x101F38DC")
         if focused
             eRing = g.CreateChild("FocusFrame")
-            eRing.translation = [104, y] : eRing.frameWidth = 1604 : eRing.frameHeight = 56
+            eRing.translation = [x,y] : eRing.frameWidth = card.width : eRing.frameHeight = card.height
         end if
         thumb = g.CreateChild("Poster")
-        thumb.translation = [116, y + 3]
-        SetupEpisodePoster(thumb, ep, 86, 50, "scaleToFill")
+        thumb.translation = [x+10,y+10]
+        panorama = VodPanoramicSources(ep)
+        if panorama.Count() > 0
+            SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToZoom",ep)
+        else
+            SetupEpisodePoster(thumb,ep,card.artWidth,card.artHeight,"scaleToZoom")
+        end if
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
         if epName = ""
@@ -3560,26 +3564,35 @@ sub RenderVodSeriesDetail(g as Object)
             epName = "E" + epNo + "  ·  " + epName
         end if
         label = g.CreateChild("Label")
-        label.translation = [220, y] : label.width = 1185 : label.height = 56
-        label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
-        label.vertAlign = "center" : label.ellipsisText = "..."
+        label.translation = [x+10,y+178] : label.width = card.artWidth : label.height = 52
+        label.text = epName : label.font = ThemeFont(17,focused) : label.color = "0xFFFFFFFF"
+        label.wrap = true : label.maxLines = 2 : label.ellipsisText = "..."
         if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
             watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
             if watchPosition <> invalid
-                label.height = 28
                 marker = g.CreateChild("Label")
-                marker.translation = [220, y + 28] : marker.width = 1185 : marker.height = 25
+                marker.translation = [x+10,y+236] : marker.width = 174 : marker.height = 24
                 marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
             end if
         end if
         codec = VodCodecForItem(ep)
         if codec <> ""
             tag = g.CreateChild("Label")
-            tag.translation = [1430, y] : tag.width = 250 : tag.height = 56
+            tag.translation = [x+188,y+236] : tag.width = 110 : tag.height = 24
             tag.text = codec : tag.font = ThemeFont(14, true) : tag.color = "0xD8DBE4FF"
-            tag.horizAlign = "right" : tag.vertAlign = "center"
+            tag.horizAlign = "right" : tag.vertAlign = "center" : tag.ellipsisText = "..."
         end if
     end for
+    if eps.Count() > 0
+        hint = g.CreateChild("Label")
+        hint.translation = [104,954] : hint.width = 1604 : hint.height = 32
+        hint.font = ThemeFont(16,false) : hint.color = THEME_MUTED()
+        if m.vodDetailRegion = "episodes"
+            hint.text = "← → Episodios · ↑ Temporadas · OK Abrir ficha"
+        else
+            hint.text = "← → Temporadas · ↓ u OK Ver episodios"
+        end if
+    end if
     if m.episodeArtworkOwners <> invalid then FinishEpisodeArtworkBatch()
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
@@ -3894,23 +3907,27 @@ function HandleVodDetailKey(key as String) as Boolean
     if m.vodDetailSeasons.Count() = 0 then return true
     if key = "left"
         if m.vodDetailRegion = "episodes"
+            if m.vodDetailEpisodeIdx <= 0 then return true
+            m.vodDetailEpisodeIdx--
             RememberVodEpisodeFocus()
-            m.vodDetailRegion = "seasons"
         else if m.vodDetailSeasonIdx > 0
             CancelVodSeasonRequest()
             m.vodDetailSeasonIdx -= 1 : m.vodDetailEpisodeIdx = 0
         end if
     else if key = "right"
-        if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
+        if m.vodDetailRegion = "episodes"
+            eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
+            if m.vodDetailEpisodeIdx >= eps.Count() - 1 then return true
+            m.vodDetailEpisodeIdx++
+            RememberVodEpisodeFocus()
+        else if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
             CancelVodSeasonRequest()
             m.vodDetailSeasonIdx += 1 : m.vodDetailEpisodeIdx = 0
         end if
     else if key = "up"
         if m.vodDetailRegion = "seasons"
             CancelVodSeasonRequest()
-        else if m.vodDetailEpisodeIdx > 0
-            m.vodDetailEpisodeIdx -= 1
-        else
+        else if m.vodDetailRegion = "episodes"
             RememberVodEpisodeFocus()
             m.vodDetailRegion = "seasons"
         end if
@@ -3918,8 +3935,7 @@ function HandleVodDetailKey(key as String) as Boolean
         if m.vodDetailRegion = "seasons"
             EnterVodSeasonEpisodes()
         else if m.vodDetailRegion = "episodes"
-            eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
-            if m.vodDetailEpisodeIdx < eps.Count() - 1 then m.vodDetailEpisodeIdx += 1
+            return true
         end if
     else if key = "OK"
         if m.vodDetailRegion = "seasons"
@@ -3927,6 +3943,7 @@ function HandleVodDetailKey(key as String) as Boolean
         else
             eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
             if m.vodDetailEpisodeIdx >= 0 and m.vodDetailEpisodeIdx < eps.Count()
+                RememberVodEpisodeFocus()
                 OpenVodEpisodeDetail(eps[m.vodDetailEpisodeIdx])
                 return true
             end if
