@@ -24,9 +24,10 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        latest-workbook-receipt:refs/heads/develop:refs/heads/docs/latest-workbook-receipt) ;;
+        lab0011-playback-continuity:refs/heads/develop:refs/heads/refactor/lab0011-playback-continuity) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
+    [ "$base" = 71500edde727607c4682daca45f82bf5e4a400d8 ] || fail "Exact reviewed base differs"
     [ "$(g ls-remote "$url" "$anchor")" = "$base$tab$anchor" ] || fail 'Exact remote anchor changed'
     g fetch -q --no-tags --no-recurse-submodules "$url" "$anchor:refs/anchors/$lane"
     [ "$(g rev-parse FETCH_HEAD)" = "$base" ] || fail 'Fetched anchor differs'
