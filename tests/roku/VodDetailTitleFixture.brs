@@ -8,6 +8,7 @@ sub Main()
     CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Sin título")
     CheckEpisodeRowAndDetail()
     CheckEpisodeIdentityLabels()
+    CheckTechnicalEpisodePattern()
     CheckSynopsisProvenance()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
@@ -105,4 +106,29 @@ sub CheckEpisodeIdentityLabels()
     end for
     check_value("Episode detail uses the same fallback, preserving playback parent and child identities", true, not leaked and m.vodDetailOverlay.children[7].text = "Episodio 1" and m.vodEpisodeParentId = "season" and m.vodDetailItem.contentId = "opaque-chapter-id")
     check_value("Human title alias outranks a technical identifier", "Capítulo real", VodDetailTitle({contentId:"code", name:"code", title:"Capítulo real"}, invalid))
+end sub
+
+sub CheckTechnicalEpisodePattern()
+    series = {name:"Serie sintética Temporada 2",seasonNumber:2,contentId:"series"}
+    generated = {name:"Serie sintética T1_3",episodeNumber:3,seasonNumber:1,contentId:"episode-a"}
+    human = {name:"Serie sintética T1_4",title:"Título real",episodeNumber:4,seasonNumber:1,contentId:"episode-b"}
+    distinct = {name:"Serie sintética T1_99",episodeNumber:5,seasonNumber:1,contentId:"episode-c"}
+    unrelated = {name:"Otra serie T1_6",episodeNumber:6,seasonNumber:1,contentId:"episode-d"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-one",episodes:[generated,human,distinct,unrelated]}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    labels = {}
+    for each child in m.vodDetailOverlay.children
+        if child.text <> invalid then labels[SafeStr(child.text)] = true
+    end for
+    check_value("Series heading is distinct from the selected season", true, labels.DoesExist("Serie sintética") and labels.DoesExist("Temporada 1") and not labels.DoesExist("Serie sintética Temporada 2"))
+    check_value("A corroborated provider episode pattern becomes an episode label", true, labels.DoesExist("Episodio 3") and not labels.DoesExist("E3  ·  Serie sintética T1_3"))
+    check_value("A real title alias survives a technical generated name", true, labels.DoesExist("E4  ·  Título real"))
+    check_value("Different number or unrelated prefix is not rewritten", true, labels.DoesExist("E5  ·  Serie sintética T1_99") and labels.DoesExist("E6  ·  Otra serie T1_6"))
+    m.vodDetailOverlay.children = []
+    OpenVodEpisodeDetail(generated)
+    check_value("Episode detail matches the simplified row without changing identity", true, m.vodDetailOverlay.children[7].text = "Episodio 3" and m.vodDetailItem.contentId = "episode-a" and m.vodEpisodeParentId = "season-one")
 end sub
