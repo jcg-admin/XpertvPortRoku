@@ -178,6 +178,7 @@ run_directed run_vod_favorites overview-green
 run_directed run_vod_favorites overview-read-green
 run_directed run_vod_favorites overview-filter-green
 run_directed run_vod_favorites overview-single-green
+run_directed run_vod_favorites overview-options-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
@@ -232,6 +233,7 @@ run_directed run_home_continue_watching green
 run_directed run_home_continue_watching overview-return
 run_directed run_home_continue_watching legacy-descriptor-green
 run_directed run_home_continue_watching remove-progress
+run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
 run_directed run_search_scope_return green

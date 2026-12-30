@@ -5417,6 +5417,11 @@ sub OnVodFavoriteChoice(event as Object)
     if dlg = invalid or m.vodFavoriteDialog = invalid or not dlg.IsSameNode(m.vodFavoriteDialog) then return
     owner = m.vodFavoriteChoice
     RetireVodFavoriteDialog()
+    ApplyVodFavoriteChoice(owner,event)
+    RestoreHomeOverviewOptions()
+end sub
+
+sub ApplyVodFavoriteChoice(owner as Dynamic,event as Object)
     if owner = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.favoritesScope then return
     if m.top.visible <> true or m.region <> "grid" or m.gridState <> "ready" then return
     if m.navIdx <> owner.navIdx or m.catIdx <> owner.catIdx or m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
@@ -6283,6 +6288,10 @@ function HandleRemoteKey(key as String) as Boolean
     end if
     if key = "options"
         if m.NAV[m.navIdx].id = "home" and m.region = "grid"
+            if IsHomeShelf("overview")
+                ShowHomeOverviewOptions()
+                return true
+            end if
             if IsHomeShelf() and ShowHomeContinueOptions() then return true
         end if
         if m.region = "nav"
