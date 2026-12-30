@@ -26,14 +26,13 @@ chmod 700 "$work/hooks/pre-push"
 git_safe() { git --git-dir="$work/repo" -c credential.helper= -c core.hooksPath="$work/hooks" -c http.followRedirects=false "$@"; }
 tab=$(printf '\t')
 fail() { echo "$1" >&2; exit 2; }
-[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 2 ] || fail 'Unexpected cleanup manifest count'
+[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')"  = 1 ] || fail 'Unexpected cleanup manifest count'
 # Block the entire batch before any remote read or deletion when any pin is pending.
 if grep -q PENDING build/ci/resume_cleanup.tsv; then fail "Cleanup preservation identity is pending"; fi
-[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 2 ] || fail 'Duplicate cleanup reference'
+[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')"  = 1 ] || fail 'Duplicate cleanup reference'
 while IFS="$tab" read -r ref old destination expected_target; do
   case "$ref:$destination" in
-    refs/heads/intake/dot/resume-verified-viewport-and-navigation-continuity:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-session-catalog-foundations:refs/heads/develop) ;;
+    refs/heads/intake/dot/resume-verified-retained-playback-origin:refs/heads/develop) ;;
     *) fail 'Reference outside explicit redundant staging scope' ;;
   esac
   observed=$(git_safe ls-remote "$url" "$ref")
