@@ -19,6 +19,16 @@ function FixtureSessionWrite(key as String,value as String) as Boolean
     return true
 end function
 function FixtureSessionDelete(key as String) as Boolean
+    if m.deletes=invalid then m.deletes=0
+    m.deletes++
+    if m.rejectDeletes<>invalid
+        for each attempt in m.rejectDeletes
+            if attempt=m.deletes
+                if m.mutateOnReject then m.data.Delete(key)
+                return false
+            end if
+        end for
+    end if
     return m.data.Delete(key)
 end function
 function FixtureSessionFlush() as Boolean
@@ -28,6 +38,7 @@ function FixtureSessionFlush() as Boolean
         return false
     end if
     m.durable=m.data.session
+    m.durableCooldown=m.data.lastReauth
     return true
 end function
 function FixtureSessionHasField(field as String) as Boolean
@@ -119,5 +130,66 @@ sub Main()
         m.registry=invalid
         check_value("Unavailable registry returns unsuccessful write",false,SaveSyntheticSession())
     end if
+    if CheckTechnicalResetCases() then CheckTechnicalReset()
     print "FAILURES=";m.failures
+end sub
+
+sub ResetTechnicalRecord()
+    ResetSessionStorage()
+    m.registry.data.lastReauth="123"
+    m.registry.data.unrelated="preserve"
+    m.registry.durableCooldown="123"
+    m.registry.deletes=0
+end sub
+function ExecuteTechnicalReset() as Dynamic
+    if FixtureCheckedTechnicalReset() then return v4a24()
+    v4a24()
+    return invalid
+end function
+sub CheckTechnicalReset()
+    ResetTechnicalRecord()
+    saved=ExecuteTechnicalReset()
+    check_value("Confirmed reset removes only session and cooldown",true,not m.registry.data.DoesExist("session") and not m.registry.data.DoesExist("lastReauth") and m.registry.data.unrelated="preserve")
+    if FixtureCheckedTechnicalReset() then check_value("Confirmed reset reports success",true,saved)
+
+    ResetTechnicalRecord()
+    prior=m.registry.data.session
+    m.registry.rejectDeletes=[2]
+    m.registry.mutateOnReject=true
+    saved=ExecuteTechnicalReset()
+    check_value("Rejected second delete restores both technical records",true,m.registry.data.session=prior and m.registry.data.lastReauth="123")
+    check_value("Rejected delete preserves prior durable bytes",true,m.registry.durable=prior and m.registry.durableCooldown="123")
+    if FixtureCheckedTechnicalReset() then check_value("Rejected reset reports not confirmed",false,saved)
+
+    ResetTechnicalRecord()
+    prior=m.registry.data.session
+    m.registry.rejectFlushes=[1]
+    saved=ExecuteTechnicalReset()
+    check_value("Rejected flush restores exact original readback",true,m.registry.data.session=prior and m.registry.data.lastReauth="123" and m.registry.durable=prior and m.registry.durableCooldown="123")
+
+    ResetTechnicalRecord()
+    m.registry.rejectDeletes=[2]
+    m.registry.mutateOnReject=true
+    m.registry.rejectWrites=[1]
+    saved=ExecuteTechnicalReset()
+    check_value("Uncertain reset rollback never intentionally flushes",0,m.registry.flushes)
+    check_value("Uncertain reset rollback retires shared technical access",true,m.global.xprPortalSessionStorageUnavailable=true and v4a25().userId=invalid)
+
+    ResetTechnicalRecord()
+    prior=m.registry.data.session
+    m.global.rejectAdd=true
+    saved=ExecuteTechnicalReset()
+    check_value("Rejected technical reset reservation cannot mutate records",true,m.registry.deletes=0 and m.registry.flushes=0 and m.registry.data.session=prior and m.registry.data.lastReauth="123")
+
+    ResetTechnicalRecord()
+    m.registry.data.Delete("session")
+    m.registry.data.Delete("lastReauth")
+    saved=ExecuteTechnicalReset()
+    check_value("Already absent technical record reset is idempotent",true,m.registry.deletes=0 and m.registry.flushes=0)
+
+    if FixtureCheckedTechnicalReset()
+        ResetTechnicalRecord()
+        m.registry=invalid
+        check_value("Unavailable reset registry returns unsuccessful",false,ExecuteTechnicalReset())
+    end if
 end sub

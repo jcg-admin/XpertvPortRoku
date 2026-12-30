@@ -17,8 +17,9 @@ sub FixtureHomeAction(action as String)
 end sub
 sub ShowSetup()
 end sub
-sub v4a24()
-end sub
+function v4a24() as Boolean
+    return true
+end function
 sub ResetScene(owner as String)
     m.top = {sessionStale:false}
     m.setupScreen = {busy:false, visible:false}

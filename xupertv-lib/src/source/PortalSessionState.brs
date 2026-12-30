@@ -121,12 +121,62 @@ function v4a23(session as Object) as Boolean
     reg = CreateObject(q9([166,163,134,153,155,157,167,168,166,173,135,153,151,168,157,163,162],52), v4a18())
     return PersistPortalSession(reg, q9([184,170,184,184,174,180,179],69), session)
 end function
-sub v4a24()
+function ReadPortalSessionResetRecords(reg as Object, keys as Object) as Object
+    records = []
+    for each key in keys
+        if reg.Exists(key) then records.Push({key:key, value:reg.Read(key)})
+    end for
+    return records
+end function
+
+function RestorePortalResetRecords(reg as Object, records as Object) as Boolean
+    restored = true
+    for each record in records
+        if not reg.Write(record.key, record.value) then restored = false
+    end for
+    if not restored then return false
+    for each record in records
+        if not reg.Exists(record.key) then return false
+        if reg.Read(record.key) <> record.value then return false
+    end for
+    if not reg.Flush() then return false
+    for each record in records
+        if not reg.Exists(record.key) then return false
+        if reg.Read(record.key) <> record.value then return false
+    end for
+    return true
+end function
+
+function ResetPortalSessionRecords(reg as Dynamic, keys as Object) as Boolean
+    if reg = invalid then return false
+    if not ReservePortalSessionGuard() then return false
+    records = ReadPortalSessionResetRecords(reg, keys)
+    if records.Count() = 0 then return ReleasePortalSessionGuard()
+    attempted = []
+    saved = true
+    for each record in records
+        if not saved then exit for
+        attempted.Push(record)
+        saved = reg.Delete(record.key)
+        if saved then saved = not reg.Exists(record.key)
+    end for
+    if saved then saved = reg.Flush()
+    if saved
+        for each key in keys
+            if reg.Exists(key) then saved = false
+        end for
+    end if
+    if saved then return ReleasePortalSessionGuard()
+    ' No confirmar un restablecimiento parcial ni eliminar otros datos.
+    if RestorePortalResetRecords(reg, attempted) then ReleasePortalSessionGuard()
+    return false
+end function
+
+function v4a24() as Boolean
     reg = CreateObject(q9([200,197,168,187,189,191,201,202,200,207,169,187,185,202,191,197,196],86), v4a18())
-    reg.Delete(q9([145,131,145,145,135,141,140],30))
-    reg.Delete(q9([155,144,162,163,129,148,144,164,163,151],47))
-    reg.Flush()
-end sub
+    keys = [q9([145,131,145,145,135,141,140],30), q9([155,144,162,163,129,148,144,164,163,151],47)]
+    return ResetPortalSessionRecords(reg, keys)
+end function
 function v4a25() as Object
     if PortalSessionStorageUnavailable() then return {}
     reg = CreateObject(q9([178,175,146,165,167,169,179,180,178,185,147,165,163,180,169,175,174],64), v4a18())

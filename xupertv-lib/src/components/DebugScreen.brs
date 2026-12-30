@@ -107,3 +107,10 @@ sub CancelDebugReset()
     m.wipeConfirmArmed = false
     m.note.text = ""
 end sub
+
+
+sub ShowTechnicalResetFailure()
+    if m.top.visible <> true then return
+    CancelDebugReset()
+    if m.note <> invalid then m.note.text = "No se confirmó el restablecimiento de la sesión técnica. No se inició otra activación."
+end sub
