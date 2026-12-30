@@ -1,0 +1,79 @@
+name: Reviewed experimental workflow publication
+
+on:
+  push:
+    branches: [ci/workflow-publication]
+
+permissions: {}
+
+concurrency:
+  group: xpr-privileged-workflow-publication
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/ci/workflow-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      head: ${{ steps.recovery.outputs.head }}
+    steps:
+      - name: Require externally reviewed controller
+        shell: sh
+        env:
+          REVIEWED_CONTROLLER: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+        run: |
+          set -eu
+          if [ -z "$REVIEWED_CONTROLLER" ] || [ "$REVIEWED_CONTROLLER" != "$GITHUB_SHA" ]; then
+            printf '%s\n' 'Configure the reviewed controller SHA and rerun all jobs' >&2
+            exit 2
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Reconstruct exact reviewed workflow merge
+        id: recovery
+        shell: sh
+        env:
+          XPR_WORKFLOW_PUBLISHER_SHA: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+        run: |
+          set -eu
+          head=$(python3 -I -B build/ci/privileged_workflow_publication.py verify)
+          case "$head" in ''|*[!0-9a-f]*) exit 2 ;; esac
+          [ "${#head}" -eq 40 ] || exit 2
+          printf 'head=%s\n' "$head" >> "$GITHUB_OUTPUT"
+  stage:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/ci/workflow-publication'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: workflow-publication
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require externally reviewed controller again
+        shell: sh
+        env:
+          REVIEWED_CONTROLLER: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+        run: |
+          set -eu
+          if [ -z "$REVIEWED_CONTROLLER" ] || [ "$REVIEWED_CONTROLLER" != "$GITHUB_SHA" ]; then
+            printf '%s\n' 'Reviewed controller SHA changed before publication' >&2
+            exit 2
+          fi
+      - name: Verify again and publish only the recovery work branch
+        shell: sh
+        env:
+          XPR_WORKFLOW_PUBLISHER_SHA: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+          XPR_EXPECTED_RECOVERY_HEAD: ${{ needs.verify.outputs.head }}
+          XPR_DOT_GIT_CI: ${{ secrets.XPR_DOT_GIT_CI }}
+        run: python3 -I -B build/ci/privileged_workflow_publication.py stage
