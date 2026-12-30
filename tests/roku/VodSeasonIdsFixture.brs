@@ -127,6 +127,7 @@ sub Main()
     if IncludeEmptySeasonFocus() then CheckEmptySeasonFocus()
     if IncludeMalformedSeason() then CheckMalformedSeasonCanRetry()
     if IncludeEpisodeArtworkFallback() then CheckEpisodeArtworkFallback()
+    if IncludeArtworkChain() then CheckArtworkChain()
     if IncludeSeasonOrder() then CheckSeasonOrder()
     if IncludeEpisodeOrder() then CheckEpisodeOrder()
     print "FAILURES=";m.failures
@@ -490,4 +491,26 @@ sub CheckDetailCoalescing()
     check_value("Season owns a different request from primary detail",true,season<>invalid and m.vodSeasonRequest<>invalid)
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
     check_value("Primary detail opening retires rather than coalesces season task",true,season.control="STOP" and m.vodSeasonRequest=invalid)
+end sub
+
+sub CheckArtworkChain()
+    series = {contentId:"series",posterUrl:"series-art"}
+    season = {contentId:"season",posterUrl:"season-art"}
+    parent = {contentId:"series",posterUrl:"parent-art"}
+    raw = [{contentId:"owned",posterUrl:"own-art"},{contentId:"missing"},{contentId:"restricted",isLock:true}]
+    rows = AdmitVodEpisodes(raw,series,HasPlayableEpisodeId,IsAvailableVodSeasonRow,FirstImageUrl,season,parent)
+    check_value("Admitted episode artwork retains own priority", "own-art", rows[0].posterUrl)
+    chain = rows[0].posterList
+    ordered = false
+    if Type(chain) = "roArray" and chain.Count() = 3
+        ordered = chain[0].fileUrl = "season-art" and chain[1].fileUrl = "parent-art" and chain[2].fileUrl = "series-art"
+    end if
+    check_value("Owned fallback chain survives failure of chapter artwork", true, ordered)
+    check_value("Projection does not mutate provider rows or admit restricted episodes", true, raw[0].posterList = invalid and raw[1].posterUrl = invalid and rows.Count() = 2)
+    denied = {contentId:"season",posterUrl:"locked-art",isLock:true}
+    rows = AdmitVodEpisodes([{contentId:"next",posterUrl:"own-art"}],series,HasPlayableEpisodeId,IsAvailableVodSeasonRow,FirstImageUrl,denied,parent)
+    chain = rows[0].posterList
+    safe = false
+    if Type(chain) = "roArray" and chain.Count() = 2 then safe = chain[0].fileUrl = "parent-art" and chain[1].fileUrl = "series-art"
+    check_value("Restricted fallback metadata is not projected", true, safe)
 end sub
