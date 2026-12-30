@@ -8,7 +8,7 @@ from github_app_token import installation_token, REPOSITORY, REPOSITORY_ID
 CONTROLLER_REF = "refs/heads/ci/workflow-publication"
 URL = "https://github.com/" + REPOSITORY + ".git"
 TARGET = "refs/heads/intake/dot/reviewed-workflow-v2"
-PRIVATE_KEY = "XPR_GITHUB_APP_PRIVATE_KEY"
+PRIVATE_KEY = "XPR_WORKFLOW_APP_PRIVATE_KEY"
 EXPECTED = "XPR_EXPECTED_PUBLICATION_RECEIPT"
 CLIENT = "XPR_GITHUB_APP_CLIENT_ID"
 INSTALLATION = "XPR_GITHUB_APP_INSTALLATION_ID"
@@ -45,7 +45,9 @@ def receipt(controller, admitted):
                                            ("manifest_sha256", r"[0-9a-f]{64}"))),
             "Invalid independent admission receipt")
     return json.dumps({"controller": controller, "repository": REPOSITORY,
-                       "url": URL, "target": TARGET, "admission": admitted},
+                       "url": URL, "target": TARGET,
+                       "admission": {key: admitted[key] for key in
+                                     ("anchor", "head", "manifest_sha256")}},
                       sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
@@ -86,6 +88,9 @@ def run_stage(phase, env, admit, publish_reviewed, transport_factory):
         require(observed is None, "Admission invoked publisher more than once")
         observed = receipt(controller, admitted)
         require(observed == expected, "Independent admission receipt differs")
+        if admitted["action"] == "already_present":
+            private = None
+            return
         try:
             key = private.encode("utf-8")
             private = None

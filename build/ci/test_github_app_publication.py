@@ -19,7 +19,7 @@ class PublicationTest(unittest.TestCase):
 
     def prepare(self, controller, publisher=None):
         self.assertEqual(controller, self.pin)
-        self.assertNotIn("XPR_GITHUB_APP_PRIVATE_KEY", self.env)
+        self.assertNotIn("XPR_WORKFLOW_APP_PRIVATE_KEY", self.env)
         self.events.append("prepare")
         record = {"head": self.head, "anchor": "c" * 40, "target": publication.TARGET,
                   "action": "would_publish", "manifest_sha256": "d" * 64, "published": False}
@@ -49,7 +49,7 @@ class PublicationTest(unittest.TestCase):
             self.events.append("revoke")
 
     def stage_environment(self, receipt):
-        self.env.update(XPR_GITHUB_APP_PRIVATE_KEY="synthetic_key",
+        self.env.update(XPR_WORKFLOW_APP_PRIVATE_KEY="synthetic_key",
                         XPR_GITHUB_APP_CLIENT_ID="Iv1.fixture",
                         XPR_GITHUB_APP_INSTALLATION_ID="14",
                         XPR_EXPECTED_PUBLICATION_RECEIPT=receipt)
@@ -81,7 +81,7 @@ class PublicationTest(unittest.TestCase):
         with self.assertRaises(publication.PublicationError):
             publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
         self.assertEqual(self.events, [])
-        self.env.pop("XPR_GITHUB_APP_PRIVATE_KEY", None)
+        self.env.pop("XPR_WORKFLOW_APP_PRIVATE_KEY", None)
         self.env.pop("XPR_EXPECTED_PUBLICATION_RECEIPT", None)
         receipt = publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
         self.stage_environment(receipt)
@@ -93,3 +93,19 @@ class PublicationTest(unittest.TestCase):
             with self.assertRaisesRegex(publication.PublicationError, "^Scoped publication failed$"):
                 publication.run_stage("stage", self.env, self.prepare, failing, self.transport)
         self.assertEqual(self.events, ["prepare", "mint", "publish", "revoke"])
+
+    def test_retry_with_exact_remote_head_does_not_mint(self):
+        expected = publication.run_stage("verify", self.env, self.prepare, self.publish, self.transport)
+        self.stage_environment(expected)
+        self.events.clear()
+
+        def retry(controller, publisher=None):
+            record = self.prepare(controller)
+            record["action"] = "already_present"
+            publisher("synthetic-quarantine", record)
+            return record
+
+        with patch.object(publication, "installation_token", self.token):
+            actual = publication.run_stage("stage", self.env, retry, self.publish, self.transport)
+        self.assertEqual(actual, expected)
+        self.assertEqual(self.events, ["prepare"])
