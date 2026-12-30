@@ -68,6 +68,8 @@ if (progress) {
   const home = read("components/HomeScreen/HomeScreen.brs");
   parts.push(...["StartVodPlayback", "OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)));
+  parts.push(...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","HasVodSeasonRestrictionShape","IsLocked","IsCatAdult"].map(name=>routine(home,name)));
+  parts.push(read("source/VodSeasonPresentation.brs"));
   if (probeStop) {
     oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
     oldFixture = oldFixture.replace(routine(oldFixture, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));

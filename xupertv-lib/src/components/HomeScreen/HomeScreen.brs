@@ -120,7 +120,7 @@ sub init()
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
-    m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
+    m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -3366,7 +3366,7 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodEpisodeNavigationEpoch = invalid then m.vodEpisodeNavigationEpoch = 0
     m.vodEpisodeNavigationEpoch += 1
     m.player.episodeNavigation = {}
-    if seriesMode then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
+    if seriesMode and m.episodeActionObserved = true then m.player.episodeNavigation = BuildVodEpisodeNavigation(SafeStr(it.contentId), seriesId, m.vodEpisodeNavigationEpoch)
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
@@ -4211,7 +4211,7 @@ sub OnVodEpisodeAction(event as Object)
     request = event.GetData()
     navigation = m.player.episodeNavigation
     if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return
-    if request.epoch = invalid or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return
+    if request.epoch = invalid or request.epoch <> m.vodEpisodeNavigationEpoch or request.epoch <> navigation.epoch or request.contentId <> navigation.contentId or request.seriesId <> navigation.seriesId then return
     if request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
     if m.lastVodPlaybackSeriesMode <> true or m.lastVodPlaybackItem = invalid or SafeStr(m.lastVodPlaybackItem.contentId) <> request.contentId or m.lastVodPlaybackSeriesId <> request.seriesId then return
     current = BuildVodEpisodeNavigation(request.contentId, request.seriesId, request.epoch)

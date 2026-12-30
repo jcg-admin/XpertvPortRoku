@@ -48,6 +48,7 @@ sub Main()
     m.player = {serial:1,IsSameNode:NodeMatches,visible:true,state:"playing",vodContentId:"b",vodSeriesContentId:"season",CallFunc:RecordPlayerCall}
     navigation = BuildVodEpisodeNavigation("b","season",7)
     check_value("Both actual neighbors resolve with exact ownership", true, navigation.previousId = "a" and navigation.nextId = "c")
+    m.vodEpisodeNavigationEpoch = 7
     m.player.episodeNavigation = navigation
     action = {epoch:7,contentId:"b",seriesId:"season",targetId:"c",direction:"next"}
     retired = {serial:2,IsSameNode:NodeMatches}
