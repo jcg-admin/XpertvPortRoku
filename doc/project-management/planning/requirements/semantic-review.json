@@ -1598,6 +1598,139 @@
       "indexed_sha256": "3174e60bab6a1b962f2d823b409dd9f04ee962cb1b30bb0b4611b11c1380e88d",
       "disposition": "retained_historical",
       "basis": "La nota candidata Q01-02 distingue verificar una copia y seleccionar un lote de conferir autoridad. La verificación posterior a sonda es parcial; el expediente no acredita atomicidad general, rollback ni procedencia independiente para la API directa. No se adjudica aceptación técnica ni cualificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00009",
+      "path": "doc/architecture/architecture-classification.rst",
+      "indexed_sha256": "d5a1d5216084701a149e63c5561635ec1dcad991f76a6f9006b92c26e483b4ff",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Clasificación distingue inspección AS-IS congelada, evidencia experimental y objetivo; el recibo static-verification identifica static_only y native_execution not_executed. No se traslada a Modelo B ni a autoridad vigente."
+    },
+    {
+      "unit": "XPR-KU-00010",
+      "path": "doc/architecture/current-architecture.rst",
+      "indexed_sha256": "10a588b480eb35c60fccf7b7323f69a14070893e2190fbf6dae888c7025edb00",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: El inventario source-inventory y sus 15 XML confirman componentes del baseline congelado; las fuentes Desktop no prueban ejecución. El título vigente se interpreta en su fecha declarada, no como árbol app/lib actual."
+    },
+    {
+      "unit": "XPR-KU-00013",
+      "path": "doc/architecture/design-vocabulary.rst",
+      "indexed_sha256": "52048d2348fa37794b6d2f2efcae407dc660619d728888d42d4d7b7770f58b6f",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental de 1a2dc732: vocabulario de propuesta con base activa 21c9c841 y evidencia fd0c16cb declaradas; 561b6bd es contraste léxico independiente, no ancestro de fd0c16cb. Intención pendingVodSeek, época y SID son identificadores de implementación, no conceptos de dominio equivalentes ni prueba de atomicidad o recorrido físico."
+    },
+    {
+      "unit": "XPR-KU-00327",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "be85f6b562ece109a507a240a7d18dbcee19cd482939e578be1ca52ef2c0b7d5",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Encabezado fija revisión 561b6bd y perspectiva AS-IS candidata. Se comprobó commit y árbol histórico; no se sustituye la referencia institucional ni se acredita el producto actual."
+    },
+    {
+      "unit": "XPR-KU-00328",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "0e9809621336ad641aff16ddc2be621114aa5858fe9105259c0a11cf5737fca3",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Se cotejaron los 79 archivos del árbol histórico por tamaño y SHA-256 contra source-inventory; 15 XML, 61 imports y 575 declaraciones BRS son inventario léxico, no cobertura dinámica."
+    },
+    {
+      "unit": "XPR-KU-00329",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "35587349b9ecfa49af49bf2a4c652633aeda90801fb5b792fab217d78a3525ff",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: source-inventory separa BRS/XML, dos C# y receta Python histórica; Portal, rutas Video/TS/HLS y auxiliares son responsabilidades estáticas. La existencia de Bridge/Installer no implica dependencia obligatoria vigente ni ejecución."
+    },
+    {
+      "unit": "XPR-KU-00330",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "d34684a85014ec1975f12d1c9942431e08b90074fd637af3269adce8427a92cd",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Inventario XML histórico declara 15 componentes e imports/campos; static-verification reporta 61 imports. Declaración de interfaz no acredita consumo, vida de campo ni uso en Roku."
+    },
+    {
+      "unit": "XPR-KU-00331",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "7572d4e9be48f45d5988200ad69714bdb094ec580e62ce48dfa9307ece928962",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Los anchors históricos de VodVariantScore, LaunchVodStream, LaunchTranscode, Hardware_Detect, OnBridgeSessionResult y build_all son legibles; hallazgos de código y rutas no acreditan acceso, reproducción ni ZIP actual."
+    },
+    {
+      "unit": "XPR-KU-00332",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "a9b5f6be0d1b11fbc74896d0ec403a31ccd3edb0cbc7326867d3634c581ad519",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: diagram-trace.json enlaza siete modelos AS-IS a símbolos, líneas y huellas del baseline; static-verification no ejecutó PlantUML ni Sphinx. Son vistas parciales, no autómatas exhaustivos ni renders nuevos."
+    },
+    {
+      "unit": "XPR-KU-00333",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "d06158dbac15e16608cd05e515ef6f2962ad9a407ba30adb1e2190598f61a46b",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Se comprobaron 44 anchors de source-inventory frente a los blobs del baseline, símbolo en línea y huella de archivo; el directorio y nombres históricos no son localizadores del producto reorganizado."
+    },
+    {
+      "unit": "XPR-KU-00334",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "indexed_sha256": "af999a9e1cddd55c35fd83759c9dd31171614b53b7956c51ce6b4beec6a31709",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: static-verification conserva native_execution, sphinx_build y plantuml_render not_executed; la cobertura léxica no es prueba funcional ni atribuye cierre de errores, relaciones dinámicas o persistencia."
+    },
+    {
+      "unit": "XPR-KU-00336",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "3308d35c59e450d10fc7f2915bc6610fe09df1613145adade11a5f86d6a55575",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: architecture-views.json contiene nueve perspectivas static_only, to_be_included false; code-relations clasifica STATIC_LEXICAL_NOT_CALL_GRAPH. El inventario complementa el baseline, no el diseño vigente."
+    },
+    {
+      "unit": "XPR-KU-00339",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "8a6b483b7e5a7b281055b847269d90b058ce65310496e442fdd9185687e8be87",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Vista de procesos: los anchors OnBridgeSessionResult, RunBridgeTask, ServeClient, AcceptLoop y KillActiveStream pertenecen al baseline; la recepción de evento no demuestra causalidad, entrega ni transacción."
+    },
+    {
+      "unit": "XPR-KU-00340",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "e40d148191e8b0eb8c7bc755679e6e65ac98886a4b36da3b7eb2d0489c83eb9a",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Vista física separa Roku OS, auxiliares Windows y servicios externos; anchors LaunchTranscode, HandleHlsFile, PostPluginInstall y RunBridgeTask sustentan la topología lógica histórica. No afirma conectividad, permisos ni disponibilidad."
+    },
+    {
+      "unit": "XPR-KU-00341",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "35c2699c727e170d8aee326146395ba0e3227e32b389bfc4aaf733de225fbb38",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Vista de datos: el registro lexical documenta 23 ocurrencias de Registry; anchors de configuración y caché corresponden al baseline. Relectura no prueba atomicidad; persiste la separación de verificación de contexto."
+    },
+    {
+      "unit": "XPR-KU-00342",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "5cefb04742a30a6c884c12cba0f203c48bc422efb5961e97d8884df9bb15a04b",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: TryStartVod, LaunchVodStream, OnVideoState, TryNextVodVariant y SetVodPlaybackState se cotejan por los anchors antiguos; el estado interno del reproductor no demuestra decodificación ni continuidad física."
+    },
+    {
+      "unit": "XPR-KU-00343",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "334c0a8f04e44834639bef8ec14d5f3835382d4b815a5dfac91f4916563695e6",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Vista de seguridad circunscrita al código histórico: XuperTask, BridgeTask, ParseHttpUrl, HasUpdateAuthority y VerifyUpdateIdentity. No presume autoridad, seguridad integral o tráfico real ni publica credenciales."
+    },
+    {
+      "unit": "XPR-KU-00344",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "fb5351dff6a9d69028a882f81ddb177f0cafb4ca6f5de6f52e1d33bda87e0abf",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: build_all está localizado en el baseline y los artefactos históricos no acreditan construcción nueva; architecture-views clasifica static_only. No sustituye las admisiones exactas de Modelo B."
+    },
+    {
+      "unit": "XPR-KU-00346",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "c6e49c29fdaa3b3dec1ed5be3faff3d769e3294a4092caa17db3ddbfe61e1b99",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Límites de las vistas estáticas: no PlantUML cualificado, ejecución nativa ni aceptación equivalentes. La transición Roku-only posterior se rige por decisiones nuevas; no revoca ni transforma esta evidencia histórica."
     }
   ],
   "bounded_replay": {
