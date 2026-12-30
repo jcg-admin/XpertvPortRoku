@@ -273,6 +273,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" identity-green
 run_directed run_subtitle_lifecycle cache-green
+run_directed run_subtitle_lifecycle bounded-cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
 run_directed run_subtitle_lifecycle seek-clock-green
