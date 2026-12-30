@@ -418,3 +418,36 @@ documentados. Dirección conserva la aceptación definitiva y la
 cualificación independiente, incluso si todos los controles locales
 aprueban. Véase :doc:`../requirements/traceability` para la
 conciliación de los 38 localizadores.
+
+Continuidad local y restricción del carril de integración
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El candidato local cd2328ac35a4e39549cd95d6a600b46b4ac2b1ce
+conserva como ancestro el develop remoto
+00d89a1ef757d3f17b8ef110283b287af847665e; la diferencia
+comprobada es 90 commits alcanzables desde el candidato y no
+desde la base, incluidos merges locales. No constituye una
+recepción hospedada ni 90 funcionalidades independientes.
+
+El corte incluye la centralización visual y los recursos
+originales, estados de carga y arranque, recuperación Live,
+propiedad de pistas, progreso persistido, selección en búsqueda
+y Ajustes, fronteras CatalogStateView/PortalService, trazabilidad
+y controles documentales. Una corrección de alcance de Portal
+mantiene el estado e identidad compartidos en source/PortalService.
+Los resultados dirigidos se verifican por su corte y población;
+no se trasladan aprobaciones previas, no se adjudican hallazgos
+físicos por presencia de cambios ni se alteran los estados de RTM.
+
+DevOps confirma el éxito histórico del receptor en los PR #56–65,
+pero registra una restricción efectiva de escritura para el flujo
+de nueva recepción. Véase :doc:`../engineering/ci-cd` para las
+identidades verificadas y el límite actual. El HEAD remoto develop,
+test y la línea experimental permanecen los observados al despacho;
+no se modifica ninguno por este registro. La dependencia de
+integración afecta sólo publicación y CI hospedada del candidato.
+PM mantiene activos los frentes de Ingeniería y Calidad local,
+y asigna a DevOps la comprobación de un carril permitido antes
+de intentar una nueva transferencia. Estado del candidato:
+implementación local e integración hospedada pendiente. No se
+promueve a test ni se modifica el NO-GO de LAB-0014.
