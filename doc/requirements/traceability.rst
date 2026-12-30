@@ -1604,3 +1604,62 @@ desconocido, no PASS. PM/BA preservan dependencias de
 instalable admitido, instalación, reproducción y publicación
 estable en sus compuertas independientes. LAB-0013 no se
 selecciona ni se construye por este registro; RTM VISTA PREVIA.
+
+Disposición de entrada a cualificación de integración
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PM/BA concilian las condiciones de la autorización de rediseño
+v1.0.0 con la revisión QA de fuentes 20298550 y el corte
+documental integrado 3b94b8caca8b184f1d198082b282e41780784edc
+(árbol b75364401d072d340b5214d29d557b33cbfb552f):
+
+* CAT-02, sección 7.2: precarga próxima/visible se materializa
+  por ventanas acotadas de render y páginas siguientes con
+  dueño. HomeScreen.MaybeLoadMoreVod permite demanda cerca
+  de las dos filas restantes o filtro insuficiente, rechaza
+  solicitud simultánea/página fallida y respeta total conocido;
+  OnVodPageResp no encadena sin avance y acota continuación
+  automática filtrada. No se interpreta como obligación de
+  descargar fuera de pantalla indiscriminadamente ni como
+  garantía de caché binaria, memoria o latencia medidas.
+* CAT-03/HOME-01: sugerencias y títulos populares son
+  condicionales a datos reales disponibles; no fabricar
+  tendencias ni recomendaciones a partir de historial. La
+  exploración y búsqueda existentes no se presentan como
+  sugerencias implementadas cuando faltan entradas autorizadas.
+* UX-02: contracción de rail condicionada a retorno seguro;
+  RenderRail y VisualTheme conservan ancho fijo 300 en el corte.
+  No se afirma una animación o contracción implementada. La
+  navegación/foco y geometría acotada existente conservan el
+  criterio básico; la opción visual condicional se evalúa con
+  mando y retorno seguros antes de cambiar el layout.
+* SET-02: limpieza temporal confirmada y proyección de estados
+  técnicos Portal/Video se materializaron; la ausencia de
+  observación DNS/HTTP/CDN se informa explícitamente. Diagnóstico
+  real bajo contrato significa estado observado, no inferir acceso
+  por enlace o contexto guardado. Sin pruebas activas adicionales
+  ni éxito de servicio inventado.
+
+QA no informó defecto P0 confirmado en las fases examinadas;
+esto no constituye prueba exhaustiva ni cierre de las 23
+etiquetas. Evidencia local pendiente: completar campaña exacta
+combinada y su revisión independiente, comprobar integridad,
+procedencia y admisiones del corte Model B por Quality Gate.
+Cualquier fallo nuevo reproducible se registra con criterio,
+fuente y propietario antes de proponer admisión. No se cambia
+la compuerta ni se concede autorización mediante este texto.
+
+Después de construir un corte admitido, permanecen por
+cualificar físicamente UX-01 a UX-05 (arranque, estado de red,
+foco, pixel/arte y continuidad); VID-01 a VID-05 (mando,
+seek real, buffer/error y decode AVC/HEVC HD/4K); RES-01/02
+(persistencia y posición con audio/video); AUD-01/02
+(audibilidad/pistas); SUB-01/02 (glifos visibles/sincronía);
+SER-01/02 (temporadas, mando, fin y siguiente episodio);
+CAT-01 a CAT-03 (red, datos, memoria, frío/caliente y foco);
+SEC-01 (recorridos de autorización/aislamiento); QUAL-01
+(instalación y cualificación independiente de la construcción).
+Los cuatro P1 mantienen sus criterios físicos correspondientes.
+No usar estas observaciones dependientes del instalable como
+prerrequisito circular de emitir el artefacto. 27 etiquetas,
+19 claves y 23 P0 sin aceptación integral se conservan.
