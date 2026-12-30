@@ -9,8 +9,12 @@ function SafeStr(value as Dynamic) as String
     return value.ToStr()
 end function
 sub ApplyVodFilter(keepSelection as Boolean)
-    m.items=m.rawItems
+    m.items=[]
+    for each item in m.rawItems
+        if item.contentId <> m.hiddenFocusId then m.items.Push(item)
+    end for
     m.gridState="ready"
+    if m.items.Count()>0 then EnsureRowVisible()
     m.applied++
 end sub
 sub RenderHeader()
@@ -101,6 +105,51 @@ sub Main()
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     OnVodPageResp({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData})
     check_value("Old scope response cannot parse or consume a current pointer", true, m.parses=0 and m.itemTask.id="owned")
+    ArrangeCache()
+    m.rawItems=[]
+    for i=1 to 8
+        m.rawItems.Push({contentId:"focus-"+i.ToStr()})
+    end for
+    m.items=m.rawItems
+    m.gridIdx=6
+    m.rowOffset=2
+    RememberVodPageCache(CurrentVodPageCacheKey(),400)
+    RememberVodCacheFocus()
+    m.rawItems=[]
+    m.items=[]
+    check_value("Exact focused title and bounded viewport restore", true, RestoreVodPageCache(401) and m.gridIdx=6 and m.rowOffset=2)
+    check_value("Cached re-entry recognizes retained exact focus", true, HasCurrentVodCacheFocus())
+    m.gridIdx=1
+    m.rowOffset=99
+    RememberVodCacheFocus()
+    RestoreVodPageCache(402)
+    check_value("Restored viewport clamps stale offset around focused row", true, m.gridIdx=1 and m.rowOffset=0)
+    m.gridIdx=6
+    m.rowOffset=2
+    RememberVodCacheFocus()
+    m.hiddenFocusId="focus-7"
+    RestoreVodPageCache(403)
+    check_value("Filtered-out focus falls back to first visible item", true, m.gridIdx=0 and m.rowOffset=0)
+    m.hiddenFocusId=invalid
+    RestoreVodPageCache(404)
+    m.gridIdx=6
+    m.rowOffset=2
+    RememberVodCacheFocus()
+    m.rawItems.Push({contentId:"focus-7"})
+    RememberVodPageCache(CurrentVodPageCacheKey(),405)
+    RestoreVodPageCache(406)
+    check_value("Duplicate identity never restores ambiguous focus", true, m.gridIdx=0 and m.rowOffset=0)
+    m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    check_value("Account transition cannot claim previous restored focus", false, HasCurrentVodCacheFocus())
+    oldKey=m.vodCacheActiveKey
+    beforeFocus=m.vodPageCache[oldKey].focusId
+    m.gridIdx=1
+    RememberVodCacheFocus()
+    check_value("Foreign context cannot mutate prior cached focus", beforeFocus, m.vodPageCache[oldKey].focusId)
+    m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.itemTask={id:"pending-focus"}
+    RememberVodCacheFocus()
+    check_value("Focus metadata does not replace an active request", "pending-focus", m.itemTask.id)
     print "FAILURES=";m.failures
 end sub
 
@@ -129,3 +178,12 @@ function Api_ParseOp(data as Object) as Object
     m.parses++
     return data
 end function
+
+function GRID_COLS() as Integer
+    return 2
+end function
+function VisRows() as Integer
+    return 2
+end function
+sub MaybeLoadMoreVod()
+end sub
