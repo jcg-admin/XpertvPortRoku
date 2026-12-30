@@ -186,3 +186,53 @@ semántica ni altera su disposición.
 El ancestro operativo requerido continúa ausente; no se
 reconstruye ni se autoriza otra ascendencia. No se genera RTM
 ni se otorga aceptación física o funcional por este lote.
+
+
+Inventario residual del corte documental
+-----------------------------------------
+
+La proyección local en 0d7cb461 conserva 325 rutas auditadas,
+493 unidades y 436 identidades de la cohorte original. De las
+146 unidades pendientes, 110 requieren revisión de significado:
+49 tramos en la misma posición, 48 reubicados íntegros y 13 con
+adornos de render autorizados por el auditor. Las 36 restantes
+presentan cambio o ambigüedad de preimagen y no heredan una
+disposición. Las prioridades derivadas son P0 (una conciliación),
+P1 (16 revisiones semánticas y cinco conciliaciones) y P2
+(94 revisiones semánticas y 30 conciliaciones). Es la proyección
+de ese corte, no una adjudicación formal ni una RTM publicada.
+
+Un tramo íntegro sólo es candidato cuando su evidencia permite
+distinguir el resultado original y el alcance vigente. Las
+revisiones 00064, 00082 y 00169 requieren precisar las
+afirmaciones sobre el objeto externo 3c40d679, ausente en el
+clon autorizado. Las unidades 00358, 00359 y 00369 citan fuente
+Desktop privada d20d0d95 y deben separar recibo de reproducción
+independiente. Las 00383, 00385, 00388, 00390, 00397 y 00398
+dependen de observaciones atribuidas a 6bfe2e27, ausente; las
+partes públicas no acreditan el resultado privado. La 00466
+carece de su localizador exacto quality_evidence_locators.json
+en el árbol e historial disponibles. No asignar una disposición
+sólo por antigüedad o existencia de un recibo. Conservar
+cada resultado citado con su restricción y resolver la evidencia
+faltante por unidad; no sustituir los originales.
+
+XPR-KU-00057 permanece P0 de conciliación de revisión. El
+cambio inicial de ruta en deadline.rst conservaba la afirmación
+de compilación histórica, pero el blob antiguo ecd62211d159c1bb8906ce5e2af334c2922aebe1
+realiza la compilación de Bridge e Installer y verifica CLR y ZIP,
+mientras el sucesor 2ca526594178b7c308f0ae9392a2a0b742494b95
+sólo planifica entradas de Bridge. El tramo histórico 1–60
+(SHA-256 f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007)
+y el sucesor inicialmente observado 1–60
+(SHA-256 89389ff0d7a710b2acde07739df9a751304529dc20107b629ec52ba2ec235bd3)
+no eran semánticamente equivalentes. El ajuste documental
+18b89358 separa la ejecución histórica del plan actual; el
+plan fue ejecutado con built=false, package_generated=false
+y 19 entradas verificadas. Ni el log retenido ni el plan
+acreditan una compilación Desktop nueva. Requiere localizar
+la preimagen sucesora exacta, comprobación de identidad,
+revisión semántica independiente y disposición de la autoridad
+documental existente. No cerrar 00057 ni cambiar su denominador
+por corregir el texto. El bloqueo de ascendencia 13aae673
+permanece separado; no se reconstruye ni sustituye.

@@ -55,8 +55,9 @@ no se ejecutaron ni sustituyeron los binarios de distribución.
 
 La ruta actual build/desktop/crossbuild.py corresponde a un plan de
 entradas de Bridge. No es el mismo verificador ni compila formularios.
-Identifica revisión, fuentes, proyecto, versión y dependencias del
-plan, con built=false y package_generated=false. Su salida no acredita
+Identifica fuentes, proyecto, versión y dependencias del plan, con
+built=false y package_generated=false. La variante de plan de release
+requiere además revisión y versión exactas. Su salida no acredita
 una construcción Desktop, Installer, equivalencia de PE ni operación
 en Windows. Cualquier compilación y cualificación requiere su perfil,
 insumos y autorización correspondientes.
