@@ -1,0 +1,101 @@
+function FakeInventoryRegistry() as Object
+    return m.registry
+end function
+function InventoryPrefExists(key as String) as Boolean
+    return key = "audio_language"
+end function
+function InventoryPrefRead(key as String) as String
+    return m.mode
+end function
+function HasAudioInventoryField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+sub FlashAV(message as String)
+    m.notice = message
+end sub
+sub RenderPlayerMenu()
+end sub
+sub PlayVodUrlAt(index as Integer)
+    m.routeWrites++
+    m.routeIndex = index
+end sub
+function SameInventoryVideo(other as Object) as Boolean
+    return m.id = other.id
+end function
+function InventoryNoticeNode() as Object
+    return m.node
+end function
+function InventoryNoticeInfo() as Object
+    return {playbackNoticeEpoch:m.epoch}
+end function
+function InventoryNoticeData() as String
+    return m.value
+end function
+function InventoryNotice(node as Object,epoch as Integer,value as String) as Object
+    return {node:node,epoch:epoch,value:value,GetRoSGNode:InventoryNoticeNode,
+        GetInfo:InventoryNoticeInfo,GetData:InventoryNoticeData}
+end function
+function ActiveInventoryId(items as Object) as String
+    active = ""
+    for each row in items
+        if row.active = true
+            if active <> "" then return "ambiguous"
+            active = row.trackId
+        end if
+    end for
+    return active
+end function
+sub Main()
+    m.failures = 0
+    m.registry = {Exists:InventoryPrefExists,Read:InventoryPrefRead}
+    m.osdMode = "vod"
+    m.top = {vodContentId:"title",vodSeriesContentId:"season"}
+    m.vodGen = 3 : m.audioMenuPlaybackSerial = 7
+    m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.currentAudioTrackHasNoticeEpoch = true
+    m.video = {id:1,IsSameNode:SameInventoryVideo,HasField:HasAudioInventoryField,
+        content:{},state:"playing",position:90,playbackNoticeEpoch:7,
+        currentAudioTrack:"other",audioTrack:"other",
+        availableAudioTracks:[{Track:"por",Language:"por"},{Track:"spa",Language:"spa"},
+            {Track:"eng",Language:"eng"},{Track:"jpn",Language:"jpn"},
+            {Track:"unknown",Language:"und"},{Track:"shared",Language:"fra"},{Track:"shared",Language:"deu"}]}
+    for each mode in ["spanish","english"]
+        m.registry.mode = mode
+        m.video.currentAudioTrack = "other" : m.video.audioTrack = "other"
+        m.manualAudioSet = false : m.autoAudioPicked = false
+        AutoSelectSpanishAudio()
+        rows = GetAudioChoices()
+        check_value(mode + ": preference does not filter five uniquely identified native rows", true, rows.Count() = 5 and rows[0].label = "Português" and rows[1].label = "Español" and rows[2].label = "English" and rows[3].label = "Japonés" and rows[4].trackId = "unknown")
+        check_value(mode + ": automatic request is not a current-track confirmation", true, ActiveInventoryId(rows) = "" and m.video.audioTrack <> "other")
+        for each row in rows
+            m.video.currentAudioTrack = "other"
+            ApplyAudioChoice(row)
+            requested = m.video.audioTrack = row.trackId and ActiveInventoryId(GetAudioChoices()) = ""
+            m.video.currentAudioTrack = row.trackId
+            OnCurrentAudioTrack(InventoryNotice(m.video,7,row.trackId))
+            check_value(mode + ": explicit request and effective ID " + row.trackId, true, requested and ActiveInventoryId(GetAudioChoices()) = row.trackId)
+        end for
+    end for
+    CheckTsInventory()
+    print "FAILURES=";m.failures
+end sub
+
+sub CheckTsInventory()
+    m.video.availableAudioTracks = [{Track:"proxy",Language:"und"}]
+    m.video.currentAudioTrack = "proxy"
+    m.tsSelectable = true
+    m.playingBridge = false
+    m.tsAudioTracks = [{idx:0,pid:101,lang:"por"},{idx:1,pid:102,lang:"spa"},
+        {idx:2,pid:103,lang:"eng"},{idx:3,pid:104,lang:"jpn"},{idx:4,pid:105,lang:"und"},
+        {idx:5,pid:106,lang:"fra"},{idx:6,pid:106,lang:"deu"}]
+    m.tsActiveAudioIdx = 1
+    m.vodUrlIdx = 2
+    m.routeWrites = 0
+    rows = GetAudioChoices()
+    check_value("TS roster preserves four unique languages and unknown, omits duplicate PID", true, rows.Count() = 5 and rows[0].idx = 0 and rows[1].idx = 1 and rows[2].idx = 2 and rows[3].idx = 3 and rows[4].idx = 4)
+    check_value("Unknown TS PID has a neutral selectable label", "Audio 5 (Pista 5)", rows[4].label)
+    ApplyAudioChoice(rows[3])
+    check_value("Manual Japanese TS request preserves index and resume position without claiming current language", true, m.routeWrites = 1 and m.routeIndex = 2 and m.vodTargetAudioIdx = 3 and m.pendingVodSeek = 90 and m.notice = "Audio solicitado: Japonés (Pista 4)")
+    ApplyAudioChoice({kind:"tsidx",idx:5,label:"Francés"})
+    check_value("Ambiguous TS PID cannot start a manual route", 1, m.routeWrites)
+end sub
