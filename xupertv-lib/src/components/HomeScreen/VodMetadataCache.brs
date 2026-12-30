@@ -49,7 +49,7 @@ end sub
 
 function VodCacheMetadataRow(row as Dynamic, includeLists as Boolean) as Dynamic
     ' Sólo se guardan campos explícitamente consumidos por ficha/catálogo.
-    if Type(row) <> "roAssociativeArray" then return invalid
+    if not HasVodSeasonRestrictionShape(row) then return invalid
     copy = {}
     scalarFields = ["contentId","seriesContentId","name","title","programType","type","restricted","isLock","seasonNumber","season","seasonNum","seasonNo","seriesNo","episodeNumber","episode","episodeNum","episodeNo","seriesEpisode","seriesNumber","contentVersion","mediaVersion","assetVersion","updateTime","modifyTime","version","description","desc","synopsis","summary","shortDescription","introduce","introduction","plot","programDesc","brief","story","remark","overview","programUpdateContent","viewPoint","director","actorDisplay","actors","genres","genre","genreName","categoryName","tags","releaseYear","year","premiereYear","publishYear","releaseTime","resolution","videoResolution","definition","quality","duration","timeLen","totalTime","playTime","length","audioCodec","audioFormat","audio_codec","soundFormat","encodeFormat","videoCodec","video_codec","vCodec","videoEncoding","videoCoding","codec","videoFormat","channelCode","id"]
     artworkFields = ["showIconUrl","posterUrl","showPosterUrl","poster","image","iconUrl","icon","coverUrl","cover","imageUrl","picture","pic","backdropUrl","backdrop","landscapeUrl","landscape","wideImage","bannerImage","showBackdropUrl"]

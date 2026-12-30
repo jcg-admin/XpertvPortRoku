@@ -7,18 +7,7 @@ function LiveFavoriteIdentity(value as Dynamic) as Dynamic
 end function
 
 function LiveFavoriteRestrictionAllowed(item as Dynamic) as Boolean
-    if Type(item) <> "roAssociativeArray" then return false
     if not HasVodSeasonRestrictionShape(item) then return false
-    lockType = LCase(Type(item.isLock))
-    if item.isLock <> invalid
-        if lockType <> "boolean" and lockType <> "roboolean" then return false
-    end if
-    if item.restricted <> invalid
-        kind = LCase(Type(item.restricted))
-        if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return false
-        value = SafeStr(item.restricted)
-        if value <> "0" and value <> "1" then return false
-    end if
     return not IsLocked(item)
 end function
 

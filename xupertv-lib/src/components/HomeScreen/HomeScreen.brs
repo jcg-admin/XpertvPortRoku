@@ -1513,7 +1513,7 @@ function HistoryItems() as Object
     safe = []
     for each item in items
         if Type(item) = "roAssociativeArray" and item._historyScope = scope
-            if HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item)
+            if (item._homeContinueScope = invalid or item._homeContinueScope = scope) and HasValidCatalogIdentity(item) and HasVodSeasonRestrictionShape(item)
                 if not IsLocked(item)
                     safe.Push(item)
                     if safe.Count() >= 10 then exit for
@@ -1545,7 +1545,7 @@ sub HistoryAdd(it as Object, kind as String)
     for each old in history
         eligible = false
         if Type(old) = "roAssociativeArray" and old._historyScope = scope
-            if HasValidCatalogIdentity(old) and HasVodSeasonRestrictionShape(old)
+            if (old._homeContinueScope = invalid or old._homeContinueScope = scope) and HasValidCatalogIdentity(old) and HasVodSeasonRestrictionShape(old)
                 eligible = not IsLocked(old)
             end if
         end if
@@ -3804,10 +3804,18 @@ sub EnterVodSeasonEpisodes()
 end sub
 
 function HasVodSeasonRestrictionShape(row as Object) as Boolean
-    restrictionType = Type(row.restricted)
-    lockType = Type(row.isLock)
-    if restrictionType = "roAssociativeArray" or restrictionType = "roArray" then return false
-    if lockType = "roAssociativeArray" or lockType = "roArray" then return false
+    if Type(row) <> "roAssociativeArray" then return false
+    ' Ausencia válida; un valor desconocido nunca equivale a contenido público.
+    if row.isLock <> invalid
+        lockType = LCase(Type(row.isLock))
+        if lockType <> "boolean" and lockType <> "roboolean" then return false
+    end if
+    if row.restricted <> invalid
+        kind = LCase(Type(row.restricted))
+        if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return false
+        value = SafeStr(row.restricted)
+        if value <> "0" and value <> "1" then return false
+    end if
     return true
 end function
 function IsAvailableVodSeasonRow(row as Object) as Boolean

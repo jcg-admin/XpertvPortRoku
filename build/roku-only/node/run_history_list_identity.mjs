@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -27,6 +27,7 @@ const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
   ...extract("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeRestrictionShapeCase() as Boolean\nreturn ${phase === "restriction-contract"}\nend function`,
   `function IncludeLegacyRestrictionsCase() as Boolean\nreturn ${phase === "legacy-restrictions"}\nend function`,
   `function IncludeHistoryDescriptorCase() as Boolean\nreturn ${phase === "descriptor"}\nend function`,
   `function IncludeHistoryScopeCase() as Boolean\nreturn ${phase === "scope"}\nend function`,
@@ -39,7 +40,8 @@ const code = [
   ...extract("components/HomeScreen/HomeScreen.brs",["HomeContinueWatchingRows","IsAvailableVodSeasonRow","HasVodSeasonRestrictionShape"]),
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
   ...extract("components/VideoPlayer/vod/VodWatchProgress.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
-  ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]),
+  ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
+  ...extract(home,["HasPlayableEpisodeId"]),
   readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
   readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
@@ -55,7 +57,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "restriction-contract" ? 34 : phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);

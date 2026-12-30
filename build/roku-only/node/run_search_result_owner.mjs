@@ -36,6 +36,8 @@ for (const name of ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPag
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "m"));
   if (implementation) nodes.push(implementation);
 }
+const shape = source.match(/^function HasVodSeasonRestrictionShape\([^\r\n]*\)[\s\S]*?^end function/m);
+if (shape) nodes.push(shape);
 const utilities = readFileSync(join(sharedSourceDirectory, "ChannelUtilities.brs"), "utf8");
 const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end function/gm);
 assert.equal(stringify?.length, 1);
