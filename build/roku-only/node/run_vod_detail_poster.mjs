@@ -15,6 +15,12 @@ for (const name of ["RenderVodPlayableDetail", "RenderVodSeriesDetail"]) {
   const body = home.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"));
   assert.ok(body && body[0].includes(usesDetailHelper ? "SetupVodDetailPoster(poster, item, data," : "SetupPoster(poster, item,"));
 }
+if (artwork.includes("sub RetireVodDetailPoster(")) {
+  for (const name of ["RenderVodDetail", "CloseVodDetail", "StartVodPlayback"]) {
+    const body = home.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"));
+    assert.ok(body && body[0].includes("RetireVodDetailPoster()"), name);
+  }
+}
 const baselineAdapter = `sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as Integer, h as Integer)
     SetupPoster(p, item, w, h, "scaleToFill")
 end sub`;
@@ -31,7 +37,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(11).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

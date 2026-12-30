@@ -294,3 +294,6 @@ sub CheckEpisodeOrder()
     StartVodDetailPlayback()
     check_value("Opening ordered episode still uses exact season and chapter IDs", true, m.played.chapter = "earlier" and m.played.parent = "second-season")
 end sub
+
+sub RetireVodDetailPoster()
+end sub

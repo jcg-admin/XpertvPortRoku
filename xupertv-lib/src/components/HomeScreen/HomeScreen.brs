@@ -2528,13 +2528,13 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail()
+    RetireVodDetailPoster()
     RetireVodDetailWarning()
     RetireVodDetailTask()
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     RetireVodDetailProbe()
     m.vodDetailMode = ""
-    m.vodDetailPoster = invalid
     m.vodResumeHint = invalid
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
@@ -2545,12 +2545,12 @@ sub CloseVodDetail()
     m.top.SetFocus(true)
 end sub
 sub RenderVodDetail()
+    RetireVodDetailPoster()
     g = m.vodDetailOverlay
     if m.player <> invalid and m.player.visible
         g.visible = false
         return
     end if
-    m.vodDetailPoster = invalid
     m.vodResumeHint = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
@@ -3236,6 +3236,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode

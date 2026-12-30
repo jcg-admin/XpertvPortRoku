@@ -106,3 +106,6 @@ sub CheckEpisodeIdentityLabels()
     check_value("Episode detail uses the same fallback, preserving playback parent and child identities", true, not leaked and m.vodDetailOverlay.children[7].text = "Episodio 1" and m.vodEpisodeParentId = "season" and m.vodDetailItem.contentId = "opaque-chapter-id")
     check_value("Human title alias outranks a technical identifier", "Capítulo real", VodDetailTitle({contentId:"code", name:"code", title:"Capítulo real"}, invalid))
 end sub
+
+sub RetireVodDetailPoster()
+end sub
