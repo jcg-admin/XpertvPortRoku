@@ -17,6 +17,7 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodResumePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/ScreenModePreference.brs" />
@@ -71,6 +72,11 @@
       <Rectangle id="optBg11" translation="[0,588]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame11" translation="[0,588]" frameWidth="1200" frameHeight="58" visible="false" />
       <Label id="opt11" text="Calidad inicial VOD: Automática" translation="[24,588]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg12" translation="[0,652]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame12" translation="[0,652]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt12" text="Primera opción al retomar: Continuar viendo" translation="[24,652]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>

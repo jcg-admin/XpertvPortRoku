@@ -1,3 +1,12 @@
+function FakeResumePreferenceRegistry() as Object
+    return {resumePreference:m.resumePreference, Exists:ResumePreferenceExists, Read:ResumePreferenceRead}
+end function
+function ResumePreferenceExists(key as String) as Boolean
+    return m.resumePreference <> invalid
+end function
+function ResumePreferenceRead(key as String) as Dynamic
+    return m.resumePreference
+end function
 function IsHomeShelf(kind = "" as String) as Boolean
     return false
 end function

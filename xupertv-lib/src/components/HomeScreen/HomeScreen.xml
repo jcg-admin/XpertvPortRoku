@@ -25,6 +25,7 @@
   <script type="text/brightscript" uri="pkg:/source/VodMetadataPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodSeasonPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodResumePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalRouting.brs" />

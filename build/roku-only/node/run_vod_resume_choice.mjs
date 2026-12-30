@@ -23,10 +23,11 @@ const playerXml=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml
 assert.match(playerXml,/<field id="vodContentId"\s+type="string" alwaysNotify="true"\s*\/>/);
 const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
 assert.match(player,/m\.top\.ObserveField\("vodContentId", "OnVodContentSet"\)/);
+const preference = home.includes("VodResumePreference()") ? readFileSync(join(source,"source/VodResumePreference.brs"),"utf8").replaceAll('CreateObject("roRegistrySection", "xuper_prefs")',"FakeResumePreferenceRegistry()") : "";
 const temp=mkdtempSync(join(tmpdir(),"xpr-resume-choice-"));
 try {
   const file=join(temp,"probe.brs");
-  writeFileSync(file,[routine,...homeRoutines,...["VodResumeChoiceFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  writeFileSync(file,[routine,...homeRoutines,preference,...["VodResumeChoiceFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
