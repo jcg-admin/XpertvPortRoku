@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "unknown-red", "unknown-green"].includes(phase),
   "Usage: node run_caption_clock.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -23,7 +23,7 @@ const read = (...names) => {
 const player = read("components/VideoPlayer/VideoPlayer.brs");
 const subtitles = read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs");
 const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
-const parts = [routine(transport, "NudgeSub"), routine(player, "CurPos"), routine(subtitles, "RenderSubAt"),
+const parts = [`function CheckUnknownClock() as Boolean\nreturn ${phase !== "red"}\nend function`, routine(transport, "NudgeSub"), routine(player, "CurPos"), routine(subtitles, "RenderSubAt"),
   readFileSync(new URL("caption_clock_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 parts.push(routine(subtitles, "SubtitlePosition"));
@@ -34,7 +34,7 @@ try {
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  if (phase === "green") assert.equal(result.stderr, "");
+  if (phase !== "red") assert.equal(result.stderr, "");
   else {
     const issues = result.stderr.trim().split(/\r?\n/);
     assert.equal(issues.length, 2);
@@ -44,9 +44,9 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
-  assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS"), ...(phase === "red" ? [] : phase === "unknown-red" ? ["FAIL","FAIL","PASS","PASS"] : Array(4).fill("PASS"))]);
+  assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "unknown-red" ? 2 : fails}\\s*$`));
+  console.log(`SUMMARY ${phase} ${outcomes.filter(x => x === "PASS").length} PASS ${outcomes.filter(x => x === "FAIL").length} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
