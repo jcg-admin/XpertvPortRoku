@@ -454,6 +454,53 @@ motor (58 pruebas de medios, nueve documentales, 26 aserciones
 BRS y 17 integraciones Linux) no acreditan CI hospedada de esa
 rama ni Roku físico.
 
+Secuencia de comprobación y credencial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La primera ejecución alojada sigue siendo evidencia de rechazo:
+``verify`` no encontró el pin externo y ``stage`` no corrió. No
+equivale a un despliegue ni a una verificación de permisos. Dirección
+comprueba primero la protección de la rama y del ambiente y fija el
+OID confiable. Ejecuta y verifica la fase sin credencial; sólo después
+puede configurar el PAT transitorio en el ambiente aprobado para la
+fase de escritura. No cambiar el controlador congelado ni el ancla
+experimental para lograr que un control pase. Si el pin deja de
+coincidir, detener la ejecución y conservar la revisión original.
+
+Para la futura alternativa App, la
+`documentación oficial de emisión <https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app>`_
+explica que el token de instalación caduca en una hora. La concesión
+debe enumerar el repositorio y los permisos indispensables. La
+`API oficial de instalaciones <https://docs.github.com/en/rest/apps/installations#revoke-an-installation-access-token>`_
+permite revocarlo con ``DELETE /installation/token``. Documentar el
+resultado de revocación sin conservar ni imprimir la credencial.
+El broker y cualquier workflow reutilizable deben verificarse sin
+ejecutar código del PR con permisos de escritura, y fijar por SHA
+la definición confiable. Un control local del contrato no prueba
+la política efectiva del ambiente alojado.
+
+Piloto local de broker y transporte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En el corte ``c5c52cfb`` se verificaron 20 controles Linux (15 del
+broker y su entrada integrada, dos de contrato y tres de transporte)
+con y sin las variables de identidad Git exportadas. La prueba
+integrada usa cuarentena real, un portador sintético y API/push
+simulados. Rechaza claves heredadas al intérprete no confiable;
+la entrada limita el entorno y carga sólo módulos de confianza.
+Verifica identidad y etapa antes de emitir, revoca al terminar y
+reconoce el reintento exacto sin emitir otro token. La plantilla
+permanece inerte, fuera de los workflows activos.
+
+Este piloto limita la admisión a candidatos nombrados de workflow,
+con contenido JSON dentro del subconjunto YAML permitido, revisión
+externa fijada y un destino desechable. No admite por defecto nuevos
+historiales multi-padre o nuevos pines suministrados por la carga.
+Falta una política que emita admisiones mediante revisión confiable
+independiente y pruebas alojadas con una App realmente instalada.
+El controlador ya publicado y su ancla no se modificaron. No se usó
+una credencial real ni consta publicación autenticada del piloto.
+
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

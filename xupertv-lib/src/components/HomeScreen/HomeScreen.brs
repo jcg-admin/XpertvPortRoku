@@ -3696,8 +3696,8 @@ end sub
 function IsViewingFavorites(sectionId as String) as Boolean
     return (sectionId = "favs" or (sectionId = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
 end function
-sub ResetEmptyFavoritesView(clearVisibleItems as Boolean)
-    if m.player.visible and not m.liveFullscreen then ClosePlayer()
+sub ResetEmptyFavoritesView(clearVisibleItems as Boolean, restoreFocus = true as Boolean)
+    if m.player.visible and not m.liveFullscreen then ClosePlayer(restoreFocus)
     if clearVisibleItems then m.items = []
     m.gridIdx = 0
     m.rowOffset = 0
@@ -3711,7 +3711,7 @@ sub ClearFavoritesMemory()
     if m.player.visible then m.player.isFavorite = false
     inFavList = IsViewingFavorites(m.NAV[m.navIdx].id)
     if inFavList
-        ResetEmptyFavoritesView(true)
+        ResetEmptyFavoritesView(true, false)
         if m.region = "grid" or m.region = "grid_fav" or m.region = "preview"
             m.region = "nav"
             m.navCursor = m.navIdx

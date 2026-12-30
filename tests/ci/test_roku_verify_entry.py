@@ -20,6 +20,7 @@ PORTAL_PREFLIGHTS = [
 RUNNERS = (
     ("run_scene_overlay_navigation.mjs", "green"),
     ("run_scene_overlay_resume.mjs", "green"),
+    ("run_catalog_overlay_focus.mjs", "green"),
     ("run_startup_timer_owner.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
     ("run_settings_preference_lifecycle.mjs", "green"),
@@ -30,6 +31,8 @@ RUNNERS = (
     ("run_vod_first_error.mjs", "green"),
     ("run_vod_watchdog.mjs", "mature-recovery-green"),
     ("run_episode_observer_owner.mjs", "green"),
+    ("run_portal_setup_ownership.mjs", "decoded-registration"),
+    ("run_portal_setup_ownership.mjs", "registration-green"),
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_search_result_owner.mjs", "retirement-green"),
     ("run_catalog_poster_shape.mjs", "episode-art-green"),
@@ -44,6 +47,9 @@ RUNNERS = (
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
     ("run_audio_menu_format.mjs", "green"),
+    ("run_native_audio_request.mjs", "route-green"),
+    ("run_native_audio_request.mjs", "menu-green"),
+    ("run_native_audio_request.mjs", "ownership-green"),
     ("run_caption_roster.mjs", "green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
@@ -51,6 +57,7 @@ RUNNERS = (
     ("run_vod_track_number.mjs", "green"),
     ("run_vod_dimension_evidence.mjs", "green"),
     ("run_avc_capability_evidence.mjs", "green"),
+    ("run_vod_score_capability.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
 )
@@ -113,6 +120,11 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_bundled_portal_resource.mjs|build/roku-only/node/run_portal_activation_code.mjs|build/roku-only/node/run_portal_retry_rearm.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -e "$3" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_portal_setup_ownership.mjs)
+    [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
+        [ -f "${3%/components/MainScene.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs)

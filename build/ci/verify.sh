@@ -79,6 +79,7 @@ esac
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_publication.py
 "$python" -B .agents/tools/verify.py --check structure --check resources
 "$python" -B -m unittest discover -s tests/ci
+"$python" -B -m unittest discover -s build/ci -p "test_github_app*.py"
 "$python" -B -m unittest discover -s tests/toolchain -p test_environment_profiles.py
 "$python" -B -m unittest discover -s tests/toolchain -p test_windows_node_restore.py
 "$python" -B -m unittest discover -s build/roku

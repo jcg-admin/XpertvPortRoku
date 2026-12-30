@@ -283,7 +283,7 @@ sub OnRenewSnToken(event as Object)
     source.UnobserveField("rawResp")
     source.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
-    if data = invalid or not IsValidStr(data.snToken)
+    if Type(data) <> "roAssociativeArray" or not IsValidStr(data.snToken) or data.snToken.Trim() = ""
         RenewFailed("portal_registration_response_invalid")
         return
     end if

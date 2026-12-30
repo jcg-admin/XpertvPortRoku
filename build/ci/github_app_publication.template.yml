@@ -1,0 +1,72 @@
+# INERT TEMPLATE: reviewed controller bootstrap and protected environment required.
+# This file is not in .github/workflows and cannot trigger Actions.
+name: Reviewed workflow App publisher
+on:
+  push:
+    branches: [ci/workflow-publication]
+permissions:
+  contents: read
+env:
+  XPR_WORKFLOW_PUBLISHER_SHA: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+  XPR_REVIEWED_WORKFLOW_CARRIER_REF: ${{ vars.XPR_REVIEWED_WORKFLOW_CARRIER_REF }}
+  XPR_REVIEWED_WORKFLOW_CARRIER_SHA: ${{ vars.XPR_REVIEWED_WORKFLOW_CARRIER_SHA }}
+  XPR_REVIEWED_WORKFLOW_ANCHOR: ${{ vars.XPR_REVIEWED_WORKFLOW_ANCHOR }}
+  XPR_REVIEWED_WORKFLOW_MANIFEST_SHA: ${{ vars.XPR_REVIEWED_WORKFLOW_MANIFEST_SHA }}
+  XPR_REVIEWED_WORKFLOW_PATH: ${{ vars.XPR_REVIEWED_WORKFLOW_PATH }}
+jobs:
+  verify:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/ci/workflow-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
+    steps:
+      - name: Check external controller pin
+        shell: sh
+        run: |
+          set -eu
+          case "${XPR_WORKFLOW_PUBLISHER_SHA-}" in ''|*[!0-9a-f]*) exit 2 ;; esac
+          test "${#XPR_WORKFLOW_PUBLISHER_SHA}" -eq 40
+          test "$XPR_WORKFLOW_PUBLISHER_SHA" != 0000000000000000000000000000000000000000
+          test "$GITHUB_SHA" = "$XPR_WORKFLOW_PUBLISHER_SHA"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: verify
+        shell: sh
+        run: |
+          set -eu
+          receipt=$(python3 -I -B build/ci/github_app_publication_entry.py verify)
+          printf 'receipt=%s\n' "$receipt" >> "$GITHUB_OUTPUT"
+  stage:
+    if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/ci/workflow-publication'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: workflow-publication
+    steps:
+      - name: Check external controller pin
+        shell: sh
+        run: |
+          set -eu
+          case "${XPR_WORKFLOW_PUBLISHER_SHA-}" in ''|*[!0-9a-f]*) exit 2 ;; esac
+          test "${#XPR_WORKFLOW_PUBLISHER_SHA}" -eq 40
+          test "$XPR_WORKFLOW_PUBLISHER_SHA" != 0000000000000000000000000000000000000000
+          test "$GITHUB_SHA" = "$XPR_WORKFLOW_PUBLISHER_SHA"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check checked-out controller
+        shell: sh
+        run: |
+          set -eu
+          test "$(/usr/bin/git rev-parse HEAD)" = "$XPR_WORKFLOW_PUBLISHER_SHA"
+      - shell: sh
+        env:
+          XPR_EXPECTED_PUBLICATION_RECEIPT: ${{ needs.verify.outputs.receipt }}
+          XPR_GITHUB_APP_CLIENT_ID: ${{ vars.XPR_GITHUB_APP_CLIENT_ID }}
+          XPR_GITHUB_APP_INSTALLATION_ID: ${{ vars.XPR_GITHUB_APP_INSTALLATION_ID }}
+          XPR_WORKFLOW_APP_PRIVATE_KEY: ${{ secrets.XPR_WORKFLOW_APP_PRIVATE_KEY }}
+        run: python3 -I -B build/ci/github_app_publication_entry.py stage
