@@ -23,6 +23,7 @@ if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
 if (/^function ReadRawHistoryRows\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ReadRawHistoryRows");
 if (/^sub RefreshHistoryScope\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("RefreshHistoryScope");
+if (/^function ConfirmedHistoryStorageMatches\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ConfirmedHistoryStorageMatches","RestoreConfirmedHistoryStorage");
 const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
