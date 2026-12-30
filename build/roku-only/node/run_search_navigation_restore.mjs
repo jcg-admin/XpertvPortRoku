@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -7,14 +8,14 @@ const [source,brs,mode]=process.argv.slice(2);
 const inflight=mode==="inflight";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
-const names=["HandleRemoteKey","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked","HasVodSeasonRestrictionShape"];
+const names=["HandleRemoteKey","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
 if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed");
 const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(m,name);return m[0].replace('CreateObject("roSGNode", "KeyboardDialog")',"MakeInflightKeyboard()");
 });
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8").match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)[0];
-parts.push(search,scope,readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"));
+parts.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),search,scope,readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"));
 parts.push(`function IncludeInflightSearch() as Boolean\nreturn ${inflight}\nend function`);
 if(inflight) parts.push(readFileSync(join(source,"source/CatalogViewport.brs"),"utf8").match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 for(const name of ["SearchNavigationRestoreFixture.brs","check_value.brs"]){

@@ -1,4 +1,5 @@
 /** Verifica acción real del menú y diálogo de episodios con dobles locales. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
@@ -37,10 +38,11 @@ try {
         assert.match(read("HomeScreen/HomeScreen.xml"),/HomeRetainedEpisodeList\.brs/);
         const existing=fixture("VodRetainedDetailFixture.brs");
         const lifecycle=run("home",[
+            restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
             ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
-                "HasVodSeasonRestrictionShape","IsLocked"].map(name=>routine(home,name)
+                "IsLocked"].map(name=>routine(home,name)
                 .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()")),
             readFileSync(listPath,"utf8").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"NewListDialog()"),
             existing.slice(0,existing.indexOf("sub Main()")).replace('series = "" as Dynamic) as Dynamic','series = "" as Dynamic, episodeList = invalid as Dynamic) as Dynamic'),fixture("OwnedSeasonListHomeFixture.brs")]);

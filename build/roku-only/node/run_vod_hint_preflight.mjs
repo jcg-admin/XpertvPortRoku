@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Discrimina un indicio histórico de una advertencia antes de reproducir. */
 import assert from "node:assert/strict";
@@ -12,7 +13,7 @@ const from = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
 const home = from("roku:/components/HomeScreen/HomeScreen.brs");
 const hardware = from("roku:/source/HardwareCapabilities.brs");
 const names = ["VodContentVersion", "VodCodecKey", "VodCodecForItem", "PlayVodDetail",
-  "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection","HasVodSeasonRestrictionShape"];
+  "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection"];
 if (home.includes("function VodCodecForPreflight(")) names.push("VodCodecForPreflight");
 function extract(source, name) {
   const routine = source.match(new RegExp("^(function|sub) " + name + "\\([^\\n]*\\n[\\s\\S]*?^end \\1", "m"))?.[0];
@@ -20,7 +21,7 @@ function extract(source, name) {
   return routine.replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeDialog()");
 }
 if (home.includes("function OfferVodResumeChoice(")) names.push("OfferVodResumeChoice");
-const bodies = ["function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
+const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
   ...["Hardware_CodecLabel", "Hardware_CodecFromMetadata", "Hardware_CodecSupported"].map((name) => extract(hardware, name))];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-hint-"));
 try {

@@ -1,4 +1,5 @@
 /** Verifica la restauración real de favoritos con un registro sintético. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -29,7 +30,7 @@ const code = [
 ];
 if(readFileSync(join(source,home),"utf8").includes("ProjectLiveFavoriteDescriptor(")) {
   code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),
-    ...read(home,["HasVodSeasonRestrictionShape"]),...read("source/WatchPersistenceContext.brs",["WatchContextId"]),
+    restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),...read("source/WatchPersistenceContext.brs",["WatchContextId"]),
     ...read("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]));
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-favorite-storage-"));

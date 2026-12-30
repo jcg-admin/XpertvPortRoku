@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
@@ -16,7 +17,7 @@ end sub
 function RestoreVodPageCache(now as Integer) as Boolean
  return false
 end function`);
-code.push(routine(home,"HasVodSeasonRestrictionShape"),routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
+code.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
 for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible","MarkVodCacheRetry"]) {
  const block=routine(home,name);
  if (block) code.push(block);
