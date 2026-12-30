@@ -2459,6 +2459,7 @@ sub MakeLiveBrowser(categoryStatus = "" as String)
         view.rows = result.rows
         view.gridIdx = result.cursor
         view.rowOffset = result.offset
+        if LiveCategorySearchFocus(m.region,result) then view.region = "live_search"
     end if
     RenderLiveBrowser(m.gridArea, view)
 end sub

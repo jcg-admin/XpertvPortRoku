@@ -48,6 +48,7 @@ sub Main()
     CheckLiveEmptyAndError()
     CheckBackFromRetainedLiveStatus()
     CheckLiveCategorySearch()
+    CheckLiveSearchRestoredFocus()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -335,3 +336,31 @@ end function
 function LiveSearchButton() as Integer
     return m.button
 end function
+
+sub CheckLiveSearchRestoredFocus()
+    m.testScope = invalid
+    PreparePreview(false)
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false,globalScene:{}}
+    ApplyLiveCategorySearch("candidate")
+    m.gridIdx = 0 : m.region = "grid"
+    m.gridArea.children = []
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    searchFocused = false
+    for each child in list.children
+        if child.kind = "Rectangle" and child.translation <> invalid
+            if child.translation[0] = 216 and child.translation[1] = 0 and child.color = "0xFFFFFFFF" then searchFocused = true
+        end if
+    end for
+    check_value("Restored nonmatching base row renders search focus without changing owner", true,searchFocused and m.gridIdx = 0 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
+    HandleRemoteKey("OK")
+    dialogOpened = m.liveSearchDialog <> invalid
+    check_value("OK on rendered search focus opens keyboard directly without tuning", true,dialogOpened and m.gridIdx = 0 and m.opened.Count() = 0)
+    if dialogOpened
+        dlg = m.liveSearchDialog.node
+        OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
+        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    end if
+    HandleRemoteKey("down")
+    check_value("Down from reconciled search focus selects first match only", true,m.gridIdx = 1 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
+end sub
