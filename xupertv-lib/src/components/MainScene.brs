@@ -275,7 +275,10 @@ sub OnDebugAction(event as Object)
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
         RetireOwnedPlaybackContext()
-        v4a24()
+        if not v4a24()
+            m.debugScreen.CallFunc("ShowTechnicalResetFailure")
+            return
+        end if
         CloseDebug()
         ShowSetup()
     else if action = "close"
