@@ -230,12 +230,12 @@ una alternativa soportada.
      - defecto físico abierto
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - 87682a2c resumen muestra pista observada o no confirmada, distingue inventario disponible y pendiente: 12/12 local. Audio oído/idioma físico y aceptación pendientes.
    * - AUD-02 / P0
      - defecto físico abierto
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - 87682a2c resumen VOD observado 12/12 local; no transfiere prueba de cambio real de pista, audibilidad ni idioma en serie. Físico NOT_RUN.
    * - SUB-01 / P0
      - defecto físico abierto
      - subtitle-position-boundary / Audio
@@ -250,12 +250,12 @@ una alternativa soportada.
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - b3028b25 rail horizontal y foco de temporadas, carga sólo al confirmar destino: 7/7 dirigidos y poblaciones vecinas 124/124 y 40/40 separadas. Geometría/foco físicos NOT_RUN.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 50d07861 manual; 416b25e8 fin propio misma temporada, sucedido por 86c1af89 oferta opt-in apagada por defecto, Cancelar primero, confirmación explícita del destino vigente. Home 31/31, Ajustes 11/11, preferencia 8/8 separados. Cuenta regresiva automática y cruce de temporada pendientes; físico NOT_RUN.
+     - 4e1a3ef1 añade modo temporizado opt-in de 10 s, conservando desactivado y confirmación manual; revalida cuenta/episodio/temporada/diálogo/preferencia. Expiración, cancelar, cambio modo y temporizador retirado físicos NOT_RUN; cruce temporada pendiente.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -265,7 +265,7 @@ una alternativa soportada.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Caché Live acotada previa; 88e40550 retira dueños/filas/búsqueda y estado Live al cambiar cuenta (13/13 dirigidos). Rendimiento, caché VOD y físico pendientes.
+     - 26f29dab instantáneas VOD validadas por cuenta/columna/género: hasta 4 entradas, 128 filas y 120 s, 16/16 locales. Mantiene propiedad de petición/reintento y filas independientes; rendimiento, red y físico pendientes.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -300,7 +300,7 @@ una alternativa soportada.
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado; PR33–37 integrados. CI pública local y Roku PASS en ffdee3c3 (replay 362/362); no se transfieren al corte 830bb7c8. Verificación combinada actual, hosted y físico pendientes. LAB-0013 no seleccionado.
+     - LAB-0012 congelado; PR38 integrado cb41985d. RTM ce13b73c relectura estricta PASS, VISTA PREVIA por ancestro ausente. fb54a997 verificación combinada/hosted pendiente; LAB-0013 no seleccionado, físico NOT_RUN.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -397,3 +397,25 @@ terminaron PASS, incluido replay 362/362; no acreditan la revisión
 combinada 830bb7c8. Verificación actual y hosted pendientes; marco
 visible, superposición y foco del mini en dispositivo siguen NOT_RUN.
 No se selecciona LAB-0013 ni se otorga aceptación física.
+
+Corte posterior a PR 38: fb54a997c45412d03a9cdb1565027d90479abacc.
+PR 38 quedó integrado en develop cb41985d. La RTM del corte ce13b73c
+se regeneró y verificó estrictamente (64 hojas, 11 914 filas,
+122 957 celdas, 166 fórmulas, cero errores y dos continuaciones
+lógicas íntegras); 27 etiquetas/19 claves conservadas. El ancestro
+histórico requerido permanece ausente: VISTA PREVIA, no aceptación.
+
+4e1a3ef1 incorpora el modo temporizado de siguiente episodio: exige
+opt-in explícito, cuenta regresiva visible de 10 s, cancelación y
+revalidación del dueño y preferencia antes de avanzar. Conserva los
+modos desactivado y confirmación manual. Expiración, cancelación,
+cambio de modo y temporizador retirado en dispositivo siguen NOT_RUN;
+cruce de temporada pendiente. El rail horizontal b3028b25 obtuvo
+7/7 dirigidos, 124/124 y 40/40 vecinos separados. 26f29dab incorpora
+caché VOD acotada por cuenta/columna/género (4 entradas, 128 filas,
+120 s), 16/16 dirigidos; no acredita rendimiento nativo. El resumen
+de audio observado/no confirmado de 87682a2c obtuvo 12/12 locales,
+sin acreditar audibilidad ni concordancia de idioma. No sumar estas
+poblaciones ni transferir CI de PR 38 al candidato fb54a997. La
+verificación combinada actual permanece pendiente, igual que la
+cualificación física; LAB-0013 no seleccionado y sin paquete nuevo.
