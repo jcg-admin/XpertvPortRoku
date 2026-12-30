@@ -623,3 +623,120 @@ persiste credenciales, solicita secretos, empaqueta, despliega, sube
 artefactos ni publica. La comprobación local de las guardas y del
 contrato del workflow no acredita una ejecución alojada. No sustituye
 la validación productiva de develop ni la cualificación física.
+
+Telemetría de duración extendida y verificación del resultado
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+En el ejecutor de fixtures de Linux, la lectura inicial de progreso
+dejaba de notificar por completo al superar 64 KiB acumulados de
+registros FFmpeg. La lectura ahora toma sólo una cola acotada de
+64 KiB, exige dos terminaciones cuando el comienzo pudo quedar
+cortado, utiliza un registro terminado y rechaza relojes duplicados
+o ambiguos. No adopta archivos indirectos ni especiales. El adaptador
+conserva la propiedad del trabajo y el progreso monótono, sin
+convertirlo en confirmación de resultado.
+
+Un recibo listo requiere observar los 20 cuadros por segundo,
+dimensiones 160x90, AVC de ocho bits y duración esperada del fixture,
+junto con una pista AAC mono a 44100 Hz de la duración correspondiente
+y un tono de 440 Hz comprobado en PCM decodificado. Los casos negativos
+con archivos AVC/AAC realmente decodificables pero de otras dimensiones,
+duración o tono ya no se anuncian listos. El rechazo retira los
+recursos del proceso propio como antes; no adopta un archivo simbólico
+como resultado. Estas comprobaciones verifican un fixture local
+específico, no autenticación de un productor externo ni recepción
+de multimedia del proveedor.
+
+Con un origen sintético de 120 segundos, FFmpeg produjo 241061 bytes
+de registros de progreso. El lector de cola de 65536 bytes recuperó
+el último registro continuo a 119816667 microsegundos, sin leer
+el archivo completo. Este ensayo no modifica los tiempos de Roku,
+no mide red, aceleración o rendimiento físico, y mantiene separado
+el contrato de reproducción del proceso experimental de laboratorio.
+
+Campaña sostenida HD con reducción
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Se caracterizó una combinación distinta de las campañas anteriores:
+HEVC Main 10 de 1280x720 a 30 FPS, 60 segundos, reducido a AVC
+854x480 de ocho bits con SAR 1280:1281. En el anfitrión Linux
+x86-64 se observaron 1800/1800 cuadros, dos pistas AAC por tonos,
+extremos A/V dentro de la tolerancia de 25 ms y contenido y reloj
+de WebVTT conservados en MKV. Los 30 segmentos TS mantuvieron la
+geometría y proporción efectiva de salida, continuidad de video y
+ambas pistas AAC, con residual máximo de 15 ticks a 90 kHz. Se
+rechazaron por separado un segmento faltante y una unidad AAC omitida.
+
+La conversión MKV empleó 7.8481 s de pared, 24.413 s de CPU y
+101560 KiB de RSS máximo; su velocidad de 7.645 veces tiempo real
+en el anfitrión compartido no representa la codificación TS ni
+la latencia progresiva, ARM físico o Roku. Los subtítulos sólo
+quedaron acreditados por paquetes en MKV; su renderizado, audio
+audible, sincronía perceptual y dispositivo físico siguen NOT_RUN.
+El recibo está en research/media/evidence/linux-sustained-main10-720-to-480.json.
+
+Preparación reproducible del resultado, con FFmpeg y FFprobe locales
+de Linux:
+
+.. code-block:: sh
+
+   PYTHONPATH=research/media python3 -B - <<'PY'
+   from pathlib import Path
+   from tempfile import TemporaryDirectory
+   from run_synthetic_media_matrix import conversion
+   import json
+   with TemporaryDirectory(prefix="xpr-sustained-hd-") as work:
+       result = conversion("ffmpeg", "ffprobe",
+                           (1280, 720, 30, "yuv420p10le"), 60,
+                           Path(work), output_geometry=(854, 480))
+   print(json.dumps(result, indent=2))
+   PY
+
+Verificación de integridad del ejecutor y medición nativa
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+La revisión del ejecutor local encontró tres límites: un reloj
+duplicado con uno de sus valores inválido podía pasar la validación,
+un archivo QuickTime con pistas idénticas podía ser admitido como MP4
+sólo por el nombre, y la sustitución del directorio de intento por un
+enlace podía producir una confirmación de cancelación después de
+retirar archivos ajenos. Se rechazaron los tres casos en controles
+dirigidos. La retirada del hijo mantiene su plazo y utiliza los
+identificadores de dispositivo e inode del directorio propio y las
+operaciones relativas a su descriptor; una sustitución observada
+impide confirmar la retirada. El entorno del arnés sigue restringido
+a un directorio padre privado de confianza, no a concurrencia
+adversarial de otros procesos del mismo usuario. El perfil MP4
+sintético exige la marca isom y abre exclusivamente con el demuxer
+MOV/MP4, sin protocolos de red ni referencias externas de datos.
+
+Para cualificar el producto físico, la referencia SDK local
+dev-doc-v2.0 documenta mediciones distintas de las del transcodificador:
+
+* Las señales VODStartInitiate/VODStartComplete, generadas por el SO,
+  y playStartInfo/timeToStartStreaming del nodo Video permiten medir
+  inicio; los eventos state y bufferingStatus separan carga y underrun.
+  Los temporizadores de aplicación pueden delimitar solicitudes
+  propias. downloadedSegment proporciona datos de descarga de
+  segmentos (sin registrar su URL).
+* positionInfo informa los tiempos de las últimas muestras de audio y
+  video renderizadas. Sólo se comparan dentro del mismo clip y época;
+  no constituyen medición perceptual ni extracción de muestras crudas.
+  La pista configurada o informada tampoco acredita audibilidad o
+  visibilidad de subtítulos.
+* CanDecodeVideo y CanDecodeAudio informan capacidades de
+  decodificación y deben interpretarse por dispositivo y destino de
+  audio. GetUIResolution no informa la capacidad máxima del decoder.
+* roAppMemoryMonitor permite observar porcentaje del límite,
+  memoria disponible estimada y avisos si el modelo y OS lo
+  soportan. BrightScript Profiler puede medir ejecución de código
+  propio, tiempo de pared, memoria y conteo de llamadas en campañas
+  de desarrollo separadas. No proporciona acceso a fotogramas crudos
+  ni acredita rendimiento de un encoder de hardware.
+
+La referencia no documenta un codificador/transcodificador accesible
+desde un canal normal. Las mediciones de arranque, memoria, bitrate,
+pistas anunciadas y reloj de salida son útiles para la cualificación
+de reproducción nativa con fuentes permitidas, no prueban ejecución
+de FFmpeg en Roku. El arnés experimental sigue independiente, y
+todas las mediciones del dispositivo en esta tarea están NOT_RUN.

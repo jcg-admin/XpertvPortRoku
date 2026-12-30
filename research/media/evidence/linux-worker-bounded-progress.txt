@@ -1,0 +1,24 @@
+Base: 3db25ca2 experimental. Linux x86-64, FFmpeg/FFprobe 7.1.6,
+Node 22.16.0/brs 0.45.0.
+RED: 5 fallas en 3 pruebas dirigidas (log >64 KiB no produce avance;
+registro ambiguo acepta dos tiempos; artefactos AVC/AAC de resolución,
+conteo/duración y tono incorrectos admitidos como listos).
+GREEN: 3/3 pruebas dirigidas. Se mantienen avance monótono, identidad
+de intento, retiro del proceso y confirmación posterior de recursos.
+Comando:
+PYTHONPATH=research/media python3 -B -m unittest discover \
+    -s research/media/engine -p test_worker_progress.py -v
+También se ejecutó:
+ffmpeg -nostdin -v error -nostats -stats_period 0.001 \
+    -progress "$private/progress.txt" -f lavfi -i \
+    'testsrc2=size=160x90:rate=60:duration=120' -an -f null -
+Con archivo de progreso real mayor de 64 KiB (241061 bytes), el lector
+de cola acotada a 65536 bytes observó el último continue a 119816667
+us. No se publicó el fichero de progreso; se conserva el resultado.
+El perfil del trabajador sigue local, no utiliza acceso a hardware
+ni acredita Roku físico, ARM físico, subtítulos visibles, audio
+audible, servicios externos o una fuente productiva protegida.
+Verificación completa experimental:
+sh build/ci/media_experiment_verify.sh "$XPR_BRS"
+58 pruebas multimedia, 9 documentales, 26 aserciones BrightScript,
+15 pruebas de integración y ejecutor real Linux PASS (código 0).
