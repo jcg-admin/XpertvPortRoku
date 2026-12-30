@@ -83,7 +83,10 @@ sub Main()
     PresentCatalogState({state:"empty", isFavorites:true, isHistory:false})
     check_value("Reusing the view replaces the previous loading visuals", false, HasLabel(m.top, "Cargando..."))
     check_value("Empty Favorites keeps its own instructions", true, HasLabel(m.top, "Tu lista de Favoritos está vacía"))
-    if IncludeFilterEntry() then CheckFilteredCatalogCopy()
+    if IncludeFilterEntry()
+        CheckFilteredCatalogCopy()
+        CheckLiveLoadingLayout()
+    end if
     print "FAILURES=";m.failures
 end sub
 
@@ -123,4 +126,27 @@ sub CheckFilteredCatalogCopy()
     HandleRemoteKey("options")
     HandleRemoteKey("options")
     check_value("Returning to all codecs restores retained rows and grid focus", true, m.gridState = "ready" and m.region = "grid" and m.items[m.gridIdx].contentId = "retained")
+end sub
+
+
+sub CheckLiveLoadingLayout()
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState({state:"loading", isLive:true})
+    panel = m.top.children[0]
+    background = panel.children[0]
+    layout = panel.children[1]
+    centered = false
+    bounded = false
+    if layout.kind = "LayoutGroup"
+        centered = layout.layoutDirection = "horiz" and layout.horizAlignment = "center" and layout.vertAlignment = "center" and layout.translation[0] * 2 = background.width and layout.translation[1] * 2 = background.height
+        if layout.children.Count() = 2
+            bounded = layout.children[0].kind = "LoadingIndicator" and layout.children[1].text = "Cargando canales…" and layout.children[1].width < background.width / 2
+        end if
+    end if
+    check_value("Live loading row centered in its own panel", true, centered)
+    check_value("Live loading spinner and message share one bounded row", true, bounded)
+    spinner = m.liveLoadingIndicator
+    check_value("Live loading spinner starts", "start", spinner.control)
+    PresentCatalogState({state:"empty", isFavorites:true, isHistory:false})
+    check_value("Live loading spinner retires on state replacement", true, spinner.control = "stop" and m.liveLoadingIndicator = invalid and not HasLabel(m.top, "Cargando canales…"))
 end sub
