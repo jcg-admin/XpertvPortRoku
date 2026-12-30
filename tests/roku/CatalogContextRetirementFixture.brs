@@ -57,6 +57,9 @@ sub Main()
     m.liveSessionChannelId = "old channel"
     m.startupRecord = {channelId:"old"}
     m.parses = 0
+    m.favList = [{channelCode:"legacy"}]
+    m.favs = {legacy:true}
+    m.registryAccesses = 0
     RetireCatalogContext()
     check_value("All exact catalog task owners revoked and stopped", true, m.catTask = invalid and m.itemTask = invalid and m.searchTask = invalid and columns.control="STOP" and items.control="STOP" and search.control="STOP")
     check_value("Both observations are detached per catalog task", true, columns.removed.Count()=2 and items.removed.Count()=2 and search.removed.Count()=2)
@@ -67,5 +70,24 @@ sub Main()
     check_value("New account selects safe Home and needs reload", true, m.navIdx=0 and m.catalogContextNeedsReload=true)
     OnVodItemsResp(Reply(items))
     check_value("Queued legacy VOD response cannot parse after context retirement", 0, m.parses)
+    m.navIdx = 1
+    m.catTask = OwnedTask("new-columns")
+    m.itemTask = OwnedTask("new-items")
+    OnCategoriesResp(Reply(columns))
+    OnItemsResp(Reply(items))
+    check_value("Queued prior category and item responses cannot consume successors", true, m.parses=0 and m.catTask.id="new-columns" and m.itemTask.id="new-items")
+    m.navIdx = 3
+    m.searchTask = OwnedTask("new-search")
+    check_value("Queued prior search response cannot consume successor", true, not TakeOwnedSearchTask(Reply(search)) and m.searchTask.id="new-search")
+    check_value("Unscoped favorite cache is suspended without registry access", true, m.favList.Count()=0 and m.favoritesPersistenceSuspended and m.registryAccesses=0)
+    FavLoad()
+    m.favList = [{channelCode:"new"}]
+    FavSave()
+    check_value("Later favorite reload or write cannot overwrite legacy persistent data", 0, m.registryAccesses)
     print "FAILURES=";m.failures
 end sub
+
+function FakeFavoriteRegistry() as Dynamic
+    m.registryAccesses++
+    return invalid
+end function

@@ -8,8 +8,15 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 const retire=routine(home,"RetireCatalogContext")??"sub RetireCatalogContext()\nend sub";
-const code=[retire,routine(home,"RetireCatalogItemTask"),routine(search,"RetireSearchTask"),routine(home,"OnVodItemsResp")];
+const code=[retire,routine(home,"RetireCatalogItemTask"),routine(search,"RetireSearchTask"),routine(home,"OnVodItemsResp"),routine(home,"OnCategoriesResp"),routine(home,"OnItemsResp"),routine(search,"TakeOwnedSearchTask"),...["FavLoad","FavSave"].map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeFavoriteRegistry()"))];
 assert.ok(code.every(Boolean));
+if (routine(home,"RetireCatalogContext")) {
+ const context=routine(home,"RetirePlaybackContext");
+ assert.ok(context.indexOf("RetireCatalogContext()") < context.indexOf("ClosePlayer(false)"));
+ assert.ok(context.indexOf('m.vodDetailMode = ""') < context.indexOf("ClosePlayer(false)"));
+ const start=routine(home,"OnStart");
+ assert.match(start,/m\.catalogContextNeedsReload = true[\s\S]*?LoadCategoriesForSection\(\)/);
+}
 const work=mkdtempSync(join(tmpdir(),"xpr-catalog-context-"));
 try {
  const script=join(work,"Probe.brs");
@@ -18,5 +25,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(8).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(12).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
