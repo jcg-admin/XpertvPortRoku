@@ -291,7 +291,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - b141818e integrado local 92f32def: shelf Continuar viendo + Explorar catálogo, unión única progreso incompleto/historial admitido, revalida contexto/serie antes de reanudar explícitamente; 13/13 dirigidos. Integrado local 92f32def, sin hosted; retirar progreso y filas adicionales honestas pendientes; c2eb40e2 favorito multimedia local separado 17/17. Físico NOT_RUN.
+     - b141818e integrado local 92f32def: shelf Continuar viendo + Explorar catálogo, unión única progreso incompleto/historial admitido, revalida contexto/serie antes de reanudar explícitamente; 13/13 dirigidos. Integrado local 92f32def, sin hosted; retirar progreso y filas adicionales honestas pendientes; c2eb40e2 favorito multimedia local separado 17/17. Físico NOT_RUN. 55b06677 en c49ed102 proyecta descriptor mínimo de historial para Continuar viendo (18/18); 40797f95 aísla registro legado malformado de vista y escritura válida (10/10), sin purga retroactiva.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
@@ -311,7 +311,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
@@ -714,3 +714,22 @@ perfiles, cuentas ni credenciales; calidad, reanudación y otras
 preferencias aún requieren trabajo. Proveedor, posición real,
 mando, legibilidad, audio y subtítulos físicos NOT_RUN. No se
 selecciona LAB-0013; RTM permanece VISTA PREVIA.
+
+Privacidad del historial local
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte c49ed102d0c1b009edc4318ebfb01a37e0a9283f: 55b06677
+conserva el descriptor de presentación mínimo de HistoryDescriptor
+en vez de persistir el objeto de reproducción completo. Valida
+contexto técnico, tipo, identidad exacta, forma de restricciones,
+texto acotado y referencias de arte permitidas; no persiste rutas
+de reproducción, encabezados, licencias ni payload crudo. 18/18
+controles dirigidos. 40797f95 valida formas antes de evaluar
+bloqueo en registros históricos: un registro legado malformado
+se conserva en almacenamiento privado sin exponerlo al historial
+o Continuar viendo ni interrumpir la siguiente escritura válida,
+10/10 controles. No se ejecutó una purga retroactiva ni se
+promete eliminación de material legado. Conservar poblaciones
+separadas; no acredita privacidad transversal, almacenamiento
+nativo físico, acceso real a proveedor ni aceptación del producto.
+CI combinada/hosted de este corte pendientes; LAB-0013 no seleccionado.
