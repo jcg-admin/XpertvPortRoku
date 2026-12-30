@@ -37,6 +37,7 @@ RUNNERS = (
     ("run_favorite_storage.mjs", "green"),
     ("run_vod_favorites.mjs", "green"),
     ("run_vod_favorites.mjs", "live-descriptor-green"),
+    ("run_vod_favorites.mjs", "preservation-green"),
     ("run_parental_pin_persistence.mjs", "green"),
     ("run_parental_pin_lock.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
