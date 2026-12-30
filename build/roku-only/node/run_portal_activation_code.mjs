@@ -1,5 +1,6 @@
 /** Ejecuta las etapas de activación productivas con un Portal y nodos dobles. */
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,6 +16,20 @@ const steps = ["RegisterAccount", "OnRenewSnToken", "OnRenewActive"];
 const bodies = [...steps.map((name) => extract(scene, "sub", name)),
   ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
 assert.ok(bodies.every(Boolean));
+const scopeEnabled=scene.includes("BuildVerifiedWatchScope(");
+if (scopeEnabled) {
+  const context=readFileSync(join(sourceRoot,"source","WatchPersistenceContext.brs"),"utf8");
+  const pair="watch-v1:11:direct-code4:test";
+  const digest=createHash("sha256").update(pair).digest("hex");
+  bodies.push(context.replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,
+    `function WatchScopeDigest(pair as String) as Dynamic
+    if pair = "${pair}" then return "v1:${digest}"
+    return invalid
+end function`));
+}
+bodies.push(`function CheckActivationWatchScope() as Boolean
+return ${scopeEnabled}
+end function`);
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-activation-"));
 try {
   const script = join(root, "Test.brs");
@@ -29,7 +44,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(8).fill("PASS");
+  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(scopeEnabled?11:8).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
 } finally {

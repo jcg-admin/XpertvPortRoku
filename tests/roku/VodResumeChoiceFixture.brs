@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return m.scope
+end function
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
@@ -45,7 +48,8 @@ sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String, 
 end sub
 sub Main()
     m.failures = 0
-    request = {mode:"resume",contentId:"episode",seriesId:"season",position:81}
+    m.scope = "scope-fixture-a"
+    request = {mode:"resume",scope:m.scope,contentId:"episode",seriesId:"season",position:81}
     check_value("Exact explicit request resolves saved seconds", 81, ResolveExplicitVodResume(request,"episode","season"))
     check_value("Different title cannot consume earlier request", 0, ResolveExplicitVodResume(request,"other","season"))
     check_value("Different season cannot consume earlier request", 0, ResolveExplicitVodResume(request,"episode","other"))
@@ -115,5 +119,19 @@ sub Main()
     m.vodDetailItem = {contentId:"other"}
     StartVodDetailPlayback("choose")
     check_value("No saved progress still starts normally", true, m.starts = 3 and m.sent = invalid and not m.vodDetailOverlay.visible)
+    m.scope = "scope-fixture-a"
+    m.vodDetailItem = {contentId:"episode"}
+    m.vodDetailOverlay.visible = true
+    m.refuseAllocation = false
+    m.denied = ""
+    m.top.scene = {}
+    StartVodDetailPlayback("choose")
+    stale = m.vodDetailWarning
+    before = m.starts
+    m.scope = "scope-fixture-b"
+    OnVodResumeChoice(ResumeEvent(stale,0))
+    check_value("Account change rejects old dialog even for same position", true, m.starts = before and m.vodDetailWarning = invalid)
+    request.mode = "resume"
+    check_value("Account change rejects earlier explicit request", 0, ResolveExplicitVodResume(request,"episode","season"))
     print "FAILURES=";m.failures
 end sub

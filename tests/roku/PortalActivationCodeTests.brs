@@ -93,6 +93,7 @@ sub Main()
     RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[{portalCode:"listed-code"}]})
     check_value("Automatic activation uses only Portal task operations", true, FormatJson(m.operations) = "[""snToken"",""active""]" and not m.unexpectedProfileRead)
     check_value("Valid first listed code retains precedence", true, m.completed and m.session.portalCode = "listed-code")
+    if CheckActivationWatchScope() then check_value("Conflicting activation provider does not bind watch scope", invalid, m.session.watchScope)
 
     RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[{}]})
     check_value("Incomplete listed entry falls back to direct code", true, m.completed and m.session.portalCode = "direct-code")
@@ -102,9 +103,11 @@ sub Main()
 
     RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[]})
     check_value("Empty list retains the direct Portal code", true, m.completed and m.session.portalCode = "direct-code")
+    if CheckActivationWatchScope() then check_value("Owned explicit activation binds private watch scope", true, m.session.watchScope <> invalid and Left(m.session.watchScope,3) = "v1:")
 
     RunActivation({userId:"test"})
     check_value("Missing optional code retains the existing default", true, m.completed and m.session.portalCode = "masnew")
+    if CheckActivationWatchScope() then check_value("Default activation never binds a watch scope", invalid, m.session.watchScope)
 
     RunActivation({portalCode:"direct-code"})
     check_value("Missing user still rejects activation", true, not m.completed and m.failure = "portal_activation_response_invalid")

@@ -343,6 +343,7 @@ sub OnRenewActive(event as Object)
         userId:     data.userId,
         userToken:  SafeStr(data.userToken),
         portalCode: portalCode,
+        watchScope: BuildVerifiedWatchScope(data, portalCode),
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false

@@ -25,7 +25,7 @@ const transport = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
 const portalCleanup = ["DetachVodPortalTask", "FailVodPortalSelection"]
   .filter((name) => player.includes(`sub ${name}(`))
   .map((name) => routine(player, name));
-const parts = [routine(player, "OnVodContentSet"), ...portalCleanup, routine(transport, "RetireProxyForVod"), routine(transport, "OnProxyReady"),
+const parts = ["function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", routine(player, "OnVodContentSet"), ...portalCleanup, routine(transport, "RetireProxyForVod"), routine(transport, "OnProxyReady"),
   ...(transport.includes("function LiveProxyPlaybackUrl(") ? [routine(transport, "LiveProxyPlaybackUrl")] : []), routine(transport, "OnProxyError"),
   readFileSync(new URL("LiveProxyTitleTransitionFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
