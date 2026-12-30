@@ -58,3 +58,16 @@ class TextContinuationTests(unittest.TestCase):
         }}}
         self.assertEqual(project_workbook_model(model), model)
         validate_projection(model)
+
+    def test_reconstructed_observed_cells_must_match_original(self):
+        from project_management_text_continuation import verify_observed_continuation
+        model = project_workbook_model(self.fixture())
+        def read(name, row, col):
+            return model["sheets"][name]["rows"][row - 6][col - 1]
+        verify_observed_continuation(model, read)
+        for coordinate in (("Task Board", 6, 2), (CONTINUATION_SHEET, 6, 7),
+                           (CONTINUATION_SHEET, 6, 6)):
+            def corrupted(name, row, col):
+                return "wrong" if (name, row, col) == coordinate else read(name, row, col)
+            with self.subTest(coordinate=coordinate), self.assertRaises(ValueError):
+                verify_observed_continuation(model, corrupted)
