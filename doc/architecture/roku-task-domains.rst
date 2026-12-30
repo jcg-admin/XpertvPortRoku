@@ -1,7 +1,7 @@
 Monolito modular Roku por componente
 ====================================
 
-:Corte local documentado: ``7f0ce7b0``.
+:Corte de conciliación de fuentes: ``bb6163d95589e973b64990cfd47fb166c1a6cde4``.
 :Alcance: estructura interna del canal; no acredita ejecución física.
 
 XuperTV Roku sigue siendo un solo canal SceneGraph. Agrupa el XML,
@@ -14,56 +14,35 @@ privados y sus coordinadores bajo ``VideoPlayer/``.
 Composición plana verificada para regresiones
 ---------------------------------------------
 
-La aplicación, en ``xupertv-app/src/``, posee el punto de entrada
-``source/Main.brs``, la marca de arranque, el ``manifest`` ejecutable
-y el único ``NOTICE.txt`` del canal. ``Main.brs`` sigue creando
-``MainScene``, cuyo XML vive en la biblioteca. El corte preserva
-ese comportamiento y no agrega una pantalla de arranque nueva.
-La biblioteca, en ``xupertv-lib/src/``, aloja los componentes y
-módulos BrightScript propios del canal; no representa una aplicación
-publicable. Su archivo ``xupertv-lib/src/manifest`` es un descriptor
-de composición: su versión debe coincidir con la de la aplicación y no
-se copia al árbol preparado. Cada destino lógico tiene un solo propietario
-físico; una separación de repositorio no crea dos espacios
-``pkg:/`` ni modifica los contratos SceneGraph.
+En el corte de conciliación, la aplicación (``xupertv-app/src/``)
+posee ``source/Main.brs``, el manifiesto del anfitrión, sus recursos
+de arranque y el aviso de atribución. ``Main.brs`` crea
+``BootstrapScene``. La biblioteca (``xupertv-lib/src/``) conserva
+sus componentes y su manifiesto propio. No es otro canal instalable.
 
-El preparador materializa desde un único commit Git local un árbol
-temporal con ``manifest``, ``NOTICE.txt``, ``source/``,
-``components/`` y los recursos admitidos. Conserva los URI
-``pkg:/...`` y valida los orígenes físicos y sus destinos sin
-aceptar colisiones ni sustituir miembros implícitamente. Compila y
-ejecuta los arneses locales contra ese árbol, no contra una mitad ni
-contra entradas descargadas. Para trazabilidad, distingue la ruta
-Git original de la ruta lógica del árbol preparado; no reproduzcas
-un SHA histórico usando el árbol nuevo ni reescribas sus recibos.
-
-Con un commit local exacto y dos destinos absolutos nuevos fuera del
-checkout, prepara las fuentes de desarrollo desde la raíz del repo:
+Para reproducir únicamente las regresiones del antiguo espacio plano,
+usa un commit Git exacto, dos destinos nuevos fuera del checkout y
+el perfil explícito; no se lee otro árbol ni hay fallback:
 
 .. code-block:: sh
 
    revision="$(git rev-parse --verify HEAD)"
    work="$(mktemp -d)"
-   python3 -B build/roku/prepare_sources.py --profile development \
+   python3 -B build/roku/prepare_sources.py --profile development-flat-replay \
        --revision "$revision" --proof "$work/source-receipt.json" "$work/source"
 
-Usa ``$work/source`` como raíz del runtime en las herramientas que
-reciben una ruta explícita, por ejemplo en la compilación local con
-``--source "$work/source"``. El recibo de desarrollo registra
-``source_profile=development``, ``package_generated=false``,
-``native=NOT_RUN`` y ``network=false``. La preparación y las
-regresiones son de fuentes: no generan ZIP, no instalan y no requieren
-red. Los perfiles
-aprobados conservan sus propias reglas. En particular, los recortes
-del perfil de distribución ``owned-roku`` no sustituyen el árbol
-íntegro que requieren las regresiones de desarrollo. Cualquier
-generación de ZIP, instalación o publicación sigue el procedimiento
-autorizado por separado. No se integra ``ComponentLibrary``, ni
-se instala o descarga un segundo paquete de código. Bridge permanece
-un complemento independiente y no se vuelve requisito del canal.
+El recibo registra ``source_profile=development-flat-replay``,
+el cambio de entrada de ``BootstrapScene`` a ``MainScene`` y
+las huellas de ambas entradas en ``entry_projection``. La proyección
+no cambia Git. Usa ``$work/source`` como raíz de las pruebas de
+regresión que aceptan una ruta explícita. No representa el artefacto
+embebido ni acredita su carga; no se incorpora a Modelo B. El perfil
+plano ``owned-roku`` rechaza la entrada canónica BootstrapScene.
+Las recetas fijadas a revisiones históricas conservan su alcance y sus
+recibos. Bridge permanece un complemento independiente.
 
-Construcción independiente y composición plana
-----------------------------------------------
+Construcción independiente y antecedentes de composición
+--------------------------------------------------------
 
 La arquitectura distingue dos proyectos construibles, aplicación y
 biblioteca, y un solo runtime Roku. En el corte local ``3948e2d4`` se
@@ -73,31 +52,21 @@ receta reproducible ni la emisión de artefactos intermedios. Un
 intermedio de compilación, si la receta lo requiere, no es un producto
 publicable adicional.
 
-Para verificar el flujo reproducible, registra estas tres etapas por
-separado y para el mismo commit exacto:
+Las comprobaciones actuales distinguen tres poblaciones:
 
-* Compila la aplicación y la biblioteca en invocaciones aisladas, cada
-  una con su configuración, su raíz y su manifiesto. Registra versión de
-  herramientas, identidad de insumos y resultado por proyecto. Si se
-  generan salidas intermedias, identifica su contenido y huella sin
-  tratarlas como ZIP de distribución.
-* Compón sin red un solo árbol con las fuentes verificadas de ambas
-  construcciones, conservando un único espacio ``pkg:/``. Verifica la
-  coincidencia de versiones y rechaza entradas incompletas o
-  colisiones; la versión de biblioteca no sustituye el manifiesto de
-  aplicación. Compila por separado ese resultado combinado.
-* Comprueba en el árbol combinado que ``source/Main.brs`` de la
-  aplicación puede crear ``MainScene`` de la biblioteca y que una
-  escena inicial inválida se rechaza sin abrir la pantalla. Registra
-  la ejecución del arnés y de las regresiones pertinentes como
-  evidencia local, no como arranque observado en Roku físico.
+* Compilación aislada del anfitrión y de la biblioteca por OID,
+  configuración, entradas e identidad de herramientas. El modo de
+  entrada del anfitrión es el canónico, sin sustitución.
+* Ensamble de fuentes y guardas de inventario/huellas del recurso
+  local. Un marcador sintético no equivale a un artefacto válido
+  de biblioteca; la comprobación no concede admisión.
+* Caracterización plana mediante el perfil explícito anterior. En
+  revisiones previas se verificó también la creación directa de
+  ``MainScene``; se conserva como evidencia histórica, no como
+  ruta de arranque alternativa del canal actual.
 
-La aplicación no necesita ejecutar por sí sola la escena que provee
-la biblioteca. La composición no descarga código, no instala
-``ComponentLibrary`` ni inicia un segundo runtime. Vincula los tres
-resultados al mismo origen en el registro de verificación; esta
-prueba no autoriza construir un ZIP de distribución ni instalar,
-publicar o admitir una versión.
+Las compilaciones y regresiones no autorizan una instalación,
+publicación o aceptación física.
 
 Arquitectura objetivo P0: Modelo B, biblioteca embebida
 -------------------------------------------------------
@@ -116,19 +85,25 @@ anfitrión; no se instala ni se descarga otra aplicación o biblioteca.
 El anfitrión conserva la escena raíz y observa el estado de
 ``ComponentLibrary`` antes de asignar el URI ``pkg:/...`` del recurso.
 El estado ``ready`` no basta: primero hay que crear y validar el
-componente de entrada con su espacio de nombres. La antigua
-``MainScene`` es una ``Scene``; la raíz de biblioteca debe poder
-montarse bajo el anfitrión. Las señales que hoy usan ``GetScene()``
-deben conservar un destino explícito al cruzar esa frontera. Una
-biblioteca ausente, dañada o incompatible debe producir una salida
+componente de entrada con su espacio de nombres. En el árbol
+conciliado, ``LibraryRoot`` es un ``Group`` montado bajo el anfitrión; la antigua ``MainScene`` queda para caracterización.
+``BootstrapScene.brs`` distingue carga y activación: crea el hijo
+``XuperTVLib:LibraryRoot``, publica el dueño exacto
+(``librarySignalOwner``), observa ``libraryActivationStatus`` y
+sólo entonces solicita ``libraryStartRequested``. Los avisos
+deben proceder del nodo vigente; hay plazos independientes. El
+estado ``ready`` del anfitrión requiere el acuse de activación.
+La falla retira los nodos propios e informa un código BOOT fijo.
+Que la fuente implemente este contrato no demuestra su ejecución
+en firmware. Una biblioteca ausente, dañada o incompatible debe producir una salida
 acotada, sin marcar la app lista ni intentar una descarga alterna.
 
 La referencia autorizada Playlet 0.48.11 muestra el patrón en
 ``playlet-app/src/components/BootstrapScene/BootstrapScene.bs`` y
 ``playlet-lib/src/components/MainScene.xml``. Es una referencia de
 implementación, no una garantía para XPR ni una razón para adoptar los
-fallbacks remotos de Playlet. La
-`documentación de Roku sobre ComponentLibrary <https://developer.roku.com/dev/docs/componentlibrary>`_
+fallbacks remotos de Playlet. La instantánea autorizada de Library
+``dev-doc-v2.0/docs/REFERENCES/scenegraph/control-nodes/componentlibrary.md``
 describe el ciclo de carga, los componentes con espacio de nombres y
 el manifiesto separado (incluido ``rsg_version=1.3``); su documentación
 de URL no sustituye una prueba del URI embebido en el equipo objetivo.
@@ -152,8 +127,10 @@ Adjudicación y evidencia por nivel
   intenta un fallback plano ni remoto.
 
 ``XPR-ROKU-LAB-0004`` y su expediente histórico son inmutables.
-El nuevo ZIP anfitrión y su evidencia pertenecen a otra revisión
-adjudicada. No se arma ni reemplaza ningún ZIP productivo sin su
+Los expedientes físicos de LAB-0010 y LAB-0011 tampoco se
+modifican ni trasladan su evidencia a este OID. El retorno de
+LAB-0010 se registra en :doc:`/quality/recovery-verification`.
+Un ZIP anfitrión y su evidencia pertenecen a la revisión adjudicada. No se arma ni reemplaza ningún ZIP productivo sin su
 Quality Gate y adjudicación específica de Dirección por fase.
 La admisión de fuentes, el resultado de CI o una autorización
 histórica no conceden permiso de construcción ni instalación.
@@ -165,8 +142,8 @@ y creación de la vista funcional inicial; también deben comprobarse
 los estados de error y que no se necesita otra instalación. Este
 documento no autoriza generar paquetes, instalar ni publicar.
 
-Evidencia sintética y futura receta embebida
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Evidencia sintética y receta embebida
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 En ``6fe90f53``, ``build/roku/embedded_source_assembly.py`` y el arnés
 ``build/roku-only/node/run_app_bootstrap.mjs`` ejercitan el traspaso
@@ -196,9 +173,14 @@ esa app. Estas referencias no sustituyen la prueba en el equipo.
 
 ``build/roku/plan_package.sh`` admite hoy ``owned-roku`` por su
 contrato vigente; el éxito del plan o de un guard sintético no admite
-otro perfil. Una futura receta embebida debe quedar registrada y pasar
-``verify_qualification_gate.py`` para la revisión, alcance y huella de
-autorización aplicables antes de emitir un paquete. Un perfil
+otro perfil. En el corte conciliado ya existen los lanzadores
+``build/ci/embedded_library_build.sh`` y
+``build/ci/embedded_host_build.sh`` para construcción interna y
+externa por separado. Los consumidores verifican contratos y
+evidencia exactos: el anfitrión requiere carril privado, receta de
+escritura identificada, árbol limpio, admisión exterior y
+procedencia interior. La existencia de estas herramientas no activa
+sus fases ni sustituye ``verify_qualification_gate.py``. Un perfil
 desconocido debe rechazarse, no tratarse como ``owned-roku`` ni entrar
 por un empaquetador directo que no compruebe esa admisión. Esto deja
 pendientes la autorización de construcción y, por separado, la de
@@ -217,8 +199,8 @@ histórica no se usa para construir el corte con entrada embebida.
 Una prueba de fuentes o una regresión plana no acredita arranque
 en hardware.
 
-Como propuesta para una futura receta, sin habilitar acciones nuevas,
-reutiliza la compuerta de admisión en dos fases. Primero se autoriza por
+La receta embebida conserva la admisión en dos fases y no habilita
+acciones por el resultado de un plan o de un doble. Primero se autoriza por
 separado la construcción interna de la biblioteca para el commit y
 perfil exactos, con inventario de insumos vinculado. Una vez producida
 bajo esa autorización, se verifica su inventario efectivo y se calcula
@@ -458,8 +440,9 @@ se use; antes de moverlo, verifica las llamadas, el alcance de
 arranque y los consumidores externos a la composición.
 
 * **Arranque y atribución.** ``Main.brs`` es el punto de entrada
-  del canal: crea ``roSGScreen``, abre ``MainScene`` y espera
-  al cierre. No pertenece a la carpeta de esa escena. En
+  del canal: crea ``roSGScreen``, abre ``BootstrapScene`` en el
+  corte conciliado y espera al cierre. El inventario de 70f48918
+  usaba ``MainScene``. No pertenece a la carpeta de esa escena. En
   ``BrandAttribution.brs`` no se encontraron URI XML ni llamadas
   productivas directas a sus dos funciones públicas. No reasignes
   ni elimines ese archivo por el resultado de la búsqueda: verifica
