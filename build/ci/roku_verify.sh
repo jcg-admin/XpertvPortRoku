@@ -202,6 +202,7 @@ run_directed run_vod_near_end_notice green
 run_directed run_vod_near_end_notice rebuffer-green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
+run_directed run_portal_session_storage green
 run_directed run_provider_local_context green
 run_directed run_watch_retention green
 run_directed run_portal_stored_session shape

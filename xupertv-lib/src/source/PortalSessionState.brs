@@ -38,11 +38,89 @@ end function
 function v4a22() as Boolean
     return v4a21() <> invalid
 end function
-sub v4a23(session as Object)
+function IsPortalSessionStorageFlag(value as Dynamic) as Boolean
+    kind = LCase(Type(value))
+    return kind = "boolean" or kind = "roboolean"
+end function
+
+function PortalSessionStorageUnavailable() as Boolean
+    if m.portalSessionStorageUnavailable = true then return true
+    if m.global = invalid then return false
+    if not m.global.HasField("xprPortalSessionStorageUnavailable") then return false
+    value = m.global.xprPortalSessionStorageUnavailable
+    if not IsPortalSessionStorageFlag(value) then return true
+    return value = true
+end function
+
+function ReservePortalSessionGuard() as Boolean
+    if m.global = invalid or PortalSessionStorageUnavailable() then return false
+    if m.global.HasField("xprPortalSessionStorageUnavailable")
+        accepted = m.global.SetField("xprPortalSessionStorageUnavailable", true)
+    else
+        accepted = m.global.AddFields({xprPortalSessionStorageUnavailable:true})
+    end if
+    if not accepted then return false
+    if not m.global.HasField("xprPortalSessionStorageUnavailable") then return false
+    value = m.global.xprPortalSessionStorageUnavailable
+    if not IsPortalSessionStorageFlag(value) then return false
+    if value <> true then return false
+    m.portalSessionStorageUnavailable = true
+    return true
+end function
+
+function ReleasePortalSessionGuard() as Boolean
+    if m.global = invalid then return false
+    if not m.global.HasField("xprPortalSessionStorageUnavailable") then return false
+    value = m.global.xprPortalSessionStorageUnavailable
+    if not IsPortalSessionStorageFlag(value) then return false
+    if value <> true then return false
+    if not m.global.SetField("xprPortalSessionStorageUnavailable", false) then return false
+    if not m.global.HasField("xprPortalSessionStorageUnavailable") then return false
+    value = m.global.xprPortalSessionStorageUnavailable
+    if not IsPortalSessionStorageFlag(value) then return false
+    if value <> false then return false
+    m.portalSessionStorageUnavailable = false
+    return true
+end function
+
+function RestorePortalSessionRecord(reg as Object, key as String, hadPrevious as Boolean, previous as String) as Boolean
+    restored = true
+    if hadPrevious
+        restored = reg.Write(key, previous)
+    else if reg.Exists(key)
+        restored = reg.Delete(key)
+    end if
+    if restored then restored = reg.Flush()
+    if not restored then return false
+    if not hadPrevious then return not reg.Exists(key)
+    if not reg.Exists(key) then return false
+    return reg.Read(key) = previous
+end function
+
+function PersistPortalSession(reg as Dynamic, key as String, session as Object) as Boolean
+    if reg = invalid or Type(session) <> "roAssociativeArray" then return false
+    encoded = FormatJson(session)
+    if encoded = "" then return false
+    ' La sesión técnica tiene su propio guard; no depender del contexto local.
+    if not ReservePortalSessionGuard() then return false
+    hadPrevious = reg.Exists(key)
+    previous = ""
+    if hadPrevious then previous = reg.Read(key)
+    saved = reg.Write(key, encoded)
+    if saved then saved = reg.Flush()
+    if saved then saved = reg.Exists(key)
+    if saved then saved = reg.Read(key) = encoded
+    if saved then return ReleasePortalSessionGuard()
+    ' El firmware aún requiere cualificación física; no confirmar una
+    ' restauración incierta ni admitir sus credenciales en este runtime.
+    if RestorePortalSessionRecord(reg, key, hadPrevious, previous) then ReleasePortalSessionGuard()
+    return false
+end function
+
+function v4a23(session as Object) as Boolean
     reg = CreateObject(q9([166,163,134,153,155,157,167,168,166,173,135,153,151,168,157,163,162],52), v4a18())
-    reg.Write(q9([184,170,184,184,174,180,179],69), FormatJson(session))
-    reg.Flush()
-end sub
+    return PersistPortalSession(reg, q9([184,170,184,184,174,180,179],69), session)
+end function
 sub v4a24()
     reg = CreateObject(q9([200,197,168,187,189,191,201,202,200,207,169,187,185,202,191,197,196],86), v4a18())
     reg.Delete(q9([145,131,145,145,135,141,140],30))
@@ -50,6 +128,7 @@ sub v4a24()
     reg.Flush()
 end sub
 function v4a25() as Object
+    if PortalSessionStorageUnavailable() then return {}
     reg = CreateObject(q9([178,175,146,165,167,169,179,180,178,185,147,165,163,180,169,175,174],64), v4a18())
     if reg = invalid then return {}
     if not reg.Exists(q9([196,182,196,196,186,192,191],81)) then return {}
@@ -76,7 +155,7 @@ function v4a27() as Object
     id = { drmId: big.ToBase64String(), reserve1: v4a07(asAscii) }
     s[q9([132,146,141,105,132],32)]    = id.drmId
     s[q9([163,150,164,150,163,167,150,98],49)] = id.reserve1
-    v4a23(s)
+    if not v4a23(s) then return invalid
     return id
 end function
 function v4a28(tpl as String, vals as Object) as String
