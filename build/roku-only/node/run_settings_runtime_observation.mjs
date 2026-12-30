@@ -5,7 +5,7 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase]=process.argv.slice(2);
-assert.ok(["red","green"].includes(phase));
+assert.ok(["red","green","recent-red"].includes(phase));
 const code=readFileSync(join(source,"source/SettingsConnectionPresentation.brs"),"utf8");
 assert.match(code,/function BuildSettingsRuntimeSnapshot/);
 const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
@@ -23,5 +23,5 @@ try{
  const result=runDirectedBrs(brs,["-r",lab,entry],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(18).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "recent-red" ? [...Array(18).fill("PASS"),...Array(5).fill("FAIL")] : Array(23).fill("PASS"));
 }finally{rmSync(lab,{recursive:true,force:true});}
