@@ -250,6 +250,7 @@ sub OnVodContentSet(event as Object)
     m.vodWatchAttemptScope = CurrentWatchScope()
     m.vodManualSeek = invalid
     m.vodPauseIntent = invalid
+    m.vodDeferredSourceChoice = invalid
     m.vodCompletedEpisode = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     m.vodControlIndex = invalid
@@ -842,6 +843,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodDeferredSourceChoice = invalid
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     m.vodObservedRouteFormat = invalid
     retiringProbe = m.probeTask
@@ -1053,6 +1055,7 @@ sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
     m.vodPauseIntent = invalid
+    m.vodDeferredSourceChoice = invalid
     m.vodWatchAttemptScope = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
@@ -1573,6 +1576,7 @@ end function
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
     m.vodManualSeek = invalid
     m.vodPauseIntent = invalid
+    m.vodDeferredSourceChoice = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     if fmt = ""
@@ -1863,6 +1867,7 @@ sub OnVideoState(event as Object)
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
     end if
+    if m.vodDeferredSourceChoice <> invalid and state <> "paused" then m.vodDeferredSourceChoice = invalid
     if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
         ApplyVodRetainedPauseNotice(src, state, noticeInfo.playbacknoticeepoch)
     end if
@@ -2280,6 +2285,7 @@ sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
         m.vodManualSeek = invalid
         m.vodPauseIntent = invalid
+        m.vodDeferredSourceChoice = invalid
         m.vodWatchAttemptScope = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
@@ -2725,10 +2731,55 @@ function GetSubListForMode(subMode as String) as Object
     return []
 end function
 
-sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic)
+function QueueVodPausedSourceChoice(kind as String, index as Integer, choice = invalid as Dynamic) as Boolean
+    if m.top = invalid or m.video = invalid then return false
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.video.state <> "paused" or m.video.content = invalid then return false
+    if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
+    if m.rendererVodTitle <> m.top.vodContentId or m.rendererVodSeries <> m.top.vodSeriesContentId then return false
+    m.vodDeferredSourceChoice = {kind:kind,index:index,choice:choice,renderer:m.video,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,contentId:m.top.vodContentId,seriesId:m.top.vodSeriesContentId,variant:m.vodVariantIdx,route:m.vodUrlIdx}
+    FlashAV("Cambio pendiente; pulsa reproducir")
+    return true
+end function
+
+function ResumeDeferredVodSourceChoice() as Boolean
+    choice = m.vodDeferredSourceChoice
+    m.vodDeferredSourceChoice = invalid
+    if choice = invalid or m.top = invalid or m.video = invalid then return false
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.video.state <> "paused" or m.video.content = invalid then return false
+    if not choice.renderer.IsSameNode(m.video) then return false
+    if choice.generation <> m.vodGen or choice.attempt <> m.audioMenuPlaybackSerial then return false
+    if choice.contentId <> m.top.vodContentId or choice.seriesId <> m.top.vodSeriesContentId then return false
+    if choice.contentId <> m.rendererVodTitle or choice.seriesId <> m.rendererVodSeries then return false
+    if choice.variant <> m.vodVariantIdx or choice.route <> m.vodUrlIdx then return false
+    if choice.kind = "quality"
+        SwitchVodVariantByIndex(choice.index, invalid, true)
+        return true
+    else if choice.kind = "tsidx"
+        if Type(m.tsAudioTracks) <> "roArray" then return false
+        if choice.index < 0 or choice.index >= m.tsAudioTracks.Count() then return false
+        if choice.choice.pid = "" or SafeStr(m.tsAudioTracks[choice.index].pid) <> choice.choice.pid then return false
+        ApplyAudioChoice(choice.choice.item, true)
+        return true
+    end if
+    return false
+end function
+
+function VodSourceSwitchPosition() as Integer
+    if m.vodManualSeek <> invalid or m.vodRetrySeek <> invalid or m.vodStartupSeekAnchor <> invalid
+        snapshot = GetVodRetrySnapshot()
+        if snapshot <> invalid then return snapshot.position
+        return 0
+    end if
+    return CurPos()
+end function
+
+sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic, resumeApproved = false as Boolean)
     if m.probeTask <> invalid or VodMenuSourcePending() then return
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
-    if targetIdx = m.vodVariantIdx then return
+    if targetIdx = m.vodVariantIdx
+        m.vodDeferredSourceChoice = invalid
+        return
+    end if
     vSel = m.vodVariants[targetIdx]
     codec = SafeStr(vSel.codec)
     supported = Hardware_VariantSupported(m.hardwareInfo, codec, vSel.height)
@@ -2740,11 +2791,17 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
         end if
         return
     end if
+    if m.video <> invalid and m.video.state = "paused" and not resumeApproved
+        if not QueueVodPausedSourceChoice("quality", targetIdx) then FlashAV("Cambio no disponible en pausa")
+        return
+    end if
+    m.vodDeferredSourceChoice = invalid
     if audioLabel <> invalid
         m.manualAudioSet = true
         FlashAV("Cambiando audio: " + SafeStr(audioLabel))
     end if
     cur = CurPos()
+    if m.vodManualSeek <> invalid or m.vodRetrySeek <> invalid or m.vodStartupSeekAnchor <> invalid then cur = VodSourceSwitchPosition()
     ' El cambio aceptado reemplaza el seek pendiente de la fuente retirada.
     m.pendingVodSeek = 0
     if cur > 3 then m.pendingVodSeek = cur
@@ -2771,7 +2828,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
     end if
 end sub
 
-sub ApplyAudioChoice(it as Object)
+sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean)
     if it = invalid or it.kind = "pending" or it.kind = "variant" then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
         ' Las pistas están ligadas al Video que ya recibió contenido.
@@ -2790,6 +2847,7 @@ sub ApplyAudioChoice(it as Object)
                 if NativeAudioTrackId(track) = requested then matches += 1
             end for
             if matches <> 1 then return
+            m.vodDeferredSourceChoice = invalid
             RememberNativeAudioRequest(requested)
         end if
         m.manualAudioSet = true
@@ -2810,11 +2868,24 @@ sub ApplyAudioChoice(it as Object)
             if idxType <> "Integer" and idxType <> "roInt" then return
             if Type(m.tsAudioTracks) <> "roArray" then return
             if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
+            if m.video <> invalid and m.video.state = "paused" and not resumeApproved
+                pid = SafeStr(m.tsAudioTracks[it.idx].pid)
+                if pid = ""
+                    FlashAV("Cambio no disponible en pausa")
+                    return
+                end if
+                item = {kind:"tsidx",idx:it.idx,label:it.label}
+                if not QueueVodPausedSourceChoice("tsidx", it.idx, {item:item,pid:pid}) then FlashAV("Cambio no disponible en pausa")
+                return
+            end if
+            m.vodDeferredSourceChoice = invalid
             m.nativeAudioPreference = invalid
         end if
         m.manualAudioSet = true
         m.vodTargetAudioIdx = it.idx
         resumePos = CurPos()
+        if m.vodManualSeek <> invalid or m.vodRetrySeek <> invalid or m.vodStartupSeekAnchor <> invalid then resumePos = VodSourceSwitchPosition()
+        m.pendingVodSeek = 0
         if resumePos > 3 then m.pendingVodSeek = resumePos
         m.preserveSubsOnPlay = true
         FlashAV("Audio: " + SafeStr(it.label))
@@ -2833,7 +2904,7 @@ sub ApplySubItemChoice(subMode as String, it as Object)
     else if subMode = "quality"
         if VodMenuSourcePending() then return
         if it.kind = "variant" and it.varIdx <> invalid
-            FlashAV("Calidad: " + SafeStr(it.shortLabel))
+            if m.video = invalid or m.video.state <> "paused" then FlashAV("Calidad: " + SafeStr(it.shortLabel))
             SwitchVodVariantByIndex(it.varIdx)
         else
             FlashAV(SafeStr(it.label))
