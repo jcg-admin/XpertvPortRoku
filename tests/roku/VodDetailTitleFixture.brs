@@ -12,6 +12,7 @@ sub Main()
     CheckEpisodeProgressMarker()
     CheckHorizontalSeasonGeometry()
     CheckDetailPosterBorder()
+    CheckCinematicDetail()
     CheckCatalogCodecBadge()
     CheckSynopsisProvenance()
     CheckExpandedSynopsis()
@@ -42,6 +43,12 @@ function ThemeFont(size as Integer, bold as Boolean) as String
     return ""
 end function
 sub SetupVodDetailPoster(poster as Object, item as Object, data as Dynamic, width as Integer, height as Integer)
+    if m.artworkCalls = invalid then m.artworkCalls = 0
+    m.artworkCalls++
+    m.artworkItem = item
+    m.artworkDetail = data
+    poster.width = width
+    poster.height = height
 end sub
 sub AddVodTechnicalTags(g as Object, item as Object, data as Dynamic, x as Integer, y as Integer)
 end sub
@@ -197,6 +204,8 @@ function FixtureDetailText(kind as String) as String
     end if
     for each child in m.vodDetailOverlay.children
         if child.kind = "Label" and child.translation <> invalid
+            if child.id = "vodDetailTitle" and kind = "title" then return child.text
+            if child.id = "vodDetailSynopsis" and kind = "synopsis" then return child.text
             if child.translation[0] = x and child.translation[1] = y then return child.text
         end if
     end for
@@ -395,4 +404,57 @@ sub CheckHorizontalSeasonGeometry()
         if child.text = "Capítulo" then episodeBelow = child.translation[1] >= 676
     end for
     check_value("Selected season chapters appear below the rail", true, episodeBelow)
+end sub
+
+sub CheckCinematicDetail()
+    m.vodDetailItem = {name:"Título sintético muy largo",contentId:"owned",posterUrl:"https://fixture.invalid/portrait.jpg",backdropUrl:"https://fixture.invalid/wide.jpg"}
+    m.vodDetailSeries = m.vodDetailItem
+    m.vodDetailData = {contentId:"other",backdropUrl:"https://fixture.invalid/wrong.jpg"}
+    m.vodDetailMode = "movie" : m.vodDetailRegion = "play"
+    m.vodDetailSeasons = [] : m.vodErrorActive = false : m.vodDetailLoading = false
+    m.vodRetainedDetail = invalid
+    m.artworkCalls = 0
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    artwork = invalid : title = invalid : meta = invalid : frame = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Poster" and child.translation <> invalid
+            if child.translation[0] = 104 and child.translation[1] = 92 then artwork = child
+        end if
+        if child.id = "vodDetailTitle" then title = child
+        if child.id = "vodDetailMetadata" then meta = child
+        if child.kind = "FocusFrame" then frame = child
+    end for
+    check_value("Explicit landscape uses the same 16:9 aperture as paused video", true, artwork <> invalid and artwork.width = 400 and artwork.height = 225)
+    check_value("Wide artwork excludes portrait and mismatched detail sources", true, m.artworkCalls = 1 and m.artworkItem.posterUrl = invalid and m.artworkItem.backdropUrl = "https://fixture.invalid/wide.jpg" and m.artworkDetail = invalid)
+    valid = false
+    if title <> invalid and meta <> invalid then valid = title.wrap = true and title.maxLines = 2 and title.translation[1] + title.height < meta.translation[1]
+    check_value("Title reserves two lines and a separate metadata region", true, valid)
+    valid = false
+    if frame <> invalid then valid = frame.translation[0] = 560 and frame.frameWidth = 340 and frame.frameHeight = 72
+    check_value("Playable action has one rectangular focus frame", true, valid)
+
+    m.vodDetailMode = "series"
+    m.vodDetailData = invalid
+    m.vodRetainedDetail = invalid
+    RenderVodDetail()
+    valid = false
+    for each child in m.vodDetailOverlay.children
+        if child.id = "vodDetailTitle" then valid = child.translation[0] = 560 and child.wrap = true and child.maxLines = 2
+    end for
+    check_value("Wide series artwork leaves a separate text column", true, valid)
+
+    m.vodDetailMode = "movie"
+    m.vodRetainedDetail = {phase:"paused",previewRect:[104,92,400,225]}
+    m.artworkCalls = 0
+    RenderVodDetail()
+    overlap = false
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Rectangle" and child.translation <> invalid
+            x = child.translation[0] : y = child.translation[1]
+            if x < 504 and x + child.width > 104 and y < 317 and y + child.height > 92 then overlap = true
+        end if
+    end for
+    check_value("Retained mini aperture remains transparent with no artwork request", true, not overlap and m.artworkCalls = 0)
+    m.vodRetainedDetail = invalid
 end sub
