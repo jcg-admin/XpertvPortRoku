@@ -17,3 +17,16 @@ description: Actualiza procedimientos, arquitectura y trazabilidad desde un diff
 - Valida rutas relativas, JSON afectado y Git Gate. No toques el libro
   operativo ni cabeceras para aparentar avance. Reporta qué no cambió
   y quién recibe la próxima comprobación.
+
+- En documentos activos, enlaza archivos de doc/ desde la carpeta del
+  documento consumidor (Markdown o RST; :doc: y :ref: de Sphinx cuando
+  correspondan). Conserva los enlaces válidos y las citas históricas con
+  su ancla. No conviertas comandos, manifiestos ni ejemplos literales.
+  Si un destino no existe en el árbol y no hay traslado comprobado,
+  conserva el localizador histórico como texto indicando su ausencia,
+  o retira sólo navegación obsoleta que no pierda significado.
+  No inventes archivos sucesores ni reconstruyas todo el historial.
+- Comprueba cada destino nuevo o modificado contra el árbol versionado;
+  si usa fragmentos, comprueba también la sección correspondiente.
+  Un destino faltante bloquea únicamente la obligación activa que lo
+  necesita, no todo el desarrollo.

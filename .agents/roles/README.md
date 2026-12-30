@@ -120,7 +120,7 @@ cubierta ni que se haya cualificado el producto.
 ## Roku Engineering
 
 - **Responsabilidad y alcance:** evolucionar el canal, SceneGraph y su autonomía
-  en `xupertv-roku/`; caracterizar reproducción, recursos y navegación.
+  en `xupertv-app/src/` y `xupertv-lib/src/`; caracterizar reproducción, recursos y navegación.
 - **Entradas:** revisión exacta, contrato del canal, casos reproducibles y
   evidencia previa; usar medios y datos sintéticos controlados.
 - **Resultados y herramientas:** fuentes BrightScript, pruebas dirigidas
@@ -195,14 +195,14 @@ Workers, reasignan trabajo por sí solos ni conceden autoridad.
 
 | Rol | Resultado a entregar | Autoridad de destino |
 |---|---|---|
-| Coordinación | Contratos, dependencias, revisión conjunta y publicación verificada | doc/project-management/repository-management-detail.rst |
-| Recuperación | Inventario conciliado con brechas y ruta de recuperación | doc/quality/recovery-verification.rst |
-| Procedencia | Identidad de original y derivados con evidencia de parentesco | doc/engineering/provenance.rst |
-| Ingeniería inversa | Cobertura por firma y límites de custodia | doc/engineering/managed-inventory.rst |
-| Conciliación | Diferencias A/B/C por contrato y disposición | doc/engineering/build.rst |
-| Construcción | Réplicas independientes y comparación por perfil | doc/engineering/toolchain.rst |
-| Comunicaciones | Apertura, intercambio, cierre y error por flujo | doc/architecture/transports.rst |
-| Recursos | Ciclos instrumentados, controles y recursos pendientes | doc/quality/experiments/lab.rst |
-| Multimedia | Evidencia de secuencia, idioma y selección de pista | doc/architecture/media.rst |
-| Calidad | Prueba discriminante y regresión independiente | doc/quality/quality-detail.rst |
-| Cualificación | Estado por artefacto, entorno, límites y siguiente ensayo | doc/engineering/build.rst |
+| Coordinación | Contratos, dependencias, revisión conjunta y publicación verificada | [`doc/project-management/repository-management-detail.rst`](../../doc/project-management/repository-management-detail.rst) |
+| Recuperación | Inventario conciliado con brechas y ruta de recuperación | [`doc/quality/recovery-verification.rst`](../../doc/quality/recovery-verification.rst) |
+| Procedencia | Identidad de original y derivados con evidencia de parentesco | [`doc/engineering/provenance.rst`](../../doc/engineering/provenance.rst) |
+| Ingeniería inversa | Cobertura por firma y límites de custodia | [`doc/engineering/managed-inventory.rst`](../../doc/engineering/managed-inventory.rst) |
+| Conciliación | Diferencias A/B/C por contrato y disposición | [`doc/engineering/build.rst`](../../doc/engineering/build.rst) |
+| Construcción | Réplicas independientes y comparación por perfil | [`doc/engineering/toolchain.rst`](../../doc/engineering/toolchain.rst) |
+| Comunicaciones | Apertura, intercambio, cierre y error por flujo | [`doc/architecture/transports.rst`](../../doc/architecture/transports.rst) |
+| Recursos | Ciclos instrumentados, controles y recursos pendientes | [`doc/quality/experiments/lab.rst`](../../doc/quality/experiments/lab.rst) |
+| Multimedia | Evidencia de secuencia, idioma y selección de pista | [`doc/architecture/media.rst`](../../doc/architecture/media.rst) |
+| Calidad | Prueba discriminante y regresión independiente | [`doc/quality/quality-detail.rst`](../../doc/quality/quality-detail.rst) |
+| Cualificación | Estado por artefacto, entorno, límites y siguiente ensayo | [`doc/engineering/build.rst`](../../doc/engineering/build.rst) |

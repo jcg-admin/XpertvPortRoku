@@ -4,7 +4,7 @@
 - **Activación:** Cambio de fuente, retiro de renderer o callback atrasado.
 - **Contrato y rutas:** usa [la plantilla](../../context/assignment-template.md).
   Anota revisión, responsable, pruebas y rutas exclusivas. Punto de partida:
-  `xupertv-roku/components/VideoPlayer.brs`; no reserva por sí solo ese archivo ni sus consumidores.
+  `xupertv-lib/src/components/VideoPlayer/VideoPlayer.brs`; no reserva por sí solo ese archivo ni sus consumidores.
 - **Procedimientos:** [scenegraph-lifecycle](../../skills/scenegraph-lifecycle/SKILL.md), [roku-native-playback](../../skills/roku-native-playback/SKILL.md).
 - **Referencia/verificación:** `tests/roku/native/engineering-references.md`. Identifica los casos dirigidos y
   registra revisión, entorno, comando, resultado y límites.
