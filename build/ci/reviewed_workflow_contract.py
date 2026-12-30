@@ -72,8 +72,15 @@ def verify_pack_inventory(quarantine, anchor, head):
             if matching(OID, oid):
                 require(oid not in found, "Duplicate quarantined workflow object")
                 found.add(oid)
-    require(found == wanted, "Unexpected quarantined workflow pack objects")
-    git(quarantine, "fsck", "--strict", "--connectivity-only", "--no-reflogs", head)
+    anchor_objects = set(git(quarantine, "rev-list", "--objects", "--no-object-names",
+                             anchor).decode("ascii").splitlines())
+    require(wanted <= found <= wanted | anchor_objects, "Unexpected quarantined workflow pack objects")
+    git(quarantine, "fsck", "--strict", "--no-reflogs", "--no-dangling", head)
+    gate = Path(__file__).resolve().parents[2] / ".agents/tools/git_gate.py"
+    result = subprocess.run([sys.executable, "-I", "-B", str(gate), f"{anchor}..{head}"],
+                            cwd=quarantine, env=GIT_ENV, capture_output=True, timeout=60)
+    require(result.returncode == 0, "Reviewed workflow Git Gate rejected history")
+    git(quarantine, "diff", "--check", "--no-ext-diff", anchor, head)
 
 
 def read_admission(manifest, pin, anchor, allowed_paths):
@@ -168,6 +175,15 @@ def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observe
         return receipt
 
 
+def publication_git_args(head):
+    """Argumentos exactos, sin autenticación ni configuración recibida."""
+    common = ["-c", "http.followRedirects=false", "-c", "credential.helper=",
+              "-c", "protocol.allow=never", "-c", "protocol.https.allow=always"]
+    push = common + ["-c", "push.followTags=false", "-c", "push.recurseSubmodules=no",
+                     "push", "--porcelain"]
+    return common, push, [URL, head + ":" + TARGET]
+
+
 def publish_reviewed(quarantine, receipt, transport):
     """Entrega sólo al adaptador confiable; no obtiene ni persiste credenciales."""
     anchor, head = receipt["anchor"], receipt["head"]
@@ -175,9 +191,7 @@ def publish_reviewed(quarantine, receipt, transport):
             and git(quarantine, "rev-parse", DRY_REF).decode().strip() == head,
             "Expected exact verified quarantine and target")
     anchor_ref = "refs/heads/" + EXPERIMENT_BRANCH
-    common = ["-c", "http.followRedirects=false", "-c", "credential.helper=",
-              "-c", "core.hooksPath=" + str(Path(quarantine) / "disabled-hooks"),
-              "-c", "protocol.allow=never", "-c", "protocol.https.allow=always"]
+    common, push, destination = publication_git_args(head)
     def tips():
         result = transport(quarantine, common + ["ls-remote", "--refs", URL, anchor_ref, TARGET])
         seen = {}
@@ -192,9 +206,6 @@ def publish_reviewed(quarantine, receipt, transport):
 
     if tips() == head:
         return "already_present"
-    push = common + ["-c", "push.followTags=false", "-c", "push.recurseSubmodules=no",
-                     "push", "--porcelain", "--no-verify"]
-    destination = [URL, head + ":" + TARGET]
     transport(quarantine, push + ["--dry-run"] + destination)
     require(tips() is None, "Remote reviewed workflow target changed after dry-run")
     transport(quarantine, push + destination)

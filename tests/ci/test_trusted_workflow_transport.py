@@ -56,3 +56,30 @@ class TrustedWorkflowTransportTest(unittest.TestCase):
                     transport(path, push + ["--force"] + destination)
             self.assertEqual(len(calls), 2)
             self.assertFalse(Path(calls[0][1]["env"]["GIT_ASKPASS"]).exists())
+
+    def test_local_git_push_refuses_concurrent_ancestor(self):
+        # El destino local desechable reemplaza sólo la URL fija del doble.
+        with TemporaryDirectory() as directory:
+            p = Path(directory)
+            source, remote, hooks = p / "source", p / "remote", p / "hooks"
+            hooks.mkdir()
+            subprocess.run(["git", "init", "-q", str(source)], check=True)
+            subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+            def git(*args, cwd=source):
+                return subprocess.check_output(["git", "-C", str(cwd), *args]).decode().strip()
+            git("config", "user.name", "Fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("commit", "--allow-empty", "-qm", "Anchor")
+            anchor = git("rev-parse", "HEAD")
+            git("commit", "--allow-empty", "-qm", "Child")
+            head = git("rev-parse", "HEAD")
+            hook = hooks / "pre-push"
+            hook.write_text(pre_push_hook(head).replace(URL, str(remote)))
+            hook.chmod(0o700)
+            # Otro actor crea la referencia con un ancestro, tras el dry-run.
+            command = ["git", "-C", str(source), "-c", "core.hooksPath=" + str(hooks),
+                       "push", str(remote), head + ":" + TARGET]
+            self.assertEqual(subprocess.run(command + ["--dry-run"], capture_output=True).returncode, 0)
+            git("push", str(remote), anchor + ":" + TARGET)
+            self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+            self.assertEqual(git("rev-parse", TARGET, cwd=remote), anchor)

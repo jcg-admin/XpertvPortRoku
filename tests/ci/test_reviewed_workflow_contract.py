@@ -44,8 +44,8 @@ class WorkflowContractTest(unittest.TestCase):
             def git(*args):
                 return subprocess.check_output(["git", "-C", str(repo), *args]).decode().strip()
             git("init", "-q")
-            git("config", "user.email", "fixture@example.invalid")
-            git("config", "user.name", "Fixture")
+            git("config", "user.email", "46802445+NestorMonroy@users.noreply.github.com")
+            git("config", "user.name", "Nestor Monroy")
             git("commit", "--allow-empty", "-qm", "Anchor")
             anchor = git("rev-parse", "HEAD")
             git("checkout", "-qb", TARGET.removeprefix("refs/heads/"))
@@ -56,7 +56,10 @@ class WorkflowContractTest(unittest.TestCase):
                 permissions={}, jobs={"verify": {"runs-on": "ubuntu-24.04", "steps": []}})).encode()
             path.write_bytes(content)
             git("add", file)
-            git("commit", "-qm", "Review fixture workflow")
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "Review fixture workflow",
+                            "-m", "Exercise the reviewed public admission."], check=True,
+                           env={**__import__("os").environ, "GIT_COMMITTER_NAME": "jcg-admin",
+                                "GIT_COMMITTER_EMAIL": "169318663+jcg-admin@users.noreply.github.com"})
             head = git("rev-parse", "HEAD")
             bundle = p / "incoming.bundle"
             git("bundle", "create", str(bundle), TARGET, "^" + anchor)
@@ -123,6 +126,17 @@ class WorkflowContractTest(unittest.TestCase):
                 with self.subTest(change=change), self.assertRaisesRegex(ValueError, pattern):
                     run(pin=sha(manifest.read_bytes()), allowed_paths={file, change.get("path", file)})
             manifest.write_text(json.dumps(original))
+            git("commit", "--amend", "--reset-author", "-qm", "Wrong fixture author",
+                "-m", "Exercise a rejected identity.")
+            wrong = git("rev-parse", "HEAD")
+            bundle.unlink()
+            git("bundle", "create", str(bundle), TARGET, "^" + anchor)
+            changed = json.loads(json.dumps(original))
+            changed["head"] = changed["commits"][0]["oid"] = wrong
+            changed["bundle_sha256"] = sha(bundle.read_bytes())
+            manifest.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "Git Gate"):
+                run(pin=sha(manifest.read_bytes()))
             bundle.write_bytes(bundle.read_bytes()+b"changed")
             with self.assertRaises(ValueError):
                 run()
