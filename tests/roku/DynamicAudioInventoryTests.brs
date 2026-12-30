@@ -78,6 +78,7 @@ sub Main()
     end for
     CheckTsInventory()
     if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
+    if CheckProvisionalInventory() then CheckEmptyInventoryRetainsRows()
     print "FAILURES=";m.failures
 end sub
 
@@ -113,4 +114,26 @@ sub CheckEqualLanguageInventory()
     check_value("Track request does not claim effective selection until confirmation", true, m.video.audioTrack = "spa-a" and ActiveInventoryId(GetAudioChoices()) = "spa-b")
     m.video.currentAudioTrack = "spa-a"
     check_value("Actual track identity changes active marker", "spa-a", ActiveInventoryId(GetAudioChoices()))
+end sub
+
+sub CheckEmptyInventoryRetainsRows()
+    m.tsSelectable = false
+    m.video.availableAudioTracks = [{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.currentAudioTrack = "spa"
+    rows = GetAudioChoices()
+    check_value("Verified native roster exposes two tracks", true, rows.Count() = 2 and rows[0].active)
+    m.video.availableAudioTracks = []
+    rows = GetAudioChoices()
+    check_value("Transient empty roster retains two pending choices without active claims", true, rows.Count() = 2 and rows[0].kind = "pending" and rows[1].kind = "pending" and not rows[0].active and not rows[1].active)
+    oldRequest = m.video.audioTrack
+    if rows.Count() > 1 then ApplyAudioChoice(rows[1])
+    check_value("Pending native row cannot submit an audio choice", oldRequest, m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.currentAudioTrack = "eng"
+    rows = GetAudioChoices()
+    check_value("Restored current roster confirms effective track", "eng", ActiveInventoryId(rows))
+    m.audioMenuPlaybackSerial++
+    m.video.availableAudioTracks = []
+    rows = GetAudioChoices()
+    check_value("Successor attempt cannot reuse previous native track rows", true, rows.Count() = 1 and rows[0].kind <> "pending")
 end sub
