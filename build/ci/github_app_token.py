@@ -12,6 +12,7 @@ import time
 import urllib.request
 
 REPOSITORY = "jcg-admin/XpertvPortRoku"
+REPOSITORY_ID = 1493210976
 PERMISSIONS = {"contents": "write", "workflows": "write"}
 API = "https://api.github.com"
 MAX_RESPONSE = 256 * 1024
@@ -30,6 +31,8 @@ def request(method, path, bearer, payload=None):
     if not (method == "DELETE" and path == "/installation/token"
             or method == "POST" and re.fullmatch(r"/app/installations/[1-9][0-9]*/access_tokens", path)):
         raise TokenError("Unapproved GitHub API endpoint")
+    if method == "POST" and payload != {"repository_ids": [REPOSITORY_ID], "permissions": PERMISSIONS}:
+        raise TokenError("Unapproved GitHub App issuance scope")
     headers = {"Authorization": f"Bearer {bearer}", "Accept": "application/vnd.github+json",
                "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28"}
     data = None if payload is None else json.dumps(payload).encode()
@@ -93,10 +96,19 @@ def verify_scope(record, repository_id, issued):
 
 @contextmanager
 def installation_token(client_id, installation_id, repository_id, private_key):
-    """Entrega el token al publicador confiable en el mismo proceso y lo revoca al salir."""
+    """Entrega el token al publicador confiable en el mismo proceso y lo revoca al salir.
+
+    El publicador valida primero su contexto y autorización; elimina del
+    entorno la llave PEM protegida antes de llamar este administrador.
+    No debe exportar, imprimir, devolver ni persistir el token. El bloque
+    comprende sólo operaciones previamente verificadas de duración acotada.
+    No otorga autoridad para publicar ni modifica referencias por sí mismo.
+    """
     if any(type(value) is not int or not 0 < value < 2**63
            for value in (installation_id, repository_id)):
         raise TokenError("Invalid GitHub App installation or repository identity")
+    if repository_id != REPOSITORY_ID:
+        raise TokenError("Unapproved GitHub repository identity")
     issued = dt.datetime.now(dt.timezone.utc)
     jwt = app_jwt(client_id, private_key)
     del private_key
