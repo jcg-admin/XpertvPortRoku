@@ -658,3 +658,37 @@ preferencias por perfil, restricciones infantiles diferenciadas
 del PIN actual, sincronización y autenticación propia son opciones
 de evolución, no requisitos comprometidos. No modificar el alcance
 vigente para prepararlas ni declarar que existen.
+
+Implementación local de contexto predeterminado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local 089ab233: ab019c4d y 16c5f81d implementan la frontera
+persistente descrita arriba. ProviderLocalWatchPair se deriva de
+un identificador técnico validado del proveedor seleccionado;
+BuildVerifiedWatchScope verifica la identidad declarada de la
+activación y genera una huella opaca. CurrentWatchScope la contrasta
+con el contexto técnico autorizado, sin que la clave nueva
+dependa de userId, token o sesión volátil. El contrato de sesión
+del proveedor aún valida su identificador técnico userId en
+PortalSessionState, sin convertirlo en perfil humano. No exigir
+login ni añadir servicio de identidad al producto.
+
+LegacyVerifiedWatchScope sólo reconoce la vinculación anterior
+exacta; MigrateLegacyWatchContext valida previamente colecciones
+acotadas, rechaza mezcla/destino ambiguos, intenta escribir y
+recupera representaciones originales ante fallo. Si queda pendiente,
+conserva el alcance reconocible y RetryCachedWatchMigration
+intenta una vez al arranque, sin solicitud adicional ni login.
+No declarar atomicidad del registro de Roku por simulación.
+26/26 contexto, 7/7 retención y 14/14 PIN compartido en sus
+poblaciones; revisión independiente del corte 58/58, BSC app9/lib135
+PASS. La migración y arranque observados son locales sintéticos;
+queda verificar persistencia y cambio de configuración en Roku.
+
+La proyección local Home del candidato b141818e consume la unión
+de historial admitido y progreso incompleto por identidad exacta;
+el consumidor sólo recibe el alcance opaco, no el identificador
+técnico crudo. No se amplía la capa a perfiles, identidad de
+usuario, sincronización remota ni autenticación propia. La
+integración de ese candidato y la verificación física se
+adjudican por separado.
