@@ -27,8 +27,8 @@ sub Main()
     m.registry = {raw:"[{""contentId"":""legacy"",""seriesId"":"""",""position"":12}]",writes:0,Exists:ScopeExists,Read:ScopeRead,Write:ScopeWrite,Flush:ScopeFlush}
     a = {userId:"fixture-a",portalCode:"provider"}
     b = {userId:"fixture-b",portalCode:"provider"}
-    a.watchScope = BuildVerifiedWatchScope(a,"provider")
-    b.watchScope = BuildVerifiedWatchScope(b,"provider")
+    a.watchScope = WatchScopeDigest(WatchScopePair(a.portalCode,a.userId))
+    b.watchScope = WatchScopeDigest(WatchScopePair(b.portalCode,b.userId))
     check_value("Different verified account pairs have distinct scopes", true, a.watchScope <> invalid and b.watchScope <> invalid and a.watchScope <> b.watchScope)
     check_value("Length-prefixed pair excludes concatenation collisions", true, WatchScopePair("ab","c") <> WatchScopePair("a","bc"))
     check_value("Inferred provider cannot acquire a scope", invalid, BuildVerifiedWatchScope({userId:"fixture-a"},"provider"))

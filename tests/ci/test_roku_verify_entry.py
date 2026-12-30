@@ -53,6 +53,8 @@ RUNNERS = (
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_next_episode_preference.mjs", "green"),
     ("run_vod_watch_scope.mjs", "green"),
+    ("run_provider_local_context.mjs", "green"),
+    ("run_watch_retention.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_portal_setup_ownership.mjs", "decoded-registration"),

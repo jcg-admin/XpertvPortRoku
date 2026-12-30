@@ -163,6 +163,8 @@ run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
+run_directed run_provider_local_context green
+run_directed run_watch_retention green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'

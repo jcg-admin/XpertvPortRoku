@@ -92,7 +92,13 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
     if progress.scope <> CurrentWatchScope() then return
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return
-    records = ReadVodWatchRecords(reg)
+    records = []
+    if reg.Exists("watchProgress")
+        raw = reg.Read("watchProgress")
+        if Len(raw) > 8192 then return
+        records = ParseJSON(raw)
+        if Type(records) <> "roArray" then return
+    end if
     current = ProjectWatchRecord(progress)
     ' Sólo identidad, segundos y evidencia explícita de término. No URL ni respuesta.
     if records.Count() > 0 and IsWatchProgressRecord(records[0])
@@ -100,16 +106,25 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
         if prior.scope = current.scope and prior.contentId = current.contentId and prior.seriesId = current.seriesId and prior.position = current.position and prior.duration = current.duration and prior.completed = current.completed then return
     end if
     out = [current]
+    ownCount = 1
     for each record in records
-        if out.Count() >= 10 then exit for
-        if IsWatchProgressRecord(record)
-            if record.scope <> progress.scope or record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
-                out.Push(ProjectWatchRecord(record))
+        if Type(record) = "roAssociativeArray" and record.scope = progress.scope and IsWatchProgressRecord(record)
+            if record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
+                if ownCount < 10
+                    out.Push(ProjectWatchRecord(record))
+                    ownCount++
+                end if
             end if
+        else
+            ' Conservar otros contextos y registros sin procedencia comprobada.
+            out.Push(record)
         end if
     end for
-    m.vodWatchProgressLastWrite = now
-    if reg.Write("watchProgress", FormatJson(out)) then reg.Flush()
+    encoded = FormatJson(out)
+    if Len(encoded) > 8192 or CurrentWatchScope() <> progress.scope then return
+    if reg.Write("watchProgress", encoded)
+        if reg.Flush() then m.vodWatchProgressLastWrite = now
+    end if
 end sub
 
 sub CommitVodReturnProgress(contentId as String, seriesId as String)

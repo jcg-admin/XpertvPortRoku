@@ -115,7 +115,7 @@ sub Main()
 
     RunActivation({userId:"test"})
     check_value("Missing optional code retains the existing default", true, m.completed and m.session.portalCode = "masnew")
-    if CheckActivationWatchScope() then check_value("Default activation never binds a watch scope", invalid, m.session.watchScope)
+    if CheckActivationWatchScope() then check_value("Default technical activation binds local scope", true, m.session.watchScope <> invalid and Left(m.session.watchScope,3) = "v1:")
 
     RunActivation({portalCode:"direct-code"})
     check_value("Missing user still rejects activation", true, not m.completed and m.failure = "portal_activation_response_invalid")
