@@ -53,14 +53,15 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
   if (phase === "storage-red") {
     const marks = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-    assert.equal(marks.length,16);
+    assert.equal(marks.length,17);
     assert.deepEqual(marks.filter(([,state])=>state==="FAIL").map(([, ,row])=>JSON.parse(row).label),[
       "Rejected technical session save cannot advance Home",
       "Rejected session storage must not migrate watch rows",
       "Rejected activation keeps previous technical session",
+      "Unavailable technical identity prevents activation transport",
     ]);
   } else {
-    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?16:scopeEnabled?11:8).fill("PASS");
+    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?17:scopeEnabled?11:8).fill("PASS");
     assert.deepEqual(outcomes, expected);
     assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
   }

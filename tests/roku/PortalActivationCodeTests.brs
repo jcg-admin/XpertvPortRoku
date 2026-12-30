@@ -46,6 +46,7 @@ function Api_ParseOp(payload as Object) as Object
 end function
 
 function v4a27() as Object
+    if m.rejectTechnicalIdentity = true then return invalid
     return {drmId:"synthetic", reserve1:"synthetic"}
 end function
 
@@ -147,6 +148,13 @@ sub Main()
         check_value("Rejected activation keeps previous technical session",true,not m.authDone and m.session=invalid and v4a25().watchScope=oldScope)
         m.priorSession = invalid
         m.rejectSessionSave = false
+        m.operations = []
+        m.regTask = invalid
+        m.failure = invalid
+        m.rejectTechnicalIdentity = true
+        RegisterAccount()
+        check_value("Unavailable technical identity prevents activation transport",true,m.failure="portal_session_storage_unavailable" and m.operations.Count()=0 and m.regTask=invalid)
+        m.rejectTechnicalIdentity = false
     end if
     m.operations = []
     m.failure = invalid
