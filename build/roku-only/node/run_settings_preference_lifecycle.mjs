@@ -25,6 +25,7 @@ try {
     ...names.map(name => routine(screen, name)),
     routine(read("source/ChannelUtilities.brs"), "SafeStr"),
     routine(read("source/VisualTheme.brs"), "Tern"),
+    routine(read("source/WatchPersistenceContext.brs"), "IsWatchScope"),
     fixture("SettingsPreferenceLifecycleTests.brs"), fixture("check_value.brs")
   ].join("\n"));
   const run = runDirectedBrs(brs, ["-r",work,program], {encoding:"utf8",timeout:15000});
