@@ -17,6 +17,10 @@ function MigrationRead(key as String) as String
     return m.data[key]
 end function
 function MigrationWrite(key as String, value as String) as Boolean
+    m.writeCalls++
+    for each attempt in m.failWriteAttempts
+        if m.writeCalls = attempt then return false
+    end for
     if m.failKey = key
         m.failKey = ""
         return false
@@ -25,6 +29,11 @@ function MigrationWrite(key as String, value as String) as Boolean
     return true
 end function
 function MigrationFlush() as Boolean
+    m.flushCalls++
+    for each attempt in m.failFlushAttempts
+        if m.flushCalls = attempt then return false
+    end for
+    m.durable = FormatJson(m.data)
     return true
 end function
 sub Main()
@@ -61,7 +70,7 @@ sub Main()
     favorites = [{scope:oldScope,items:[{id:"favorite"}]}]
     live = [{scope:oldScope,provider:"provider",channelId:"one"}]
     progress = [{scope:oldScope,contentId:"one",position:42}]
-    m.registry = {data:{historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)},failKey:"",Exists:MigrationExists,Read:MigrationRead,Write:MigrationWrite,Flush:MigrationFlush}
+    m.registry = {data:{historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)},failKey:"",writeCalls:0,flushCalls:0,failWriteAttempts:[],failFlushAttempts:[],Exists:MigrationExists,Read:MigrationRead,Write:MigrationWrite,Flush:MigrationFlush}
     before = FormatJson(m.registry.data)
     m.registry.failKey = "favoritesScopedV1"
     pending = MigrateLegacyWatchContext("provider",first)
@@ -102,5 +111,43 @@ sub Main()
     MigrateLegacyWatchContext("provider",first)
     check_value("Existing local destination never merges legacy rows",before,m.registry.data.historyScopedV1)
     check_value("Mixed source and destination requires conservative recovery",invalid,PlanLocalWatchMigration(before,"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+    ' Una segunda falla al restaurar no debe consolidar la migración parcial.
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failKey = ""
+    m.registry.failWriteAttempts = [2,3]
+    m.registry.failFlushAttempts = []
+    m.registry.durable = FormatJson(m.registry.data)
+    before = m.registry.durable
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Repeated rollback rejection retains exact pending scope",oldScope,pending)
+    check_value("Partial migration rollback is never flushed",0,m.registry.flushCalls)
+    check_value("Partial rollback does not consolidate staged data",true,before=m.registry.durable)
+    m.session = {portalCode:"provider",userId:"technical-two",watchScope:first,watchMigrationScope:pending,watchMigrationBinding:WatchMigrationBinding(pending,first)}
+    check_value("Uncertain storage does not authorize watch data",invalid,CurrentWatchScope())
+    RetryCachedWatchMigration()
+    check_value("Uncertain storage prevents another migration in same runtime",0,m.registry.flushCalls)
+    check_value("Uncertain storage preserves pending marker",pending,m.session.watchMigrationScope)
+    ' Simular otro runtime: el guard en memoria no limita recuperación en frío.
+    m.watchStorageUnavailable = false
+    m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+    m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failWriteAttempts = []
+    m.registry.failFlushAttempts = [1]
+    m.registry.durable = before
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Failed initial flush restores and confirms original values",true,m.registry.flushCalls=2 and m.registry.durable=before)
+    check_value("Confirmed rollback keeps proven legacy context readable",oldScope,CurrentWatchScope())
+    check_value("Confirmed rollback retains migration marker",oldScope,pending)
+    m.registry.writeCalls = 0
+    m.registry.flushCalls = 0
+    m.registry.failFlushAttempts = [1,2]
+    pending = MigrateLegacyWatchContext("provider",first)
+    check_value("Failed rollback flush retains migration marker",oldScope,pending)
+    check_value("Failed rollback flush denies uncertain watch storage",invalid,CurrentWatchScope())
     print "FAILURES="; m.failures
 end sub
