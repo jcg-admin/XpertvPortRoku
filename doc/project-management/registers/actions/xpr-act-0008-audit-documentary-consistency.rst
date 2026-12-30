@@ -36,3 +36,30 @@ detectados; seis revisiones manuales y revisión profunda en curso.
 Hallazgos por adjudicar: perfil de receta Build, separación de
 registro de ejecución histórico/actual y antecedente de cartera de
 bundles. Prioridad P1/P2; no cerrar hasta revisar el informe final.
+
+Segundo avance: 22 archivos revisados manualmente; inventario provisional
+320 rutas, 640 referencias doc/ref y 255 directivas toctree, include,
+image y literalinclude sin faltantes estáticos. Sphinx NOT_RUN.
+La auditoría aporta localizadores y criterio de corrección, no una
+autorización de reescritura masiva.
+
+* P1 Build/Architecture: doc/engineering/build.rst:4–24, distinguir
+  receta histórica owned y perfil canónico; revisar contrato exacto
+  antes de corregir instrucciones, sin construir ni cambiar gate.
+* P1 PM/BA: execution-register.rst:7–9,43–54, separar autoridad
+  histórica y actual; governance.rst:11, distinguir prohibición
+  de la sesión antigua del Git/PR vigente; repository-branches.rst:45–52,
+  0dafd2c8 no es punta actual. Dependencia: revisión del remoto de
+  sólo lectura y registros DEC/ACT existentes. DoD: fuentes fechadas
+  y enlaces a autoridad actual, sin sustituir antecedentes ni afirmar
+  avance de stage. Quality revisa exactitud de alcance.
+* P2 PM/BA/Architecture: planning/coordination-portfolio.rst:56–67,
+  cartera de bundles como antecedente; índices con base de organización
+  21c9c841 no son revisión actual de producto. Requisitos históricos
+  de Installer deben distinguir retiro del producto activo. Adjudicar
+  por familia y archivo tras confirmar contrato y dependencias, no
+  reemplazar cabeceras o bases globalmente.
+
+Las correcciones se reservan por separado, con criterios verificables
+y revisión independiente. No retrasar ACT0005 ni el caso productivo
+ACT0009; ACT0008 permanece abierto.
