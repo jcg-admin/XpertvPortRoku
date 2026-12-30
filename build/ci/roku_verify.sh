@@ -163,6 +163,7 @@ run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
 run_directed run_live_preview_owner dialog-owner-green
 run_directed run_live_preview_owner design-focus-green
+run_directed run_live_preview_owner navigation-owner-green
 run_directed run_live_remote_navigation guide-focus-green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
@@ -200,6 +201,7 @@ run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_vod_watchdog mature-recovery-green
 run_directed run_vod_watchdog first-advance-green
+run_directed run_vod_resume_osd green
 run_directed run_vod_watchdog buffer-position-green
 run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
@@ -241,6 +243,7 @@ run_directed run_home_continue_watching remove-progress
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
+run_directed run_search_navigation_restore keyboard-confirmation-green
 run_directed run_search_scope_return green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
@@ -264,6 +267,8 @@ printf '%s\n' 'Directed Roku Portal search observer retirement'
 printf '%s\n' 'Directed Roku first-page partial recovery'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" partial-group-green
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" openable-id-green
 run_directed run_catalog_poster_shape episode-art-green
 run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
@@ -271,6 +276,7 @@ run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-malformed-green
 run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids art-chain-green
+run_directed run_vod_season_ids search-composite
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_season_ids horizontal-rail
