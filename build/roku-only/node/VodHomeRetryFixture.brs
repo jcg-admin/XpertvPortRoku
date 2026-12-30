@@ -36,6 +36,23 @@ sub Main()
     ShowVodPlaybackError(false)
     check_value("Play consumes the movie retry", true, HandleVodErrorKey("play"))
     check_value("Same movie removes earlier episode context", true, m.player.vodContentId = "same-title" and m.player.vodSeriesContentId = "" and m.player.columnId = 87026 and not m.seriesMode and m.vodDetailMode = "movie" and m.starts.Count() = 1)
+    PrepareVodFailure()
+    m.scope = "v1:" + String(64, "a")
+    m.vodPlaybackScope = m.scope
+    m.player.requestGeneration = 3
+    m.player.stateGeneration = 3
+    m.player.lastErrorDetail = "vod_timeout_portal"
+    NotifyOwnedPlayer({GetData:ReadState, data:"error"})
+    check_value("Owned terminal error retains scope before ClosePlayer clears it", "VOD-002:source_timeout",GetRecentVodDiagnostic())
+    check_value("ClosePlayer still retires its playback scope",invalid,m.vodPlaybackScope)
+    m.player.visible = true
+    m.vodErrorActive = false
+    m.player.requestGeneration = 4
+    m.player.stateGeneration = 3
+    m.vodPlaybackScope = m.scope
+    m.player.lastErrorDetail = "vod_timeout_startup"
+    NotifyOwnedPlayer({GetData:ReadState,data:"error"})
+    check_value("Retired generation cannot replace the last scoped error", "VOD-002:source_timeout",GetRecentVodDiagnostic())
     print "FAILURES="; m.failures
 end sub
 

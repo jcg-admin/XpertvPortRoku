@@ -39,7 +39,7 @@ const parts = [
   ...(home.includes("AppendVodDiagnostic(")
     ? [routine(readFileSync(join(source, "source/DebugStatusPresentation.brs"), "utf8"), "AppendVodDiagnostic")]
     : []),
-  ...(retry ? [startVod, restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
+  ...(retry ? [startVod, routine(home, "GetRecentVodDiagnostic"), restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
     ...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","IsLocked","IsCatAdult"].map(name=>routine(home,name)),
     readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
     fixture.replace(routine(fixture, "Main"), "").replace(routine(fixture, "StartVodPlayback"), ""),
@@ -58,7 +58,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = retry ? Array(11).fill("PASS") : [
+  const expected = retry ? Array(14).fill("PASS") : [
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),

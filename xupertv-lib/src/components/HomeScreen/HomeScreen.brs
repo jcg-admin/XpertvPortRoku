@@ -4596,6 +4596,14 @@ sub OnPlayerState(event as Object)
     end if
     liveActive = IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible
     liveFull = liveActive and m.liveFullscreen
+    diagnosticScope = invalid
+    if (state = "error" or state = "nocodec") and not liveActive
+        if m.player.requestGeneration <> invalid and m.player.requestGeneration = m.player.stateGeneration
+            if m.vodPlaybackScope <> invalid
+                if m.vodPlaybackScope = CurrentWatchScope() then diagnosticScope = m.vodPlaybackScope
+            end if
+        end if
+    end if
     ' La vista previa también pertenece a una solicitud Live concreta.
     if (liveActive or m.pendingLiveSave <> invalid) and m.player.stateGeneration <> m.recoveryGeneration then return
     if state = "playing"
@@ -4625,9 +4633,9 @@ sub OnPlayerState(event as Object)
         detail = m.player.lastErrorDetail
         ClosePlayer()
         if detail = "vod_4k_not_supported" or detail = "vod_no_compatible_variant"
-            ShowVodPlaybackError(true, detail)
+            ShowVodPlaybackError(true, detail, diagnosticScope)
         else
-            ShowVodPlaybackError(true)
+            ShowVodPlaybackError(true, invalid, diagnosticScope)
         end if
     else if state = "error"
         m.switchingLive = false
@@ -4644,7 +4652,7 @@ sub OnPlayerState(event as Object)
         m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
         detail = m.player.lastErrorDetail
         ClosePlayer()
-        ShowVodPlaybackError(false, detail)
+        ShowVodPlaybackError(false, detail, diagnosticScope)
     else if (state = "stopped" or state = "closed" or state = "finished") and m.player.visible
         if state <> m.player.state and not IsLiveSection(m.NAV[m.navIdx].id) then return
         if liveFull and not m.switchingLive and m.recoveryState <> "FAILED"
@@ -4667,11 +4675,20 @@ sub OnPlayerState(event as Object)
         end if
     end if
 end sub
-sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
+sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic, diagnosticScope = invalid as Dynamic)
     m.vodErrorDetail = detail
     m.vodErrorFormat = formatError
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
-    m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
+    if diagnosticScope <> invalid
+        if diagnosticScope = CurrentWatchScope()
+            if m.recentVodDiagnosticScope <> diagnosticScope then m.top.recentVodErrors = []
+            m.recentVodDiagnosticScope = diagnosticScope
+            m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
+        end if
+    else if m.recentVodDiagnosticScope = invalid
+        ' El historial sin propietario sigue siendo sanitario, pero no se presenta.
+        m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
+    end if
     m.vodErrorChoice = 0
     if formatError and (detail = "vod_4k_not_supported" or detail = "vod_no_compatible_variant") then m.vodErrorChoice = 1
     if m.vodDetailMode <> ""
@@ -4686,6 +4703,18 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     end if
     m.top.SetFocus(true)
 end sub
+function GetRecentVodDiagnostic() as Dynamic
+    if m.recentVodDiagnosticScope = invalid then return invalid
+    if m.recentVodDiagnosticScope <> CurrentWatchScope()
+        m.recentVodDiagnosticScope = invalid
+        m.top.recentVodErrors = []
+        return invalid
+    end if
+    entries = m.top.recentVodErrors
+    if Type(entries) <> "roArray" then return invalid
+    if entries.Count() = 0 then return invalid
+    return entries.Peek()
+end function
 sub ClosePlayer(restoreFocus = true as Boolean)
     if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
@@ -6603,6 +6632,8 @@ sub RetirePinContext()
 end sub
 
 sub RetirePlaybackContext()
+    m.recentVodDiagnosticScope = invalid
+    m.top.recentVodErrors = []
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     ' Retirar antes de instalar otro contexto o volver a mostrar Home.
