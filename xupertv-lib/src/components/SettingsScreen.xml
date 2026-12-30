@@ -19,6 +19,7 @@
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScreenModePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
@@ -115,11 +116,16 @@
       <Label text="Pantalla" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label text="El formato de pantalla se elige desde las opciones del reproductor." translation="[0,100]" width="1200" height="100" color="0xE2E8F0FF" wrap="true">
+      <Label text="Formato visual para reproducción a pantalla completa (no cambia la resolución de salida)." translation="[0,100]" width="1200" height="100" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Label text="La salida de video y la interfaz actuales se consultan en Información del sistema." translation="[0,230]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Rectangle id="optBg10" translation="[0,370]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame10" translation="[0,370]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt10" text="Formato: Original (Auto)" translation="[24,370]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg3" translation="[88,424]" width="418" height="72" color="0x101F38FF" />

@@ -47,7 +47,7 @@ if (pendingMenu || qualitySummary) {
   const rows = read("components/VideoPlayer/PlaybackMenuRows.brs");
   parts.push(...["ActiveLabelOf", "BuildPlayerMenuRows"].map(name => routine(rows, name)),
     ...["GetAudioChoices", "GetActiveAudioTrackId", "ApplySubItemChoice", "SubSizeConfigs"].map(name => routine(player, name)),
-    routine(read("components/VideoPlayer/VideoViewportLayout.brs"), "ScreenFormats"),
+    routine(read("source/ScreenModePreference.brs"), "ScreenFormats"),
     routine(read("source/VisualTheme.brs"), "Tern"));
 }
 const captions = read("components/VideoPlayer/subtitles/CaptionTrackSelection.brs");

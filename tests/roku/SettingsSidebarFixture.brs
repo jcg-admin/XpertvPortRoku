@@ -11,13 +11,13 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{},{},{},{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{},{},{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
     m.categoryFrames = [{},{},{},{},{},{},{},{}]
-    m.actionFrames = [{},{},{},{},{},{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{},{},{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -50,7 +50,8 @@ sub Main()
     onKeyEvent("back",true)
     onKeyEvent("down",true)
     onKeyEvent("OK",true)
-    check_value("Read-only Screen category does not invoke an action", true, not m.settingsInActions and m.activations = 0)
+    check_value("Screen category enters its own explicit format action", true, m.settingsInActions and m.idx = 10 and m.actionFrames[10].visible and m.activations = 0)
+    onKeyEvent("back",true)
     for i = 1 to 3
         onKeyEvent("down",true)
     end for
