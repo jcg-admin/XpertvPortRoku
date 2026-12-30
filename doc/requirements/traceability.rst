@@ -1233,3 +1233,94 @@ P0, sin cambiar su prioridad histórica. LAB-0013 continúa sin
 selección, admisión ni construcción; pruebas físicas dependientes de
 un artefacto admitido no se usan circularmente como su requisito de
 construcción. Ninguna compuerta se altera.
+
+Revisión de Inicio, Vivo y Ajustes; evidencia de la ola local
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+BA/PM revisaron fuentes del candidato local 26e4af90, no capturas
+ni reproducción física. Los cuatro criterios conservan P1 salvo
+dependencia directa de P0. Se asignan próximos trabajos dentro
+de las claves canónicas, sin duplicar PBI ni insertar controles
+que no tengan operación productiva.
+
+.. list-table:: Brechas comprobables y siguiente asignación
+   :header-rows: 1
+
+   * - Etiqueta y clave
+     - AS-IS comprobado
+     - Siguiente trabajo y aceptación observable
+   * - HOME-01 / application-state-restoration
+     - HomeScreen.brs inicializa sólo Continuar viendo y Explorar
+       catálogo; HomeContinueWatching proyecta historial/progreso
+       admitidos por contexto.
+     - Catalog/Library: otra fila honesta con favoritos o historial
+       observado; identidad y contexto, filtro parental y deduplicación
+       conservados. Vacío explícito, sin recomendaciones inventadas;
+       volver restaura selección, foco no inicia reproducción. Depende
+       de admisión/persistencia, revisión independiente Quality/Security.
+   * - LIVE-01 / scenegraph-navigation-controls
+     - LiveBrowserPresentation muestra logo/nombre, estado y
+       acciones. No encontramos búsqueda de canal en LiveBrowser,
+       LiveRemoteNavigation ni LiveStartupRecovery.
+     - SceneGraph/Catalog: filtrar canales admitidos de categoría
+       por texto; casos vacío, cancelación, cambio de categoría y
+       retorno a identidad exacta. Foco/filtrado no sintoniza; conservar
+       preview propietario y selección sólo por OK. Network/Quality
+       revisan independencia de sintonía y evidencia física posterior.
+   * - SET-01 / storage-preferences-boundary
+     - SettingsScreen tiene acciones reales de audio, subtítulos
+       externos, intervalo seek y siguiente episodio. Calidad y
+       pantalla eran informativas en el corte auditado.
+     - SceneGraph/Library: preferencia de pantalla sólo si consumidor
+       real y readback coinciden (trabajo concurrente, verificar antes
+       de duplicar); estudiar reanudar y preferencia de calidad con
+       Video conservando decisión explícita y compatibilidad nativa.
+       Fallo de escritura/ámbito y retorno deben preservar estado previo.
+       QA verifica consumidor, no sólo texto del menú.
+   * - SET-02 / connectivity-diagnostics-provenance
+     - SettingsScreen consulta GetLinkStatus/GetInternetStatus;
+       Almacenamiento muestra conteos y advierte que no mide
+       disco/caché. No hay acción para limpiar caché recreable.
+     - Network/Library: proyección de observaciones Portal/CDN/Video
+       por etapa y frescura, desconocido si ausente, sin URL o
+       credenciales; no inferir servicio por enlace. Retiro de caché
+       temporal por dueño/contexto sin borrar favoritos, progreso,
+       preferencias, PIN o datos de terceros; confirmación y readback
+       real, fallo no afirma éxito. Security/Quality independientes.
+
+Candidatos de la ola local, no equivalentes a aceptación física:
+
+* c92921c8: playback-source-recovery / VID-03, VID-04, RES-02;
+  guarda seek bidireccional exige renderer establecido, preserva
+  recuperación ante estado desconocido. Directed renderer 27/27
+  en log local; modo basado en transporte real con dobles.
+* c94aa674 y bee9e592: application-state-restoration / UX-05,
+  RES-02, HOME-01; completa fixture de retry con ámbito verificado
+  y transferencia del snapshot real, registra modo dirigido en CI.
+  Corrección de arnés, no nuevo comportamiento productivo.
+* 1fa7b5b5 y 46b265fd: catalog-pagination-owner /
+  catalog-state-boundary / CAT-02, CAT-03; proyección de caché
+  acotada a datos de presentación, sin payload de reproducción;
+  fixture ejercita identidad restaurada hacia admisión nueva de
+  detalle. No mide bytes ni latencia de red.
+* 95a7517d, 95bea0ca, e709aaa6: scenegraph-navigation-controls /
+  catalog-presentation-transform / UX-02, UX-03, CAT-01, LIVE-01;
+  spinner Setup centrado/retirado al ocultar; corrige fixtures de
+  layout con índice y total desconocido y runner de fuentes exactas,
+  no sustituye verificación de píxeles.
+* ed13071e y 79c0ad1b: subtitle-position-boundary / SUB-01,
+  SUB-02; conserva cues seleccionados pero oculta texto hasta
+  asentarse seek y reloj de renderer propietario. Compilación
+  local app/lib; no prueba subtítulo visible ni sincronía perceptual.
+* 56e6bd8f: live-vod-attempt-state / application-state-restoration /
+  RES-02, UX-04, UX-05; arnés compuesto de cierre Home, progreso
+  y retiro del reproductor con selección diferida/cambio de contexto;
+  negativo de mutación detectado en ejecución local. No representa
+  reproducción ni red autorizada.
+
+26e4af90 incorpora al carril dirigido geometría Live y viewport
+de catálogo, recorrido compuesto y reloj de subtítulos. Registro de
+ejecución no equivale a resultado CI hospedado del candidato.
+Los resultados exactos combinados y su revisión independiente se
+adjudican al recibir el corte; LAB-0013 sigue NO-GO, sin cambio en
+autoridad, aceptación, instalación, publicación ni RTM.
