@@ -31,7 +31,8 @@ sub RetireVodWatchdog()
     m.vodWatchTimer=invalid
 end sub
 sub ArmVodWatchdog(kind as String)
-    m.vodWatchTimer={watchKind:kind}
+    m.vodWatchTimer={watchKind:kind,vodGeneration:m.vodGen,playbackAttempt:m.audioMenuPlaybackSerial}
+    if kind="buffering" then m.vodRebufferPosition=m.video.position
 end sub
 sub SetVodPlaybackState(state as String)
     m.vodPlaybackState=state
@@ -149,6 +150,17 @@ sub Main()
         m.scope="fixture-scope"
         m.audioMenuPlaybackSerial++
         check_value("Click getter rejects changed renderer attempt",invalid,GetVodNextEpisodeNotice())
+    end if
+    if CheckNearEndRebuffer()
+        ArrangeNearEnd()
+        ConfirmNearEnd()
+        NoticeState("buffering")
+        NoticePosition(91)
+        NoticeState("playing")
+        NoticePosition(91)
+        check_value("Buffered position replay cannot restore the pre-end notice",false,HasNotice())
+        NoticePosition(92)
+        check_value("New owned playing advance restores the observed countdown",true,HasNotice() and m.top.vodNextEpisodeNotice.remainingSeconds=8)
     end if
     print "FAILURES=";m.failures
 end sub
