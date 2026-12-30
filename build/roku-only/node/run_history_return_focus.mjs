@@ -15,6 +15,7 @@ if (mode === "selection-module") {
 }
 const names = ["OnGridCodecProbeDone", "SyncGridCodecProbeScope", "ApplyVodFilter",
   "IsVodFilterContext", "ItemCode", "CloseVodDetail"];
+if (home.includes("function IsHomeShelf(")) names.push("IsHomeShelf");
 const code = names.map(name => {
   const match = home.match(new RegExp("^(sub|function) " + name +
     "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));

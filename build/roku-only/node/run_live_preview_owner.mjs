@@ -15,7 +15,7 @@ function routine(name, optional = false, text = home) {
   if (!optional) assert.ok(match, name);
   return match?.[0] ?? "";
 }
-const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
+const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "IsHomeShelf", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
 code.push('function CurrentWatchScope() as Dynamic\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
 code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));

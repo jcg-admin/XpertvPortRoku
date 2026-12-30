@@ -21,6 +21,7 @@ function append(path, names) {
   }
 }
 append(home + ".brs", ["Move", "IsLiveSection", "IsVodSection"]);
+if (read(home + ".brs").includes("function IsHomeShelf(")) append(home + ".brs", ["IsHomeShelf"]);
 const checkTrailing = ["after", "trailing-red"].includes(phase);
 const checkEmbedded = phase === "embedded-preview";
 if (checkEmbedded) append(home + ".brs", ["HandleRemoteKey", "Select_", "PreviewBtnCount"]);

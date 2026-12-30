@@ -22,7 +22,8 @@ const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayab
 const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
 const trace = app.includes("sub LogVodDetailTrace(") ? ["LogVodDetailTrace"] : [];
 const cacheHelpers = app.includes("sub ApplyVodDetailData(") ? ["ApplyVodDetailData","VodContentVersion"] : [];
-const code = [...(admission?["OpenItem","DoOpenItem","UnlockAndOpenPending","PlayVodDetail","CloseVodDetail","HandleVodDetailKey"]:[]), ...cacheHelpers, ...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const shelf = app.includes("function IsHomeShelf(") ? ["IsHomeShelf"] : [];
+const code = [...shelf,...(admission?["OpenItem","DoOpenItem","UnlockAndOpenPending","PlayVodDetail","CloseVodDetail","HandleVodDetailKey"]:[]), ...cacheHelpers, ...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];

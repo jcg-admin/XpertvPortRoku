@@ -8,7 +8,7 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 function routine(name) {
   return home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 }
-const required=["HandleRemoteKey","ClosePlayer","HandleVodDetailKey","PlayVodDetail"];
+const required=["HandleRemoteKey","IsHomeShelf","ClosePlayer","HandleVodDetailKey","PlayVodDetail"];
 const optional=[["TryReturnVodDetailPaused",'function TryReturnVodDetailPaused() as Boolean\nreturn false\nend function'],
  ["OnVodRetainedPauseStatus",'sub OnVodRetainedPauseStatus(event as Object)\nend sub'],
  ["OnVodRetainedPauseTimeout",'sub OnVodRetainedPauseTimeout(event as Object)\nend sub'],

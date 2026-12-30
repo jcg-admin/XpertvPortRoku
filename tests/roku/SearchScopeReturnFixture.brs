@@ -76,9 +76,6 @@ sub RetireEpisodePosterArtwork()
 end sub
 sub RetireVodDetailPoster()
 end sub
-function IsHomeContinueShelf() as Boolean
-    return false
-end function
 sub LoadHomeContinueShelf()
 end sub
 
