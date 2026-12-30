@@ -7,7 +7,8 @@ import subprocess
 import tempfile
 import unittest
 
-from progressive_hls import PublicationHistory, completed_segments, verify_first_segment, verify_segments
+from progressive_hls import (PublicationHistory, completed_segments, observe_segment_aac,
+                             observe_segment_video, verify_first_segment, verify_segments)
 
 
 PACKET = b"\x47" + bytes(187)
@@ -124,6 +125,28 @@ class ManifestTimelineTest(unittest.TestCase):
         verify_first_segment("ffprobe", path, duration)
         with self.assertRaisesRegex(ValueError, "manifest duration"):
             verify_first_segment("ffprobe", path, Fraction(1))
+
+    def test_first_segment_rejects_internal_decoded_audio_gap(self):
+        path, duration = completed_segments(self.root)[0]
+        verify_first_segment("ffprobe", path, duration)
+        altered = self.root / "audio-gap.ts"
+        subprocess.run([
+            "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),
+            "-map", "0:v:0", "-map", "0:a:0", "-map", "0:a:1",
+            "-c:v", "copy", "-c:a:0", "copy", "-c:a:1", "aac",
+            "-filter:a:1", "aselect=not(between(t\\,0.6\\,0.9))",
+            str(altered),
+        ], check=True, timeout=20)
+        # Demostrar una mutación audiovisual real sin falsear el oráculo.
+        _, frames = observe_segment_video("ffprobe", altered)
+        tracks = observe_segment_aac("ffprobe", altered)
+        self.assertEqual(len(frames), 60)
+        self.assertEqual({language for _, language in tracks}, {"eng", "spa"})
+        self.assertTrue(all(tracks.values()))
+        spanish = next(values for (_, language), values in tracks.items() if language == "spa")
+        self.assertGreater(max(b - a for a, b in zip(spanish, spanish[1:])), 1920 + 90)
+        with self.assertRaisesRegex(ValueError, "discontinuous PTS"):
+            verify_first_segment("ffprobe", altered, duration)
 
 
 class PublicationHistoryTest(unittest.TestCase):
