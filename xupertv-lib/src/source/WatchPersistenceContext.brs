@@ -58,9 +58,29 @@ function BuildVerifiedWatchScope(data as Object, selectedProvider as String) as 
     return WatchScopeDigest(pair)
 end function
 
+function WatchStorageUnavailable() as Boolean
+    if m.watchStorageUnavailable = true then return true
+    if m.global = invalid then return false
+    if not m.global.HasField("xprWatchStorageUnavailable") then return false
+    return m.global.xprWatchStorageUnavailable = true
+end function
+
+sub MarkWatchStorageUnavailable()
+    m.watchStorageUnavailable = true
+    if m.global = invalid then return
+    if m.global.HasField("xprWatchStorageUnavailable")
+        m.global.SetField("xprWatchStorageUnavailable", true)
+    else
+        m.global.AddFields({xprWatchStorageUnavailable:true})
+    end if
+end sub
+
 function CurrentWatchScope() as Dynamic
     ' El marcador sólo se emite tras la activación que posee la respuesta.
     ' No sustituye la autorización del Portal ni convierte un token en identidad.
+    ' Una restauración no confirmada retira el acceso al estado compartido
+    ' durante este runtime; no altera la sesión técnica del proveedor.
+    if WatchStorageUnavailable() then return invalid
     if not v4a26() then return invalid
     session = v4a25()
     if Type(session) <> "roAssociativeArray" or not IsWatchScope(session.watchScope) then return invalid
@@ -150,6 +170,7 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
         previous = VerifiedPendingWatchScope(session, nextScope)
     end if
     if previous = invalid or previous = nextScope then return invalid
+    if WatchStorageUnavailable() then return previous
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return previous
     collections = [{key:"historyScopedV1",field:"_historyScope",limit:32768},{key:"favoritesScopedV1",field:"scope",limit:32768},{key:"lastLiveScopedV1",field:"scope",limit:32768},{key:"watchProgress",field:"scope",limit:8192}]
@@ -173,14 +194,19 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
     if saved then saved = reg.Flush()
     if saved then return invalid
     ' No confirmar cambios parciales: restaurar las representaciones originales.
+    restored = true
     for each plan in attempted
-        reg.Write(plan.key,plan.raw)
+        if not reg.Write(plan.key,plan.raw) then restored = false
     end for
-    reg.Flush()
+    if restored then restored = reg.Flush()
+    ' No confirmar una restauración parcial. Conservar la vinculación pendiente
+    ' para otra inicialización, sin reintentos ni acceso al registro incierto.
+    if not restored then MarkWatchStorageUnavailable()
     return previous
 end function
 
 sub RetryCachedWatchMigration()
+    if WatchStorageUnavailable() then return
     if not v4a26() then return
     session = v4a25()
     if Type(session) <> "roAssociativeArray" or not IsWatchScope(session.watchMigrationScope) then return
