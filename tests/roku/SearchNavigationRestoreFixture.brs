@@ -146,6 +146,31 @@ sub Main()
     m.navCursor = 0
     EnterContent()
     check_value("Oversized snapshot keeps query but never pretends partial rows are complete", true,m.navIdx = 0 and m.gridState = "error" and m.rawItems.Count() = 0 and m.searchQuery = "owned query" and m.searchExhausted = false)
+    PrepareSearch()
+    m.rawItems[2].playUrl = "https://private.invalid/video?token=secret"
+    m.rawItems[2].licenseKey = "private-license"
+    m.rawItems[2].title = "Series visible"
+    SetSection(1)
+    cachedRows = ParseJson(m.searchSnapshot.rowsJson)
+    check_value("Retained search keeps authorized identity and kind without routes", true,cachedRows[2].contentId = "same" and cachedRows[2]._searchResultKind = "seriesList" and cachedRows[2].title = "Series visible" and cachedRows[2].playUrl = invalid and cachedRows[2].licenseKey = invalid)
+    m.searchSnapshot.at = CreateObject("roDateTime").AsSeconds() - 120
+    m.navCursor = 0
+    EnterContent()
+    check_value("Expired search results keep query but require explicit refresh", true,m.navIdx = 0 and m.searchQuery = "owned query" and m.items.Count() = 0 and m.searchPage = 0 and m.gridState = "error" and m.searchExhausted <> true and m.requests.Count() = 0)
+    PrepareSearch()
+    SetSection(1)
+    firstAt = CreateObject("roDateTime").AsSeconds() - 60
+    m.searchSnapshot.at = firstAt
+    m.navCursor = 0
+    EnterContent()
+    SetSection(1)
+    check_value("Repeated restoration cannot extend the retained snapshot age", firstAt,m.searchSnapshot.at)
+    m.searchSnapshot.at = CreateObject("roDateTime").AsSeconds() + 5
+    m.navCursor = 0
+    EnterContent()
+    check_value("Clock reversal never makes a retained search fresh", true,m.items.Count() = 0 and m.searchPage = 0 and m.searchQuery = "owned query")
+    RunSearch(m.searchQuery,true)
+    check_value("Explicit refresh of stale results restarts at first page", true,m.searchSnapshot = invalid and m.requests.Count() = 1 and m.requests[0].args.value = "owned query" and m.requests[0].args.page = 1)
     CheckSearchTypeNavigation()
 
 end sub

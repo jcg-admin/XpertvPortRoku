@@ -30,5 +30,5 @@ try{
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?16:26);assert.doesNotMatch(r.stdout,/^FAIL /m);
+  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?16:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
 } finally{rmSync(dir,{recursive:true,force:true});}
