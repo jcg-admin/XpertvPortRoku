@@ -84,6 +84,11 @@ sub Main()
     m.favList = [{channelCode:"new"}]
     FavSave()
     check_value("Later favorite reload or write cannot overwrite legacy persistent data", 0, m.registryAccesses)
+    m.started = false
+    m.favList = [{channelCode:"cold-legacy"}]
+    m.favs = {legacy:true}
+    RetireCatalogContext()
+    check_value("Cold context retirement also removes unverified favorite cache", true, m.favList.Count()=0 and m.favoritesPersistenceSuspended=true and m.favoritesScope=invalid)
     print "FAILURES=";m.failures
 end sub
 
