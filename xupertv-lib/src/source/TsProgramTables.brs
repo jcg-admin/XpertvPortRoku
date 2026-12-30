@@ -107,7 +107,7 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
     if curIdx <> esEnd then return
     audioCount = audioEntries.Count()
     ' Con inventarios de tamaño distinto no hay asociación ordinal fiable.
-    useVariantOrder = m.varTokens.Count() = audioCount
+    useVariantOrder = TsMetadataOrderMatches(audioEntries, m.varTokens)
     pickIdx = -1
     if audioCount = 1 then pickIdx = 0
     if audioCount > 1
@@ -174,6 +174,24 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
         print "[XuperTsProxy] PMT tracks="; audioCount; " pickedIdx="; pickIdx
     end if
 end sub
+
+function TsMetadataOrderMatches(entries as Object, tokens as Object) as Boolean
+    if entries.Count() <> tokens.Count() then return false
+    anchored = false
+    aliases = {"es":"spa", "esp":"spa", "en":"eng", "fr":"fra", "fre":"fra", "de":"deu", "ger":"deu", "pt":"por", "ja":"jpn"}
+    for i = 0 to entries.Count() - 1
+        observed = LCase(SafeStr(entries[i].lang).Trim())
+        declared = LCase(SafeStr(tokens[i]).Trim())
+        if observed <> "" and observed <> "und"
+            ' Sólo coincidencias de identidad, no rangos de preferencia.
+            if aliases.DoesExist(observed) then observed = aliases[observed]
+            if aliases.DoesExist(declared) then declared = aliases[declared]
+            if observed <> declared then return false
+            anchored = true
+        end if
+    end for
+    return anchored
+end function
 
 function ValidDescriptors(buf as Object, cursor as Integer, limit as Integer) as Boolean
     while cursor + 2 <= limit
