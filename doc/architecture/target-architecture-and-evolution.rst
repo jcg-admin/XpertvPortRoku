@@ -209,3 +209,14 @@ propietarios, apertura explícita de ficha o canal, retorno desde detalle,
 reproductor y Ajustes, y modificación de favoritos/historial sin dejar
 tarjetas huérfanas. Las pruebas de geometría sintética no sustituyen la
 comparación física HD/FHD con el mando.
+
+La implementación candidata usa una sola lectura del historial para
+componer las colecciones, dos filas y cinco tarjetas visibles por fila,
+y revalida únicamente la colección elegida antes de entregarla a su
+ruta existente. Respeta el filtro VOD seleccionado por el usuario sin
+aplicarlo a Live ni sustituir la evaluación nativa del reproductor.
+Los controles dirigidos separan composición y mando (17), retorno
+efectivo de ficha (3), lectura y selección (2), y filtro (2).
+No representan una medición de almacenamiento o latencia física ni
+aceptación de una campaña Roku. La integración y la cualificación
+posteriores deberán confirmar estos resultados en el corte combinado.

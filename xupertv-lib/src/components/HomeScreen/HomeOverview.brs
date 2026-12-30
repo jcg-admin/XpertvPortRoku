@@ -16,6 +16,15 @@ function HomeOverviewItemKey(kind as String, item as Dynamic) as String
     return ""
 end function
 
+function HomeOverviewFilterAdmits(kind as String, item as Object) as Boolean
+    if kind = "recent-live" then return true
+    ' Es la preferencia de catálogo elegida por el usuario, no un dictamen
+    ' de compatibilidad nativa. El reproductor conserva su propia decisión.
+    if m.vodFilter = "hide_hevc" then return VodCodecForItem(item) <> "H.265/HEVC"
+    if m.vodFilter = "only_h264" then return VodCodecForItem(item) = "H.264/AVC"
+    return true
+end function
+
 function BuildHomeOverviewRows() as Object
     scope = CurrentWatchScope()
     rows = []
@@ -43,7 +52,7 @@ function BuildHomeOverviewRows() as Object
         for each item in source.items
             key = HomeOverviewItemKey(source.kind,item)
             if key <> ""
-                if counts[key] = 1 and SafeStr(item.name).Trim() <> "" then cards.Push({key:key,item:item})
+                if counts[key] = 1 and SafeStr(item.name).Trim() <> "" and HomeOverviewFilterAdmits(source.kind,item) then cards.Push({key:key,item:item})
             end if
             if cards.Count() >= 10 then exit for
         end for
@@ -249,7 +258,7 @@ sub OpenHomeOverviewItem(index as Integer)
     if source.kind = "recent-live" then items = HomeRecentLiveRows()
     matches = 0
     for each item in items
-        if HomeOverviewItemKey(source.kind,item) = key then matches++
+        if HomeOverviewItemKey(source.kind,item) = key and HomeOverviewFilterAdmits(source.kind,item) then matches++
     end for
     shelf = HomeOverviewCategoryIndex(source.kind)
     if matches <> 1 or shelf < 0 or CurrentWatchScope() <> scope then LoadHomeOverviewShelf() : return
