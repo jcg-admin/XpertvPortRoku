@@ -19,7 +19,7 @@ const write = 'm.video.control = "play"';
 assert.equal(launch.split(write).length, 2);
 const parts = [
   launch.replace(write, "RecordLiveLaunch(url, headers)\n    " + write),
-  ...["OnVideoState", "OnControlChanged", "ObserveVideoRenderer", "RenewTerminalVodRenderer"]
+  ...["OnVideoState", "OnControlChanged", "ObserveVideoRenderer", "RenewTerminalVodRenderer", "StreamFormatForUrl"]
     .map((name) => routine(player, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0],
