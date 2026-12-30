@@ -190,7 +190,7 @@ una alternativa soportada.
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
-     - PR37 integrado; dc24aecd/9bbeeadc revocan reproducción al cambiar cuenta (69/69 alcance previo); 88e40550 revoca catálogo y búsqueda, 13/13 dirigidos. Restauración integral y físico pendientes.
+     - PR37 y dc24aecd/9bbeeadc revocan reproducción (69/69 previo); 88e40550 catálogo/búsqueda 13/13. e2fbd011 restaura ID único y offset acotado de VOD en alcance vigente (24/24); duplicado/ausente vuelve al primero. Físico NOT_RUN.
    * - VID-01 / P0
      - defecto físico abierto
      - playback-track-controls / Video
@@ -255,7 +255,7 @@ una alternativa soportada.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 4e1a3ef1 añade modo temporizado opt-in de 10 s, conservando desactivado y confirmación manual; revalida cuenta/episodio/temporada/diálogo/preferencia. Expiración, cancelar, cambio modo y temporizador retirado físicos NOT_RUN; cruce temporada pendiente.
+     - 4e1a3ef1 modo opt-in 10 s; 609d1b9c/7158b6a0 navegan límites de temporadas adyacentes ya cargadas mediante padre+hijo exactos: Home59/59, menú12/12, progreso45/45 separados. a5afebe6 añade carga asíncrona de temporada adyacente conocida con dueño validado: Home73/73, menú13/13, terminal47/47. Físico NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -265,7 +265,7 @@ una alternativa soportada.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - 26f29dab instantáneas VOD validadas por cuenta/columna/género: hasta 4 entradas, 128 filas y 120 s, 16/16 locales. Mantiene propiedad de petición/reintento y filas independientes; rendimiento, red y físico pendientes.
+     - 26f29dab instantáneas VOD por cuenta/columna/género, 4 entradas/128 filas/120 s (16/16); e2fbd011 restaura foco de ID único y offset acotado (24/24), fallback primer elemento si duplicado/ausente. Rendimiento/red/físico pendientes.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -300,7 +300,7 @@ una alternativa soportada.
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado; PR38 integrado cb41985d. RTM ce13b73c relectura estricta PASS, VISTA PREVIA por ancestro ausente. fb54a997 verificación combinada/hosted pendiente; LAB-0013 no seleccionado, físico NOT_RUN.
+     - LAB-0012 congelado; PR38 integrado cb41985d. RTM ce13b73c strict PASS/VISTA PREVIA. ae841d93 sólo evidencia dirigida; full combinado/hosted y físico pendientes, LAB-0013 no seleccionado.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -419,3 +419,19 @@ sin acreditar audibilidad ni concordancia de idioma. No sumar estas
 poblaciones ni transferir CI de PR 38 al candidato fb54a997. La
 verificación combinada actual permanece pendiente, igual que la
 cualificación física; LAB-0013 no seleccionado y sin paquete nuevo.
+
+Al corte ae841d93e1baba2f98416250c787aa27adcf9f9e, e2fbd011
+recupera foco VOD desde la instantánea de alcance vigente sólo por
+ID inequívoco y acota el offset de fila; si hay duplicado o falta el
+ID, vuelve al primer elemento. 24/24 controles dirigidos. La
+navegación de episodios 609d1b9c admite el límite de temporadas
+adyacentes ya cargadas si la identidad padre e hija es exacta:
+Home 59/59, menú 12/12 y progreso 45/45, poblaciones separadas.
+Después, a5afebe6 (integrado localmente en 51e9e7b0) añade
+el caso de temporada adyacente conocida aún sin cargar. La respuesta
+itemData del Task y diálogo propietarios revalida cuenta, título,
+época y modo, ordena el hijo admitido y retira observadores/STOP
+al cancelar; el aviso retirado no actúa. Home 73/73, menú 13/13,
+terminal nativo simulado 47/47, BSC 132 y Gate 5/5. No se suman a
+las poblaciones anteriores; no hubo proveedor ni Roku físico.
+No se selecciona LAB-0013.
