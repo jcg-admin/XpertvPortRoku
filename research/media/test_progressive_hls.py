@@ -191,3 +191,8 @@ class PublicationHistoryTest(unittest.TestCase):
         # Sólo el prefijo previamente comprobado puede volver a avanzar.
         path.write_bytes(PACKET)
         self.assertEqual(len(self.publish(self.first + self.second)), 2)
+
+    def test_completed_manifest_header_is_immutable(self):
+        self.publish("#EXT-X-TARGETDURATION:2\n" + self.first + "#EXT-X-ENDLIST\n")
+        with self.assertRaisesRegex(ValueError, "completed manifest"):
+            self.publish("#EXT-X-TARGETDURATION:3\n" + self.first + "#EXT-X-ENDLIST\n")
