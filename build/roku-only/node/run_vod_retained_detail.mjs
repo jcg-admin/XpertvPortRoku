@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const [source,brs]=process.argv.slice(2);
+const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+function routine(name) {
+  return home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
+}
+const required=["HandleRemoteKey","ClosePlayer"];
+const optional=[["TryReturnVodDetailPaused",'function TryReturnVodDetailPaused() as Boolean\nreturn false\nend function'],
+ ["OnVodRetainedPauseStatus",'sub OnVodRetainedPauseStatus(event as Object)\nend sub'],
+ ["OnVodRetainedPauseTimeout",'sub OnVodRetainedPauseTimeout(event as Object)\nend sub'],
+ ["ResumeRetainedVodDetail",'function ResumeRetainedVodDetail() as Boolean\nreturn false\nend function'],
+ ["RetireVodRetainedPauseTimer",""],["RetainedVodDetailMatches",""]];
+const work=mkdtempSync(join(tmpdir(),"xpr-retained-detail-"));
+try {
+ const script=join(work,"Probe.brs");
+ const body=[...required.map(routine),...optional.map(([n,f])=>routine(n)??f)].join("\n")
+   .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()");
+ writeFileSync(script,[body,...["VodRetainedDetailFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
+ const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
+ assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
+ console.log(result.stdout);
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(10).fill("PASS"));
+} finally {rmSync(work,{recursive:true,force:true});}
