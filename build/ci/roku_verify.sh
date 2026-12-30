@@ -141,6 +141,8 @@ run_directed run_settings_audio_preference green
 run_directed run_settings_seek_preference green
 run_directed run_settings_subtitle_presentation green
 run_directed run_settings_screen_preference green
+run_directed run_settings_vod_quality green
+run_directed run_debug_screen_interaction green
 run_directed run_home_header_geometry green
 run_directed run_live_catalog_layout green
 run_directed run_catalog_viewport after
@@ -156,6 +158,7 @@ run_directed run_vod_favorites preservation-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
+run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green
 run_directed run_last_live_scope green
 run_directed run_playback_status_projection foreground-green
@@ -297,6 +300,7 @@ run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_score_capability hevc-conflict-green
+run_directed run_initial_native_priority quality-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 run_directed run_player_menu_rows effective-summary-green
