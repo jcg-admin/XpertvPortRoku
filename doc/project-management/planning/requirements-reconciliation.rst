@@ -155,3 +155,32 @@ revisión independiente, aceptación, ni cambia la disposición de la
 unidad. La conciliación real permanece pendiente de la revisión
 correspondiente. El ancestro operativo de la RTM es una comprobación
 separada; este comando no lo reemplaza.
+
+Lote de revisión histórica de arquitectura
+-----------------------------------------
+
+En el corte 1a2dc732 se cotejaron 19 tramos pendientes de
+revisión semántica contra su índice exacto y fuentes del
+baseline 561b6bd691d7fafb275bccfa312793b8e2d51726. El objeto y
+árbol histórico 0487167c2f3f3617e58d95742b1f0fc1ef955ff5
+están disponibles; los 79 archivos y 44 anclas de
+source-inventory.json se cotejaron por bytes, huella y símbolo.
+La perspectiva estática y los nueve modelos de vistas no se
+confunden con el producto Modelo B. Se proponen disposiciones
+documentales delimitadas en semantic-review.json, conservando
+las anteriores; su integración requiere revisión independiente.
+
+Dos tramos cambiados se conservan pendientes. Para XPR-KU-00057,
+el tramo histórico 1–60 de deadline.rst y su sucesor 1–60 se
+diferencian sólo en la ruta de crossbuild.py; evidencia de
+presupuesto Bridge y dobles sigue histórica y acotada. Para
+XPR-KU-00291, las líneas 1–46 de trazabilidad inicial y el
+sucesor 1–54 incorporan una nota de Windows Stage 1/2 que niega
+una relación VERIFIES adicional; los seis requisitos REC siguen
+históricos, no sustituyen el rediseño posterior. La verificación
+de identidad sucesora de ambos no acredita equivalencia
+semántica ni altera su disposición.
+
+El ancestro operativo requerido continúa ausente; no se
+reconstruye ni se autoriza otra ascendencia. No se genera RTM
+ni se otorga aceptación física o funcional por este lote.
