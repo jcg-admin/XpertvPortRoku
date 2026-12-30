@@ -58,7 +58,7 @@ end function
 
 function CurrentHomeContinueOwner() as Dynamic
     if m.top.visible <> true or m.region <> "grid" or m.gridState <> "ready" then return invalid
-    if not IsHomeContinueShelf() or m.vodDetailMode <> "" or m.vodRetainedDetail <> invalid then return invalid
+    if not IsHomeShelf() or m.vodDetailMode <> "" or m.vodRetainedDetail <> invalid then return invalid
     if m.player = invalid or m.player.visible then return invalid
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) or m.homeContinueScope <> scope then return invalid
@@ -184,4 +184,30 @@ function RemoveHomeWatchProgress(owner as Object) as Boolean
         if reg.Write("watchProgress",raw) then reg.Flush()
     end if
     return false
+end function
+
+
+function ProjectHomeRecentWatching(history as Object, scope as Dynamic, admitRow as Dynamic) as Object
+    rows = []
+    if not IsWatchScope(scope) then return rows
+    for each item in history
+        if Type(item) = "roAssociativeArray" and item._historyScope = scope
+            id = HomeHistoryVodContentId(item)
+            parent = HomeHistoryVodParent(item)
+            if id <> "" and parent <> invalid and admitRow(item)
+                matches = 0
+                for each other in history
+                    if Type(other) = "roAssociativeArray" and other._historyScope = scope
+                        if HomeHistoryVodContentId(other) = id and HomeHistoryVodParent(other) = parent then matches++
+                    end if
+                end for
+                if matches = 1
+                    copy = ProjectHistoryDescriptor(item, "vod", scope)
+                    if copy <> invalid and copy.name <> invalid then rows.Push(copy)
+                    if rows.Count() >= 10 then exit for
+                end if
+            end if
+        end if
+    end for
+    return rows
 end function

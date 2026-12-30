@@ -342,7 +342,7 @@ end sub
 function CurrentWatchScope() as Dynamic
     return m.testScope
 end function
-function IsHomeContinueShelf() as Boolean
+function IsHomeShelf(shelf = "continue" as String) as Boolean
     return false
 end function
 
