@@ -103,6 +103,7 @@ sub Main()
         check_value("Invalid encoding rejects cues and clears old subtitle projection", true, m.subLangIdx = -1 and m.subCues.Count() = 0 and m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible and m.notice = "Codificación de subtítulos no válida")
     end if
     if CheckPendingCaptionClock() then CheckSubtitleDuringSourceRecovery()
+    if CheckSeekCaptionClock() then CheckSubtitleDuringPendingSeek()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -285,4 +286,56 @@ sub CheckSubtitleDuringSourceRecovery()
     m.vodPlaybackState = "PLAYBACK_CANCELLED"
     RenderSubAt(SubtitlePosition())
     check_value("Terminal source cannot retain a displayed cue", true, m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible)
+end sub
+
+
+sub CheckSubtitleDuringPendingSeek()
+    ResetSubContent()
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = false
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodGen = 8
+    m.audioMenuPlaybackSerial = 3
+    m.top = {vodContentId:"new-title",vodSeriesContentId:""}
+    m.rendererVodTitle = "new-title"
+    m.rendererVodSeries = ""
+    m.subOffset = 0
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    m.pendingVodSeek = 2.5
+    owned = {url:"seek.srt",IsSameNode:SameTask,UnobserveField:StopObserving,resultCode:"ready"}
+    m.srtTask = owned
+    cues = [{s:0.5,e:1.0,t:"Old position"},{s:2.0,e:3.0,t:"New position"}]
+    OnSrtParsed({GetRoSGNode:ReadNode,GetData:ReadCues,node:owned,cues:cues})
+    check_value("Queued resume keeps cues but not the pre-seek caption", true, m.subCache.Count() = 1 and not m.subGroup.visible and m.subLabel.text = "" and m.subShadow.text = "")
+    m.pendingVodSeek = 0
+    m.vodStartupSeekAnchor = 2.5
+    LoadSub("seek.srt")
+    check_value("A cache hit during unconfirmed startup seek hides the old cue", true, not m.subGroup.visible and m.subLabel.text = "")
+    m.vodStartupSeekAnchor = invalid
+    m.video.position = 2.5
+    RenderSubAt(SubtitlePosition())
+    check_value("After seek completes the owned position restores the cues", true, m.subGroup.visible and m.subLabel.text = "New position")
+    m.video.position = 0.75
+    m.vodManualSeek = {generation:8,attempt:3,target:2.5}
+    RenderSubAt(SubtitlePosition())
+    check_value("Current manual seek hides the pre-seek cue", true, not m.subGroup.visible and m.subLabel.text = "" and m.subShadow.text = "")
+    m.vodManualSeek = invalid
+    m.vodRetrySeek = {generation:8,attempt:3,position:2.5}
+    RenderSubAt(SubtitlePosition())
+    check_value("Current retry seek hides the retained position", true, not m.subGroup.visible and m.subLabel.text = "")
+    m.vodRetrySeek = {generation:7,attempt:2,position:2.5}
+    m.vodManualSeek = {generation:8,attempt:2,target:2.5}
+    RenderSubAt(SubtitlePosition())
+    check_value("Retired manual and retry owners do not suppress the current clock", true, m.subGroup.visible and m.subLabel.text = "Old position")
+    m.vodRetrySeek = invalid
+    m.vodManualSeek = invalid
+    m.rendererVodTitle = "retired-title"
+    RenderSubAt(SubtitlePosition())
+    check_value("Retired title renderer cannot project an old cue", true, not m.subGroup.visible and m.subLabel.text = "")
+    m.rendererVodTitle = "new-title"
+    m.video.position = 2.5
+    RenderSubAt(SubtitlePosition())
+    check_value("Owned replacement renderer displays only its current cue", true, m.subGroup.visible and m.subLabel.text = "New position")
 end sub
