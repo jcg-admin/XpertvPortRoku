@@ -51,6 +51,8 @@ end function
 
 function Api_ParseOp(payload as String) as Object
     m.parses = m.parses + 1
+    if payload = "blank-token" then return {snToken:"   ", sn:"fixture"}
+    if payload = "array-body" then return ["invalid"]
     return {snToken:payload, sn:"fixture"}
 end function
 
@@ -124,6 +126,7 @@ sub Main()
     if m.checkConflictDiagnosis = true then CheckConflictDiagnosis()
     if m.checkPrivateError = true then CheckPrivateError()
     if m.checkRegistration then CheckTaskObserverRegistration()
+    if m.checkDecodedRegistration then CheckDecodedRegistration()
     print "FAILURES=";m.failures
 end sub
 
@@ -265,5 +268,20 @@ sub CheckTaskObserverRegistration()
             end if
             check_value("Rejected " + stage + " observer " + fieldName + " leaves no running owner", true, rejected.control = "STOP" and rejected.observers.Count() = 0 and m.regTask = invalid and m.actTask = invalid and m.renewing = false and m.retryTimer <> invalid and m.retryTimer.duration = 5)
         end for
+    end for
+end sub
+
+
+sub CheckDecodedRegistration()
+    for each payload in ["blank-token", "array-body"]
+        ResetSetup()
+        registration = FixtureNode("RUN", {rawResp:"OnRenewSnToken", error:"OnRenewError"})
+        m.regTask = registration
+        m.renewing = true
+        m.retryDelay = 0
+        m.lastOperation = ""
+        m.nextTask = FixtureNode("", {})
+        OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:payload, GetData:FixtureEventData})
+        check_value("Malformed registration never starts activation: " + payload, true, m.lastOperation = "" and m.regTask = invalid and m.actTask = invalid and not m.renewing and m.retryTimer <> invalid and registration.observers.Count() = 0)
     end for
 end sub
