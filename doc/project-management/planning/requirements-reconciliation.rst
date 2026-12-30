@@ -236,3 +236,91 @@ revisión semántica independiente y disposición de la autoridad
 documental existente. No cerrar 00057 ni cambiar su denominador
 por corregir el texto. El bloqueo de ascendencia 13aae673
 permanece separado; no se reconstruye ni sustituye.
+
+
+Conciliaciones de preimagen pendientes
+--------------------------------------
+
+El corte f742bd0a conserva las 36 unidades changed_or_ambiguous.
+Las preimágenes indexadas se recuperaron por Git y SHA-256; no
+falta su identidad histórica. El problema es el cambio de la
+representación vigente, o la falta de evidencia que permita
+adjudicarla. La comparación por líneas y la unicidad llevan a
+dos grupos disjuntos:
+
+* Trece diferencias exclusivamente de longitud del adorno de
+  encabezado, sin cambio del carácter ni de las demás líneas:
+  00040, 00041, 00043, 00044, 00099, 00252, 00257, 00264,
+  00449, 00454, 00458, 00475 y 00476. Se verificó un único
+  tramo sucesor y el comando check-successor-candidates aprobó
+  las 13 identidades sobre f742bd0a. No se amplía la regla
+  histórica render_adornment_only ni se hereda la disposición.
+  Requieren revisión semántica y autoridad existente; en 00449
+  (P1) conservar además la frontera de evidencia Desktop D03.
+  Los otros doce siguen P2. Un adorno inocuo no prueba la
+  corrección de las afirmaciones contenidas.
+* Veintitrés diferencias de texto u organización que requieren
+  revisión semántica individual, incluso las adiciones que
+  conservan todo el contenido anterior. Se clasifican abajo;
+  no se recorta automáticamente un tramo a su parte idéntica.
+
+Prioridad P0: 00057, referencia de compilación Desktop sustituida
+por un plan de entradas; corrección 18b89358/57993034, sucesor 1–65
+SHA-256 67e9388d788b3395ff3e27f02947cec3d18bfd1d24b8717280a8602a1aa249af
+verificado por identidad. Falta revisión independiente y decisión
+documental, no otro build ni aceptación física.
+
+Prioridad P1:
+
+* 00011: inserción de Session Manager lógico (ccc3dac). Contrastar
+  arranque y sesión técnica con el flujo vigente; acceso directo,
+  no cuentas propias ni identidad persistente inferida.
+* 00015: distribución y fronteras de refactorización añadidas.
+  Contrastar las decisiones autorizadas con bootstrap, biblioteca
+  local y contrato de Modelo B; no confundir composición de fuentes
+  con un paquete ni transferir cualificación.
+* 00032: arranque Bridge corregido para no limpiar recursos
+  preexistentes; el comportamiento de limpieza anterior se
+  delimita como histórico. Verificar ownership de sesión,
+  retirada y consumidores en ambas revisiones; sin inferir STA.
+* 00291: inserción Stage 1/2 de Windows como evidencia
+  suplementaria que explícitamente no añade VERIFIES. Contrastar
+  la población y relaciones REC históricas con el registro de
+  cualificación, sin adjudicar requisitos actuales ni recontar.
+
+Prioridad P2: 18 cambios sustantivos restantes, agrupados por
+el tipo de evidencia que se debe obtener, no por una disposición
+común:
+
+* Comandos y ejecutores históricos retirados (00019, 00029,
+  00063, 00116, 00184): verificar el commit be8bb8b y los
+  ejecutores originales, recipientes y controles conservados;
+  confirmar la ruta vigente que los sustituye y no tratar el
+  resultado histórico como admisión actual.
+* Autoridad de build/herramientas/calidad (00036, 00049,
+  00141, 00235): 00036 cambia autoridad ejecutable a
+  procedimiento histórico; 00049 incorpora la preparación
+  Roku-only vigente; 00141 reemplaza la ruta de crossbuild
+  por el plan actual, que no compila; 00235 separa verificación
+  vigente de comparación Manguangua. Contrastar con scripts,
+  perfiles y evidencias exactos de la revisión, sin modificar
+  compuertas, sin preparar un distribuible y sin reproducir
+  ejecución física por inferencia.
+* Alcance y producto (00201, 00202): transición de propuesta
+  histórica a roadmap/visión Roku autónomos y Modelo B. Requiere
+  las decisiones de Dirección, backlog y contratos vigentes;
+  las dependencias de producto se separan de sus admisiones.
+* Gobernanza y ejecución (00203, 00206, 00207, 00231, 00270,
+  00275, 00480): roles activos frente a Assignment históricos,
+  población histórica frente a registro actual, retirada de
+  restricciones operativas y reglas de Git/CI/PR vigentes.
+  Requiere los registros auténticos de autoridad y referencias,
+  no una nueva autorización o cambio de rama. PM revisará el
+  alcance de los cambios, especialmente población y decisiones,
+  con Build/DevOps/Security por el alcance de hooks y publicación.
+
+Los dos grupos suman 13 + 23 = 36, de los cuales uno es P0,
+cinco son P1 y treinta P2. Los grupos y sus contenidos no son nuevos requisitos,
+ni las identidades de candidatos constituyen una adjudicación.
+La comprobación de ascendencia operativa de la RTM sigue
+separada y pendiente; no se genera un nuevo workbook.

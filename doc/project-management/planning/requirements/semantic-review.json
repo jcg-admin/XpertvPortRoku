@@ -2234,14 +2234,14 @@
       "path": "doc/engineering/build.rst",
       "indexed_sha256": "7df5b812e6c1dccdfad5a8338947dd60ee6d5eb5a3e288ea4a01e5634bbe223b",
       "disposition": "known_test_boundary",
-      "basis": "Revisión documental sobre 57993034: Exec04 optimized/diagnostic fijan 8d59c27 y cinco artefactos idénticos por perfil; qualification.log conserva 46 ventanas y 39 contratos Installer por perfil y hash HLS d5c1447c. Status 45/46 y compare1. Tramo reubicado íntegro; cotejo de registros no es nuevo build o reproducción física, no se transfiere N4/N5."
+      "basis": "Revisión documental sobre 57993034: Exec04 optimized/diagnostic fijan 8d59c27 y cinco artefactos idénticos por perfil; qualification.log conserva 46 ventanas y 39 contratos Installer por perfil y SHA-256 de Channel.zip d5c1447c. Status 45/46 y compare1. Tramo reubicado íntegro; cotejo de registros no es nuevo build o reproducción física, no se transfiere N4/N5."
     },
     {
       "unit": "XPR-KU-00054",
       "path": "doc/engineering/build.rst",
       "indexed_sha256": "f53c0e151c9cd9fb56f5356430115d8d65191e5864d978fcb7b1724909b57425",
       "disposition": "known_test_boundary",
-      "basis": "Revisión documental sobre 57993034: Exec05 optimized/diagnostic fijan 9b99313 y cinco artefactos idénticos por perfil; ambos channel.log declaran 46 ventanas y source hash53dde0c8, ambos installer logs 39 ok=True. Status50 conserva 49 exit0/compare1. Tramo reubicado íntegro, evidencia Linux histórica sin nuevo build, Windows/net48 físico, Wine/Mono ni Roku."
+      "basis": "Revisión documental sobre 57993034: Exec05 optimized/diagnostic fijan 9b99313 y cinco artefactos idénticos por perfil; ambos channel.log declaran 46 ventanas y SHA-256 de Channel.zip 53dde0c8, ambos installer logs 39 ok=True. Status50 conserva 49 exit0/compare1. Tramo reubicado íntegro, evidencia Linux histórica sin nuevo build, Windows/net48 físico, Wine/Mono ni Roku."
     },
     {
       "unit": "XPR-KU-00055",
