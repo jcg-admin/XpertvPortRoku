@@ -5,7 +5,8 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs] = process.argv.slice(2);
 const body = readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")
-  .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
+  .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()")
+  .replace('CreateObject("roDateTime").AsSeconds()',"FixtureReturnNow()");
 const terminal = body.includes("sub FinalizeVodWatchProgress(");
 const adapter = `function HasWatchTerminal() as Boolean
 return ${terminal}
@@ -33,6 +34,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,27);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,34);
   assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(root,{recursive:true,force:true});}

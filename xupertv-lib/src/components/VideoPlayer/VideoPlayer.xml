@@ -32,6 +32,7 @@
     <field id="menuOpen"         type="boolean" value="false" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
     <function name="GetVodRetrySnapshot" />
+    <function name="CommitVodReturnProgress" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />
