@@ -22,7 +22,7 @@ try {
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
   const scopeCheck = read("source/WatchPersistenceContext.brs").match(/^function IsWatchScope\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, read("source/VodMetadataPresentation.brs"), read("components/VideoPlayer/vod/VodWatchProgress.brs").replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function THEME_/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

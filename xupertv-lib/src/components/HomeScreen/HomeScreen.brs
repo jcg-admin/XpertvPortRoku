@@ -3248,13 +3248,7 @@ sub RenderVodPlayableDetail(g as Object)
     miniRect = invalid
     if m.vodRetainedDetail <> invalid then miniRect = m.vodRetainedDetail.previewRect
     if miniRect = invalid
-        posterAccent = g.CreateChild("Rectangle")
-        posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
-        pBg = g.CreateChild("Rectangle")
-        pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
-        poster = g.CreateChild("Poster")
-        poster.translation = [104, 92]
-        SetupVodDetailPoster(poster, item, data, 400, 600)
+        RenderVodDetailArtwork(g, ResolveVodDetailLayout(item, data, false))
     else
         paused = g.CreateChild("Label")
         paused.translation = [104, 332] : paused.width = 400 : paused.height = 42
@@ -3262,7 +3256,9 @@ sub RenderVodPlayableDetail(g as Object)
         paused.horizAlign = "center"
     end if
     title = g.CreateChild("Label")
-    title.translation = [560, 104] : title.width = 1190 : title.height = 76
+    title.id = "vodDetailTitle"
+    title.translation = [560, 104] : title.width = 1190 : title.height = 100
+    title.wrap = true : title.maxLines = 2
     fallback = "Sin título"
     seriesHeading = "" : selectedSeason = "" : declaredEpisode = ""
     if m.vodDetailMode = "episode"
@@ -3275,26 +3271,28 @@ sub RenderVodPlayableDetail(g as Object)
         if number = "" and m.vodDetailEpisodeIdx <> invalid and m.vodDetailSeasons.Count() > 0 then number = (m.vodDetailEpisodeIdx + 1).ToStr()
         if number <> "" then fallback = "Episodio " + number
     end if
-    title.text = VodDetailTitle(item, data, fallback, seriesHeading, selectedSeason, declaredEpisode) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
+    title.text = VodDetailTitle(item, data, fallback, seriesHeading, selectedSeason, declaredEpisode) : title.font = ThemeFont(36, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
-    meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
+    meta.id = "vodDetailMetadata"
+    meta.translation = [560, 214] : meta.width = 1190 : meta.height = 38
     meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(19, false) : meta.color = THEME_ACCENT_LT()
     synopsis = g.CreateChild("Label")
-    synopsis.translation = [560, 238] : synopsis.width = 1190 : synopsis.height = 300
+    synopsis.id = "vodDetailSynopsis"
+    synopsis.translation = [560, 264] : synopsis.width = 1190 : synopsis.height = 246
     synText = VodSynopsis(item, data)
     m.vodSynopsisText = synText
     if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
     if synText = "" then synText = "Sin sinopsis disponible."
     synopsis.text = synText
     synopsis.font = ThemeFont(20, false) : synopsis.color = "0xE2E8F0FF"
-    synopsis.wrap = true : synopsis.maxLines = 10
+    synopsis.wrap = true : synopsis.maxLines = 8
     if m.vodSynopsisText <> "" and not m.vodDetailLoading
         readHint = g.CreateChild("Label")
-        readHint.translation = [560, 538] : readHint.width = 1190 : readHint.height = 28
+        readHint.translation = [560, 514] : readHint.width = 1190 : readHint.height = 28
         readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
     end if
-    AddVodTechnicalTags(g, item, data, 560, 570)
+    AddVodTechnicalTags(g, item, data, 560, 552)
     if m.vodDetailMode = "episode"
         ep = VodVisibleNumber(EpisodeNumberText(item), item.contentId) : season = VodVisibleNumber(EpisodeSeasonKey(item))
         episodeLine = ""
@@ -3307,16 +3305,13 @@ sub RenderVodPlayableDetail(g as Object)
         info.translation = [560, 650] : info.width = 1000 : info.height = 42
         info.text = episodeLine : info.font = ThemeFont(20, true) : info.color = THEME_MUTED()
     end if
-    if m.vodDetailRegion = "play"
-        playRing = g.CreateChild("Poster")
-        playRing.uri = "pkg:/images/ui/pill_white.9.png"
-        playRing.translation = [558, 818] : playRing.width = 344 : playRing.height = 76
-        playRing.blendColor = "0xFFFFFF77"
-    end if
-    playBg = g.CreateChild("Poster")
-    playBg.uri = "pkg:/images/ui/pill_white.9.png"
+    playBg = g.CreateChild("Rectangle")
     playBg.translation = [560, 820] : playBg.width = 340 : playBg.height = 72
-    playBg.blendColor = Tern(m.vodDetailRegion = "play", THEME_ACCENT(), "0x101F38E8")
+    playBg.color = Tern(m.vodDetailRegion = "play", THEME_ACCENT(), "0x101F38E8")
+    if m.vodDetailRegion = "play"
+        playRing = g.CreateChild("FocusFrame")
+        playRing.translation = [560, 820] : playRing.frameWidth = 340 : playRing.frameHeight = 72
+    end if
     playIc = g.CreateChild("Poster")
     playIc.uri = "pkg:/images/ui/play.png"
     playIc.translation = [632, 842] : playIc.width = 28 : playIc.height = 28
@@ -3335,32 +3330,32 @@ end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
     data = m.vodDetailData
-    posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x39BBFFFF"
-    pBg = g.CreateChild("Rectangle")
-    pBg.translation = [104, 92] : pBg.width = 260 : pBg.height = 390 : pBg.color = "0x081321FF"
-    poster = g.CreateChild("Poster")
-    poster.translation = [104, 92]
-    SetupVodDetailPoster(poster, item, data, 260, 390)
+    layout = ResolveVodDetailLayout(item, data, true)
+    RenderVodDetailArtwork(g, layout)
+    textWidth = 1750 - layout.textX
     title = g.CreateChild("Label")
-    title.translation = [410, 96] : title.width = 1340 : title.height = 68
-    title.text = VodSeriesHeading(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
+    title.id = "vodDetailTitle"
+    title.translation = [layout.textX, 96] : title.width = textWidth : title.height = 100
+    title.wrap = true : title.maxLines = 2 : title.ellipsisText = "..."
+    title.text = VodSeriesHeading(item, data) : title.font = ThemeFont(36, true) : title.color = THEME_TEXT()
     meta = g.CreateChild("Label")
-    meta.translation = [410, 164] : meta.width = 1340 : meta.height = 34
+    meta.id = "vodDetailMetadata"
+    meta.translation = [layout.textX, 206] : meta.width = textWidth : meta.height = 34
     meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_ACCENT_LT()
     synopsis = g.CreateChild("Label")
-    synopsis.translation = [410, 212] : synopsis.width = 1340 : synopsis.height = 190
+    synopsis.id = "vodDetailSynopsis"
+    synopsis.translation = [layout.textX, 252] : synopsis.width = textWidth : synopsis.height = 130
     synText = VodSynopsis(item, data)
     m.vodSynopsisText = synText
     if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
     if synText = "" then synText = "Sin sinopsis disponible."
     synopsis.text = synText
     synopsis.font = ThemeFont(19, false) : synopsis.color = "0xE2E8F0FF"
-    synopsis.wrap = true : synopsis.maxLines = 6
+    synopsis.wrap = true : synopsis.maxLines = 4
     if m.vodSynopsisText <> "" and not m.vodDetailLoading and m.vodSeasonRequest = invalid
-        synopsis.height = 176
+        synopsis.height = 130
         readHint = g.CreateChild("Label")
-        readHint.translation = [410, 389] : readHint.width = 1340 : readHint.height = 28
+        readHint.translation = [layout.textX, 386] : readHint.width = textWidth : readHint.height = 28
         readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
     end if
     AddVodTechnicalTags(g, item, data, 410, 420)
@@ -3384,16 +3379,13 @@ sub RenderVodSeriesDetail(g as Object)
     for i = firstSeason to lastSeason
         x = 104 + (i - firstSeason) * 322
         focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
-        if focused
-            sRing = g.CreateChild("Poster")
-            sRing.uri = "pkg:/images/ui/pill_white.9.png"
-            sRing.translation = [x - 2, 568] : sRing.width = 314 : sRing.height = 54
-            sRing.blendColor = "0x39BBFFFF"
-        end if
-        row = g.CreateChild("Poster")
-        row.uri = "pkg:/images/ui/pill_white.9.png"
+        row = g.CreateChild("Rectangle")
         row.translation = [x, 570] : row.width = 310 : row.height = 50
-        row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
+        row.color = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
+        if focused
+            sRing = g.CreateChild("FocusFrame")
+            sRing.translation = [x, 570] : sRing.frameWidth = 310 : sRing.frameHeight = 50
+        end if
         label = g.CreateChild("Label")
         label.translation = [x + 14, 570] : label.width = 282 : label.height = 50
         seasonLabel = "Temporada sin número"
@@ -3436,16 +3428,13 @@ sub RenderVodSeriesDetail(g as Object)
         ep = eps[i]
         y = 676 + (i - firstEp) * 62
         focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
-        if focused
-            eRing = g.CreateChild("Poster")
-            eRing.uri = "pkg:/images/ui/card_white.9.png"
-            eRing.translation = [102, y - 2] : eRing.width = 1608 : eRing.height = 60
-            eRing.blendColor = "0x39BBFFFF"
-        end if
-        row = g.CreateChild("Poster")
-        row.uri = "pkg:/images/ui/card_white.9.png"
+        row = g.CreateChild("Rectangle")
         row.translation = [104, y] : row.width = 1604 : row.height = 56
-        row.blendColor = Tern(focused, THEME_ACCENT(), "0x101F38DC")
+        row.color = Tern(focused, THEME_ACCENT(), "0x101F38DC")
+        if focused
+            eRing = g.CreateChild("FocusFrame")
+            eRing.translation = [104, y] : eRing.frameWidth = 1604 : eRing.frameHeight = 56
+        end if
         thumb = g.CreateChild("Poster")
         thumb.translation = [116, y + 3]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")

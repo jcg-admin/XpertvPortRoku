@@ -1,0 +1,49 @@
+function VodPanoramicSources(value as Dynamic) as Object
+    projected = {}
+    if Type(value) <> "roAssociativeArray" then return projected
+    ' Sólo campos panorámicos explícitos del elemento ya resuelto.
+    for each field in ["backdropUrl", "backdrop", "landscapeUrl", "landscape", "wideImage", "bannerImage", "showBackdropUrl"]
+        candidate = value[field]
+        if GetInterface(candidate, "ifString") <> invalid
+            url = candidate.Trim()
+            lower = LCase(url)
+            if Left(lower, 8) = "https://" or Left(lower, 7) = "http://" then projected[field] = url
+        end if
+    end for
+    return projected
+end function
+
+function ResolveVodDetailLayout(item as Dynamic, detail as Dynamic, seriesMode as Boolean) as Object
+    if Type(item) <> "roAssociativeArray" then item = {}
+    if Type(detail) = "roAssociativeArray"
+        if item.contentId <> invalid and detail.contentId <> invalid
+            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then detail = invalid
+        end if
+    else
+        detail = invalid
+    end if
+    panoramicItem = VodPanoramicSources(item)
+    panoramicDetail = VodPanoramicSources(detail)
+    if panoramicItem.Count() > 0 or panoramicDetail.Count() > 0
+        if panoramicDetail.Count() = 0 then panoramicDetail = invalid
+        return {item:panoramicItem, detail:panoramicDetail, width:400, height:225, textX:560}
+    end if
+    if seriesMode then return {item:item, detail:detail, width:260, height:390, textX:410}
+    return {item:item, detail:detail, width:400, height:600, textX:560}
+end function
+
+sub RenderVodDetailArtwork(g as Object, layout as Object)
+    border = g.CreateChild("Rectangle")
+    border.translation = [100, 88]
+    border.width = layout.width + 8
+    border.height = layout.height + 8
+    border.color = "0x39BBFFFF"
+    surface = g.CreateChild("Rectangle")
+    surface.translation = [104, 92]
+    surface.width = layout.width
+    surface.height = layout.height
+    surface.color = "0x081321FF"
+    poster = g.CreateChild("Poster")
+    poster.translation = [104, 92]
+    SetupVodDetailPoster(poster, layout.item, layout.detail, layout.width, layout.height)
+end sub

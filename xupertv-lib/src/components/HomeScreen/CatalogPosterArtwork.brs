@@ -89,6 +89,7 @@ sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as In
     if m.vodDetailPosterLabel <> invalid
         label = m.vodDetailPosterLabel
         label.text = "Sin portada"
+        if w > h then label.text = "Sin imagen panorámica"
         label.color = "0xA4DEFFFF"
         label.width = w
         label.height = 40
@@ -98,7 +99,9 @@ sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as In
         label.font = "font:SmallSystemFont"
         label.visible = false
     end if
-    SetupPoster(p, item, w, h, "scaleToFill", detail)
+    displayMode = "scaleToFill"
+    if w > h then displayMode = "scaleToFit"
+    SetupPoster(p, item, w, h, displayMode, detail)
     if p.uri = "" then SetVodDetailPosterState("missing")
 end sub
 
