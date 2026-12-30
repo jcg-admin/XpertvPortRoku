@@ -10,12 +10,14 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "menu-layer-red"].includes(phase));
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 let fixture = here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0];
 fixture = fixture.replace(routine(fixture, "ShowOSD"), "");
+const checkMenu = phase === "green" || phase === "menu-layer-red";
 const parts = [
+  "function CheckMenuLayer() as Boolean\nreturn " + checkMenu + "\nend function",
   ...["OnVideoState", "ObserveVideoRenderer", "ShowOSD", "RetireOsdTimer", "HideOSD"]
     .map((name) => routine(player, name)),
   fixture, here("VodResumeOsdFixture.brs"), here("../../../tests/roku/check_value.brs"),
@@ -31,8 +33,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, ["PASS", phase === "red" ? "FAIL" : "PASS", "PASS"]);
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : /FAILURES= 0\s*$/);
+  const expected = ["PASS", phase === "red" ? "FAIL" : "PASS", "PASS"];
+  if (checkMenu) expected.push(...(phase === "menu-layer-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS"] : Array(5).fill("PASS")));
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : phase === "menu-layer-red" ? /FAILURES= 4\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

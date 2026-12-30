@@ -34,9 +34,23 @@ function HandleVodControlKey(key as String) as Boolean
     controls = ["vodSeekBackHint", "vodPlayPauseHint", "vodSeekForwardHint", "vodOptionsHint"]
     target = m.top.FindNode(controls[m.vodControlIndex])
     if target = invalid then return false
-    m.vodControlHighlight.translation = target.translation
-    m.vodControlHighlight.width = target.width
-    m.vodControlHighlight.height = target.height
+    left = target.translation[0]
+    top = target.translation[1]
+    right = left + target.width
+    bottom = top + target.height
+    if m.vodControlIndex = 1
+        ' El icono de Play/Pausa y su texto formulan una sola acción.
+        icon = m.top.FindNode("vodPlayRing")
+        if icon <> invalid
+            if icon.translation[0] < left then left = icon.translation[0]
+            if icon.translation[1] < top then top = icon.translation[1]
+            if icon.translation[0] + icon.width > right then right = icon.translation[0] + icon.width
+            if icon.translation[1] + icon.height > bottom then bottom = icon.translation[1] + icon.height
+        end if
+    end if
+    m.vodControlHighlight.translation = [left - 4, top - 4]
+    m.vodControlHighlight.frameWidth = right - left + 8
+    m.vodControlHighlight.frameHeight = bottom - top + 8
     m.vodControlHighlight.visible = true
     ShowOSD()
     return true

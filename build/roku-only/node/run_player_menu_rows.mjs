@@ -12,15 +12,16 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","audio-summary-red","audio-summary-green","caption-summary-red","caption-summary-green", "episode-navigation", "effective-summary-red", "effective-summary-green","direct-live-red","direct-live-green"].includes(phase));
+assert.ok(source && brs && ["red","green","audio-summary-red","audio-summary-green","caption-summary-red","caption-summary-green", "episode-navigation", "effective-summary-red", "effective-summary-green","direct-live-red","direct-live-green","quality-single-red"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const owner = read("components/VideoPlayer/PlaybackMenuRows.brs");
 const osd = phase.startsWith("audio-summary-");
 const captions = phase.startsWith("caption-summary-");
+const single = phase === "quality-single-red" || phase === "caption-summary-green";
 const parts = [
   ...(osd ? [routine(read("components/VideoPlayer/vod/VodProgressPresentation.brs"), "UpdateVodOsdMeta")] : []),
   ...["BuildPlayerMenuRows", "ActiveLabelOf"].map((name) => routine(owner, name)),
-  readFileSync(new URL("PlayerMenuRowsFixture.brs", import.meta.url), "utf8").replace("m.failures = 0", "m.failures = 0\n    m.checkDirectLiveMenu = " + phase.startsWith("direct-live-") + "\n    m.checkEffectiveSummary = " + phase.startsWith("effective-summary-") + "\n    m.checkSummary = " + osd + "\n    m.checkCaptionSummary = " + captions + "\n    m.checkEpisodeNavigation = " + (phase === "episode-navigation")),
+  readFileSync(new URL("PlayerMenuRowsFixture.brs", import.meta.url), "utf8").replace("m.failures = 0", "m.failures = 0\n    m.checkQualitySingle = " + single + "\n    m.checkDirectLiveMenu = " + phase.startsWith("direct-live-") + "\n    m.checkEffectiveSummary = " + phase.startsWith("effective-summary-") + "\n    m.checkSummary = " + osd + "\n    m.checkCaptionSummary = " + captions + "\n    m.checkEpisodeNavigation = " + (phase === "episode-navigation")),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-player-menu-rows-"));
@@ -41,8 +42,9 @@ try {
   if (phase === "episode-navigation") expected.push(...Array(6).fill("PASS"));
   if (phase.startsWith("effective-summary-")) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS","PASS"] : Array(5).fill("PASS")));
   if (phase.startsWith("direct-live-")) expected.push(...Array(2).fill(phase.endsWith("-red")?"FAIL":"PASS"));
+  if (single) expected.push(...(phase === "quality-single-red" ? ["FAIL","FAIL","PASS"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, (phase === "red" || phase === "caption-summary-red") ? /FAILURES= 3\s*$/ : (phase === "audio-summary-red" || phase === "effective-summary-red" || phase === "direct-live-red") ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(result.stdout, (phase === "red" || phase === "caption-summary-red") ? /FAILURES= 3\s*$/ : (phase === "audio-summary-red" || phase === "effective-summary-red" || phase === "direct-live-red" || phase === "quality-single-red") ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
   const renderer = routine(read("components/VideoPlayer/VideoPlayer.brs"), "RenderPlayerMenu");
   const fontDependent = /[▲▼◀▶▸✓⏸]/;
   assert.equal(fontDependent.test(renderer), phase === "red");

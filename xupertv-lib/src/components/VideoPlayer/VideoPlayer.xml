@@ -122,8 +122,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
       <Rectangle width="2" height="74" translation="[1000,932]" color="0x174D76FF" />
-      <Label text="&#x2191;&#x2193; Canal  &#x00B7;  &#x25C0; Lista  &#x00B7;  OK Men&#x00FA;  &#x00B7;  Atr&#x00E1;s Salir"
-        translation="[1018,948]" width="816" height="44" horizAlign="right" vertAlign="center" color="0xE2E8F0FF">
+      <Poster uri="pkg:/images/ui/menu.png" width="32" height="32" translation="[1442,954]" loadDisplayMode="scaleToFit" />
+      <Label text="OK: Menú" translation="[1484,948]" width="140" height="44" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/back.png" width="32" height="32" translation="[1628,954]" loadDisplayMode="scaleToFit" />
+      <Label text="Atrás: Volver" translation="[1668,948]" width="166" height="44" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
       </Label>
     </Group>
@@ -187,11 +191,8 @@
 
       <Poster id="vodPlayRing" uri="pkg:/images/ui/pill_white.9.png" width="50" height="50" translation="[892,870]" blendColor="0xFFFFFF55" />
       <Poster id="vodPlayPillBg" uri="pkg:/images/ui/pill_white.9.png" width="46" height="46" translation="[894,872]" blendColor="0x174D76FF" />
-      <Poster id="vodPlayIcon" uri="pkg:/images/ui/play.png" width="20" height="20" loadWidth="24" loadHeight="24" translation="[908,885]" loadDisplayMode="scaleToFit" visible="false" />
-      <Group id="vodPauseIcon" visible="true">
-        <Rectangle width="5" height="18" translation="[909,886]" color="0xFFFFFFFF" />
-        <Rectangle width="5" height="18" translation="[920,886]" color="0xFFFFFFFF" />
-      </Group>
+      <Poster id="vodPlayIcon" uri="pkg:/images/ui/play.png" width="28" height="28" loadWidth="64" loadHeight="64" translation="[904,881]" loadDisplayMode="scaleToFit" visible="false" />
+      <Poster id="vodPauseIcon" uri="pkg:/images/ui/pause.png" width="28" height="28" loadWidth="64" loadHeight="64" translation="[904,881]" loadDisplayMode="scaleToFit" visible="true" />
 
       <Label id="vodElapsedLbl" text="0:00" translation="[304,809]" width="112" height="36" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="22" />
@@ -213,23 +214,27 @@
       </Label>
 
       <!-- Los atajos físicos se conservan; la selección usa el indicador propio. -->
-      <Rectangle id="vodControlHighlight" translation="[948,875]" width="216" height="36" color="0x174D76FF" visible="false" />
-      <Label id="vodSeekBackHint" text="Retroceder -15 s" translation="[440,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
+      <Poster id="vodSeekBackIcon" uri="pkg:/images/ui/seek_back.png" width="36" height="36" translation="[454,875]" loadDisplayMode="scaleToFit" />
+      <Label id="vodSeekBackHint" text="Retroceder" translation="[440,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label id="vodPlayPauseHint" text="Play/Pausa" translation="[948,875]" width="216" height="36" color="0xE2E8F0FF" horizAlign="left" vertAlign="center">
+      <Label id="vodPlayPauseHint" text="Reproducir/Pausa" translation="[948,875]" width="216" height="36" color="0xE2E8F0FF" horizAlign="left" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label id="vodSeekForwardHint" text="Adelantar +15 s" translation="[1180,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
+      <Poster id="vodSeekForwardIcon" uri="pkg:/images/ui/seek_forward.png" width="36" height="36" translation="[1194,875]" loadDisplayMode="scaleToFit" />
+      <Label id="vodSeekForwardHint" text="Adelantar" translation="[1180,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label id="vodOptionsHint" text="OK: Audio / Subtítulos / Calidad / Opciones" translation="[220,936]" width="1480" height="40" color="0xA4DEFFFF" horizAlign="center" vertAlign="center">
+      <Poster id="vodOptionsIcon" uri="pkg:/images/ui/menu.png" width="32" height="32" translation="[816,940]" loadDisplayMode="scaleToFit" />
+      <Label id="vodOptionsHint" text="Opciones" translation="[800,936]" width="320" height="40" color="0xA4DEFFFF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
 
+      <FocusFrame id="vodControlHighlight" translation="[888,866]" frameWidth="280" frameHeight="58" visible="false" />
+
       <!-- Ayuda de navegación debajo de las opciones. -->
-      <Label id="backHint" text="↑/↓ Controles · Atrás: volver/salir"
-        color="0xCBD5E1FF" translation="[1280,990]" width="420" height="32" horizAlign="center" vertAlign="center">
+      <Label id="backHint" text="Arriba/Abajo: controles · OK: elegir · Atrás: ocultar"
+        color="0xCBD5E1FF" translation="[1140,990]" width="600" height="32" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="20" />
       </Label>
 

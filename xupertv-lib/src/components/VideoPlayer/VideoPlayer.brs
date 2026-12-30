@@ -28,6 +28,9 @@ sub init()
     m.vodCoverPoster = m.top.FindNode("vodCoverPoster")
     m.vodTopQualLbl  = m.top.FindNode("vodTopQualLbl")
     m.vodAudioPillLbl= m.top.FindNode("vodAudioPillLbl")
+    m.vodSeekBackHint = m.top.FindNode("vodSeekBackHint")
+    m.vodSeekForwardHint = m.top.FindNode("vodSeekForwardHint")
+    m.vodPlayPauseHint = m.top.FindNode("vodPlayPauseHint")
     m.vodPlayIcon    = m.top.FindNode("vodPlayIcon")
     m.vodPauseIcon   = m.top.FindNode("vodPauseIcon")
     m.vodElapsedLbl  = m.top.FindNode("vodElapsedLbl")
@@ -338,7 +341,7 @@ sub OnVodContentSet(event as Object)
     if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = "--:--"
     m.uiPaused = false
     backHint = m.top.FindNode("backHint")
-    if backHint <> invalid then backHint.text = "Atrás: salir"
+    if backHint <> invalid then backHint.text = "Arriba/Abajo: controles · OK: elegir · Atrás: ocultar"
     m.vodUrls           = invalid
     m.vodUrlHeaders     = invalid
     m.slbDataVod        = invalid
@@ -1792,6 +1795,14 @@ sub ClearAvFeedback()
     if m.avInfo <> invalid then m.avInfo.visible = false
 end sub
 sub ShowOSD()
+    if m.menuOpen = true
+        ' Un diálogo captura la superficie, incluso si FlashAV o poke
+        ' solicitan los controles desde un aviso de pista o transporte.
+        m.osd.visible = false
+        m.liveOsd.visible = false
+        RetireOsdTimer()
+        return
+    end if
     if m.top.displayMode = "embedded" or m.top.displayMode = "vod-mini"
         m.osd.visible = false
         m.liveOsd.visible = false
@@ -1805,6 +1816,11 @@ sub ShowOSD()
         UpdateClock(invalid)
         UpdateVodOsdMeta()
         UpdateVodProgress(CurPos())
+        if m.vodSeekBackHint <> invalid and m.vodSeekForwardHint <> invalid
+            interval = SeekIntervalPreference().ToStr() + " s"
+            m.vodSeekBackHint.text = "Retroceder " + interval
+            m.vodSeekForwardHint.text = "Adelantar " + interval
+        end if
         m.osd.visible = true
         vdLog = 0
         if m.video <> invalid and m.video.duration <> invalid then vdLog = m.video.duration
@@ -3321,9 +3337,14 @@ sub RenderPlayerMenu()
     end if
     m.playerMenu.visible = true
     m.menuRows = BuildPlayerMenuRows()
+    if m.menuSubMode = "quality"
+        for each row in m.menuRows
+            if row.id = "quality" and row.hasSub <> true then m.menuSubMode = "" : exit for
+        end for
+    end if
 
     scrim = m.playerMenu.CreateChild("Rectangle")
-    scrim.width = 1920 : scrim.height = 1080 : scrim.color = "0x08132199"
+    scrim.width = 1920 : scrim.height = Tern(m.osdMode = "vod", 790, 1080) : scrim.color = "0x08132199"
 
     hasSub = (m.menuSubMode <> "")
     if m.menuSubMode <> "audio"
@@ -3345,9 +3366,18 @@ sub RenderPlayerMenu()
     PANEL_X = Int((1920 - TOTAL_W) / 2)
     ROW_H = 66
     ROW_STEP = 74
-    PANEL_H = 176 + m.menuRows.Count() * ROW_STEP
+    mainVisible = m.menuRows.Count()
+    if mainVisible > 7 then mainVisible = 7
+    firstMain = m.menuCursor - Int(mainVisible / 2)
+    if firstMain < 0 then firstMain = 0
+    maxFirstMain = m.menuRows.Count() - mainVisible
+    if firstMain > maxFirstMain then firstMain = maxFirstMain
+    lastMain = firstMain + mainVisible - 1
+    PANEL_H = 176 + mainVisible * ROW_STEP
     if PANEL_H < 480 then PANEL_H = 480
     PANEL_Y = Int((1080 - PANEL_H) / 2)
+    ' Reserva inferior para subtítulos; también limita el subpanel más alto.
+    if m.osdMode = "vod" then PANEL_Y = 64
 
     panelBorder = m.playerMenu.CreateChild("Poster")
     panelBorder.uri = "pkg:/images/ui/card_white.9.png"
@@ -3379,9 +3409,9 @@ sub RenderPlayerMenu()
     hdrSub.color = THEME_MUTED()
     hdrSub.ellipsisText = "..."
 
-    for i = 0 to m.menuRows.Count() - 1
+    for i = firstMain to lastMain
         r = m.menuRows[i]
-        ry = PANEL_Y + 114 + i * ROW_STEP
+        ry = PANEL_Y + 114 + (i - firstMain) * ROW_STEP
         foc = (i = m.menuCursor)
         rbg = m.playerMenu.CreateChild("Rectangle")
         rbg.translation = [PANEL_X + 26, ry]
@@ -3464,9 +3494,9 @@ sub RenderPlayerMenu()
         sacc.translation = [SUB_X + 16, PANEL_Y + 34] : sacc.width = 4 : sacc.height = 40 : sacc.color = THEME_ACCENT_LT()
 
         subTitleMap = {
-            audio: "IDIOMA / AUDIO",
+            audio: "AUDIO",
             subs: "SUBTÍTULOS",
-            subcfg: "SYNC Y TAMAÑO LOCAL",
+            subcfg: "TAMAÑO Y SINCRONIZACIÓN",
             screen: "FORMATO DE PANTALLA",
             quality: "CALIDAD DE VIDEO"
         }
@@ -3517,6 +3547,19 @@ sub RenderTrackPanel()
 
     if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
     if m.menuSubCursor < 0 then m.menuSubCursor = 0
+    if m.menuSubMode = "audio"
+        audioRows = m.menuSubItems
+        captionRows = GetSubListForMode("subs")
+    else
+        audioRows = GetSubListForMode("audio")
+        captionRows = m.menuSubItems
+    end if
+    visibleRows = audioRows.Count()
+    if captionRows.Count() > visibleRows then visibleRows = captionRows.Count()
+    if visibleRows > 6 then visibleRows = 6
+    if visibleRows < 1 then visibleRows = 1
+    panelHeight = 150 + visibleRows * 78
+    panelY = 64 + Int((726 - panelHeight) / 2)
     for each mode in ["audio", "subs"]
         columnX = 185
         title = "AUDIO"
@@ -3525,18 +3568,18 @@ sub RenderTrackPanel()
             title = "SUBTÍTULOS"
         end if
         activeColumn = m.menuSubMode = mode
-        items = GetSubListForMode(mode)
-        if activeColumn then items = m.menuSubItems
+        items = audioRows
+        if mode = "subs" then items = captionRows
         panel = m.playerMenu.CreateChild("Rectangle")
-        panel.translation = [columnX, 150]
-        panel.width = 760 : panel.height = 780
+        panel.translation = [columnX, panelY]
+        panel.width = 760 : panel.height = panelHeight
         panel.color = "0x101F38FF"
         accent = m.playerMenu.CreateChild("Rectangle")
-        accent.translation = [columnX + 24, 180]
+        accent.translation = [columnX + 24, panelY + 30]
         accent.width = 5 : accent.height = 40
         accent.color = Tern(activeColumn, THEME_ACCENT(), THEME_MUTED())
         header = m.playerMenu.CreateChild("Label")
-        header.translation = [columnX + 43, 180]
+        header.translation = [columnX + 43, panelY + 30]
         header.width = 690 : header.height = 40
         header.font = FormatMenuText("", 28, true)
         header.color = THEME_ACCENT_LT()
@@ -3552,14 +3595,14 @@ sub RenderTrackPanel()
         end if
         first = cursor - 3
         if first < 0 then first = 0
-        maxFirst = items.Count() - 7
+        maxFirst = items.Count() - 6
         if maxFirst < 0 then maxFirst = 0
         if first > maxFirst then first = maxFirst
-        last = first + 6
+        last = first + 5
         if last >= items.Count() then last = items.Count() - 1
         for j = first to last
             item = items[j]
-            y = 240 + (j - first) * 78
+            y = panelY + 90 + (j - first) * 78
             focused = activeColumn and j = cursor
             bg = m.playerMenu.CreateChild("Rectangle")
             bg.translation = [columnX + 24, y]
@@ -3613,7 +3656,7 @@ sub RenderTrackPanel()
         end for
     end for
     hint = m.playerMenu.CreateChild("Label")
-    hint.translation = [185, 860]
+    hint.translation = [185, panelY + panelHeight - 55]
     hint.width = 1550 : hint.height = 45
     hint.font = FormatMenuText("", 21, false)
     hint.color = THEME_ACCENT_LT()

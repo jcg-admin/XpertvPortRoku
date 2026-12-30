@@ -100,6 +100,9 @@ sub UpdateVodProgress(posn as Dynamic)
     end if
     if m.vodPlayIcon <> invalid then m.vodPlayIcon.visible = isPaused
     if m.vodPauseIcon <> invalid then m.vodPauseIcon.visible = not isPaused
+    if m.vodPlayPauseHint <> invalid
+        if isPaused then m.vodPlayPauseHint.text = "Reproducir" else m.vodPlayPauseHint.text = "Pausar"
+    end if
     if m.vodElapsedLbl <> invalid
         m.vodElapsedLbl.text = "--:--"
         if validPosition then m.vodElapsedLbl.text = FmtTime(Int(p))
