@@ -178,19 +178,19 @@ function VodSecondaryLine(item as Object, data as Dynamic) as String
     return out
 end function
 
-function VodDetailTitle(item as Dynamic, detail as Dynamic) as String
+function VodDetailTitle(item as Dynamic, detail as Dynamic, fallback = "Sin título" as String) as String
     if Type(item) = "roAssociativeArray"
         title = FirstVodTitleText(item)
         if title <> "" then return title
     end if
     if Type(detail) = "roAssociativeArray"
         if Type(item) = "roAssociativeArray" and item.contentId <> invalid and detail.contentId <> invalid
-            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then return "Sin título"
+            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then return fallback
         end if
         title = FirstVodTitleText(detail)
         if title <> "" then return title
     end if
-    return "Sin título"
+    return fallback
 end function
 function FirstVodTitleText(source as Object) as String
     for each field in ["name", "title"]
@@ -198,8 +198,17 @@ function FirstVodTitleText(source as Object) as String
         kind = LCase(Type(value))
         if kind = "string" or kind = "rostring"
             text = value.Trim()
-            if text <> "" then return text
+            if text <> "" and text <> SafeStr(source.contentId) then return text
         end if
     end for
     return ""
+end function
+
+function VodVisibleNumber(text as String, identity = invalid as Dynamic) as String
+    text = text.Trim()
+    if text = SafeStr(identity) then return ""
+    for i = 1 to Len(text)
+        if Instr(1, "0123456789", Mid(text, i, 1)) = 0 then return ""
+    end for
+    return text
 end function
