@@ -661,7 +661,9 @@ mediciones de memoria, red o tiempo en Roku.
 
 b8fc556d proyecta insignias rectangulares independientes del foco
 y texto del idioma: ACTIVA sólo nativa confirmada, ELEGIDA para
-SRT o índice TS seleccionado, APAGADOS, CARGANDO o NO DISP.
+SRT o índice TS seleccionado, APAGADOS, CARGANDO o NO DISP. En ec287174, APAGADOS exige Off observado;
+SOLICITADO identifica una orden local no confirmada. El modo desconocido
+no acredita subtítulos apagados: 5/5 dirigidos, sin cambiar el modo CC.
 según estado propio. El foco no transfiere la marca efectiva;
 no se presenta SRT elegido como render nativo acreditado. RED
 11 PASS/6 FAIL a GREEN 17/17; vecinos 15/11/6/7 separados.
