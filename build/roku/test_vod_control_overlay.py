@@ -29,11 +29,12 @@ class VodControlOverlayTest(unittest.TestCase):
         px, py, pr, pb = bounds(panel)
         self.assertTrue(64 <= px < pr <= 1856 and 670 <= py < pb <= 1026)
         names = ("osdTitle", "osdProgram", "vodBarBoxBg", "vodSeekBackHint",
-                 "vodPlayPauseHint", "vodSeekForwardHint", "vodOptionsHint", "backHint")
+                 "vodPlayPauseHint", "vodSeekForwardHint", "vodOptionsHint", "backHint", "avInfo")
         for name in names:
             x, y, right, bottom = bounds(self.node(name))
             with self.subTest(name=name):
                 self.assertTrue(px <= x < right <= pr and py <= y < bottom <= pb)
+        self.assertLessEqual(bounds(self.node("avInfo"))[2], bounds(self.node("backHint"))[0])
         timeline_bottom = bounds(self.node("vodBarBoxBg"))[-1]
         self.assertTrue(all(bounds(self.node(name))[1] >= timeline_bottom
                             for name in ("vodSeekBackHint", "vodPlayPauseHint", "vodSeekForwardHint")))

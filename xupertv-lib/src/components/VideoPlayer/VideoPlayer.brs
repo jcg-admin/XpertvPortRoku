@@ -304,18 +304,18 @@ sub OnVodContentSet(event as Object)
     m.progressFill.width = 0
     m.progressFill.visible = true
     if m.progressKnob <> invalid
-        m.progressKnob.translation = [420, 935]
+        m.progressKnob.translation = [420, 819]
         m.progressKnob.visible = false
     end if
     if m.progressKnobHalo <> invalid
-        m.progressKnobHalo.translation = [416, 931]
+        m.progressKnobHalo.translation = [416, 815]
         m.progressKnobHalo.visible = false
     end if
     if m.vodElapsedLbl <> invalid then m.vodElapsedLbl.text = "0:00"
     if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = "--:--"
     m.uiPaused = false
     backHint = m.top.FindNode("backHint")
-    if backHint <> invalid then backHint.text = "OK Menú   ·   « Retroceder  ·  Adelantar »   ·   Play/Pausa   ·   Atrás Salir"
+    if backHint <> invalid then backHint.text = "Atrás: salir"
     m.vodUrls           = invalid
     m.vodUrlHeaders     = invalid
     m.slbDataVod        = invalid
