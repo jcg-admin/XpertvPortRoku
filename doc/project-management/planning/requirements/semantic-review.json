@@ -2144,6 +2144,69 @@
       "indexed_sha256": "21638d350f9e0ec9c9463afbcd29183c5eeee160587cc5c776bc15f9b8a3208e",
       "disposition": "scope_boundary",
       "basis": "Revisión documental sobre 57e9f2ee: Receipt AS-IS R01-01 conserva SHA exacto del parche; fuente común 561b6bd RunProxy/AccumulateAndBuild/IngestManifest muestra MAX_KEEP24, tres lecturas, AddSeg rechaza retroceso y callbacks OnProxyReady/OnProxyError de dueño local. Padre privado61fa6c ausente, no equivale a identidad remota, reconstrucción de segmentos ni release de listener físico."
+    },
+    {
+      "unit": "XPR-KU-00035",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "9f3ea2985f3964cc83160d1e2c531a387a0f34fe7d92470db13caa7deb96ce1e",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Se comprobaron los cuatro blobs originales de 1c03939f como datos separados (Installer y Bridge, ZIP v3 y Manguangua); sus identidades distintas y los recibos de procedencia delimitan construcción histórica, reconstrucción experimental y propuesta operativa. No se ejecutó ni redistribuyó ningún original; no se atribuye el proceso histórico al Modelo B."
+    },
+    {
+      "unit": "XPR-KU-00037",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "05205035296fd48247ea4ec49a82acd75a11d50619142a4a2171d036ea23f6e2",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Build/profile.json de 9b99313 confirma SDK8.0.428/net48 1.0.3, C#5, AnyCPU, WinExe, deterministic y optimize por perfil; no hay csproj/sln/lock versionados en ese corte. Los recibos exec05 optimized/diagnostic declaran cinco artefactos idénticos por perfil, q02-pending conserva cuatro PE bloqueados sin ejecución W03. No se repitió construcción ni se acredita N4 nuevo."
+    },
+    {
+      "unit": "XPR-KU-00038",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "2504cc0528628415f42cec6a13b187ffe04030194d77256ec17f93c7d973ae8a",
+      "disposition": "model_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Se inspeccionaron cuatro proyectos inc0009: Bridge/Installer optimized y diagnostic, todos net48/C#5 WinExe AnyCPU deterministic true, inclusión implícita false y optimize diferenciado. Son la materialización de la hipótesis declarativa, no receta original ni justificación para exigir Locator, Source Link o MicroBuild; no se activó un target ni se construyó paquete."
+    },
+    {
+      "unit": "XPR-KU-00039",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "37bd61688f8099b68d4482a6f88db1d12b06da81fba932ef7d5a8ab1c27e56b7",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre e58f9f27: La propuesta coord0014 exige identidades, fuentes, TDD, dos construcciones comparables, recursos/ZIP/CIL y separación N4/N5. Los registros q02-pending, exec05 e inc0009 demuestran por qué las condiciones deben evaluarse por corte/perfil, y no transfieren resultados. Design-time y targets se mantienen sujetos a autorización; no se cambia Quality Gate ni se otorga permiso de ejecución."
+    },
+    {
+      "unit": "XPR-KU-00042",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "479f760c61aa57858ce1afe821a65ae76dfa581d2376a171787762a751138878",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Integration-contract inc0011 XPR-W01-HIST-ZIP-0001 conserva política coord0017, revisión/perfil y bytes reales, hard link local no overwrite y sin .NET; target sólo propuesta. Green.log 13/13 y regression.log 12+7 PASS; admisiones reales y negativos son evidencia recibida, no se ejecutó constructor ni se generó ZIP. No autoriza target compartido o distribución Modelo B."
+    },
+    {
+      "unit": "XPR-KU-00045",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "c12cc9fa620136aa2b358b9f9b5e98b1c8ab86d5be693cba2cb568ed8a5907b7",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Receipt coord0025 declara 59 rutas, seis checksums, 25 patches y 55 pruebas de referencia; BLD04 provisional 76 entradas, 11 controles, ZIP 1498949 bytes, cero builds históricos repetidos. Fachada PE32 v2 siete pruebas, 22 regresiones normal/optimizada, cuatro staging, cero PE emitidos; AP not_activated. Se cotejó recibo, no se repitió construcción ni se habilita AP/PE-transition."
+    },
+    {
+      "unit": "XPR-KU-00046",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "dcdc2795080a5e2d66a8124f3d01d78b412713748b52a40a2bd1c61dbe87b0ff",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Receipt coord0027 registra 89 postimágenes/seis checksums y proposal-receipt 18 pre/postimágenes; AP-transition no aplicado, shared_activation=false. Node-env-green dos pruebas, private-gates-replay limitado a restauración y sondas efímeras; license-disposition seis avisos únicos no resueltos y legal_approval=false. No se reejecutó npm, instalación compartida o compilación."
+    },
+    {
+      "unit": "XPR-KU-00047",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "11cd66215eab7177fa10ed7ad514c3ee52a4fe57e973c7336a1e2cc07df50f0a",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e58f9f27: Dotnet-receipt coord0028 conserva SDK8.0.428/net48, dos hashes de compilador y roundtrip byte-identical; build-summary fija 74992ee0, ocho csc, cuatro perfiles y pares idénticos, ocho PE32, ocho fallas Restore y cero compilaciones MSBuild. Son resultados privados históricos reportados; no se reaccedió SDK ni recompiló, no acredita Windows, equivalencia histórica o AP."
+    },
+    {
+      "unit": "XPR-KU-00048",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "8ac03d6782872e402b50e699edcce0034f98e6d6447f6fbe9b42e8283a5c9a19",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre e58f9f27: Disposition y msbuild-comparison coord0030 conservan ocho perfiles y 682/682 registros CIL exactos frente a Roslyn, hash total PE distinto; ocho construcciones MSBuild y cuatro pares, evidencia provisional. Rechazo de fixture Installer 2P/9F y TDD D04 acotado, sin OTA/X01; no se volvió a ejecutar Roslyn, MSBuild o Windows, no se transfiere admisión al producto vigente."
     }
   ],
   "bounded_replay": {
