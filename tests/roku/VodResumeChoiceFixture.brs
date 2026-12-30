@@ -8,12 +8,14 @@ function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dyna
 end function
 function FakeResumeDialog() as Object
     m.dialogCount++
-    return {id:m.dialogCount, ObserveField:ResumeObserve, UnobserveField:ResumeUnobserve, IsSameNode:ResumeSame}
+    return {id:m.dialogCount, denied:m.denied, observed:[], removed:[], ObserveField:ResumeObserve, UnobserveField:ResumeUnobserve, IsSameNode:ResumeSame}
 end function
 function ResumeObserve(field as String, callback as String) as Boolean
-    return true
+    m.observed.Push({field:field, callback:callback})
+    return m.denied <> field
 end function
 sub ResumeUnobserve(field as String)
+    m.removed.Push(field)
 end sub
 function ResumeSame(node as Object) as Boolean
     return m.id = node.id
@@ -60,10 +62,13 @@ sub Main()
     m.navIdx = 0
     m.starts = 0
     m.dialogCount = 0
+    m.denied = ""
     StartVodDetailPlayback("choose")
     first = m.vodDetailWarning
     check_value("Stored progress offers choice without starting", true, m.starts = 0 and first.buttons[0] = "Continuar viendo" and first.buttons[1] = "Reproducir desde el principio")
+    check_value("Only the containing Scene owns the native dialog", true, m.top.scene.dialog.IsSameNode(first) and first.observed.Count() = 2)
     OnVodResumeChoice(ResumeEvent(first,0))
+    check_value("Retirement removes both field observers before closure", true, first.removed.Count() = 2 and first.removed[0] = "buttonSelected" and first.removed[1] = "wasClosed" and first.close and m.vodDetailWarning = invalid and m.vodResumeChoice = invalid)
     check_value("Continue sends one title-scoped request", true, m.starts = 1 and m.sent.mode = "resume" and m.sent.seriesId = "season" and m.sent.position = 81)
     OnVodResumeChoice(ResumeEvent(first,0))
     check_value("Repeated callback cannot start twice", 1, m.starts)
@@ -77,5 +82,19 @@ sub Main()
     m.vodDetailItem = {contentId:"other"}
     OnVodResumeChoice(ResumeEvent(old,0))
     check_value("Changing title revokes earlier choice", 2, m.starts)
+    m.vodDetailItem = {contentId:"episode"}
+    m.vodDetailOverlay.visible = true
+    StartVodDetailPlayback("choose")
+    obsolete = m.vodDetailWarning
+    StartVodDetailPlayback("choose")
+    successor = m.vodDetailWarning
+    check_value("Replacement retires both old observers", true, obsolete.removed.Count() = 2 and obsolete.close and not successor.IsSameNode(obsolete))
+    OnVodResumeChoice(ResumeEvent(obsolete,0))
+    check_value("Retired callback cannot consume successor", true, m.starts = 2 and m.vodDetailWarning.IsSameNode(successor))
+    RetireVodDetailWarning()
+    check_value("Explicit retirement clears successor observers", true, successor.removed.Count() = 2 and successor.close and m.vodDetailWarning = invalid)
+    m.denied = "wasClosed"
+    StartVodDetailPlayback("choose")
+    check_value("Observer registration failure cannot publish an unowned dialog", true, m.starts = 3 and m.sent = invalid and m.vodDetailWarning = invalid and m.vodResumeChoice = invalid and m.top.scene.dialog.IsSameNode(successor))
     print "FAILURES=";m.failures
 end sub

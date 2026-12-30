@@ -100,6 +100,7 @@ sub ResetSeries()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"synthetic-series"}
     m.vodDetailEpisodes = []
+    m.vodDetailSeasons = []
     m.capturedEpisodes = []
 end sub
 sub CheckSeriesResponseShape()
