@@ -17,16 +17,23 @@ const bodies = [...steps.map((name) => extract(scene, "sub", name)),
   ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
 assert.ok(bodies.every(Boolean));
 const scopeEnabled=scene.includes("BuildVerifiedWatchScope(");
+let bindingEnabled=false;
 if (scopeEnabled) {
   const context=readFileSync(join(sourceRoot,"source","WatchPersistenceContext.brs"),"utf8");
-  const pairs=["watch-local-v1:11:direct-code","watch-local-v1:6:masnew"];
+  bindingEnabled=context.includes("function WatchMigrationBinding(");
+  const pairs=["watch-local-v1:11:direct-code","watch-local-v1:6:masnew","watch-v1:11:direct-code3:old"];
+  const hash=pair=>"v1:"+createHash("sha256").update(pair).digest("hex");
+  pairs.push("watch-migration-v1:"+hash(pairs[0])+":"+hash(pairs[2]));
   const branches=pairs.map(pair=>`if pair = "${pair}" then return "v1:${createHash("sha256").update(pair).digest("hex")}"`);
-  bodies.push(context.replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,
+  bodies.push(context.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureMigrationRegistry()").replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,
     `function WatchScopeDigest(pair as String) as Dynamic
     ${branches.join("\n")}
     return invalid
 end function`));
 }
+bodies.push(`function CheckMigrationBinding() as Boolean
+return ${bindingEnabled}
+end function`);
 bodies.push(`function CheckActivationWatchScope() as Boolean
 return ${scopeEnabled}
 end function`);
@@ -44,7 +51,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(scopeEnabled?11:8).fill("PASS");
+  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?13:scopeEnabled?11:8).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
 } finally {

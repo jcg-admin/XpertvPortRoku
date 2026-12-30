@@ -384,6 +384,7 @@ sub OnRenewActive(event as Object)
         portalCode: portalCode,
         watchScope: nextWatchScope,
         watchMigrationScope: pendingWatchMigration,
+        watchMigrationBinding: WatchMigrationBinding(pendingWatchMigration, nextWatchScope),
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false

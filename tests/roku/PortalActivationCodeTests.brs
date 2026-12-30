@@ -1,8 +1,13 @@
 function v4a26() as Boolean
-    return false
+    return m.priorSession <> invalid
 end function
 function v4a25() as Object
+    if m.priorSession <> invalid then return m.priorSession
     return {}
+end function
+function FixtureMigrationRegistry() as Dynamic
+    ' Simula imposibilidad de almacenamiento después de renovar la sesión.
+    return invalid
 end function
 sub FixtureRetirePlayback(name as String)
 end sub
@@ -119,6 +124,15 @@ sub Main()
 
     RunActivation({portalCode:"direct-code"})
     check_value("Missing user still rejects activation", true, not m.completed and m.failure = "portal_activation_response_invalid")
+    if CheckMigrationBinding()
+        oldScope = WatchScopeDigest(WatchScopePair("direct-code", "old"))
+        m.priorSession = {portalCode:"direct-code",userId:"old",watchScope:oldScope}
+        RunActivation({userId:"new",portalCode:"direct-code"})
+        check_value("Owned renewal persists proven migration binding after rotation",true,m.completed and oldScope<>invalid and m.session.watchMigrationScope=oldScope and m.session.watchMigrationBinding<>invalid and m.session.watchMigrationBinding=WatchMigrationBinding(oldScope,m.session.watchScope))
+        m.priorSession = m.session
+        check_value("Renewal-provided binding stays readable with rotated identity",oldScope,CurrentWatchScope())
+        m.priorSession = invalid
+    end if
     m.operations = []
     m.failure = invalid
     m.missingKit = true
