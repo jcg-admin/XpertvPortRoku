@@ -236,7 +236,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - storage-preferences-boundary / Library/Video
      - LAB0011 reinicio reportado; d0010cb4 y 0025d7bd elección/posición/duración local. Reabrir/reiniciar con minuto confirmado; cero explícito o sin dato.
-     - PR39 elección reanudar/reiniciar y progreso. ab019c4d/16c5f81d contexto proveedor26/26 y retención7/7, sin login; HOME local b141818e 13/13 consume progreso admitido. Falta retirar progreso, reinicio/reapertura reales; físico NOT_RUN.
+     - PR39 elección/progreso; contexto proveedor26/26 y retención7/7. 184d8d36 retira únicamente progreso incompleto seleccionado, diálogo Cancelar primero y revalidación contexto/título/temporada/posición; 20/20, 125 vecinos separados. Reapertura/reinicio y almacenamiento físico NOT_RUN.
    * - RES-02 / P0
      - parcial
      - live-vod-attempt-state / Video/Audio
@@ -271,7 +271,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail inicialmente sin destinos acreditados; TO-BE destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - Manual/fin con opt-in temporizado10s, previa confirmación; temporada adyacente cargada y resolución itemData a5afebe6, límite estricto8267527b Home84/84, regresiones47/47. Falta aviso antes del fin fiable por posición (no cuenta regresiva tras fin como equivalente), cancelación/seek/pausa/OSD y físico NOT_RUN.
+     - Navegación adyacente y modo temporizado previos. d0928fc6/f474e6b7 proyectan aviso no modal últimos10 s de tiempo multimedia confirmado, foco explícito y cancelación del dueño exacto; productor14/14, Home97/97 separados. No es reloj de pared; dispositivo NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -286,12 +286,12 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-pagination-owner / Catalog
      - PR31 integrado; run_search_result_owner.mjs. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
-     - PR31 recuperación de página parcial y dueño de consulta integrados; run_search_result_owner y SearchCatalog. f1d7321d/34927d67 en 92f32def restauran búsqueda y paginación de dueño vigente (12/12, vecinos 50/50 y 15/15); falta composición integral y filtros/sugerencias reales. Físico NOT_RUN.
+     - PR31 recuperación parcial, f1d7321d/34927d67 búsqueda/retorno. 21ff239e filtros Todos/Películas/Series sobre filas admitidas y consulta/orden/páginas intactos: 26/26, CatalogState19, demanda15 y parcial50 separados. Falta evaluación integral con proveedor/foco real; físico NOT_RUN.
    * - HOME-01 / P1
      - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - b141818e integrado local 92f32def: shelf Continuar viendo + Explorar catálogo, unión única progreso incompleto/historial admitido, revalida contexto/serie antes de reanudar explícitamente; 13/13 dirigidos. Integrado local 92f32def, sin hosted; retirar progreso y filas adicionales honestas pendientes; c2eb40e2 favorito multimedia local separado 17/17. Físico NOT_RUN. 55b06677 en c49ed102 proyecta descriptor mínimo de historial para Continuar viendo (18/18); 40797f95 aísla registro legado malformado de vista y escritura válida (10/10), sin purga retroactiva.
+     - Shelf Continuar viendo con progreso admitido, favoritos tipados y descriptor mínimo previos. 184d8d36 retiro explícito único progreso sin historial/favoritos (20/20, misma población RES-01). Restan filas adicionales honestas, presentación integral y navegación física; NOT_RUN.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
@@ -316,7 +316,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado, PR37–39 integrados. 4d457629 candidato previo con CI hospedada en curso; eca791e4 integra localmente nuevas pruebas/implementación detalle y seek, no acredita revisión combinada. RTM VISTA PREVIA, LAB-0013 no seleccionado; gate/físico pendientes.
+     - LAB-0012 congelado, PR37–39 integrados. 9d373b48 integra localmente tres frentes P0 con resultados dirigidos y compilación separada; combinado/hosted exactos pendientes, no aprobación integral. RTM VISTA PREVIA y LAB-0013 no seleccionado.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -784,3 +784,44 @@ CI local/hosted se registran después de recibir resultados de
 cada frente. No se requiere perfil, login, sincronización ni
 autenticación propia. Los oráculos físicos son separados y
 todavía NOT_RUN, sin aceptación. LAB-0013 no seleccionado.
+
+POST de los tres refinamientos P0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En 9d373b48b4aca10f95607a77d84fff11ce4d5c42 se recibieron
+e integraron localmente los tres frentes. El refinamiento previo
+consta en d5765aec; no se cambia retroactivamente su cronología.
+
+* RES-01, 184d8d36: desde el shelf Continuar viendo, diálogo
+  Cancelar primero y acción explícita de retirar el avance. Se
+  revalida propietario, contexto técnico, tipo/título/temporada y
+  posición guardada; se elimina sólo el registro incompleto
+  inequívoco, no historial ni favoritos ni datos de otro contexto.
+  Si la escritura no se confirma y conserva sus propios bytes,
+  revierte y refresca sólo tras éxito. 20/20 dirigidos, 125 vecinos
+  separados.
+* CAT-03, 21ff239e: Todos/Películas/Series proyectan filas admitidas
+  preservando consulta, orden crudo, paginación y foco inequívoco.
+  Vacío por filtro no equivale a consulta sin resultados ni
+  agotamiento. Mantiene recuperación de página parcial y demanda;
+  26/26 dirigidos y CatalogState19/19, demanda15/15, parcial50/50
+  como poblaciones separadas.
+* SER-02, d0928fc6/f474e6b7: productor emite aviso sólo con
+  posición/duración nativas confirmadas y destino concreto dueño
+  de la reproducción. Home presenta de forma no modal los últimos
+  10 s de tiempo multimedia, no reloj de pared, y consume mando
+  sólo con foco explícito. Revalida destino al elegir, retira por
+  contexto, diálogo, error/pausa/seek y conserva cancelación del
+  propietario exacto; no confundir con el temporizador de oferta
+  posterior al fin del modo opt-in. Productor14/14 y Home97/97
+  separados.
+
+Los frentes reportaron compilación de fuentes por separado;
+no constituyen una nueva calificación combinada. CI combinada
+y hospedada del corte integrador siguen pendientes. Se mantienen
+las brechas de Inicio completo, preferencias restantes, caché
+transversal, recuperación multimedia y revisión visual. No
+ejecutar ni afirmar proveedor real, audibilidad, glifos, tiempo
+observado en televisor ni mando físico: NOT_RUN. No se modifica
+la aceptación ni se elige LAB-0013; no perfiles/login propios,
+RTM VISTA PREVIA por ancestro pendiente.
