@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green", "envelope-red", "envelope-green", "conflict-green", "privacy-green", "registration-red", "registration-green"].includes(phase));
+assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green", "envelope-red", "envelope-green", "conflict-green", "privacy-green", "registration-red", "registration-green", "decoded-registration"].includes(phase));
 const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
@@ -22,7 +22,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalSetupOwnershipTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-") + "\n    m.checkEnvelopeDiagnosis = " + phase.startsWith("envelope-") + "\n    m.checkConflictDiagnosis = " + (phase === "conflict-green") + "\n    m.checkPrivateError = " + (phase === "privacy-green") + "\n    m.checkRegistration = " + phase.startsWith("registration-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-") + "\n    m.checkEnvelopeDiagnosis = " + phase.startsWith("envelope-") + "\n    m.checkConflictDiagnosis = " + (phase === "conflict-green") + "\n    m.checkPrivateError = " + (phase === "privacy-green") + "\n    m.checkRegistration = " + phase.startsWith("registration-") + "\n    m.checkDecodedRegistration = " + (phase === "decoded-registration"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -38,6 +38,7 @@ try {
   if (phase === "conflict-green") expected.push("PASS");
   if (phase === "privacy-green") expected.push("PASS", "PASS");
   if (phase.startsWith("registration-")) expected.push(...Array(4).fill(phase === "registration-red" ? "FAIL" : "PASS"));
+  if (phase === "decoded-registration") expected.push(...Array(2).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (expected.filter((result) => result === "FAIL").length) + "\\s*$", "m"));
 } finally {
