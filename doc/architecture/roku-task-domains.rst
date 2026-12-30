@@ -693,7 +693,7 @@ usuario, sincronización remota ni autenticación propia. La
 integración de ese candidato y la verificación física se
 adjudican por separado.
 
-En la integración local posterior 621ae1df, la proyección de
+En la integración local posterior 92f32def, la proyección de
 Continuar viendo de b141818e y 5aa64610 se ubica junto a su
 consumidor en ``components/HomeScreen/HomeContinueWatching.brs``;
 HomeScreen.xml importa el colaborador y HomeScreen conserva la
@@ -705,3 +705,14 @@ continúa como colaborador del mismo propietario; su recuperación
 se verifica por separado. Esta propiedad concreta ejemplifica SRP
 sin crear una capa de perfiles. El corte local contiene los cambios,
 pero no acredita todavía una campaña combinada ni CI hospedada.
+
+El candidato local 608c0af3 incorpora preferencias de audio de
+Ajustes al consumidor nativo mediante 99e64201/00ebf11c y
+80e1602c. El contrato separa idioma preferido, solicitud y pista
+efectiva, mantiene la selección manual y limita la heurística
+TS a modo automático. 7077c3cd preserva el dueño pausado y
+aplaza la sustitución de fuente hasta una acción explícita de
+Play; eaca2e27 conserva la indeterminación HEVC cuando los
+datos de capacidad no concuerdan. Estas fronteras no introducen
+dependencias de Bridge ni perfiles. Preferencia del usuario
+local no equivale a cuenta ni a sincronización remota.

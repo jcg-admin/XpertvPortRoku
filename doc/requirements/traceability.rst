@@ -191,7 +191,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
      - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
-     - PR39: foco/viewport/overlay. En 089ab233, 68dc0734 separa selección y foco rectangular; 8d95052e restaura dimensiones nativas del spinner. Settings84 dirigidos, runner portable 901cbead 45 distintos, integrado local 621ae1df. Falta revisión visual transversal y dispositivo HD/FHD/4K: NOT_RUN.
+     - PR39; 089ab233 foco/viewport/Settings84, 901cbead45 portable. 685a58ef separa regiones de encabezado Home/Live y añade marco de foco acotado sin cambiar selección. Falta auditoría de todas pantallas/HD/FHD/4K y mando físico NOT_RUN.
    * - UX-03 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -231,7 +231,7 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - native-media-selection / Media
      - Selección declarada/nativa y ensayos HLS/MP4/TS sintéticos. Matriz AVC/HEVC por equipos, no asumir decode ni dependencia Bridge.
-     - DirectPlay y evidencia codec/altura/AVC integrados: run_codec_identity, run_vod_score_capability, run_avc_capability_evidence, run_vod_variant_height. Loopback histórico 4 formatos ≠ decodificación Roku. Falta selección efectiva AVC/HEVC por variante real, límites equipo y autonomía; físico NOT_RUN. Spike transcode separado.
+     - DirectPlay, run_codec_identity/avc_capability/variant_height. eaca2e27 (16 controles) mantiene HEVC indeterminado ante contradicción de capacidad genérica y Main/Main10 específicos; no garantiza UHD ni excluye ruta admisible. Físico y variantes reales NOT_RUN, spike separado.
    * - RES-01 / P0
      - parcial
      - storage-preferences-boundary / Library/Video
@@ -241,17 +241,17 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - live-vod-attempt-state / Video/Audio
      - Propiedad, elección y progreso locales en 4b4ee655. Cambiar calidad/audio y error preserva pausa, posición/pistas; aviso retirado rechazado.
-     - 089ab233: seek/pausa con dueño; c806c113/b653646a restauran idioma explícito confirmado; ba9c4f75 integrado local 621ae1df revalida unicidad/idioma del ID; no acreditar variante o pista audible. Falta continuidad integral ante fallo y cambio de fuentes; físico NOT_RUN.
+     - 7077c3cd conserva renderer pausado y difiere cambio calidad/fuente TS hasta Play explícito del dueño; usa posición confirmada si seek pendiente, 9 dirigidos y42 vecinos. Restauración idioma/audio/subs local; continuidad y render nativos físicos NOT_RUN.
    * - AUD-01 / P0
      - parcial
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - PR39 inventario/observación; en 089ab233, d7852b5f liga elección manual al motor, c806c113 restaura idioma confirmado; ba9c4f75 integrado local 621ae1df revalida ID único, 15/15 dirigidos. aa92961f reproduce entrada manual productiva 4/4. Audio oído/posición real y recuperación de fallo físicos NOT_RUN.
+     - 92f32def restauración efectiva15/15 y entrada manual productiva4/4; 99e64201 preferencia real automática/español/inglés, solicitud única con idioma comprobado; 80e1602c seis guardas TS, sin forzar ordinal. Audio oído/posición/fallo físicos NOT_RUN.
    * - AUD-02 / P0
      - parcial
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - Misma frontera audio15/15 y seams de elección manual locales, no duplicar población para serie. Falta cambio efectivo al cambiar episodio/variante y audibilidad e idioma físicos; LAB0011 histórico, NOT_RUN posterior.
+     - Misma frontera nativa y preferencia, 80e1602c respeta elección explícita y usa heurística TS sólo modo automático (6). No duplica pruebas de película como serie; idioma real y audibilidad por episodio, cambio variante y recuperación físicos NOT_RUN.
    * - SUB-01 / P0
      - parcial
      - subtitle-position-boundary / Audio
@@ -286,22 +286,22 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - catalog-pagination-owner / Catalog
      - PR31 integrado; run_search_result_owner.mjs. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
-     - PR31 recuperación de página parcial y dueño de consulta integrados; run_search_result_owner y SearchCatalog. f1d7321d/34927d67 en 621ae1df restauran búsqueda y paginación de dueño vigente (12/12, vecinos 50/50 y 15/15); falta composición integral y filtros/sugerencias reales. Físico NOT_RUN.
+     - PR31 recuperación de página parcial y dueño de consulta integrados; run_search_result_owner y SearchCatalog. f1d7321d/34927d67 en 92f32def restauran búsqueda y paginación de dueño vigente (12/12, vecinos 50/50 y 15/15); falta composición integral y filtros/sugerencias reales. Físico NOT_RUN.
    * - HOME-01 / P1
      - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - b141818e integrado local 621ae1df: shelf Continuar viendo + Explorar catálogo, unión única progreso incompleto/historial admitido, revalida contexto/serie antes de reanudar explícitamente; 13/13 dirigidos. Integrado local 621ae1df, sin hosted; retirar progreso, filas adicionales honestas y favoritos multimedia pendientes; físico NOT_RUN.
+     - b141818e integrado local 92f32def: shelf Continuar viendo + Explorar catálogo, unión única progreso incompleto/historial admitido, revalida contexto/serie antes de reanudar explícitamente; 13/13 dirigidos. Integrado local 92f32def, sin hosted; retirar progreso y filas adicionales honestas pendientes; c2eb40e2 favorito multimedia local separado 17/17. Físico NOT_RUN.
    * - LIVE-01 / P1
      - parcial
      - scenegraph-navigation-controls / Catalog/SceneGraph
      - 77b7ad0a último canal confirmado; run_live_preview_owner.mjs. Restaurar dueño elegible sin sintonía accidental; logo/nombre y favorito coherentes.
-     - Último canal por contexto técnico 2921d4f5 13/13 y vecinos10/15/25 integrados, run_last_live_scope, run_live_item_observer_owner. Falta vista previa/composición completa y búsqueda canal, imagen/sonido/avance y foco; entrada Favoritos aún puede sintonizar automáticamente. Físico NOT_RUN.
+     - Último canal por contexto técnico 2921d4f5 13/13 y vecinos10/15/25 integrados, run_last_live_scope, run_live_item_observer_owner. Falta vista previa/composición completa y búsqueda canal, imagen/sonido/avance y foco; c2eb40e2 local elimina sintonía automática al entrar en Favoritos; aún falta acreditar imagen/sonido/avance y mando físico NOT_RUN.
    * - SET-01 / P1
      - parcial
      - storage-preferences-boundary / SceneGraph/Library
      - e42f6744 ocho categorías/acciones existentes; no toggles ficticios. Preferencias tipadas reales, persistencia, foco, datos completos.
-     - 089ab233: separación foco/selección, diagnóstico almacenamiento sólo cuenta registros válidos (853b06e7), estado sin bytes/disco inventados; Settings84 dirigidos, 901cbead runner45 distintos, integrado local 621ae1df. Falta preferencias funcionales restantes y acciones de almacenamiento; físico NOT_RUN.
+     - 089ab233 Settings84/runner45; 00ebf11c expone preferencia audio aplicada por 99e64201, guarda/verifica valor antes de éxito, automático/español/inglés. Restan preferencias reanudar, intervalo seek, calidad, subtítulos/tamaño/offset, pantalla, caché y experiencia física.
    * - SET-02 / P1
      - parcial
      - connectivity-diagnostics-provenance / Network/SceneGraph
@@ -311,12 +311,12 @@ P0 de implementación técnicamente ejecutables y los gates vigentes.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. Falta matriz transversal contextos, favoritos por tipo y nuevos consumidores; físico NOT_RUN.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - PR37–39 integrados5f79d730; 089ab233 local QA58/58 y BSC app9/lib135 PASS. 621ae1df integra Home, búsqueda y seguimientos localmente; no transfiere QA combinada ni CI hospedada nueva. RTM VISTA PREVIA por ancestro ausente; LAB0013 no seleccionado, gate/físico pendientes.
+     - PR37–39 integrados 5f79d730; 089ab233 QA58/58 y BSC app9/lib135 PASS. Candidato 608c0af3 preserva árboles de integración corregidos, sin hosted ni verificación combinada nueva. RTM VISTA PREVIA, LAB0013 no seleccionado; gate/físico pendientes.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -558,14 +558,14 @@ conservan su integración; este avance posterior aún no está
 publicado ni cualificado de forma combinada. Físico NOT_RUN;
 LAB-0013 no seleccionado. La RTM conserva VISTA PREVIA.
 
-Integración local 621ae1df (posterior a 089ab233)
+Integración local 92f32def (posterior a 089ab233)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Se comprobó por ascendencia de Git la incorporación local de
 ba9c4f75, 901cbead, b141818e, 34927d67 y aa92961f. El
 despacho de 089ab233 distinguía esos candidatos separados:
 esta revisión los integra, sin atribuir CI hospedada ni verificación
-combinada a 621ae1df por ello. La proyección Continuar viendo
+combinada a 92f32def por ello. La proyección Continuar viendo
 13/13 se aloja finalmente bajo la propiedad de HomeScreen:
 HomeContinueWatching.brs importado por su XML (5aa64610),
 no en el archivo compartido CatalogSelection.brs; 34927d67
@@ -581,3 +581,63 @@ la QA 58/58 y BSC app9/lib135 de 089ab233 al corte posterior.
 Faltan validación combinada, CI hospedada, restantes capacidades
 funcionales/visuales y verificaciones físicas. LAB-0013 no
 seleccionado; RTM permanece VISTA PREVIA.
+
+Corte local de transporte, idioma y geometría
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La corrección de mensajes Git de commits inéditos conserva sus
+árboles exactos, comprobados contra el mapa de identidades local.
+El corte original 621ae1df corresponde a 92f32def; los incrementos
+originales de preferencia/audio 91f0c434 y e2ff1fc3 corresponden
+a 99e64201 y 00ebf11c. Las identidades originales permanecen
+en custodia local, sin reescribir refs remotas; no se citan como
+ancestros de 608c0af3. La integración local no equivale a hosted.
+
+7077c3cd difiere cambios de calidad/fuente TS cuando el renderer
+está pausado, hasta Play explícito del mismo dueño; ante seek
+no resuelto utiliza progreso confirmado. Nueve controles dirigidos
+y 42 vecinos, poblaciones distintas. eaca2e27 (16 controles)
+conserva HEVC indeterminado ante evidencia contradictoria de
+rechazo genérico y aceptación específica Main/Main10; esto no
+garantiza UHD ni descarta alternativas admisibles.
+
+99e64201 persiste idioma local validado con recuperación ante
+fallo (RED 3 PASS/5 FAIL, GREEN 15/15; 26 vecinos separados); pide sólo una pista nativa única de idioma explícito en
+modo elegido y preserva selección manual. 00ebf11c expone
+Ajustes automático, español e inglés y verifica el valor guardado
+(10/10 de preferencia; 15/15 navegación y 7/7 widgets por separado,
+geometría HD/FHD simulada).
+80e1602c (seis controles) limita la heurística TS de español
+a modo automático; selección explícita conserva su índice.
+685a58ef separa regiones de encabezado y marco de foco de
+Home/Live; no acredita composición física transversal.
+
+Persisten ajustes de reanudación, intervalo seek, calidad,
+subtítulos/tamaño/offset y pantalla, limpieza exclusiva de
+caché, aviso antes del fin confirmado, Inicio integral y la auditoría visual; la nueva selección de
+favoritos multimedia necesita integración/verificación combinada. Todos los resultados
+audibles, glifos y mando físico siguen NOT_RUN. La revisión independiente de alcance de 608c0af3 dio 77/77 PASS;
+si una selección diferida pierde elegibilidad antes de Play, falta
+explicar el rechazo sin consumir silenciosamente la acción. La
+verificación combinada completa y hosted siguen pendientes. No se
+selecciona LAB-0013.
+
+6615df37 corrige la frontera de Home: sólo comprobar la proyección
+Continuar viendo si la fila seleccionada le pertenece; la navegación
+ordinaria de episodio y cierre de ficha no dependen de ese contexto.
+Los controles se conservan en la población dirigida del propietario,
+sin atribuir validación física.
+
+Catalog entregó en el candidato local c2eb40e2 favoritos por tipo:
+pestañas Canales/Películas/Series, sin sintonizar al entrar; acción
+explícita y propietaria de guardar/quitar. El grupo VOD separado
+conserva canales y otros contextos técnicos, distingue el mismo
+ID por tipo, rechaza operación cancelada, aviso retirado, fila
+sustituida, bloqueo o fallo de escritura. RED 0/11, GREEN ampliado
+17/17; vecinos separados: alcance favoritos12, storage3, Live
+preview25, Home13, Search12, episodio84, arte17 y caché página24,
+todos PASS según el especialista; BSC biblioteca 134 insumos.
+No sumar a las poblaciones previas. La entrega está separada del
+corte 608c0af3, en recepción local por Coordinación; no atribuir
+CI combinada ni hosted antes de observar su nueva identidad.
+Físico NOT_RUN, no aceptación ni LAB-0013.
