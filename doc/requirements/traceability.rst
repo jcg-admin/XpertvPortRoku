@@ -1663,3 +1663,59 @@ Los cuatro P1 mantienen sus criterios físicos correspondientes.
 No usar estas observaciones dependientes del instalable como
 prerrequisito circular de emitir el artefacto. 27 etiquetas,
 19 claves y 23 P0 sin aceptación integral se conservan.
+
+Integración hospedada y opciones condicionales materializadas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PR #49: head 3b94b8caca8b184f1d198082b282e41780784edc,
+merge ea393076eb7ab09fdfeadad2db933828c8bdd307 y árbol
+b75364401d072d340b5214d29d557b33cbfb552f coincidente.
+CI 52720624403 verify SUCCESS y limpieza 52721256833
+verify/cleanup SUCCESS comprobadas en el conector.
+Resultados locales sobre el corte exacto: 402 controles CI,
+151 invocaciones dirigidas, replay 362/362 e histórico121/121;
+poblaciones distintas, no aceptación integral.
+
+Candidato posterior local 925b3fa7fa6a41a08ac4f377b14361150e8a4256
+(árbol f2c94062be6f769b1c951ef4c31ffdc245e4751f) incorpora
+las siguientes opciones condicionadas, que ahora sustituyen
+las limitaciones de AS-IS documentadas en la sección anterior:
+
+* UX-02 / scenegraph-navigation-controls: 6e308246 añade rail
+  compacto mediante acción enfocable en vistas de catálogo,
+  preserva selección, cardinalidad y preferencia; Live conserva
+  geometría fija. 14 controles dirigidos locales. a67c0337
+  actualiza arnés legado con el controlador Live real,
+  conserva sintonía explícita, verificación de grid 15 y 16
+  controles reportados en modos separados. No confundir
+  corrección de fixture con función nueva.
+* 7ce152e3 corrige recomposición del rail antes de pintar
+  favoritos por tipo: recupera geometría compacta de catálogo
+  sin mover preview Live, cambiar dueño ni iniciar reproducción.
+  RED1P2F a GREEN3/3 local, otro modo dirigido en CI.
+* CAT-03/HOME-01 / catalog-pagination-owner y
+  application-state-restoration: aa363a0f ofrece hasta tres
+  títulos reales del historial VOD admitido del contexto
+  vigente, texto máximo96, deduplicación insensible a mayúsculas,
+  sin IDs técnicos, filas bloqueadas ni historial ajeno.
+  Revalida autorización/título al elegir y sólo entonces
+  solicita búsqueda; cancelar o cambiar contexto no consulta.
+  25 controles dirigidos y 31 reportados en poblaciones
+  del incremento; no afirmar tendencias ni títulos populares
+  del proveedor, que siguen condicionados a datos reales.
+
+Coordinación recuperó privadamente el artefacto de baseline
+con huella exacta comprobada (prefijo 7d69), mediante Library.
+No se publica el archivo ni se incorpora al historial;
+su comprobación de custodia no sustituye evidencia del nuevo
+corte. Admisión se verifica exclusivamente con las identidades
+y contratos completos en el expediente autorizado.
+
+Se conserva 27 etiquetas/19 claves, 23 P0 sin aceptación
+integral. El candidato posterior requiere sus propios controles
+exactos, no hereda CI hospedada de PR #49. Los P1 condicionales
+recién materializados aún requieren prueba de mando, foco,
+visibilidad y datos autorizados cuando corresponda. Sin
+promoción por este registro, RTM VISTA PREVIA sin nueva
+exportación. Instalación, aceptación física y publicación
+estable permanecen independientes.
