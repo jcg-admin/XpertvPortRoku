@@ -165,6 +165,10 @@ def merge_receipt(git, api, pr, number, branch, head, base, ref, disposition, re
                  and len(parents) == 2 and parents[1].get("sha") == head
                  and commit.get("tree", {}).get("sha") == git("rev-parse", head + "^{tree}"),
                  "Merged genealogy or tree differs; stop without rollback")
+    message = commit.get("message")
+    expected_subject = f"Merge pull request #{number} from {REPO.split('/')[0]}/{branch}"
+    flow.require(isinstance(message, str) and message.splitlines()[:1] == [expected_subject],
+                 "Unexpected hosted merge subject; stop without rollback")
     actual_base = parents[0].get("sha")
     flow.require(isinstance(actual_base, str) and flow.exact_oid(actual_base),
                  "Unexpected merged first parent")
@@ -191,7 +195,7 @@ def merge_receipt(git, api, pr, number, branch, head, base, ref, disposition, re
                 head=head, reviewed_base=base, actual_base=actual_base,
                 base_advanced_inside_reviewed_head=actual_base != base,
                 develop=develop, tree=commit["tree"]["sha"], cleanup=cleanup,
-                merge_method="merge",
+                merge_method="merge", hosted_merge_subject=expected_subject,
                 residual_work_branch=observed, remote_delete=False)
 
 
