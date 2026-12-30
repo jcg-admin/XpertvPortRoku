@@ -241,7 +241,8 @@ permanece separado; no se reconstruye ni sustituye.
 Conciliaciones de preimagen pendientes
 --------------------------------------
 
-El corte f742bd0a conserva las 36 unidades changed_or_ambiguous.
+El corte f742bd0a conserva las 36 unidades pendientes de
+conciliación con changed_or_ambiguous.
 Las preimágenes indexadas se recuperaron por Git y SHA-256; no
 falta su identidad histórica. El problema es el cambio de la
 representación vigente, o la falta de evidencia que permita
