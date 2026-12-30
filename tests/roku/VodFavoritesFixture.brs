@@ -123,8 +123,10 @@ sub Main()
     if m.categories.Count() > 2 then ChooseCat(2)
     check_value("Series with equal child ID is a distinct favorite", true,m.items.Count() = 1 and m.items[0].name = "Series")
     m.navIdx = 1 : m.region = "grid" : m.catIdx = 0 : m.gridIdx = 0
+    m.vodDetailMode = ""
+    m.player.visible = false
     m.categories = [{name:"Todas"}] : m.items = [{contentId:"new",name:"New movie"}] : m.gridState = "ready"
-    if m.vodFavList <> invalid then ShowVodFavoriteOptions()
+    if m.vodFavList <> invalid then HandleRemoteKey("options")
     dialog = m.vodFavoriteDialog
     check_value("Favorite requires explicit cancel-first dialog", true,dialog <> invalid and dialog.buttons[0] = "Cancelar")
     SelectFavoriteAction(dialog)
