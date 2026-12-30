@@ -90,6 +90,7 @@ REVIEWED_RECIPE_FILES = (
     "build/roku/embedded_phase_contract.py", "build/roku/embedded_inner_provenance.py",
     "build/roku/laboratory_profiles.py", "build/roku/lab0011-profile.json",
     "build/roku/lab0011_qualification.py",
+    "build/roku/lab0012-profile.json", "build/roku/lab0012_qualification.py",
 )
 
 
