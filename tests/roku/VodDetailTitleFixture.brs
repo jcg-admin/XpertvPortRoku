@@ -2,6 +2,7 @@ sub Main()
     m.failures = 0
     if IncludeEpisodeCards()
         CheckHorizontalEpisodeCards()
+        print "FAILURES=";m.failures
         return
     end if
     CheckTitle("Movie preserves the selected catalog name", "movie", {name:"Selected"}, {name:"Alternate"}, "Selected")
@@ -21,6 +22,7 @@ sub Main()
     CheckSynopsisProvenance()
     CheckExpandedSynopsis()
     CheckSynopsisReaderOwnership()
+    print "FAILURES=";m.failures
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data

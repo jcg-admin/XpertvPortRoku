@@ -15,6 +15,9 @@ LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
 PORTAL_PREFLIGHTS = [
     "run_bundled_portal_resource.mjs green",
     "run_portal_activation_code.mjs green",
+    "run_portal_scene_recovery.mjs boundary-green",
+    "run_portal_scene_recovery.mjs signal-owner",
+    "run_portal_scene_recovery.mjs cooldown-storage-green",
     "run_portal_retry_rearm.mjs access-green",
 ]
 RUNNERS = (
@@ -258,6 +261,11 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_bundled_portal_resource.mjs|build/roku-only/node/run_portal_activation_code.mjs|build/roku-only/node/run_portal_retry_rearm.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -e "$3" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_portal_scene_recovery.mjs)
+    [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -f "$3/fixture-staged" ] || exit 2
+    case "$4" in boundary-green|signal-owner|cooldown-storage-green) ;; *) exit 2 ;; esac
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_portal_setup_ownership.mjs|build/roku-only/node/run_portal_stale_recovery.mjs)

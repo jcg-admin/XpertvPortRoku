@@ -22,7 +22,7 @@ end function
 sub SetupPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String)
     node.width = w : node.height = h
 end sub
-sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String)
+sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String, container = invalid as Dynamic, retireOnHide = false as Boolean)
     SetupPoster(node,item,w,h,mode)
 end sub
 sub RetireGridPosterArtwork()
@@ -104,4 +104,5 @@ sub Main()
     if frames.Count()=1 then valid=FrameMatches(frames[0],522,0,58,64)
     check_value("Right to favorite outlines only the star cell",true,valid)
     check_value("Presentation cannot retune or move active channel",1,m.gridIdx)
+    print "FAILURES=";m.failures
 end sub
