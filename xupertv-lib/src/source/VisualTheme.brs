@@ -39,7 +39,7 @@ function TextW(s as String, size as Integer) as Integer
     eff = ThemeScaledSize(size)
     return Int(Len(s) * eff * 0.56)
 end function
-function RAIL_W_COLLAPSED() as Integer : return 300 : end function
+function RAIL_W_COLLAPSED() as Integer : return 152 : end function
 function RAIL_W_EXPANDED()  as Integer : return 300 : end function
 function Tern(cond as Boolean, a as Dynamic, b as Dynamic) as Dynamic
     if cond then return a

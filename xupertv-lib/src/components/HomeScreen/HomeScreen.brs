@@ -56,6 +56,8 @@ sub init()
     m.navIdx      = 1
     m.navCursor   = 1
     m.pendingEnter = false
+    m.railCompactRequested = false
+    m.railToggleFocused = false
     m.region      = "nav"
     m.categories  = []
     m.catIdx      = 0
@@ -1672,7 +1674,22 @@ end sub
 
 sub RenderRail()
     railOn = (m.region = "nav")
-    w = RAIL_W_EXPANDED()
+    navId = m.NAV[m.navIdx].id
+    ' La vista previa Live usa coordenadas absolutas; no desplazarla.
+    canCompact = not IsLiveSection(navId) and navId <> "settings"
+    if not canCompact then m.railToggleFocused = false
+    compact = canCompact and m.railCompactRequested = true
+    w = Tern(compact, RAIL_W_COLLAPSED(), RAIL_W_EXPANDED())
+    if m.railLayoutWidth <> w
+        m.railLayoutWidth = w
+        m.tileGridSignature = ""
+    end if
+    m.content.translation = [w,0]
+    m.railExtraContentWidth = RAIL_W_EXPANDED()-w
+    rowX = Tern(compact,8,26)
+    rowWidth = Tern(compact,w-16,248)
+    m.top.FindNode("railGlass").width = w-26
+    m.top.FindNode("railGlassBorder").width = w-22
     m.top.FindNode("railBg").width  = w
     m.top.FindNode("railBg").color  = THEME_BG()
     m.top.FindNode("railLine").translation = [w - 1, 0]
@@ -1680,14 +1697,34 @@ sub RenderRail()
     shadow = m.top.FindNode("railShadow")
     shadow.translation = [w, 0]
     shadow.visible = true
-    m.brandGroup.visible = true
-    m.top.FindNode("brandMini").visible = false
+    m.brandGroup.visible = not compact
+    m.top.FindNode("brandMini").visible = compact
+    footer = m.top.FindNode("buildFooter")
+    footer.translation = [rowX,996]
+    footer.width = rowWidth
+    toggle = m.top.FindNode("railToggle")
+    toggle.translation = [rowX,822]
+    toggleBg = m.top.FindNode("railToggleBg")
+    toggleBg.width = rowWidth
+    toggleBg.blendColor = Tern(canCompact, THEME_ACCENT(), THEME_SURFACE())
+    toggleFrame = m.top.FindNode("railToggleFrame")
+    toggleFrame.frameWidth = rowWidth
+    toggleFrame.visible = canCompact and railOn and m.railToggleFocused = true
+    toggleLabel = m.top.FindNode("railToggleLabel")
+    toggleLabel.width = rowWidth
+    toggleLabel.text = Tern(compact,"Ampliar menú","Contraer menú")
+    if not canCompact then toggleLabel.text = "Menú fijo"
+    toggleLabel.color = Tern(canCompact,THEME_TEXT(),THEME_MUTED())
+    toggleLabel.font = ThemeFont(Tern(compact,17,20),true)
     RefreshFavCategoryLabel()
     for i = 0 to m.NAV.Count() - 1
         active  = (i = m.navIdx)
-        focused = railOn and (i = m.navCursor)
+        focused = railOn and (i = m.navCursor) and m.railToggleFocused <> true
         frame = m.top.FindNode("navFrame" + i.ToStr())
-        if frame <> invalid then frame.visible = focused
+        if frame <> invalid
+            frame.visible = focused
+            frame.frameWidth = rowWidth
+        end if
         bg = m.navBgs[i]
         focus = m.navFocus[i]
         icon = m.navIcons[i]
@@ -1713,7 +1750,14 @@ sub RenderRail()
             lbl.color = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0xCBD5E1FF")
         end if
         lbl.visible = true
-        bg.width = 248
+        bg.width = rowWidth
+        m.navRows[i].translation = [rowX,126+i*68]
+        icon.translation = Tern(compact,[Int((rowWidth-28)/2),2],[22,13])
+        lbl.translation = Tern(compact,[0,28],[62,0])
+        lbl.width = Tern(compact,rowWidth,180)
+        lbl.height = Tern(compact,26,54)
+        lbl.horizAlign = Tern(compact,"center","left")
+        lbl.font = ThemeFont(Tern(compact,18,24),true)
     end for
 end sub
 sub RenderHeader()
@@ -1896,6 +1940,7 @@ sub RenderCategories()
     CHIP_H  = 48
     FS      = 17
     AVAIL_W = 1520
+    if m.railExtraContentWidth <> invalid then AVAIL_W += m.railExtraContentWidth
     for each placement in BuildCategoryRailLayout(m.categories, m.catIdx, FS, AVAIL_W, CategoryDisplayName)
         i = placement.index
         label = placement.label
@@ -2541,6 +2586,7 @@ sub MakeTileGrid(isPoster as Boolean)
     tileH   = Tern(isPoster, POSTER_TILE_H(), CH_TILE_H())
     labelH  = TILE_LABEL_H()
     stepX   = TILE_W() + GRID_GAP()
+    if isPoster and m.railExtraContentWidth <> invalid then stepX += Int(m.railExtraContentWidth/(GRID_COLS()-1))
     stepY   = tileH + labelH + GRID_GAP()
     cols    = GRID_COLS()
     firstIdx = m.rowOffset * cols
@@ -5167,6 +5213,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    m.railToggleFocused = false
     if i <> m.navIdx and m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
     if i <> m.navIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
@@ -5895,6 +5942,14 @@ function HandleRemoteKey(key as String) as Boolean
     return false
 end function
 sub Select_()
+    if m.region = "nav" and m.railToggleFocused = true
+        navId = m.NAV[m.navIdx].id
+        if not IsLiveSection(navId) and navId <> "settings"
+            m.railCompactRequested = m.railCompactRequested <> true
+            RenderRail() : RenderHeader() : RenderCategories() : RenderGrid()
+        end if
+        return
+    end if
     if m.region = "nav" and m.navCursor = m.navIdx and m.NAV[m.navIdx].id = "vivo" and m.catTask <> invalid then return
     if m.gridState = "error" and m.gridErrorScope = "columns" and m.NAV[m.navIdx].id = "vivo"
         if m.region = "grid" or m.region = "cats" or (m.region = "nav" and m.navCursor = m.navIdx)
@@ -6023,6 +6078,11 @@ sub PinDispatch()
     end if
 end sub
 function MoveBack() as Boolean
+    if m.region = "nav" and m.railToggleFocused = true
+        m.railToggleFocused = false
+        RenderRail()
+        return true
+    end if
     if m.region = "grid_fav"
         m.region = "grid"
         RenderGrid()
@@ -6064,6 +6124,13 @@ end function
 sub Move(d as String)
     r = m.region
     if r = "nav"
+        if m.railToggleFocused = true
+            if d = "up" or d = "left" or d = "right"
+                m.railToggleFocused = false
+                RenderRail()
+            end if
+            return
+        end if
         if d = "up"
             if m.navCursor > 0
                 m.navCursor = m.navCursor - 1
@@ -6073,6 +6140,10 @@ sub Move(d as String)
         else if d = "down"
             if m.navCursor < m.NAV.Count() - 1
                 m.navCursor = m.navCursor + 1
+                m.pendingEnter = false
+                RenderRail()
+            else if not IsLiveSection(m.NAV[m.navIdx].id) and m.NAV[m.navIdx].id <> "settings"
+                m.railToggleFocused = true
                 m.pendingEnter = false
                 RenderRail()
             end if
