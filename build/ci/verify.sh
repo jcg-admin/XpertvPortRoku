@@ -81,6 +81,7 @@ esac
 "$python" -B -m unittest discover -s tests/ci
 "$python" -B -m unittest discover -s build/ci -p "test_github_app*.py"
 "$python" -B -m unittest discover -s .agents/tools -p test_project_management_text_continuation.py
+"$python" -B -m unittest discover -s .agents/tools/tests -p test_successor_review_candidate.py
 "$python" -B -m unittest discover -s tests/toolchain -p test_environment_profiles.py
 "$python" -B -m unittest discover -s tests/toolchain -p test_windows_node_restore.py
 "$python" -B -m unittest discover -s build/roku

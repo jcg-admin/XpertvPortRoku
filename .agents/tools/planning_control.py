@@ -88,15 +88,28 @@ def check_successor_candidates(root, source):
     )
 
     candidates = json.load(source, object_pairs_hook=_unique_json_object)
-    try:
-        _candidate_git(root, "diff", "--quiet", "HEAD", "--")
-    except ValueError as exc:
-        raise ValueError("Candidate audit requires clean tracked content") from exc
-    index = json.loads(_candidate_git(root, "show", f"HEAD:{audit.INDEX}"),
+    head = _candidate_git(root, "rev-parse", "HEAD").decode().strip()
+    top = _candidate_git(root, "rev-parse", "--show-toplevel").decode().strip()
+    require(Path(top).resolve() == root.resolve(), "Candidate audit repository mismatch")
+
+    def clean():
+        try:
+            # Comparar cada frontera por separado: MM puede coincidir con HEAD.
+            _candidate_git(root, "diff", "--cached", "--quiet", "--no-ext-diff",
+                           "--no-textconv", head, "--")
+            _candidate_git(root, "diff", "--quiet", "--no-ext-diff", "--no-textconv", "--")
+        except ValueError as exc:
+            raise ValueError("Candidate audit requires clean tracked content") from exc
+        require(_candidate_git(root, "rev-parse", "HEAD").decode().strip() == head,
+                "Candidate audit checkout changed")
+
+    clean()
+    index = json.loads(_candidate_git(root, "show", f"{head}:{audit.INDEX}"),
                        object_pairs_hook=_unique_json_object)
     units = audit.index_unique(index["units"])
-    return {"candidate_identity_verified": validate_successor_candidates(
-        root, units, candidates)}
+    verified = validate_successor_candidates(root, units, candidates, head=head)
+    clean()
+    return {"candidate_identity_verified": verified}
 
 
 def main():

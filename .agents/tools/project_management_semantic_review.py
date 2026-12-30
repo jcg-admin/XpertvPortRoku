@@ -6,8 +6,6 @@ import os
 import re
 import subprocess
 
-from jsonschema import Draft202012Validator
-
 import project_management_reconciliation as audit
 
 REVIEW = "doc/project-management/planning/requirements/semantic-review.json"
@@ -52,10 +50,17 @@ def review_queue(knowledge):
 def _candidate_git(root, *args):
     """Consulta sólo objetos locales; una falta de evidencia invalida el par."""
     try:
+        # No heredar redirecciones de repositorio, índice, objetos o config.
+        env = {name: value for name, value in os.environ.items()
+               if not name.upper().startswith("GIT_")}
+        env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1",
+                   GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0",
+                   GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                   GIT_CONFIG_SYSTEM=os.devnull)
         return subprocess.check_output(
-            ["git", "--no-replace-objects", "-C", str(root), *args],
-            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
-            stderr=subprocess.PIPE,
+            ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+             "-c", "core.fsmonitor=false", "-C", str(root), *args],
+            env=env, stderr=subprocess.PIPE,
         )
     except subprocess.CalledProcessError as exc:
         raise ValueError("Candidate Git identity unavailable or unrelated") from exc
@@ -112,7 +117,7 @@ def _unique_candidate_offset(data, fragment):
     return start, end
 
 
-def validate_successor_candidates(root, units, candidates):
+def validate_successor_candidates(root, units, candidates, *, head=None):
     """Valida identidad y genealogía de pares candidatos, no su significado.
 
     No consulta ni modifica decisiones, autoridades, estados o población.
@@ -121,7 +126,11 @@ def validate_successor_candidates(root, units, candidates):
     """
     if not isinstance(candidates, list):
         raise ValueError("Candidate collection must be a list")
-    head = _candidate_git(root, "rev-parse", "HEAD").decode().strip()
+    actual_head = _candidate_git(root, "rev-parse", "HEAD").decode().strip()
+    if head is None:
+        head = actual_head
+    if head != actual_head:
+        raise ValueError("Candidate audit checkout changed")
     _candidate_commit(root, head)
     seen = set()
     occupied = {}
@@ -156,11 +165,15 @@ def validate_successor_candidates(root, units, candidates):
         path_spans.append((start, end))
         seen.add(key)
         validated.append(key)
+    if _candidate_git(root, "rev-parse", "HEAD").decode().strip() != head:
+        raise ValueError("Candidate audit checkout changed")
     return validated
 
 
 def documentary_dispositions(root, knowledge, units):
     """Aplica cada decisión únicamente a la identidad y preimagen revisadas."""
+    from jsonschema import Draft202012Validator
+
     control = audit.read(root, REVIEW)
     Draft202012Validator(audit.read(root, SCHEMA)).validate(control)
     reviews = audit.index_unique(control["reviews"], "unit")

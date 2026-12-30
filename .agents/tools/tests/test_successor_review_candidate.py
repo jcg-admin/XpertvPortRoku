@@ -3,12 +3,14 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import project_management_semantic_review as review
@@ -154,7 +156,7 @@ class SuccessorCandidateTest(unittest.TestCase):
 
         def cli(payload):
             return subprocess.run(
-                [sys.executable, "-B", str(tools / "planning_control.py"),
+                [sys.executable, "-B", "-S", str(tools / "planning_control.py"),
                  "check-successor-candidates"],
                 input=payload, text=True, capture_output=True, check=False,
             )
@@ -175,6 +177,32 @@ class SuccessorCandidateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
         self.git("checkout", "--", self.path)
+        (self.root / self.path).write_bytes(b"Staged different bytes\n")
+        self.git("add", self.path)
+        (self.root / self.path).write_bytes(b"New\nOne\nThree\n")
+        self.assertEqual(self.git("status", "--short").splitlines()[0][:2], "MM")
+        result = cli(json.dumps([self.candidate]))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.git("reset", "-q", "HEAD", "--", self.path)
+        with tempfile.TemporaryDirectory() as directory:
+            other = Path(directory) / "other"
+            self.git("clone", "-q", str(self.root), str(other))
+            (self.root / self.path).write_bytes(b"Different worktree\n")
+            with patch.dict(os.environ, {
+                "GIT_DIR": str(other / ".git"),
+                "GIT_WORK_TREE": str(other),
+                "GIT_INDEX_FILE": str(other / ".git/index"),
+                "GIT_COMMON_DIR": str(other / ".git"),
+                "GIT_OBJECT_DIRECTORY": str(other / ".git/objects"),
+                "GIT_CONFIG_COUNT": "1",
+                "GIT_CONFIG_KEY_0": "core.worktree",
+                "GIT_CONFIG_VALUE_0": str(other),
+            }):
+                result = cli(json.dumps([self.candidate]))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+            self.git("checkout", "--", self.path)
         self.assertEqual(index.read_bytes(), before)
         self.assertEqual(self.git("status", "--short"), dirty)
 
@@ -183,6 +211,26 @@ class SuccessorCandidateTest(unittest.TestCase):
         self.git("checkout", "-q", "--detach", self.new)
         self.git("replace", self.new, replacement)
         self.assertEqual(self.check([self.candidate]), ["XPR-KU-00001"])
+
+    def test_git_environment_cannot_redirect_repository(self):
+        with tempfile.TemporaryDirectory() as directory:
+            other = Path(directory) / "other"
+            self.git("clone", "-q", str(self.root), str(other))
+            self.commit(b"Current successor replaced\n")
+            with patch.dict(os.environ, {
+                "GIT_DIR": str(other / ".git"),
+                "GIT_WORK_TREE": str(other),
+                "GIT_INDEX_FILE": str(other / ".git/index"),
+                "GIT_OBJECT_DIRECTORY": str(other / ".git/objects"),
+            }):
+                with self.assertRaises(ValueError):
+                    self.check([self.candidate])
+
+    def test_rejects_mismatch_with_explicitly_pinned_head(self):
+        self.commit(b"Other\nNew\nOne\nThree\n")
+        with self.assertRaises(ValueError):
+            review.validate_successor_candidates(
+                self.root, self.units, [self.candidate], head=self.new)
 
     def test_rejects_two_units_claiming_same_successor(self):
         self.units["XPR-KU-00002"] = deepcopy(self.units["XPR-KU-00001"])
