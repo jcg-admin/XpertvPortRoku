@@ -13,6 +13,15 @@ end sub
 function IsCatAdult(category as Object) as Boolean
     return false
 end function
+sub RenderRail()
+end sub
+sub RenderHeader()
+end sub
+sub RefreshFavCategoryLabel()
+end sub
+function IsFavCat(category as Object) as Boolean
+    return false
+end function
 sub Main()
     m.failures = 0
     m.top = {focusCount:0, SetFocus:CountFocus}
@@ -32,4 +41,12 @@ sub Main()
     m.player.visible = true
     ClosePlayer()
     check_value("Ordinary player close returns Home focus", 2, m.top.focusCount)
+    m.player.visible = true
+    m.liveFullscreen = false
+    m.NAV = [{id:"favs"}] : m.navIdx = 0 : m.region = "preview"
+    m.items = ["retained favorite"] : m.gridIdx = 1 : m.rowOffset = 1
+    ShowOverlayFromHome(m.top, overlay)
+    ClearFavoritesMemory()
+    check_value("Clearing favorites does not take focus from Settings", 2, m.top.focusCount)
+    check_value("Clearing favorites retires preview and resets the view", true, not m.player.visible and m.player.control = "stop" and m.items.Count() = 0 and m.gridState = "empty" and m.region = "nav")
 end sub

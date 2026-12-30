@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 
 const [source, brs] = process.argv.slice(2);
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
-const callbacks = ["OnHalt", "ClosePlayer"].map(name => {
-  const match = home.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"));
+const callbacks = ["OnHalt", "ClosePlayer", "ClearFavoritesMemory", "ResetEmptyFavoritesView", "IsViewingFavorites"].map(name => {
+  const match = home.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end (sub|function)", "m"));
   assert.ok(match, name);
   return match[0];
 });
@@ -26,7 +26,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]),
-    ["PASS", "PASS", "PASS"]);
+    ["PASS", "PASS", "PASS", "PASS", "PASS"]);
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
