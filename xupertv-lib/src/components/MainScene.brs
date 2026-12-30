@@ -371,6 +371,7 @@ sub OnRenewActive(event as Object)
         m.homeScreen.CallFunc("RetirePlaybackContext")
     end if
     id = v4a27()
+    if nextWatchScope <> invalid then MigrateLegacyWatchContext(portalCode, nextWatchScope)
     v4a23({
         sn:         m.newSn,
         snToken:    m.newSnToken,
