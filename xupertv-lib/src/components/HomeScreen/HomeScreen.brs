@@ -4720,6 +4720,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    m.player.liveNavigationAvailable = false
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
@@ -4829,6 +4830,8 @@ sub RetireCodecWarning()
 end sub
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if idx < 0 or idx >= m.items.Count() then return
+    ' Sólo el catálogo Live posee los atajos de canal y guía.
+    m.player.liveNavigationAvailable = IsLiveSection(m.NAV[m.navIdx].id)
     if not m.recoveryInternal
         RecoveryCancel()
         m.recoveryTried = {}
@@ -5045,6 +5048,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    m.player.liveNavigationAvailable = false
     m.vodPlaybackScope = invalid
     if m.vodRetainedDetail <> invalid
         m.vodRetainedDetail = invalid
