@@ -905,6 +905,27 @@ el perfil siga pendiente o falte la prueba integral. Instalación,
 aceptación física y promoción estable siguen siendo decisiones
 independientes.
 
+Resultado de LAB-0012 y separación de cortes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La ejecución privada posterior empleó fuentes
+``2629b7a427c972ae896fead63403c9171c53f213`` y herramientas
+``06d7791b56c1eea6793a5b98209cfd7e89a6ddb0``. Se verificaron
+cuatro admisiones, la compilación de 10 entradas host y 123 de biblioteca,
+62 controles GREEN y los tres RED esperados, 402 controles completos y
+362/362 de replay. La construcción y custodia privadas quedaron
+verificadas para ese corte, no para los sucesores de desarrollo.
+
+PR 33 quedó integrado a ``develop`` en
+``3f5cf6c82688e0bdaa0e00c8965f4f3bf538ecf1``. La integración de código
+no constituye publicación del instalable ni aceptación física. VM
+permanece NOT_RUN; instalación, cualificación y promoción siguen
+separadas. Los registros de custodia se mantienen privados; aquí no se
+incluyen identidades del paquete, enlaces de custodia ni datos de usuario.
+
+El nuevo alcance de diseño visual se planifica sobre el siguiente corte;
+no modifica el artefacto LAB-0012 ni acredita las funcionalidades futuras.
+
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
