@@ -8,7 +8,7 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const utils=readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
-const names=["LastLiveLoad","SavePendingLive",...["ReadLastLiveRows","ProjectLastLiveRecord"].filter(n=>routine(home,n))];
+const names=["LastLiveLoad","SavePendingLive",...["ReadLastLiveRows","ProjectLastLiveRecord","LastLiveRegistryMatches","RestoreLastLiveRegistry"].filter(n=>routine(home,n))];
 const code=names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeRegistry()"));
 code.push(routine(utils,"SafeStr"),routine(context,"IsWatchScope"),routine(context,"WatchContextId"));
 const startup=readFileSync(join(source,"components/HomeScreen/LiveStartupRecovery.brs"),"utf8");
