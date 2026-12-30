@@ -14,44 +14,66 @@ from reviewed_git_genealogy import GIT_ENV, git
 
 TARGET = "refs/heads/intake/dot/reviewed-workflow-v2"
 WORKFLOW_PATH = re.compile(r"\.github/workflows/reviewed-candidate-[a-z0-9-]+\.yml")
+DRY_REF = "refs/xpr/reviewed-workflow/dry-run"
+URL = "https://github.com/jcg-admin/XpertvPortRoku.git"
 MAX_BUNDLE = 32 * 1024 * 1024
 
 
+EXPERIMENT_BRANCH = "feature/experimental-media-engine"
+ACTION = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[0-9a-f]{40}")
+
+
 def check_workflow(raw):
-    """Restringe la admisión a workflows de lectura; no certifica su ejecución."""
-    try:
-        from yaml import BaseLoader, YAMLError, load, parse
-        from yaml.events import AliasEvent
-    except ImportError as error:
-        raise ValueError("Trusted YAML validation is required") from error
-
-    class UniqueLoader(BaseLoader):
-        def construct_mapping(self, node, deep=False):
-            return unique_pairs((self.construct_object(key), self.construct_object(value))
-                                for key, value in node.value)
-
+    """Admite sólo el perfil JSON de YAML, sin dependencia ni ejecución."""
     text = raw.decode("utf-8")
     require(not SECRET.search(text) and not re.search(r"\bsecrets\b", text, re.I),
             "Workflow cannot request credentials")
-    try:
-        require(not any(isinstance(event, AliasEvent) or getattr(event, "anchor", None)
-                        or getattr(event, "tag", None) for event in parse(text, Loader=UniqueLoader)),
-                "Workflow YAML aliases or tags are not admitted")
-        doc = load(text, Loader=UniqueLoader)
-    except YAMLError as error:
-        raise ValueError("Invalid reviewed workflow YAML") from error
-    require(isinstance(doc, dict) and doc.get("on") in ("push", "workflow_dispatch")
-            and isinstance(doc.get("jobs"), dict) and bool(doc["jobs"]),
-            "Unsupported reviewed workflow triggers or jobs")
+    def reject_constant(_):
+        raise ValueError("Invalid JSON workflow constant")
+    doc = json.loads(text, object_pairs_hook=unique_pairs, parse_constant=reject_constant)
+    require(type(doc) is dict and set(doc) <= {"name", "on", "permissions", "jobs"},
+            "Unsupported reviewed workflow fields")
+    events = ({"push": {"branches": [TARGET.removeprefix("refs/heads/")]}},
+              {"pull_request": {"branches": [EXPERIMENT_BRANCH]}})
+    require(doc.get("on") in events and type(doc.get("jobs")) is dict and bool(doc["jobs"]),
+            "Unsupported reviewed workflow trigger or branch")
     require("permissions" in doc, "Explicit workflow read permissions are required")
     for scope in (doc, *doc["jobs"].values()):
-        require(isinstance(scope, dict), "Invalid reviewed workflow scope")
+        require(type(scope) is dict, "Invalid reviewed workflow scope")
         permissions = scope.get("permissions", {})
-        require(isinstance(permissions, dict)
-                and all(key in {"contents", "actions", "checks", "pull-requests"} and value in {"read", "none"}
-                        for key, value in permissions.items()), "Workflow permissions exceed read-only policy")
-        require(not ({"environment", "uses", "secrets"} & scope.keys()),
-                "Workflow cannot call a protected or reusable job")
+        require(type(permissions) is dict
+                and all(key in {"contents", "actions", "checks", "pull-requests"}
+                        and value in ("read", "none") for key, value in permissions.items()),
+                "Workflow permissions exceed read-only policy")
+    for job in doc["jobs"].values():
+        require(set(job) <= {"name", "runs-on", "permissions", "steps", "timeout-minutes"}
+                and job.get("runs-on") == "ubuntu-24.04" and type(job.get("steps")) is list,
+                "Workflow requires a fixed hosted runner and no protected or reusable job")
+        for step in job["steps"]:
+            require(type(step) is dict and set(step) <= {"name", "id", "run", "uses", "with", "shell", "working-directory"}
+                    and ("run" in step) != ("uses" in step), "Unsupported workflow step")
+            if "uses" in step:
+                require(matching(ACTION, step["uses"]) and not step["uses"].endswith("@" + ZERO),
+                        "Workflow action must use an exact commit pin")
+            else:
+                require(type(step["run"]) is str, "Workflow run command must be reviewed text")
+
+
+def verify_pack_inventory(quarantine, anchor, head):
+    """Exige sólo objetos alcanzables del delta; no admite carga lateral oculta."""
+    wanted = set(git(quarantine, "rev-list", "--objects", "--no-object-names",
+                     head, "^" + anchor).decode("ascii").splitlines())
+    found = set()
+    indexes = list((quarantine / "objects/pack").glob("*.idx"))
+    require(indexes, "Missing quarantined workflow pack")
+    for index in indexes:
+        for line in git(quarantine, "verify-pack", "-v", str(index)).decode("ascii").splitlines():
+            oid = line.split(" ", 1)[0]
+            if matching(OID, oid):
+                require(oid not in found, "Duplicate quarantined workflow object")
+                found.add(oid)
+    require(found == wanted, "Unexpected quarantined workflow pack objects")
+    git(quarantine, "fsck", "--strict", "--connectivity-only", "--no-reflogs", head)
 
 
 def read_admission(manifest, pin, anchor, allowed_paths):
@@ -94,7 +116,7 @@ def read_admission(manifest, pin, anchor, allowed_paths):
     return record
 
 
-def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observed_target):
+def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observed_target, publisher=None):
     """Prepara sólo un resultado local; las referencias observadas vienen del controlador."""
     record = read_admission(manifest, pin, anchor, allowed_paths)
     head = record["head"]
@@ -122,6 +144,7 @@ def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observe
                 "Reviewed workflow bundle advertised refs differ")
         git(quarantine, "bundle", "verify", str(snapshot))
         git(quarantine, "bundle", "unbundle", str(snapshot))
+        verify_pack_inventory(quarantine, anchor, head)
         # El revisor histórico invoca Git; ejecútalo sólo desde código confiable
         # y con entorno explícito, nunca desde fuentes de la cuarentena.
         audited = subprocess.run(
@@ -136,7 +159,44 @@ def admit(trusted_repo, manifest, bundle, *, pin, anchor, allowed_paths, observe
             for change in commit["changes"]:
                 check_workflow(git(quarantine, "cat-file", "blob", change["new"]))
         require(not git(quarantine, "for-each-ref"), "Quarantine unexpectedly contains references")
-        git(quarantine, "update-ref", "refs/xpr/reviewed-workflow/dry-run", head, ZERO)
-    return {"action": "already_present" if observed_target == head else "would_publish",
-            "anchor": anchor, "head": head, "target": TARGET, "manifest_sha256": pin,
-            "published": False}
+        git(quarantine, "update-ref", DRY_REF, head, ZERO)
+        receipt = {"action": "already_present" if observed_target == head else "would_publish",
+                   "anchor": anchor, "head": head, "target": TARGET, "manifest_sha256": pin,
+                   "published": False}
+        if publisher is not None:
+            publisher(quarantine, dict(receipt))
+        return receipt
+
+
+def publish_reviewed(quarantine, receipt, transport):
+    """Entrega sólo al adaptador confiable; no obtiene ni persiste credenciales."""
+    anchor, head = receipt["anchor"], receipt["head"]
+    require(receipt["target"] == TARGET and matching(OID, anchor) and matching(OID, head)
+            and git(quarantine, "rev-parse", DRY_REF).decode().strip() == head,
+            "Expected exact verified quarantine and target")
+    anchor_ref = "refs/heads/" + EXPERIMENT_BRANCH
+    common = ["-c", "http.followRedirects=false", "-c", "credential.helper=",
+              "-c", "core.hooksPath=" + str(Path(quarantine) / "disabled-hooks"),
+              "-c", "protocol.allow=never", "-c", "protocol.https.allow=always"]
+    def tips():
+        result = transport(quarantine, common + ["ls-remote", "--refs", URL, anchor_ref, TARGET])
+        seen = {}
+        for line in result.decode("ascii").splitlines():
+            oid, ref = line.split("\t", 1)
+            require(ref in (anchor_ref, TARGET) and ref not in seen and matching(OID, oid),
+                    "Unexpected remote workflow reference observation")
+            seen[ref] = oid
+        require(seen.get(anchor_ref) == anchor and seen.get(TARGET) in (None, head),
+                "Remote workflow anchor or target drift")
+        return seen.get(TARGET)
+
+    if tips() == head:
+        return "already_present"
+    push = common + ["-c", "push.followTags=false", "-c", "push.recurseSubmodules=no",
+                     "push", "--porcelain", "--no-verify"]
+    destination = [URL, head + ":" + TARGET]
+    transport(quarantine, push + ["--dry-run"] + destination)
+    require(tips() is None, "Remote reviewed workflow target changed after dry-run")
+    transport(quarantine, push + destination)
+    require(tips() == head, "Published workflow reference not confirmed")
+    return "published"
