@@ -19,6 +19,9 @@ end function
 function FixtureClockSeconds() as Integer
     return 4000
 end function
+function FixtureClock() as Object
+    return {AsSeconds:FixtureClockSeconds}
+end function
 
 function q9(values as Object, offset as Integer) as String
     return "renewal_fixture"
@@ -29,17 +32,21 @@ function FixtureExists(key as String) as Boolean
 end function
 
 function FixtureRead(key as String) as String
+    if m.lieRead=true then return "1"
     return m.timestamp
 end function
 
 function FixtureWrite(key as String, value as String) as Boolean
-    m.timestamp = value
     m.writes = m.writes + 1
+    if m.rejectWrite=true then return false
+    m.timestamp = value
     return true
 end function
 
 function FixtureFlush() as Boolean
-    return true
+    if m.flushes=invalid then m.flushes=0
+    m.flushes++
+    return m.rejectFlush<>true
 end function
 
 function FixtureRegistry() as Object
@@ -126,6 +133,7 @@ sub Main()
         check_value("Detached expiry preserves an existing pending status", true, result = invalid and status.renewing and m.registry.writes = 1)
     end if
     if m.checkSignalOwner then CheckSignalOwner(refused)
+    if m.checkCooldownStorage then CheckCooldownStorage(refused)
     print "FAILURES=";m.failures
 end sub
 
@@ -151,4 +159,59 @@ sub CheckSignalOwner(refused as String)
     m.top.scene = missingField
     result = Api_ParseOp(refused, status)
     check_value("Flat scene without a declared signal does not consume cooldown", true, result = invalid and not status.renewing and m.registry.writes = 0)
+end sub
+
+
+sub ResetCooldownStorage()
+    m.registry = {Exists:FixtureExists, Read:FixtureRead, Write:FixtureWrite, Flush:FixtureFlush, writes:0,flushes:0}
+    m.portalSessionStorageUnavailable=false
+    m.global={HasField:FixtureHasField}
+    m.top.scene={sessionStale:false,HasField:FixtureHasField}
+end sub
+sub CheckCooldownStorage(refused as String)
+    ResetCooldownStorage()
+    status={renewing:false}
+    m.registry.rejectWrite=true
+    result=Api_ParseOp(refused,status)
+    check_value("Rejected generic cooldown write cannot signal renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1)
+    check_value("Rejected cooldown write is not flushed",0,m.registry.flushes)
+    Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
+    check_value("Explicit expiry remains admissible despite cooldown failure",true,m.top.scene.sessionStale and status.renewing and m.registry.writes=1)
+
+    ResetCooldownStorage()
+    status.renewing=false
+    m.registry.rejectFlush=true
+    result=Api_ParseOp(refused,status)
+    check_value("Rejected cooldown flush cannot signal generic renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1 and m.registry.flushes=1)
+
+    ResetCooldownStorage()
+    status.renewing=false
+    m.registry.lieRead=true
+    result=Api_ParseOp(refused,status)
+    check_value("Unconfirmed cooldown readback cannot signal renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1)
+    check_value("Unobserved cooldown value is not intentionally flushed",0,m.registry.flushes)
+
+    ResetCooldownStorage()
+    status.renewing=false
+    m.registry.timestamp="malformed"
+    result=Api_ParseOp(refused,status)
+    check_value("Corrupt cooldown record cannot authorize fallback renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=0)
+
+    ResetCooldownStorage()
+    status.renewing=false
+    m.global.xprPortalSessionStorageUnavailable=true
+    result=Api_ParseOp(refused,status)
+    check_value("Uncertain technical storage prevents unrelated cooldown flush",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=0 and m.registry.flushes=0)
+    Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
+    check_value("Known explicit expiry still reaches the declared owner",true,m.top.scene.sessionStale and status.renewing and m.registry.writes=0)
+
+    if m.checkRegistryUnavailable
+        ResetCooldownStorage()
+        status.renewing=false
+        m.registry=invalid
+        result=Api_ParseOp(refused,status)
+        check_value("Unavailable cooldown registry safely rejects fallback",true,result=invalid and not m.top.scene.sessionStale and not status.renewing)
+        Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
+        check_value("Explicit expiry needs no cooldown registry",true,m.top.scene.sessionStale and status.renewing)
+    end if
 end sub

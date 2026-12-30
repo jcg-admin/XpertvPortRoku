@@ -121,6 +121,9 @@ printf '%s\n' 'Directed Roku Portal activation checks passed (separate library c
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
 "$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
+for phase in boundary-green signal-owner cooldown-storage-green; do
+    "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"
+done
 "$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/PortalRetrySchedule.brs" access-green
 printf '%s\n' 'Directed Roku Portal resource and access checks passed (separate library cohort)'
 # Esta cohorte dirigida se informa aparte del replay general.

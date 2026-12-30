@@ -15,6 +15,9 @@ function routine(body, name) {
   return match[0];
 }
 const stored = routine(session,"v4a25");
+const storageGuards=session.includes("function PortalSessionStorageUnavailable(")
+  ? ["IsPortalSessionStorageFlag","PortalSessionStorageUnavailable"].map(name=>routine(session,name))
+  : [];
 assert.equal((stored.match(/^    reg = CreateObject\(.*$/gm) ?? []).length,1);
 const fixture = name => readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
 const work = mkdtempSync(join(tmpdir(),"xpr-stored-session-"));
@@ -22,7 +25,7 @@ try {
   const entry = join(work,"Probe.brs");
   writeFileSync(entry,[
     "function AllocationFailure() as Boolean\nreturn " + (phase === "allocation") + "\nend function",
-    stored.replace(/^    reg = CreateObject\(.*$/m,"    reg = FixtureRegistry()"),
+    ...storageGuards, stored.replace(/^    reg = CreateObject\(.*$/m,"    reg = FixtureRegistry()"),
     routine(session,"v4a26"), routine(utilities,"IsValidStr"),
     routine(utilities,"SafeStr"), fixture("PortalStoredSessionFixture.brs"),
     fixture("check_value.brs")].join("\n"));

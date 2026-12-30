@@ -242,14 +242,39 @@ function v4a36(rc as String) as Boolean
     end for
     return false
 end function
+function ValidPortalCooldownTimestamp(value as String) as Boolean
+    if Len(value) = 0 or Len(value) > 10 then return false
+    for index = 1 to Len(value)
+        digit = Mid(value, index, 1)
+        if digit < "0" or digit > "9" then return false
+    end for
+    return true
+end function
+
 function v4a37(rc as String) as Boolean
     if v4a36(rc) then return true
+    ' Sólo los códigos explícitos de expiración se admiten sin cooldown.
+    ' No tocar el registro técnico si su guardado permanece incierto.
+    if PortalSessionStorageUnavailable() then return false
     reg = CreateObject(q9([164,161,132,151,153,155,165,166,164,171,133,151,149,166,155,161,160],50), v4a18())
-    now = CreateObject(q9([181,178,135,164,183,168,151,172,176,168],67)).AsSeconds()
+    if reg = invalid then return false
+    clock = CreateObject(q9([181,178,135,164,183,168,151,172,176,168],67))
+    if clock = invalid then return false
+    now = clock.AsSeconds()
+    if now <= 0 then return false
+    key = q9([153,142,160,161,127,146,142,162,161,149],45)
     last = 0
-    if reg.Exists(q9([192,181,199,200,166,185,181,201,200,188],84)) then last = Int(Val(reg.Read(q9([136,125,143,144,110,129,125,145,144,132],28))))
+    if reg.Exists(key)
+        value = reg.Read(key)
+        if not ValidPortalCooldownTimestamp(value) then return false
+        last = Val(value)
+    end if
     if now - last < 1800 then return false
-    reg.Write(q9([153,142,160,161,127,146,142,162,161,149],45), now.ToStr())
-    reg.Flush()
-    return true
+    timestamp = now.ToStr()
+    if not reg.Write(key, timestamp) then return false
+    if not reg.Exists(key) then return false
+    if reg.Read(key) <> timestamp then return false
+    if not reg.Flush() then return false
+    if not reg.Exists(key) then return false
+    return reg.Read(key) = timestamp
 end function
