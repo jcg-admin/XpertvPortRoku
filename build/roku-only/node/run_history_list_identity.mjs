@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Verifica filas de historial con un registro sintético en memoria. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -55,6 +56,7 @@ const code = [
 const dir = mkdtempSync(join(tmpdir(),"xpr-history-identity-"));
 try {
   const program = join(dir,"Probe.brs");
+  code.push(...catalogRowContextSupport(source,code));
   writeFileSync(program,code.join("\n"));
   const result = runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);

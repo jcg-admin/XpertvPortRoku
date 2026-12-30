@@ -35,6 +35,12 @@ if (cacheHelpers.length) {
 }
 if (app.includes("AdmitVodEpisodes(")) {
   code.push(metadataSource("VodSeasonPresentation.brs"));
+  if (app.includes("VodCatalogRowContextAllowed(")) {
+    const context = metadataSource("VodCatalogPageData.brs");
+    const validator = context.match(/^function VodCatalogRowContextAllowed\([^\n]*\)[\s\S]*?^end function/m);
+    assert.ok(validator,"VodCatalogRowContextAllowed");
+    code.push(validator[0]);
+  }
   const restriction = metadataSource("ProtocolAndParentalControls.brs");
   code.push(restriction.match(/^function HasVodSeasonRestrictionShape\([^\n]*\)[\s\S]*?^end function/m)[0]);
   for (const name of ["IsAvailableVodSeasonRow", "IsLocked"]) {

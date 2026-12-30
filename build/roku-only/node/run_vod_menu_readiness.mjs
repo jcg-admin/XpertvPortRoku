@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -78,6 +79,7 @@ if (progress) {
     .map((name) => routine(home, name)));
   parts.push(...["BuildVodEpisodeNavigation","HasPlayableEpisodeId","IsAvailableVodSeasonRow","IsLocked","IsCatAdult"].map(name=>routine(home,name)));
   parts.push(restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),read("source/VodSeasonPresentation.brs"));
+  parts.push(...catalogRowContextSupport(source,parts));
   if (probeStop) {
     oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
     oldFixture = oldFixture.replace(routine(oldFixture, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));

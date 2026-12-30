@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Reproduce los estados de catálogo sobre nodos sintéticos, sin dispositivo. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -58,6 +59,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-catalog-state-view-"));
 try {
   const program = join(work, "Probe.brs");
   if (home.includes("ResolveCatalogSelection(")) routines.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
+  routines.push(...catalogRowContextSupport(source,routines));
   writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

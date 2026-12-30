@@ -1,3 +1,4 @@
+import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Verifica acción real del menú y diálogo de episodios con dobles locales. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -39,6 +40,7 @@ try {
         const existing=fixture("VodRetainedDetailFixture.brs");
         const lifecycle=run("home",[
             restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
+            ...catalogRowContextSupport(source,[]),
             ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","IsHomeShelf",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
