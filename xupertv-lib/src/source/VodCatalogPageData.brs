@@ -58,7 +58,7 @@ function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dyna
 end function
 
 function IsMergeableVodRow(row as Dynamic) as Boolean
-    if Type(row) <> "roAssociativeArray" then return false
+    if not HasVodSeasonRestrictionShape(row) then return false
     identityType = Type(row.contentId)
     return identityType <> "roAssociativeArray" and identityType <> "roArray"
 end function

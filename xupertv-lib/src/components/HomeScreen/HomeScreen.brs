@@ -3076,6 +3076,17 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    if not HasVodSeasonRestrictionShape(item) then return
+    if not HasPlayableEpisodeId(item.contentId) then return
+    if not WatchContextId(SafeStr(item.contentId)) then return
+    scope = CurrentWatchScope()
+    for each field in ["_historyScope","_homeContinueScope"]
+        owner = item[field]
+        if owner <> invalid
+            if not IsWatchScope(owner) or owner <> scope then return
+        end if
+    end for
+    if IsLocked(item) and m.adultUnlocked <> true then return
     selectedMode = Tern(IsSeries(item), "series", "movie")
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then selectedMode = "movie"
     selectedType = Tern(selectedMode = "series", "0", "1")
@@ -3196,6 +3207,19 @@ sub ApplyVodDetailData(data as Dynamic, cacheKey as Dynamic, fromCache = false a
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
+            admitted = HasVodSeasonRestrictionShape(ad)
+            if admitted then admitted = not IsLocked(ad) or m.adultUnlocked = true
+            if not admitted
+                m.vodDetailData = invalid
+                m.vodDetailSeriesData = invalid
+                m.vodDetailEpisodes = []
+                m.vodDetailSeasons = []
+                m.vodDetailLoading = false
+                if not fromCache then LogVodDetailTrace(trace, invalid)
+                CloseVodDetail()
+                ShowUiNotice("No se pudo verificar el contenido")
+                return
+            end if
             trace.result = "accepted"
             if cacheKey <> invalid and m.vodDetailItem <> invalid and IsAvailableVodSeasonRow(ad) and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = SafeStr(m.vodDetailItem.contentId)))
                 if m.vodDetailMode <> "series" or Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray" then RememberVodMetadataCache(cacheKey, ad)
@@ -3731,6 +3755,7 @@ sub OnVodResumeChoice(event as Object)
     m.top.SetFocus(true)
 end sub
 sub PlayVodDetail()
+    if m.vodDetailLoading = true then return
     if m.vodRetainedDetail <> invalid
         if ResumeRetainedVodDetail() then return
         ClosePlayer(false)
@@ -4107,7 +4132,28 @@ sub OpenItem(idx as Integer)
     end if
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
+    if vodContext and not HasVodSeasonRestrictionShape(it) then return
     if vodContext and not m.seriesMode
+        if IsLocked(it) and m.adultUnlocked <> true
+            if not HasPlayableEpisodeId(it.contentId) then return
+            if not WatchContextId(SafeStr(it.contentId)) then return
+            scope = CurrentWatchScope()
+            for each field in ["_historyScope","_homeContinueScope"]
+                explicitScope = it[field]
+                if explicitScope <> invalid
+                    if not IsWatchScope(explicitScope) or explicitScope <> scope then return
+                end if
+            end for
+            m.adultPendingIdx = idx
+            m.pinContext = "voddetail"
+            m.pinVodDetailOwner = {scope:scope,navIdx:m.navIdx,catIdx:m.catIdx,contentId:SafeStr(it.contentId),series:IsSeries(it)}
+            if not v4a10()
+                PinShowCreate()
+            else
+                PinShowVerify()
+            end if
+            return
+        end if
         OpenVodDetail(it)
         return
     end if
@@ -4137,6 +4183,10 @@ sub DoOpenItem(idx as Integer)
     nav = m.NAV[m.navIdx]
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
+    if vodContext
+        if not HasVodSeasonRestrictionShape(it) then return
+        if IsLocked(it) and m.adultUnlocked <> true then return
+    end if
     if not vodContext
         if not IsLiveSection(nav.id)
             PlayLiveItem(idx, true)
@@ -4669,15 +4719,34 @@ sub OnPinResetFire(event as Object)
     if dlg.pinPad <> invalid then dlg.pinPad.SetFocus(true)
 end sub
 sub UnlockAndOpenPending()
-    m.adultUnlocked = true
     idx = m.adultPendingIdx
     cat = m.adultPendingCat
     context = m.pinContext
+    if context <> "voddetail" then m.adultUnlocked = true
+    owner = m.pinVodDetailOwner
+    m.pinVodDetailOwner = invalid
     m.pinContext = ""
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode = ""
     m.top.SetFocus(true)
+    if context = "voddetail"
+        if owner = invalid or owner.scope <> CurrentWatchScope() or owner.navIdx <> m.navIdx or owner.catIdx <> m.catIdx then return
+        if idx < 0 or idx >= m.items.Count() then return
+        item = m.items[idx]
+        if not HasVodSeasonRestrictionShape(item) or not IsLocked(item) then return
+        if not HasPlayableEpisodeId(item.contentId) then return
+        if SafeStr(item.contentId) <> owner.contentId or IsSeries(item) <> owner.series then return
+        for each field in ["_historyScope","_homeContinueScope"]
+            explicitScope = item[field]
+            if explicitScope <> invalid
+                if not IsWatchScope(explicitScope) or explicitScope <> owner.scope then return
+            end if
+        end for
+        m.adultUnlocked = true
+        OpenVodDetail(item)
+        return
+    end if
     if context = "fullchannel"
         PlayLiveItem(idx, true)
         return
@@ -4718,6 +4787,7 @@ sub PinCancel()
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode         = ""
+    m.pinVodDetailOwner = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
     if IsLiveSection(m.NAV[m.navIdx].id) and m.gridState = "locked"
@@ -6249,6 +6319,7 @@ sub RetirePinContext()
     m.pinEntry2 = ""
     m.pinMode = ""
     m.pinContext = ""
+    m.pinVodDetailOwner = invalid
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.adultUnlocked = false

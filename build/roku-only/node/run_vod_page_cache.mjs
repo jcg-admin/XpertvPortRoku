@@ -16,7 +16,7 @@ end sub
 function RestoreVodPageCache(now as Integer) as Boolean
  return false
 end function`);
-code.push(routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
+code.push(routine(home,"HasVodSeasonRestrictionShape"),routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
 for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible","MarkVodCacheRetry"]) {
  const block=routine(home,name);
  if (block) code.push(block);

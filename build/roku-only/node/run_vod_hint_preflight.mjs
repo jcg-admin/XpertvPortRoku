@@ -12,7 +12,7 @@ const from = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
 const home = from("roku:/components/HomeScreen/HomeScreen.brs");
 const hardware = from("roku:/source/HardwareCapabilities.brs");
 const names = ["VodContentVersion", "VodCodecKey", "VodCodecForItem", "PlayVodDetail",
-  "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection"];
+  "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection","HasVodSeasonRestrictionShape"];
 if (home.includes("function VodCodecForPreflight(")) names.push("VodCodecForPreflight");
 function extract(source, name) {
   const routine = source.match(new RegExp("^(function|sub) " + name + "\\([^\\n]*\\n[\\s\\S]*?^end \\1", "m"))?.[0];

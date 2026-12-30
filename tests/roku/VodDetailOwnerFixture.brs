@@ -93,6 +93,7 @@ sub Main()
     CheckHistoryEpisodeContext()
     CheckEpisodeAdmission()
     if IncludeObserverCase() then CheckObserverFailureSettlesDetail()
+    if IncludeAdmissionCase() then CheckDirectAdmission()
     print "FAILURES="; m.failures
 end sub
 
@@ -199,4 +200,90 @@ end sub
 
 function CurrentWatchScope() as Dynamic
     return invalid
+end function
+
+
+sub CloseVodDetail(restoreFocus = true as Boolean)
+    m.vodDetailMode=""
+    m.vodDetailOverlay.visible=false
+    m.closed++
+end sub
+sub ShowUiNotice(value as String)
+    m.notice=value
+end sub
+function IsVodSection(section as String) as Boolean
+    return section="movies" or section="vod"
+end function
+function v4a10() as Boolean
+    return true
+end function
+sub PinShowVerify()
+    m.pinRequests++
+end sub
+sub PinShowCreate()
+    m.pinRequests++
+end sub
+sub FixtureFocus(value as Boolean)
+end sub
+
+sub ResetAdmission()
+    ResetDetail()
+    m.detailTask=invalid : m.vodDetailMode="" : m.vodDetailLoading=false
+    m.vodDetailItem=invalid : m.vodDetailData=invalid
+    m.content={visible:true} : m.rail={visible:true} : m.vodDetailOverlay={visible:false}
+    m.top={SetFocus:FixtureFocus} : m.seriesMode=false
+    m.adultUnlocked=false : m.adultPendingIdx=-1 : m.adultPendingCat=-1
+    m.pinContext="" : m.pinRequests=0 : m.closed=0 : m.notice=""
+    m.played=invalid : m.playRequests=0
+end sub
+sub CheckDirectAdmission()
+    ResetAdmission()
+    m.items=[{contentId:"unknown",name:"Unknown",restricted:"unknown"}]
+    OpenItem(0)
+    check_value("Malformed catalog selection never starts a detail task",true,m.retries=0 and m.detailTask=invalid and not m.vodDetailOverlay.visible and m.pinRequests=0)
+    ResetAdmission()
+    OpenVodDetail({contentId:"unknown",name:"Unknown",isLock:"false"})
+    check_value("Direct malformed detail entry does not bypass catalog guard",true,m.retries=0 and m.detailTask=invalid and not m.vodDetailOverlay.visible)
+    ResetAdmission()
+    OpenVodDetail({contentId:"https://fixture.invalid/resource",name:"URL"})
+    check_value("Malformed direct detail identity is rejected before transport",true,m.retries=0 and m.detailTask=invalid)
+    ResetAdmission()
+    OpenVodDetail({contentId:"foreign",_homeContinueScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})
+    check_value("Foreign explicit continuation context cannot dispatch a detail",true,m.retries=0 and m.detailTask=invalid)
+    ResetAdmission()
+    m.items=[{contentId:"locked",name:"Locked",restricted:"1"}]
+    OpenItem(0)
+    check_value("Known locked catalog row requires PIN before detail task",true,m.pinRequests=1 and m.retries=0 and m.adultPendingIdx=0)
+    if m.adultPendingIdx=0 then UnlockAndOpenPending()
+    check_value("Accepted PIN opens detail without starting playback",true,m.adultUnlocked and m.retries=1 and m.vodDetailItem.contentId="locked" and m.played=invalid)
+    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"locked",restricted:"1",title:"Allowed"}}))
+    check_value("Authorized known locked response retains normal detail",true,m.vodDetailData<>invalid and m.vodDetailData.title="Allowed")
+    ResetAdmission()
+    m.items=[{contentId:"first",name:"First",restricted:"1"}]
+    OpenItem(0)
+    m.items=[{contentId:"replacement",name:"Replacement",restricted:"1"}]
+    if m.adultPendingIdx=0 then UnlockAndOpenPending()
+    check_value("PIN acceptance cannot unlock replacement title",true,m.retries=0 and not m.adultUnlocked and m.played=invalid)
+    ResetAdmission()
+    OpenVodDetail({contentId:"public",name:"Public"})
+    check_value("Ordinary missing restriction fields still dispatch",true,m.retries=1 and m.detailTask<>invalid)
+    PlayVodDetail()
+    check_value("Play before owned detail response cannot start playback",0,m.playRequests)
+    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",restricted:"unknown",title:"Rejected"}}))
+    check_value("Malformed owned response cannot render or stay playable",true,m.vodDetailData=invalid and m.closed=1 and m.vodDetailMode="" and not m.vodDetailLoading)
+    ResetAdmission()
+    OpenVodDetail({contentId:"public",name:"Public"})
+    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",isLock:true,title:"Unapproved"}}))
+    check_value("Newly revealed restriction cannot bypass existing PIN",true,m.vodDetailData=invalid and m.closed=1 and m.vodDetailMode="")
+end sub
+
+
+function Hardware_CodecFromMetadata(value as Object) as String
+    return ""
+end function
+function Hardware_CodecSupported(info as Dynamic, codec as String) as Boolean
+    return true
+end function
+function PcBridge_LoadHost() as String
+    return ""
 end function

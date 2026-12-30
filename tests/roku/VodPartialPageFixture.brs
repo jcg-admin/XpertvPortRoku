@@ -369,12 +369,12 @@ end sub
 
 sub CheckNestedVodIdentities()
     PreparePage()
-    rows = [{contentId:{id:"bad"}}, {contentId:["bad"]}, {contentId:"A"}, {contentId:"a"}, {name:"anonymous"}, {contentId:7}]
+    rows = [{contentId:{id:"bad"}}, {contentId:["bad"]}, {contentId:"A"}, {contentId:"a"}, {name:"anonymous"}, {contentId:7}, {contentId:"unknown",restricted:"unknown"}, {contentId:"bad-lock",isLock:"false"}, {contentId:"locked",restricted:"1"}]
     OnVodPageResp(EventFor(m.itemTask, {assetList:rows,totalSize:10}))
-    check_value("Nested IDs cannot discard valid siblings", true, m.vodPage = 2 and m.rawItems.Count() = 5 and m.items[m.gridIdx].contentId = "B")
-    check_value("Keep case-distinct anonymous and numeric IDs", true, m.rawItems[2].contentId = "a" and m.rawItems[3].name = "anonymous" and m.rawItems[4].contentId = 7)
+    check_value("Nested IDs cannot discard valid siblings", true, m.vodPage = 2 and m.rawItems.Count() = 6 and m.items[m.gridIdx].contentId = "B")
+    check_value("Keep case-distinct anonymous and numeric IDs", true, m.rawItems[2].contentId = "a" and m.rawItems[3].name = "anonymous" and m.rawItems[4].contentId = 7 and m.rawItems[5].contentId = "locked")
     PreparePage()
-    invalidGroup = [{contentId:{id:"bad"}}, {contentId:["bad"]}]
+    invalidGroup = [{contentId:{id:"bad"}}, {contentId:["bad"]},{contentId:"bad-flag",restricted:"unknown"}]
     OnVodPageResp(EventFor(m.itemTask, {assetList:invalidGroup,totalSize:10}))
     check_value("Page of nested IDs stays retryable", true, m.vodPage = 1 and m.vodFailedPage = 2 and m.rawItems.Count() = 2 and m.gridIdx = 1)
 end sub
