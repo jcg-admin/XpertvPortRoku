@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","interval-red","interval-green"].includes(phase));
+assert.ok(["green","interval-red","interval-green","landing-red"].includes(phase));
 const transport=readFileSync(join(source,"components/VideoPlayer/PlaybackTransportControls.brs"),"utf8");
 const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
@@ -14,7 +14,8 @@ if(transport.includes("SeekIntervalPreference()")) {
   code.push(readFileSync(join(source,"source/SeekIntervalPreference.brs"),"utf8")
     .replaceAll('CreateObject("roRegistrySection", "xuper_prefs")',"FakeSeekIntervalRegistry()"));
 }
-code.push(`function CheckSeekIntervals() as Boolean\nreturn ${phase.startsWith("interval-")}\nend function`,
+code.push(`function CheckPostSeekObservation() as Boolean\nreturn ${phase === "green" || phase === "landing-red"}\nend function`,
+  `function CheckSeekIntervals() as Boolean\nreturn ${phase.startsWith("interval-")}\nend function`,
   `function CheckSeekIntervalStorage() as Boolean\nreturn ${phase === "interval-green"}\nend function`);
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-seek-burst-"));
 try {
@@ -25,6 +26,7 @@ try {
  assert.equal(result.stderr,"");
  console.log(result.stdout);
  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),[...Array(13).fill("PASS"),
+    ...(phase==="landing-red"?["FAIL","PASS","FAIL","PASS","FAIL","PASS","FAIL","PASS","PASS"]:phase==="green"?Array(9).fill("PASS"):[]),
     ...(phase==="interval-red"?["FAIL","FAIL","PASS","PASS","FAIL","FAIL","FAIL","FAIL","PASS","PASS","FAIL","FAIL","FAIL","PASS"]
       :phase==="interval-green"?Array(24).fill("PASS"):[])]);
 } finally {rmSync(work,{recursive:true,force:true});}
