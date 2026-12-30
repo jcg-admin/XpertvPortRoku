@@ -1,5 +1,6 @@
 """Valida una recepción revisada en cuarentena; no publica ni ejecuta workflows."""
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,18 @@ from reviewed_bundle_manifest import (
     MAX_TEXT, OID, SECRET, SHA, ZERO, digest, exact_keys, matching,
     require, unique_pairs,
 )
-from reviewed_git_genealogy import GIT_ENV, git
+# No copiar siquiera variables no Git: la llave protegida llega por entorno.
+GIT_ENV = {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+           "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0",
+           "GIT_ALLOW_PROTOCOL": ""}
+
+
+def git(repo, *args):
+    return subprocess.run(["/usr/bin/git", "-C", str(repo), "-c", "protocol.allow=never", *args],
+                          env=GIT_ENV, check=True, capture_output=True,
+                          stdin=subprocess.DEVNULL, timeout=30).stdout
 
 TARGET = "refs/heads/intake/dot/reviewed-workflow-v2"
 WORKFLOW_PATH = re.compile(r"\.github/workflows/reviewed-candidate-[a-z0-9-]+\.yml")

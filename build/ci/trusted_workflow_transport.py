@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 import os
 from pathlib import Path
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -39,9 +38,8 @@ def trusted_git_transport(token, head, *, run=subprocess.run):
     require(type(token) is str and token and not any(char.isspace() or ord(char) < 33 for char in token),
             "Invalid scoped workflow token")
     require(os.name == "posix", "Trusted workflow transport requires POSIX")
-    executable = shutil.which("git")
-    require(executable is not None, "Trusted Git executable not found")
-    executable = str(Path(executable).resolve(strict=True))
+    executable = "/usr/bin/git"
+    require(Path(executable).is_file() and os.access(executable, os.X_OK), "Trusted Git executable not found")
     common, push, destination = publication_git_args(head)
     anchor = "refs/heads/" + EXPERIMENT_BRANCH
     query = common + ["ls-remote", "--refs", URL, anchor, TARGET]
@@ -56,7 +54,7 @@ def trusted_git_transport(token, head, *, run=subprocess.run):
             path.write_text(text, encoding="utf-8")
             path.chmod(0o700)
         env = {
-            "PATH": os.defpath, "HOME": str(work), "XDG_CONFIG_HOME": str(work),
+            "PATH": "/usr/bin:/bin", "HOME": str(work), "XDG_CONFIG_HOME": str(work),
             "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1",
             "GIT_NO_LAZY_FETCH": "1", "GIT_ASKPASS": str(askpass),

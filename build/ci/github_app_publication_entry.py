@@ -112,8 +112,14 @@ def main():
     args = parser.parse_args()
     try:
         # Importaciones estáticas del controlador revisado, nunca del portador.
-        from reviewed_workflow_contract import publish_reviewed
-        from trusted_workflow_transport import trusted_git_transport
+        def publish_reviewed(*args):
+            from reviewed_workflow_contract import publish_reviewed as publish
+            return publish(*args)
+
+        def trusted_git_transport(*args):
+            from trusted_workflow_transport import trusted_git_transport as transport
+            return transport(*args)
+
         os.umask(0o077)
         value = run_stage(args.phase, os.environ, admit_inputs, publish_reviewed, trusted_git_transport)
         print(value)
