@@ -2243,12 +2243,6 @@ sub RenderFullLivePanel()
         mainW = Tern(m.fullPanelMode = "channels", ROW_W - 64, ROW_W)
         focusedPill = (focusedRow and not (m.fullPanelMode = "channels" and m.fullPanelFavFocus))
         isFavCatRow = (m.fullPanelMode = "categories" and IsFavCat(entry))
-        if focusedPill
-            bgBorder = row.CreateChild("Poster")
-            bgBorder.uri = "pkg:/images/ui/pill_white.9.png"
-            bgBorder.width = mainW + 2 : bgBorder.height = 66 : bgBorder.translation = [-1, -1]
-            bgBorder.blendColor = "0xFFFFFF55"
-        end if
         bg = row.CreateChild("Poster")
         bg.uri = "pkg:/images/ui/pill_white.9.png"
         bg.width = mainW : bg.height = 64
@@ -2338,6 +2332,17 @@ sub RenderFullLivePanel()
             arrow.text = ">" : arrow.translation = [ROW_W - 36, 0] : arrow.width = 28 : arrow.height = 64
             arrow.vertAlign = "center" : arrow.horizAlign = "center"
             arrow.font = ThemeFont(18, true) : arrow.color = Tern(focusedRow, Tern(isFavCatRow, "0x081321FF", "0xFFFFFFFF"), THEME_MUTED())
+        end if
+        if focusedRow
+            frame = row.CreateChild("FocusFrame")
+            frame.visible = true
+            frame.translation = [0,0]
+            frame.frameWidth = mainW
+            frame.frameHeight = 64
+            if m.fullPanelMode = "channels" and m.fullPanelFavFocus
+                frame.translation = [mainW+6,0]
+                frame.frameWidth = 58
+            end if
         end if
     end for
     help = m.liveCatOverlay.CreateChild("Label")
@@ -2656,7 +2661,6 @@ sub MakeTileGrid(isPoster as Boolean)
         for each rt in m.renderedTiles
             focused = (m.region = "grid") and (rt.idx = m.gridIdx)
             rt.ring.visible = focused
-            if rt.innerRing <> invalid then rt.innerRing.visible = focused
             rt.wrap.blendColor = Tern(focused, "0x174D76F2", "0x101F38E6")
             if rt.nameLbl <> invalid then rt.nameLbl.color = Tern(focused, "0xFFFFFFFF", "0xCBD5E1FF")
         end for
@@ -2676,22 +2680,6 @@ sub MakeTileGrid(isPoster as Boolean)
         focused = (m.region = "grid") and (i = m.gridIdx)
         tile = m.gridArea.CreateChild("Group")
         tile.translation = [col * stepX, row * stepY]
-
-        ring = tile.CreateChild("Poster")
-        ring.uri = "pkg:/images/ui/focus_ring.9.png"
-        ring.width  = TILE_W() + 12
-        ring.height = tileH + labelH + 12
-        ring.translation = [-6, -6]
-        ring.blendColor = "0x39BBFFFF"
-        ring.visible = focused
-
-        innerRing = tile.CreateChild("Poster")
-        innerRing.uri = "pkg:/images/ui/card_white.9.png"
-        innerRing.width = TILE_W() + 4
-        innerRing.height = tileH + labelH + 4
-        innerRing.translation = [-2, -2]
-        innerRing.blendColor = "0x39BBFFAA"
-        innerRing.visible = focused
 
         wrap = tile.CreateChild("Poster")
         wrap.uri = "pkg:/images/ui/card_white.9.png"
@@ -2806,12 +2794,16 @@ sub MakeTileGrid(isPoster as Boolean)
             favPic.translation = [TILE_W() - 32, tileH + 17]
             favPic.loadDisplayMode = "scaleToFit"
         end if
+        ring = tile.CreateChild("FocusFrame")
+        ring.translation = [-4,-4]
+        ring.frameWidth = TILE_W() + 8
+        ring.frameHeight = tileH + labelH + 8
+        ring.visible = focused
         m.renderedTiles.Push({
             idx: i,
             code: code,
             key: VodCodecKey(it),
             ring: ring,
-            innerRing: innerRing,
             wrap: wrap,
             nameLbl: name,
             codecBg: codecBg,

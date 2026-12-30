@@ -149,6 +149,7 @@ run_directed run_debug_screen_interaction green
 run_directed run_home_header_geometry green
 run_directed run_catalog_rail_compact green
 run_directed run_catalog_rail_compact shelf-green
+run_directed run_catalog_rectangular_focus green
 run_directed run_grid_direction after
 run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
