@@ -22,8 +22,12 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     sender.UnobserveField("error")
     return true
 end function
-sub RunSearch(term as String)
+sub RunSearch(term as String, preserveType = false as Boolean)
     if m.NAV[m.navIdx].id <> "search" then return
+    retainedType = "all"
+    if preserveType and m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and m.searchQuery = term
+        if m.searchTypeFilter = "movies" or m.searchTypeFilter = "series" then retainedType = m.searchTypeFilter
+    end if
     RetireSearchTask()
     m.searchSnapshot = invalid
     m.searchViewScope = CurrentWatchScope()
@@ -36,6 +40,10 @@ sub RunSearch(term as String)
     m.adultPendingIdx = -1
     m.lastSearch = term
     m.searchQuery = term
+    m.searchTypeFilter = retainedType
+    m.searchTypeCursor = 0
+    if retainedType = "movies" then m.searchTypeCursor = 1
+    if retainedType = "series" then m.searchTypeCursor = 2
     m.searchPage = 0
     m.searchPendingPage = invalid
     m.searchPageFailed = false
@@ -48,7 +56,7 @@ sub RunSearch(term as String)
     m.items = []
     m.gridState = "loading"
     m.sectionTitle.text = "Buscar: " + term
-    RenderHeader() : RenderRail() : RenderGrid()
+    RenderHeader() : RenderRail() : RenderCategories() : RenderGrid()
     LoadSearchPage(1)
 end sub
 
@@ -66,6 +74,14 @@ function SearchPageNotice() as String
         return "Cargando más resultados…"
     end if
     if m.searchPageFailed = true then return "Resultados parciales · Reintenta cargar más"
+    if m.items.Count() = 0 and m.rawItems <> invalid and m.rawItems.Count() > 0
+        if m.searchTypeFilter = "movies" or m.searchTypeFilter = "series"
+            if m.searchExhausted <> true and m.searchPage <> invalid and m.searchPage > 0
+                return "Sin resultados visibles para este filtro · OK para cargar más"
+            end if
+            return "Sin resultados visibles para este filtro"
+        end if
+    end if
     if m.searchPage <> invalid and m.searchPage > 0 and m.searchExhausted <> true and m.items.Count() = 0
         return "Sin coincidencias · OK para cargar más"
     end if
@@ -249,7 +265,7 @@ sub RememberSearchNavigation()
     if not IsWatchScope(scope) or m.searchViewScope <> scope then return
     term = SafeStr(m.searchQuery)
     if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
-    snapshot = {scope:scope,query:term,page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
+    snapshot = {scope:scope,query:term,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
     if m.searchTask <> invalid
         snapshot.failed = true
         if m.rawItems.Count() = 0 then snapshot.state = "error"
@@ -296,6 +312,9 @@ function RestoreSearchNavigation() as Boolean
     m.searchViewScopeBound = true
     m.searchQuery = entry.query
     m.lastSearch = entry.query
+    m.searchTypeFilter = entry.typeFilter
+    m.searchTypeFilter = SearchTypeFilterValue()
+    m.searchTypeCursor = SearchTypeFilterIndex()
     m.searchPage = entry.page
     m.searchPendingPage = invalid
     m.searchPageFailed = entry.failed
@@ -331,6 +350,8 @@ sub ClearRetiredSearchView()
     m.searchViewScope = invalid
     m.searchViewScopeBound = false
     m.searchQuery = ""
+    m.searchTypeFilter = "all"
+    m.searchTypeCursor = 0
     m.lastSearch = invalid
     m.searchPage = 0
     m.searchPendingPage = invalid
@@ -341,6 +362,87 @@ sub ClearRetiredSearchView()
     m.items = []
     m.gridIdx = 0 : m.rowOffset = 0
     m.gridState = "empty"
+    m.region = "grid"
     m.tileGridSignature = ""
-    RenderHeader() : RenderGrid()
+    RenderHeader() : RenderCategories() : RenderGrid()
 end sub
+
+function SearchTypeFilterValue() as String
+    if m.searchTypeFilter = "movies" then return "movies"
+    if m.searchTypeFilter = "series" then return "series"
+    return "all"
+end function
+
+function SearchTypeFilterIndex() as Integer
+    mode = SearchTypeFilterValue()
+    if mode = "movies" then return 1
+    if mode = "series" then return 2
+    return 0
+end function
+
+sub RenderSearchTypeTabs()
+    selected = SearchTypeFilterIndex()
+    cursor = m.searchTypeCursor
+    if cursor = invalid then cursor = selected
+    labels = ["Todos", "Películas", "Series"]
+    for i = 0 to labels.Count() - 1
+        chip = m.catRow.CreateChild("Group")
+        chip.translation = [i * 238, 4]
+        surface = chip.CreateChild("Rectangle")
+        surface.width = 222 : surface.height = 56
+        surface.color = Tern(i = selected, THEME_ACCENT(), THEME_SURFACE())
+        if m.region = "search_filters" and cursor = i
+            frame = chip.CreateChild("FocusFrame")
+            frame.frameWidth = 222 : frame.frameHeight = 56
+        end if
+        caption = chip.CreateChild("Label")
+        caption.translation = [22, 0] : caption.width = 178 : caption.height = 56
+        caption.text = labels[i] : caption.font = ThemeFont(22, true)
+        caption.color = THEME_TEXT() : caption.vertAlign = "center" : caption.horizAlign = "center"
+    end for
+    hint = m.catRow.CreateChild("Label")
+    hint.translation = [738, 4] : hint.width = 760 : hint.height = 56
+    hint.text = "↑ Tipo de resultado · OK Aplicar · ↓ Resultados"
+    hint.font = ThemeFont(18, false) : hint.color = THEME_MUTED() : hint.vertAlign = "center"
+end sub
+
+function HandleSearchTypeKey(key as String) as Boolean
+    if m.searchViewScopeBound <> true or not IsWatchScope(m.searchViewScope) then return false
+    if m.searchViewScope <> CurrentWatchScope()
+        ClearRetiredSearchView()
+        return true
+    end if
+    if m.region = "grid"
+        if key = "up" and m.rowOffset = 0 and m.gridIdx < GRID_COLS()
+            m.searchTypeCursor = SearchTypeFilterIndex()
+            m.region = "search_filters"
+            RenderCategories() : RenderGrid()
+            return true
+        end if
+        return false
+    end if
+    if m.region <> "search_filters" then return false
+    if key = "left" or key = "right"
+        cursor = m.searchTypeCursor
+        if cursor = invalid then cursor = SearchTypeFilterIndex()
+        if key = "left" and cursor > 0 then cursor--
+        if key = "right" and cursor < 2 then cursor++
+        m.searchTypeCursor = cursor
+        RenderCategories()
+    else if key = "OK"
+        modes = ["all", "movies", "series"]
+        cursor = m.searchTypeCursor
+        if cursor = invalid or cursor < 0 or cursor > 2 then return true
+        oldState = m.gridState
+        m.searchTypeFilter = modes[cursor]
+        ApplyVodFilter(true)
+        if oldState = "loading" and m.rawItems.Count() = 0 then m.gridState = "loading"
+        if oldState = "error" and m.rawItems.Count() = 0 then m.gridState = "error"
+        m.region = "grid"
+        RenderCategories() : RenderGrid()
+    else if key = "down" or key = "back"
+        m.region = "grid"
+        RenderCategories() : RenderGrid()
+    end if
+    return true
+end function

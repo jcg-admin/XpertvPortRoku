@@ -99,8 +99,12 @@ sub MakeCatalogEmptyState(model as Object)
     title.horizAlign = "center"
     if isFavEmpty
         title.text = "Tu lista de Favoritos está vacía"
+    else if model.searchTypeFiltered = true
+        title.text = "Sin coincidencias con el tipo actual"
     else if model.isFilteredEmpty = true
         title.text = "Sin coincidencias con el filtro actual"
+    else if model.isSearch = true
+        title.text = "Sin resultados de búsqueda"
     else
         title.text = Tern(model.isHistory, "Aún no has reproducido contenido", "Sin contenido por aquí")
     end if
@@ -113,8 +117,12 @@ sub MakeCatalogEmptyState(model as Object)
     sub_.wrap = true
     if isFavEmpty
         sub_.text = "En TV en vivo, mueve con la flecha Derecha hacia la estrella de cualquier canal (o al botón Agregar favorito debajo del video) y presiona OK."
+    else if model.searchTypeFiltered = true
+        sub_.text = "Presiona Arriba para cambiar el tipo de resultado."
     else if model.isFilteredEmpty = true
         sub_.text = "Cambia el filtro de códec para ver los títulos disponibles."
+    else if model.isSearch = true
+        sub_.text = "Edita la consulta desde Buscar cuando no haya más resultados."
     else
         sub_.text = Tern(model.isHistory, "Lo que veas en XuperTV aparecerá aquí para retomarlo rápidamente.", "No encontramos contenido en esta categoría. Prueba con otra.")
     end if
