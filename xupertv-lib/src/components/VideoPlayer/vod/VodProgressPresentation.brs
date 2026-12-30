@@ -3,7 +3,13 @@ sub SyncVodDurationFromVideo()
     st = SafeStr(m.video.state)
     if st <> "playing" and st <> "paused" then return
     vd = m.video.duration
-    if vd = invalid or vd <= 0
+    durationType = LCase(Type(vd))
+    numericDuration = durationType = "integer" or durationType = "roint" or durationType = "longinteger" or durationType = "rolonginteger" or durationType = "float" or durationType = "rofloat" or durationType = "double" or durationType = "rodouble"
+    if not numericDuration
+        m.vodPreviousNativeDuration = invalid
+        return
+    end if
+    if vd <= 0
         m.vodPreviousNativeDuration = invalid
         return
     end if
@@ -66,7 +72,10 @@ end sub
 sub UpdateVodProgress(posn as Dynamic)
     if m.osdMode <> "vod" then return
     p = posn
-    if p = invalid or p < 0 then p = 0
+    positionType = LCase(Type(p))
+    validPosition = positionType = "integer" or positionType = "roint" or positionType = "longinteger" or positionType = "rolonginteger" or positionType = "float" or positionType = "rofloat" or positionType = "double" or positionType = "rodouble"
+    if validPosition then validPosition = p >= 0
+    if not validPosition then p = 0
     SyncVodDurationFromVideo()
     isPaused = (m.uiPaused = true)
     if m.video <> invalid
@@ -79,8 +88,14 @@ sub UpdateVodProgress(posn as Dynamic)
     end if
     if m.vodPlayIcon <> invalid then m.vodPlayIcon.visible = isPaused
     if m.vodPauseIcon <> invalid then m.vodPauseIcon.visible = not isPaused
-    if m.vodElapsedLbl <> invalid then m.vodElapsedLbl.text = FmtTime(Int(p))
-    if m.vodDuration <> invalid and m.vodDuration > 0
+    if m.vodElapsedLbl <> invalid
+        m.vodElapsedLbl.text = "--:--"
+        if validPosition then m.vodElapsedLbl.text = FmtTime(Int(p))
+    end if
+    durationType = LCase(Type(m.vodDuration))
+    validDuration = durationType = "integer" or durationType = "roint" or durationType = "longinteger" or durationType = "rolonginteger" or durationType = "float" or durationType = "rofloat" or durationType = "double" or durationType = "rodouble"
+    if validDuration then validDuration = m.vodDuration > 0
+    if validPosition and validDuration
         frac = p / m.vodDuration
         if frac < 0 then frac = 0
         if frac > 1 then frac = 1
@@ -96,7 +111,11 @@ sub UpdateVodProgress(posn as Dynamic)
             m.progressKnob.translation = [428 + fillW - 8, 819]
             m.progressKnob.visible = true
         end if
-        if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = FmtTime(m.vodDuration)
+        if m.vodTotalLbl <> invalid
+            ' El restante se obtiene del reloj de reproducción, no del búfer.
+            m.vodTotalLbl.text = "--:--"
+            if p <= m.vodDuration then m.vodTotalLbl.text = "-" + FmtTime(Int(m.vodDuration) - Int(p))
+        end if
     else
         m.progressFill.width = 0
         m.progressFill.visible = true
