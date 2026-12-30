@@ -139,6 +139,7 @@ run_directed run_settings_storage green
 run_directed run_favorite_scope green
 run_directed run_favorite_storage green
 run_directed run_parental_pin_persistence green
+run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
 run_directed run_live_last_channel_owner green
 run_directed run_last_live_scope green

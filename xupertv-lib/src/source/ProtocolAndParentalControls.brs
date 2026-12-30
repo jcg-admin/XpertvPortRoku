@@ -136,34 +136,66 @@ sub RestoreParentalPinFields(reg as Object, fields as Object, previous as Object
     if restored then reg.Flush()
 end sub
 function v4a12(pin as String) as Boolean
+    if v4a13() > 0 then return false
     if not v4a10() then return false
     reg = v4a09()
+    if reg = invalid then return false
     expected = reg.Read("pin_hash")
     actual = v4a08("jglcustoms|pin|v2|" + reg.Read("pin_salt") + "|" + pin)
     return actual <> "" and actual = expected
 end function
+function ValidParentalCounter(value as String) as Boolean
+    if Len(value) = 0 or Len(value) > 10 then return false
+    for index = 1 to Len(value)
+        digit = Mid(value, index, 1)
+        if digit < "0" or digit > "9" then return false
+    end for
+    return true
+end function
 function v4a13() as Integer
     reg = v4a09()
+    if reg = invalid or m.parentalStorageUnavailable = true then return 30
+    if reg.Exists("failed_count")
+        countText = reg.Read("failed_count")
+        if not ValidParentalCounter(countText) then return 30
+        if Val(countText) > 4 then return 30
+    end if
     if not reg.Exists("lock_until") then return 0
-    untilValue = Val(reg.Read("lock_until"))
-    remain = untilValue - CreateObject("roDateTime").AsSeconds()
+    untilText = reg.Read("lock_until")
+    if not ValidParentalCounter(untilText) then return 30
+    remain = Val(untilText) - CreateObject("roDateTime").AsSeconds()
     if remain <= 0
-        reg.Delete("lock_until") : reg.Delete("failed_count") : reg.Flush()
+        removed = reg.Delete("lock_until")
+        if removed and reg.Exists("failed_count") then removed = reg.Delete("failed_count")
+        if removed then removed = reg.Flush()
+        if not removed
+            m.parentalStorageUnavailable = true
+            return 30
+        end if
         return 0
     end if
+    if remain > 30 then return 30
     return remain
 end function
 function v4a14() as Integer
+    existingLock = v4a13()
+    if existingLock > 0 then return existingLock
     reg = v4a09()
+    if reg = invalid then return 30
     count = 0
     if reg.Exists("failed_count") then count = Val(reg.Read("failed_count"))
     count = count + 1
+    saved = true
     if count >= 5
-        reg.Write("lock_until", (CreateObject("roDateTime").AsSeconds() + 30).ToStr())
+        saved = reg.Write("lock_until", (CreateObject("roDateTime").AsSeconds() + 30).ToStr())
         count = 0
     end if
-    reg.Write("failed_count", count.ToStr())
-    reg.Flush()
+    if saved then saved = reg.Write("failed_count", count.ToStr())
+    if saved then saved = reg.Flush()
+    if not saved
+        m.parentalStorageUnavailable = true
+        return 30
+    end if
     return v4a13()
 end function
 sub v4a15()

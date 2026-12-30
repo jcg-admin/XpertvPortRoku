@@ -29,6 +29,7 @@ RUNNERS = (
     ("run_favorite_scope.mjs", "green"),
     ("run_favorite_storage.mjs", "green"),
     ("run_parental_pin_persistence.mjs", "green"),
+    ("run_parental_pin_lock.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_live_last_channel_owner.mjs", "green"),
     ("run_last_live_scope.mjs", "green"),
