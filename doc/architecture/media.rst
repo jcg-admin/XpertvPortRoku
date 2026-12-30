@@ -241,3 +241,24 @@ familias documentadas, no prefijos malformados o texto que niega
 una resolución. La entrega de una variante y la observación
 del renderer se mantienen separadas. Los casos se verifican
 en fixtures productivos, no con una decodificación física.
+
+Avisos asíncronos del inventario nativo
+-------------------------------------
+
+En los incrementos posteriores a LAB-0013, una solicitud manual
+de idioma conserva un registro pendiente: el aviso de pista
+efectiva puede preceder al inventario que acredita su idioma.
+NativeAudioPreference y CaptionTrackSelection completan la
+confirmación cuando llega el inventario del intento vigente,
+si la solicitud mantiene el ID, la identidad de generación,
+título y episodio coincide y el idioma explícito es único.
+Un aviso sin epoch, retirado, de otro título o de inventario
+ambiguo no concede confirmación. Para subtítulos se exige modo
+nativo activo (incluidos los condicionales) y ausencia de
+overlay externo; la restauración conserva el modo elegido.
+
+La referencia SDK dev-doc-v2.0, video.md, describe los
+inventarios disponibles como susceptibles de ampliarse cuando
+el renderer identifica pistas. El campo efectivo no acredita
+idioma oído ni subtítulo visible. No se amplía por ello la
+compatibilidad del decodificador físico.

@@ -56,7 +56,15 @@ sub OnAvailableAudioTracks(event as Object)
         if noticeInfo = invalid then return
         if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
     end if
-    if m.nativeAudioPreference <> invalid then RestoreNativeAudioPreference()
+    if m.nativeAudioPreference <> invalid
+        preference = m.nativeAudioPreference
+        ' El ID efectivo puede notificarse antes del inventario que acredita su idioma.
+        ' Sólo una notificación del intento vigente puede completar esa confirmación.
+        if m.audioTracksHaveNoticeEpoch = true and preference.confirmed <> true
+            if NativeAudioFieldText(m.video.audioTrack) = preference.trackId then ConfirmNativeAudioPreference()
+        end if
+        RestoreNativeAudioPreference()
+    end if
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub

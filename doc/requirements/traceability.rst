@@ -1905,3 +1905,55 @@ unidades pendientes (197 revisión semántica y 36 conciliación),
 antecedentes, denominadores y estado de aceptación. No se
 regenera otro libro sin un cambio material; véase
 :doc:`/project-management/execution-register`.
+
+Corrección posterior a LAB-0013: inventario nativo tardío
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sobre el corte babff5d9 se reprodujeron dos fallas por el orden
+de avisos asíncronos, sin modificar el laboratorio admitido:
+
+* AUD-02: 7a505ebb RED 12 PASS/2 FAIL a 3447d155 GREEN 14/14.
+* SUB-02: 4ce5093e RED 38 PASS/2 FAIL a 149dc666 GREEN 40/40.
+
+Los arneses run_audio_tracks_owner y run_caption_roster
+ejecutan funciones productivas; comprueban propiedad del
+intento, rechazo de epoch, ID o idioma ambiguo, solicitud
+sustituida y restauración de alternativa única. Para CC
+comprueban además Off/overlay y modo condicional conservado.
+Quality reprodujo los cuatro cortes independientes con Node
+22.16.0 y BRS 0.45; las compilaciones independientes de app
+y biblioteca (BSC 0.73.9, 9/153 entradas) pasaron. Las
+poblaciones vecinas no se suman a estos controles.
+
+Estas correcciones no atribuyen audio audible ni subtítulos
+visibles/sincronizados a pruebas sintéticas. Los oráculos de
+AUD-01/02 y SUB-01/02 continúan pendientes por dispositivo.
+No se reconstruye LAB-0013 ni se adjudica otro laboratorio.
+
+Corrección posterior a LAB-0013: persistencia incierta
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+SEC-01/RES-01/UX-01: el arnés de persistencia reprodujo la
+consolidación directa de una restauración parcial tras una
+falla repetida de escritura, y la falta de retiro de acceso
+al registro incierto. RED 3edfe0ea (36 PASS/6 FAIL), ampliado
+2c4f8bb9 (36 PASS/9 FAIL), pasó a d60ee869 (45/45). La
+revisión independiente detectó que la reserva tardía del
+campo compartido podía fallar: RED c8074cfc (48 PASS/12 FAIL)
+y GREEN 7471ac3f (60/60). La reserva de estado se confirma
+antes de mutar las colecciones, y únicamente se libera tras
+confirmar la migración o la restauración. Guarda el marcador
+legítimo, no mezcla el almacenamiento incierto ni confunde
+el retiro local con rechazo de la sesión técnica.
+
+UX-01: RED 8dedd562 (15 PASS/2 FAIL), GREEN d97e3fee (17/17):
+la entrada Home no solicita una renovación técnica adicional
+por almacenamiento retirado; se conserva la reparación
+habitual cuando falta un alcance técnico normal. No se
+introduce autenticación propia.
+
+Estas pruebas de comportamiento no prueban atomicidad física
+del registro, ausencia de flush oportunista del sistema ni
+durabilidad tras arrancar en frío; tampoco amplían el acceso.
+La cualificación del Modelo B y los oráculos SEC-01/RES-01
+permanecen separados por dispositivo. LAB-0013 es inmutable.

@@ -215,7 +215,17 @@ sub OnCaptionProjectionChanged(event as Object)
             if m.nativeCaptionPreference <> invalid then ConfirmNativeCaptionPreference()
         end if
         if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid
-        if field = "availablesubtitletracks" and hasEpoch then RestoreNativeCaptionPreference()
+        if field = "availablesubtitletracks" and hasEpoch and m.nativeCaptionPreference <> invalid
+            preference = m.nativeCaptionPreference
+            mode = CaptionFieldText(m.video.globalCaptionMode)
+            nativeEnabled = mode = "On" or mode = "Instant replay" or mode = "When mute"
+            ' Un inventario posterior puede acreditar el idioma del ID efectivo.
+            ' No confirmar si se apagó CC, se eligió SRT o cambió la solicitud.
+            if preference.confirmed <> true and nativeEnabled and m.subLangIdx < 0
+                if CaptionFieldText(m.video.subtitleTrack) = preference.trackId then ConfirmNativeCaptionPreference()
+            end if
+            RestoreNativeCaptionPreference()
+        end if
     end if
     if m.menuOpen = true then RenderPlayerMenu()
 end sub

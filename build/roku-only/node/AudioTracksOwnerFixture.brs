@@ -35,6 +35,7 @@ sub Main()
     if CheckAudioRestore() then CheckNativeAudioRestore()
     if CheckAudioRemember() then CheckRememberedAudioRequest()
     if CheckAudioOverride() then CheckNativeAudioOverride()
+    if CheckAudioRosterConfirmation() then CheckNativeAudioRosterConfirmation()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -214,4 +215,54 @@ sub CheckNativeAudioOverride()
     m.video.availableAudioTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
     OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:21}))
     check_value("Superseded app preference cannot overwrite the next owned source", "new-spa", m.video.audioTrack)
+end sub
+
+sub CheckNativeAudioRosterConfirmation()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 30
+    m.manualAudioSet = true : m.currentAudioTrackHasNoticeEpoch = true : m.audioTracksHaveNoticeEpoch = true
+    m.video = {id:1,IsSameNode:TrackVideoMatches,content:{},playbackNoticeEpoch:30,
+        audioTrack:"old-spa",currentAudioTrack:"old-spa",
+        availableAudioTracks:[{Track:"old-eng",Language:"eng"},{Track:"old-spa",Language:"spa"}]}
+    RememberNativeAudioRequest("old-eng")
+    m.video.audioTrack = "old-eng"
+    m.video.availableAudioTracks = []
+    m.video.currentAudioTrack = "old-eng"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,30,"old-eng"))
+    check_value("An effective ID without its language roster cannot confirm", false, m.nativeAudioPreference.confirmed)
+
+    m.video.availableAudioTracks = [{Track:"old-eng",Language:"eng"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:29}))
+    check_value("A retired roster notice cannot confirm the pending language", false, m.nativeAudioPreference.confirmed)
+    m.audioTracksHaveNoticeEpoch = false
+    OnAvailableAudioTracks(TracksEvent(m.video))
+    check_value("A roster notice without epoch cannot confirm pending language", false, m.nativeAudioPreference.confirmed)
+    m.audioTracksHaveNoticeEpoch = true
+    m.video.availableAudioTracks = [{Track:"old-eng",Language:"eng"},{Track:"old-eng",Language:"spa"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:30}))
+    check_value("Ambiguous track ID cannot confirm pending language", false, m.nativeAudioPreference.confirmed)
+    m.video.availableAudioTracks = [{Track:"old-eng",Language:"spa"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:30}))
+    check_value("Changed explicit language cannot confirm the pending request", false, m.nativeAudioPreference.confirmed)
+    m.video.availableAudioTracks = [{Track:"old-eng",Language:"eng"}]
+    m.top.vodContentId = "other"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:30}))
+    check_value("Another title cannot confirm the pending language", false, m.nativeAudioPreference.confirmed)
+
+    m.top.vodContentId = "title"
+    m.video.audioTrack = "superseding-track"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:30}))
+    check_value("A superseded request cannot be confirmed by a late roster", false, m.nativeAudioPreference.confirmed)
+    m.video.audioTrack = "old-eng"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:30}))
+    check_value("Owned late roster confirms the effective track and language", true, m.nativeAudioPreference.confirmed)
+    m.audioMenuPlaybackSerial = 31 : m.video.playbackNoticeEpoch = 31
+    m.video.audioTrack = "new-spa" : m.video.currentAudioTrack = "new-spa"
+    m.video.availableAudioTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:31}))
+    check_value("Confirmed language is restored after replacing the source", "new-eng", m.video.audioTrack)
+    m.video.audioTrack = "new-spa"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:31}))
+    check_value("Repeated successor roster does not request audio again", "new-spa", m.video.audioTrack)
 end sub
