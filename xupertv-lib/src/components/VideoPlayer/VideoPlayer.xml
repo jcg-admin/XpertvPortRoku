@@ -64,6 +64,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/NativeAudioTracks.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
   <script type="text/brightscript" uri="pkg:/source/SeekIntervalPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodFallbackSelection.brs" />
