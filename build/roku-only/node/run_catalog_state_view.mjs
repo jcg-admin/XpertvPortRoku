@@ -29,6 +29,22 @@ const routines = names.map(name => {
   assert.ok(match, name);
   return match[0];
 });
+// Bind the actual favorite-admission policy used by the options key. No
+// favorite is synthesized: this fixture's anonymous title stays filter-only.
+const favoritePath = "components/HomeScreen/VodFavorites.brs";
+if (available && existsSync(join(source, favoritePath))) {
+  const sources = [
+    [home, ["IsSeries", "IsLocked", "HasVodSeasonRestrictionShape", "IsAvailableVodSeasonRow"]],
+    [read(favoritePath), ["VodFavoriteKey", "VodFavoriteKind", "VodFavoriteLabel"]],
+    [read("components/HomeScreen/HomeContinueWatching.brs"), ["HomeHistoryVodContentId"]],
+    [read("components/VideoPlayer/vod/VodWatchProgress.brs"), ["IsWatchProgressId"]]
+  ];
+  for (const [body, symbols] of sources) for (const symbol of symbols) {
+    const match = body.match(new RegExp("^(sub|function) " + symbol + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+    assert.ok(match, symbol);
+    routines.push(match[0]);
+  }
+}
 const presentation = available ? read("components/HomeScreen/CatalogStateView/CatalogStateView.brs") :
   "sub PresentCatalogState(model as Object)\nend sub";
 const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
