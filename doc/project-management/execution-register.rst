@@ -110,3 +110,45 @@ verificadas no acredita todos los criterios. Véase
 :doc:`/requirements/traceability` y :ref:`xpr-redesign-physical-extension`
 para observar el resultado por equipo sólo tras autorización
 separada de instalación.
+
+
+Adjudicación de Dirección y campaña física de LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reconoce la construcción y admisión privada de LAB-0013
+(Modelo B 2.0.57), la entrega de los PR #49 a #52 y los 111 commits
+productivos adicionales desde 080a98a0: 107 de trabajo y cuatro
+merges. Se conserva la revisión integrada
+babff5d9961b9ebb2a38b9555c2a826c952f5898. La recuperación experimental
+PR #25 y #28 queda concluida; no corresponde intervenir de nuevo
+en esos PR.
+
+La instalación manual supervisada por Dirección requiere comprobar
+la identidad del ZIP y su recibo de admisión antes de proceder.
+No se autoriza instalación automática, OTA, retorno, promoción a
+test/main ni publicación estable. LAB-0010 a LAB-0013 permanecen
+inmutables; la nueva decisión no concede aceptación funcional.
+Quality y Roku Engineering preparan los diez recorridos de
+:ref:`xpr-redesign-physical-extension`, primero en el 3940MX y
+después en el 3930RW. PM mantiene dependencias y propietarios;
+BA vincula el oráculo y resultado por etiqueta/equipo en
+:doc:`/requirements/traceability`. Calidad verifica cada evidencia
+independientemente y Dirección adjudica; todas las observaciones
+físicas iniciales son NOT_RUN.
+
+Las 27 etiquetas/19 claves se mantienen, con 23 P0 y cuatro P1
+pendientes de aceptación integral, no 23 defectos confirmados.
+Si un frente depende sólo de evidencia física, PM registra esa
+dependencia y reasigna temporalmente su capacidad a las revisiones
+locales autorizadas de arquitectura, rutas nativas de medios,
+seguridad, diagnóstico, CI/CD y conciliación documental. Los
+defectos comprobados se corrigen en una línea de desarrollo
+independiente y se verifican contra su oráculo; otro laboratorio
+requiere necesidad material. No se reabre un frente administrativo
+ya concluido ni se duplica el trabajo por etiqueta compartida.
+
+La RTM de babff5d9 permanece VISTA PREVIA: se conserva la verificación
+estricta de 64 hojas, 122,964 celdas, 166 fórmulas sin error y tres
+continuaciones lógicas, así como 233 unidades pendientes y el
+ancestro histórico no disponible. No se modifica el libro de
+forma directa ni se exporta de nuevo sin cambio material.

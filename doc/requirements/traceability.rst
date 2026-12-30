@@ -1749,3 +1749,159 @@ autorización independiente, Quality y BA aplican
 :ref:`xpr-redesign-physical-extension` por dispositivo y medio
 autorizado; no se heredan resultados físicos históricos ni se
 declara terminado el rediseño por construcción satisfactoria.
+
+
+Disposición posterior a la adjudicación de LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reconoce la integración de los PR #49 a #52, el corte
+productivo integrado babff5d9961b9ebb2a38b9555c2a826c952f5898 y la
+construcción y admisión privada de LAB-0013 sobre la fuente exacta
+ed37803895fa044669894a659f7725e01dd01757. La recuperación experimental
+de los PR #25 y #28 queda concluida en su línea independiente. No se
+reabren esos PR ni se alteran los laboratorios inmutables 0010 a 0013.
+
+La adjudicación no equivale a aceptación funcional, cualificación
+física, promoción a test/main ni publicación estable. Dirección
+realizará la instalación manual supervisada del ZIP exacto, previa
+verificación de identidad, integridad y recibo de admisión. Quality
+y Roku Engineering preparan los recorridos; PM y BA conservan el
+vínculo a los PBI y criterios existentes.
+
+La tabla conserva las 27 etiquetas, 19 claves canónicas, 23
+prioridades P0 y cuatro P1. R1 a R10 identifican únicamente el orden
+de las filas del protocolo :ref:`xpr-redesign-physical-extension`,
+no son nuevos identificadores de RTM. Las especialidades son
+carriles de ejecución; el propietario formal no se reasigna.
+
+En cada fila se preserva la implementación concreta, verificación
+local por alcance y evidencia de integración de los antecedentes
+precedentes. La CI exacta y la admisión del corte no imputan PASS a
+todos sus oráculos. El estado físico inicial es NOT_RUN por separado
+para 3940MX y 3930RW; evidencia física por recibir y revisar.
+La aceptación integral sigue pendiente en todas las filas, incluso
+QUAL-01, cuya parte de construcción/admisión privada sí está
+adjudicada. Los P1 no cambian de prioridad ni de condiciones.
+
+.. list-table:: Correspondencia para la campaña física
+   :header-rows: 1
+
+   * - Clave canónica
+     - Etiquetas y prioridad
+     - Especialidad
+     - Recorrido y oráculo pendiente
+   * - startup-remote-config-boundary
+     - UX-01 P0
+     - App/Network/Portal
+     - R1: proveedor autorizado, arranque y recuperación de red reales.
+   * - scenegraph-navigation-controls
+     - UX-02 P0; LIVE-01 P1
+     - SceneGraph/Catalog
+     - R2 y R8: foco, píxeles, retorno, búsqueda y sintonía deliberada.
+   * - lab-vod-detail-poster-fallback
+     - UX-03 P0; CAT-01 P0
+     - Catalog/SceneGraph
+     - R2 y R3: arte, estado de carga/ausencia/error, plazo y región visibles.
+   * - live-vod-attempt-state
+     - UX-04 P0; RES-02 P0
+     - Video/Audio/Architecture
+     - R5 y R10: frame, pausa, propiedad, minuto, pistas y ausencia de audio oculto.
+   * - application-state-restoration
+     - UX-05 P0; HOME-01 P1
+     - Catalog/Video/Library
+     - R2, R5 y R10: regreso exacto, filas de datos admitidos y retiro de dueño.
+   * - playback-track-controls
+     - VID-01 P0
+     - Video
+     - R4: Play/Pause directo, con OSD visible y oculto; una operación efectiva.
+   * - lab-vod-compatible-startup
+     - VID-02 P0
+     - Video/Media
+     - R4: ráfagas, aterrizaje real, tolerancia por medio y continuidad.
+   * - playback-source-recovery
+     - VID-03 P0
+     - Video
+     - R4: pausa, búfer, expiración y destino acotado sin heredar otro título.
+   * - lab-vod-buffering-overlay
+     - VID-04 P0
+     - Video/Network
+     - R4 y R5: primer avance real, recuperación, plazo y mensaje terminal.
+   * - native-media-selection
+     - VID-05 P0
+     - Media/Quality
+     - R5: AVC/HEVC, resolución, perfil y medio según capacidad nativa; MP4/HLS/TS donde existan.
+   * - storage-preferences-boundary
+     - RES-01 P0; SET-01 P1
+     - Library/Video/SceneGraph
+     - R9 y R10: lectura efectiva, minuto al reabrir, persistencia y acción explícita.
+   * - audio-track-ownership
+     - AUD-01 P0; AUD-02 P0
+     - Audio/Media
+     - R6: inventario ofrecido, activa y audible diferenciadas; película y episodio.
+   * - subtitle-position-boundary
+     - SUB-01 P0; SUB-02 P0
+     - Subtitle/Video
+     - R6: cue, legibilidad, sincronía, cambio de fuente, seek y Off sin residuos.
+   * - catalog-presentation-transform
+     - SER-01 P0
+     - Catalog/SceneGraph
+     - R3 y R7: temporada, episodio, orden y foco de retorno.
+   * - catalog-state-boundary
+     - SER-02 P0
+     - Catalog/Video
+     - R7: sucesor permitido, límites de temporada, aviso, cancelación y fin.
+   * - catalog-pagination-owner
+     - CAT-02 P0; CAT-03 P0
+     - Catalog/Library/SceneGraph
+     - R3 y R9: deduplicación, parcial/reintento, consulta y caché fría/caliente; medir sólo lo observable.
+   * - parental-policy-boundary
+     - SEC-01 P0
+     - Security/Portal/Library
+     - R8 y R10: aislamiento A/B, PIN por título/categoría, retiro, privacidad y migración.
+   * - architecture-rtm-boundary
+     - QUAL-01 P0
+     - Build/Quality/BA
+     - R1: construcción/admisión reconocidas; instalación y cualificación física aún sin ejecutar.
+   * - connectivity-diagnostics-provenance
+     - SET-02 P1
+     - Network/SceneGraph
+     - R9: limpieza confirmada sólo de caché autorizada y diagnóstico por etapa; DNS/HTTP/CDN desconocidos si no observados.
+
+
+Ejecutar primero la campaña en Roku Express 4K 3940MX y después
+en Roku Express HD 3930RW. Registrar el resultado y la primera
+capa observable de falla por etiqueta, equipo, medio e intento.
+Separar capacidad de decodificación, resolución de fuente, interfaz
+y salida. No convertir una limitación del dispositivo en defecto ni
+en PASS; si falta medio, autorización o capacidad, conservar
+NOT_RUN y su motivo para el oráculo no observado. Quality revisará
+las evidencias individuales; Dirección conserva la aceptación.
+No exponer credenciales, identificadores, títulos privados ni
+capturas en registros públicos.
+
+No se confirmó un defecto P0 local en las poblaciones verificadas;
+eso no demuestra ausencia exhaustiva de fallas. PM/BA no convierten
+23 criterios pendientes de aceptación en 23 defectos. Los cuatro
+P1 tienen avances productivos concretos integrados: filas de Inicio
+y sugerencias condicionadas a datos reales, búsqueda Live, readback
+de preferencias y limpieza temporal confirmada/diagnóstico
+observado; todavía requieren sus oráculos completos.
+
+Mientras se recibe evidencia física, las revisiones ejecutables
+independientes conservan valor: evaluación visual AS-IS/TO-BE por
+vista; pruebas negativas de contexto, migración y admisión; caché
+por dueño, deduplicación y demanda acotada, sin inferir HTTP ni
+memoria física; y estudio de capacidades multimedia soportadas,
+sin trasladar resultados de Linux/FFmpeg a Roku. Se asigna una
+corrección únicamente al identificar una brecha concreta y
+reproducible, conservando RED/GREEN y regresiones. No se genera
+LAB-0014 por acumulación, ni se permite instalación automática,
+borrado indiscriminado o retorno sin autorización específica.
+
+La RTM verificada del hito de babff5d9 permanece VISTA PREVIA
+por el ancestro histórico ausente
+13aae673e58e478e7b4d98e19ac7b72e5c5384dc. Se conservan sus 233
+unidades pendientes (197 revisión semántica y 36 conciliación),
+antecedentes, denominadores y estado de aceptación. No se
+regenera otro libro sin un cambio material; véase
+:doc:`/project-management/execution-register`.
