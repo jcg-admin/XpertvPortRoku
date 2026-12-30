@@ -118,3 +118,28 @@ class WorkflowTemplateTest(unittest.TestCase):
         self.assertLess(verify.index("Check external controller pin"), verify.index("actions/checkout@"))
         self.assertLess(stage.index("Check checked-out controller"), stage.index("secrets.XPR_WORKFLOW_APP_PRIVATE_KEY"))
         self.assertIn("shell: sh", stage)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux protected publisher only")
+    def test_import_time_key_never_reaches_git_child(self):
+        source = """
+import os, sys, subprocess
+sys.path.insert(0, sys.argv[1])
+import reviewed_workflow_contract as contract
+original_run = subprocess.run
+def inspected(argv, **kwargs):
+    assert argv[0] == '/usr/bin/git'
+    child = original_run([sys.executable, '-I', '-c',
+        'import os; assert "XPR_WORKFLOW_APP_PRIVATE_KEY" not in os.environ; '
+        'assert "XPR_UNEXPECTED_MARKER" not in os.environ'],
+        env=kwargs['env'], capture_output=True)
+    assert child.returncode == 0
+    return original_run(argv, **kwargs)
+contract.subprocess.run = inspected
+contract.git('.', '--version')
+"""
+        env = dict(os.environ, XPR_WORKFLOW_APP_PRIVATE_KEY="fixture-only",
+                   XPR_UNEXPECTED_MARKER="fixture-only")
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", source,
+                                 str(Path(__file__).resolve().parent)],
+                                env=env, capture_output=True)
+        self.assertEqual(result.returncode, 0, "Unexpected Git child environment")
