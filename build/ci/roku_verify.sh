@@ -147,6 +147,7 @@ run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
+run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
@@ -195,6 +196,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_payload green
+run_directed run_caption_clock green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green
