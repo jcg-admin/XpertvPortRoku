@@ -16,3 +16,5 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
    /project-management/registers/actions/xpr-act-0003-review-business-requirements
    /project-management/registers/actions/xpr-act-0004-review-architecture-standards
    /project-management/registers/actions/xpr-act-0005-review-projection-tool
+   /project-management/registers/actions/xpr-act-0006-review-product-roadmap
+   /project-management/registers/actions/xpr-act-0007-verify-native-audio-observation

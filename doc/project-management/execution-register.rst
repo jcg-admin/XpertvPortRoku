@@ -39,3 +39,16 @@ sin recepción y dos estados replanning no se convierten en aceptación.
 El campo ``effective_scope_controls`` identifica la disposición posterior
 de alcance; los títulos, criterios y rutas contractuales históricos
 permanecen intactos. Véase :doc:`/project-management/planning/product-characterization`.
+
+Asignaciones vigentes por alcance
+--------------------------------
+
+La autoridad para la siguiente etapa protegida es :ref:`xpr-dec-0002`;
+el cumplimiento local de la revisión de carrera está en
+:ref:`xpr-act-0002`. Stage permanece pendiente de aprobación y ejecución,
+sin aceptación. Las asignaciones explícitas de la ronda se consultan
+en :ref:`xpr-act-0003` (BA), :ref:`xpr-act-0004` (Architecture),
+:ref:`xpr-act-0005` (Quality), :ref:`xpr-act-0006` (Product) y
+:ref:`xpr-act-0007` (Video/Audio). El registro conserva los responsables,
+rutas, criterios y límites; no se reemplaza el catálogo histórico de
+tareas ni se suma evidencia de cohortes distintas.

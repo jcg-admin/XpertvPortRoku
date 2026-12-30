@@ -259,3 +259,19 @@ Se mantiene XPR-COORD-LOCAL-ENGINEERING-0001, el estándar de calidad,
 las cuatro variables Git, Tim Pope y Git Gate. No se modifica BLD07 ni
 la referencia institucional coord-0031; no se promueve una versión,
 no se realiza push, OTA o despliegue físico.
+
+Relevo de la ronda de publicación protegida
+------------------------------------------
+
+La base de asignación es ``bb6163d`` y el resultado previo de verify
+alojado se documenta en :doc:`/engineering/ci-cd`. La condición
+establecida por Dirección y su resultado de alcance acotado se
+consultan en :ref:`xpr-dec-0002`, :ref:`xpr-act-0002` y
+:ref:`xpr-iss-0002`. La ejecución de stage aún no se acredita.
+
+Coordinación mantiene la prioridad P0 de video y audio nativo.
+Los frentes independientes usan las asignaciones vigentes en
+:doc:`../registers/actions/index`; cada relevo conserva identidad
+Git, reserva de rutas, evidencia y revisión independiente.
+No se mezclan la integración de producto, la prueba sintética,
+la construcción privada, la ejecución física ni la publicación.

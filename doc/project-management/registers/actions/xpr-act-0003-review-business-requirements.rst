@@ -22,3 +22,7 @@ Relevo: SHA base/punta y huella de mbox, archivos, controles y evidencia
 negativa; NOT_RUN donde aplique, revisión independiente antes de
 integración. Destino: rama documental revisada bajo Coordinación;
 no autoriza publicación, empaque o ejecución física.
+
+Ampliación autorizada: doc/requirements/index.rst sólo para enlace al TO-BE existente.
+
+POST: 2c458ffdeb3dfba92f64e0bf65e25f67949ca102 entrega seis RST autorizados, inventario 37, Git Gate/diff y vínculos canónicos PASS. El índice adicional no se editó. Revisión no otorga aceptación ni modifica evidencia histórica.
