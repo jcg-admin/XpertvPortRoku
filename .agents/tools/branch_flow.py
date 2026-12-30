@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import integrate_bundles_publish as publication_range
-from github_rest import REPO, github_api
+from github_rest import DEVELOP_RULESET, REPO, github_api
 
 # Corte de admisión registrado; los nombres históricos no son autoridad.
 BOOTSTRAP_BASE = "98a92972d45d6b61147c30afd58fcdc67669dd9d"
@@ -19,6 +19,14 @@ WORKFLOW_CONTROLLER = "refs/heads/ci/workflow-publication"
 ZERO = "0" * 40
 WORK_REF = re.compile(
     r"refs/heads/(?:feature|fix|refactor|docs|qa|release)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
+)
+ORDINARY_WORK_REF = re.compile(
+    r"refs/heads/(?:feature|fix|refactor|docs|qa)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
+)
+ORDINARY_SENSITIVE_PATH = re.compile(
+    r"^(?:\.agents/|\.github/|\.githooks/|build/|doc/standards/|"
+    r"doc/project-management/|doc/engineering/ci-cd\.rst$|AGENTS\.md$)",
+    re.IGNORECASE,
 )
 OID = re.compile(r"[0-9a-f]{40}")
 PRIVATE_PATH = re.compile(
@@ -123,7 +131,7 @@ def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
     return base
 
 
-def verify_flow_range(git, options, base, head):
+def verify_flow_range(git, options, base, head, *, ordinary=False):
     """Extiende G02 para impedir que referencias de trabajo lleven custodia."""
     for line in git("log", "--format=%H %P", "--no-show-signature",
                     base + ".." + head).splitlines():
@@ -131,7 +139,128 @@ def verify_flow_range(git, options, base, head):
         for parent in parents or [None]:
             for path, *_ in publication_range.publication_changes(git, commit, parent):
                 require(not PRIVATE_PATH.search(path), f"Private path in flow: {path!r}")
+                if ordinary:
+                    require(not (ORDINARY_SENSITIVE_PATH.search(path)
+                                or publication_range.RESTRICTED.search(path)),
+                            "Ordinary PR requires separate scope review")
     publication_range.verify_publication_range(git, options, base, head)
+
+
+def verify_ordinary_policy(api):
+    """Comprueba la protección observada, no concede autorización de merge."""
+    settings = api("")
+    require(settings.get("full_name") == REPO and all(
+        settings.get(key) is expected for key, expected in {
+            "allow_auto_merge": True,
+            "allow_merge_commit": True,
+            "allow_squash_merge": False,
+            "allow_rebase_merge": False,
+            "delete_branch_on_merge": True,
+        }.items()
+    ), "Repository merge settings changed")
+    ruleset = api(DEVELOP_RULESET)
+    require(ruleset.get("id") == 30831070 and ruleset.get("enforcement") == "active"
+            and ruleset.get("conditions") == {
+                "ref_name": {"include": [DEVELOP], "exclude": []}}
+            and ruleset.get("bypass_actors") == [], "Develop policy changed")
+    rules = ruleset["rules"]
+    require(isinstance(rules, list), "Invalid develop rule list")
+    pull = [rule["parameters"] for rule in rules if rule["type"] == "pull_request"]
+    checks = [rule["parameters"] for rule in rules
+              if rule["type"] == "required_status_checks"]
+    require(len(pull) == len(checks) == 1
+            and pull[0].get("allowed_merge_methods") == ["merge"]
+            and pull[0].get("required_review_thread_resolution") is True
+            and checks[0].get("strict_required_status_checks_policy") is True
+            and {"context": "verify", "integration_id": 15368}
+            in checks[0].get("required_status_checks", []),
+            "Develop PR requirements changed")
+
+
+def ordinary_pr_state(pr, number, branch, head, base):
+    """Rechaza estados y destinos ambiguos antes de recomendar cualquier acción."""
+    require(type(pr.get("number")) is int and pr["number"] == number
+            and pr.get("state") == "open"
+            and pr.get("draft") is False, "Expected the open, non-draft PR")
+    for side, ref, oid in (("head", branch, head), ("base", "develop", base)):
+        identity = pr.get(side)
+        require(isinstance(identity, dict) and isinstance(identity.get("repo"), dict)
+                and identity.get("ref") == ref and identity.get("sha") == oid
+                and identity["repo"].get("full_name") == REPO,
+                "PR repository, base or head differs from the reviewed identity")
+    enrollment = pr["auto_merge"]
+    require(enrollment is None or isinstance(enrollment, dict),
+            "Unexpected auto-merge state")
+    return enrollment, pr.get("mergeable_state"), pr.get("mergeable")
+
+
+def ordinary_pr_hosted_head(api, branch, head):
+    """Consulta el head de CI; no afirma asociación exclusiva con el PR."""
+    endpoint = (
+        "/actions/workflows/verify.yml/runs"
+        f"?event=pull_request&head_sha={head}&per_page=1"
+    )
+    runs = api(endpoint)["workflow_runs"]
+    require(isinstance(runs, list) and len(runs) <= 1,
+            "Unexpected hosted review verification response")
+    if not runs:
+        return "NOT_RUN", None
+    run = runs[0]
+    require(run["head_sha"] == head and run["head_branch"] == branch
+            and run["event"] == "pull_request"
+            and run["path"] == ".github/workflows/verify.yml"
+            and run["head_repository"]["full_name"] == REPO,
+            "Hosted review verification identity mismatch")
+    identifier = run["id"]
+    require(type(identifier) is int and identifier > 0, "Invalid hosted run ID")
+    if run["status"] != "completed":
+        return "PENDING", identifier
+    if run["conclusion"] != "success":
+        return "NON_SUCCESS", identifier
+    return "HEAD_PASS", identifier
+
+
+def audit_ordinary_pr(git, options, number, branch, head, base, api=github_api):
+    """Plan de solo lectura; no inscribe auto-merge ni modifica referencias."""
+    require(type(number) is int and number > 0, "Expected a positive PR number")
+    ref = "refs/heads/" + branch
+    require(ORDINARY_WORK_REF.fullmatch(ref)
+            and not re.search(r"/experimental(?:$|[._-])", branch),
+            "Expected an ordinary PR work branch")
+    require(exact_oid(base) and base != head, "Expected distinct exact base and head")
+    clean_head(git, head)
+    verify_anchor(git, head)
+    local_commit(git, base)
+    git("merge-base", "--is-ancestor", base, head)
+    require(remote_tip(git, ref) == head and remote_tip(git, DEVELOP) == base,
+            "Reviewed remote identity changed")
+    verify_ordinary_policy(api)
+    endpoint = f"/pulls/{number}"
+    initial_state = ordinary_pr_state(api(endpoint), number, branch, head, base)
+    verify_flow_range(git, options, base, head, ordinary=True)
+    verification, run = ordinary_pr_hosted_head(api, branch, head)
+    final_state = ordinary_pr_state(api(endpoint), number, branch, head, base)
+    require(final_state == initial_state, "PR state changed during audit")
+    verify_ordinary_policy(api)
+    clean_head(git, head)
+    require(remote_tip(git, ref) == head and remote_tip(git, DEVELOP) == base,
+            "Reviewed remote identity changed during audit")
+    enrollment, merge_state, mergeable = final_state
+    if enrollment is not None:
+        disposition = "REVIEW_EXISTING_ENROLLMENT"
+    elif verification != "HEAD_PASS":
+        disposition = "WAIT_FOR_HOSTED_VERIFICATION"
+    elif merge_state != "clean" or mergeable is not True:
+        disposition = "WAIT_FOR_GITHUB_REQUIREMENTS"
+    else:
+        disposition = "EXACT_HEAD_MERGE_AFTER_INDEPENDENT_REVIEW"
+    # expectedHeadOid en la solicitud de auto-merge no acredita que
+    # el head permanezca inmutable hasta que terminen todos los checks.
+    return dict(number=number, branch=branch, expected_head=head, expected_base=base,
+                merge_method="merge", hosted_verification=verification, hosted_run=run,
+                disposition=disposition, independent_review_required=True,
+                automatic_enrollment="BLOCKED_HEAD_IMMUTABILITY_UNVERIFIED",
+                remote_write=False)
 
 
 def verify_flow_push(root, source, head, destination, upstream):
@@ -168,6 +297,11 @@ def main():
         command.add_argument("head")
         if action == "pr":
             command.add_argument("title")
+    review = commands.add_parser("pr-audit")
+    review.add_argument("branch")
+    review.add_argument("head")
+    review.add_argument("base")
+    review.add_argument("number", type=int)
     args = parser.parse_args()
     if args.action == "anchor":
         print(BOOTSTRAP_BASE)
@@ -179,6 +313,10 @@ def main():
     require(allowed_ref(ref), "Destination is not an admitted flow branch")
     clean_head(git, args.head)
     verify_anchor(git, args.head)
+    if args.action == "pr-audit":
+        print(json.dumps(audit_ordinary_pr(git, options, args.number,
+                                            args.branch, args.head, args.base)))
+        return
     if args.action == "confirm":
         require(remote_tip(git, ref) == args.head, "Publication not confirmed")
         print(args.head)

@@ -12,6 +12,12 @@ RUNS = re.compile(
     r"/actions/workflows/verify\.yml/runs\?branch=(?:develop|test)&event=push"
     r"&head_sha=[0-9a-f]{40}&per_page=1"
 )
+PR_RUNS = re.compile(
+    r"/actions/workflows/verify\.yml/runs\?event=pull_request"
+    r"&head_sha=[0-9a-f]{40}&per_page=1"
+)
+PR_READ = re.compile(r"/pulls/[1-9][0-9]*")
+DEVELOP_RULESET = "/rulesets/30831070"
 TEST_REF = "/git/ref/heads/test"
 MAX_RESPONSE_BYTES = 1024 * 1024
 
@@ -24,9 +30,12 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def github_api(endpoint, payload=None):
-    """Consulta el workflow público o abre un PR con un token explícito."""
+    """Consulta CI o un PR; sólo abre PR con un token explícito."""
     writing = endpoint == "/pulls" and isinstance(payload, dict)
-    reading = payload is None and (endpoint == TEST_REF or RUNS.fullmatch(endpoint))
+    reading = payload is None and (
+        endpoint in {"", TEST_REF, DEVELOP_RULESET} or RUNS.fullmatch(endpoint)
+        or PR_RUNS.fullmatch(endpoint) or PR_READ.fullmatch(endpoint)
+    )
     if not (writing or reading):
         raise ValueError("Unsupported GitHub repository API operation")
     token = os.environ.get("XPR_GITHUB_TOKEN", "")
