@@ -7,16 +7,21 @@ sub PrepareRetryDetail(seriesMode as Boolean)
     if not seriesMode then m.vodDetailMode = "movie"
     m.sectionTitle = {text:"VOD"}
     m.liveCatOverlay = {visible:false}
+    m.scope = "v1:" + String(64, "a")
+    m.vodPlaybackScope = "prior-owner"
 end sub
 
 sub Main()
     m.failures = 0
     PrepareRetryDetail(true)
     ShowVodPlaybackError(false)
+    m.vodRetrySnapshot = {position:42}
     check_value("Episode shows the playback retry code", "VOD-002", m.vodErrorCode)
     check_value("OK consumes the episode retry", true, HandleVodErrorKey("OK"))
     check_value("Same episode keeps content, series and column", true, m.player.vodContentId = "same-title" and m.player.vodSeriesContentId = "same-series" and m.player.columnId = 0 and m.vodDetailMode = "episode")
     check_value("Episode retry shows only the player and records one history entry", true, m.player.visible and not m.vodDetailOverlay.visible and not m.content.visible and m.starts.Count() = 1)
+    check_value("Retry binds the current watch scope", true, m.vodPlaybackScope = m.scope)
+    check_value("Retry transfers and clears its owned snapshot", true, m.player.vodRetryRequest.position = 42 and m.vodRetrySnapshot = invalid)
     PrepareRetryDetail(true)
     ShowVodPlaybackError(true)
     check_value("Unsupported playback keeps the format error code", "VOD-005", m.vodErrorCode)
@@ -63,3 +68,8 @@ end function
 
 sub RetireVodDetailPoster()
 end sub
+
+' Boundary double for the verified provider context; real UI imports WatchPersistenceContext.
+function CurrentWatchScope() as Dynamic
+    return m.scope
+end function

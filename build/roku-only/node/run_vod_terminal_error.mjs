@@ -1,9 +1,9 @@
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 function routine(data, symbol) {
   const pattern = new RegExp(`^(sub|function) ${symbol}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "gmi");
@@ -22,6 +22,8 @@ const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.
 const startVod = retry ? routine(home, "StartVodPlayback") : "";
 if (retry) {
   const xml = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.xml"), "utf8");
+  const homeXml = readFileSync(join(source, "components/HomeScreen/HomeScreen.xml"), "utf8");
+  assert.match(homeXml, /pkg:\/source\/WatchPersistenceContext\.brs/);
   assert.match(xml, /<field id="vodContentId"[^>]*alwaysNotify="true"/);
   const trigger = startVod.indexOf("m.player.vodContentId =");
   for (const field of ["columnId", "vodSeriesContentId"]) {
@@ -50,13 +52,13 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-vod-terminal-"));
 try {
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = retry ? Array(9).fill("PASS") : [
+  const expected = retry ? Array(11).fill("PASS") : [
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
