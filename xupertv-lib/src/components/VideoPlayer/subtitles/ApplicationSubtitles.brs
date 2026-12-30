@@ -116,12 +116,22 @@ sub OnSrtParsed(event as Object)
     if m.menuOpen = true then RenderPlayerMenu()
 end sub
 function SubtitlePosition() as Dynamic
-    position = m.video.position
-    if position = invalid then return 0
-    return position
+    if m.video = invalid then return invalid
+    return m.video.position
 end function
 sub RenderSubAt(posn as Dynamic)
     if m.subLangIdx < 0 or m.subCues.Count() = 0 then return
+    positionType = LCase(Type(posn))
+    validPosition = positionType = "integer" or positionType = "roint" or positionType = "longinteger" or positionType = "rolonginteger" or positionType = "float" or positionType = "rofloat" or positionType = "double" or positionType = "rodouble"
+    if validPosition then validPosition = posn >= 0
+    if not validPosition
+        ' No inventar un reloj inicial ni mantener texto de una posición retirada.
+        m.subLabel.text = ""
+        m.subShadow.text = ""
+        m.subCueIdx = 0
+        m.lastSubtitleTime = invalid
+        return
+    end if
     look = posn - m.subOffset
     ' Al retroceder, una cue anterior puede solapar a la cue actual.
     if m.lastSubtitleTime <> invalid and look < m.lastSubtitleTime then m.subCueIdx = 0
