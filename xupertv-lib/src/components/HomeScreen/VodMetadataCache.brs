@@ -125,3 +125,20 @@ function VodCacheArtwork(value as Dynamic) as Boolean
     end for
     return Right(lower,4) = ".jpg" or Right(lower,4) = ".png" or Right(lower,5) = ".jpeg" or Right(lower,5) = ".webp"
 end function
+
+function VodDetailOpenRequestKey(item as Object, mode as String, itemType as String) as Dynamic
+    key = VodMetadataCacheKey("detail",item,SafeStr(item.contentId),itemType)
+    if key = invalid then return invalid
+    if m.NAV = invalid or m.navIdx = invalid then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return invalid
+    scope = CurrentWatchScope()
+    if item._historyScope <> invalid and item._historyScope <> scope then return invalid
+    if item._homeContinueScope <> invalid and item._homeContinueScope <> scope then return invalid
+    parent = ""
+    if item._historySeriesMode = true
+        parent = SafeStr(item._historySeriesContentId)
+        if not WatchContextId(parent) then return invalid
+    end if
+    ' Vincular la solicitud exacta a su vista y contexto de episodio.
+    return FormatJson([key,mode,m.NAV[m.navIdx].id,m.catIdx,parent])
+end function
