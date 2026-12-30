@@ -40,6 +40,8 @@
     <function name="RequestVodRetainedPause" />
     <function name="CancelVodRetainedPause" />
     <function name="CanPresentVodRetainedPause" />
+    <function name="PresentVodRetainedViewport" />
+    <function name="RestoreVodRetainedViewport" />
     <function name="ResumeVodRetainedPause" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />

@@ -28,9 +28,21 @@ function PlayerCall(name as String, title = "" as Dynamic, series = "" as Dynami
         return true
     end if
     if name = "CanPresentVodRetainedPause" then return m.confirmed = true and title = m.vodContentId and series = m.vodSeriesContentId
+    if name = "PresentVodRetainedViewport"
+        if m.miniAdmit <> true then return invalid
+        m.displayMode = "vod-mini"
+        return [104,92,400,225]
+    end if
+    if name = "RestoreVodRetainedViewport"
+        if m.displayMode <> "vod-mini" or m.miniRestoreDenied = true then return false
+        m.displayMode = "fullscreen"
+        m.restores++
+        return true
+    end if
     if name = "ResumeVodRetainedPause"
         if m.confirmed <> true or not m.visible or title <> m.vodContentId or series <> m.vodSeriesContentId then return false
         m.resumes++
+        m.resumeMode = m.displayMode
         m.vodRetainedPauseStatus = "idle"
         return true
     end if
@@ -61,6 +73,7 @@ function IsLiveSection(value as String) as Boolean
     return value = "vivo"
 end function
 sub ReturnToVodSeriesDetail()
+    m.returnedToSeries = true
 end sub
 function Hardware_CodecFromMetadata(item as Object) as String
     return ""
@@ -75,6 +88,9 @@ sub ArrangeDetail()
     m.fixtureScope = "account-a"
     m.vodPlaybackScope = m.fixtureScope
     m.player = {id:"player",visible:true,control:"",vodContentId:"episode",vodSeriesContentId:"season",CallFunc:PlayerCall,IsSameNode:SameNode,admit:true,requests:0,resumes:0,commits:0,vodRetainedPauseStatus:"idle"}
+    m.player.displayMode = "fullscreen"
+    m.player.restores = 0
+    m.returnedToSeries = false
     m.lastVodPlaybackItem = {contentId:"episode"}
     m.lastVodPlaybackSeriesMode = true
     m.lastVodPlaybackSeriesId = "season"
@@ -156,5 +172,26 @@ sub Main()
     ConfirmDetail()
     m.fixtureScope = invalid
     check_value("Logout rejects retained resume despite same IDs", false, ResumeRetainedVodDetail())
+    ArrangeDetail()
+    m.player.miniAdmit = true
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    check_value("Confirmed retained renderer is visible through mini detail aperture", true, m.player.visible and m.player.displayMode = "vod-mini" and m.vodDetailOverlay.visible and m.vodRetainedDetail.previewRect[2] = 400)
+    HandleRemoteKey("left")
+    check_value("Mini keeps keys in detail instead of transport", true, m.player.transport = invalid and m.player.resumes = 0)
+    HandleRemoteKey("OK")
+    check_value("Mini resume restores fullscreen before same renderer resumes", true, m.player.restores = 1 and m.player.resumeMode = "fullscreen" and m.player.resumes = 1 and m.newStarts = 0)
+    ArrangeDetail()
+    m.player.miniAdmit = true
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.player.miniRestoreDenied = true
+    check_value("Denied viewport restore stops instead of hidden resume", true, not ResumeRetainedVodDetail() and m.player.control = "stop" and m.player.resumes = 0)
+    ArrangeDetail()
+    m.player.miniAdmit = true
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    HandleRemoteKey("back")
+    check_value("Back from mini goes to owning detail route", true, m.returnedToSeries and m.player.resumes = 0)
     print "FAILURES=";m.failures
 end sub

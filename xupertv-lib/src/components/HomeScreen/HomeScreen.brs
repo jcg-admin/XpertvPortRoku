@@ -2669,7 +2669,11 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
 end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
-    if m.player <> invalid and m.player.visible
+    miniRect = invalid
+    if m.vodRetainedDetail <> invalid
+        if m.vodRetainedDetail.phase = "paused" then miniRect = m.vodRetainedDetail.previewRect
+    end if
+    if m.player <> invalid and m.player.visible and miniRect = invalid
         RetireVodDetailPoster()
         m.vodSynopsisExpanded = false
         m.vodSynopsisReader = invalid
@@ -2716,14 +2720,19 @@ sub RenderVodDetail()
     m.vodSynopsisExpanded = false
     m.vodSynopsisText = ""
     if wasExpanded then m.top.SetFocus(true)
-    bg = g.CreateChild("Rectangle")
-    bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
-    cardBorder = g.CreateChild("Poster")
-    cardBorder.uri = "pkg:/images/ui/card_white.9.png"
-    cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
-    card = g.CreateChild("Poster")
-    card.uri = "pkg:/images/ui/card_white.9.png"
-    card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+    if miniRect <> invalid
+        ' Sólo la apertura de la vista pequeña queda libre.
+        RenderVodMiniBackdrop(g, miniRect)
+    else
+        bg = g.CreateChild("Rectangle")
+        bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
+        cardBorder = g.CreateChild("Poster")
+        cardBorder.uri = "pkg:/images/ui/card_white.9.png"
+        cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
+        card = g.CreateChild("Poster")
+        card.uri = "pkg:/images/ui/card_white.9.png"
+        card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+    end if
     if m.vodDetailMode = "series"
         RenderVodSeriesDetail(g)
     else
@@ -2740,6 +2749,18 @@ sub RenderVodDetail()
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub
+sub RenderVodMiniBackdrop(g as Object, rect as Object)
+    ' Los rectángulos opacos cubren la pantalla excepto la apertura 16:9.
+    pieces = [[0, 0, 1920, rect[1]], [0, rect[1] + rect[3], 1920, 1080 - rect[1] - rect[3]], [0, rect[1], rect[0], rect[3]], [rect[0] + rect[2], rect[1], 1920 - rect[0] - rect[2], rect[3]]]
+    for each piece in pieces
+        surface = g.CreateChild("Rectangle")
+        surface.translation = [piece[0], piece[1]]
+        surface.width = piece[2]
+        surface.height = piece[3]
+        surface.color = "0x101F38FF"
+    end for
+end sub
+
 sub RenderVodErrorPanel(g as Object)
     dialog = g.CreateChild("PlaybackErrorDialog")
     if dialog = invalid then return
@@ -2748,13 +2769,22 @@ end sub
 sub RenderVodPlayableDetail(g as Object)
     item = m.vodDetailItem
     data = m.vodDetailData
-    posterAccent = g.CreateChild("Rectangle")
-    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
-    pBg = g.CreateChild("Rectangle")
-    pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
-    poster = g.CreateChild("Poster")
-    poster.translation = [104, 92]
-    SetupVodDetailPoster(poster, item, data, 400, 600)
+    miniRect = invalid
+    if m.vodRetainedDetail <> invalid then miniRect = m.vodRetainedDetail.previewRect
+    if miniRect = invalid
+        posterAccent = g.CreateChild("Rectangle")
+        posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x39BBFFFF"
+        pBg = g.CreateChild("Rectangle")
+        pBg.translation = [104, 92] : pBg.width = 400 : pBg.height = 600 : pBg.color = "0x081321FF"
+        poster = g.CreateChild("Poster")
+        poster.translation = [104, 92]
+        SetupVodDetailPoster(poster, item, data, 400, 600)
+    else
+        paused = g.CreateChild("Label")
+        paused.translation = [104, 332] : paused.width = 400 : paused.height = 42
+        paused.text = "En pausa" : paused.font = ThemeFont(20, true) : paused.color = THEME_ACCENT_LT()
+        paused.horizAlign = "center"
+    end if
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
     fallback = "Sin título"
@@ -3634,6 +3664,13 @@ sub OnPlayerState(event as Object)
     if sender = invalid or m.player = invalid then return
     if not sender.IsSameNode(m.player) then return
     state = event.GetData()
+    if m.vodRetainedDetail <> invalid and m.player.displayMode = "vod-mini"
+        owner = m.vodRetainedDetail
+        if owner.phase = "paused"
+            if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then ClosePlayer()
+            return
+        end if
+    end if
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
@@ -4432,6 +4469,7 @@ function HandleRemoteKey(key as String) as Boolean
     end if
     if m.vodRetainedDetail <> invalid
         if m.vodRetainedDetail.phase = "pending" then return true
+        if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
     if m.player.visible
         if m.player.menuOpen = true
@@ -4902,7 +4940,12 @@ sub OnVodRetainedPauseStatus(event as Object)
         end if
         RetireVodRetainedPauseTimer()
         owner.phase = "paused"
-        m.player.visible = false
+        rect = m.player.CallFunc("PresentVodRetainedViewport", owner.contentId, owner.seriesId)
+        owner.previewRect = invalid
+        if Type(rect) = "roArray"
+            if rect.Count() = 4 then owner.previewRect = rect
+        end if
+        m.player.visible = owner.previewRect <> invalid
         m.vodDetailOverlay.visible = true
         m.content.visible = false
         m.rail.visible = false
@@ -4921,6 +4964,12 @@ function ResumeRetainedVodDetail() as Boolean
         return false
     end if
     if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then return false
+    if owner.previewRect <> invalid
+        if not m.player.CallFunc("RestoreVodRetainedViewport", owner.contentId, owner.seriesId)
+            ClosePlayer()
+            return false
+        end if
+    end if
     m.vodRetainedDetail = invalid
     RetireVodRetainedPauseTimer()
     m.vodDetailOverlay.visible = false

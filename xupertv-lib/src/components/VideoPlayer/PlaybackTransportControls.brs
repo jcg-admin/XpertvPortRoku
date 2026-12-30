@@ -1,4 +1,5 @@
 sub OnTransport(event as Object)
+    if m.top <> invalid and m.top.displayMode = "vod-mini" then return
     cmd = event.GetData()
     rendererState = invalid
     hasContent = false
