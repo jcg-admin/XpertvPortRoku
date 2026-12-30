@@ -501,6 +501,31 @@ independiente y pruebas alojadas con una App realmente instalada.
 El controlador ya publicado y su ancla no se modificaron. No se usó
 una credencial real ni consta publicación autenticada del piloto.
 
+Estado de la segunda comprobación alojada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR 29 (punta ``43ee3bc9``, 52 commits) pasó la
+`verificación 52658607013 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52658607013>`_
+y se integró en ``develop`` en
+``bb6163d95589e973b64990cfd47fb166c1a6cde4``. La verificación
+Linux independiente y el replay terminaron con código cero:
+362/362 casos Roku y 171 controles Build. Esto no acredita
+el publicador privilegiado ni una instalación.
+
+El reintento del
+`workflow 52642030623 <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52642030623>`_
+sí verificó el pin externo y la reconstrucción exacta:
+el job ``162959767284`` terminó PASS. Su log registra la
+asignación de la salida ``head``, pero no imprime su valor.
+El OID esperado ``d9812d1e72a2b9d925e8bc50d70d603b42d48f95``
+se obtuvo de la reconstrucción determinista en dos clones, no
+de ese log. El job stage ``162959928147`` espera y no ejecutó
+pasos. No hay publicación autenticada ni evidencia de token App.
+Dirección ya puede configurar el PAT de transición en la interfaz
+protegida; sólo la ejecución y relectura posteriores acreditarán
+la publicación. El piloto local ``c5c52cfb`` mantiene su alcance
+independiente y no sustituye ese resultado alojado.
+
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

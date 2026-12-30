@@ -1,0 +1,16 @@
+.. _xpr-iss-0002:
+
+=========================================
+Stage pendiente de revisión independiente
+=========================================
+
+:Versión: 1.0.0
+:Estado: registro operativo; sin promoción institucional.
+:Identificador: XPR-ISS-0002
+
+Impedimento actual: verify PASS en 52642030623, job 162959767284; stage 162959928147 espera sin pasos y sin PAT. Dirección condicionó la activación a :ref:`xpr-act-0002`. El OID esperado d9812d1e72a2b9d925e8bc50d70d603b42d48f95 deriva de dos clones, no de un valor impreso del log. No hay publicación autenticada ni credencial App real.
+
+**Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
+:doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
+
+POST: revisión independiente satisfecha; impedimento activo ahora es credencial/aprobación de stage por Dirección bajo ancla congelada y relectura posterior. No constan ejecución ni publicación.

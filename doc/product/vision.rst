@@ -4,10 +4,18 @@
 Identidad y alcance del producto
 ================================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+El producto principal es un canal Roku autónomo: inicia, presenta el
+catálogo y reproduce fuentes compatibles sin Bridge, FFmpeg ni un
+instalador externos. Bridge para Windows es un complemento opcional,
+no un prerrequisito del canal. La identidad del instalador anterior
+permanece en :doc:`/project-management/succession/baseline`.
 
-La identidad histórica procede de :doc:`/project-management/succession/baseline`: canal Roku con navegación y reproducción, tareas de datos y multimedia, instalador Windows y puente opcional. La actualización del kit y la sustitución del ZIP son operaciones diferentes.
+En el Modelo B, ``xupertv-app/`` aporta el arranque y
+``xupertv-lib/`` aporta la escena, las pantallas y los servicios. La
+biblioteca se incorpora al paquete anfitrión instalable; el arranque
+no la descarga. Consulta :doc:`/engineering/ci-cd` para las condiciones
+de admisión y el alcance comprobado por corte.
 
-La reconstrucción persigue conservar comportamiento, verificar procedencia y reducir incertidumbre técnica, conforme a O1–O3. No establece una nueva visión comercial. X01 permanece deshabilitada; X02 abierta P0 y X03 abierta. Las capacidades candidatas no son producto liberado. La visión futura requiere Dirección.
+El paquete de laboratorio no es una versión estable. La admisión de una
+construcción privada no autoriza instalación física, OTA ni publicación
+estable. Las pruebas locales no sustituyen la cualificación en Roku.

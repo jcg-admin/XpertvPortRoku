@@ -223,3 +223,19 @@ Git y PR son el mecanismo ordinario de entrega. Conserva bundles
 como respaldo cuando falte conectividad autenticada, no como paso
 previo al PR. La verificación independiente, el Quality Gate y la
 adjudicación de cada fase de empaquetado permanecen separados de CI.
+
+Puntas y condición del publicador protegido
+------------------------------------------
+
+En la comprobación de esta ronda, ``develop`` quedó verificado en
+``bb6163d95589e973b64990cfd47fb166c1a6cde4``. El controlador de
+``ci/workflow-publication`` continúa congelado en
+``b061eb749d34ef4e95df8b91e0d95ecf10352cbf`` y el ancla
+experimental en ``3db25ca2``. La referencia de destino
+aún no existía cuando Coordinación la releyó.
+
+La condición previa al PAT se examinó con dos carreras de Git local
+y está registrada en :ref:`xpr-act-0002`. Antes de PR o merge se
+revalidan ancla y destino por el riesgo de deriva entre referencias.
+Stage espera aprobación; no consta una publicación nueva por el
+controlador ni se promueve o elimina una rama por esta comprobación.

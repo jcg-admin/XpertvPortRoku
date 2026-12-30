@@ -171,6 +171,10 @@ run_directed run_audio_menu_format green
 run_directed run_native_audio_request route-green
 run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
+run_directed run_audio_tracks_owner effective-green
+run_directed run_terminal_video_renewal handoff
+run_directed run_terminal_video_renewal context
+run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_caption_roster green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green

@@ -4,27 +4,34 @@
 Hoja de ruta técnica
 ====================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
-
-No existe aquí un calendario comercial aprobado. La siguiente secuencia expresa dependencias técnicas verificadas y no compromisos de fechas.
+La secuencia presenta dependencias técnicas, no fechas comerciales ni
+un segundo backlog. Las prioridades y los cierres se administran en los
+registros del proyecto; la cualificación, en
+:doc:`/quality/qualification-register`.
 
 .. list-table::
    :header-rows: 1
    :widths: auto
 
    * - Frente
-     - Estado y dependencia
-   * - Roku
-     - T06/T07 y H04 candidatos; SK/AT/AS caracterizados; falta cualificación nativa
-   * - Desktop
-     - D04/F04 candidato inc-0014; inc-0015 sin delta recuperado; Windows/STA pendiente
-   * - Construcción
-     - SDK y net48 2/2; nuevos PE requieren identidades y autorización
-   * - Dependencias
-     - 250/287 originales acreditados históricamente; admisión npm pendiente
-   * - Documentación
-     - Matriz histórica y reorganización por lotes; render completo pendiente
+     - Estado y siguiente comprobación
+   * - Composición Roku
+     - Preparar el anfitrión y la biblioteca embebida con fuentes,
+       herramientas y pruebas fijadas al corte. Las fases conservan
+       admisiones independientes.
+   * - Reproducción nativa
+     - Verificar arranque, catálogo y reproducción compatible sin
+       Bridge. La evidencia local no acredita audio, vídeo ni subtítulos
+       visibles en el dispositivo.
+   * - Laboratorio Roku
+     - LAB-0010 tiene cualificación física parcial, sin aceptación
+       funcional. LAB-0011 tiene construcción y custodia privadas
+       verificadas; su matriz física permanece sin ejecutar en este corte.
+   * - Desktop/Bridge
+     - Comprobar el complemento Windows de forma independiente. Bridge
+       queda fuera del corte LAB-0011.
 
-Fuentes: :doc:`/engineering/semantic-baseline`, :doc:`/quality/qualification-register`.
+Consulta :ref:`xpr-lab0010-physical-return` y
+:ref:`xpr-lab0011-physical-matrix` para el alcance físico. Las
+decisiones de instalación, OTA y publicación estable no se derivan
+de la receta privada ni de esta hoja de ruta.

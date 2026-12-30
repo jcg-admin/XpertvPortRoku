@@ -75,7 +75,7 @@ esac
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles.py
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles_publish.py
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_dot_reception_publication.py
-"$python" -B -m unittest discover -s .agents/tools/tests -p test_workflow_recovery.py
+"$python" -B -m unittest discover -s .agents/tools/tests -p "test_workflow_recovery*.py"
 "$python" -B -m unittest discover -s .agents/tools/tests -p test_publication.py
 "$python" -B .agents/tools/verify.py --check structure --check resources
 "$python" -B -m unittest discover -s tests/ci

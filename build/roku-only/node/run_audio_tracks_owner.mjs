@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 function routine(data, symbol) {
@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green", "terminal-red", "terminal-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green", "terminal-red", "terminal-green", "effective-green"].includes(phase),
   "Usage: node run_audio_tracks_owner.mjs SOURCE BRS red|green|epoch-red|epoch-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,7 +22,10 @@ const read = (...names) => {
 };
 const path = join(source, "components/VideoPlayer/audio/NativeAudioPreference.brs");
 const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
+const effective = phase === "effective-green";
 const parts = [routine(audio, "OnAvailableAudioTracks"),
+  effective ? routine(audio, "OnCurrentAudioTrack") : "sub OnCurrentAudioTrack(event as Object)\nend sub",
+  `function CheckEffectiveTrackNotice() as Boolean\nreturn ${effective}\nend function`,
   `function CheckTerminalAudioNotice() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
   `function CheckAudioNoticeEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`,
   readFileSync(new URL("AudioTracksOwnerFixture.brs", import.meta.url), "utf8"),
@@ -31,7 +34,7 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-audio-tracks-owner-"));
 try {
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
@@ -44,6 +47,7 @@ try {
     "epoch-green": Array(8).fill("PASS"),
     "terminal-red": [...Array(4).fill("PASS"), ...Array(3).fill("FAIL"), "PASS"],
     "terminal-green": Array(8).fill("PASS"),
+    "effective-green": Array(10).fill("PASS"),
   }[phase];
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;

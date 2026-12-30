@@ -47,3 +47,33 @@ Durante la reproducción no requiere computadora externa, IP privada
 fija, Bridge, FFmpeg ni Installer. El registro estructurado
 roku-operational-autonomy.json conserva la decisión, sus cinco criterios
 y los vínculos con C05 y C06. La autorización no constituye aceptación.
+
+Condiciones de observación en el Modelo B
+----------------------------------------
+
+Revisión de fuentes ``bb6163d95589e973b64990cfd47fb166c1a6cde4``.
+Los cinco criterios del registro
+``doc/project-management/planning/requirements/roku-operational-autonomy.json``
+conservan su identidad y autoridad. Los siguientes son vínculos de
+verificación, no nuevos criterios ni una adjudicación:
+
+* ``without_computer``: distinguir arranque del anfitrión, carga y
+  activación de LibraryRoot, acceso autorizado, catálogo e imagen,
+  audio y avance físicos con Desktop apagado.
+* ``no_bridge``: una variante compatible no inicia tareas de Bridge ni
+  accede a una IP histórica, incluso con preferencia antigua; no
+  confundir ese control con decodificación física.
+* ``network_and_address_change``: repetir el recorrido en dos redes
+  distintas sin IP fija ni reinstalación. No se cubre con un doble.
+* ``connectivity_recovery``: perder y recuperar conectividad tanto en
+  consulta como en reproducción; preservar dueño vigente y distinguir
+  la renovación de sesión de los resultados retirados.
+* ``incompatible_content``: seleccionar alternativa compatible cuando
+  exista; ante rechazo confirmado de todas las variantes mostrar
+  impedimento recuperable. Capacidad desconocida no equivale a rechazo.
+
+La ruta de ejecución experimental en Linux queda excluida de estos
+casos nativos. Preparar o verificar un paquete embebido tampoco
+demuestra los cinco resultados. La campaña LAB-0010 y su adjudicación
+se conservan en :doc:`/quality/recovery-verification`; no se transfiere
+aceptación de un laboratorio anterior.

@@ -13,8 +13,8 @@ Entrada para colaboradores
 
 Empieza en la raíz del repositorio: ``AGENTS.md`` y ``.agents/README.md``
 definen las instrucciones y su alcance. El ``NOTICE.txt`` de la raíz
-documenta la atribución histórica; ``xupertv-roku/NOTICE.txt`` es el
-aviso que acompaña al árbol del canal, sin sustituir derechos ni licencias.
+documenta la atribución histórica; ``xupertv-app/src/NOTICE.txt`` es el aviso del anfitrión Roku en
+el Modelo B, sin sustituir derechos ni licencias.
 
 Para integrar un corte local, consulta :doc:`bundle-integration`. Para
 ubicar fuentes Roku y Desktop y preparar insumos sin generar paquetes,

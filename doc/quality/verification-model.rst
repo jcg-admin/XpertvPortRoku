@@ -39,6 +39,35 @@ Separar controles estáticos, pruebas discriminantes, regresión, recuperación 
 QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
 
 
+Conciliación del control de publicación y ejecución
+---------------------------------------------------
+
+En ``bb6163d95589e973b64990cfd47fb166c1a6cde4`` (merge PR 29)
+las fuentes del adaptador App se integraron, sin cambiar por ello el
+controlador operacional fijado a ``b061eb74``. El resultado local
+del carril v2 no implica su activación hospedada. La admisión se
+verifica por fase, identidad y controlador, no por nombre de una
+rama o por el estado de un PR.
+
+Coordinación reportó para la ejecución 52642030623 la fase
+``verify`` (job 162959767284) satisfactoria y ``stage``
+(job 162959928147) en espera. Dirección reportó ruleset, ámbito
+del ambiente limitado a rama y bypass desactivado; sus valores no
+fueron inspeccionados independientemente en esta conciliación.
+Consultar el registro operacional en :doc:`/engineering/ci-cd`
+y la adjudicación en los registros de Project Management.
+
+Los controles locales de carrera de referencia G02 usaron dos
+casos Git sintéticos. Un resultado local no garantiza que el ancla
+de otra referencia permanezca estable: se exige nueva verificación
+de identidad en la admisión del PR. No se acredita una publicación
+autenticada v2 mediante esos casos. Separadamente, las pruebas
+sintéticas de arranque y compilación del canal no equivalen a
+ejecución Roku; los resultados físicos parciales, por corte y modelo,
+se conservan en :doc:`recovery-verification`. Ninguna población
+transfiere automáticamente aceptación a LAB-0010, LAB-0011 o al
+corte de fuentes conciliado.
+
 Duración TS: resultado y finalización de recursos — conciliación AS-IS
 ----------------------------------------------------------------------
 
