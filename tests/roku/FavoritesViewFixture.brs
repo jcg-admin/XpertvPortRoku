@@ -8,7 +8,7 @@ sub RenderGrid()
 end sub
 sub RefreshFavCategoryLabel()
 end sub
-sub ClosePlayer()
+sub ClosePlayer(restoreFocus = true as Boolean)
     m.player.visible = false
 end sub
 sub EnsureLiveChannelVisible()
