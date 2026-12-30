@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const code=["BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState",...(home.includes("function ApplyVodEpisodeNavigation(") ? ["ApplyVodEpisodeNavigation"] : [])].map(name=>{
+const code=["BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","OnVodNextEpisodeChoice","RetireVodDetailWarning"] : [])].map(name=>{
   const match=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(match,name);
-  return match[0];
+  return match[0].replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeNextDialog()");
 });
 const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
@@ -18,6 +18,6 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,19);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,29);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}

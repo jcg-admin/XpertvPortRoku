@@ -46,6 +46,28 @@ end sub
 function IsLiveSection(section as String) as Boolean
     return false
 end function
+function VodNextEpisodeOfferEnabled() as Boolean
+    return m.offerEnabled = true
+end function
+function FakeNextDialog() as Dynamic
+    if m.failDialog then return invalid
+    return {serial:3,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,close:false}
+end function
+function ObserveFakeDialog(field as String, callback as String) as Boolean
+    return true
+end function
+sub UnobserveFakeDialog(field as String)
+end sub
+function FakeNextScene() as Object
+    return m.scene
+end function
+function EventField() as String
+    return m.field
+end function
+sub NotifyNextChoice(dialog as Dynamic, selected as Dynamic, field as String)
+    if dialog = invalid then return
+    OnVodNextEpisodeChoice({owner:dialog,payload:selected,field:field,GetRoSGNode:EventOwner,GetData:EventPayload,GetField:EventField})
+end sub
 sub PrepareAutoFixture()
     m.fixtureScope = "account-a" : m.vodPlaybackScope = m.fixtureScope
     m.NAV = [{id:"series"}] : m.navIdx = 0
@@ -64,6 +86,9 @@ sub PrepareAutoFixture()
     m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
     m.player.receipt = {epoch:7,contentId:"b",seriesId:"season",targetId:"c",direction:"next"}
     m.started = invalid : m.closes = 0
+    m.offerEnabled = true : m.failDialog = false
+    m.vodNextEpisodeChoice = invalid : m.vodDetailWarning = invalid
+    m.top = {visible:true,GetScene:FakeNextScene,scene:{dialog:invalid}}
 end sub
 sub NotifyTerminal(state as String, owner as Object)
     OnPlayerState({owner:owner,payload:state,GetRoSGNode:EventOwner,GetData:EventPayload})
@@ -76,11 +101,35 @@ end sub
 sub Main()
     m.failures = 0
     PrepareAutoFixture()
+    m.offerEnabled = false
     NotifyTerminal("finished",m.player)
-    check_value("Confirmed owned completion starts exactly the next episode", true, m.started <> invalid and m.started.id = "c" and m.closes = 0 and m.player.saved = invalid)
+    check_value("Default disabled closes without offering or starting", true, m.started = invalid and m.closes = 1 and m.vodDetailWarning = invalid)
+    PrepareAutoFixture()
+    NotifyTerminal("finished",m.player)
+    check_value("Enabled offers cancel first without starting playback", true, m.started = invalid and m.closes = 0 and m.vodDetailWarning <> invalid and m.vodDetailWarning.buttons[0] = "Cancelar")
+    dialog = m.vodDetailWarning
+    NotifyTerminal("finished",m.player)
+    check_value("Duplicate finish retains one owned prompt", true, m.started = invalid and m.closes = 0 and dialog <> invalid and dialog.IsSameNode(m.vodDetailWarning))
+    NotifyNextChoice(dialog,1,"buttonSelected")
+    check_value("Explicit next starts exactly admitted episode", true, m.started <> invalid and m.started.id = "c" and m.closes = 0 and m.player.saved = invalid)
     m.started = invalid
-    NotifyTerminal("finished",m.player)
-    check_value("Duplicate finished does not close the new playback", true, m.started = invalid and m.closes = 0)
+    NotifyNextChoice(dialog,1,"buttonSelected")
+    check_value("Duplicate confirmation cannot start again", invalid, m.started)
+    for each cause in ["cancel","back","account","title","disabled","protected","allocation"]
+        PrepareAutoFixture()
+        m.failDialog = cause = "allocation"
+        NotifyTerminal("finished",m.player)
+        dialog = m.vodDetailWarning
+        if cause = "account" then m.fixtureScope = "account-b"
+        if cause = "title" then m.player.vodContentId = "other"
+        if cause = "disabled" then m.offerEnabled = false
+        if cause = "protected" then m.vodDetailSeasons[0].episodes[2].isLock = true
+        selection = 1 : field = "buttonSelected"
+        if cause = "cancel" then selection = 0
+        if cause = "back" then field = "wasClosed"
+        NotifyNextChoice(dialog,selection,field)
+        check_value("No playback on " + cause, true, m.started = invalid and m.vodDetailWarning = invalid)
+    end for
     PrepareAutoFixture()
     m.player.receipt = invalid
     NotifyTerminal("finished",m.player)
