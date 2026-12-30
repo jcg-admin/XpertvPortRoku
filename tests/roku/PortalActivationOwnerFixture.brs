@@ -46,9 +46,10 @@ function v4a21_activeKv() as String
     return "fixture"
 end function
 
-sub v4a23(session as Object)
+function v4a23(session as Object) as Boolean
     m.persisted.Push(session.userId)
-end sub
+    return true
+end function
 
 sub RenewFailed(reason as String)
     m.failure = reason

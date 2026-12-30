@@ -183,19 +183,24 @@ function PlanLocalWatchMigration(raw as String, field as String, previous as Str
     return {changed:true,encoded:encoded}
 end function
 
-function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as Dynamic
+function PendingLegacyWatchMigrationScope(provider as String, nextScope as Dynamic) as Dynamic
     if not IsWatchScope(nextScope) or not v4a26() then return invalid
     pair = ProviderLocalWatchPair(provider)
     if pair = invalid or WatchScopeDigest(pair) <> nextScope then return invalid
     session = v4a25()
     if session.portalCode <> provider then return invalid
     previous = LegacyVerifiedWatchScope(session)
-    ' El marcador de reintento se crea sólo desde una vinculación histórica
-    ' comprobada; permanece unido al proveedor y alcance local actuales.
+    ' El marcador puede prepararse sin alterar ninguna colección.
     if previous = invalid and session.watchScope = nextScope
         previous = VerifiedPendingWatchScope(session, nextScope)
     end if
     if previous = invalid or previous = nextScope then return invalid
+    return previous
+end function
+
+function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, holdGuard=false as Boolean) as Dynamic
+    previous = PendingLegacyWatchMigrationScope(provider, nextScope)
+    if previous = invalid then return invalid
     if WatchStorageUnavailable() then return previous
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return previous
@@ -209,7 +214,14 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
             if plan.changed then plans.Push({key:collection.key,raw:raw,encoded:plan.encoded})
         end if
     end for
-    if plans.Count() = 0 then return invalid
+    if plans.Count() = 0
+        ' La retirada de un marcador anterior también debe confirmar su
+        ' nueva representación antes de admitir el alcance sucesor.
+        if holdGuard
+            if not ReserveWatchStorageGuard() then return previous
+        end if
+        return invalid
+    end if
     ' Reservar la exclusión compartida antes de modificar una colección.
     ' Si el SDK no confirma el campo, las representaciones quedan intactas.
     if not ReserveWatchStorageGuard() then return previous
@@ -222,7 +234,7 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
     end for
     if saved then saved = reg.Flush()
     if saved
-        ReleaseWatchStorageGuard()
+        if not holdGuard then ReleaseWatchStorageGuard()
         return invalid
     end if
     ' No confirmar cambios parciales: restaurar las representaciones originales.
@@ -247,9 +259,10 @@ sub RetryCachedWatchMigration()
     nextScope = WatchScopeDigest(pair)
     if nextScope = invalid or session.watchScope <> nextScope then return
     if VerifiedPendingWatchScope(session, nextScope) = invalid then return
-    if MigrateLegacyWatchContext(session.portalCode,nextScope) = invalid
+    if MigrateLegacyWatchContext(session.portalCode,nextScope,true) = invalid
         session.Delete("watchMigrationScope")
         session.Delete("watchMigrationBinding")
-        v4a23(session)
+        ' La exclusión local sigue activa si no se confirma el marcador.
+        if v4a23(session) then ReleaseWatchStorageGuard()
     end if
 end sub

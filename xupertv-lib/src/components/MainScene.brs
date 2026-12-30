@@ -298,7 +298,10 @@ sub RegisterAccount()
         RenewFailed("portal_config_unavailable")
         return
     end if
-    v4a27()
+    if v4a27() = invalid
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
     m.fp = v4a34()
     t = Api_OpTask("snToken", m.fp)
     if t = invalid
@@ -382,9 +385,14 @@ sub OnRenewActive(event as Object)
         m.homeScreen.CallFunc("RetirePlaybackContext")
     end if
     id = v4a27()
-    pendingWatchMigration = invalid
-    if nextWatchScope <> invalid then pendingWatchMigration = MigrateLegacyWatchContext(portalCode, nextWatchScope)
-    v4a23({
+    if id = invalid
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
+    ' Guardar primero la nueva sesión y el marcador exacto; sólo entonces
+    ' se puede mover el contexto local previamente verificado.
+    pendingWatchMigration = PendingLegacyWatchMigrationScope(portalCode, nextWatchScope)
+    stored = v4a23({
         sn:         m.newSn,
         snToken:    m.newSnToken,
         drmId:      id.drmId,
@@ -397,6 +405,17 @@ sub OnRenewActive(event as Object)
         watchMigrationBinding: WatchMigrationBinding(pendingWatchMigration, nextWatchScope),
         kv:         v4a21_activeKv()
     })
+    if not stored
+        RenewFailed("portal_session_storage_unavailable")
+        return
+    end if
+    if pendingWatchMigration <> invalid
+        RetryCachedWatchMigration()
+        if not v4a26()
+            RenewFailed("portal_session_storage_unavailable")
+            return
+        end if
+    end if
     m.portalRenewalRequired = false
     m.renewing = false
     m.retryDelay = 0

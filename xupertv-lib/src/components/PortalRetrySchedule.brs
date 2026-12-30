@@ -23,6 +23,9 @@ sub RenewFailed(why as String)
         detail = "El Portal no confirmó la activación. (PORTAL-004)"
     else if why = "non_json_response" or why = "invalid_response"
         detail = "La respuesta del servicio no es válida."
+    else if why = "portal_session_storage_unavailable"
+        detail = "No se pudo confirmar la sesión técnica en el almacenamiento local. (PORTAL-005)"
+        terminal = true
     else if why = "portal_observer_unavailable"
         detail = "No se pudo observar la tarea del servicio."
     else if why = "http_409"

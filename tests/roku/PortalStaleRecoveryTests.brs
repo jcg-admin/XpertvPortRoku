@@ -39,9 +39,10 @@ function v4a21_activeKv() as String
     return "test"
 end function
 
-sub v4a23(session as Object)
+function v4a23(session as Object) as Boolean
     m.savedUser = session.userId
-end sub
+    return true
+end function
 
 function Api_ParseOp(payload as Object) as Object
     return payload
