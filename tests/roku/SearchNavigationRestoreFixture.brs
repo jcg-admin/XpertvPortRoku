@@ -83,6 +83,8 @@ sub PrepareSearch()
     m.player = {visible:false} : m.categories = [] : m.catCache = {}
     m.sectionTitle = {text:""} : m.requests = [] : m.keyboards = 0
     m.searchSnapshot = invalid
+    m.searchTypeFilter = "all" : m.searchTypeCursor = 0
+    m.vodDetailMode = "" : m.vodRetainedDetail = invalid
     m.pendingEnter = false
 end sub
 sub Main()
@@ -134,5 +136,87 @@ sub Main()
     m.navCursor = 0
     EnterContent()
     check_value("Oversized snapshot keeps query but never pretends partial rows are complete", true,m.navIdx = 0 and m.gridState = "error" and m.rawItems.Count() = 0 and m.searchQuery = "owned query" and m.searchExhausted = false)
+    CheckSearchTypeNavigation()
 
+end sub
+
+sub Move(direction as String)
+end sub
+sub Select_()
+end sub
+function MoveBack() as Boolean
+    return true
+end function
+sub CheckSearchTypeNavigation()
+    PrepareSearch()
+    m.gridIdx = 1 : m.rowOffset = 0
+    HandleRemoteKey("up")
+    check_value("Up from first result row enters search type controls", "search_filters", m.region)
+    HandleRemoteKey("right")
+    check_value("Moving filter focus alone does not change the result set", true, m.searchTypeFilter = "all" and m.items.Count() = 3)
+    HandleRemoteKey("OK")
+    check_value("Movies filter preserves exact focused movie and original order", true, m.searchTypeFilter = "movies" and m.items.Count() = 2 and m.gridIdx = 1 and m.items[1].contentId = "same")
+    check_value("Type filtering leaves raw rows, pending page and query unchanged", true, m.rawItems.Count() = 3 and m.searchPendingPage = 3 and m.searchQuery = "owned query" and m.requests.Count() = 0)
+    m.rowOffset = 0
+    HandleRemoteKey("up")
+    HandleRemoteKey("right")
+    HandleRemoteKey("OK")
+    check_value("Series filter never restores the same movie ID as a series", true, m.searchTypeFilter = "series" and m.items.Count() = 1 and m.gridIdx = 0 and m.items[0]._searchResultKind = "seriesList")
+    SetSection(1)
+    m.navCursor = 0
+    EnterContent()
+    check_value("Exact search restore retains selected type and original ordered raw rows", true, m.searchTypeFilter = "series" and m.items.Count() = 1 and m.rawItems.Count() = 3 and m.items[0]._searchResultKind = "seriesList" and m.gridIdx = 0)
+    PrepareSearch()
+    m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"}]
+    m.items = m.rawItems : m.gridIdx = 0 : m.rowOffset = 0
+    m.searchTask = invalid : m.searchPendingPage = invalid
+    HandleRemoteKey("up")
+    HandleRemoteKey("right")
+    HandleRemoteKey("right")
+    HandleRemoteKey("OK")
+    check_value("No matching loaded type does not invent exhaustion", true, m.gridState = "empty" and m.rawItems.Count() = 1 and m.searchExhausted = false and m.searchPage = 2)
+    check_value("Filtered empty gives an explicit continuation affordance", true, Instr(1, SearchPageNotice(), "filtro") > 0 and Instr(1, SearchPageNotice(), "cargar más") > 0)
+    check_value("Explicit page demand still uses original query and next page", true, RequestMoreSearchResults() and m.requests.Count() = 1 and m.requests[0].args.value = "owned query" and m.requests[0].args.page = 3)
+    PrepareSearch()
+    m.gridIdx = 0 : m.rowOffset = 0
+    HandleRemoteKey("up")
+    m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    HandleRemoteKey("right")
+    check_value("Scope change clears filter and results before another action", true, m.searchTypeFilter = "all" and m.items.Count() = 0 and m.searchQuery = "" and m.region = "grid" and m.requests.Count() = 0)
+    PrepareSearch()
+    m.searchTypeFilter = "series"
+    RunSearch(m.searchQuery, true)
+    check_value("Retry of the same owned query preserves the selected type", true, m.searchTypeFilter = "series" and m.searchTypeCursor = 2 and m.requests.Count() = 1)
+    RunSearch("new query")
+    check_value("A new query does not inherit a stale type filter", true, m.searchTypeFilter = "all" and m.searchTypeCursor = 0 and m.searchQuery = "new query")
+    CheckSearchTypeTabProjection()
+end sub
+
+function NewSearchNode(kind as String) as Object
+    node = {kind:kind,children:[],CreateChild:NewSearchNode}
+    m.children.Push(node)
+    return node
+end function
+function THEME_ACCENT() as String
+    return "selected"
+end function
+function THEME_SURFACE() as String
+    return "surface"
+end function
+function THEME_TEXT() as String
+    return "text"
+end function
+function THEME_MUTED() as String
+    return "muted"
+end function
+function ThemeFont(size as Integer, bold as Boolean) as String
+    return ""
+end function
+sub CheckSearchTypeTabProjection()
+    m.catRow = {children:[],CreateChild:NewSearchNode}
+    m.region = "search_filters" : m.searchTypeFilter = "movies" : m.searchTypeCursor = 2
+    RenderSearchTypeTabs()
+    tabs = m.catRow.children
+    check_value("All three actual search type controls are visible", true, tabs.Count() = 4 and tabs[0].children[1].text = "Todos" and tabs[1].children[1].text = "Películas" and tabs[2].children[2].text = "Series")
+    check_value("Selected movie surface and focused series frame remain distinct", true, tabs[1].children[0].color = "selected" and tabs[2].children[0].color = "surface" and tabs[2].children[1].kind = "FocusFrame" and tabs[2].children[1].frameWidth = 222)
 end sub

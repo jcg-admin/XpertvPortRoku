@@ -123,6 +123,17 @@ sub init()
     m.player.ObserveField("menuAction", "OnPlayerMenuAction")
     m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
     m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
+    m.vodNearEndPanel = m.top.FindNode("vodNearEndPanel")
+    m.vodNearEndTitle = m.top.FindNode("vodNearEndTitle")
+    m.vodNearEndCountdown = m.top.FindNode("vodNearEndCountdown")
+    m.vodNearEndPlay = m.top.FindNode("vodNearEndPlay")
+    m.vodNearEndCancel = m.top.FindNode("vodNearEndCancel")
+    m.vodNearEndHint = m.top.FindNode("vodNearEndHint")
+    m.vodNearEndFocus = -1
+    if m.vodNearEndPanel <> invalid and m.vodNearEndTitle <> invalid and m.vodNearEndCountdown <> invalid and m.vodNearEndPlay <> invalid and m.vodNearEndCancel <> invalid and m.vodNearEndHint <> invalid
+        m.vodNearEndObserver = m.player.ObserveField("vodNextEpisodeNotice", "OnVodNearEndNotice")
+        if not m.player.ObserveField("menuOpen", "OnVodNearEndNotice") then m.vodNearEndObserver = false
+    end if
     m.closingPlayer = false
     m.liveFullscreen = false
     m.fullPanelMode = ""
@@ -1748,7 +1759,15 @@ sub RenderCategories()
         if m.region = "cats" then RenderLiveCategories()
         return
     end if
-    if nav.id = "history" or nav.id = "settings" or nav.id = "search"
+    if nav.id = "search"
+        if m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and SafeStr(m.searchQuery).Trim() <> ""
+            RenderSearchTypeTabs()
+        else
+            m.catRow.visible = false
+        end if
+        return
+    end if
+    if nav.id = "history" or nav.id = "settings"
         m.catRow.visible = false
         return
     end if
@@ -2155,11 +2174,23 @@ sub RenderGrid()
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
         if livePreviewLoading then m.activeLiveLoadingView = stateView
+        typeFilteredEmpty = false
+        if nav.id = "search" and m.gridState = "empty" and m.rawItems <> invalid
+            if m.rawItems.Count() > 0 and (m.searchTypeFilter = "movies" or m.searchTypeFilter = "series")
+                typeFilteredEmpty = true
+                expectedKind = Tern(m.searchTypeFilter = "movies", "resourceList", "seriesList")
+                for each row in m.rawItems
+                    if row._searchResultKind = expectedKind then typeFilteredEmpty = false
+                end for
+            end if
+        end if
         stateView.CallFunc("PresentCatalogState", {
             state: m.gridState
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
             isHistory: nav.id = "history"
+            isSearch: nav.id = "search"
+            searchTypeFiltered: typeFilteredEmpty
             isFilteredEmpty: m.gridState = "empty" and IsVodFilterContext() and m.vodFilter <> "all" and m.rawItems <> invalid and m.rawItems.Count() > 0
             errorDetail: m.errorDetail
             tileHeight: Tern(IsVodSection(nav.id) or nav.id = "search" or nav.id = "history", POSTER_TILE_H(), CH_TILE_H())
@@ -2685,6 +2716,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
     if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count() then previousRow = m.items[m.gridIdx]
     previousIndex = m.gridIdx
     isHistory = m.NAV[m.navIdx].id = "history"
+    isSearch = m.NAV[m.navIdx].id = "search"
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then isHistory = true
     filtered = []
     for each it in m.rawItems
@@ -2695,6 +2727,10 @@ sub ApplyVodFilter(keepSelection as Boolean)
         else if m.vodFilter = "only_h264"
             if c <> "H.264/AVC" then keep = false
         end if
+        if isSearch
+            if m.searchTypeFilter = "movies" and it._searchResultKind <> "resourceList" then keep = false
+            if m.searchTypeFilter = "series" and it._searchResultKind <> "seriesList" then keep = false
+        end if
         if keep then filtered.Push(it)
     end for
     m.items = filtered
@@ -2704,7 +2740,26 @@ sub ApplyVodFilter(keepSelection as Boolean)
         m.gridState = "empty"
     else
         m.gridState = "ready"
-        m.gridIdx = ResolveCatalogSelection(filtered, previousRow, previousIndex, keepSelection, isHistory, ItemCode)
+        if isSearch
+            m.gridIdx = 0
+            if previousRow <> invalid and SafeStr(previousRow.contentId) <> ""
+                oldKey = FormatJson([previousRow._searchResultKind, SafeStr(previousRow.contentId)])
+                rawMatches = 0 : visibleMatches = 0 : candidate = 0
+                for each row in m.rawItems
+                    if FormatJson([row._searchResultKind, SafeStr(row.contentId)]) = oldKey then rawMatches++
+                end for
+                for i = 0 to filtered.Count() - 1
+                    row = filtered[i]
+                    if FormatJson([row._searchResultKind, SafeStr(row.contentId)]) = oldKey
+                        visibleMatches++
+                        candidate = i
+                    end if
+                end for
+                if rawMatches = 1 and visibleMatches = 1 then m.gridIdx = candidate
+            end if
+        else
+            m.gridIdx = ResolveCatalogSelection(filtered, previousRow, previousIndex, keepSelection, isHistory, ItemCode)
+        end if
         EnsureRowVisible()
     end if
 end sub
@@ -4048,6 +4103,8 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
@@ -4216,6 +4273,7 @@ sub OnPlayerState(event as Object)
     if sender = invalid or m.player = invalid then return
     if not sender.IsSameNode(m.player) then return
     state = event.GetData()
+    if m.vodNearEndPanel <> invalid and state <> "playing" and state = m.player.state then ClearHomeVodNearEndNotice()
     if m.vodRetainedDetail <> invalid and m.player.displayMode = "vod-mini"
         owner = m.vodRetainedDetail
         if owner.phase = "paused"
@@ -4286,7 +4344,9 @@ sub OnPlayerState(event as Object)
         if not m.switchingLive
             if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope() and VodNextEpisodeOfferEnabled()
                 navigation = m.player.episodeNavigation
-                if Type(navigation) = "roAssociativeArray" and (navigation.nextPending = true or (navigation.nextId <> invalid and navigation.nextId <> ""))
+                cancelledNearEnd = false
+                if m.vodNearEndCancelled <> invalid then cancelledNearEnd = VodNearEndWasCancelled(navigation)
+                if not cancelledNearEnd and Type(navigation) = "roAssociativeArray" and (navigation.nextPending = true or (navigation.nextId <> invalid and navigation.nextId <> ""))
                     completion = m.player.CallFunc("TakeVodCompletedEpisode")
                     if completion <> invalid
                         if OfferVodNextEpisode(completion) then return
@@ -4317,6 +4377,8 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
@@ -4620,6 +4682,7 @@ sub OnErrorDlgClosed(event as Object)
     PinCancel()
 end sub
 sub ClearHistoryMemory()
+    if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
     if m.NAV[m.navIdx].id = "history"
         m.rawItems = []
@@ -4819,6 +4882,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.navIdx and m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     if i <> m.navIdx and m.NAV[m.navIdx].id = "search" then RememberSearchNavigation()
     if i <> m.navIdx
@@ -5020,6 +5084,7 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub ChooseCat(i as Integer)
     if i < 0 or i >= m.categories.Count() then return
+    if i <> m.catIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
         MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
     end if
@@ -5397,6 +5462,7 @@ function HandleRemoteKey(key as String) as Boolean
     end if
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf()
         if m.homeContinueScope <> CurrentWatchScope()
+            if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
             if m.player.visible then ClosePlayer(false)
             if m.vodDetailMode <> "" then CloseVodDetail(false)
             LoadHomeContinueShelf()
@@ -5413,6 +5479,9 @@ function HandleRemoteKey(key as String) as Boolean
         if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
     if m.player.visible
+        if m.vodNearEndPanel <> invalid
+            if HandleVodNearEndKey(key) then return true
+        end if
         if m.player.menuOpen = true
             return m.player.CallFunc("HandleMenuKey", key)
         end if
@@ -5455,10 +5524,16 @@ function HandleRemoteKey(key as String) as Boolean
         if not embeddedLive then return true
     end if
     if m.vodDetailMode <> "" then return HandleVodDetailKey(key)
+    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true
+        if HandleSearchTypeKey(key) then return true
+    end if
     if key = "play" and (m.region = "grid" or m.region = "cats")
         if RetryFailedVodPage() then return true
     end if
     if key = "options"
+        if m.NAV[m.navIdx].id = "home" and m.region = "grid"
+            if IsHomeContinueShelf() and ShowHomeContinueOptions() then return true
+        end if
         if m.region = "nav"
             if CountStarPress() then return true
         else if IsVodFilterContext()
@@ -5595,7 +5670,7 @@ sub Select_()
         else if m.gridState = "error"
             if m.NAV[m.navIdx].id = "search"
                 if SafeStr(m.lastSearch).Trim() <> ""
-                    RunSearch(m.lastSearch)
+                    RunSearch(m.lastSearch, true)
                 else
                     ShowSearchDialog()
                 end if
@@ -5941,6 +6016,7 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
     columns = m.catTask
@@ -6090,6 +6166,8 @@ sub RetirePinContext()
 end sub
 
 sub RetirePlaybackContext()
+    if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
+    m.vodNearEndCancelled = invalid
     ' Retirar antes de instalar otro contexto o volver a mostrar Home.
     RetireCatalogContext()
     RetirePinContext()

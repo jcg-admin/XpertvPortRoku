@@ -173,6 +173,8 @@ run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
+run_directed run_vod_episode_navigation near-end-green
+run_directed run_vod_near_end_notice green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
 run_directed run_provider_local_context green
@@ -180,6 +182,7 @@ run_directed run_watch_retention green
 run_directed run_portal_stored_session shape
 run_directed run_portal_stored_session allocation
 run_directed run_home_continue_watching green
+run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green

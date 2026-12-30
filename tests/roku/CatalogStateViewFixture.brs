@@ -85,6 +85,7 @@ sub Main()
     check_value("Empty Favorites keeps its own instructions", true, HasLabel(m.top, "Tu lista de Favoritos está vacía"))
     if IncludeFilterEntry()
         CheckFilteredCatalogCopy()
+        CheckSearchTypeEmptyCopy()
         CheckLiveLoadingLayout()
     end if
     print "FAILURES=";m.failures
@@ -149,4 +150,28 @@ sub CheckLiveLoadingLayout()
     check_value("Live loading spinner starts", "start", spinner.control)
     PresentCatalogState({state:"empty", isFavorites:true, isHistory:false})
     check_value("Live loading spinner retires on state replacement", true, spinner.control = "stop" and m.liveLoadingIndicator = invalid and not HasLabel(m.top, "Cargando canales…"))
+end sub
+
+sub CheckSearchTypeEmptyCopy()
+    m.NAV = [{id:"search"}] : m.navIdx = 0
+    m.searchTypeFilter = "series"
+    m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"}]
+    m.items = [] : m.gridState = "empty"
+    RenderGrid()
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState(m.gridArea.children[0].config)
+    check_value("Type-filtered search keeps an actionable distinct empty state", true, HasLabel(m.top, "Sin coincidencias con el tipo actual") and HasLabel(m.top, "Presiona Arriba para cambiar el tipo de resultado."))
+    m.rawItems = [{contentId:"series",_searchResultKind:"seriesList"}]
+    m.vodFilter = "only_h264"
+    RenderGrid()
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState(m.gridArea.children[0].config)
+    check_value("Codec-hidden matching type retains the codec-specific empty explanation", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
+    m.vodFilter = "all"
+    m.rawItems = []
+    RenderGrid()
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState(m.gridArea.children[0].config)
+    check_value("No returned search rows are not mislabeled as type-filtered", true, HasLabel(m.top, "Sin resultados de búsqueda") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
+    m.searchTypeFilter = "all"
 end sub

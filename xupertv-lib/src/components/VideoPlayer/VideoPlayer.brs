@@ -125,6 +125,9 @@ sub init()
     m.top.ObserveField("poke",         "OnPoke")
     m.top.ObserveField("transport",    "OnTransport")
     m.top.ObserveField("displayMode",  "OnDisplayMode")
+    m.vodNextEpisodeProjectionEnabled = m.top.ObserveField("episodeNavigation", "OnVodNearEndContextChanged")
+    if not m.top.ObserveField("visible", "OnVodNearEndContextChanged") then m.vodNextEpisodeProjectionEnabled = false
+    if not m.top.ObserveField("menuOpen", "OnVodNearEndContextChanged") then m.vodNextEpisodeProjectionEnabled = false
     m.liveOsdFavGroup = m.top.FindNode("liveOsdFavGroup")
     m.top.ObserveField("statusMessage", "OnStatusMessage")
     m.top.ObserveField("isFavorite", "OnFavoriteChanged")
@@ -247,6 +250,7 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodWatchAttemptScope = CurrentWatchScope()
     m.vodManualSeek = invalid
     m.vodPauseIntent = invalid
@@ -843,6 +847,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodDeferredSourceChoice = invalid
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     m.vodObservedRouteFormat = invalid
@@ -1054,6 +1059,7 @@ end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodPauseIntent = invalid
     m.vodDeferredSourceChoice = invalid
     m.vodWatchAttemptScope = invalid
@@ -1574,6 +1580,7 @@ function RenewTerminalVodRenderer() as Boolean
 end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
+    if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodManualSeek = invalid
     m.vodPauseIntent = invalid
     m.vodDeferredSourceChoice = invalid
@@ -1867,6 +1874,7 @@ sub OnVideoState(event as Object)
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
     end if
+    if m.vodNextEpisodeProjectionEnabled = true and state <> "playing" then ClearVodNearEndNotice()
     if m.vodDeferredSourceChoice <> invalid and state <> "paused" then m.vodDeferredSourceChoice = invalid
     if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
         ApplyVodRetainedPauseNotice(src, state, noticeInfo.playbacknoticeepoch)
@@ -2252,6 +2260,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
+    if m.vodNextEpisodeProjectionEnabled = true then RefreshVodNearEndNotice()
     if m.autoAudioPicked <> true and m.manualAudioSet <> true and posn < 15
         AutoSelectSpanishAudio()
     end if
@@ -2283,6 +2292,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
         m.vodManualSeek = invalid
         m.vodPauseIntent = invalid
         m.vodDeferredSourceChoice = invalid
