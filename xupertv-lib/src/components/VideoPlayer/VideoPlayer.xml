@@ -36,6 +36,8 @@
     <field id="vodRetainedPauseStatus" type="string" value="idle" />
     <function name="RequestVodRetainedPause" />
     <function name="CancelVodRetainedPause" />
+    <function name="CanPresentVodRetainedPause" />
+    <function name="ResumeVodRetainedPause" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />

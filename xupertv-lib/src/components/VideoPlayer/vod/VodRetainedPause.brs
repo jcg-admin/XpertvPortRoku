@@ -50,3 +50,19 @@ sub CancelVodRetainedPause()
     m.vodRetainedPause = invalid
     m.top.vodRetainedPauseStatus = "idle"
 end sub
+
+function CanPresentVodRetainedPause(contentId as String, seriesId as String) as Boolean
+    owner = m.vodRetainedPause
+    if owner = invalid then return false
+    if owner.contentId <> contentId or owner.seriesId <> seriesId then return false
+    if not RetainedVodPauseOwnerMatches(owner) then return false
+    return m.top.vodRetainedPauseStatus = "paused" and m.video.state = "paused"
+end function
+
+function ResumeVodRetainedPause(contentId as String, seriesId as String) as Boolean
+    if not CanPresentVodRetainedPause(contentId, seriesId) then return false
+    if m.top.visible <> true then return false
+    CancelVodRetainedPause()
+    m.video.control = "resume"
+    return true
+end function
