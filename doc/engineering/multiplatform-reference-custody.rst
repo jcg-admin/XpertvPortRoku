@@ -184,7 +184,13 @@ Library; el cotejo de CRC de los miembros contenidos en las 14
 ubicaciones ZIP citadas en esta sección terminó sin errores. Son 13
 archivos ZIP distintos por SHA-256, porque el ejemplo ComponentLibrary
 está duplicado. La comprobación cubrió los ejemplos seleccionados, no
-todo el archivo ni su comportamiento. Las rutas siguientes son
+todo el archivo ni su comportamiento. En la reanudación del 30 de
+diciembre de 2026 se cotejó la misma copia (29,250,973 bytes, rótulo
+master) y se inspeccionaron 53 archivos BrightScript/XML en esos
+14 ejemplos anidados. Los patrones de posición de LoadingIndicator
+respecto al contenedor y observación de loadStatus sirven para
+contrastar el centrado y la propiedad de estados de carga, no para
+adjudicar su presentación física. Las rutas siguientes son
 relativas a ``samples2-master/``; las líneas identifican los pasajes
 del archivo dentro de cada ZIP:
 
