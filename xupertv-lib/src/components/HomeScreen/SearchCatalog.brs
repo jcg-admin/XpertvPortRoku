@@ -2,6 +2,7 @@ sub RetireSearchTask()
     previousTask = m.searchTask
     m.searchTask = invalid
     if previousTask <> invalid
+        if m.searchPartialPageAdvanced = true then m.searchPageFailed = true
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")
         previousTask.control = "STOP"
@@ -77,7 +78,7 @@ sub LoadSearchPage(page as Integer)
         return
     end if
     searchTask.control = "RUN"
-    if page > 1 then RenderHeader()
+    if page > 1 or m.searchPartialPageAdvanced = true then RenderHeader()
 end sub
 sub OnSearchResp(event as Object)
     if not TakeOwnedSearchTask(event) then return
