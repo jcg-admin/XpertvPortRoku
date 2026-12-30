@@ -216,6 +216,7 @@ run_directed run_watch_retention green
 run_directed run_portal_stored_session shape
 run_directed run_portal_stored_session allocation
 run_directed run_home_continue_watching green
+run_directed run_home_continue_watching overview-return
 run_directed run_home_continue_watching remove-progress
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight

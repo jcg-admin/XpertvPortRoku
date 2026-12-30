@@ -57,6 +57,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
 end sub
 sub Main()
     m.failures = 0
+    if IncludeOverviewReturn()
+        CheckOverviewActualClose()
+        return
+    end if
     if IncludeRemoveProgress()
         CheckRemoveProgress()
         return
@@ -332,4 +336,24 @@ end sub
 sub RetireVodDetailTask()
 end sub
 sub RetireVodDetailProbe()
+end sub
+
+sub CheckOverviewActualClose()
+    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    m.history=[{_historyScope:m.scope,_historyKind:"vod",contentId:"episode",name:"Chapter",_historySeriesMode:true,_historySeriesContentId:"season"},{_historyScope:m.scope,_historyKind:"vod",contentId:"movie",name:"Movie"}]
+    m.progress=[{scope:m.scope,contentId:"episode",seriesId:"season",position:42}]
+    m.NAV=[{id:"home",vodCol:76177,label:"Inicio"}]
+    m.navIdx=0 : m.catIdx=0 : m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.items=[] : m.rawItems=[] : m.remotePages=0 : m.vodFilter="all"
+    m.player={visible:false}
+    m.top={SetFocus:RecentFixtureFocus,visible:true,focused:false}
+    m.content={visible:true} : m.rail={visible:true}
+    m.vodDetailOverlay={visible:false,GetChildren:RecentFixtureChildren,RemoveChildren:RecentFixtureRemove}
+    m.vodDetailMode=""
+    LoadCategoriesForSection()
+    check_value("Actual Home dispatch exposes overview for two real rows",true,IsHomeShelf("overview") and m.homeOverview.rows.Count()=2)
+    OpenItem(m.gridIdx)
+    check_value("Overview detail enters existing Continue route with exact origin",true,m.opened<>invalid and m.opened.contentId="episode" and IsHomeShelf() and m.homeOverviewReturn<>invalid and m.homeOverviewReturn.kind="continue")
+    CloseVodDetail()
+    check_value("Actual final CloseVodDetail returns to overview focus",true,IsHomeShelf("overview") and m.homeOverviewReturn=invalid and m.homeOverview.rowIndex=0 and m.homeOverview.cardIndex=0 and m.top.focused)
 end sub
