@@ -38,14 +38,7 @@ sub ObserveVodWatchProgress(progress as Object, now as Integer)
     m.vodWatchProgressLastWrite = now
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return
-    records = []
-    if reg.Exists("watchProgress")
-        raw = reg.Read("watchProgress")
-        if Len(raw) <= 8192
-            decoded = ParseJson(raw)
-            if Type(decoded) = "roArray" then records = decoded
-        end if
-    end if
+    records = ReadVodWatchRecords(reg)
     ' Sólo se persiste identidad de contenido y segundos; no URL ni respuesta.
     out = [{contentId:progress.contentId, seriesId:progress.seriesId, position:progress.position}]
     for each record in records
@@ -58,3 +51,30 @@ sub ObserveVodWatchProgress(progress as Object, now as Integer)
     end for
     if reg.Write("watchProgress", FormatJson(out)) then reg.Flush()
 end sub
+
+
+function ReadVodWatchRecords(reg as Object) as Object
+    if not reg.Exists("watchProgress") then return []
+    raw = reg.Read("watchProgress")
+    if Len(raw) > 8192 then return []
+    decoded = ParseJson(raw)
+    if Type(decoded) <> "roArray" then return []
+    return decoded
+end function
+
+function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic
+    ' Consulta local sin activar un salto ni inferir duración o caducidad.
+    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return invalid
+    position = invalid
+    for each record in ReadVodWatchRecords(reg)
+        if IsWatchProgressRecord(record)
+            if record.contentId = contentId and record.seriesId = seriesId
+                if position <> invalid then return invalid
+                position = record.position
+            end if
+        end if
+    end for
+    return position
+end function
