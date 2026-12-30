@@ -31,6 +31,13 @@ function WireMainUiObservers() as Boolean
     if sessionReady then m.top.UnobserveField("sessionStale")
     return false
 end function
+sub RetireOwnedPlaybackContext()
+    if m.homeScreen <> invalid then m.homeScreen.CallFunc("RetirePlaybackContext")
+    ' Ajustes conserva su foco, pero la presentación del dueño retirado
+    ' no puede permanecer visible después de cambiar contexto.
+    if m.settingsScreen = invalid then return
+    if m.settingsScreen.visible = true then m.settingsScreen.CallFunc("SetRuntimeDiagnostic", invalid)
+end sub
 sub ActivateMainUi()
     if m.mainUiActivated = true or m.uiObserversReady <> true then return
     if m.top.deferLibraryActivation = true
@@ -43,7 +50,7 @@ sub ActivateMainUi()
     m.authDone     = v4a26()
     m.startupScopeRecoveryPending = m.authDone
     if m.authDone then RetryCachedWatchMigration()
-    m.homeScreen.CallFunc("RetirePlaybackContext")
+    RetireOwnedPlaybackContext()
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
@@ -225,7 +232,7 @@ sub ShowSetup()
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
-    m.homeScreen.CallFunc("RetirePlaybackContext")
+    RetireOwnedPlaybackContext()
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
@@ -267,7 +274,7 @@ sub OnDebugAction(event as Object)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
-        m.homeScreen.CallFunc("RetirePlaybackContext")
+        RetireOwnedPlaybackContext()
         v4a24()
         CloseDebug()
         ShowSetup()
@@ -382,7 +389,7 @@ sub OnRenewActive(event as Object)
     end if
     nextWatchScope = BuildVerifiedWatchScope(data, portalCode)
     if m.enteredHome and (nextWatchScope = invalid or nextWatchScope <> CurrentWatchScope())
-        m.homeScreen.CallFunc("RetirePlaybackContext")
+        RetireOwnedPlaybackContext()
     end if
     id = v4a27()
     if id = invalid

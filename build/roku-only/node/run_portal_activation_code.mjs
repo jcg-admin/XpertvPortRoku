@@ -13,6 +13,7 @@ const utilities = readFileSync(join(sourceRoot, "source", "ChannelUtilities.brs"
 const extract = (body, kind, name) =>
   body.match(new RegExp("^" + kind + " " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end " + kind, "m"))?.[0];
 const steps = ["RegisterAccount", "OnRenewSnToken", "OnRenewActive"];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) steps.push("RetireOwnedPlaybackContext");
 const bodies = [...steps.map((name) => extract(scene, "sub", name)),
   ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
 assert.ok(bodies.every(Boolean));

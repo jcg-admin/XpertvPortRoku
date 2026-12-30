@@ -20,7 +20,7 @@ const dir = mkdtempSync(join(tmpdir(),"xpr-overlay-resume-"));
 try {
   const probe = join(dir,"probe.brs");
   writeFileSync(probe, [
-    ...["ShowHome","OnSettingsAction","OnDebugAction","CloseDebug"].map(name => routine(scene,name)),
+    ...["ShowHome","OnSettingsAction","OnDebugAction","CloseDebug",...(scene.includes("sub RetireOwnedPlaybackContext(")?["RetireOwnedPlaybackContext"]:[])].map(name => routine(scene,name)),
     read("source/SceneOverlayNavigation.brs"),
     routine(read("source/ChannelUtilities.brs"),"SafeStr"),
     fixture("SceneOverlayResumeTests.brs"), fixture("check_value.brs")

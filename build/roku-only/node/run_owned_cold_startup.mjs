@@ -30,6 +30,7 @@ const libraryRequest = /^sub OnLibraryStartRequested\(/mi.test(scene)
   : "sub OnLibraryStartRequested()\nend sub";
 const wiring = scene.match(/^function WireMainUiObservers\([^\n]*\n[\s\S]*?^end function/m);
 const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0]] : []),
+  ...(scene.includes("sub RetireOwnedPlaybackContext(")?[matchSub("RetireOwnedPlaybackContext")]:[]),
   "function CheckStartupScopeRecovery() as Boolean\nreturn " + scopeRecovery + "\nend function",
   ...(scopeRecovery ? [read("components/PortalRetrySchedule.brs").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
   "function CheckObserverRejection() as Boolean\nreturn " + (phase === "ack" || phase.startsWith("observers-")) + "\nend function",

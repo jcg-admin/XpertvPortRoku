@@ -11,6 +11,7 @@ const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
 const names = ["ShowSetup", "RegisterAccount", "OnRenewError"];
+if (scene.includes("sub RetireOwnedPlaybackContext(")) names.push("RetireOwnedPlaybackContext");
 if (phase !== "red") names.push("OnRenewSnToken");
 if (scene.includes("sub RetirePortalSetupWork(")) names.push("RetirePortalSetupWork");
 const bodies = [...names.map(extract), retry];

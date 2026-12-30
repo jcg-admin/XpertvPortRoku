@@ -68,7 +68,8 @@ sub FixtureSettingsCall(name as String, observation as Dynamic)
     if name <> "SetRuntimeDiagnostic" then return
     m.clears++
     m.top={visible:m.visible,FindNode:LabelNode,label:m.label}
-    SetRuntimeDiagnostic(observation)
+    m.ApplyDiagnostic = SetRuntimeDiagnostic
+    m.ApplyDiagnostic(observation)
 end sub
 sub RetireHomeVodNearEndNotice()
 end sub
