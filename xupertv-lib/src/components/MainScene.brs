@@ -134,7 +134,8 @@ sub TryEnterHome()
         ' Conserva Home utilizable y no fuerza reintentos con contexto válido.
         if m.startupScopeRecoveryPending = true
             m.startupScopeRecoveryPending = false
-            if m.renewing <> true and CurrentWatchScope() = invalid then RegisterAccount()
+            ' El almacenamiento local incierto no requiere renovar el Portal.
+            if m.renewing <> true and not WatchStorageUnavailable() and CurrentWatchScope() = invalid then RegisterAccount()
         end if
     end if
 end sub

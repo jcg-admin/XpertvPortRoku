@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"] = process.argv.slice(2);
-assert.ok(["red","green"].includes(phase));
+assert.ok(["red","rollback-red","guard-red","green"].includes(phase));
 const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
   "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
@@ -30,8 +30,35 @@ try {
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,31);
+  assert.equal(marks.length,60);
   const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
   if(phase==="green") assert.deepEqual(failed,[]);
-  else assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));
+  else if(phase==="red") assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));
+  const guardFailures = [
+    "Rejected global allocation retains migration marker",
+    "Rejected global allocation prevents registry mutation",
+    "Rejected guard reservation retains migration marker",
+    "Rejected guard reservation prevents registry mutation",
+    "Failed guard release does not publish access",
+    "Failed guard release still denies another component",
+    "Confirmed rollback with stuck guard denies access",
+    "Missing global guard retains previous binding without writes",
+    "Unobserved allocation cannot start migration",
+    "Unobserved reservation cannot start migration",
+    "Unknown global guard type cannot start migration",
+    "Unknown shared guard type denies watch access",
+  ];
+  if(phase==="rollback-red") assert.deepEqual(failed,[
+    "Partial migration rollback is never flushed",
+    "Partial rollback does not consolidate staged data",
+    "Uncertain storage does not authorize watch data",
+    "Uncertain storage prevents another migration in same runtime",
+    "Uncertain storage preserves pending marker",
+    "Uncertain storage retires shared global watch access",
+    "Another component cannot read uncertain storage",
+    "Failed rollback flush denies uncertain watch storage",
+    "Existing global field is retired on uncertain flush",
+    ...guardFailures,
+  ]);
+  else if(phase==="guard-red") assert.deepEqual(failed,guardFailures);
 } finally {rmSync(work,{recursive:true,force:true});}

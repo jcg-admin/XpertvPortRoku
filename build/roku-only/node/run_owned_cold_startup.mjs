@@ -6,6 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
+const scopeRecovery = ["scope-recovery", "scope-storage-red"].includes(phase);
 const read = (name) => readFileSync(join(source, name), "utf8");
 const scene = read("components/MainScene.brs");
 const matchSub = (name) => {
@@ -29,8 +30,8 @@ const libraryRequest = /^sub OnLibraryStartRequested\(/mi.test(scene)
   : "sub OnLibraryStartRequested()\nend sub";
 const wiring = scene.match(/^function WireMainUiObservers\([^\n]*\n[\s\S]*?^end function/m);
 const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0]] : []),
-  "function CheckStartupScopeRecovery() as Boolean\nreturn " + (phase === "scope-recovery") + "\nend function",
-  ...((phase === "scope-recovery") ? [read("components/PortalRetrySchedule.brs").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
+  "function CheckStartupScopeRecovery() as Boolean\nreturn " + scopeRecovery + "\nend function",
+  ...(scopeRecovery ? [read("components/PortalRetrySchedule.brs").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
   "function CheckObserverRejection() as Boolean\nreturn " + (phase === "ack" || phase.startsWith("observers-")) + "\nend function",
   "function CheckLibraryAck() as Boolean\nreturn " + (["ack", "ack-red"].includes(phase)) + "\nend function",
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
@@ -62,8 +63,16 @@ try {
   } else if (phase === "ack-red") {
     assert.equal(result.stdout.match(/^FAIL \{/gm)?.length, 5);
     assert.match(result.stdout,/FAILURES= 5\s*$/);
+  } else if (phase === "scope-storage-red") {
+    const marks = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+    assert.equal(marks.length,17);
+    assert.deepEqual(marks.filter(([,outcome])=>outcome==="FAIL").map(([, ,row])=>JSON.parse(row).label),[
+      "Uncertain watch storage must not force technical renewal",
+      "Uncertain storage consumes startup repair without registration",
+    ]);
+    assert.match(result.stdout,/FAILURES= 2\s*$/);
   } else {
-    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 24 : phase === "library" ? 12 : phase === "activation" ? 9 : phase === "scope-recovery" ? 14 : 5);
+    assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 24 : phase === "library" ? 12 : phase === "activation" ? 9 : phase === "scope-recovery" ? 17 : 5);
     assert.match(result.stdout,/FAILURES= 0\s*$/);
   }
 } finally {
