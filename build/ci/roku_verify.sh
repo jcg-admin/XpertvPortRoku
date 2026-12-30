@@ -185,6 +185,7 @@ run_directed run_catalog_poster_shape episode-art-green
 run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
+run_directed run_vod_season_ids horizontal-rail
 run_directed run_vod_detail_title green
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope

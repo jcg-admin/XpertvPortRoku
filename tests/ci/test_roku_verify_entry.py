@@ -66,6 +66,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "artwork-green"),
     ("run_vod_season_ids.mjs", "season-order-green"),
     ("run_vod_season_ids.mjs", "episode-order"),
+    ("run_vod_season_ids.mjs", "horizontal-rail"),
     ("run_vod_detail_title.mjs", "green"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
