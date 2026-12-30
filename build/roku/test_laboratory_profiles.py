@@ -54,7 +54,13 @@ class LaboratoryProfileTests(unittest.TestCase):
 
         record = json.loads(NEXT_PROFILE_PATH.read_bytes())
         record.update(source_revision="d" * 40, red_revision="e" * 40)
-        with patch.object(type(NEXT_PROFILE_PATH), "read_bytes",
-                          return_value=json.dumps(record).encode()):
-            with self.assertRaisesRegex(ValueError, "Unqualified or pending"):
+        read_bytes = type(NEXT_PROFILE_PATH).read_bytes
+
+        def read_override(path):
+            if path == NEXT_PROFILE_PATH:
+                return json.dumps(record).encode()
+            return read_bytes(path)
+
+        with patch.object(type(NEXT_PROFILE_PATH), "read_bytes", read_override):
+            with self.assertRaisesRegex(ValueError, "Unqualified or pending LAB-0012 functional recipe"):
                 select_laboratory("d" * 40)
