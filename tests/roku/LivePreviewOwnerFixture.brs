@@ -51,6 +51,7 @@ sub Main()
     if IncludeLiveDialogOwnership() then CheckLiveDialogOwnership()
     CheckLiveSearchRestoredFocus()
     if IncludeLiveDesignFocus() then CheckLiveDesignFocus()
+    if IncludeLiveNavigationOwner() then CheckLiveNavigationOwner()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -430,4 +431,16 @@ sub CheckLiveDesignFocus()
     MakeLiveBrowser()
     list = m.gridArea.children[1]
     check_value("Search control uses a rectangular focus component",1,CountLiveFocus(list,178,30))
+end sub
+
+
+sub CheckLiveNavigationOwner()
+    PreparePreview(false)
+    check_value("Live catalog grants navigation hints to the owned player",true,m.player.liveNavigationAvailable = true)
+    m.NAV = [{id:"search"}]
+    PlayLiveItem(0, true)
+    check_value("Direct live playback does not advertise catalog navigation",true,m.player.liveNavigationAvailable = false)
+    m.NAV = [{id:"vivo"}]
+    PlayLiveItem(0, true)
+    check_value("A new live catalog owner restores navigation hints",true,m.player.liveNavigationAvailable = true)
 end sub
