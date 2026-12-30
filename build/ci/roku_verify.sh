@@ -147,6 +147,10 @@ run_directed run_temporary_cache_action green
 run_directed run_settings_runtime_observation green
 run_directed run_debug_screen_interaction green
 run_directed run_home_header_geometry green
+run_directed run_catalog_rail_compact green
+run_directed run_catalog_rail_compact shelf-green
+run_directed run_grid_direction after
+run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after

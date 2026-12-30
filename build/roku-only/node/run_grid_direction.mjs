@@ -1,14 +1,16 @@
 import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
-const [interpreter, phase] = process.argv.slice(2);
+const [first, second, third] = process.argv.slice(2);
+const [source, interpreter, phase] = third ? [first, second, third] : [null, first, second];
+assert.ok(interpreter);
 assert.ok(["before", "after", "intent-red", "trailing-red", "embedded-preview"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const read = (path) => readFileSync(source && path.startsWith("roku:/") ? join(source, path.slice(6)) : rokuHarnessURL(path, root), "utf8");
 const home = "roku:/components/HomeScreen/HomeScreen";
 const theme = "roku:/source/VisualTheme.brs";
 const program = [];
@@ -24,7 +26,18 @@ append(home + ".brs", ["Move", "IsLiveSection", "IsVodSection"]);
 if (read(home + ".brs").includes("function IsHomeShelf(")) append(home + ".brs", ["IsHomeShelf"]);
 const checkTrailing = ["after", "trailing-red"].includes(phase);
 const checkEmbedded = phase === "embedded-preview";
-if (checkEmbedded) append(home + ".brs", ["HandleRemoteKey", "Select_", "PreviewBtnCount"]);
+const compactRail = read(home + ".brs").includes("m.railToggleFocused");
+if (checkEmbedded) {
+  append(home + ".brs", ["HandleRemoteKey", "Select_", "PreviewBtnCount"]);
+  if (read(home + ".xml").includes("LiveCategorySearch.brs")) {
+    program.push(read("roku:/components/HomeScreen/LiveCategorySearch.brs"));
+    append(home + ".brs", ["GetCatId"]);
+    append("roku:/source/ChannelUtilities.brs", ["SafeStr"]);
+    append("roku:/source/WatchPersistenceContext.brs", ["IsWatchScope"]);
+    append("roku:/source/CatalogViewport.brs", ["CatalogViewportOffset"]);
+  }
+}
+program.push(`function CheckCompactRail() as Boolean\nreturn ${compactRail}\nend function`);
 program.push(`function CheckEmbeddedPreview() as Boolean\nreturn ${checkEmbedded}\nend function`);
 program.push(`function CheckTrailingPage() as Boolean\nreturn ${checkTrailing}\nend function`);
 if (phase === "before") program.push("sub MaybeLoadMoreVod()\nend sub");
@@ -45,12 +58,15 @@ try {
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [...program, read("tests/roku/GridDirectionTests.brs"),
     read("tests/roku/check_value.brs")].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
+  const result = runDirectedBrs(interpreter, ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const expected = Array(9).fill("PASS");
-  if (phase !== "before") expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
+  if (phase !== "before") {
+    expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
+    if (compactRail) expected.push("PASS");
+  }
   if (checkTrailing) expected.push(phase === "trailing-red" ? "FAIL" : "PASS", "PASS", "PASS");
   if (checkEmbedded) expected.push(...Array(4).fill("PASS"));
   if (checkEmbedded) console.log(result.stdout.trim());

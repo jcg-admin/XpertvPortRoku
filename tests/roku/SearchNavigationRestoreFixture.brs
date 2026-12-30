@@ -359,4 +359,71 @@ sub CheckInflightSearch()
     count = m.requests.Count()
     RunSearch(m.searchQuery)
     check_value("No verified context never claims an identical pending owner", true, m.requests.Count() = count + 1 and unknownScope.control = "STOP")
+    CheckHistorySearchSuggestions()
 end sub
+
+function HistoryItems() as Object
+    if m.suggestionHistory = invalid then return []
+    return m.suggestionHistory
+end function
+sub CheckHistorySearchSuggestions()
+    PrepareSearch()
+    RetireSearchTask()
+    m.allocateSearchTasks = true
+    m.scene = {}
+    m.top = {visible:true,scene:m.scene,GetScene:InflightScene,SetFocus:InflightFocus}
+    m.region = "nav" : m.navCursor = 0
+    m.suggestionHistory = [{_historyScope:m.scope,_historyKind:"vod",contentId:"m1",name:"A real film"}]
+    HandleRemoteKey("OK")
+    check_value("Eligible scoped VOD history exposes an explicit search suggestion action", true,m.searchDlg.buttons.Count() = 3 and m.searchDlg.buttons[2] = "Desde tu historial")
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"vod",contentId:"duplicate",name:"a real film"})
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"vod",contentId:"locked",name:"Hidden",restricted:true})
+    m.suggestionHistory.Push({_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",_historyKind:"vod",contentId:"foreign",name:"Foreign"})
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"live",channelCode:"c1",name:"Live"})
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"vod",contentId:"url",name:"https://private.invalid/"})
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"vod",contentId:"episode",name:"Series_1_2",_historySeriesMode:true})
+    m.suggestionHistory.Push({_historyScope:m.scope,_historyKind:"vod",contentId:"m2",title:"Another real title"})
+    m.searchQuery = "A real film" : m.searchPage = 2 : m.searchTypeFilter = "movies"
+    OpenFixtureHistorySuggestions()
+    owner = m.historySearchDialog
+    labels = owner.dialog.buttons
+    check_value("Suggestion dialog shows only distinct authorized local titles", true,labels.Count() = 3 and labels[0] = "A real film" and labels[1] = "Another real title" and labels[2] = "Cancelar")
+    check_value("Opening suggestions does not search, autoplay or reset results", true,m.requests.Count() = 0 and m.searchTypeFilter = "movies" and m.items.Count() = 3)
+    OnHistorySearchSuggestionEvent({node:owner.dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:0,GetField:SuggestionField,field:"buttonSelected"})
+    check_value("Explicit title choice submits only search page one and retains same-query filter", true,m.requests.Count() = 1 and m.requests[0].op = "search" and m.requests[0].args.value = "A real film" and m.requests[0].args.page = 1 and m.searchTypeFilter = "movies" and m.historySearchDialog = invalid)
+    check_value("Chosen dialog detaches observers and restores Home focus", true,owner.dialog.detached = 2 and owner.dialog.close and m.top.focused)
+    m.region = "nav"
+    HandleRemoteKey("OK")
+    OpenFixtureHistorySuggestions()
+    owner = m.historySearchDialog
+    m.suggestionHistory = []
+    OnHistorySearchSuggestionEvent({node:owner.dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:0,GetField:SuggestionField,field:"buttonSelected"})
+    check_value("A deleted history title cannot trigger a stale suggestion search", true,m.requests.Count() = 1 and m.historySearchDialog = invalid)
+    m.region = "nav"
+    HandleRemoteKey("OK")
+    check_value("Empty history offers keyboard only", 2,m.searchDlg.buttons.Count())
+    keyboard = m.searchDlg
+    OnSearchButton({node:keyboard,GetRoSGNode:EventNode,GetData:SuggestionButton,button:1})
+    OnSearchClosed({node:keyboard,GetRoSGNode:EventNode,GetData:EventData})
+    oldScope = m.scope
+    m.suggestionHistory = [{_historyScope:oldScope,_historyKind:"vod",contentId:"m3",name:"Old scope title"}]
+    m.region = "nav"
+    HandleRemoteKey("OK")
+    OpenFixtureHistorySuggestions()
+    owner = m.historySearchDialog
+    m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    OnHistorySearchSuggestionEvent({node:owner.dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:0,GetField:SuggestionField,field:"buttonSelected"})
+    check_value("Changed scope rejects old suggestion callback before search", true,m.requests.Count() = 1 and m.historySearchDialog = invalid)
+    check_value("Old scope titles are absent under the replacement context", 0,HistorySearchSuggestions().Count())
+end sub
+sub OpenFixtureHistorySuggestions()
+    dialog = m.searchDlg
+    OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:2})
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:EventData})
+end sub
+function SuggestionButton() as Integer
+    return m.button
+end function
+function SuggestionField() as String
+    return m.field
+end function

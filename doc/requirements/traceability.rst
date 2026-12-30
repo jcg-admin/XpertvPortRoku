@@ -1604,3 +1604,118 @@ desconocido, no PASS. PM/BA preservan dependencias de
 instalable admitido, instalación, reproducción y publicación
 estable en sus compuertas independientes. LAB-0013 no se
 selecciona ni se construye por este registro; RTM VISTA PREVIA.
+
+Disposición de entrada a cualificación de integración
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PM/BA concilian las condiciones de la autorización de rediseño
+v1.0.0 con la revisión QA de fuentes 20298550 y el corte
+documental integrado 3b94b8caca8b184f1d198082b282e41780784edc
+(árbol b75364401d072d340b5214d29d557b33cbfb552f):
+
+* CAT-02, sección 7.2: precarga próxima/visible se materializa
+  por ventanas acotadas de render y páginas siguientes con
+  dueño. HomeScreen.MaybeLoadMoreVod permite demanda cerca
+  de las dos filas restantes o filtro insuficiente, rechaza
+  solicitud simultánea/página fallida y respeta total conocido;
+  OnVodPageResp no encadena sin avance y acota continuación
+  automática filtrada. No se interpreta como obligación de
+  descargar fuera de pantalla indiscriminadamente ni como
+  garantía de caché binaria, memoria o latencia medidas.
+* CAT-03/HOME-01: sugerencias y títulos populares son
+  condicionales a datos reales disponibles; no fabricar
+  tendencias ni recomendaciones a partir de historial. La
+  exploración y búsqueda existentes no se presentan como
+  sugerencias implementadas cuando faltan entradas autorizadas.
+* UX-02: contracción de rail condicionada a retorno seguro;
+  RenderRail y VisualTheme conservan ancho fijo 300 en el corte.
+  No se afirma una animación o contracción implementada. La
+  navegación/foco y geometría acotada existente conservan el
+  criterio básico; la opción visual condicional se evalúa con
+  mando y retorno seguros antes de cambiar el layout.
+* SET-02: limpieza temporal confirmada y proyección de estados
+  técnicos Portal/Video se materializaron; la ausencia de
+  observación DNS/HTTP/CDN se informa explícitamente. Diagnóstico
+  real bajo contrato significa estado observado, no inferir acceso
+  por enlace o contexto guardado. Sin pruebas activas adicionales
+  ni éxito de servicio inventado.
+
+QA no informó defecto P0 confirmado en las fases examinadas;
+esto no constituye prueba exhaustiva ni cierre de las 23
+etiquetas. Evidencia local pendiente: completar campaña exacta
+combinada y su revisión independiente, comprobar integridad,
+procedencia y admisiones del corte Model B por Quality Gate.
+Cualquier fallo nuevo reproducible se registra con criterio,
+fuente y propietario antes de proponer admisión. No se cambia
+la compuerta ni se concede autorización mediante este texto.
+
+Después de construir un corte admitido, permanecen por
+cualificar físicamente UX-01 a UX-05 (arranque, estado de red,
+foco, pixel/arte y continuidad); VID-01 a VID-05 (mando,
+seek real, buffer/error y decode AVC/HEVC HD/4K); RES-01/02
+(persistencia y posición con audio/video); AUD-01/02
+(audibilidad/pistas); SUB-01/02 (glifos visibles/sincronía);
+SER-01/02 (temporadas, mando, fin y siguiente episodio);
+CAT-01 a CAT-03 (red, datos, memoria, frío/caliente y foco);
+SEC-01 (recorridos de autorización/aislamiento); QUAL-01
+(instalación y cualificación independiente de la construcción).
+Los cuatro P1 mantienen sus criterios físicos correspondientes.
+No usar estas observaciones dependientes del instalable como
+prerrequisito circular de emitir el artefacto. 27 etiquetas,
+19 claves y 23 P0 sin aceptación integral se conservan.
+
+Integración hospedada y opciones condicionales materializadas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PR #49: head 3b94b8caca8b184f1d198082b282e41780784edc,
+merge ea393076eb7ab09fdfeadad2db933828c8bdd307 y árbol
+b75364401d072d340b5214d29d557b33cbfb552f coincidente.
+CI 52720624403 verify SUCCESS y limpieza 52721256833
+verify/cleanup SUCCESS comprobadas en el conector.
+Resultados locales sobre el corte exacto: 402 controles CI,
+151 invocaciones dirigidas, replay 362/362 e histórico121/121;
+poblaciones distintas, no aceptación integral.
+
+Candidato posterior local 925b3fa7fa6a41a08ac4f377b14361150e8a4256
+(árbol f2c94062be6f769b1c951ef4c31ffdc245e4751f) incorpora
+las siguientes opciones condicionadas, que ahora sustituyen
+las limitaciones de AS-IS documentadas en la sección anterior:
+
+* UX-02 / scenegraph-navigation-controls: 6e308246 añade rail
+  compacto mediante acción enfocable en vistas de catálogo,
+  preserva selección, cardinalidad y preferencia; Live conserva
+  geometría fija. 14 controles dirigidos locales. a67c0337
+  actualiza arnés legado con el controlador Live real,
+  conserva sintonía explícita, verificación de grid 15 y 16
+  controles reportados en modos separados. No confundir
+  corrección de fixture con función nueva.
+* 7ce152e3 corrige recomposición del rail antes de pintar
+  favoritos por tipo: recupera geometría compacta de catálogo
+  sin mover preview Live, cambiar dueño ni iniciar reproducción.
+  RED1P2F a GREEN3/3 local, otro modo dirigido en CI.
+* CAT-03/HOME-01 / catalog-pagination-owner y
+  application-state-restoration: aa363a0f ofrece hasta tres
+  títulos reales del historial VOD admitido del contexto
+  vigente, texto máximo96, deduplicación insensible a mayúsculas,
+  sin IDs técnicos, filas bloqueadas ni historial ajeno.
+  Revalida autorización/título al elegir y sólo entonces
+  solicita búsqueda; cancelar o cambiar contexto no consulta.
+  25 controles dirigidos y 31 reportados en poblaciones
+  del incremento; no afirmar tendencias ni títulos populares
+  del proveedor, que siguen condicionados a datos reales.
+
+Coordinación recuperó privadamente el artefacto de baseline
+con huella exacta comprobada (prefijo 7d69), mediante Library.
+No se publica el archivo ni se incorpora al historial;
+su comprobación de custodia no sustituye evidencia del nuevo
+corte. Admisión se verifica exclusivamente con las identidades
+y contratos completos en el expediente autorizado.
+
+Se conserva 27 etiquetas/19 claves, 23 P0 sin aceptación
+integral. El candidato posterior requiere sus propios controles
+exactos, no hereda CI hospedada de PR #49. Los P1 condicionales
+recién materializados aún requieren prueba de mando, foco,
+visibilidad y datos autorizados cuando corresponda. Sin
+promoción por este registro, RTM VISTA PREVIA sin nueva
+exportación. Instalación, aceptación física y publicación
+estable permanecen independientes.
