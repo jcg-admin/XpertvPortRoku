@@ -2971,12 +2971,19 @@ function TakeVodDetailTask(event as Object) as Boolean
     source = event.GetRoSGNode()
     if task = invalid or source = invalid then return false
     if not source.IsSameNode(task) then return false
+    requestScope = m.vodDetailTaskScope
     RetireVodDetailTask()
+    if requestScope <> CurrentWatchScope()
+        m.vodSeasonRequest = invalid
+        m.vodDetailLoading = false
+        return false
+    end if
     return true
 end function
 sub RetireVodDetailTask()
     task = m.detailTask
     m.detailTask = invalid
+    m.vodDetailTaskScope = invalid
     if task = invalid then return
     task.UnobserveField("rawResp")
     task.UnobserveField("error")
@@ -3016,11 +3023,18 @@ sub OpenVodDetail(item as Object)
     m.vodDetailOverlay.visible = true
     RenderVodDetail()
     ProbeDetailItemCodec(item, false, "")
+    key = VodMetadataCacheKey("detail", item, SafeStr(item.contentId), m.vodDetailReqType)
+    cached = ReadVodMetadataCache(key)
+    if cached <> invalid
+        ApplyVodDetailData(cached, invalid, true)
+        return
+    end if
     if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType) then return
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
 function StartVodDetailRequest(contentId as String, itemType as String) as Boolean
+    m.vodDetailTaskScope = CurrentWatchScope()
     m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
     if m.detailTask = invalid then return false
     responseObserved = m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
@@ -3070,11 +3084,23 @@ sub OnVodDetailResp(event as Object)
             return
         end if
     end if
+    key = invalid
+    if m.vodDetailItem <> invalid and m.vodDetailTypeFlipped <> true
+        key = VodMetadataCacheKey("detail", m.vodDetailItem, SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType))
+    end if
+    ApplyVodDetailData(data, key)
+end sub
+sub ApplyVodDetailData(data as Dynamic, cacheKey as Dynamic, fromCache = false as Boolean)
+    trace = {stage:"detail", result:"invalid_response", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
+    ad = invalid
     if Type(data) = "roAssociativeArray"
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
             trace.result = "accepted"
+            if cacheKey <> invalid and m.vodDetailItem <> invalid and IsAvailableVodSeasonRow(ad) and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = SafeStr(m.vodDetailItem.contentId)))
+                if m.vodDetailMode <> "series" or Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray" then RememberVodMetadataCache(cacheKey, ad)
+            end if
             m.vodDetailData = ad
             if m.vodDetailMode = "series" and (Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray")
                 m.vodDetailSeriesData = ad
@@ -3096,7 +3122,7 @@ sub OnVodDetailResp(event as Object)
             end if
         end if
     end if
-    LogVodDetailTrace(trace, ad)
+    if not fromCache then LogVodDetailTrace(trace, ad)
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
@@ -3684,6 +3710,14 @@ sub EnterVodSeasonEpisodes()
     if m.detailTask <> invalid or m.vodDetailSeries = invalid then return
     titleId = SafeStr(m.vodDetailSeries.contentId)
     if titleId = "" then return
+    key = VodMetadataCacheKey("season", m.vodDetailSeries, season.seasonId, "0")
+    if season.failed <> true
+        cached = ReadVodMetadataCache(key)
+        if cached <> invalid
+            ApplyVodSeasonData(season, season.seasonId, cached, invalid, true, true)
+            return
+        end if
+    end if
     season.failed = false
     if not StartVodDetailRequest(season.seasonId, "0")
         season.failed = true
@@ -3711,20 +3745,26 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
     if SafeStr(m.vodDetailSeries.contentId) <> request.titleId or m.vodDetailSeasonIdx <> request.index then return
     season = m.vodDetailSeasons[request.index]
     if season = invalid or season.seasonId <> request.seasonId then return
+    data = invalid
+    if hasResponse then data = Api_ParseOp(event.GetData())
+    key = VodMetadataCacheKey("season", m.vodDetailSeries, request.seasonId, "0")
+    ApplyVodSeasonData(season, request.seasonId, data, key, hasResponse)
+end sub
+sub ApplyVodSeasonData(season as Object, seasonId as String, data as Dynamic, cacheKey as Dynamic, hasResponse = true as Boolean, fromCache = false as Boolean)
     season.failed = true
     trace = {stage:"season", result:"request_error", received:0, admitted:0}
     if hasResponse
         trace.result = "invalid_response"
-        data = Api_ParseOp(event.GetData())
         if Type(data) = "roAssociativeArray"
             ad = data.assetData
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
-            if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
+            if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
                 OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
+                    RememberVodMetadataCache(cacheKey, ad)
                     trace.admitted = episodes.Count()
                     season.episodes = episodes
                     season.loaded = true
@@ -3737,7 +3777,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             end if
         end if
     end if
-    print "XPR_VOD_TRACE " + FormatJson(trace)
+    if not fromCache then print "XPR_VOD_TRACE " + FormatJson(trace)
     RenderVodDetail()
 end sub
 
@@ -5946,6 +5986,8 @@ sub RetireCatalogContext()
     m.catCacheOrder = []
     m.itemCacheOrder = []
     m.vodPageCache = invalid
+    m.vodMetadataCache = invalid
+    m.vodMetadataScope = invalid
     m.vodPageCacheOrder = []
     m.vodCacheActiveKey = invalid
     m.vodCacheFocusRestoring = false
