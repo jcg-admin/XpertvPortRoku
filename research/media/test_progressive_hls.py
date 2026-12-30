@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from progressive_hls import completed_segments, verify_first_segment, verify_segments
+from progressive_hls import PublicationHistory, completed_segments, verify_first_segment, verify_segments
 
 
 PACKET = b"\x47" + bytes(187)
@@ -124,3 +124,57 @@ class ManifestTimelineTest(unittest.TestCase):
         verify_first_segment("ffprobe", path, duration)
         with self.assertRaisesRegex(ValueError, "manifest duration"):
             verify_first_segment("ffprobe", path, Fraction(1))
+
+
+class PublicationHistoryTest(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.playlist = self.root / "fixture.m3u8"
+        self.history = PublicationHistory(self.root)
+        self.first = "#EXTINF:2.0,\nsegment-000.ts\n"
+        self.second = "#EXTINF:2.0,\nsegment-001.ts\n"
+        (self.root / "segment-000.ts").write_bytes(PACKET)
+        (self.root / "segment-001.ts").write_bytes(PACKET)
+
+    def publish(self, entries):
+        self.playlist.write_text(HEADER + entries, encoding="ascii")
+        return self.history.observe()
+
+    def test_append_and_repeat_published_prefix(self):
+        self.assertEqual(self.history.observe(), [])
+        self.assertEqual(self.publish(""), [])
+        self.assertEqual(len(self.publish(self.first)), 1)
+        self.assertEqual(len(self.publish(self.first + self.second)), 2)
+        complete = self.publish(self.first + self.second + "#EXT-X-ENDLIST\n")
+        self.assertEqual(complete, self.history.observe())
+
+    def test_rollback_of_published_prefix_is_rejected(self):
+        self.publish(self.first + self.second)
+        with self.assertRaisesRegex(ValueError, "published prefix"):
+            self.publish(self.first)
+
+    def test_withdrawal_of_observed_manifest_is_rejected(self):
+        self.publish(self.first)
+        self.playlist.unlink()
+        with self.assertRaisesRegex(ValueError, "manifest disappeared"):
+            self.history.observe()
+
+    def test_rewriting_same_size_closed_segment_is_rejected(self):
+        self.publish(self.first)
+        (self.root / "segment-000.ts").write_bytes(b"\x47" + b"\x01" * 187)
+        with self.assertRaisesRegex(ValueError, "published prefix"):
+            self.publish(self.first + self.second)
+
+    def test_rewriting_advertised_prefix_duration_is_rejected(self):
+        self.publish(self.first)
+        with self.assertRaisesRegex(ValueError, "published prefix"):
+            self.publish(self.first.replace("2.0", "1.0") + self.second)
+
+    def test_retiring_endlist_is_rejected(self):
+        self.publish(self.first + "#EXT-X-ENDLIST\n")
+        with self.assertRaisesRegex(ValueError, "completed manifest"):
+            self.publish(self.first + self.second + "#EXT-X-ENDLIST\n")
+        with self.assertRaisesRegex(ValueError, "completed manifest"):
+            self.publish(self.first)

@@ -88,6 +88,16 @@ def completed_segments(root):
     return segments
 
 
+class PublicationHistory:
+    """Delimita el observador de publicación del intento local."""
+
+    def __init__(self, root):
+        self.root = root
+
+    def observe(self):
+        return completed_segments(self.root)
+
+
 def make_source(ffmpeg, source):
     invoke(ffmpeg, "-nostdin", "-v", "error", "-xerror", "-f", "lavfi", "-i",
            "testsrc2=size=320x180:rate=30:duration=6", "-f", "lavfi", "-i",
@@ -164,6 +174,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
         root = Path(directory)
         source = root / "source.mkv"
         make_source(ffmpeg, source)
+        history = PublicationHistory(root)
         started = time.monotonic()
         with (root / "benchmark.txt").open("wb") as benchmark:
             process = subprocess.Popen(
@@ -183,7 +194,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                 while time.monotonic() - started < CLOCK_LIMIT:
                     if process.poll() is not None:
                         break
-                    published = completed_segments(root)
+                    published = history.observe()
                     if published and first_ready is None:
                         verify_first_segment(ffprobe, *published[0])
                         if process.poll() is not None:
@@ -207,7 +218,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                    first_segment_before_exit=True, first_segment_decoded_frames=60,
                    first_segment_decoded_audio_tracks=2, process_reaped=True)
         if not cancel:
-            published = completed_segments(root)
+            published = history.observe()
             if "#EXT-X-ENDLIST" not in (root / "fixture.m3u8").read_text():
                 raise ValueError("Expected completed finite playlist")
             residual = verify_segments(ffprobe, published)
