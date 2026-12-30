@@ -63,6 +63,7 @@ sub Main()
         check_value("No effective selection is not reported as Off", "Sin selección confirmada", rows[3].val)
     end if
     if m.checkEffectiveSummary then CheckEffectiveAudioSummary()
+    if m.checkDirectLiveMenu then CheckDirectLiveMenu()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -140,4 +141,15 @@ sub CheckEffectiveAudioSummary()
     m.audio = [{kind:"native",label:"Inglés"}]
     rows = BuildPlayerMenuRows()
     check_value("Live preserves legacy default summary", "Por defecto", rows[1].val)
+end sub
+
+sub CheckDirectLiveMenu()
+    m.menuMode="live-direct"
+    rows=BuildPlayerMenuRows()
+    ids=[]
+    for each row in rows
+        ids.Push(row.id)
+    end for
+    check_value("Direct Live exposes only implemented audio caption display favorite exit actions","audio,subs,screen,fav,exit",ids.Join(","))
+    check_value("Direct Live exit returns to its origin instead of advertising guide",true,rows[rows.Count()-1].id="exit" and rows[rows.Count()-1].val="Volver" and rows.Count()=5)
 end sub
