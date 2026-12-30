@@ -137,6 +137,7 @@ run_directed run_settings_sidebar green
 run_directed run_settings_preference_lifecycle green
 run_directed run_parental_pin_persistence green
 run_directed run_live_item_observer_owner green
+run_directed run_live_last_channel_owner green
 run_directed run_playback_status_projection foreground-green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
@@ -147,6 +148,7 @@ run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
+run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
