@@ -341,6 +341,22 @@ sub CheckSetupKeys()
     activation = m.actTask
     canceled = onKeyEvent("back", true)
     check_value("Back retires the current activation rather than its old registration", true, canceled and m.regTask = invalid and m.actTask = invalid and activation.control = "STOP" and activation.observers.Count() = 0)
+    ResetSetup()
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    for each delay in [5,10,20,40,60]
+        OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+        check_value("Startup backoff schedules " + delay.ToStr(), true, m.retryTimer <> invalid and m.retryTimer.duration = delay)
+        m.nextTask = FixtureNode("", {})
+        OnRetryTick({owner:m.retryTimer, GetRoSGNode:FixtureEventNode})
+    end for
+    previous = m.regTask
+    OnRenewError({owner:previous, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+    check_value("Exhausted startup retry stops spinner and offers explicit retry", true, m.retryTimer = invalid and not m.setupScreen.busy and m.setupRetryAllowed = true and Instr(1,m.setupScreen.status,"OK") > 0)
+    m.nextTask = FixtureNode("", {})
+    check_value("Explicit retry starts new startup budget", true, onKeyEvent("OK", true) and m.retryDelay = 0 and m.regTask <> invalid)
+    if m.regTask <> invalid then OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+    check_value("Fresh startup budget retries first at five seconds", true, m.retryTimer <> invalid and m.retryTimer.duration = 5)
     m.authDone = true
     check_value("A saved authenticated context does not consume setup retry commands", false, onKeyEvent("OK", true))
     m.authDone = false
