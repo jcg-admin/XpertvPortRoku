@@ -210,9 +210,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - startup-remote-config-boundary / App/Network
      - Bootstrap/error local; LAB0011 instalación y arranque parciales. Inicialización técnica y recuperación proveedor/red sin login propio, espera indefinida ni acceso no autorizado.
-     - PR39 integrado; 1fa48b5a/93ea519d locales integrados en 089ab233: setup31/31, terminal14/14, registro6+1 y arranque frío14/14 sin login interactivo. Renovación/reintento de migración técnicos. Falta recorrido pérdida/restablecimiento de red/proveedor real y estados físicos NOT_RUN.
-     - BootstrapScene (app), MainScene, PortalSessionState, PortalRetrySchedule. 1fa48b5a/93ea519d → PR40.
-     - LoadingIndicator y bootstrap: estado proyectado local, no captura nueva. App/Network/Portal: ensayar pérdida/restablecimiento y recuperación por etapa sin login. LAB0011 PASS parcial, sucesor físico NOT_RUN.
+     - PR39 integrado; 1fa48b5a/93ea519d locales integrados en 089ab233: setup31/31, terminal14/14, registro6+1 y arranque frío14/14 sin login interactivo. Renovación/reintento de migración técnicos. Falta recorrido pérdida/restablecimiento de red/proveedor real y estados físicos NOT_RUN. f81e63f6 restablece demora inicial tras activación Portal exitosa del dueño; una caída independiente no hereda el tope del ciclo anterior. RED18P2F→20/20.
+     - BootstrapScene (app), MainScene, PortalSessionState, PortalRetrySchedule. 1fa48b5a/93ea519d → PR40. MainScene f81e63f6 → séptimo local.
+     - LoadingIndicator y bootstrap: estado proyectado local, no captura nueva. App/Network/Portal: ensayar pérdida/restablecimiento y recuperación por etapa sin login. LAB0011 PASS parcial, sucesor físico NOT_RUN. Portal/Network: comprobar dos cortes separados y recuperación real del dueño; red/físico NOT_RUN.
    * - UX-02 / P0
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
@@ -343,22 +343,22 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física. bd00fa90 reutiliza Poster de ficha por identidad técnica, versión/geometría/candidatos de arte seguros; 27/27, no caché de bytes/HTTP.
-     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43. bd00fa90 → quinto local.
-     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN. Medir memoria/red/carga, no inferir reutilización de descarga sólo por preservar el nodo.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física. bd00fa90 reutiliza Poster de ficha por identidad técnica, versión/geometría/candidatos de arte seguros; 27/27, no caché de bytes/HTTP. a9cfb753 retiene Task de primera página sólo al reenviar mismo término/ámbito verificado, sin reiniciar filtro/filas parciales ni dueño; término, página, ámbito distintos o reintento explícito conservan reemplazo. RED2P2F→16/16, 468 vecinos con posible solapamiento.
+     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43. bd00fa90 → quinto local. SearchCatalog a9cfb753 → séptimo local.
+     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN. Medir memoria/red/carga, no inferir reutilización de descarga sólo por preservar el nodo. Catalog/Quality: medir deduplicación sólo de primera página idéntica, red y rendimiento reales pendientes.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
      - PR31 integrado; run_search_result_owner.mjs. Retener parcial, reintentar página, rechazar consulta vieja sin perder foco.
-     - PR31 recuperación parcial, f1d7321d/34927d67 búsqueda/retorno. 21ff239e filtros Todos/Películas/Series sobre filas admitidas y consulta/orden/páginas intactos: 26/26, CatalogState19, demanda15 y parcial50 separados. Falta evaluación integral con proveedor/foco real; físico NOT_RUN.
-     - SearchCatalog, HomeScreen, CatalogStateView. f1d7321d → PR40; 21ff239e → cuarto local.
+     - PR31 recuperación parcial, f1d7321d/34927d67 búsqueda/retorno. 21ff239e filtros Todos/Películas/Series sobre filas admitidas y consulta/orden/páginas intactos: 26/26, CatalogState19, demanda15 y parcial50 separados. Falta evaluación integral con proveedor/foco real; físico NOT_RUN. a9cfb753 retiene Task de primera página sólo al reenviar mismo término/ámbito verificado, sin reiniciar filtro/filas parciales ni dueño; término, página, ámbito distintos o reintento explícito conservan reemplazo. RED2P2F→16/16, 468 vecinos con posible solapamiento. Misma población CAT-02, no duplicar.
+     - SearchCatalog, HomeScreen, CatalogStateView. f1d7321d → PR40; 21ff239e → cuarto local. a9cfb753 → séptimo local.
      - Restauración12, filtros26, CatalogState19; foco simulado/no captura nueva. Catalog/SceneGraph: búsqueda integral, recuperar consulta/filtros/scroll, parciales y cancelación/foco con proveedor. Físico NOT_RUN.
    * - HOME-01 / P1
      - parcial
      - application-state-restoration / Catalog/Library
      - 0025d7bd duración/progreso; filas Inicio y acción completa pendientes. Datos reales, identidad única, sin recomendaciones o autoplay ficticios.
-     - Shelf Continuar viendo con progreso admitido, favoritos tipados y descriptor mínimo previos. 184d8d36 retiro explícito único progreso sin historial/favoritos (20/20, misma población RES-01). Restan filas adicionales honestas, presentación integral y navegación física; NOT_RUN. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34.
-     - HomeScreen, HomeContinueWatching, HistoryDescriptor, VodFavorites. b141818e/c2eb40e2 → PR40; 55b06677/40797f95 → PR43; 184d8d36 → cuarto local. VodFavorites 95da3dce → séptimo local.
+     - Shelf Continuar viendo con progreso admitido, favoritos tipados y descriptor mínimo previos. 184d8d36 retiro explícito único progreso sin historial/favoritos (20/20, misma población RES-01). Restan filas adicionales honestas, presentación integral y navegación física; NOT_RUN. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado. Misma población SEC-01.
+     - HomeScreen, HomeContinueWatching, HistoryDescriptor, VodFavorites. b141818e/c2eb40e2 → PR40; 55b06677/40797f95 → PR43; 184d8d36 → cuarto local. VodFavorites 95da3dce → séptimo local. 50f502b2 → séptimo local.
      - Shelf13 y retirar20 (misma población RES-01), no Inicio cinematográfico completo. Library/Catalog: filas reales honestas, progreso y retorno por identidad, nuevos datos permitidos; físico NOT_RUN.
    * - LIVE-01 / P1
      - parcial
@@ -385,15 +385,15 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01.
-     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6.
-     - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado.
+     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6. VodFavorites 50f502b2/da31bf94 → séptimo local.
+     - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN. Security/Catalog: revisión transversal de duplicado bloqueado, contexto explícito y migración; red/físico NOT_RUN.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 abierto con head7fae8cfb, base142c8db0 y 12 commits; CI hospedada pendiente. Séptimo 59e105e6 local, nueva verificación combinada pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 abierto, no integrado; séptimo 59e105e6 local, incluye 9a2983e6 y modo dirigido separado.
+     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 integrado b26a1c2c con head7fae8cfb, base142c8db0 y 12 commits; CI local exacta PASS y hospedada 52702938479 PASS. Séptimo da31bf94 local, nueva verificación combinada pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 integrado b26a1c2c; séptimo da31bf94 local, incluye modos de privacidad separados.
      - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
@@ -1001,8 +1001,8 @@ PR 45 integrado en develop 142c8db0, CI hospedada 52701955563
 PASS y 16 commits. En el quinto corte se registraron 116
 dirigidos, replay362/362 y CI local402; sexto 7fae8cfb tiene
 tree idéntico a 636ae4a2, 119 dirigidos, replay y CI anterior402.
-PR 46 abierto: base142c8db0, head7fae8cfb, 12 commits,
-verificación hospedada pendiente. Séptimo
+PR 46 integrado b26a1c2c: base142c8db0, head7fae8cfb,
+12 commits, CI local exacta y hospedada 52702938479 PASS. Séptimo
 5e4a7ab2 integra las siguientes poblaciones locales sin transferir
 a este corte la verificación hospedada previa.
 
@@ -1036,3 +1036,33 @@ el CI dirigido. No implica ejecución de CI completo ni
 aceptación SEC-01; revisión transversal, red y físico pendientes.
 Proveedor, dispositivo, audio y subtítulos reales NOT_RUN.
 LAB-0013 no seleccionado; RTM VISTA PREVIA, sin regeneración.
+
+
+Cierre documental del séptimo corte local da31bf94
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+a9cfb753 conserva el Task de primera página ante reenvío
+del teclado con término y ámbito verificado idénticos; devuelve
+foco al grid sin perder filtro, parciales ni dueño. Término,
+página, ámbito distintos o reintento explícito mantienen la ruta
+de reemplazo; resultado terminal consume dueño una sola vez.
+RED2P2F a GREEN16/16, 468 vecinos con posible solapamiento.
+Catalog/Quality: red real, foco y rendimiento pendientes.
+
+f81e63f6 reinicia demora de Portal tras activación exitosa
+del dueño; una caída nueva no hereda el máximo del ciclo
+anterior. RED18P2F a GREEN20/20. Portal/Network: observar
+pérdida/restablecimiento independientes sin login propio;
+proveedor y red real NOT_RUN.
+
+50f502b2 verifica forma parental y ámbito explícito antes de
+admitir favorito VOD; mantiene filas históricas privadas opacas
+en ediciones ajenas y retira sólo identidad admitida seleccionada.
+La vista usa proyección segura, no datos crudos. RED37P10F a
+GREEN49/49, 134 vecinos. da31bf94 registra el modo dirigido
+VOD separado del Live. Security/Catalog: revisar otros
+consumidores, migración y contexto; no purga retroactiva,
+privacidad general ni aceptación SEC-01. Poblaciones dirigidas
+y vecinos no se suman como cobertura. CI combinada del sucesor,
+red/proveedor, físico e imagen/audio/subtítulos NOT_RUN.
+LAB-0013 no seleccionado, RTM VISTA PREVIA sin nueva exportación.
