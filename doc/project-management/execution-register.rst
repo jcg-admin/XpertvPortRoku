@@ -5,10 +5,10 @@ Registro efectivo de ejecución
 ==============================
 
 :Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base del corte de organización: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-La autoridad histórica del tablero se conserva en :doc:`/project-management/dashboard-detail`. Esta vista separa estado activo, candidato y evidencia reportada.
+La autoridad histórica del tablero se conserva en :doc:`/project-management/dashboard-detail`. Esta vista conserva la población del corte histórico; las asignaciones de ejecución actuales se consultan en los registros de acciones enlazados al final.
 
 .. list-table::
    :header-rows: 1
@@ -17,7 +17,7 @@ La autoridad histórica del tablero se conserva en :doc:`/project-management/das
    * - Revisión
      - Estado
    * - coord-0031
-     - Activa, 1926 archivos y 988 registros
+     - Activa en el corte histórico, 1926 archivos y 988 registros
    * - fd0c16c
      - Candidato documental anterior, 2211 archivos y 1273 registros
    * - W01 inc-0016
@@ -34,7 +34,7 @@ La transición se mide mediante :doc:`/engineering/document-disposition`.
 Control operativo de caracterización
 ------------------------------------
 
-La proyección JSON conserva 108 tareas y 21 contratos. Los seis estados
+La proyección JSON de caracterización histórica conserva 108 tareas y 21 contratos. Los seis estados
 sin recepción y dos estados replanning no se convierten en aceptación.
 El campo ``effective_scope_controls`` identifica la disposición posterior
 de alcance; los títulos, criterios y rutas contractuales históricos
@@ -49,6 +49,9 @@ el cumplimiento local de la revisión de carrera está en
 sin aceptación. Las asignaciones explícitas de la ronda se consultan
 en :ref:`xpr-act-0003` (BA), :ref:`xpr-act-0004` (Architecture),
 :ref:`xpr-act-0005` (Quality), :ref:`xpr-act-0006` (Product) y
-:ref:`xpr-act-0007` (Video/Audio). El registro conserva los responsables,
+:ref:`xpr-act-0007` (Video/Audio). La auditoría complementaria, el
+caso Search y la corrección documental están en :ref:`xpr-act-0008`,
+:ref:`xpr-act-0009` y :ref:`xpr-act-0010`. ACT0005 permanece
+pendiente de un libro reconstruido y verificado. El registro conserva los responsables,
 rutas, criterios y límites; no se reemplaza el catálogo histórico de
 tareas ni se suma evidencia de cohortes distintas.
