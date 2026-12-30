@@ -118,6 +118,7 @@ end function
 function Hardware_VariantSupported(info as Object, codecLabel as String, height as Dynamic) as Dynamic
     family = Hardware_CodecSupported(info, codecLabel)
     if info = invalid then return family
+    if codecLabel = "" then return family
     heightType = Type(height)
     if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
     if height > 1080
