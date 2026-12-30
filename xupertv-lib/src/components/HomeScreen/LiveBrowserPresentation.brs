@@ -14,7 +14,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
     previewBorder.width = 1052
     previewBorder.height = 804
     previewBorder.translation = [-4, -4]
-    previewBorder.color = Tern(view.region = "preview", "0x39BBFFFF", "0xFFFFFF30")
+    previewBorder.color = THEME_LINE()
 
     previewBg = preview.CreateChild("Rectangle")
     previewBg.width = 1044
@@ -82,7 +82,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
         favPillBg.width = 190
         favPillBg.height = 28
         favPillBg.translation = [826, 608]
-        favPillBg.color = "0x382B0FFF"
+        favPillBg.color = THEME_SURFACE()
         favPillIc = preview.CreateChild("Poster")
         favPillIc.uri = "pkg:/images/ui/star_gold.png"
         favPillIc.width = 16 : favPillIc.height = 16
@@ -143,30 +143,21 @@ sub RenderLiveBrowser(target as Object, view as Object)
     for b = 0 to btnCount - 1
         bfoc = (view.region = "preview" and view.previewBtnIdx = b)
         bw = btnWidths[b]
-        if bfoc
-            ring = preview.CreateChild("Rectangle")
-            ring.translation = [bx - 2, 708]
-            ring.width = bw + 4
-            ring.height = 60
-            ring.color = "0xFFFFFFFF"
-        end if
         bbg = preview.CreateChild("Rectangle")
         bbg.translation = [bx, 710]
         bbg.width = bw
         bbg.height = 56
+        bbg.color = Tern(bfoc, THEME_ACCENT(), THEME_SURFACE())
         if bfoc
-            bbg.color = Tern(b = 1 and isFav, THEME_GOLD(), THEME_ACCENT())
-        else if b = 1 and isFav
-            bbg.color = "0x2E2410FF"
-        else
-            bbg.color = "0x101F38FF"
+            ring = preview.CreateChild("FocusFrame")
+            ring.translation = [bx, 710]
+            ring.frameWidth = bw
+            ring.frameHeight = 56
         end if
 
         bic = preview.CreateChild("Poster")
         iconUri = btnIcons[b]
-        if canFavoritePreview and b = 1 and bfoc and isFav
-            iconUri = "pkg:/images/ui/star_dark.png"
-        else if canFavoritePreview and b = 1 and bfoc and not isFav
+        if canFavoritePreview and b = 1 and bfoc and not isFav
             iconUri = "pkg:/images/ui/star_white.png"
         end if
         bic.uri = iconUri
@@ -181,13 +172,9 @@ sub RenderLiveBrowser(target as Object, view as Object)
         btxt.height = 56
         btxt.text = btnTexts[b]
         btxt.font = ThemeFont(17, true)
-        if bfoc and b = 1 and isFav
-            btxt.color = "0x081321FF"
-        else if not bfoc and b = 1 and isFav
-            btxt.color = THEME_GOLD()
-        else
-            btxt.color = "0xFFFFFFFF"
-        end if
+        btxt.color = THEME_TEXT()
+        if b = 1 and isFav and canFavoritePreview then btxt.color = THEME_ACCENT_LT()
+        if (b = 1 and not canFavoritePreview) or (b = 0 and activePreview and not canExpandPreview) then btxt.color = THEME_MUTED()
         btxt.vertAlign = "center"
         bx = bx + bw + 16
     end for
@@ -208,7 +195,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
     favHdrBg.translation = [406, 2]
     favHdrBg.width = 62
     favHdrBg.height = 28
-    favHdrBg.color = Tern(view.region = "grid_fav", "0x362A10FF", "0x101F38FF")
+    favHdrBg.color = THEME_SURFACE()
     favHdrLbl = list.CreateChild("Label")
     favHdrLbl.text = "FAV"
     favHdrLbl.font = ThemeFont(13, true)
@@ -281,33 +268,29 @@ sub RenderLiveBrowser(target as Object, view as Object)
         label.vertAlign = "center"
         label.ellipsisText = "..."
 
-        if favFocused
-            favRing = row.CreateChild("Rectangle")
-            favRing.translation = [404, -2]
-            favRing.width = 66
-            favRing.height = 68
-            favRing.color = "0xFFFFFFFF"
+        if rowFocused
+            rowRing = row.CreateChild("FocusFrame")
+            rowRing.frameWidth = 400
+            rowRing.frameHeight = 64
         end if
 
         favBtnBg = row.CreateChild("Rectangle")
         favBtnBg.translation = [406, 0]
         favBtnBg.width = 62
         favBtnBg.height = 64
+        favBtnBg.color = Tern(favFocused, THEME_ACCENT(), THEME_SURFACE())
         if favFocused
-            favBtnBg.color = Tern(chFav, THEME_GOLD(), THEME_ACCENT())
-        else if chFav
-            favBtnBg.color = "0x2E2410FF"
-        else
-            favBtnBg.color = "0x101F38FF"
+            favRing = row.CreateChild("FocusFrame")
+            favRing.translation = [406, 0]
+            favRing.frameWidth = 62
+            favRing.frameHeight = 64
         end if
 
         favStar = row.CreateChild("Poster")
-        if favFocused and chFav
-            favStar.uri = "pkg:/images/ui/star_dark.png"
+        if chFav
+            favStar.uri = "pkg:/images/ui/star_gold.png"
         else if favFocused
             favStar.uri = "pkg:/images/ui/star_white.png"
-        else if chFav
-            favStar.uri = "pkg:/images/ui/star_gold.png"
         else
             favStar.uri = "pkg:/images/ui/star_outline.png"
         end if
@@ -318,16 +301,15 @@ sub RenderLiveBrowser(target as Object, view as Object)
     end for
 
     if view.searchAvailable = true
-        if view.region = "live_search"
-            focus = list.CreateChild("Rectangle")
-            focus.translation = [216, 0]
-            focus.width = 182 : focus.height = 34
-            focus.color = "0xFFFFFFFF"
-        end if
         search = list.CreateChild("Rectangle")
         search.translation = [218, 2]
         search.width = 178 : search.height = 30
         search.color = Tern(view.region = "live_search", THEME_ACCENT(), THEME_SURFACE())
+        if view.region = "live_search"
+            focus = list.CreateChild("FocusFrame")
+            focus.translation = [218, 2]
+            focus.frameWidth = 178 : focus.frameHeight = 30
+        end if
         searchLabel = list.CreateChild("Label")
         searchLabel.translation = [224, 2]
         searchLabel.width = 166 : searchLabel.height = 30

@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","episode-art-red","episode-art-green"].includes(phase));
+assert.ok(source && brs && ["red","green","episode-art-red","episode-art-green","nested-art-red","nested-art-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source,filename),"utf8");
   return names.map(name => {
@@ -18,6 +18,7 @@ function extract(filename, names) {
 }
 const code = [
   `function IncludeEpisodeArtwork() as Boolean\nreturn ${phase.startsWith("episode-art-")}\nend function`,
+  `function IncludeNestedArtwork() as Boolean\nreturn ${phase.startsWith("nested-art-")}\nend function`,
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs", ["ImageUrlsForItem", "FirstImageUrl"]),
   ...extract("source/ChannelUtilities.brs", ["SafeStr"]),
   ...["CatalogPosterShapeFixture.brs","check_value.brs"].map(name =>
@@ -38,6 +39,14 @@ try {
     assert.deepEqual(outcomes,["PASS"]);
     assert.doesNotMatch(result.stdout,/^FAILURES=/m);
     console.log("SUMMARY red 1 PASS; malformed list aborts callback");
+  } else if (phase === "nested-art-red") {
+    assert.deepEqual(outcomes,[...Array(5).fill("PASS"),"FAIL"]);
+    assert.match(result.stderr,/ToStr.*not a function/i);
+    assert.doesNotMatch(result.stdout,/^FAILURES=/m);
+  } else if (phase === "nested-art-green") {
+    assert.equal(result.stderr,"");
+    assert.deepEqual(outcomes,Array(7).fill("PASS"));
+    assert.match(result.stdout,/^FAILURES= 0\s*$/m);
   } else {
     assert.equal(result.stderr,"");
     assert.deepEqual(outcomes, phase === "episode-art-red" ? [...Array(5).fill("PASS"),"FAIL","FAIL","FAIL","PASS"] : Array(phase === "episode-art-green" ? 9 : 5).fill("PASS"));

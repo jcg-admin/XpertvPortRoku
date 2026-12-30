@@ -48,7 +48,9 @@ sub Main()
     CheckLiveEmptyAndError()
     CheckBackFromRetainedLiveStatus()
     CheckLiveCategorySearch()
+    if IncludeLiveDialogOwnership() then CheckLiveDialogOwnership()
     CheckLiveSearchRestoredFocus()
+    if IncludeLiveDesignFocus() then CheckLiveDesignFocus()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -265,7 +267,7 @@ sub CheckLiveCategorySearch()
     dlg = m.liveSearchDialog.node
     dlg.text = "CAND"
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Accepted local query preserves full catalog and selects sole match", true,m.items.Count() = 2 and m.gridIdx = 1 and m.region = "grid" and m.liveSearch.query = "CAND")
     check_value("Local filter leaves playing channel and prior tuning untouched", true,m.player.channelCode = "active" and m.opened.Count() = 0 and m.top.focus)
     HandleRemoteKey("down")
@@ -278,7 +280,7 @@ sub CheckLiveCategorySearch()
     check_value("Reopening keyboard retains prior query", "CAND",dlg.text)
     dlg.text = "ignored"
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Cancel preserves accepted query and active preview", true,m.liveSearch.query = "CAND" and m.player.channelCode = "active")
     HandleRemoteKey("back")
     check_value("Back restores original list selection without retuning", true,m.region = "grid" and m.gridIdx = 0 and m.liveSearch.query = "" and m.items.Count() = 2 and m.player.channelCode = "active")
@@ -289,7 +291,7 @@ sub CheckLiveCategorySearch()
     dlg.text = "foreign"
     m.catIdx = 1
     OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Late keyboard result cannot replace another category search", true,m.liveSearch.query = "missing" and not LiveCategorySearchActive() and m.player.channelCode = "active")
     m.catIdx = 0
     HandleRemoteKey("OK")
@@ -302,11 +304,11 @@ sub CheckLiveCategorySearch()
     newDlg = m.liveSearchDialog.node
     check_value("Replacement scope search has no inherited text", true,newDlg.text = "" and oldDlg.close = true and oldDlg.detached = 2)
     OnLiveCategorySearchButton({node:oldDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:oldDlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Old dialog callbacks never accept or retire the replacement owner", true,m.liveSearchDialog.node.IsSameNode(newDlg) and not m.liveSearchDialog.accepted and not newDlg.close)
     newDlg.text = "active"
     OnLiveCategorySearchButton({node:newDlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
-    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode})
+    OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("New scope keyboard admits only new text and restores input focus", true,m.liveSearchDialog = invalid and m.liveSearch.query = "active" and m.gridIdx = 0 and m.top.focus and newDlg.detached = 2)
 end sub
 
@@ -348,8 +350,8 @@ sub CheckLiveSearchRestoredFocus()
     list = m.gridArea.children[1]
     searchFocused = false
     for each child in list.children
-        if child.kind = "Rectangle" and child.translation <> invalid
-            if child.translation[0] = 216 and child.translation[1] = 0 and child.color = "0xFFFFFFFF" then searchFocused = true
+        if child.kind = "FocusFrame" and child.translation <> invalid
+            if child.translation[0] = 218 and child.translation[1] = 2 and child.frameWidth = 178 and child.frameHeight = 30 then searchFocused = true
         end if
     end for
     check_value("Restored nonmatching base row renders search focus without changing owner", true,searchFocused and m.gridIdx = 0 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
@@ -359,8 +361,73 @@ sub CheckLiveSearchRestoredFocus()
     if dialogOpened
         dlg = m.liveSearchDialog.node
         OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:1,GetData:LiveSearchButton})
-        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode})
+        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     end if
     HandleRemoteKey("down")
     check_value("Down from reconciled search focus selects first match only", true,m.gridIdx = 1 and m.region = "grid" and m.player.channelCode = "active" and m.opened.Count() = 0)
+end sub
+
+function LiveSearchClosedValue() as Boolean
+    return m.closed
+end function
+
+sub CheckLiveDialogOwnership()
+    m.testScope = invalid
+    PreparePreview(false)
+    m.region = "grid" : m.gridIdx = 0
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false,globalScene:{}}
+    HandleRemoteKey("up")
+    HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:false,GetData:LiveSearchClosedValue})
+    check_value("Nonterminal keyboard notification cannot retire the active owner",true,m.liveSearchDialog <> invalid and dlg.detached = 0 and not m.top.focus)
+    ' Reopen only if the defective implementation prematurely retired it.
+    if m.liveSearchDialog = invalid then HandleRemoteKey("OK")
+    dlg = m.liveSearchDialog.node
+    dlg.text = "candidate"
+    OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+    replacement = MakeLiveSearchKeyboard()
+    m.top.globalScene.dialog = replacement
+    m.top.focus = false
+    OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
+    check_value("Replaced keyboard cannot steal focus or commit stale filter",true,m.liveSearchDialog = invalid and m.top.globalScene.dialog.IsSameNode(replacement) and not m.top.focus and not LiveCategorySearchActive())
+end sub
+
+function CountLiveFocus(group as Object, width as Integer, height as Integer) as Integer
+    result = 0
+    for each child in group.children
+        if child.kind = "FocusFrame" and child.frameWidth = width and child.frameHeight = height then result++
+    end for
+    return result
+end function
+
+sub CheckLiveDesignFocus()
+    PreparePreview(false)
+    m.region = "preview" : m.previewBtnIdx = 0
+    MakeLiveBrowser()
+    card = m.gridArea.children[0]
+    check_value("Primary action has a single rectangular control focus",1,CountLiveFocus(card,332,56))
+    check_value("Preview focus preserves active channel and labelled fullscreen action",true,m.opened.Count() = 0 and m.player.channelCode = "active" and HasCardText(card,"Pantalla completa"))
+    m.gridArea.children = []
+    m.region = "grid" : m.gridIdx = 1
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    row = list.children[4]
+    check_value("Focused channel row owns one rectangular control focus",1,CountLiveFocus(row,400,64))
+    check_value("Playing channel does not acquire browsing focus",0,CountLiveFocus(list.children[3],400,64))
+    m.gridArea.children = []
+    m.region = "grid_fav" : m.favs.candidate = true
+    MakeLiveBrowser()
+    row = m.gridArea.children[1].children[4]
+    check_value("Focused favorite uses the same rectangular focus component",1,CountLiveFocus(row,62,64))
+    darkGold = false
+    for each child in row.children
+        if child.color = "0x2E2410FF" or child.color = "0x382B0FFF" or child.color = "0x362A10FF" then darkGold = true
+    end for
+    check_value("No brown or gold surface indicates favorite focus",false,darkGold)
+    m.gridArea.children = []
+    m.region = "live_search"
+    MakeLiveBrowser()
+    list = m.gridArea.children[1]
+    check_value("Search control uses a rectangular focus component",1,CountLiveFocus(list,178,30))
 end sub

@@ -142,5 +142,26 @@ sub Main()
         HandleFullLiveKey("down")
         check_value("Ready catalog can still tune the next channel", 1, m.requested)
     end if
+    if IncludeGuideFocusCases() then CheckGuideFocusCases()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckGuideFocusCases()
+    m.navIdx = 0 : m.player.menuOpen = false
+    m.gridState = "ready" : m.gridIdx = 0 : m.catIdx = 0
+    m.fullPanelMode = "categories" : m.fullPanelCursor = 0 : m.fullPanelFavFocus = false
+    m.requested = invalid
+    before = m.cancelCount
+    HandleFullLiveKey("OK")
+    check_value("Opening current ready category preserves ongoing playback recovery",true,m.cancelCount = before and m.fullPanelMode = "channels" and m.requested = invalid)
+    HandleFullLiveKey("down")
+    check_value("Directional channel focus is distinct from tuning",true,m.fullPanelCursor = 1 and m.gridIdx = 0 and m.requested = invalid)
+    HandleFullLiveKey("right")
+    HandleFullLiveKey("up")
+    check_value("Directional favorite focus does not tune or cancel owner",true,m.fullPanelFavFocus and m.fullPanelCursor = 0 and m.requested = invalid and m.cancelCount = before)
+    m.fullPanelMode = "categories"
+    m.fullPanelCursor = -1
+    before = m.cancelCount
+    SelectFullLiveCategory()
+    check_value("Invalid category selection cannot cancel playback recovery",true,m.cancelCount = before and m.requested = invalid and m.fullPanelMode = "categories")
 end sub

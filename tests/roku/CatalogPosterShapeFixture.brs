@@ -11,6 +11,7 @@ sub Main()
     check_value("Mixed row shapes keep valid images, icon priority and scalar deduplication", cover + "," + icon + "," + backdrop, actual.Join(","))
     check_value("A valid empty poster list does not produce a phantom image", "", FirstImageUrl({posterList:[]}))
     if IncludeEpisodeArtwork() then CheckEpisodeArtwork()
+    if IncludeNestedArtwork() then CheckNestedArtwork()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -21,4 +22,13 @@ sub CheckEpisodeArtwork()
     check_value("Episode pic alias is a valid artwork candidate", alternate, FirstImageUrl({pic:alternate}))
     check_value("Known poster retains priority and aliases are deduplicated", picture + "," + alternate, ImageUrlsForItem({posterUrl:picture,picture:picture,pic:alternate}).Join(","))
     check_value("Nontext artwork aliases never become URLs", 0, ImageUrlsForItem({picture:[],pic:{wrong:true}}).Count())
+end sub
+
+sub CheckNestedArtwork()
+    cover = "https://fixture.invalid/public/cover.png"
+    icon = "https://fixture.invalid/public/icon.png"
+    rows = [{fileUrl:77,fileType:"icon"}, {fileUrl:true,fileType:"icon"}, {fileUrl:icon,fileType:"icon"}, {fileUrl:cover,fileType:"cover"}]
+    check_value("Only textual nested file URLs may enter poster candidates", icon + "," + cover, ImageUrlsForItem({posterList:rows}).Join(","))
+    rows = [{fileUrl:{bad:"value"}}, {fileUrl:["https://wrong.invalid/"]}, {fileUrl:cover,fileType:["icon"]}, {fileUrl:icon,fileType:"icon"}]
+    check_value("Malformed nested metadata cannot abort or impersonate a candidate", icon + "," + cover, ImageUrlsForItem({posterList:rows}).Join(","))
 end sub

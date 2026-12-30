@@ -191,6 +191,7 @@ sub Main()
     timer = m.episodeArtworkTimer
     CloseVodDetail(false)
     check_value("Actual detail closure retires pending thumbnails and hides the episode region", true, m.episodeArtworkOwners = invalid and m.episodeArtworkTimer = invalid and timer.control = "stop" and single.uri = "" and single.observed = invalid and not single.spinner.visible and not m.vodDetailOverlay.visible)
+    if IncludeArtworkChainLoad() then CheckArtworkChainLoad()
     print "FAILURES=";m.failures
 end sub
 
@@ -200,3 +201,31 @@ sub RetireVodDetailTask()
 end sub
 sub RetireVodDetailProbe()
 end sub
+
+sub CheckArtworkChainLoad()
+    m.vodDetailOverlay = EpisodeGroup()
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.deadImageHosts = {} : m.deadImageHostOrder = []
+    m.workingImageHosts = [] : m.workingImageHostSet = {}
+    raw = [{contentId:"episode",posterUrl:"https://fixture.invalid/episode.jpg"}]
+    series = {contentId:"series",posterUrl:"https://fixture.invalid/series.jpg"}
+    season = {contentId:"season",posterUrl:"https://fixture.invalid/season.jpg"}
+    rows = AdmitVodEpisodes(raw,series,HasPlayableEpisodeId,ArtworkRowAdmitted,FirstImageUrl,season)
+    m.vodDetailSeries = series : m.vodDetailItem = series
+    m.vodDetailSeasons = [{key:"1",seasonId:"season",episodes:rows}]
+    RenderVodDetail()
+    thumb = EpisodeThumbNodes()[0]
+    oldTimer = m.episodeArtworkTimer
+    check_value("Admitted chapter art loads before season and series", true, thumb.uri = raw[0].posterUrl and thumb.fallbackUrls.Count() = 3)
+    EpisodeStatus(thumb,"failed","OnEpisodePosterLoadStatus")
+    check_value("Failed chapter requests admitted season within same deadline", true, thumb.uri = season.posterUrl and oldTimer.IsSameNode(m.episodeArtworkTimer))
+    EpisodeStatus(thumb,"failed","OnEpisodePosterLoadStatus")
+    check_value("Failed season requests admitted series without changing identity", true,thumb.uri = series.posterUrl and m.vodDetailSeasons[0].episodes[0].contentId = "episode")
+    EpisodeStatus(thumb,"ready","OnEpisodePosterLoadStatus")
+    check_value("Confirmed fallback retires deadline without reporting missing image", true, m.episodeArtworkTimer = invalid and not thumb.label.visible and not thumb.spinner.visible)
+    CloseVodDetail(false)
+end sub
+function ArtworkRowAdmitted(row as Object) as Boolean
+    return true
+end function
