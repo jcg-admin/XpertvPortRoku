@@ -523,3 +523,101 @@ function HandleSearchTypeKey(key as String) as Boolean
     end if
     return true
 end function
+
+' Las sugerencias son exclusivamente títulos reales del historial local
+' admitido, no tendencias ni recomendaciones del proveedor.
+function HistorySearchSuggestions() as Object
+    terms = []
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return terms
+    for each row in HistoryItems()
+        if Type(row) = "roAssociativeArray" and row._historyKind = "vod" and row._historyScope = scope
+            if row._historySeriesMode <> true and (row._homeContinueScope = invalid or row._homeContinueScope = scope)
+                if HasVodSeasonRestrictionShape(row) and not IsLocked(row) and WatchContextId(row.contentId)
+                    term = HistoryDescriptorText(row.name,96)
+                    if term = invalid then term = HistoryDescriptorText(row.title,96)
+                    if term <> invalid and term <> row.contentId
+                        duplicate = false
+                        for each existing in terms
+                            if LCase(existing) = LCase(term) then duplicate = true
+                        end for
+                        if not duplicate then terms.Push(term)
+                        if terms.Count() >= 3 then exit for
+                    end if
+                end if
+            end if
+        end if
+    end for
+    if CurrentWatchScope() <> scope then return []
+    return terms
+end function
+
+sub ShowHistorySearchSuggestions(target as Dynamic)
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or m.historySearchDialog <> invalid then return
+    terms = HistorySearchSuggestions()
+    if terms.Count() = 0 then return
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return
+    labels = []
+    for each term in terms
+        labels.Push(term)
+    end for
+    labels.Push("Cancelar")
+    dlg.title = "Buscar desde tu historial"
+    dlg.message = ["Títulos de tu historial local. Elige uno para buscarlo."]
+    dlg.buttons = labels
+    if not dlg.ObserveField("buttonSelected","OnHistorySearchSuggestionEvent") or not dlg.ObserveField("wasClosed","OnHistorySearchSuggestionEvent")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        return
+    end if
+    m.historySearchDialog = {dialog:dlg,scope:scope,origin:m.navIdx,target:target,terms:terms}
+    scene.dialog = dlg
+end sub
+
+sub RetireHistorySearchSuggestions()
+    owner = m.historySearchDialog
+    m.historySearchDialog = invalid
+    if owner = invalid then return
+    owner.dialog.UnobserveField("buttonSelected")
+    owner.dialog.UnobserveField("wasClosed")
+    scene = m.top.GetScene()
+    if scene <> invalid and scene.dialog <> invalid and owner.dialog.IsSameNode(scene.dialog) then scene.dialog = invalid
+    owner.dialog.close = true
+end sub
+
+sub OnHistorySearchSuggestionEvent(event as Object)
+    owner = m.historySearchDialog
+    sender = event.GetRoSGNode()
+    if owner = invalid or sender = invalid or not owner.dialog.IsSameNode(sender) then return
+    if event.GetField() = "wasClosed" and event.GetData() <> true then return
+    scene = m.top.GetScene()
+    if scene = invalid or (scene.dialog <> invalid and not owner.dialog.IsSameNode(scene.dialog))
+        RetireHistorySearchSuggestions()
+        return
+    end if
+    term = invalid
+    if event.GetField() = "buttonSelected"
+        selected = event.GetData()
+        if (Type(selected) = "Integer" or Type(selected) = "roInt") and selected >= 0 and selected < owner.terms.Count() then term = owner.terms[selected]
+    end if
+    RetireHistorySearchSuggestions()
+    if owner.scope <> CurrentWatchScope() or owner.origin <> m.navIdx then return
+    m.top.SetFocus(true)
+    if term = invalid then return
+    if owner.target <> invalid
+        if owner.target < 0 or owner.target >= m.NAV.Count() then return
+        if m.NAV[owner.target].id <> "search" then return
+    end if
+    ' Un borrado del historial o cambio de autorización invalida el título.
+    admitted = false
+    for each current in HistorySearchSuggestions()
+        if current = term then admitted = true
+    end for
+    if not admitted then return
+    preserveType = (m.searchPage <> invalid and m.searchPage > 0 and m.searchQuery = term)
+    CommitSearchDialogTerm(term,owner.target,preserveType)
+end sub

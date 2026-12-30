@@ -1,0 +1,120 @@
+function FindRailNode(id as String) as Object
+    if m.nodes[id] = invalid then m.nodes[id] = {}
+    return m.nodes[id]
+end function
+function ThemeFont(size as Integer, bold as Boolean) as Object
+    return {size:size}
+end function
+sub RenderHeader()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
+    m.headerRenders++
+end sub
+sub RenderCategories()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
+    m.catRenders++
+end sub
+sub RenderGrid()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
+    m.gridRenders++
+end sub
+sub RefreshFavCategoryLabel()
+end sub
+sub EnterContent()
+    m.entered++
+end sub
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
+sub Main()
+    m.failures = 0
+    m.NAV = [{id:"home"},{id:"vivo"},{id:"favs"},{id:"vod"},{id:"search"},{id:"history"},{id:"settings"}]
+    m.navIdx = 0 : m.navCursor = m.NAV.Count()-1 : m.region = "nav"
+    m.catIdx = 2 : m.gridIdx = 6 : m.rowOffset = 1 : m.pendingEnter = false
+    m.railToggleFocused = false : m.railExtraContentWidth = 0
+    m.player = {visible:false}
+    m.content = {translation:[300,0]}
+    m.top = {FindNode:FindRailNode,nodes:{railToggleFrame:{visible:false,frameWidth:0},railToggleBg:{width:0},railToggleLabel:{text:""}}}
+    m.navRows = [] : m.navBgs = [] : m.navFocus = [] : m.navIcons = [] : m.navLabels = []
+    for i = 0 to m.NAV.Count()-1
+        m.navRows.Push({translation:[26,126+i*68]}) : m.navBgs.Push({width:248}) : m.navFocus.Push({}) : m.navIcons.Push({translation:[22,13]}) : m.navLabels.Push({width:180,translation:[62,0]})
+    end for
+    m.brandGroup = {}
+    m.favList = []
+    m.headerRenders = 0 : m.catRenders = 0 : m.gridRenders = 0 : m.entered = 0
+    if CheckFavoriteComposition()
+        CheckTypedFavoritesRail()
+        print "FAILURES=";m.failures
+        return
+    end if
+    RenderRail()
+    check_value("Expanded rail remains original content origin", true,m.top.nodes.railBg.width = 300 and m.content.translation[0] = 300)
+    Move("down")
+    check_value("Down after last row focuses explicit menu toggle", true,m.railToggleFocused = true and m.top.nodes.railToggleFrame.visible = true and m.navCursor = m.NAV.Count()-1)
+    if m.railToggleFocused = true then Select_()
+    check_value("OK compacts the actual catalog rail", true,m.top.nodes.railBg.width = 152 and m.content.translation[0] = 152 and m.top.nodes.railToggleLabel.text = "Ampliar menú")
+    check_value("Compact keeps label and icon within focused card",true,m.navLabels[0].visible = true and m.navLabels[0].width <= 136 and m.navLabels[0].width <= m.navBgs[0].width and m.navIcons[0].translation[0]+28 <= m.navBgs[0].width)
+    check_value("Compact adds usable category and tile space",true,m.railExtraContentWidth=148 and m.content.translation[0]+40+1520+m.railExtraContentWidth <= 1920)
+    check_value("Toggle and row frames fit their actual background",true,m.top.nodes.railToggleFrame.frameWidth=m.top.nodes.railToggleBg.width and m.top.nodes.navFrame0.frameWidth=m.navBgs[0].width and not m.top.nodes.navFrame0.visible)
+    check_value("Compact retains panel and selection identities",true,m.navIdx=0 and m.catIdx=2 and m.gridIdx=6 and m.rowOffset=1 and m.entered=0)
+    if m.railToggleFocused = true then Select_()
+    check_value("Second OK restores expanded geometry and labels",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300 and m.navLabels[0].translation[0]=62)
+    if m.railToggleFocused = true then Select_()
+    m.navIdx = 1
+    RenderRail()
+    check_value("Live retains full rail and absolute content origin",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300 and m.top.nodes.railToggleLabel.text="Menú fijo")
+    check_value("Live disables compact focus and keeps no added content width", true,m.railExtraContentWidth=0 and not m.railToggleFocused and not m.top.nodes.railToggleFrame.visible)
+    m.navIdx=2
+    RenderRail()
+    check_value("Hybrid favorites keeps Live layout",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300)
+    m.navIdx=3
+    RenderRail()
+    check_value("Returning to VOD restores compact preference",true,m.top.nodes.railBg.width=152 and m.content.translation[0]=152)
+    m.railToggleFocused=true
+    check_value("Back from toggle restores last navigation row",true,MoveBack() and m.railToggleFocused=false and m.navCursor=m.NAV.Count()-1)
+    check_value("Back on toggle does not unexpectedly open a section",0,m.entered)
+    print "FAILURES=";m.failures
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+sub FavLoad(reload as Boolean)
+    m.favoritesScope = CurrentWatchScope()
+end sub
+sub RetireCatalogItemTask()
+    m.itemTask = invalid
+end sub
+function FavItems() as Object
+    return [{channelCode:"channel",name:"Canal"}]
+end function
+function FavoriteVodRows(kind as String) as Object
+    return [{contentId:kind,name:"Favorito"}]
+end function
+sub ApplyVodFilter(keepSelection as Boolean)
+    m.items = m.rawItems
+    m.gridState = "ready"
+end sub
+sub EnsureLiveChannelVisible()
+end sub
+sub MaybeEnterPending()
+end sub
+sub ClosePlayer(restore = true as Boolean)
+    m.player.visible = false
+    m.closeCalls++
+end sub
+sub CheckTypedFavoritesRail()
+    m.navIdx = 2 : m.navCursor = 2 : m.region = "cats"
+    m.categories = [{name:"Canales",favoriteKind:"live"},{name:"Películas",favoriteKind:"movie"},{name:"Series",favoriteKind:"series"}]
+    m.catIdx = 1 : m.railCompactRequested = true : m.favoritesScope = CurrentWatchScope()
+    m.closeCalls = 0
+    RenderRail()
+    m.checkFavoriteComposition = true
+    m.renderOrigins = []
+    ChooseCat(0)
+    check_value("Favorite VOD to Live recomputes rail before any content paint",true,m.content.translation[0]=300 and FormatJson(m.renderOrigins)="[300,300,300]" and m.items[0].channelCode="channel" and m.favoriteShelfIndex=0)
+    m.renderOrigins = []
+    ChooseCat(2)
+    check_value("Live to favorite series restores compact preference before paint",true,m.content.translation[0]=152 and FormatJson(m.renderOrigins)="[152,152,152]" and m.items[0].contentId="series" and m.favoriteShelfIndex=2)
+    check_value("Typed favorite transitions preserve scope and never start playback",true,m.favoriteShelfScope=CurrentWatchScope() and m.navIdx=2 and m.region="cats" and m.closeCalls=0 and not m.player.visible and m.entered=0)
+end sub

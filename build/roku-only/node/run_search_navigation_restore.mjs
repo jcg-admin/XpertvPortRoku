@@ -10,13 +10,14 @@ const inflight=mode==="inflight";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
 const names=["HandleRemoteKey","IsHomeShelf","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked"];
-if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed");
+if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed","CommitSearchDialogTerm");
 const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(m,name);return m[0].replace('CreateObject("roSGNode", "KeyboardDialog")',"MakeInflightKeyboard()");
 });
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8").match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)[0];
-parts.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),search,scope,readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"));
+parts.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),search.replace('CreateObject("roSGNode", "StandardMessageDialog")', "MakeInflightKeyboard()"),scope,readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"));
+parts.push(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8").match(/^function HistoryDescriptorText\([^\n]*\)[\s\S]*?^end function/m)[0]);
 parts.push(`function IncludeInflightSearch() as Boolean\nreturn ${inflight}\nend function`);
 if(inflight) parts.push(readFileSync(join(source,"source/CatalogViewport.brs"),"utf8").match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 for(const name of ["SearchNavigationRestoreFixture.brs","check_value.brs"]){
@@ -30,5 +31,5 @@ try{
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?16:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
+  assert.equal(r.stdout.match(/^PASS /gm)?.length,inflight?25:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
 } finally{rmSync(dir,{recursive:true,force:true});}
