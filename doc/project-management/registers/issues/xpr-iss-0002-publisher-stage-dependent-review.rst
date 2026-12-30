@@ -12,3 +12,5 @@ Impedimento actual: verify PASS en 52642030623, job 162959767284; stage 16295992
 
 **Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
+
+POST: revisión independiente satisfecha; impedimento activo ahora es credencial/aprobación de stage por Dirección bajo ancla congelada y relectura posterior. No constan ejecución ni publicación.

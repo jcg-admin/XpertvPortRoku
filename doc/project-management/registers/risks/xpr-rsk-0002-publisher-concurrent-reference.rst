@@ -12,3 +12,5 @@ Riesgo P0 abierto: entre comprobar un destino inexistente y publicar, otro actor
 
 **Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
+
+POST: dos casos negativos locales controlados; riesgo de reemplazo concurrente de la misma referencia mitigado en b061. Permanece riesgo de deriva entre referencias distintas; revalidar ancla y destino antes de abrir PR o merge. No se cierra riesgo ni se infiere seguridad alojada.

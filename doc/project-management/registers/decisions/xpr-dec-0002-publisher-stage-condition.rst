@@ -12,3 +12,5 @@ Dirección informó que ejecutó la configuración de ruleset, pin y ambiente wo
 
 **Fuente.** Dirección informa la configuración y condiciona la etapa siguiente.
 :doc:`/engineering/ci-cd`; :doc:`/project-management/dashboard-detail`.
+
+POST: condición de revisión de carrera satisfecha mediante pruebas locales independientes y relectura remota; Dirección puede configurar/aprobar PAT por interfaz protegida con ancla y controlador congelados. Stage continúa pendiente de credencial/aprobación, sin publicación comprobada. La adjudicación no confiere aceptación general.
