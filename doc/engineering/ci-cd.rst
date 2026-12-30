@@ -1452,3 +1452,41 @@ merges futuros autorizados, conservar el formato predeterminado
 de GitHub admitido por Git Gate, sin personalizar el título ni
 eludir su verificación. Validar siempre el resultado post-merge
 por separado; la CI de autoría no lo sustituye.
+
+Continuidad del receptor y restricción de escritura
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la reanudación del 30 de diciembre, DevOps verificó mediante
+lectura la genealogía de recepción de los PR #56–65: el workflow
+de recepción utilizado en esas entregas corresponde al blob
+54d250a8ce5bc9085eabeb4076d2b9882ecae54a, SHA-256
+e2bb4edd1f46a8c30b92a7374959594c45bd01d7b80ff85a78acd58aa3f62317.
+Sus ejecuciones históricas verify y stage terminaron correctamente.
+La identidad binaria coincide con el workflow cuya creación
+en la nueva sesión rechazó el control de escritura del conector.
+Los resultados anteriores permanecen válidos para aquellos cortes;
+no demuestran que la nueva operación esté disponible. No se ha
+establecido la causa del cambio de disponibilidad.
+
+La referencia remota intake/dot/resume-verified-source conserva
+el OID 2d61ba9f4e300f6c1b0c377c9f39eca973a71f0a y el blob
+3eec825ab7e32947e20ea6a8750511498eb251c4. Su función actual es
+únicamente verificar/retirar el staging preservado del PR #65, con
+destino, identidad y ascendencia fijados. El código no acepta una
+nueva entrega como receptor de fuentes. No cambiar este controlador
+para evitar el rechazo vigente ni atribuirle una recepción no
+ejecutada. La preservación de estas referencias históricas no
+constituye autorización de publicación privilegiada.
+
+Continúa vigente el destino autorizado jcg-admin/XpertvPortRoku y
+la operación ordinaria mediante ramas y PR cuando los controles
+efectivos lo permitan. Autorización de Dirección y disponibilidad
+efectiva de un mecanismo de escritura son condiciones diferentes.
+No se crea un receptor alternativo para eludir el control; DevOps
+evalúa las opciones de autenticación Git y verifica su alcance sin
+exponer credenciales. Mientras no haya un carril admitido, mantener
+los commits y las pruebas en local, con genealogía íntegra y
+custodia reproducible. Verificar el candidato y su base remota
+antes de la publicación, sin force push. La restricción de entrega
+no suspende los trabajos independientes ni dispensa G01, G02,
+Quality Gate o la adjudicación del incidente del PR #58.
