@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+const [source,brs]=process.argv.slice(2);
+const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+const utils=readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
+const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
+const code=["FavLoad","FavSave","ItemCode","HasValidCatalogIdentity","IsLocked","OnPinVerifyButton"].map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()"));
+code.push(routine(home,"RetirePinContext")??"sub RetirePinContext()\nend sub");
+if (routine(home,"ReadFavoriteGroups")) code.push(routine(home,"ReadFavoriteGroups"));
+code.push(routine(utils,"SafeStr"),routine(context,"IsWatchScope"));
+const work=mkdtempSync(join(tmpdir(),"xpr-favorite-scope-"));
+try {
+ const script=join(work,"Probe.brs");
+ writeFileSync(script,[...code,...["FavoriteScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ const result=spawnSync(resolve(brs),["-r",work,script],{encoding:"utf8",timeout:15000});
+ assert.equal(result.status,0,result.stderr);
+ assert.equal(result.stderr,"");
+ console.log(result.stdout);
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(10).fill("PASS"));
+} finally {rmSync(work,{recursive:true,force:true});}
