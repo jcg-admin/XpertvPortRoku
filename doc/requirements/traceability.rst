@@ -217,8 +217,8 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - scenegraph-navigation-controls / SceneGraph/Quality
      - 2629b7a4, e42f6744 y 02a5762a: foco/Ajustes/geometría local. HD/FHD, textos largos, zona segura, D-pad y foco físico.
-     - PR39; 089ab233 foco/viewport/Settings84, 901cbead45 portable. 685a58ef separa regiones de encabezado Home/Live y añade marco de foco acotado sin cambiar selección. Falta auditoría de todas pantallas/HD/FHD/4K y mando físico NOT_RUN. 5bc53f3c layout de ficha separa regiones de texto, marco y mini; 46/46 sintéticos no acreditan diseño físico completo.
-     - FocusFrame, LoadingIndicator, SettingsScreen, HomeScreen, VideoViewportLayout. 685a58ef → PR40; 5bc53f3c → PR43.
+     - PR39; 089ab233 foco/viewport/Settings84, 901cbead45 portable. 685a58ef separa regiones de encabezado Home/Live y añade marco de foco acotado sin cambiar selección. Falta auditoría de todas pantallas/HD/FHD/4K y mando físico NOT_RUN. 5bc53f3c layout de ficha separa regiones de texto, marco y mini; 46/46 sintéticos no acreditan diseño físico completo. 3ead69c4 coloca burbuja seek entre metadatos y barra, y=778, alto34, ancho220; conserva posición horizontal de destino y contrato de transporte. 10/10 geometría local FHD/proyección HD. Misma población VID-02.
+     - FocusFrame, LoadingIndicator, SettingsScreen, HomeScreen, VideoViewportLayout. 685a58ef → PR40; 5bc53f3c → PR43. 3ead69c4 → octavo local.
      - run_home_header_geometry, run_settings_sidebar, run_spinner_viewport, run_vod_detail_title: geometría/foco simulados; rail 300×1080, foco248×54. FHD escala a HD por plataforma, no prueba física de recorte. SceneGraph/Quality: comparación AS-IS/TO-BE de todas las pantallas HD/FHD, textos, zona segura y D-pad. Físico NOT_RUN.
    * - UX-03 / P0
      - parcial
@@ -252,9 +252,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - lab-vod-compatible-startup / Video/Media
      - LAB0011 VOD-002; 8977481d y 83cf08e8 distinguen intención y posición. Seek ambos sentidos y ráfagas, aterrizaje, tolerancia y continuidad observados.
-     - PR39 intención vs posición; 13881426 lee intervalo local 10/15/30/60 s por comando VOD admitido y preserva límites, pausa y propietario, 37/37. Ráfagas13/13, contexto4/4, terminal13/13 separados; tolerancia por medio y avance real físicos NOT_RUN.
-     - PlaybackTransportControls, VodWatchProgress, SeekIntervalPreference. c35202a1 → PR40, 13881426 → PR43.
-     - run_vod_seek_burst interval37, barra XML [428,823], 1112×8 y destino proyectado, no avance físico. Video/Media: tolerancia justificada por fuente, ráfagas y continuidad real sin VOD-002 falso. LAB0011 FAIL; posterior NOT_RUN.
+     - PR39 intención vs posición; 13881426 lee intervalo local 10/15/30/60 s por comando VOD admitido y preserva límites, pausa y propietario, 37/37. Ráfagas13/13, contexto4/4, terminal13/13 separados; tolerancia por medio y avance real físicos NOT_RUN. 3ead69c4 coloca burbuja seek entre metadatos y barra, y=778, alto34, ancho220; conserva posición horizontal de destino y contrato de transporte. 10/10 geometría local FHD/proyección HD.
+     - PlaybackTransportControls, VodWatchProgress, SeekIntervalPreference. c35202a1 → PR40, 13881426 → PR43. VideoPlayer.xml/PlaybackTransportControls 3ead69c4 → octavo local.
+     - run_vod_seek_burst interval37, barra XML [428,823], 1112×8 y destino proyectado, no avance físico. Video/Media: tolerancia justificada por fuente, ráfagas y continuidad real sin VOD-002 falso. LAB0011 FAIL; posterior NOT_RUN. Video/SceneGraph: verificar superposición y mando físicos; no modifica seek real.
    * - VID-03 / P0
      - parcial
      - playback-source-recovery / Video
@@ -322,9 +322,9 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. Falta fila de episodios panorámica/arte, metadatos y retorno visual de temporada exacta, lista desde reproductor; físico NOT_RUN. 34b71755 conserva instantáneas de metadatos de ficha y temporada con readmisión de filas; no media ni URLs de reproducción. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico.
-     - HomeScreen, VodDetailLayout, VodMetadataCache, CatalogPosterArtwork. b3028b25 → anterior a PR40; 34b71755/5bc53f3c → PR43. 29a4e6c5 → séptimo local.
-     - Rail7, layout46 y poster13 sintéticos; fallback serie260×390 o panorámico400×225, no fila panorámica completa. Catalog/SceneGraph: identidad y navegación episodios, foco/scroll y lista desde reproductor; temporada/arte físicos NOT_RUN. Miniaturas dirigidas no equivalen a fila panorámica integral.
+     - Rail horizontal b3028b25, pruebas 7/7+124/124+40/40; run_vod_season_ids, run_vod_detail_title y run_vod_progress_projection integrados. En el corte previo faltaba fila panorámica; lista desde reproductor aún en ejecución; físico NOT_RUN. 34b71755 conserva instantáneas de metadatos de ficha y temporada con readmisión de filas; no media ni URLs de reproducción. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico. 0d978445 compone cinco tarjetas visibles de episodio 308×270, arte288×162 (16:9), foco rectangular, guía de rail y metadata separada; izquierda/derecha y arriba regresan a temporada, OK abre ficha sin autoplay, conserva episodio al regresar. 16/16 navegación y 19/19 arte, separados.
+     - HomeScreen, VodDetailLayout, VodMetadataCache, CatalogPosterArtwork. b3028b25 → anterior a PR40; 34b71755/5bc53f3c → PR43. 29a4e6c5 → séptimo local. 0d978445 → octavo local.
+     - Rail7, layout46 y poster13 sintéticos; fallback serie260×390 o panorámico400×225, sin prueba visual física de fila panorámica. Catalog/SceneGraph: identidad y navegación episodios, foco/scroll y lista desde reproductor; temporada/arte físicos NOT_RUN. Miniaturas dirigidas no equivalen a fila panorámica integral. Catalog/Video: completar lista desde reproductor y revisar navegación/foco/arte físicos.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
@@ -336,16 +336,16 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
      - 4b54345c estado Live, 1a5e03cc portada. Spinner por región/solicitud visible, fallo distinto, foco intacto.
-     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN. bd00fa90 reutiliza un Poster nativo dueño idéntico y conserva estado/observador sin reasignar URI, 27/27; reemplaza cambios de dueño/arte/geometría y retiro. b8835fce timer15 s único antes de solicitud, conserva plazo al cambiar candidato/fallback o repintar; fallo de asignación/vencimiento retira URI y muestra no disponible, no spinner perpetuo. 28/28. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico.
-     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43. CatalogPosterArtwork/VodDetailLayout bd00fa90 → quinto local. CatalogPosterArtwork/VodDetailLayout b8835fce → sexto local. 29a4e6c5 → séptimo local.
+     - Grid artwork14/14, spinner viewport y fallback integrados: run_grid_artwork_state, run_catalog_state_view, run_catalog_poster_shape. Falta carga/ausencia/error homogéneos para logo, backdrop, portada, episodio y catálogo; concurrencia/retardo y foco físico NOT_RUN. bd00fa90 reutiliza un Poster nativo dueño idéntico y conserva estado/observador sin reasignar URI, 27/27; reemplaza cambios de dueño/arte/geometría y retiro. b8835fce timer15 s único antes de solicitud, conserva plazo al cambiar candidato/fallback o repintar; fallo de asignación/vencimiento retira URI y muestra no disponible, no spinner perpetuo. 28/28. 29a4e6c5 controla miniaturas de episodios visibles por región/dueño con carga, fallback, plazo acotado y retiro de URI/observadores; 18/18 y 205 vecinos independientes. No demuestra descarga o arte físico. 0d978445 acota arte a cinco tarjetas visibles, 19/19; misma población SER-01. Poster nativo usa caché de texturas compartida de plataforma conforme al patrón SDK; XPR no controla presupuesto de bytes/evicción de esa caché ni implementa una caché binaria propia.
+     - CatalogStateView, CatalogPosterArtwork, LoadingIndicator, HomeScreen. 4b54345c → anterior PR40; 5bc53f3c → PR43. CatalogPosterArtwork/VodDetailLayout bd00fa90 → quinto local. CatalogPosterArtwork/VodDetailLayout b8835fce → sexto local. 29a4e6c5 → séptimo local. 0d978445 → octavo local.
      - run_grid_artwork_state14, spinner viewport; no visual integral de todas portadas/logos/backdrops. Catalog/SceneGraph: carga/ausente/error, preservación foco y concurrencia. Físico NOT_RUN. Fixture reuse27; sin medir carga real ni latencia. No se mide tiempo real por evento sintético; imágenes/red/foco físicos NOT_RUN.
    * - CAT-02 / P0
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física. bd00fa90 reutiliza Poster de ficha por identidad técnica, versión/geometría/candidatos de arte seguros; 27/27, no caché de bytes/HTTP. a9cfb753 retiene Task de primera página sólo al reenviar mismo término/ámbito verificado, sin reiniciar filtro/filas parciales ni dueño; término, página, ámbito distintos o reintento explícito conservan reemplazo. RED2P2F→16/16, 468 vecinos con posible solapamiento.
-     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43. bd00fa90 → quinto local. SearchCatalog a9cfb753 → séptimo local.
-     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN. Medir memoria/red/carga, no inferir reutilización de descarga sólo por preservar el nodo. Catalog/Quality: medir deduplicación sólo de primera página idéntica, red y rendimiento reales pendientes.
+     - Live FIFO y VOD4/128/120s16/16, restauración24/24 integrados, run_catalog_cache y run_vod_page_cache. Falta caché transversal de arte/fichas/temporadas/episodios/búsqueda, deduplicar en vuelo, prefetch acotado y medir bytes/memoria y frío/caliente; físico NOT_RUN. 537b4aff conserva instantáneas válidas acotadas aun con total desconocido, manteniendo página aceptada y reintento explícito sin renovar edad al cancelar/fallar. RED25/31→31/31 local; no equivale a caché transversal. 34b71755 añade caché local de metadatos de ficha/temporada por contexto técnico, identidad y versión, 4 entradas/120 s/32 768 caracteres por entrada y listas hasta128; 18/18 local. Retira en cambio de ámbito y no conserva payload de reproducción. Falta caché de arte en bytes, deduplicación/prefetch/medición física. bd00fa90 reutiliza Poster de ficha por identidad técnica, versión/geometría/candidatos de arte seguros; 27/27, no caché de bytes/HTTP. a9cfb753 retiene Task de primera página sólo al reenviar mismo término/ámbito verificado, sin reiniciar filtro/filas parciales ni dueño; término, página, ámbito distintos o reintento explícito conservan reemplazo. RED2P2F→16/16, 468 vecinos con posible solapamiento. 074a7151 conserva solicitud detalle en vuelo sólo por clave inmutable de contexto, título, versión, tipo y vista; retiro limpia clave y mantiene reintento explícito. 10/10 dirigidos. Poster nativo usa caché de texturas compartida de plataforma conforme al patrón SDK; XPR no controla presupuesto de bytes/evicción de esa caché ni implementa una caché binaria propia.
+     - HomeScreen, VodMetadataCache, VodCatalogPageData, CatalogPosterArtwork. 537b4aff → PR42; 34b71755 → PR43. bd00fa90 → quinto local. SearchCatalog a9cfb753 → séptimo local. 074a7151 → octavo local.
+     - Cache31 y metadata18 verifican datos/propiedad, no caché binaria de arte ni rendimiento visual. Catalog/Library: dedup/prefetch limitado, medición frío/caliente y limpieza temporal. Físico NOT_RUN. Medir memoria/red/carga, no inferir reutilización de descarga sólo por preservar el nodo. Catalog/Quality: medir deduplicación sólo de primera página idéntica, red y rendimiento reales pendientes. Catalog/Library: medir frío/caliente y recursos nativos, no inferir bytes/evicción de Poster.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -385,16 +385,16 @@ decisiones independientes y todavía no otorgadas.
      - parcial
      - parental-policy-boundary / Security/Portal
      - Control parental/PIN existentes; no sustituyen revisión transversal. Restricciones en búsqueda, caché, favoritos y continuidad; sin divulgar datos.
-     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado.
-     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6. VodFavorites 50f502b2/da31bf94 → séptimo local.
-     - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN. Security/Catalog: revisión transversal de duplicado bloqueado, contexto explícito y migración; red/físico NOT_RUN.
+     - 089ab233: ab019c4d/16c5f81d proveedor local26/26, retención7/7; bffadbdb PIN comparte fallo persistente14/14, QA58/58 conjunto independiente. c2eb40e2 añade favorito película/serie por tipo/contexto y diálogo propietario 17/17 local; falta matriz transversal sobre nuevos consumidores y físico NOT_RUN. 55b06677 descriptor mínimo no persiste ruta/headers/licencia de reproducción (18/18), 40797f95 rechaza forma malformada antes de evaluación parental (10/10); conserva bytes privados legados, no los expone en historial/Continuar ni bloquea escritura válida. Sin purga retroactiva ni físico. QA séptima: 209 controles de la población anterior; no incluía negativos específicos Live/VOD. d4c33539 proyecta identidad Live mínima, valida restricción y recarga licencia vigente; conserva legado opaco y grupos ajenos sin exponer payload de transporte. RED25P2F→33/33. 95da3dce valida etiquetas VOD acotadas sin ruta/control y arte con autoridad+ruta; conserva título alterno válido. RED26P8F→34/34. Pruebas separadas preservadas en 9a2983e6; carril CI 59e105e6. Falta revisión transversal, red y físico; no cierre SEC-01. 50f502b2 valida forma parental y dueño explícito; excluye filas privadas opacas de la vista y conserva sus bytes al editar otras, elimina sólo identidad admitida explícita. RED37P10F→49/49, 134 vecinos; modo CI da31bf94 separado. 0831e7fe valida forma parental conocida entre historial/favoritos/búsqueda/detalle/caché, conserva bloqueados identificables y legado privado fuera del límite de admisión; rechaza contexto contradictorio. 97/97, incluidas 14+1+1 fallas previas. QA NO-GO: bypass directo catálogo/detalle en corrección, no cobertura transversal completa.
+     - WatchPersistenceContext, ProtocolAndParentalControls, HistoryDescriptor, VodFavorites, SearchCatalog. ab019c4d/bffadbdb/c2eb40e2 → PR40; 40797f95 → PR43. LiveFavorites, VodFavorites: d4c33539/95da3dce → séptimo local, merge9a2983e6. VodFavorites 50f502b2/da31bf94 → séptimo local. 0831e7fe → octavo local.
+     - Controles de privacidad/propiedad, no evidencia visual de datos privados. Security/Library: recorrer contextos técnicos A/B, restricciones en todos los consumidores, renovación y fallos de escritura; sin purga no autorizada. Físico NOT_RUN. Security/Catalog: revisión transversal de duplicado bloqueado, contexto explícito y migración; red/físico NOT_RUN. Security/Catalog/QA: completar bypass directo y negativos por entrada, red/físico pendientes.
    * - QUAL-01 / P0
      - implementado por corte histórico
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 integrado b26a1c2c con head7fae8cfb, base142c8db0 y 12 commits; CI local exacta PASS y hospedada 52702938479 PASS. Séptimo da31bf94 local, nueva verificación combinada pendiente. RTM VISTA PREVIA; LAB-0013 no seleccionado.
-     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 integrado b26a1c2c; séptimo da31bf94 local, incluye modos de privacidad separados.
-     - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013.
+     - LAB-0010–12 inmutables. PR44 merge7c404369, CI 52700510465 PASS; PR45 merge142c8db0, CI hospedada 52701955563 PASS, 16 commits y 116 dirigidos/362 replay/402 controles locales del quinto corte. Sexto 7fae8cfb (tree idéntico a 636ae4a2), 119 dirigidos/replay y 402 controles de CI anterior; PR46 integrado b26a1c2c con head7fae8cfb, base142c8db0 y 12 commits; CI local exacta PASS y hospedada 52702938479 PASS. PR47 integrado c38929f3, 30 commits, CI hospedada52704030216 PASS y local exacta poblaciones402/126/362/121. Octavo d5a1f12 local; QA NO-GO por bypass directo pendiente y lista del reproductor en ejecución. RTM VISTA PREVIA; LAB-0013 no seleccionado.
+     - Build Model B, CI runner y puertas vigentes. PR40 09732356, PR42 3cb2b7b7, PR43 e5d51fe8 (9935be4b, CI 52698790107 PASS), PR44 7c404369 (fc816728 alcance cuarto), PR45 142c8db0 (quinto). Sexto PR46 integrado b26a1c2c; séptimo PR47 c38929f3 integrado; octavo d5a1f12 local.
+     - Matriz física HD/4K en recovery-verification. Build/Quality: terminar P0 ejecutables y defectos críticos, CI y procedencia exactas, revisión visual y gate; LAB13 sin seleccionar. Instalación/aceptación independientes. Mantener gate independiente, no LAB0013. QA sin cierre de brechas ejecutables ni aprobación física.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -1066,3 +1066,39 @@ privacidad general ni aceptación SEC-01. Poblaciones dirigidas
 y vecinos no se suman como cobertura. CI combinada del sucesor,
 red/proveedor, físico e imagen/audio/subtítulos NOT_RUN.
 LAB-0013 no seleccionado, RTM VISTA PREVIA sin nueva exportación.
+
+
+Octavo incremento: admisión, solicitudes y presentación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PR 47 integrado c38929f3, 30 commits, CI hospedada
+52704030216 PASS; local exacta 402/126/362/121, poblaciones
+distintas. Octavo d5a1f12 local, sin transferir esa evidencia.
+
+0831e7fe comparte validación de formas parentales conocidas
+en historial, favoritos, búsqueda, detalle y caché; mantiene
+bloqueados identificables, rechaza marcadores de contexto
+contradictorios y conserva legado privado fuera del límite de
+admisión. 97/97, con 14+1+1 fallas previas. QA NO-GO:
+bypass directo de catálogo/detalle aún en corrección; no
+acepta SEC-01 ni la matriz transversal.
+
+074a7151 retiene detalle pendiente sólo por clave inmutable
+de título/contexto/versión/tipo/vista, limpia al retirar y
+conserva reintento explícito, 10/10. Poster nativo aprovecha la
+caché compartida de texturas que documenta SDK; conservar un
+nodo no demuestra descarga ni evicción propia. No hay caché
+binaria XPR, presupuesto de bytes o control de evicción de
+plataforma acreditados. Medición fría/caliente pendiente.
+
+3ead69c4 reserva la burbuja de seek en y=778, alto34 y
+ancho220 entre metadatos/barra, sin alterar destino horizontal
+ni transporte; 10/10 geometría FHD y proyección HD, no
+captura de dispositivo. 0d978445 proyecta cinco tarjetas
+308×270, arte 288×162, foco rectangular y metadatos separados;
+navegación horizontal, regreso arriba a temporada y preservación
+del episodio exacto, OK abre ficha sin autoplay. 16/16
+navegación, 19/19 arte regional de cinco tarjetas, poblaciones
+distintas. Lista desde reproductor aún en ejecución.
+Red, físico y revisión visual integral NOT_RUN; no selección
+LAB-0013, RTM VISTA PREVIA sin nueva exportación.
