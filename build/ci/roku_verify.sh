@@ -142,9 +142,12 @@ run_directed run_settings_seek_preference green
 run_directed run_settings_subtitle_presentation green
 run_directed run_settings_screen_preference green
 run_directed run_settings_vod_quality green
+run_directed run_settings_vod_resume green
+run_directed run_temporary_cache_action green
 run_directed run_debug_screen_interaction green
 run_directed run_home_header_geometry green
 run_directed run_live_catalog_layout green
+run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout after
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
