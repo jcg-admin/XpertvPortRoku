@@ -62,6 +62,8 @@ RUNNERS = (
     ("run_vod_retained_detail.mjs", "green"),
     ("run_vod_mini_viewport.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "green"),
+    ("run_vod_episode_navigation.mjs", "near-end-green"),
+    ("run_vod_near_end_notice.mjs", "green"),
     ("run_vod_next_episode_preference.mjs", "green"),
     ("run_vod_watch_scope.mjs", "green"),
     ("run_provider_local_context.mjs", "green"),
