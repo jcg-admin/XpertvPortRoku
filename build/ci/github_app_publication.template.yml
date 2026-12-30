@@ -1,0 +1,49 @@
+# INERT TEMPLATE: reviewed controller bootstrap and protected environment required.
+# This file is not in .github/workflows and cannot trigger Actions.
+name: Reviewed workflow App publisher
+on:
+  push:
+    branches: [ci/workflow-publication]
+permissions:
+  contents: read
+env:
+  XPR_WORKFLOW_PUBLISHER_SHA: ${{ vars.XPR_WORKFLOW_PUBLISHER_SHA }}
+  XPR_REVIEWED_WORKFLOW_CARRIER_REF: ${{ vars.XPR_REVIEWED_WORKFLOW_CARRIER_REF }}
+  XPR_REVIEWED_WORKFLOW_CARRIER_SHA: ${{ vars.XPR_REVIEWED_WORKFLOW_CARRIER_SHA }}
+  XPR_REVIEWED_WORKFLOW_ANCHOR: ${{ vars.XPR_REVIEWED_WORKFLOW_ANCHOR }}
+  XPR_REVIEWED_WORKFLOW_MANIFEST_SHA: ${{ vars.XPR_REVIEWED_WORKFLOW_MANIFEST_SHA }}
+  XPR_REVIEWED_WORKFLOW_PATH: ${{ vars.XPR_REVIEWED_WORKFLOW_PATH }}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt=$(python3 -B build/ci/github_app_publication_entry.py verify)
+          printf 'receipt=%s\n' "$receipt" >> "$GITHUB_OUTPUT"
+  stage:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: xpr-workflow-publication
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - shell: bash
+        env:
+          XPR_EXPECTED_PUBLICATION_RECEIPT: ${{ needs.verify.outputs.receipt }}
+          XPR_GITHUB_APP_CLIENT_ID: ${{ vars.XPR_GITHUB_APP_CLIENT_ID }}
+          XPR_GITHUB_APP_INSTALLATION_ID: ${{ vars.XPR_GITHUB_APP_INSTALLATION_ID }}
+          XPR_WORKFLOW_APP_PRIVATE_KEY: ${{ secrets.XPR_WORKFLOW_APP_PRIVATE_KEY }}
+        run: python3 -B build/ci/github_app_publication_entry.py stage
