@@ -9,7 +9,7 @@ assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
 const themed = read("source/VisualTheme.brs");
-const helpers = ["RenderVodDetail", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"].map(name => {
+const helpers = ["RenderVodDetail", "RenderVodMiniBackdrop", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis", "ApplyTileCodecBadge", "HandleVodDetailKey", "OnCodecProbeResult", "OnDetailCodecProbeResult", "RenderVodErrorPanel"].map(name => {
   const match = home.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, name);
   return match[0];
@@ -29,7 +29,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(40).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(46).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
