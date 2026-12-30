@@ -7,9 +7,6 @@ end function
 function ResumePreferenceRead(key as String) as Dynamic
     return m.resumePreference
 end function
-function IsHomeShelf(kind = "" as String) as Boolean
-    return false
-end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function

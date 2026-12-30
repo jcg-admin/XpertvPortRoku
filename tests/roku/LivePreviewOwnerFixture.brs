@@ -306,9 +306,6 @@ sub CheckLiveCategorySearch()
     OnLiveCategorySearchClosed({node:newDlg,GetRoSGNode:LiveSearchNode})
     check_value("New scope keyboard admits only new text and restores input focus", true,m.liveSearchDialog = invalid and m.liveSearch.query = "active" and m.gridIdx = 0 and m.top.focus and newDlg.detached = 2)
 end sub
-function IsHomeShelf(kind = "" as String) as Boolean
-    return false
-end function
 
 function MakeLiveSearchKeyboard() as Object
     if m.keyboardSeq = invalid then m.keyboardSeq = 0
