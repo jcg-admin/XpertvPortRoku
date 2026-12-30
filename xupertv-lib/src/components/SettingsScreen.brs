@@ -8,17 +8,20 @@ sub init()
     m.audioCapability = m.top.FindNode("audioCapability")
     m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
     m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
+    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
     m.categoryLabels = []
     m.categoryBgs = []
     m.categoryPanels = []
+    m.categoryFrames = []
     for i = 0 to 7
         suffix = i.ToStr()
         m.categoryLabels.Push(m.top.FindNode("category" + suffix))
         m.categoryBgs.Push(m.top.FindNode("categoryBg" + suffix))
         m.categoryPanels.Push(m.top.FindNode("categoryPanel" + suffix))
+        m.categoryFrames.Push(m.top.FindNode("categoryFrame" + suffix))
     end for
     m.confirmAction = ""
     m.pinDlg = invalid
@@ -82,6 +85,7 @@ sub HighlightSettings()
     for i = 0 to m.categoryLabels.Count() - 1
         selected = i = m.categoryIdx
         m.categoryPanels[i].visible = selected
+        m.categoryFrames[i].visible = selected and not m.settingsInActions
         m.categoryBgs[i].color = Tern(selected and not m.settingsInActions, THEME_ACCENT(), Tern(selected, "0x142A46FF", "0x101F38FF"))
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
@@ -90,6 +94,7 @@ sub HighlightSettings()
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
+        m.actionFrames[i].visible = active
         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x101F38FF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
@@ -180,7 +185,7 @@ sub ActivateSetting()
         m.confirmAction = "history"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Borrar historial"
-        dlg.message = "¿Quieres borrar el historial y progreso de esta cuenta? Se conservarán otras cuentas y favoritos."
+        dlg.message = "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos."
         dlg.buttons = ["Cancelar", "Sí, borrar historial"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
@@ -190,8 +195,8 @@ sub ActivateSetting()
         m.confirmScope = CurrentWatchScope()
         m.confirmAction = "favorites"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Vaciar canales favoritos"
-        dlg.message = "¿Quieres vaciar los favoritos de esta cuenta? Se conservarán otras cuentas."
+        dlg.title = "Vaciar favoritos multimedia"
+        dlg.message = "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial."
         dlg.buttons = ["Cancelar", "Sí, vaciar favoritos"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
@@ -236,7 +241,7 @@ sub ClearLocalHistory()
     scope = CurrentWatchScope()
     if ClearScopedCollections(reg, [{key:"historyScopedV1",field:"_historyScope"},{key:"watchProgress",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Historial y progreso de esta cuenta eliminados. Favoritos conservados."
+        m.status.text = "Historial y progreso locales eliminados. Favoritos conservados."
         m.top.action = "historyCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo eliminar el historial local."
@@ -247,7 +252,7 @@ sub ClearLocalFavorites()
     scope = CurrentWatchScope()
     if ClearScopedCollections(reg, [{key:"favoritesScopedV1",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Favoritos de esta cuenta eliminados."
+        m.status.text = "Favoritos del contexto local eliminados."
         m.top.action = "favoritesCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo vaciar la lista de favoritos."
