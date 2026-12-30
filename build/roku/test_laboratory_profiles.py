@@ -35,3 +35,26 @@ class LaboratoryProfileTests(unittest.TestCase):
     def test_pending_production_profile_denies_new_cut(self):
         with self.assertRaisesRegex(ValueError, "Unqualified or pending"):
             select_laboratory("a" * 40)
+
+    def test_lab0012_pending_profile_does_not_admit_a_new_cut(self):
+        from laboratory_profiles import NEXT_PROFILE_PATH
+        import json
+
+        record = json.loads(NEXT_PROFILE_PATH.read_bytes())
+        self.assertEqual(record["laboratory"], "LAB-0012")
+        self.assertIsNone(record["source_revision"])
+        self.assertIsNone(record["red_revision"])
+        with self.assertRaisesRegex(ValueError, "Unqualified or pending"):
+            select_laboratory("d" * 40)
+
+    def test_unimplemented_recipe_cannot_be_selected_by_editing_profile(self):
+        from laboratory_profiles import NEXT_PROFILE_PATH
+        import json
+        from unittest.mock import patch
+
+        record = json.loads(NEXT_PROFILE_PATH.read_bytes())
+        record.update(source_revision="d" * 40, red_revision="e" * 40)
+        with patch.object(type(NEXT_PROFILE_PATH), "read_bytes",
+                          return_value=json.dumps(record).encode()):
+            with self.assertRaisesRegex(ValueError, "Unqualified or pending"):
+                select_laboratory("d" * 40)
