@@ -176,3 +176,15 @@ sub OnVodOsdVisibilityChanged(event as Object)
         m.subGroup.translation = [0, 0]
     end if
 end sub
+
+sub SetLocalSubtitleOffset(offset as Float)
+    if not SaveSubtitleOffsetPreference(offset)
+        FlashAV("No se pudo guardar el ajuste de subtítulos")
+        return
+    end if
+    m.subOffset = offset
+    RenderSubAt(SubtitlePosition())
+    sign = "+"
+    if offset < 0 then sign = ""
+    FlashAV("Sync subtítulos locales: " + sign + Str(offset).Trim() + "s")
+end sub

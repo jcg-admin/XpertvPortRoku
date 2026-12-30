@@ -61,7 +61,7 @@ function BuildPlayerMenuRows() as Object
         rows.Push({ id: "quality",   label: "Calidad de video",    val: qVal,      hasSub: true })
         rows.Push({ id: "audio",     label: "Idioma / Audio",      val: audioVal,  hasSub: true })
         rows.Push({ id: "subs",      label: "Subtítulos",          val: subVal,    hasSub: true })
-        rows.Push({ id: "subcfg",    label: "Sync y tamaño sub.",  val: subCfgVal, hasSub: true })
+        rows.Push({ id: "subcfg",    label: "Sync y tamaño local",  val: subCfgVal, hasSub: true })
         rows.Push({ id: "screen",    label: "Formato de pantalla", val: screenVal, hasSub: true })
         rows.Push({ id: "exit",      label: "Salir del video",     val: "Volver",  hasSub: false })
         episode = m.top.episodeNavigation

@@ -73,11 +73,7 @@ function PlaybackTransportAdmitted(cmd as Dynamic, mode as Dynamic, pending as B
     return state <> "error" and state <> "stopped" and state <> "stopping" and state <> "finished" and state <> "closed"
 end function
 sub NudgeSub(delta as Float)
-    m.subOffset = m.subOffset + delta
-    RenderSubAt(SubtitlePosition())
-    sign = "+"
-    if m.subOffset < 0 then sign = ""
-    FlashAV("Sub sync: " + sign + Str(m.subOffset).Trim() + "s")
+    SetLocalSubtitleOffset(m.subOffset + delta)
 end sub
 sub SeekBy(secs as Integer)
     posn = m.video.position
