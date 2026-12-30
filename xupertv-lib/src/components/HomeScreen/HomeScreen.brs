@@ -6002,8 +6002,20 @@ sub OnVodNextEpisodeChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.vodDetailWarning = invalid then return
     if not dlg.IsSameNode(m.vodDetailWarning) then return
+    field = event.GetField()
+    value = event.GetData()
+    if field = "wasClosed"
+        if value <> true then return
+    else if field = "buttonSelected"
+        if value <> 0 and value <> 1 then return
+    else
+        return
+    end if
+    scene = m.top.GetScene()
+    dialogOwned = false
+    if scene <> invalid and scene.dialog <> invalid then dialogOwned = dlg.IsSameNode(scene.dialog) and dlg.wasClosed <> true
     choice = m.vodNextEpisodeChoice
-    accepted = event.GetField() = "buttonSelected" and event.GetData() = 1
+    accepted = field = "buttonSelected" and value = 1 and dialogOwned
     FinishVodNextEpisodeChoice(choice, accepted)
 end sub
 
@@ -6119,6 +6131,15 @@ sub OnVodEpisodeSeasonCancel(event as Object)
     sender = event.GetRoSGNode()
     if owner = invalid or sender = invalid then return
     if not owner.dialog.IsSameNode(sender) then return
+    field = event.GetField()
+    value = event.GetData()
+    if field = "wasClosed"
+        if value <> true then return
+    else if field = "buttonSelected"
+        if value <> 0 then return
+    else
+        return
+    end if
     FinishVodEpisodeSeasonRequest(owner, invalid)
 end sub
 
