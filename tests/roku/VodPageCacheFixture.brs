@@ -52,6 +52,7 @@ sub Main()
     check_value("Unverified context never restores cache", false, RestoreVodPageCache(104))
     m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     check_value("Clock reversal cannot extend cached lifetime", false, RestoreVodPageCache(99))
+    RememberVodPageCache(firstKey,100)
     check_value("Expired cache cannot be restored", false, RestoreVodPageCache(221))
     m.rawItems=[{contentId:"new"}]
     m.vodPage=2
@@ -68,5 +69,63 @@ sub Main()
         RememberVodPageCache(CurrentVodPageCacheKey(),240+i)
     end for
     check_value("Snapshot count remains bounded", true, m.vodPageCache<>invalid and m.vodPageCache.Count()<=4)
+    ArrangeCache()
+    now=CreateObject("roDateTime").AsSeconds()
+    m.loads=0
+    m.retired=0
+    RememberVodPageCache(CurrentVodPageCacheKey(),now)
+    m.rawItems=[]
+    LoadItemsForCurrentCategory()
+    check_value("Real category re-entry consumes cache without another request", true, m.loads=0 and m.rawItems.Count()=1 and m.vodPage=1)
+    m.itemTask={id:"pending"}
+    m.vodPageRequestKey=CurrentVodPageCacheKey()
+    before=m.retired
+    LoadItemsForCurrentCategory()
+    check_value("Same pending context retains actual request owner on re-entry", true, m.itemTask.id="pending" and m.retired=before and m.loads=0)
+    m.itemTask=invalid
+    LoadItemsForCurrentCategory(false)
+    check_value("Explicit retry bypasses fresh cache and requests page one", 1, m.loads)
+    ArrangeCache()
+    currentKey=CurrentVodPageCacheKey()
+    m.rawItems=[]
+    for i=1 to 129
+        m.rawItems.Push({contentId:i.ToStr()})
+    end for
+    m.vodTotal=200
+    RememberVodPageCache(currentKey,300)
+    check_value("Oversized page snapshot is not cached", false, RestoreVodPageCache(301))
+    m.vodPageRequestKey=currentKey
+    m.vodLoadingMore=true
+    m.itemTask={id:"owned",IsSameNode:SamePageOwner}
+    m.parses=0
+    m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    OnVodPageResp({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Old scope response cannot parse or consume a current pointer", true, m.parses=0 and m.itemTask.id="owned")
     print "FAILURES=";m.failures
 end sub
+
+sub RetireCatalogItemTask()
+    m.retired++
+    m.itemTask=invalid
+    m.vodPageRequestKey=invalid
+end sub
+function IsFavCat(cat as Object) as Boolean
+    return false
+end function
+sub LoadVodPage(page as Integer)
+    m.loads++
+end sub
+
+function SamePageOwner(other as Object) as Boolean
+    return m.id=other.id
+end function
+function EventNode() as Object
+    return m.node
+end function
+function EventData() as Object
+    return {}
+end function
+function Api_ParseOp(data as Object) as Object
+    m.parses++
+    return data
+end function

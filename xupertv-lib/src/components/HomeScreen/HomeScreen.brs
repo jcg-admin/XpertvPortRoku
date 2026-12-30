@@ -469,6 +469,67 @@ sub OnCategoriesError(event as Object)
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
+function CurrentVodPageCacheKey() as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    if m.NAV = invalid or m.categories = invalid then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
+    nav = m.NAV[m.navIdx]
+    if not IsVodSection(nav.id) or m.seriesMode = true then return invalid
+    tag = m.categories[m.catIdx].tag
+    if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
+    if Len(tag) > 128 or nav.vodCol = invalid then return invalid
+    return FormatJson([scope,nav.id,nav.vodCol,tag])
+end function
+
+sub RememberVodPageCache(key as Dynamic, now as Integer)
+    if key = invalid or key <> CurrentVodPageCacheKey() then return
+    if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
+    if m.vodPage < 1 or m.vodTotal <= 0 or m.rawItems = invalid then return
+    if m.rawItems.Count() = 0 or m.rawItems.Count() > 128 or m.rawItems.Count() > m.vodTotal then return
+    ' Instantánea independiente: nunca comparte las filas que MergeVodPageRows modifica.
+    encoded = FormatJson(m.rawItems)
+    if Type(encoded) <> "String" and Type(encoded) <> "roString" then return
+    if Len(encoded) > 131072 then return
+    if m.vodPageCache = invalid
+        m.vodPageCache = {}
+        m.vodPageCache.SetModeCaseSensitive()
+    end if
+    entry = {key:key, storedAt:now, page:m.vodPage, total:m.vodTotal, rowsJson:encoded}
+    m.vodPageCacheOrder = StoreCatalogCacheEntry(m.vodPageCache, m.vodPageCacheOrder, key, entry, 4)
+end sub
+
+function RestoreVodPageCache(now as Integer) as Boolean
+    if m.itemTask <> invalid or m.vodPageCache = invalid then return false
+    key = CurrentVodPageCacheKey()
+    if key = invalid then return false
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key then return false
+    ' El reloj de pared puede retroceder; en ese caso se descarta la entrada.
+    if now < entry.storedAt or now - entry.storedAt >= 120
+        m.vodPageCache.Delete(key)
+        return false
+    end if
+    rows = ParseJson(entry.rowsJson)
+    if Type(rows) <> "roArray" or rows.Count() = 0 then return false
+    m.rawItems = rows
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.vodPage = entry.page
+    m.vodTotal = entry.total
+    m.vodAutoFetchCount = 0
+    m.vodFailedPage = invalid
+    m.vodRetryInFlight = false
+    ' Aplicar el filtro actual sin reentrar la paginación durante la restauración.
+    m.vodLoadingMore = true
+    ApplyVodFilter(false)
+    m.vodLoadingMore = false
+    RenderHeader() : RenderGrid()
+    MaybeEnterPending()
+    return true
+end function
+
 sub LoadVodPage(page as Integer)
     m.pendingVodPage = page
     m.vodLoadingMore = true
@@ -481,6 +542,7 @@ sub LoadVodPage(page as Integer)
         previousTask.UnobserveField("error")
         previousTask.control = "STOP"
     end if
+    m.vodPageRequestKey = CurrentVodPageCacheKey()
     m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
     if m.itemTask = invalid
         FinishVodPageFailure("operation_unavailable")
@@ -502,6 +564,9 @@ end sub
 sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    cacheKey = m.vodPageRequestKey
+    if cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey() then return
+    m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
@@ -520,6 +585,7 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
     m.vodTotal = progress.total
+    if cacheKey <> invalid and progress.advanced then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
@@ -548,6 +614,8 @@ end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    if m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey() then return
+    m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
@@ -556,6 +624,7 @@ sub OnVodPageError(event as Object)
     FinishVodPageFailure(event.GetData())
 end sub
 sub FinishVodPageFailure(detail as Dynamic)
+    m.vodPageRequestKey = invalid
     m.vodLoadingMore = false
     m.vodRetryInFlight = false
     m.itemTask = invalid
@@ -607,7 +676,10 @@ sub MaybeLoadMoreVod()
         LoadVodPage(m.vodPage + 1)
     end if
 end sub
-sub LoadItemsForCurrentCategory()
+sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
+    if allowReuse and m.itemTask <> invalid and m.vodPageRequestKey <> invalid
+        if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
+    end if
     RetireCatalogItemTask()
     nav = m.NAV[m.navIdx]
     if m.categories.Count() = 0
@@ -637,6 +709,7 @@ sub LoadItemsForCurrentCategory()
         return
     end if
     if IsVodSection(nav.id)
+        if allowReuse and RestoreVodPageCache(CreateObject("roDateTime").AsSeconds()) then return
         m.rawItems = []
         m.items = []
         m.gridIdx = 0
@@ -696,6 +769,7 @@ function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key a
     ' se elimina a sí mismo; los resultados visibles siguen en m.items.
     order = []
     known = {}
+    known.SetModeCaseSensitive()
     if previousOrder <> invalid
         for each oldKey in previousOrder
             if oldKey <> key and cache[oldKey] <> invalid and known[oldKey] = invalid
@@ -4247,6 +4321,7 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
+    m.vodPageRequestKey = invalid
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     previousTask = m.itemTask
@@ -4736,7 +4811,7 @@ sub Select_()
                 PinDispatch()
             end if
         else if m.gridState = "error" and IsVodSection(m.NAV[m.navIdx].id)
-            LoadItemsForCurrentCategory()
+            LoadItemsForCurrentCategory(false)
         else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
             MaybeLoadMoreVod()
             RenderHeader()
@@ -5170,6 +5245,8 @@ sub RetireCatalogContext()
     m.itemCache = {}
     m.catCacheOrder = []
     m.itemCacheOrder = []
+    m.vodPageCache = invalid
+    m.vodPageCacheOrder = []
     m.categories = []
     m.rawItems = []
     m.items = []

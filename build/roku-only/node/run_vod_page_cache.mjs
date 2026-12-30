@@ -16,7 +16,10 @@ end sub
 function RestoreVodPageCache(now as Integer) as Boolean
  return false
 end function`);
-code.push(routine(context,"IsWatchScope"));
+code.push(routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"));
+const response=routine(home,"OnVodPageResp");
+assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("VodPageValidationError("));
+assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveVodPageProgress("));
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
 try {
  const script=join(work,"Probe.brs");
@@ -25,5 +28,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(11).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(16).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

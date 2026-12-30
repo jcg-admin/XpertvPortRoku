@@ -241,7 +241,7 @@ sub CheckFilteredPageFailure()
     end for
 end sub
 
-sub LoadItemsForCurrentCategory()
+sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     m.retryCalls += 1
     m.gridState = "loading"
     LoadVodPage(1)

@@ -49,6 +49,8 @@ sub Main()
     m.itemCache = {old:[{id:"old"}]}
     m.catCacheOrder = ["vivo"]
     m.itemCacheOrder = ["old"]
+    m.vodPageCache = {old:{rowsJson:"[]"}}
+    m.vodPageCacheOrder = ["old"]
     m.items = [{id:"old"}]
     m.rawItems = m.items
     m.categories = [{id:1}]
@@ -65,7 +67,7 @@ sub Main()
     check_value("Both observations are detached per catalog task", true, columns.removed.Count()=2 and items.removed.Count()=2 and search.removed.Count()=2)
     check_value("Search dialog callback owner retired", true, m.searchDlg=invalid and dialog.removed.Count()=3 and dialog.close=true and m.searchQuery="" and m.lastSearch=invalid)
     check_value("Grid codec owners and timer retired", true, m.codecProbeTask=invalid and m.codecResultOwner=invalid and m.codecProbeTimer=invalid and codec.control="STOP" and timer.control="stop")
-    check_value("Previous account catalog caches and rows cleared", true, m.catCache.Count()=0 and m.itemCache.Count()=0 and m.catCacheOrder.Count()=0 and m.itemCacheOrder.Count()=0 and m.items.Count()=0 and m.rawItems.Count()=0 and m.categories.Count()=0)
+    check_value("Previous account catalog caches and rows cleared", true, m.catCache.Count()=0 and m.itemCache.Count()=0 and m.catCacheOrder.Count()=0 and m.itemCacheOrder.Count()=0 and m.vodPageCache=invalid and m.vodPageCacheOrder.Count()=0 and m.items.Count()=0 and m.rawItems.Count()=0 and m.categories.Count()=0)
     check_value("Old Live identity cannot auto restore under new account", true, m.liveSessionChannelId="" and m.startupRecord=invalid)
     check_value("New account selects safe Home and needs reload", true, m.navIdx=0 and m.catalogContextNeedsReload=true)
     OnVodItemsResp(Reply(items))
