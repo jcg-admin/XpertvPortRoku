@@ -26,11 +26,12 @@ chmod 700 "$work/hooks/pre-push"
 git_safe() { git --git-dir="$work/repo" -c credential.helper= -c core.hooksPath="$work/hooks" -c http.followRedirects=false "$@"; }
 tab=$(printf '\t')
 fail() { echo "$1" >&2; exit 2; }
-[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 1 ] || fail 'Unexpected cleanup manifest count'
-[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 1 ] || fail 'Duplicate cleanup reference'
+[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 2 ] || fail 'Unexpected cleanup manifest count'
+[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 2 ] || fail 'Duplicate cleanup reference'
 while IFS="$tab" read -r ref old destination expected_target; do
   case "$ref:$destination" in
-    refs/heads/intake/dot/resume-verified-native-governance-continuity:refs/heads/develop) ;;
+    refs/heads/intake/dot/resume-verified-search-projection-continuity:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-latest-workbook-receipt:refs/heads/develop) ;;
     *) fail 'Reference outside explicit redundant staging scope' ;;
   esac
   observed=$(git_safe ls-remote "$url" "$ref")
