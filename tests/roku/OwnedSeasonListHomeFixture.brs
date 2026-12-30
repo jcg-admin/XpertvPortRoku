@@ -56,6 +56,18 @@ sub Main()
     ArrangeSeason()
     rows = BuildRetainedSeasonRows("episode","season")
     check_value("List contains only ordered unique admitted season episodes", true, rows.Count() = 3 and rows[0].id = "episode" and rows[1].id = "next" and rows[2].id = "other")
+    m.vodDetailSeries.name = "Serie"
+    m.vodDetailSeasons[0].key = "1"
+    m.vodDetailSeasons[0].episodes[0].name = "episode"
+    m.vodDetailSeasons[0].episodes[1].name = "Serie T1_7"
+    m.vodDetailSeasons[0].episodes[1].episodeNumber = 7
+    m.vodDetailSeasons[0].episodes[3].name = ""
+    rows = BuildRetainedSeasonRows("episode","season")
+    check_value("Retained list hides identifier without inventing ordinal", "Episodio", rows[0].label)
+    check_value("Retained list preserves verified episode number", "Episodio 7", rows[1].label)
+    check_value("Retained list avoids index fallback after excluded row", "Episodio", rows[2].label)
+    check_value("Unknown number does not alter the selected row identity", true, rows[2].id = "other" and rows[2].index = 3)
+    ArrangeSeason()
     stale = SeasonListRequest() : stale.epoch = 6
     RequestList(stale,m.player)
     check_value("Stale epoch cannot request a retained pause", 0,m.player.requests)
