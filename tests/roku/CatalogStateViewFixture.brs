@@ -1,3 +1,7 @@
+function CurrentWatchScope() as Dynamic
+    return invalid
+end function
+
 function NewVisual(kind as String) as Object
     return {kind:kind, children:[], CreateChild:CreateVisual, GetChildren:VisualChildren, RemoveChildren:RemoveVisuals, CallFunc:RecordCall}
 end function

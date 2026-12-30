@@ -1,11 +1,36 @@
 function VodFavoriteKind(item as Object) as String
-    if item._historySeriesMode = true then return ""
-    if not IsAvailableVodSeasonRow(item) then return ""
+    if not LiveFavoriteRestrictionAllowed(item) then return ""
+    if item._historySeriesMode <> invalid
+        modeType = LCase(Type(item._historySeriesMode))
+        if modeType <> "boolean" and modeType <> "roboolean" then return ""
+        if item._historySeriesMode then return ""
+    end if
+    if item._historyKind <> invalid
+        kindType = LCase(Type(item._historyKind))
+        if kindType <> "string" and kindType <> "rostring" then return ""
+        if item._historyKind <> "vod" then return ""
+    end if
+    if item._historyScope <> invalid or item._homeContinueScope <> invalid
+        scope = CurrentWatchScope()
+        if not IsWatchScope(scope) then return ""
+        for each field in ["_historyScope","_homeContinueScope"]
+            owner = item[field]
+            if owner <> invalid
+                if not IsWatchScope(owner) or owner <> scope then return ""
+            end if
+        end for
+    end if
     if HomeHistoryVodContentId(item) = "" or VodFavoriteLabel(item) = "" then return ""
     if item.programType <> invalid and Type(item.programType) <> "String" and Type(item.programType) <> "roString" then return ""
     if item._searchResultKind <> invalid and Type(item._searchResultKind) <> "String" and Type(item._searchResultKind) <> "roString" then return ""
-    if IsSeries(item) then return "series"
-    return "movie"
+    kind = "movie"
+    if IsSeries(item) then kind = "series"
+    if item._vodFavKind <> invalid
+        kindType = LCase(Type(item._vodFavKind))
+        if kindType <> "string" and kindType <> "rostring" then return ""
+        if item._vodFavKind <> kind then return ""
+    end if
+    return kind
 end function
 
 function VodFavoriteKey(item as Object) as String
@@ -42,7 +67,6 @@ end function
 function ToggleVodFavorite(item as Object) as String
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) or m.favoritesPersistenceSuspended = true or m.favoritesScope <> scope then return "error"
-    if item._historyScope <> invalid and item._historyScope <> scope then return "error"
     kind = VodFavoriteKind(item)
     key = VodFavoriteKey(item)
     if key = "" then return "error"
@@ -58,22 +82,21 @@ function ToggleVodFavorite(item as Object) as String
         end if
     end for
     replacement = []
-    seen = {}
-    seen.SetModeCaseSensitive()
     removed = false
     for each row in rows
+        keep = true
         if Type(row) = "roAssociativeArray"
             rowKey = VodFavoriteKey(row)
-            if rowKey <> "" and row._vodFavKind = VodFavoriteKind(row) and (row._historyScope = invalid or row._historyScope = scope)
-                if rowKey = key and row._vodFavKind = kind
+            if rowKey <> "" and rowKey = key and row._vodFavKind = kind
+                if ProjectVodFavoriteDescriptor(row,kind) <> invalid
+                    keep = false
                     removed = true
-                else if not seen.DoesExist(rowKey)
-                    seen[rowKey] = true
-                    descriptor = ProjectVodFavoriteDescriptor(row, row._vodFavKind)
-                    if descriptor <> invalid then replacement.Push(descriptor)
                 end if
             end if
         end if
+        ' Las filas privadas históricas se conservan; sólo se elimina
+        ' la identidad admitida que el usuario seleccionó explícitamente.
+        if keep then replacement.Push(row)
     end for
     if not removed
         copy = ProjectVodFavoriteDescriptor(item, kind)
