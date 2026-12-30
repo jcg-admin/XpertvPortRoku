@@ -276,6 +276,7 @@ run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
 run_directed run_vod_page_cache green
+run_directed run_catalog_row_scope green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
