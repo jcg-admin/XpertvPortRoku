@@ -1,4 +1,4 @@
-name: Receive reviewed XPR resumption
+name: Retire preserved XPR staging refs
 on:
   push:
     branches: [intake/dot/resume-verified-source]
@@ -18,8 +18,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - run: sh build/ci/resume_intake.sh verify
-  stage:
+      - run: sh build/ci/resume_cleanup.sh verify
+  cleanup:
     if: github.repository == 'jcg-admin/XpertvPortRoku' && github.ref == 'refs/heads/intake/dot/resume-verified-source'
     needs: verify
     runs-on: ubuntu-24.04
@@ -31,6 +31,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - run: sh build/ci/resume_intake.sh stage
+      - run: sh build/ci/resume_cleanup.sh cleanup
         env:
           XPR_INTAKE_TOKEN: ${{ github.token }}
