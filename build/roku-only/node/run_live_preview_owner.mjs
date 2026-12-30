@@ -15,8 +15,8 @@ function routine(name, optional = false, text = home) {
   return match?.[0] ?? "";
 }
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
-  "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
-code.push("function CurrentWatchScope() as Dynamic\nreturn invalid\nend function");
+  "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
+code.push('function CurrentWatchScope() as Dynamic\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
 code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
 const xml = read("components/HomeScreen/HomeScreen.xml");
