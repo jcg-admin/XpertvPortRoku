@@ -57,5 +57,26 @@ sub Main()
     check_value("No graphics measurement remains unknown", true, Instr(1,m.info.text,"Interfaz Roku: No determinado") > 0)
     check_value("Unknown HEVC probes are neither support nor rejection", true, Instr(1,m.info.text,"Main No determinado · Main 10 No determinado") > 0)
     check_value("Codec marks are readable Spanish words", "H.264: No determinado", m.avcMark.text)
+    m.hardware.avc = true
+    m.hardware.hevc = false
+    OnSettingsShown({GetData:FixtureVisibility})
+    check_value("Generic AVC and HEVC queries do not claim tested profile", true, Instr(1,m.codec.text,"Consulta general: H.264 Sí · HEVC No") > 0 and Instr(1,m.codec.text,"Perfil") = 0)
+    check_value("A compatible alternative is conditional rather than a playback promise", true, Instr(1,m.codec2.text,"Si existe otra variante H.264 compatible") > 0)
+    m.hardware.avc = false
+    m.hardware.hevc = true
+    OnSettingsShown({GetData:FixtureVisibility})
+    check_value("HEVC-only generic query stays distinct from source result", true, Instr(1,m.codec.text,"Consulta general: H.264 No · HEVC Sí") > 0 and Instr(1,m.codec.text,"No confirma una fuente concreta") > 0)
+    m.hardware.avc = true
+    m.hardware.hevc = invalid
+    OnSettingsShown({GetData:FixtureVisibility})
+    check_value("Known AVC remains visible beside unknown HEVC", true, Instr(1,m.codec.text,"Consulta general: H.264 Sí · HEVC No determinado") > 0 and m.codec.color = "0x94A3B8FF")
+    m.hardware.avc = invalid
+    m.hardware.hevc = false
+    OnSettingsShown({GetData:FixtureVisibility})
+    check_value("Known HEVC rejection remains visible beside unknown AVC", true, Instr(1,m.codec.text,"Consulta general: H.264 No determinado · HEVC No") > 0 and m.codec.color = "0x94A3B8FF")
+    m.hardware.avc = true
+    m.hardware.hevc = true
+    OnSettingsShown({GetData:FixtureVisibility})
+    check_value("Both general queries do not prove a specific source", true, Instr(1,m.codec.text,"Consulta general: H.264 Sí · HEVC Sí") > 0 and Instr(1,m.codec.text,"No confirma una fuente concreta") > 0)
     print "FAILURES="; m.failures
 end sub
