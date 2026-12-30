@@ -2546,3 +2546,11 @@ Sin cambiar las 27 etiquetas, 19 claves, 23 P0 y cuatro P1:
 20 I-F, tres I-D y cuatro P-R. La auditoría visual de todas
 las pantallas y la campaña física por dispositivo permanecen
 pendientes; no combinar sus resultados con pruebas de nodos.
+
+El primer CI del PR 65 (52809797087) no aprobó el arnés de
+opciones: los nuevos nodos FocusFrame declaran frameWidth y
+frameHeight, no las dimensiones de Rectangle. 9f6c1ab8 conserva
+todas las aserciones previas y mide cada nodo según su interfaz,
+incluyendo dimensiones positivas y límites FHD. No modifica
+el código productivo ni convierte este control en evidencia
+de píxeles físicos.
