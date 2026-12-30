@@ -216,6 +216,62 @@ Estas lecturas no acreditan tiempos, imagen ni audio físicos.
 No se ejecutaron los ejemplos ni se copiaron código, recursos o
 direcciones de medios.
 
+Biblioteca de componentes y entrada de texto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la misma copia de samples2 con huella verificada se compararon
+los miembros ``utilities/ComponentLibraryTestChannel.zip`` y
+``ux components/control/ComponentLibraryTestChannel.zip``: ambos
+tienen 35,033 bytes y SHA-256
+``62e7c02c9621e18a2843bc4886d19b6ac21bb3d65426d23f7e8babfca39d782c``;
+son copias idénticas, no dos implementaciones independientes.
+
+* El manifiesto (10–12) identifica la versión 1.1.00001 del canal
+  consumidor, no una versión de la biblioteca. No incluye
+  ``sg_component_libs_provided`` ni la biblioteca embebida.
+* ``components/LoadingScene.xml`` (7–22, 27–30) declara
+  ``ComponentLibrary`` con identificador y URI remota, espera
+  ``loadStatus=ready`` y sustituye el aviso por MainScreen. No
+  incorpora tratamiento explícito de fallo, plazo, ni retiro de
+  observador. ``components/MainScreen.xml`` (7–25) instancia
+  ``SampleComponentLib:LoadingIndicator`` con prefijo de biblioteca.
+* En XPR, revisión ``ee372071``, el manifiesto propio de
+  ``xupertv-lib/src/manifest`` declara ``XuperTVLib`` y
+  ``xupertv-app/src/components/BootstrapScene/BootstrapScene.brs``
+  (17–31, 42–94) instala observadores antes de fijar una URI local,
+  valida la identidad de avisos, aplica plazos y espera la activación
+  del ``XuperTVLib:LibraryRoot``. El ejemplo respalda la forma de
+  resolución por namespace y señal de carga, pero no demuestra que
+  el empaquetado Modelo B, recursos locales o activación nativa de
+  XPR sean correctos en hardware. No se adopta la descarga remota.
+
+Los miembros de ``ux components/widgets/`` también se leyeron:
+
+* ``KeyboardExample.zip`` (SHA-256
+  ``56cee01375f58fae0df671f97079653b5bb78a04a5b9e93d369a8dbd956905f7``)
+  y ``MiniKeyboardExample.zip`` (SHA-256
+  ``5182c3ba0e6a13d0bbe697d5b505b9a06d05e54f9d90b2e61d28d20fd1646d55``):
+  versiones 1.0.00000 (manifiestos 5–7) con interfaz HD (línea 23).
+  ``components/keyboardscene.xml`` y ``components/minikeyboardscene.xml``
+  (5, 14–21, 28–30) declaran foco inicial en su control de texto
+  nativo y lo centran con su rectángulo medido. No contienen un
+  manejador de tecla, observación de texto, confirmación, cancelación
+  o integración de resultados de búsqueda.
+* XPR usa ``KeyboardDialog`` en
+  ``xupertv-lib/src/components/HomeScreen/HomeScreen.brs``
+  (4085–4152 en ``ee372071``), con observación de texto, botones y
+  cierre, validación de identidad, retiro de observadores y devolución
+  de foco a HomeScreen. Un diseño de búsqueda integrada puede
+  evaluar ``MiniKeyboard`` en un ámbito explícito, pero debe probar
+  foco de entrada/salida, confirmación, cancelación, navegación
+  independiente de resultados y avisos obsoletos. El ejemplo HD no
+  demuestra geometría FHD, caracteres de español, ni operación con
+  mando real; no justifica sustituir el diálogo vigente por sí solo.
+
+Inspección de manifiestos y código únicamente, sin ejecutar, acceder
+a direcciones remotas, copiar código ni extraer activos. No cambia
+la aceptación de Modelo B, Build, LAB ni del flujo de publicación.
+
 Centrado de indicadores y tamaño de la región
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -240,3 +296,23 @@ consumidores mantienen sus dimensiones predeterminadas. RED de
 geometría 2/5, GREEN 5/5 más dos controles de tamaño y control
 nativo simulado; no acredita dibujo, foco o rotación en Roku físico.
 No se copiaron código, recursos ni direcciones de los ejemplos.
+
+Catálogo, filas y lectura de texto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La misma copia verificada de ``samples2-master.tar.gz`` contiene los
+siguientes ejemplos, examinados de forma selectiva y sin ejecutarlos.
+``PosterGridExample.zip/components/postergridscene.xml`` vincula el
+foco inicial al grid y separa el lector de contenido. En
+``RowListExample.zip/components/rowlistcontent.xml`` y
+``rowlistscene.xml`` las filas se proyectan mediante nodos de contenido
+anidados; ``MarkupGridExample.zip/components/markupgridscene.xml`` y
+``markupgriditem.xml`` separan la vista del elemento de su colección.
+``ScrollableTextExample.zip/components/scrollabletextscene.xml``
+orienta la lectura con foco nativo. Ninguno constituye evidencia de
+navegación física, permisos, caché o aislamiento de sesión de XPR.
+
+La proyección Continuar viendo exige una identidad de cuenta o contexto
+autorizado comprobable. El incremento local conserva el par de IDs
+película/episodio y temporada en historial y foco; no crea filas de
+Inicio de otros contextos ni presenta duración o estado no observado.

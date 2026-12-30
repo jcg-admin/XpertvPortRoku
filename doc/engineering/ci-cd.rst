@@ -891,9 +891,13 @@ localizadores absolutos y directos. El directorio padre pertenece
 al operador, la custodia nueva no existe y el checkout confiable
 se encuentra en la revisión de herramientas. El siguiente comando
 es para la futura ejecución ya admitida por los gates internos,
-no una instrucción para construir ahora::
+no una instrucción para construir ahora. El lanzador mantiene el
+directorio del script versionado para resolver sus módulos, ignora
+variables de Python y el sitio de usuario; la opción aislada ``-I``
+elimina ese directorio y detuvo el primer intento antes de la admisión.
+La invocación corregida no cambia política ni controles::
 
-   XPR_EXECUTION_LANE=private python3 -I -B build/roku/lab0010_private_build.py \
+   XPR_EXECUTION_LANE=private python3 -B -E -s build/roku/lab0010_private_build.py \
       --source-revision "$revision" --tools-revision "$tools_revision" \
       --toolchain "$toolchain" --baseline-package "$baseline_package" \
       --custody "$custody" --through inner

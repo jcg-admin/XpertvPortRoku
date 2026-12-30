@@ -1,12 +1,12 @@
 /** Verifica filas de historial con un registro sintético en memoria. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -24,11 +24,13 @@ const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
+  `function IncludeSeriesPairCase() as Boolean\nreturn ${phase === "series-pair"}\nend function`,
   `function IncludeStoredShapeCase() as Boolean\nreturn ${phase !== "red"}\nend function`,
   `function IncludeMissingKeyCase() as Boolean\nreturn ${phase === "missing-key-green"}\nend function`,
   `function IncludeNestedKeyCase() as Boolean\nreturn ${phase === "nested-key-green"}\nend function`,
   history.replaceAll(registry,"FixtureRegistry()"),
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
+  readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8")),
 ];
@@ -36,13 +38,13 @@ const dir = mkdtempSync(join(tmpdir(),"xpr-history-identity-"));
 try {
   const program = join(dir,"Probe.brs");
   writeFileSync(program,code.join("\n"));
-  const result = spawnSync(resolve(brs),["-r",dir,program],{encoding:"utf8",timeout:15000});
+  const result = runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);

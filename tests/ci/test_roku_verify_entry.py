@@ -56,6 +56,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "season-order-green"),
     ("run_vod_season_ids.mjs", "episode-order"),
     ("run_vod_detail_title.mjs", "green"),
+    ("run_history_list_identity.mjs", "series-pair"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_partial_page.mjs", "recommend-green"),

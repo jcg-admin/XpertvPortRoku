@@ -968,6 +968,7 @@ sub HistoryAdd(it as Object, kind as String)
         oldKey = ItemCode(old)
         if oldKey = "" then oldKey = SafeStr(old.contentId)
         sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
+        if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
         if not sameEntry and out.Count() < 10 then out.Push(old)
     end for
     reg = CreateObject("roRegistrySection", "jglcustoms")

@@ -59,5 +59,20 @@ sub Main()
         HistoryAdd({contentId:"new",name:"New valid movie"},"vod")
         check_value("Valid write survives a malformed old identity", "vod:New valid movie,vod:Valid prior", DescribeHistory())
     end if
+    if IncludeSeriesPairCase()
+        m.registry.data = {}
+        HistoryAdd({contentId:"shared",name:"Season A chapter",_historySeriesMode:true,_historySeriesContentId:"season-a"}, "vod")
+        HistoryAdd({contentId:"shared",name:"Season B chapter",_historySeriesMode:true,_historySeriesContentId:"season-b"}, "vod")
+        check_value("Same child in another season keeps both exact history entries", "vod:Season B chapter,vod:Season A chapter", DescribeHistory())
+        HistoryAdd({contentId:"shared",name:"Movie using the same code",_historySeriesMode:false}, "vod")
+        HistoryAdd({contentId:"shared",name:"Season A revisited",_historySeriesMode:true,_historySeriesContentId:"season-a"}, "vod")
+        check_value("Repeating a chapter replaces only its exact parent pair", "vod:Season A revisited,vod:Movie using the same code,vod:Season B chapter", DescribeHistory())
+        rows = HistoryItems()
+        check_value("Filtering restores the selected season pair rather than first matching child", 2, ResolveCatalogSelection(rows, rows[2], 0, true, true, ItemCode))
+        check_value("Filtering restores a movie distinct from an overlapping chapter code", 1, ResolveCatalogSelection(rows, rows[1], 0, true, true, ItemCode))
+        HistoryAdd({contentId:"shared",name:"Unknown parent one",_historySeriesMode:true}, "vod")
+        HistoryAdd({contentId:"shared",name:"Unknown parent two",_historySeriesMode:true}, "vod")
+        check_value("Unresolved episode parents cannot collapse known or unknown rows", "vod:Unknown parent two,vod:Unknown parent one,vod:Season A revisited,vod:Movie using the same code,vod:Season B chapter", DescribeHistory())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
