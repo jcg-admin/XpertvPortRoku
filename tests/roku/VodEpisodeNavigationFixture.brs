@@ -91,13 +91,18 @@ sub NotifySeasonResult(task as Dynamic, payload as Dynamic)
     if task = invalid then return
     OnVodEpisodeSeasonResponse({owner:task,payload:payload,GetRoSGNode:EventOwner,GetData:EventPayload})
 end sub
-sub PrepareUnloadedSeason(automatic as Boolean)
+sub PrepareUnloadedSeason(automatic as Boolean, previous = false as Boolean)
     PrepareAutoFixture()
     m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]},{seasonId:"next-season",key:"2",loaded:false,episodes:[]}]
-    m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
+    if previous
+        m.vodDetailSeasons = [{seasonId:"next-season",key:"1",loaded:false,episodes:[]},{seasonId:"season",key:"2",loaded:true,episodes:[{contentId:"b"}]}]
+        m.vodDetailSeasonIdx = 1
+    end if
+    m.vodDetailItem = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
     m.vodDetailEpisodeIdx = 0
     m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
     action = {epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
+    if previous then action.direction = "previous"
     if automatic
         m.player.receipt = action
         NotifyTerminal("finished",m.player)
@@ -223,6 +228,36 @@ sub Main()
         NotifySeasonResult(task,data)
         check_value("Unloaded season rejects " + cause, true, m.started = invalid and m.vodEpisodeSeasonRequest = invalid)
     end for
+    for each cause in ["child-season","child-parent","detail-season","locked-edge","malformed-edge","duplicate-number","duplicate-raw-id","unknown-restricted-edge"]
+        PrepareUnloadedSeason(false)
+        rows = [{contentId:"first",episodeNumber:1},{contentId:"second",episodeNumber:2}]
+        detail = {contentId:"next-season",simpleProgramList:rows}
+        if cause = "child-season" then rows[0].seasonNumber = 3
+        if cause = "child-parent" then rows[0].seriesContentId = "other"
+        if cause = "detail-season" then detail.seasonNumber = 3
+        if cause = "locked-edge" then rows[0].isLock = true
+        if cause = "malformed-edge" then rows[0].contentId = invalid
+        if cause = "duplicate-number" then rows[1].episodeNumber = 1
+        if cause = "duplicate-raw-id"
+            rows[1].contentId = "first"
+            rows[1].isLock = true
+        end if
+        if cause = "unknown-restricted-edge"
+            rows[0].episodeNumber = invalid
+            rows[0].isLock = true
+        end if
+        NotifySeasonResult(m.lastTask,{assetData:detail})
+        check_value("Raw boundary refuses " + cause, true, m.started = invalid and m.vodDetailSeasons[1].loaded = false)
+    end for
+    PrepareUnloadedSeason(false)
+    NotifySeasonResult(m.lastTask,{assetData:{contentId:"next-season",seasonNumber:"02",simpleProgramList:[{contentId:"first",episodeNumber:1,seasonNumber:2,seriesContentId:"next-season"},{contentId:"locked",episodeNumber:2,isLock:true},{contentId:"third",episodeNumber:3}]}})
+    check_value("Valid ordered edge allows restricted interior to remain excluded", true, m.started <> invalid and m.started.id = "first" and m.vodDetailSeasons[1].episodes.Count() = 2)
+    PrepareUnloadedSeason(false,true)
+    NotifySeasonResult(m.lastTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"first",episodeNumber:1},{contentId:"locked",episodeNumber:2,isLock:true}]}})
+    check_value("Previous season cannot skip its restricted last raw chapter", true, m.started = invalid and m.vodDetailSeasons[0].loaded = false)
+    PrepareUnloadedSeason(false,true)
+    NotifySeasonResult(m.lastTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"first",episodeNumber:1},{contentId:"last",episodeNumber:2}]}})
+    check_value("Previous season uses known last chapter without invented metadata", true, m.started <> invalid and m.started.id = "last" and m.started.parent = "next-season")
     PrepareUnloadedSeason(false)
     retiredTask = m.lastTask
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()

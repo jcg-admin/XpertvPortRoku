@@ -4934,19 +4934,26 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = target.seriesId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
-            episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
-            OrderVisibleVodEpisodes(episodes)
+            season = m.vodDetailSeasons[target.seasonIndex]
+            direction = 1
+            if request.direction = "previous" then direction = -1
+            rawEdge = invalid
+            if VodExplicitSeasonNumberMatches(ad, season)
+                rawEdge = ResolveVodRawSeasonBoundary(ad.simpleProgramList, season, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+            end if
+            episodes = []
+            if rawEdge <> invalid
+                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
+                OrderVisibleVodEpisodes(episodes)
+            end if
             if episodes.Count() > 0
-                season = m.vodDetailSeasons[target.seasonIndex]
                 candidate = {seasonId:season.seasonId,key:season.key,loaded:true,episodes:episodes}
                 projection = []
                 for i = 0 to m.vodDetailSeasons.Count() - 1
                     if i = target.seasonIndex then projection.Push(candidate) else projection.Push(m.vodDetailSeasons[i])
                 end for
-                direction = 1
-                if request.direction = "previous" then direction = -1
                 admitted = ResolveVodSeriesNeighbor(projection, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-                if admitted <> invalid and admitted.pending <> true and admitted.seriesId = target.seriesId
+                if admitted <> invalid and admitted.pending <> true and admitted.seriesId = target.seriesId and SafeStr(admitted.item.contentId) = rawEdge
                     season.episodes = episodes
                     season.loaded = true
                     season.failed = false

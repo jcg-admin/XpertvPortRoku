@@ -18,6 +18,6 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,73);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,84);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}
