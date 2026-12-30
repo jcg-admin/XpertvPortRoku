@@ -160,8 +160,10 @@ Lote de revisión histórica de arquitectura
 -----------------------------------------
 
 En el corte 1a2dc732 se cotejaron 19 tramos pendientes de
-revisión semántica contra su índice exacto y fuentes del
-baseline 561b6bd691d7fafb275bccfa312793b8e2d51726. El objeto y
+revisión semántica contra su índice exacto. Dieciocho conservan
+la perspectiva del baseline 561b6bd691d7fafb275bccfa312793b8e2d51726;
+XPR-KU-00013 preserva su base 21c9c841 y evidencia fd0c16cb, con
+561b6bd como contraste léxico independiente, no ancestro. El objeto y
 árbol histórico 0487167c2f3f3617e58d95742b1f0fc1ef955ff5
 están disponibles; los 79 archivos y 44 anclas de
 source-inventory.json se cotejaron por bytes, huella y símbolo.

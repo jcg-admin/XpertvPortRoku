@@ -1618,7 +1618,7 @@
       "path": "doc/architecture/design-vocabulary.rst",
       "indexed_sha256": "52048d2348fa37794b6d2f2efcae407dc660619d728888d42d4d7b7770f58b6f",
       "disposition": "model_boundary",
-      "basis": "Revisión documental de 1a2dc732 sobre baseline 561b6bd: Vocabulario vincula intención pendingVodSeek, época y SID a localizadores históricos, no a conceptos de dominio equivalentes; los anchors de VideoPlayer/Bridge/TS y la clasificación lexical delimitan los símbolos, no atomicidad ni recorrido físico."
+      "basis": "Revisión documental de 1a2dc732: vocabulario de propuesta con base activa 21c9c841 y evidencia fd0c16cb declaradas; 561b6bd es contraste léxico independiente, no ancestro de fd0c16cb. Intención pendingVodSeek, época y SID son identificadores de implementación, no conceptos de dominio equivalentes ni prueba de atomicidad o recorrido físico."
     },
     {
       "unit": "XPR-KU-00327",
