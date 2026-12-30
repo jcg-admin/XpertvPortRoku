@@ -34,7 +34,7 @@ sub Main()
     m.railToggleFocused = false : m.railExtraContentWidth = 0
     m.player = {visible:false}
     m.content = {translation:[300,0]}
-    m.top = {FindNode:FindRailNode,nodes:{railToggleFrame:{visible:false,frameWidth:0},railToggleBg:{width:0},railToggleLabel:{text:""}}}
+    m.top = {FindNode:FindRailNode,nodes:{railToggleFrame:{visible:false,frameWidth:0},railToggleBg:{width:0},railToggleLabel:{text:""},railToggleIcon:{translation:[0,0]}}}
     m.navRows = [] : m.navBgs = [] : m.navFocus = [] : m.navIcons = [] : m.navLabels = []
     for i = 0 to m.NAV.Count()-1
         m.navRows.Push({translation:[26,126+i*68]}) : m.navBgs.Push({width:248}) : m.navFocus.Push({}) : m.navIcons.Push({translation:[22,13]}) : m.navLabels.Push({width:180,translation:[62,0]})
@@ -52,13 +52,22 @@ sub Main()
     Move("down")
     check_value("Down after last row focuses explicit menu toggle", true,m.railToggleFocused = true and m.top.nodes.railToggleFrame.visible = true and m.navCursor = m.NAV.Count()-1)
     if m.railToggleFocused = true then Select_()
-    check_value("OK compacts the actual catalog rail", true,m.top.nodes.railBg.width = 152 and m.content.translation[0] = 152 and m.top.nodes.railToggleLabel.text = "Ampliar menú")
-    check_value("Compact keeps label and icon within focused card",true,m.navLabels[0].visible = true and m.navLabels[0].width <= 136 and m.navLabels[0].width <= m.navBgs[0].width and m.navIcons[0].translation[0]+28 <= m.navBgs[0].width)
+    check_value("OK compacts the actual catalog rail", true,m.top.nodes.railBg.width = 152 and m.content.translation[0] = 152 and m.top.nodes.railToggleLabel.text = "Ampliar")
+    check_value("Focused compact toggle shows icon and action",true,m.top.nodes.railToggleIcon.translation[0] = 6 and m.top.nodes.railToggleLabel.visible = true)
+    Move("up")
+    check_value("Unfocused compact toggle centers its icon",true,m.top.nodes.railToggleIcon.translation[0] = 54 and m.top.nodes.railToggleLabel.visible = false)
+    check_value("Compact hides labels outside the focused row",true,m.navLabels[0].visible = false and m.navLabels[m.navCursor].visible = true)
+    check_value("Focused compact icon and label fit without overlap",true,m.navIcons[m.navCursor].translation[0]+28 <= m.navLabels[m.navCursor].translation[0] and m.navLabels[m.navCursor].translation[0]+m.navLabels[m.navCursor].width <= m.navBgs[m.navCursor].width)
+    Move("up")
+    check_value("Moving focus transfers the compact label only",true,m.navLabels[m.navCursor].visible = true and m.navLabels[m.navCursor+1].visible = false and m.navIdx = 0 and m.entered = 0)
+    Move("down")
+    Move("down")
     check_value("Compact adds usable category and tile space",true,m.railExtraContentWidth=148 and m.content.translation[0]+40+1520+m.railExtraContentWidth <= 1920)
     check_value("Toggle and row frames fit their actual background",true,m.top.nodes.railToggleFrame.frameWidth=m.top.nodes.railToggleBg.width and m.top.nodes.navFrame0.frameWidth=m.navBgs[0].width and not m.top.nodes.navFrame0.visible)
     check_value("Compact retains panel and selection identities",true,m.navIdx=0 and m.catIdx=2 and m.gridIdx=6 and m.rowOffset=1 and m.entered=0)
     if m.railToggleFocused = true then Select_()
     check_value("Second OK restores expanded geometry and labels",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300 and m.navLabels[0].translation[0]=62)
+    check_value("Expanded toggle pairs a menu icon with its label",true,m.top.nodes.railToggleIcon.translation[0] = 14 and m.top.nodes.railToggleLabel.visible = true)
     if m.railToggleFocused = true then Select_()
     m.navIdx = 1
     RenderRail()
@@ -73,6 +82,12 @@ sub Main()
     m.railToggleFocused=true
     check_value("Back from toggle restores last navigation row",true,MoveBack() and m.railToggleFocused=false and m.navCursor=m.NAV.Count()-1)
     check_value("Back on toggle does not unexpectedly open a section",0,m.entered)
+    m.navIdx = 0 : m.navCursor = 2 : m.railToggleFocused = false
+    RenderRail()
+    check_value("Favorite focus uses the same blue interaction token",true,m.navFocus[2].blendColor=THEME_ACCENT_LT() and m.navBgs[2].blendColor=THEME_ACCENT())
+    m.navCursor = 0
+    RenderRail()
+    check_value("Unfocused favorites do not use a separate warning color",true,m.navIcons[2].blendColor=THEME_MUTED() and m.navLabels[2].color=THEME_TEXT())
     print "FAILURES=";m.failures
 end sub
 

@@ -240,7 +240,8 @@
       <Group id="railToggle" translation="[26,822]">
         <Poster id="railToggleBg" uri="pkg:/images/ui/pill_white.9.png" width="248" height="54" blendColor="0x174D76AA" />
         <FocusFrame id="railToggleFrame" frameWidth="248" frameHeight="54" visible="false" />
-        <Label id="railToggleLabel" text="Contraer menú" width="248" height="54" horizAlign="center" vertAlign="center" color="0xA4DEFFFF">
+        <Poster id="railToggleIcon" uri="pkg:/images/ui/menu.png" width="28" height="28" loadWidth="28" loadHeight="28" translation="[14,13]" loadDisplayMode="scaleToFit" />
+        <Label id="railToggleLabel" text="Contraer menú" translation="[48,0]" width="194" height="54" horizAlign="left" vertAlign="center" color="0xA4DEFFFF">
           <Font role="font" uri="font:BoldSystemFontFile" size="20" />
         </Label>
       </Group>

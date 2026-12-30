@@ -1954,10 +1954,25 @@ sub RenderRail()
     toggleFrame.visible = canCompact and railOn and m.railToggleFocused = true
     toggleLabel = m.top.FindNode("railToggleLabel")
     toggleLabel.width = rowWidth
-    toggleLabel.text = Tern(compact,"Ampliar menú","Contraer menú")
+    toggleIcon = m.top.FindNode("railToggleIcon")
+    toggleIcon.translation = [14,13]
+    toggleLabel.translation = [48,0]
+    toggleLabel.width = rowWidth - 54
+    toggleLabel.horizAlign = "left"
+    toggleLabel.visible = true
+    toggleLabel.text = "Contraer menú"
+    if compact
+        toggleIcon.translation = [6,13]
+        toggleLabel.translation = [40,0]
+        toggleLabel.width = rowWidth - 44
+        toggleLabel.text = "Ampliar"
+        toggleLabel.visible = railOn and m.railToggleFocused = true
+        if not toggleLabel.visible then toggleIcon.translation = [Int((rowWidth-28)/2),13]
+    end if
     if not canCompact then toggleLabel.text = "Menú fijo"
+    toggleIcon.blendColor = Tern(canCompact,THEME_ACCENT_LT(),THEME_MUTED())
     toggleLabel.color = Tern(canCompact,THEME_TEXT(),THEME_MUTED())
-    toggleLabel.font = ThemeFont(Tern(compact,17,20),true)
+    toggleLabel.font = ThemeFont(Tern(compact,16,20),true)
     RefreshFavCategoryLabel()
     for i = 0 to m.NAV.Count() - 1
         active  = (i = m.navIdx)
@@ -1971,35 +1986,47 @@ sub RenderRail()
         focus = m.navFocus[i]
         icon = m.navIcons[i]
         lbl = m.navLabels[i]
-        isFavNav = (m.NAV[i].id = "favs")
+        ' El foco y la selección usan la misma familia azul en todas las rutas.
         if focused
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), "0x39BBFFFF")
-            bg.blendColor = Tern(isFavNav, "0x362A10FF", THEME_ACCENT())
+            focus.blendColor = THEME_ACCENT_LT()
+            bg.blendColor = THEME_ACCENT()
             icon.blendColor = "0xFFFFFFFF"
             icon.opacity = 1.0
             lbl.color = "0xFFFFFFFF"
         else if active
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
-            bg.blendColor = Tern(isFavNav, "0x241E0ED8", "0x174D76AA")
-            icon.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
+            focus.blendColor = THEME_ACCENT_LT()
+            bg.blendColor = THEME_ACCENT()
+            icon.blendColor = THEME_ACCENT_LT()
             icon.opacity = 1.0
-            lbl.color = Tern(isFavNav, THEME_GOLD(), THEME_TEXT())
+            lbl.color = THEME_TEXT()
         else
             focus.blendColor = "0x00000000"
             bg.blendColor = "0x00000000"
-            icon.blendColor = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0x9CA3B8FF")
-            icon.opacity = Tern(isFavNav and m.favList.Count() > 0, 0.95, 0.85)
-            lbl.color = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0xCBD5E1FF")
+            icon.blendColor = THEME_MUTED()
+            icon.opacity = 0.85
+            lbl.color = THEME_TEXT()
         end if
-        lbl.visible = true
+        ' En el menú compacto sólo la fila enfocada revela su nombre.
+        ' El icono permanece centrado cuando no se está explorando la fila.
+        lbl.visible = not compact or focused
         bg.width = rowWidth
         m.navRows[i].translation = [rowX,126+i*68]
-        icon.translation = Tern(compact,[Int((rowWidth-28)/2),2],[22,13])
-        lbl.translation = Tern(compact,[0,28],[62,0])
-        lbl.width = Tern(compact,rowWidth,180)
-        lbl.height = Tern(compact,26,54)
-        lbl.horizAlign = Tern(compact,"center","left")
-        lbl.font = ThemeFont(Tern(compact,18,24),true)
+        if compact
+            icon.translation = [Int((rowWidth-28)/2),13]
+            if focused then icon.translation = [6,13]
+            lbl.translation = [40,0]
+            lbl.width = rowWidth - 44
+            lbl.height = 54
+            lbl.horizAlign = "left"
+            lbl.font = ThemeFont(16,true)
+        else
+            icon.translation = [22,13]
+            lbl.translation = [62,0]
+            lbl.width = 180
+            lbl.height = 54
+            lbl.horizAlign = "left"
+            lbl.font = ThemeFont(24,true)
+        end if
     end for
 end sub
 sub RenderHeader()
