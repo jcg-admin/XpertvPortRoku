@@ -24,7 +24,7 @@ while IFS="$tab" read -r lane anchor base head source sha carrier carrier_ref si
     n=$((n+1))
     repo=$trusted
     case "$lane:$anchor:$source" in
-        live-player-rectangular-focus:refs/heads/develop:refs/heads/fix/live-player-rectangular-focus) ;;
+        live-player-focus-correction:refs/heads/develop:refs/heads/fix/live-player-rectangular-focus) ;;
         *) fail 'Intake exceeds the reviewed lanes' ;;
     esac
     [ "$base" = b0e795fb116aea3a925568d4cae37710772b8616 ] || fail "Exact reviewed base differs"
