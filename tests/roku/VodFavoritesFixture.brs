@@ -477,4 +477,11 @@ sub ExerciseHomeRecentLive()
     m.fixtureHistory=[]
     LoadCategoriesForSection()
     check_value("No fabricated empty channel shelf is added",true,FixtureHomeShelfIndex("recent-live")<0)
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"One",_historyColumnId:7},{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"duplicate",name:"Two",_historyColumnId:8}]
+    check_value("Ambiguous confirmed identity cannot be offered",0,HomeRecentLiveRows().Count())
+    m.fixtureHistory=[{_historyScope:other,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"actual",name:"Real channel",_historyColumnId:7,channelUrl:"https://fixture.invalid/secret?token=private"}]
+    rows=HomeRecentLiveRows()
+    check_value("Projected row excludes transport and retains exact real channel",true,rows.Count()=1 and rows[0].channelCode="actual" and rows[0].channelUrl=invalid)
+    m.homeRecentLiveStorageUncertain=true
+    check_value("Uncertain storage refuses all recent Live rows",0,HomeRecentLiveRows().Count())
 end sub

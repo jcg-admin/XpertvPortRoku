@@ -9,7 +9,7 @@ const [source,brs,mode]=process.argv.slice(2);
 const removal=mode==="remove-progress";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","CloseVodDetail","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
-const extras=["HomeContinueWatchingRows","IsHomeShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem","HomeRecentWatchingRows","LoadHomeRecentShelf","IsCurrentHomeRecentItem","OpenHomeRecentItem"];
+const extras=["HomeContinueWatchingRows","IsHomeShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem","HomeRecentWatchingRows","LoadHomeRecentShelf","IsCurrentHomeRecentItem","OpenHomeRecentItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem"];
 for(const name of extras) if(home.includes(" "+name+"(") && new RegExp("^(function|sub) "+name+"\\(","m").test(home)) routines.push(name);
 const extract=(text,name)=>{
   const match=text.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));

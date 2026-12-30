@@ -20,7 +20,7 @@ const extra=join(source,"components/HomeScreen/VodFavorites.brs");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
    routine(watch,"IsWatchProgressId"),routine(scope,"IsWatchScope"),
-   routine(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),"HistoryDescriptorText"),
+   ...["HistoryDescriptorText","HistoryDescriptorId","ProjectHistoryDescriptor"].map(n=>routine(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),n)),
    routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"),
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
@@ -38,8 +38,8 @@ const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
 if(recentLive) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.equal(marks.length,7);
-   if(phase==="recent-live-green") assert.deepEqual(marks,Array(7).fill("PASS"));
+   assert.equal(marks.length,phase==="recent-live-green"?10:7);
+   if(phase==="recent-live-green") assert.deepEqual(marks,Array(10).fill("PASS"));
    else assert.ok(marks.filter(row=>row==="FAIL").length>=4);
 } else if(homeShelf) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];

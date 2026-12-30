@@ -395,6 +395,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
             if FavoriteVodRows("movie").Count() > 0 then m.categories.Push({name:"Películas favoritas",homeShelf:"favorite-movie",tag:""})
             if FavoriteVodRows("series").Count() > 0 then m.categories.Push({name:"Series favoritas",homeShelf:"favorite-series",tag:""})
         end if
+        if HomeRecentLiveRows().Count() > 0 then m.categories.Push({name:"Últimos canales",homeShelf:"recent-live",tag:""})
         rows = HomeContinueWatchingRows()
         m.catIdx = 0
         if rows.Count() = 0 then m.catIdx = 1
@@ -559,7 +560,7 @@ function IsHomeShelf(shelf = "continue" as String) as Boolean
     marker = m.categories[m.catIdx].homeShelf
     if shelf = "favorites" then return marker = "favorite-movie" or marker = "favorite-series"
     if shelf = "history" then return marker = "continue" or marker = "recent"
-    if shelf = "local" then return marker = "continue" or marker = "recent" or marker = "favorite-movie" or marker = "favorite-series"
+    if shelf = "local" then return marker = "continue" or marker = "recent" or marker = "favorite-movie" or marker = "favorite-series" or marker = "recent-live"
     return marker = shelf
 end function
 
@@ -703,6 +704,51 @@ sub OpenHomeRecentItem(item as Object)
     else
         LoadHomeRecentShelf()
     end if
+end sub
+
+sub LoadHomeRecentLiveShelf()
+    RetireCatalogItemTask()
+    m.vodCacheActiveKey = invalid
+    m.vodLoadingMore = false
+    m.vodTotal = invalid
+    m.vodPage = 0
+    m.pendingVodPage = invalid
+    scope = CurrentWatchScope()
+    rows = HomeRecentLiveRows()
+    if scope <> CurrentWatchScope() then rows = []
+    previous = invalid
+    keep = IsWatchScope(scope) and scope = m.homeRecentLiveScope
+    if keep and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
+        previous = m.items[m.gridIdx]
+        if previous._historyLiveConfirmed <> true then previous = invalid
+    end if
+    m.homeRecentLiveScope = scope
+    m.rawItems = rows
+    m.items = rows
+    m.gridIdx = ResolveCatalogSelection(rows,previous,m.gridIdx,keep and previous <> invalid,true,ItemCode)
+    m.rowOffset = 0
+    m.gridState = Tern(rows.Count() > 0,"ready","empty")
+    m.tileGridSignature = ""
+    RenderHeader() : RenderCategories() : RenderGrid()
+    MaybeEnterPending()
+end sub
+
+sub OpenHomeRecentLiveItem(idx as Integer)
+    scope = CurrentWatchScope()
+    if idx < 0 or idx >= m.items.Count() then return
+    selected = m.items[idx]
+    if not IsWatchScope(scope) or m.homeRecentLiveScope <> scope or selected._historyScope <> scope
+        LoadHomeRecentLiveShelf()
+        return
+    end if
+    for each candidate in HomeRecentLiveRows()
+        if candidate.channelCode = selected.channelCode and candidate._historyColumnId = selected._historyColumnId and candidate.id = selected.id and scope = CurrentWatchScope()
+            m.items[idx] = candidate
+            PlayLiveItem(idx,true)
+            return
+        end if
+    end for
+    LoadHomeRecentLiveShelf()
 end sub
 
 function CurrentVodPageCacheKey() as Dynamic
@@ -1033,6 +1079,10 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     end if
     if nav.id = "home" and IsHomeShelf("favorites")
         LoadHomeFavoriteShelf()
+        return
+    end if
+    if nav.id = "home" and IsHomeShelf("recent-live")
+        LoadHomeRecentLiveShelf()
         return
     end if
     if nav.id = "home" and IsHomeShelf("recent")
@@ -2463,7 +2513,9 @@ sub RenderGrid()
         MakeLiveBrowser()
         return
     end if
-    if IsVodSection(nav.id) or nav.id = "search" or nav.id = "history"
+    if nav.id = "home" and IsHomeShelf("recent-live")
+        MakeTileGrid(false)
+    else if IsVodSection(nav.id) or nav.id = "search" or nav.id = "history"
         MakeTileGrid(true)
     else
         MakeTileGrid(false)
@@ -2923,6 +2975,7 @@ end sub
 function IsVodFilterContext() as Boolean
     if m.NAV = invalid or m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return false
     navId = m.NAV[m.navIdx].id
+    if navId = "home" and IsHomeShelf("recent-live") then return false
     return (IsVodSection(navId) or navId = "home" or navId = "search" or navId = "history")
 end function
 
@@ -4389,6 +4442,10 @@ sub OpenItem(idx as Integer)
             return
         end if
     end if
+    if nav.id = "home" and IsHomeShelf("recent-live")
+        OpenHomeRecentLiveItem(idx)
+        return
+    end if
     if nav.id = "home" and IsHomeShelf("recent")
         OpenHomeRecentItem(it)
         return
@@ -5098,6 +5155,7 @@ sub ClearHistoryMemory()
     if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.NAV[m.navIdx].id = "home" and IsHomeShelf() then LoadHomeContinueShelf()
     if m.NAV[m.navIdx].id = "home" and IsHomeShelf("recent") then LoadHomeRecentShelf()
+    if m.NAV[m.navIdx].id = "home" and IsHomeShelf("recent-live") then LoadHomeRecentLiveShelf()
     if m.NAV[m.navIdx].id = "history"
         m.rawItems = []
         m.items = []
@@ -5927,6 +5985,11 @@ function HandleRemoteKey(key as String) as Boolean
         if m.top.visible then m.top.SetFocus(true)
         return true
     end if
+    if IsHomeShelf("recent-live") and m.homeRecentLiveScope <> CurrentWatchScope()
+        if m.player.visible then ClosePlayer(false)
+        LoadHomeRecentLiveShelf()
+        return true
+    end if
     if IsHomeShelf("recent") and m.homeRecentScope <> CurrentWatchScope()
         m.lastVodPlaybackItem = invalid
         m.vodRetrySnapshot = invalid
@@ -6646,6 +6709,7 @@ sub RetireCatalogContext()
     m.fullPanelPositions = {}
     m.homeContinueScope = invalid
     m.homeRecentScope = invalid
+    m.homeRecentLiveScope = invalid
     m.homeFavoriteScope = invalid
     m.homeFavoriteKind = ""
     m.historyRenderScope = invalid
