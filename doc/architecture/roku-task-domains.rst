@@ -433,9 +433,16 @@ dentro de la pantalla. ``CatalogStateView`` tiene módulo independiente:
 script; la pantalla crea el nodo y le entrega el modelo mediante
 ``PresentCatalogState``. La vista tiene el ciclo de vida de sus hijos
 e indicador; HomeScreen conserva las decisiones de catálogo y la
-propiedad del contenedor. La migración conserva los estados y la
-geometría de la vista: su adaptación al viewport constituye un cambio
-funcional separado. El verificador de fronteras comprueba ubicación,
+propiedad del contenedor. La migración conservó los estados de la vista; el incremento
+funcional posterior entrega las dimensiones del área lógica FHD
+disponible a partir del rail y la posición de la cuadrícula ya
+compuesta. Las vistas vacía, de error y de carga centran sus textos
+y acciones en esas dimensiones; las siluetas de carga quedan
+dentro del área segura. Para Live se centra el indicador sobre la
+huella de video de la vista previa existente, sin banda opaca;
+el contenedor retira explícitamente cualquier indicador antes de
+reemplazar el área. La composición física, incluida la escala
+aplicada por firmware, permanece sin cualificar. El verificador de fronteras comprueba ubicación,
 declaración y consumidor exclusivos; los arneses de reproducción
 histórica conservan la selección explícita de la ruta antigua si
 el corte reproducido aún la utiliza.

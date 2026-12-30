@@ -17,6 +17,7 @@ const currentModule = "components/CatalogStateView/CatalogStateView";
 const historicalModule = "components/HomeScreen/CatalogStateView/CatalogStateView";
 const modulePath = existsSync(join(source, currentModule + ".xml")) ? currentModule : historicalModule;
 const xmlPath = modulePath + ".xml";
+const viewport = modulePath === currentModule;
 const available = existsSync(join(source, xmlPath));
 if (available) {
   const xml = read(xmlPath);
@@ -63,13 +64,13 @@ try {
   const program = join(work, "Probe.brs");
   if (home.includes("ResolveCatalogSelection(")) routines.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   routines.push(...catalogRowContextSupport(source,routines));
-  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, ...fixtures].join("\n"));
+  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, `function IncludeViewportEntry() as Boolean\nreturn ${viewport}\nend function`, ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(available ? 19 : 9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(available ? (viewport ? 30 : 19) : 9).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

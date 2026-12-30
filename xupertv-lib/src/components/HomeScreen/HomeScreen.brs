@@ -2596,7 +2596,7 @@ sub RenderGrid()
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
-        if livePreviewLoading then m.activeLiveLoadingView = stateView
+        if m.gridState = "loading" then m.activeLiveLoadingView = stateView
         typeFilteredEmpty = false
         if nav.id = "search" and m.gridState = "empty" and m.rawItems <> invalid
             if m.rawItems.Count() > 0 and (m.searchTypeFilter = "movies" or m.searchTypeFilter = "series")
@@ -2607,7 +2607,15 @@ sub RenderGrid()
                 end for
             end if
         end if
+        ' El anfitrión declara lienzo lógico FHD; el rail y la retícula
+        ' ya están posicionados por RenderRail y RenderHeader.
+        railWidth = m.railLayoutWidth
+        if railWidth = invalid then railWidth = 300
+        gridOrigin = m.gridArea.translation
+        if gridOrigin = invalid then gridOrigin = [40, 250]
         stateView.CallFunc("PresentCatalogState", {
+            viewportWidth: 1920 - railWidth - gridOrigin[0] - 40
+            viewportHeight: 1080 - gridOrigin[1] - 40
             state: m.gridState
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
