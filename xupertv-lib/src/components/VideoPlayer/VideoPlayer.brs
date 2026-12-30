@@ -3414,7 +3414,13 @@ sub RenderTrackPanel()
             else if item.active = true
                 if item.kind = "native" then badge = "ACTIVA"
                 if item.kind = "srt" or item.kind = "tsidx" then badge = "ELEGIDA"
-                if item.kind = "off" then badge = "APAGADOS"
+                if item.kind = "off"
+                    if item.offConfirmed = true
+                        badge = "APAGADOS"
+                    else if item.offRequested = true
+                        badge = "SOLICITADO"
+                    end if
+                end if
             end if
 
             label = m.playerMenu.CreateChild("Label")
