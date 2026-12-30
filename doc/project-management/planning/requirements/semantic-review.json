@@ -2256,6 +2256,34 @@
       "indexed_sha256": "d2ee91764540df95307f7cf42c43067a72cb3c123ee7e93dd30378f5c611dc71",
       "disposition": "known_test_boundary",
       "basis": "Revisión documental sobre 57993034: En 69f16db ProbeHlsManifest retorna ante evento invalid sin cancelar; el CodecProbeTask vigente en este corte solicita AsyncCancel al vencer. Probe.log preserva baseline12/13 (timeout falla) y corrección13/13, casos rango, temporal y ProbeOp. No se reejecutó probe.py ni se acreditó cierre de transferencia, fuga, TLS o señal física."
+    },
+    {
+      "unit": "XPR-KU-00020",
+      "path": "doc/engineering/assembly-detail.rst",
+      "indexed_sha256": "bfa1884fc4fd2ad0d0fe76a7e6b55b4275e36c7efbfd7953b50ecd2b33d4ed36",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 79b1d200: Tramo reubicado exacto. Se extrajo recurso único Installer como datos de siete Git revisiones: 9c0520d igual M44;7214d21 v3 46; c7bf722 ninguno;69e04d3 ambos47;98663ea M48;6bcb550 y8656d3b M49. Se cotejó presencia de ProbeAudioTracks en 6bcb550/8656d3b y cuerpos HandleSession/LaunchTranscode; firmas y PID se conservan del assembly.log, no se reejecutó el EXE ni se infiere correspondencia de fuente."
+    },
+    {
+      "unit": "XPR-KU-00021",
+      "path": "doc/engineering/assembly-detail.rst",
+      "indexed_sha256": "7891b1f7c2954b63879b6df2554601d9441a972bb0cee92f5555a90d4a8ded27",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 79b1d200: Tramo reubicado exacto. ManagedImage sobre 6bcb550/8656d3b como datos confirma hashes completos de HandleSession a07f4291, ProbeAudioTracks 09eabeec/31b97890 y LaunchTranscode c43b1372/2877b1e0 (prefijos), concordantes con assembly.log. Cambios de longitud de instrucciones y clasificación provienen de ese análisis histórico; el lector de cuerpo incluye encabezado/excepciones y no reproduce regex ni firma semántica. No prueba escucha, tiempos, sesión o HLS físicos."
+    },
+    {
+      "unit": "XPR-KU-00022",
+      "path": "doc/engineering/assembly-detail.rst",
+      "indexed_sha256": "967fd5e667f3f0262471270f6a9a24b930749b40cdf5fd4469155748f043493c",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 79b1d200: Tramo reubicado exacto. Se releen cuatro PE Installer de 69e04d3,98663ea,6bcb550,8656d3b: GetPackageBytes y CheckGitHubUpdate conservan hashes 2aa9c752/f9afd105. Los dos EXE build49 tienen SHA-256 distinto aunque extraen el mismo recurso M49. Los registros de referencias CLR y delegado se cotejaron en assembly.log, no se resolvió causalidad de diferencia PE ni versión física de FFmpeg."
+    },
+    {
+      "unit": "XPR-KU-00023",
+      "path": "doc/engineering/assembly-detail.rst",
+      "indexed_sha256": "675b9a27497da5d708b5b3728949f6a127d190da2a582168c58b330ee5fc60a2",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 79b1d200: Tramo reubicado exacto. Se verificó existencia histórica del ejecutor assembly.py en be8bb8b, doce registros ZIP de siete árboles sin entradas cs/csproj/pdb y búsqueda de rutas del historial de 69f16db sin csproj/sln/pdb/LICENSE. La prueba histórica de dnfile/dncil/pefile se conserva; no se instalaron dependencias ni se repitió análisis completo. No infiere licencia, build original, equivalencia CLR ni cierre B-02."
     }
   ],
   "bounded_replay": {
