@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -20,10 +20,13 @@ const home = "components/HomeScreen/HomeScreen.brs";
 const names = ["HistoryItems","HistoryAdd","ItemCode","IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidCatalogIdentity");
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
+if (/^function ReadRawHistoryRows\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ReadRawHistoryRows");
 const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
+  ...extract("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeHistoryScopeCase() as Boolean\nreturn ${phase === "scope"}\nend function`,
   `function IncludeSeriesPairCase() as Boolean\nreturn ${phase === "series-pair"}\nend function`,
   `function IncludeStoredShapeCase() as Boolean\nreturn ${phase !== "red"}\nend function`,
   `function IncludeMissingKeyCase() as Boolean\nreturn ${phase === "missing-key-green"}\nend function`,
@@ -44,7 +47,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "scope" ? 13 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
