@@ -6,12 +6,15 @@ function ThemeFont(size as Integer, bold as Boolean) as Object
     return {size:size}
 end function
 sub RenderHeader()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
     m.headerRenders++
 end sub
 sub RenderCategories()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
     m.catRenders++
 end sub
 sub RenderGrid()
+    if m.checkFavoriteComposition = true then m.renderOrigins.Push(m.content.translation[0])
     m.gridRenders++
 end sub
 sub RefreshFavCategoryLabel()
@@ -39,6 +42,11 @@ sub Main()
     m.brandGroup = {}
     m.favList = []
     m.headerRenders = 0 : m.catRenders = 0 : m.gridRenders = 0 : m.entered = 0
+    if CheckFavoriteComposition()
+        CheckTypedFavoritesRail()
+        print "FAILURES=";m.failures
+        return
+    end if
     RenderRail()
     check_value("Expanded rail remains original content origin", true,m.top.nodes.railBg.width = 300 and m.content.translation[0] = 300)
     Move("down")
@@ -66,4 +74,47 @@ sub Main()
     check_value("Back from toggle restores last navigation row",true,MoveBack() and m.railToggleFocused=false and m.navCursor=m.NAV.Count()-1)
     check_value("Back on toggle does not unexpectedly open a section",0,m.entered)
     print "FAILURES=";m.failures
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+sub FavLoad(reload as Boolean)
+    m.favoritesScope = CurrentWatchScope()
+end sub
+sub RetireCatalogItemTask()
+    m.itemTask = invalid
+end sub
+function FavItems() as Object
+    return [{channelCode:"channel",name:"Canal"}]
+end function
+function FavoriteVodRows(kind as String) as Object
+    return [{contentId:kind,name:"Favorito"}]
+end function
+sub ApplyVodFilter(keepSelection as Boolean)
+    m.items = m.rawItems
+    m.gridState = "ready"
+end sub
+sub EnsureLiveChannelVisible()
+end sub
+sub MaybeEnterPending()
+end sub
+sub ClosePlayer(restore = true as Boolean)
+    m.player.visible = false
+    m.closeCalls++
+end sub
+sub CheckTypedFavoritesRail()
+    m.navIdx = 2 : m.navCursor = 2 : m.region = "cats"
+    m.categories = [{name:"Canales",favoriteKind:"live"},{name:"Películas",favoriteKind:"movie"},{name:"Series",favoriteKind:"series"}]
+    m.catIdx = 1 : m.railCompactRequested = true : m.favoritesScope = CurrentWatchScope()
+    m.closeCalls = 0
+    RenderRail()
+    m.checkFavoriteComposition = true
+    m.renderOrigins = []
+    ChooseCat(0)
+    check_value("Favorite VOD to Live recomputes rail before any content paint",true,m.content.translation[0]=300 and FormatJson(m.renderOrigins)="[300,300,300]" and m.items[0].channelCode="channel" and m.favoriteShelfIndex=0)
+    m.renderOrigins = []
+    ChooseCat(2)
+    check_value("Live to favorite series restores compact preference before paint",true,m.content.translation[0]=152 and FormatJson(m.renderOrigins)="[152,152,152]" and m.items[0].contentId="series" and m.favoriteShelfIndex=2)
+    check_value("Typed favorite transitions preserve scope and never start playback",true,m.favoriteShelfScope=CurrentWatchScope() and m.navIdx=2 and m.region="cats" and m.closeCalls=0 and not m.player.visible and m.entered=0)
 end sub
