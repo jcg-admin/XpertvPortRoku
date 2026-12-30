@@ -97,6 +97,10 @@ sub Main()
     NotifyTerminal("finished",{serial:2,IsSameNode:NodeMatches})
     check_value("Retired renderer cannot advance or close", true, m.started = invalid and m.closes = 0)
     PrepareAutoFixture()
+    m.player.episodeNavigation.nextId = ""
+    NotifyTerminal("finished",m.player)
+    check_value("Last episode closes instead of crossing season", true, m.started = invalid and m.closes = 1)
+    PrepareAutoFixture()
     m.vodDetailSeasons[0].episodes[2].isLock = true
     NotifyTerminal("finished",m.player)
     check_value("Now protected next closes instead of advancing", true, m.started = invalid and m.closes = 1)
