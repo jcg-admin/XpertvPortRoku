@@ -27,6 +27,26 @@ sub Main()
     m.top.spinnerSize = 0
     OnSpinnerSizeChanged()
     check_value("Relinquishing explicit size restores native dimensions", true, m.busySpinner.poster.width = 37 and m.busySpinner.poster.height = 41 and m.busySpinner.control = "start")
+    m.top = {spinnerSize:56,centerWidth:400,centerHeight:100}
+    OnSpinnerSizeChanged()
+    check_value("Explicit spinner centers inside effective container", true, m.busySpinner.translation <> invalid and m.busySpinner.translation[0] = 172 and m.busySpinner.translation[1] = 22)
+    m.top.centerWidth = 300
+    m.top.centerHeight = 80
+    OnSpinnerSizeChanged()
+    check_value("Viewport change recalculates both axes", true, m.busySpinner.translation <> invalid and m.busySpinner.translation[0] = 122 and m.busySpinner.translation[1] = 12)
+    m.top.centerHeight = 30
+    OnSpinnerSizeChanged()
+    check_value("Small container keeps indicator within bounds", true, m.busySpinner.translation <> invalid and m.busySpinner.poster.width = 30 and m.busySpinner.poster.height = 30 and m.busySpinner.translation[0] = 135 and m.busySpinner.translation[1] = 0)
+    m.top.centerWidth = 0
+    OnSpinnerSizeChanged()
+    check_value("Removing container restores explicit size and local origin", true, m.busySpinner.translation <> invalid and m.busySpinner.poster.width = 56 and m.busySpinner.translation[0] = 0 and m.busySpinner.translation[1] = 0)
+    m.top.centerWidth = 200
+    m.top.centerHeight = 100
+    OnSpinnerSizeChanged()
+    m.top.spinnerSize = 0
+    OnSpinnerSizeChanged()
+    check_value("Removing size restores native geometry without stale offset", true, m.busySpinner.translation <> invalid and m.busySpinner.poster.width = 37 and m.busySpinner.poster.height = 41 and m.busySpinner.translation[0] = 0 and m.busySpinner.translation[1] = 0)
+    check_value("Centering preserves animation control", true, m.busySpinner.control = "start")
     m.top = {busy:false,visible:true}
     m.setupSpinner = {control:"start"}
     m.busyGroup = {visible:true}
