@@ -7,6 +7,7 @@ function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dyna
     return invalid
 end function
 function FakeResumeDialog() as Object
+    if m.refuseAllocation = true then return invalid
     m.dialogCount++
     return {id:m.dialogCount, denied:m.denied, observed:[], removed:[], ObserveField:ResumeObserve, UnobserveField:ResumeUnobserve, IsSameNode:ResumeSame}
 end function
@@ -24,6 +25,7 @@ function ResumeScene() as Object
     return m.scene
 end function
 sub ResumeFocus(value as Boolean)
+    m.focused = value
 end sub
 function ResumeEventNode() as Object
     return m.node
@@ -94,7 +96,24 @@ sub Main()
     RetireVodDetailWarning()
     check_value("Explicit retirement clears successor observers", true, successor.removed.Count() = 2 and successor.close and m.vodDetailWarning = invalid)
     m.denied = "wasClosed"
+    m.vodResumeHint = {text:""}
     StartVodDetailPlayback("choose")
-    check_value("Observer registration failure cannot publish an unowned dialog", true, m.starts = 3 and m.sent = invalid and m.vodDetailWarning = invalid and m.vodResumeChoice = invalid and m.top.scene.dialog.IsSameNode(successor))
+    check_value("Observer registration failure cannot publish an unowned dialog", true, m.starts = 2 and m.vodDetailWarning = invalid and m.vodResumeChoice = invalid and m.top.scene.dialog.IsSameNode(successor))
+    check_value("Unavailable chooser keeps detail, focus and feedback", true, m.vodDetailOverlay.visible and m.top.focused = true and m.vodResumeHint.text = "No se pudo mostrar la opción. OK: reintentar")
+    m.vodDetailOverlay.visible = true
+    m.denied = ""
+    StartVodDetailPlayback("choose")
+    check_value("Retry offers chooser again and clears notice", true, m.starts = 2 and m.vodDetailWarning <> invalid and m.vodResumeHint.text = "OK Reproducir  ·  Atrás Regresar")
+    RetireVodDetailWarning()
+    m.refuseAllocation = true
+    StartVodDetailPlayback("choose")
+    check_value("Unavailable dialog allocation cannot restart saved content", true, m.starts = 2 and m.vodDetailOverlay.visible and m.vodDetailWarning = invalid)
+    m.refuseAllocation = false
+    m.top.scene = invalid
+    StartVodDetailPlayback("choose")
+    check_value("Unavailable containing Scene cannot restart saved content", true, m.starts = 2 and m.vodDetailOverlay.visible and m.vodDetailWarning = invalid)
+    m.vodDetailItem = {contentId:"other"}
+    StartVodDetailPlayback("choose")
+    check_value("No saved progress still starts normally", true, m.starts = 3 and m.sent = invalid and not m.vodDetailOverlay.visible)
     print "FAILURES=";m.failures
 end sub

@@ -2535,6 +2535,7 @@ sub CloseVodDetail()
     RetireVodDetailProbe()
     m.vodDetailMode = ""
     m.vodDetailPoster = invalid
+    m.vodResumeHint = invalid
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
     m.seriesMode = false
@@ -2550,6 +2551,7 @@ sub RenderVodDetail()
         return
     end if
     m.vodDetailPoster = invalid
+    m.vodResumeHint = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
@@ -2650,6 +2652,7 @@ sub RenderVodPlayableDetail(g as Object)
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
+    m.vodResumeHint = hint
 end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
@@ -2811,7 +2814,14 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
         seriesId = SafeStr(it._historySeriesContentId)
     end if
     if choice = "choose"
-        if OfferVodResumeChoice(SafeStr(it.contentId), seriesId) then return
+        if m.vodResumeHint <> invalid then m.vodResumeHint.text = "OK Reproducir  ·  Atrás Regresar"
+        offered = OfferVodResumeChoice(SafeStr(it.contentId), seriesId)
+        if offered = invalid
+            if m.vodResumeHint <> invalid then m.vodResumeHint.text = "No se pudo mostrar la opción. OK: reintentar"
+            m.top.SetFocus(true)
+            return
+        end if
+        if offered then return
     end if
     if selectedResume <> invalid
         if selectedResume.contentId <> SafeStr(it.contentId) or selectedResume.seriesId <> seriesId then return
@@ -2825,12 +2835,12 @@ sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid 
         StartVodPlayback(it, seriesPlayback, seriesId)
     end if
 end sub
-function OfferVodResumeChoice(contentId as String, seriesId as String) as Boolean
+function OfferVodResumeChoice(contentId as String, seriesId as String) as Dynamic
     position = ReadVodWatchPosition(contentId, seriesId)
     if position = invalid then return false
-    dlg = CreateObject("roSGNode", "StandardMessageDialog")
-    if dlg = invalid then return false
     RetireVodDetailWarning()
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return invalid
     m.vodDetailWarning = dlg
     m.vodResumeChoice = {mode:"resume", contentId:contentId, seriesId:seriesId, position:position}
     dlg.title = "Continuar viendo"
@@ -2838,12 +2848,12 @@ function OfferVodResumeChoice(contentId as String, seriesId as String) as Boolea
     dlg.buttons = ["Continuar viendo", "Reproducir desde el principio", "Cancelar"]
     if not dlg.ObserveField("buttonSelected", "OnVodResumeChoice") or not dlg.ObserveField("wasClosed", "OnVodResumeChoice")
         RetireVodDetailWarning()
-        return false
+        return invalid
     end if
     scene = m.top.GetScene()
     if scene = invalid
         RetireVodDetailWarning()
-        return false
+        return invalid
     end if
     scene.dialog = dlg
     return true
