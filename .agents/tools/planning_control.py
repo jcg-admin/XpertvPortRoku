@@ -1,6 +1,7 @@
 """Verificación local de planificación candidata; no otorga autoridad."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,10 +71,46 @@ def permits(workflow, source, target, declared_guards):
             <= set(declared_guards))
 
 
+def _unique_json_object(pairs):
+    """Rechaza campos duplicados antes de interpretar candidatos."""
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "Duplicate candidate JSON field")
+        result[key] = value
+    return result
+
+
+def check_successor_candidates(root, source):
+    """Valida candidatos explícitos contra el índice comprometido, sin adjudicar."""
+    import project_management_reconciliation as audit
+    from project_management_semantic_review import (
+        _candidate_git, validate_successor_candidates,
+    )
+
+    candidates = json.load(source, object_pairs_hook=_unique_json_object)
+    try:
+        _candidate_git(root, "diff", "--quiet", "HEAD", "--")
+    except ValueError as exc:
+        raise ValueError("Candidate audit requires clean tracked content") from exc
+    index = json.loads(_candidate_git(root, "show", f"HEAD:{audit.INDEX}"),
+                       object_pairs_hook=_unique_json_object)
+    units = audit.index_unique(index["units"])
+    return {"candidate_identity_verified": validate_successor_candidates(
+        root, units, candidates)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['check', 'eligible'])
+    parser.add_argument('command', choices=['check', 'eligible',
+                                            'check-successor-candidates'])
     args = parser.parse_args()
+    if args.command == "check-successor-candidates":
+        try:
+            result = check_successor_candidates(ROOT, sys.stdin)
+        except (ValueError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2))
+        return
     backlog = json.loads((ROOT / BACKLOG).read_text())
     indexed = validate(backlog)
     result = {'items': len(indexed), 'source_ids': len(EXPECTED),

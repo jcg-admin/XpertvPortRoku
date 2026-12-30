@@ -125,3 +125,31 @@ decisión indique la unidad exacta, la evidencia consultada y el límite
 de la afirmación. Si no se puede cotejar la preimagen, mantener pendiente.
 La decisión se registra en la autoridad documental existente, no en
 el archivo derivado ni en un tablero independiente.
+
+Verificar la identidad de candidatos sucesores
+---------------------------------------------
+
+Cuando el tramo histórico cambió, preparar fuera de Git una lista
+JSON de candidatos explícitos: cada elemento contiene solamente
+``unit``, ``old`` y ``successor``. Ambos localizadores incluyen
+``path``, ``revision`` (OID completo), ``first``, ``last``
+(líneas inclusivas) y ``sha256`` de los bytes del tramo.
+El localizador old debe coincidir exactamente con el índice histórico;
+el sucesor debe corresponder a una revisión descendiente y al mismo
+archivo, identificado inequívocamente en HEAD.
+
+Comprobar la candidatura sin escribir registros, regenerar RTM ni
+adjudicar la unidad::
+
+    python3 -B .agents/tools/planning_control.py check-successor-candidates \
+        < /tmp/xpr-successor-candidates.json
+
+El resultado ``candidate_identity_verified`` enumera los IDs que
+pasaron la comprobación de bytes, genealogía y unicidad. Exige
+contenido versionado limpio y consulta objetos Git sin sustituciones.
+Un fallo
+rechaza la lista completa. No acredita equivalencia semántica,
+revisión independiente, aceptación, ni cambia la disposición de la
+unidad. La conciliación real permanece pendiente de la revisión
+correspondiente. El ancestro operativo de la RTM es una comprobación
+separada; este comando no lo reemplaza.

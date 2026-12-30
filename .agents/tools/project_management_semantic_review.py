@@ -1,6 +1,10 @@
 """Adjudica fuentes documentales y preserva el alcance de las pruebas retenidas."""
 
 from collections import Counter
+from pathlib import PurePosixPath
+import os
+import re
+import subprocess
 
 from jsonschema import Draft202012Validator
 
@@ -43,6 +47,116 @@ def review_queue(knowledge):
         })
     return sorted(queue, key=lambda entry: (
         entry["priority"], entry["status"] != "pending_revision_reconciliation", entry["unit"]))
+
+
+def _candidate_git(root, *args):
+    """Consulta sólo objetos locales; una falta de evidencia invalida el par."""
+    try:
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", str(root), *args],
+            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+            stderr=subprocess.PIPE,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Candidate Git identity unavailable or unrelated") from exc
+
+
+def _candidate_commit(root, revision):
+    if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
+        raise ValueError("Candidate requires a full commit identity")
+    if _candidate_git(root, "cat-file", "-t", revision).strip() != b"commit":
+        raise ValueError("Candidate identity is not a commit")
+    return revision
+
+
+def _candidate_file(root, revision, path):
+    if not isinstance(path, str) or not re.fullmatch(r"doc/[A-Za-z0-9_./-]+", path):
+        raise ValueError("Invalid candidate document path")
+    if any(part in ("", ".", "..") for part in path.split("/")):
+        raise ValueError("Invalid candidate document path")
+    if PurePosixPath(path).as_posix() != path:
+        raise ValueError("Invalid candidate document path")
+    tree = _candidate_git(root, "ls-tree", revision, "--", path)
+    entries = tree.splitlines()
+    if len(entries) != 1 or not entries[0].startswith((b"100644 blob ", b"100755 blob ")):
+        raise ValueError("Candidate document is not one regular tracked file")
+    return _candidate_git(root, "show", f"{revision}:{path}")
+
+
+def _candidate_span(root, locator):
+    keys = {"path", "revision", "first", "last", "sha256"}
+    if not isinstance(locator, dict) or set(locator) != keys:
+        raise ValueError("Invalid candidate span fields")
+    revision = _candidate_commit(root, locator["revision"])
+    data = _candidate_file(root, revision, locator["path"])
+    lines = data.splitlines(keepends=True)
+    first, last = locator["first"], locator["last"]
+    if type(first) is not int or type(last) is not int or not 1 <= first <= last <= len(lines):
+        raise ValueError("Invalid candidate span bounds")
+    fragment = b"".join(lines[first - 1:last])
+    if audit.digest(fragment) != locator["sha256"]:
+        raise ValueError("Candidate span digest mismatch")
+    return fragment
+
+
+def _unique_candidate_offset(data, fragment):
+    """Exige un tramo único alineado a líneas completas."""
+    start = data.find(fragment) if fragment else -1
+    if start < 0 or data.find(fragment, start + 1) >= 0:
+        raise ValueError("Candidate successor is missing or ambiguous")
+    end = start + len(fragment)
+    if (start and data[start - 1:start] != b"\n") or (
+        end < len(data) and data[end - 1:end] != b"\n"
+    ):
+        raise ValueError("Candidate successor does not align with full lines")
+    return start, end
+
+
+def validate_successor_candidates(root, units, candidates):
+    """Valida identidad y genealogía de pares candidatos, no su significado.
+
+    No consulta ni modifica decisiones, autoridades, estados o población.
+    Sólo acepta sucesores disjuntos dentro del mismo archivo registrado;
+    la revisión independiente y la adjudicación quedan fuera de este helper.
+    """
+    if not isinstance(candidates, list):
+        raise ValueError("Candidate collection must be a list")
+    head = _candidate_git(root, "rev-parse", "HEAD").decode().strip()
+    _candidate_commit(root, head)
+    seen = set()
+    occupied = {}
+    validated = []
+    for candidate in candidates:
+        if not isinstance(candidate, dict) or set(candidate) != {"unit", "old", "successor"}:
+            raise ValueError("Unexpected candidate fields")
+        key = candidate["unit"]
+        if not isinstance(key, str) or key not in units or key in seen:
+            raise ValueError("Unknown or duplicate candidate unit")
+        unit = units[key]
+        old = candidate["old"]
+        expected = {
+            "path": unit["path"], "revision": unit["source_revision"],
+            "first": unit["first"], "last": unit["last"], "sha256": unit["sha256"],
+        }
+        if old != expected:
+            raise ValueError("Candidate historical identity differs from index")
+        _candidate_span(root, old)
+        successor = candidate["successor"]
+        fragment = _candidate_span(root, successor)
+        if successor["path"] != expected["path"] or successor["revision"] == expected["revision"]:
+            raise ValueError("Candidate requires a later revision of the same document")
+        _candidate_git(root, "merge-base", "--is-ancestor", expected["revision"], successor["revision"])
+        _candidate_git(root, "merge-base", "--is-ancestor", successor["revision"], head)
+        _unique_candidate_offset(_candidate_file(root, successor["revision"], successor["path"]), fragment)
+        current = _candidate_file(root, head, successor["path"])
+        start, end = _unique_candidate_offset(current, fragment)
+        path_spans = occupied.setdefault(successor["path"], [])
+        if any(start < other_end and other_start < end for other_start, other_end in path_spans):
+            raise ValueError("Candidate successor mapping overlaps another unit")
+        path_spans.append((start, end))
+        seen.add(key)
+        validated.append(key)
+    return validated
 
 
 def documentary_dispositions(root, knowledge, units):
