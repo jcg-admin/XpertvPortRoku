@@ -13,7 +13,7 @@ function PreferenceWrite(key as String, value as String) as Boolean
     return true
 end function
 function PreferenceFlush() as Boolean
-    return true
+    return m.rejectFlush <> true
 end function
 sub Main()
     m.failures = 0
@@ -28,9 +28,18 @@ sub Main()
     m.labels = [{},{},{},{},{}]
     m.status = {}
     ActivateSetting()
-    check_value("Explicit settings OK enables persistent offer", true, VodNextEpisodeOfferEnabled() and m.labels[4].text = "Ofrecer siguiente episodio: Activado")
+    check_value("First explicit OK selects confirmation only", true, m.registry.raw = "1" and m.labels[4].text = "Siguiente episodio: Preguntar · OK: Automático")
     ActivateSetting()
-    check_value("Second explicit OK disables persistent offer", true, not VodNextEpisodeOfferEnabled() and m.labels[4].text = "Ofrecer siguiente episodio: Desactivado")
+    check_value("Second explicit OK selects timed automatic", true, m.registry.raw = "2" and m.labels[4].text = "Siguiente episodio: Automático (10 s) · OK: Desactivar")
+    check_value("Persisted timed value is an enabled offer", true, VodNextEpisodeOfferEnabled())
+    ActivateSetting()
+    check_value("Third explicit OK disables both modes", true, m.registry.raw = "0" and not VodNextEpisodeOfferEnabled())
+    m.registry.raw = "1"
+    m.registry.rejectFlush = true
+    ActivateSetting()
+    check_value("Failed flush must not leave automatic enabled", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia.")
+    m.registry.rejectFlush = false
+    m.registry.raw = "0"
     m.registry.reject = true
     ActivateSetting()
     check_value("Rejected write stays disabled and reports failure", true, not VodNextEpisodeOfferEnabled() and m.status.text = "No se pudo guardar la preferencia.")

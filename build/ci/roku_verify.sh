@@ -185,12 +185,14 @@ run_directed run_catalog_poster_shape episode-art-green
 run_directed run_vod_season_ids artwork-green
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
+run_directed run_vod_season_ids horizontal-rail
 run_directed run_vod_detail_title green
 run_directed run_history_list_identity series-pair
 run_directed run_history_list_identity scope
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_catalog_cache green
+run_directed run_vod_page_cache green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 printf '%s\n' 'Directed Roku grouped recommendations'
@@ -225,6 +227,7 @@ run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
+run_directed run_player_menu_rows effective-summary-green
 run_directed run_player_menu_rows episode-navigation
 run_directed run_player_options panel-green
 run_directed run_player_options episode-action

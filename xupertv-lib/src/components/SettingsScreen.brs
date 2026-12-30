@@ -153,11 +153,16 @@ sub ActivateSetting()
     if m.top.visible = false then return
     if m.idx = 4
         if m.categoryIdx <> 0 then return
-        enabled = not VodNextEpisodeOfferEnabled()
-        if SaveVodNextEpisodeOffer(enabled)
+        mode = VodNextEpisodeMode()
+        nextMode = "off"
+        if mode = "off" then nextMode = "ask"
+        if mode = "ask" then nextMode = "auto"
+        if SaveVodNextEpisodeMode(nextMode)
             m.status.color = "0xA4DEFFFF"
-            if enabled
+            if nextMode = "ask"
                 m.status.text = "Se preguntará antes de reproducir el siguiente episodio."
+            else if nextMode = "auto"
+                m.status.text = "El siguiente episodio comenzará tras 10 segundos. Puedes cancelar."
             else
                 m.status.text = "No se ofrecerá el siguiente episodio."
             end if

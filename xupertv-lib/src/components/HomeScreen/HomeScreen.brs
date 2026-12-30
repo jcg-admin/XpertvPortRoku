@@ -469,6 +469,142 @@ sub OnCategoriesError(event as Object)
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
+function CurrentVodPageCacheKey() as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    if m.NAV = invalid or m.categories = invalid then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
+    nav = m.NAV[m.navIdx]
+    if not IsVodSection(nav.id) or m.seriesMode = true then return invalid
+    tag = m.categories[m.catIdx].tag
+    if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
+    if Len(tag) > 128 or nav.vodCol = invalid then return invalid
+    return FormatJson([scope,nav.id,nav.vodCol,tag])
+end function
+
+function VodCacheFocusId(row as Dynamic) as String
+    if Type(row) <> "roAssociativeArray" then return ""
+    kind = LCase(Type(row.contentId))
+    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return ""
+    id = SafeStr(row.contentId)
+    if not WatchContextId(id) then return ""
+    return id
+end function
+
+function UniqueVodCacheFocusIndex(rows as Dynamic, contentId as String) as Integer
+    if Type(rows) <> "roArray" or contentId = "" then return -1
+    found = -1
+    for i = 0 to rows.Count() - 1
+        if VodCacheFocusId(rows[i]) = contentId
+            if found >= 0 then return -1
+            found = i
+        end if
+    end for
+    return found
+end function
+
+sub RememberVodCacheFocus()
+    if m.vodCacheActiveKey = invalid or m.vodPageCache = invalid or m.vodCacheFocusRestoring = true then return
+    key = CurrentVodPageCacheKey()
+    if key = invalid or key <> m.vodCacheActiveKey then return
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key then return
+    if m.items = invalid or m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
+    id = VodCacheFocusId(m.items[m.gridIdx])
+    if UniqueVodCacheFocusIndex(m.items,id) <> m.gridIdx or UniqueVodCacheFocusIndex(m.rawItems,id) < 0
+        entry.focusId = invalid
+        entry.focusOffset = 0
+        return
+    end if
+    entry.focusId = id
+    entry.focusOffset = m.rowOffset
+end sub
+
+function HasCurrentVodCacheFocus() as Boolean
+    if m.vodCacheActiveKey = invalid or m.vodPageCache = invalid then return false
+    key = CurrentVodPageCacheKey()
+    if key = invalid or key <> m.vodCacheActiveKey then return false
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key or entry.focusId = invalid then return false
+    if m.items = invalid or m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return false
+    return UniqueVodCacheFocusIndex(m.items,entry.focusId) = m.gridIdx and UniqueVodCacheFocusIndex(m.rawItems,entry.focusId) >= 0
+end function
+
+sub RememberVodPageCache(key as Dynamic, now as Integer)
+    if key = invalid or key <> CurrentVodPageCacheKey() then return
+    if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
+    if m.vodPage < 1 or m.vodTotal <= 0 or m.rawItems = invalid then return
+    if m.rawItems.Count() = 0 or m.rawItems.Count() > 128 or m.rawItems.Count() > m.vodTotal then return
+    ' Instantánea independiente: nunca comparte las filas que MergeVodPageRows modifica.
+    encoded = FormatJson(m.rawItems)
+    if Type(encoded) <> "String" and Type(encoded) <> "roString" then return
+    if Len(encoded) > 131072 then return
+    if m.vodPageCache = invalid
+        m.vodPageCache = {}
+        m.vodPageCache.SetModeCaseSensitive()
+    end if
+    previous = m.vodPageCache[key]
+    entry = {key:key, storedAt:now, page:m.vodPage, total:m.vodTotal, rowsJson:encoded}
+    if previous <> invalid and previous.key = key
+        entry.focusId = previous.focusId
+        entry.focusOffset = previous.focusOffset
+    end if
+    m.vodCacheActiveKey = key
+    m.vodPageCacheOrder = StoreCatalogCacheEntry(m.vodPageCache, m.vodPageCacheOrder, key, entry, 4)
+end sub
+
+function RestoreVodPageCache(now as Integer) as Boolean
+    if m.itemTask <> invalid or m.vodPageCache = invalid then return false
+    key = CurrentVodPageCacheKey()
+    if key = invalid then return false
+    entry = m.vodPageCache[key]
+    if entry = invalid or entry.key <> key then return false
+    ' El reloj de pared puede retroceder; en ese caso se descarta la entrada.
+    if now < entry.storedAt or now - entry.storedAt >= 120
+        m.vodPageCache.Delete(key)
+        return false
+    end if
+    rows = ParseJson(entry.rowsJson)
+    if Type(rows) <> "roArray" or rows.Count() = 0 then return false
+    savedFocus = SafeStr(entry.focusId)
+    savedOffset = entry.focusOffset
+    m.vodCacheActiveKey = key
+    m.vodCacheFocusRestoring = true
+    m.rawItems = rows
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.vodPage = entry.page
+    m.vodTotal = entry.total
+    m.vodAutoFetchCount = 0
+    m.vodFailedPage = invalid
+    m.vodRetryInFlight = false
+    ' Aplicar el filtro actual sin reentrar la paginación durante la restauración.
+    m.vodLoadingMore = true
+    ApplyVodFilter(false)
+    selected = UniqueVodCacheFocusIndex(m.items,savedFocus)
+    if selected >= 0 and UniqueVodCacheFocusIndex(m.rawItems,savedFocus) >= 0
+        m.gridIdx = selected
+        rowsVisible = VisRows()
+        columns = GRID_COLS()
+        maxOffset = Int((m.items.Count() - 1) / columns) - rowsVisible + 1
+        if maxOffset < 0 then maxOffset = 0
+        if Type(savedOffset) = "Integer" or Type(savedOffset) = "roInt" then m.rowOffset = savedOffset
+        if m.rowOffset < 0 then m.rowOffset = 0
+        if m.rowOffset > maxOffset then m.rowOffset = maxOffset
+        EnsureRowVisible()
+    else
+        m.gridIdx = 0
+        m.rowOffset = 0
+    end if
+    m.vodCacheFocusRestoring = false
+    RememberVodCacheFocus()
+    m.vodLoadingMore = false
+    RenderHeader() : RenderGrid()
+    MaybeEnterPending()
+    return true
+end function
+
 sub LoadVodPage(page as Integer)
     m.pendingVodPage = page
     m.vodLoadingMore = true
@@ -481,6 +617,7 @@ sub LoadVodPage(page as Integer)
         previousTask.UnobserveField("error")
         previousTask.control = "STOP"
     end if
+    m.vodPageRequestKey = CurrentVodPageCacheKey()
     m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
     if m.itemTask = invalid
         FinishVodPageFailure("operation_unavailable")
@@ -502,6 +639,9 @@ end sub
 sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    cacheKey = m.vodPageRequestKey
+    if cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey() then return
+    m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
@@ -520,6 +660,7 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
     m.vodTotal = progress.total
+    if cacheKey <> invalid and progress.advanced then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
@@ -548,6 +689,8 @@ end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
+    if m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey() then return
+    m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
@@ -556,6 +699,7 @@ sub OnVodPageError(event as Object)
     FinishVodPageFailure(event.GetData())
 end sub
 sub FinishVodPageFailure(detail as Dynamic)
+    m.vodPageRequestKey = invalid
     m.vodLoadingMore = false
     m.vodRetryInFlight = false
     m.itemTask = invalid
@@ -607,8 +751,12 @@ sub MaybeLoadMoreVod()
         LoadVodPage(m.vodPage + 1)
     end if
 end sub
-sub LoadItemsForCurrentCategory()
+sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
+    if allowReuse and m.itemTask <> invalid and m.vodPageRequestKey <> invalid
+        if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
+    end if
     RetireCatalogItemTask()
+    m.vodCacheActiveKey = invalid
     nav = m.NAV[m.navIdx]
     if m.categories.Count() = 0
         m.rawItems  = []
@@ -637,6 +785,7 @@ sub LoadItemsForCurrentCategory()
         return
     end if
     if IsVodSection(nav.id)
+        if allowReuse and RestoreVodPageCache(CreateObject("roDateTime").AsSeconds()) then return
         m.rawItems = []
         m.items = []
         m.gridIdx = 0
@@ -696,6 +845,7 @@ function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key a
     ' se elimina a sí mismo; los resultados visibles siguen en m.items.
     order = []
     known = {}
+    known.SetModeCaseSensitive()
     if previousOrder <> invalid
         for each oldKey in previousOrder
             if oldKey <> key and cache[oldKey] <> invalid and known[oldKey] = invalid
@@ -834,6 +984,7 @@ end function
 sub EnsureRowVisible()
     row = Int(m.gridIdx / GRID_COLS())
     m.rowOffset = CatalogViewportOffset(row, m.rowOffset, VisRows())
+    if m.vodCacheActiveKey <> invalid and m.vodCacheFocusRestoring <> true then RememberVodCacheFocus()
     if m.vodTotal <> invalid then MaybeLoadMoreVod()   ' paginación automática con total conocido
 end sub
 function GetCatId(cat as Object) as Integer
@@ -2609,6 +2760,7 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
@@ -2989,7 +3141,7 @@ sub RenderVodSeriesDetail(g as Object)
     seasonsTitle.translation = [104, 520] : seasonsTitle.width = 330 : seasonsTitle.height = 40
     seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_ACCENT_LT()
     episodesTitle = g.CreateChild("Label")
-    episodesTitle.translation = [470, 520] : episodesTitle.width = 1240 : episodesTitle.height = 40
+    episodesTitle.translation = [104, 632] : episodesTitle.width = 1606 : episodesTitle.height = 40
     episodesTitle.text = "EPISODIOS" : episodesTitle.font = ThemeFont(20, true) : episodesTitle.color = THEME_ACCENT_LT()
     if m.vodDetailLoading then return
     if m.vodDetailSeasons.Count() = 0
@@ -2998,24 +3150,25 @@ sub RenderVodSeriesDetail(g as Object)
         empty.text = "No se recibieron episodios para esta serie." : empty.font = ThemeFont(20, false) : empty.color = THEME_MUTED()
         return
     end if
-    firstSeason = m.vodDetailSeasonIdx - 3
+    firstSeason = m.vodDetailSeasonIdx - 2
     if firstSeason < 0 then firstSeason = 0
-    lastSeason = firstSeason + 6
+    lastSeason = firstSeason + 4
     if lastSeason >= m.vodDetailSeasons.Count() then lastSeason = m.vodDetailSeasons.Count() - 1
     for i = firstSeason to lastSeason
+        x = 104 + (i - firstSeason) * 322
         focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
         if focused
             sRing = g.CreateChild("Poster")
             sRing.uri = "pkg:/images/ui/pill_white.9.png"
-            sRing.translation = [102, 568 + (i - firstSeason) * 58] : sRing.width = 324 : sRing.height = 54
+            sRing.translation = [x - 2, 568] : sRing.width = 314 : sRing.height = 54
             sRing.blendColor = "0x39BBFFFF"
         end if
         row = g.CreateChild("Poster")
         row.uri = "pkg:/images/ui/pill_white.9.png"
-        row.translation = [104, 570 + (i - firstSeason) * 58] : row.width = 320 : row.height = 50
+        row.translation = [x, 570] : row.width = 310 : row.height = 50
         row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
         label = g.CreateChild("Label")
-        label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
+        label.translation = [x + 14, 570] : label.width = 282 : label.height = 50
         seasonLabel = "Temporada sin número"
         group = m.vodDetailSeasons[i]
         if group.key = "" and group.seasonId = invalid then seasonLabel = "Episodios"
@@ -3028,7 +3181,7 @@ sub RenderVodSeriesDetail(g as Object)
     eps = season.episodes
     if eps.Count() = 0 and season.seasonId <> invalid
         status = g.CreateChild("Label")
-        status.translation = [470, 576] : status.width = 1100 : status.height = 48
+        status.translation = [104, 676] : status.width = 1100 : status.height = 48
         status.font = ThemeFont(20, false) : status.color = THEME_MUTED()
         if m.vodSeasonRequest <> invalid
             status.text = "Cargando episodios…"
@@ -3044,7 +3197,7 @@ sub RenderVodSeriesDetail(g as Object)
     if m.vodDetailEpisodeIdx >= eps.Count() then m.vodDetailEpisodeIdx = 0
     firstEp = m.vodDetailEpisodeIdx - 3
     if firstEp < 0 then firstEp = 0
-    lastEp = firstEp + 5
+    lastEp = firstEp + 4
     if lastEp >= eps.Count() then lastEp = eps.Count() - 1
     watchRecords = []
     watchSeasonId = ""
@@ -3054,20 +3207,20 @@ sub RenderVodSeriesDetail(g as Object)
     end if
     for i = firstEp to lastEp
         ep = eps[i]
-        y = 570 + (i - firstEp) * 70
+        y = 676 + (i - firstEp) * 62
         focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
         if focused
             eRing = g.CreateChild("Poster")
             eRing.uri = "pkg:/images/ui/card_white.9.png"
-            eRing.translation = [468, y - 2] : eRing.width = 1244 : eRing.height = 66
+            eRing.translation = [102, y - 2] : eRing.width = 1608 : eRing.height = 60
             eRing.blendColor = "0x39BBFFFF"
         end if
         row = g.CreateChild("Poster")
         row.uri = "pkg:/images/ui/card_white.9.png"
-        row.translation = [470, y] : row.width = 1240 : row.height = 62
+        row.translation = [104, y] : row.width = 1604 : row.height = 56
         row.blendColor = Tern(focused, THEME_ACCENT(), "0x101F38DC")
         thumb = g.CreateChild("Poster")
-        thumb.translation = [482, y + 6]
+        thumb.translation = [116, y + 3]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
@@ -3078,22 +3231,22 @@ sub RenderVodSeriesDetail(g as Object)
             epName = "E" + epNo + "  ·  " + epName
         end if
         label = g.CreateChild("Label")
-        label.translation = [586, y] : label.width = 820 : label.height = 62
+        label.translation = [220, y] : label.width = 1185 : label.height = 56
         label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
         if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
             watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
             if watchPosition <> invalid
-                label.height = 32
+                label.height = 28
                 marker = g.CreateChild("Label")
-                marker.translation = [586, y + 32] : marker.width = 820 : marker.height = 26
+                marker.translation = [220, y + 28] : marker.width = 1185 : marker.height = 25
                 marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
             end if
         end if
         codec = VodCodecForItem(ep)
         if codec <> ""
             tag = g.CreateChild("Label")
-            tag.translation = [1430, y] : tag.width = 250 : tag.height = 62
+            tag.translation = [1430, y] : tag.width = 250 : tag.height = 56
             tag.text = codec : tag.font = ThemeFont(14, true) : tag.color = "0xD8DBE4FF"
             tag.horizAlign = "right" : tag.vertAlign = "center"
         end if
@@ -3249,6 +3402,8 @@ sub OnVodDetailWarning(event as Object)
     end if
 end sub
 sub RetireVodDetailWarning()
+    if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
+    if m.vodNextEpisodeTimer <> invalid then RetireVodNextEpisodeTimer()
     m.vodNextEpisodeChoice = invalid
     m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
@@ -3389,25 +3544,33 @@ function HandleVodDetailKey(key as String) as Boolean
     end if
     if m.vodDetailSeasons.Count() = 0 then return true
     if key = "left"
-        if m.vodDetailRegion = "episodes" then RememberVodEpisodeFocus()
-        CancelVodSeasonRequest()
-        m.vodDetailRegion = "seasons"
-    else if key = "right"
-        EnterVodSeasonEpisodes()
-    else if key = "up"
-        if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx > 0
+        if m.vodDetailRegion = "episodes"
+            RememberVodEpisodeFocus()
+            m.vodDetailRegion = "seasons"
+        else if m.vodDetailSeasonIdx > 0
             CancelVodSeasonRequest()
-            m.vodDetailSeasonIdx = m.vodDetailSeasonIdx - 1 : m.vodDetailEpisodeIdx = 0
-        else if m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx > 0
-            m.vodDetailEpisodeIdx = m.vodDetailEpisodeIdx - 1
+            m.vodDetailSeasonIdx -= 1 : m.vodDetailEpisodeIdx = 0
         end if
-    else if key = "down"
+    else if key = "right"
         if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
             CancelVodSeasonRequest()
-            m.vodDetailSeasonIdx = m.vodDetailSeasonIdx + 1 : m.vodDetailEpisodeIdx = 0
+            m.vodDetailSeasonIdx += 1 : m.vodDetailEpisodeIdx = 0
+        end if
+    else if key = "up"
+        if m.vodDetailRegion = "seasons"
+            CancelVodSeasonRequest()
+        else if m.vodDetailEpisodeIdx > 0
+            m.vodDetailEpisodeIdx -= 1
+        else
+            RememberVodEpisodeFocus()
+            m.vodDetailRegion = "seasons"
+        end if
+    else if key = "down"
+        if m.vodDetailRegion = "seasons"
+            EnterVodSeasonEpisodes()
         else if m.vodDetailRegion = "episodes"
             eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
-            if m.vodDetailEpisodeIdx < eps.Count() - 1 then m.vodDetailEpisodeIdx = m.vodDetailEpisodeIdx + 1
+            if m.vodDetailEpisodeIdx < eps.Count() - 1 then m.vodDetailEpisodeIdx += 1
         end if
     else if key = "OK"
         if m.vodDetailRegion = "seasons"
@@ -3597,6 +3760,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     RetireVodDetailPoster()
@@ -3834,7 +3998,7 @@ sub OnPlayerState(event as Object)
         if not m.switchingLive
             if state = "finished" and not liveActive and m.vodPlaybackScope <> invalid and m.vodPlaybackScope = CurrentWatchScope() and VodNextEpisodeOfferEnabled()
                 navigation = m.player.episodeNavigation
-                if Type(navigation) = "roAssociativeArray" and navigation.nextId <> invalid and navigation.nextId <> ""
+                if Type(navigation) = "roAssociativeArray" and (navigation.nextPending = true or (navigation.nextId <> invalid and navigation.nextId <> ""))
                     completion = m.player.CallFunc("TakeVodCompletedEpisode")
                     if completion <> invalid
                         if OfferVodNextEpisode(completion) then return
@@ -3865,6 +4029,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.top.SetFocus(true)
 end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
@@ -4247,6 +4412,7 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
+    m.vodPageRequestKey = invalid
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     previousTask = m.itemTask
@@ -4363,7 +4529,9 @@ sub EnterContent()
     else if id = "home" or id = "history"
         if m.gridState <> "ready" or m.items.Count() = 0 then return
         m.region  = "grid"
-        if id = "home" or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+        retainedCached = false
+        if m.vodCacheActiveKey <> invalid then retainedCached = HasCurrentVodCacheFocus()
+        if (id = "home" and not retainedCached) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
             m.gridIdx = 0
             m.rowOffset = 0
         end if
@@ -4493,16 +4661,24 @@ function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoc
     if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
     if m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return {}
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return {}
-    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
-    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:""}
-    previous = ResolveVodEpisodeNeighbor(season, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    following = ResolveVodEpisodeNeighbor(season, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if previous <> invalid then result.previousId = SafeStr(previous.item.contentId)
-    if following <> invalid then result.nextId = SafeStr(following.item.contentId)
+    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:"",previousSeriesId:seriesId,nextSeriesId:seriesId,previousPending:false,nextPending:false}
+    previous = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    following = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if previous <> invalid
+        if previous.pending <> true then result.previousId = SafeStr(previous.item.contentId)
+        result.previousPending = previous.pending = true
+        result.previousSeriesId = previous.seriesId
+    end if
+    if following <> invalid
+        if following.pending <> true then result.nextId = SafeStr(following.item.contentId)
+        result.nextPending = following.pending = true
+        result.nextSeriesId = following.seriesId
+    end if
     return result
 end function
 
 sub OnVodEpisodeAction(event as Object)
+    if m.vodEpisodeSeasonRequest <> invalid then return
     if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
     sender = event.GetRoSGNode()
     if m.player = invalid or sender = invalid or not m.player.IsSameNode(sender) then return
@@ -4511,7 +4687,8 @@ sub OnVodEpisodeAction(event as Object)
 end sub
 
 function OfferVodNextEpisode(request as Dynamic) as Boolean
-    if not VodNextEpisodeOfferEnabled() then return false
+    mode = VodNextEpisodeMode()
+    if mode = "off" then return false
     if m.top.visible <> true or m.vodDetailWarning <> invalid then return false
     if ResolveVodEpisodeNavigationTarget(request, true) = invalid then return false
     scene = m.top.GetScene()
@@ -4519,29 +4696,105 @@ function OfferVodNextEpisode(request as Dynamic) as Boolean
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return false
     m.vodDetailWarning = dlg
-    m.vodNextEpisodeChoice = {scope:m.vodPlaybackScope, request:request}
+    m.vodNextEpisodeChoice = {scope:m.vodPlaybackScope, request:request, mode:mode, seconds:10}
     dlg.title = "Siguiente episodio"
     dlg.message = ["Terminó este episodio. ¿Quieres reproducir el siguiente?"]
+    if request.pending = true then dlg.message = ["Terminó este episodio. ¿Quieres buscar capítulos de la siguiente temporada?"]
+    if mode = "auto" then dlg.message = [VodNextEpisodeCountdownText(10, request.pending = true)]
     dlg.buttons = ["Cancelar", "Reproducir siguiente"]
+    if request.pending = true then dlg.buttons = ["Cancelar", "Cargar temporada"]
     if not dlg.ObserveField("buttonSelected", "OnVodNextEpisodeChoice") or not dlg.ObserveField("wasClosed", "OnVodNextEpisodeChoice")
         RetireVodDetailWarning()
         return false
     end if
     scene.dialog = dlg
+    if mode = "auto"
+        if not ArmVodNextEpisodeTimer()
+            RetireVodDetailWarning()
+            return false
+        end if
+    end if
     return true
 end function
+
+function VodNextEpisodeCountdownText(seconds as Integer, pending = false as Boolean) as String
+    suffix = " segundos."
+    if seconds = 1 then suffix = " segundo."
+    if pending then return "Se buscarán episodios de la siguiente temporada en " + seconds.ToStr() + suffix
+    return "El siguiente episodio comenzará en " + seconds.ToStr() + suffix
+end function
+
+function ArmVodNextEpisodeTimer() as Boolean
+    ' Una sola notificación por nodo; un aviso duplicado no acorta el plazo.
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.duration = 1
+    timer.repeat = false
+    if not timer.ObserveField("fire", "OnVodNextEpisodeTimer") then return false
+    m.vodNextEpisodeTimer = timer
+    timer.control = "start"
+    return true
+end function
+
+sub RetireVodNextEpisodeTimer()
+    timer = m.vodNextEpisodeTimer
+    m.vodNextEpisodeTimer = invalid
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+end sub
+
+sub OnVodNextEpisodeTimer(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.vodNextEpisodeTimer = invalid then return
+    if not timer.IsSameNode(m.vodNextEpisodeTimer) then return
+    RetireVodNextEpisodeTimer()
+    choice = m.vodNextEpisodeChoice
+    dlg = m.vodDetailWarning
+    if choice = invalid or dlg = invalid then return
+    scene = m.top.GetScene()
+    visible = false
+    if scene <> invalid and scene.dialog <> invalid
+        visible = dlg.IsSameNode(scene.dialog) and dlg.wasClosed <> true and m.top.visible = true
+    end if
+    if not visible or choice.mode <> "auto" or VodNextEpisodeMode() <> "auto" or choice.scope = invalid or choice.scope <> CurrentWatchScope() or choice.scope <> m.vodPlaybackScope
+        FinishVodNextEpisodeChoice(choice, false)
+        return
+    end if
+    if ResolveVodEpisodeNavigationTarget(choice.request, true) = invalid
+        FinishVodNextEpisodeChoice(choice, false)
+        return
+    end if
+    choice.seconds -= 1
+    if choice.seconds <= 0
+        FinishVodNextEpisodeChoice(choice, true)
+        return
+    end if
+    dlg.message = [VodNextEpisodeCountdownText(choice.seconds, choice.request.pending = true)]
+    if not ArmVodNextEpisodeTimer() then FinishVodNextEpisodeChoice(choice, false)
+end sub
 
 sub OnVodNextEpisodeChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.vodDetailWarning = invalid then return
     if not dlg.IsSameNode(m.vodDetailWarning) then return
     choice = m.vodNextEpisodeChoice
+    accepted = event.GetField() = "buttonSelected" and event.GetData() = 1
+    FinishVodNextEpisodeChoice(choice, accepted)
+end sub
+
+sub FinishVodNextEpisodeChoice(choice as Dynamic, accepted as Boolean)
+    dialog = m.vodDetailWarning
     RetireVodDetailWarning()
     if choice = invalid or m.player = invalid or not m.player.visible then return
     request = choice.request
     if m.player.state <> "loading" or m.player.vodContentId <> request.contentId or m.player.vodSeriesContentId <> request.seriesId or m.vodEpisodeNavigationEpoch <> request.epoch then return
-    if m.top.visible = true and choice.scope <> invalid and choice.scope = CurrentWatchScope() and choice.scope = m.vodPlaybackScope and VodNextEpisodeOfferEnabled()
-        if event.GetField() = "buttonSelected" and event.GetData() = 1
+    if m.top.visible = true and choice.scope <> invalid and choice.scope = CurrentWatchScope() and choice.scope = m.vodPlaybackScope and choice.mode = VodNextEpisodeMode()
+        if accepted
+            if request.pending = true and dialog <> invalid
+                scene = m.top.GetScene()
+                if scene <> invalid and scene.dialog <> invalid and dialog.IsSameNode(scene.dialog) then scene.dialog = invalid
+            end if
             if ApplyVodEpisodeNavigation(request, true) then return
         end if
     end if
@@ -4550,10 +4803,12 @@ end sub
 
 function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Boolean) as Dynamic
     if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return invalid
-    if not m.player.visible then return invalid
+    if m.player = invalid or not m.player.visible then return invalid
     if automatic
         if m.player.state <> "loading" then return invalid
         if Type(request) <> "roAssociativeArray" or request.direction <> "next" then return invalid
+    else if m.player.state <> "playing" and m.player.state <> "paused"
+        return invalid
     end if
     navigation = m.player.episodeNavigation
     if Type(request) <> "roAssociativeArray" or Type(navigation) <> "roAssociativeArray" then return invalid
@@ -4564,24 +4819,152 @@ function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Bool
     direction = 0
     if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
     if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
-    if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return invalid
-    target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return invalid
+    if direction = 0 then return invalid
+    pending = request.pending = true
+    if pending
+        if request.targetId <> "" then return invalid
+        if direction = 1 and (navigation.nextPending <> true or current.nextPending <> true) then return invalid
+        if direction = -1 and (navigation.previousPending <> true or current.previousPending <> true) then return invalid
+    else if not HasPlayableEpisodeId(request.targetId)
+        return invalid
+    end if
+    targetSeries = request.targetSeriesId
+    if targetSeries = invalid then targetSeries = request.seriesId
+    if direction = 1 and (targetSeries <> navigation.nextSeriesId or targetSeries <> current.nextSeriesId) then return invalid
+    if direction = -1 and (targetSeries <> navigation.previousSeriesId or targetSeries <> current.previousSeriesId) then return invalid
+    target = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if target = invalid or target.seriesId <> targetSeries or (target.pending = true) <> pending then return invalid
+    if not pending and SafeStr(target.item.contentId) <> request.targetId then return invalid
     return target
 end function
 
 function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as Boolean
     target = ResolveVodEpisodeNavigationTarget(request, automatic)
-    if target = invalid then return false
+    if target = invalid or m.vodEpisodeSeasonRequest <> invalid then return false
+    if target.pending = true then return StartVodEpisodeSeasonRequest(request, target, automatic)
+    StartResolvedVodEpisode(request, target, automatic)
+    return true
+end function
+
+sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Boolean)
     m.player.episodeNavigation = {}
     if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
     RetireVodDetailProbe()
+    m.vodDetailSeasonIdx = target.seasonIndex
     m.vodDetailEpisodeIdx = target.index
+    m.vodEpisodeParentId = target.seriesId
     m.vodDetailItem = target.item
     m.vodDetailData = target.item
-    StartVodPlayback(target.item, true, request.seriesId)
+    StartVodPlayback(target.item, true, target.seriesId)
+end sub
+
+function StartVodEpisodeSeasonRequest(request as Object, target as Object, automatic as Boolean) as Boolean
+    scene = m.top.GetScene()
+    if scene = invalid or scene.dialog <> invalid then return false
+    dlg = CreateObject("roSGNode", "StandardMessageDialog")
+    if dlg = invalid then return false
+    task = Api_OpTask("itemData", {contentId:target.seriesId,itemType:"0"})
+    if task = invalid then return false
+    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
+    if not task.ObserveField("rawResp", "OnVodEpisodeSeasonResponse") or not task.ObserveField("error", "OnVodEpisodeSeasonError") or not dlg.ObserveField("buttonSelected", "OnVodEpisodeSeasonCancel") or not dlg.ObserveField("wasClosed", "OnVodEpisodeSeasonCancel")
+        RetireVodEpisodeSeasonRequest()
+        return false
+    end if
+    dlg.title = "Cargando temporada"
+    dlg.message = ["Buscando episodios de la temporada seleccionada."]
+    dlg.buttons = ["Cancelar"]
+    scene.dialog = dlg
+    task.control = "RUN"
     return true
 end function
+
+sub RetireVodEpisodeSeasonRequest()
+    owner = m.vodEpisodeSeasonRequest
+    m.vodEpisodeSeasonRequest = invalid
+    if owner = invalid then return
+    owner.task.UnobserveField("rawResp")
+    owner.task.UnobserveField("error")
+    owner.task.control = "STOP"
+    owner.dialog.UnobserveField("buttonSelected")
+    owner.dialog.UnobserveField("wasClosed")
+    owner.dialog.close = true
+end sub
+
+sub OnVodEpisodeSeasonCancel(event as Object)
+    owner = m.vodEpisodeSeasonRequest
+    sender = event.GetRoSGNode()
+    if owner = invalid or sender = invalid then return
+    if not owner.dialog.IsSameNode(sender) then return
+    FinishVodEpisodeSeasonRequest(owner, invalid)
+end sub
+
+sub OnVodEpisodeSeasonResponse(event as Object)
+    owner = m.vodEpisodeSeasonRequest
+    sender = event.GetRoSGNode()
+    if owner = invalid or sender = invalid then return
+    if not owner.task.IsSameNode(sender) then return
+    FinishVodEpisodeSeasonRequest(owner, Api_ParseOp(event.GetData()))
+end sub
+
+sub OnVodEpisodeSeasonError(event as Object)
+    owner = m.vodEpisodeSeasonRequest
+    sender = event.GetRoSGNode()
+    if owner = invalid or sender = invalid then return
+    if not owner.task.IsSameNode(sender) then return
+    FinishVodEpisodeSeasonRequest(owner, invalid)
+end sub
+
+sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
+    ' La respuesta sólo puede completar la intención aún visible y vigente.
+    scene = m.top.GetScene()
+    dialogOwned = false
+    if scene <> invalid and scene.dialog <> invalid
+        dialogOwned = owner.dialog.IsSameNode(scene.dialog) and owner.dialog.wasClosed <> true
+    end if
+    RetireVodEpisodeSeasonRequest()
+    if m.player = invalid or not m.player.visible then return
+    request = owner.request
+    if request.epoch <> m.vodEpisodeNavigationEpoch or request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
+    valid = m.top.visible = true and dialogOwned and owner.scope <> invalid and owner.scope = CurrentWatchScope() and owner.scope = m.vodPlaybackScope and m.vodDetailSeries <> invalid
+    if valid then valid = owner.titleId = SafeStr(m.vodDetailSeries.contentId)
+    if valid and owner.automatic then valid = owner.mode = VodNextEpisodeMode()
+    target = invalid
+    if valid then target = ResolveVodEpisodeNavigationTarget(request, owner.automatic)
+    if target <> invalid and target.pending = true and target.seriesId = owner.target.seriesId and target.seasonIndex = owner.target.seasonIndex and Type(data) = "roAssociativeArray"
+        ad = data.assetData
+        if ad = invalid then ad = data
+        if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = target.seriesId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
+            season = m.vodDetailSeasons[target.seasonIndex]
+            direction = 1
+            if request.direction = "previous" then direction = -1
+            rawEdge = invalid
+            if VodExplicitSeasonNumberMatches(ad, season)
+                rawEdge = ResolveVodRawSeasonBoundary(ad.simpleProgramList, season, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+            end if
+            episodes = []
+            if rawEdge <> invalid
+                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
+                OrderVisibleVodEpisodes(episodes)
+            end if
+            if episodes.Count() > 0
+                candidate = {seasonId:season.seasonId,key:season.key,loaded:true,episodes:episodes}
+                projection = []
+                for i = 0 to m.vodDetailSeasons.Count() - 1
+                    if i = target.seasonIndex then projection.Push(candidate) else projection.Push(m.vodDetailSeasons[i])
+                end for
+                admitted = ResolveVodSeriesNeighbor(projection, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+                if admitted <> invalid and admitted.pending <> true and admitted.seriesId = target.seriesId and SafeStr(admitted.item.contentId) = rawEdge
+                    season.episodes = episodes
+                    season.loaded = true
+                    season.failed = false
+                    StartResolvedVodEpisode(request, admitted, owner.automatic)
+                    return
+                end if
+            end if
+        end if
+    end if
+    if owner.automatic then ClosePlayer()
+end sub
 
 sub OnPlayerMenuAction(event as Object)
     act = SafeStr(event.GetData())
@@ -4736,14 +5119,16 @@ sub Select_()
                 PinDispatch()
             end if
         else if m.gridState = "error" and IsVodSection(m.NAV[m.navIdx].id)
-            LoadItemsForCurrentCategory()
+            LoadItemsForCurrentCategory(false)
         else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
             MaybeLoadMoreVod()
             RenderHeader()
         else if m.gridState = "ready" and m.items.Count() > 0
             m.region  = "grid"
             retainedPartial = IsVodSection(m.NAV[m.navIdx].id) and m.vodFailedPage <> invalid
-            if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+            retainedCached = false
+            if m.vodCacheActiveKey <> invalid then retainedCached = HasCurrentVodCacheFocus()
+            if (not retainedPartial and not retainedCached) or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
                 m.gridIdx = 0
                 m.rowOffset = 0
             end if
@@ -5170,6 +5555,10 @@ sub RetireCatalogContext()
     m.itemCache = {}
     m.catCacheOrder = []
     m.itemCacheOrder = []
+    m.vodPageCache = invalid
+    m.vodPageCacheOrder = []
+    m.vodCacheActiveKey = invalid
+    m.vodCacheFocusRestoring = false
     m.categories = []
     m.rawItems = []
     m.items = []

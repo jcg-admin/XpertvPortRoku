@@ -190,7 +190,7 @@ una alternativa soportada.
      - parcial
      - application-state-restoration / Catalog/Video
      - Guardas de intento, foco y progreso locales. Guardar/liberar dueño, sin audio oculto; restaurar origen/consulta/temporada.
-     - PR37 integrado; dc24aecd/9bbeeadc revocan reproducción al cambiar cuenta (69/69 alcance previo); 88e40550 revoca catálogo y búsqueda, 13/13 dirigidos. Restauración integral y físico pendientes.
+     - PR37 y dc24aecd/9bbeeadc revocan reproducción (69/69 previo); 88e40550 catálogo/búsqueda 13/13. e2fbd011 restaura ID único y offset acotado de VOD en alcance vigente (24/24); duplicado/ausente vuelve al primero. Físico NOT_RUN.
    * - VID-01 / P0
      - defecto físico abierto
      - playback-track-controls / Video
@@ -230,12 +230,12 @@ una alternativa soportada.
      - defecto físico abierto
      - audio-track-ownership / Audio
      - LAB0011 cambio efectivo no acreditado; 27a571e8 y 35c867e1 UI/PMT. Película multitrack: activo confirmado y audible, minuto conservado.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - 87682a2c resumen muestra pista observada o no confirmada, distingue inventario disponible y pendiente: 12/12 local. Audio oído/idioma físico y aceptación pendientes.
    * - AUD-02 / P0
      - defecto físico abierto
      - audio-track-ownership / Audio/Media
      - run_audio_menu_owner.mjs y fallo físico reportado. Serie multitrack: disponible/solicitada/activa diferenciadas, recuperación efectiva.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. LAB-0011 fallo reportado; posterior NOT_RUN; aceptación pendiente.
+     - 87682a2c resumen VOD observado 12/12 local; no transfiere prueba de cambio real de pista, audibilidad ni idioma en serie. Físico NOT_RUN.
    * - SUB-01 / P0
      - defecto físico abierto
      - subtitle-position-boundary / Audio
@@ -250,12 +250,12 @@ una alternativa soportada.
      - parcial
      - catalog-presentation-transform / Catalog
      - a05b5571, aadae28a y 41244a54: número, etiquetas y progreso. ID temporada, orden/nombres fiables, fila horizontal y retorno exacto.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - b3028b25 rail horizontal y foco de temporadas, carga sólo al confirmar destino: 7/7 dirigidos y poblaciones vecinas 124/124 y 40/40 separadas. Geometría/foco físicos NOT_RUN.
    * - SER-02 / P0
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 50d07861 manual; 416b25e8 fin propio misma temporada, sucedido por 86c1af89 oferta opt-in apagada por defecto, Cancelar primero, confirmación explícita del destino vigente. Home 31/31, Ajustes 11/11, preferencia 8/8 separados. Cuenta regresiva automática y cruce de temporada pendientes; físico NOT_RUN.
+     - 4e1a3ef1 modo opt-in 10 s; 609d1b9c/7158b6a0 navegan límites de temporadas adyacentes ya cargadas mediante padre+hijo exactos: Home59/59, menú12/12, progreso45/45 separados. a5afebe6 añade carga asíncrona de temporada adyacente conocida con dueño validado: Home73/73, menú13/13, terminal47/47. 8267527b caracteriza el extremo original antes de admitir: Home84/84 y regresiones47/47, poblaciones separadas. Físico NOT_RUN.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -265,7 +265,7 @@ una alternativa soportada.
      - parcial
      - catalog-pagination-owner / Catalog/Library
      - Propiedad de páginas/resultados retenidos; caché completa no acreditada. Medir límites, deduplicación, scroll, caché fría/caliente, cancelación.
-     - Caché Live acotada previa; 88e40550 retira dueños/filas/búsqueda y estado Live al cambiar cuenta (13/13 dirigidos). Rendimiento, caché VOD y físico pendientes.
+     - 26f29dab instantáneas VOD por cuenta/columna/género, 4 entradas/128 filas/120 s (16/16); e2fbd011 restaura foco de ID único y offset acotado (24/24), fallback primer elemento si duplicado/ausente. Rendimiento/red/físico pendientes.
    * - CAT-03 / P0
      - parcial
      - catalog-pagination-owner / Catalog
@@ -300,7 +300,7 @@ una alternativa soportada.
      - existente válido por corte
      - architecture-rtm-boundary / Build/Quality
      - LAB0012 construcción privada y cuatro admisiones; PR33 develop. Evidencia por candidato, CRC/SHA/inventario, instalación y físico separados.
-     - LAB-0012 congelado; PR33–37 integrados. CI pública local y Roku PASS en ffdee3c3 (replay 362/362); no se transfieren al corte 830bb7c8. Verificación combinada actual, hosted y físico pendientes. LAB-0013 no seleccionado.
+     - LAB-0012 congelado; PR38 integrado cb41985d. RTM ce13b73c strict PASS/VISTA PREVIA. ae841d93 sólo evidencia dirigida; full combinado/hosted y físico pendientes, LAB-0013 no seleccionado.
 
 Conservar vínculo O1 → XPR-REQ-TOBE-ROKU-AUTONOMY → UC-01/UC-02
 → C05/C06 y procedencia histórica; RTM en VISTA PREVIA por ancestro
@@ -397,3 +397,45 @@ terminaron PASS, incluido replay 362/362; no acreditan la revisión
 combinada 830bb7c8. Verificación actual y hosted pendientes; marco
 visible, superposición y foco del mini en dispositivo siguen NOT_RUN.
 No se selecciona LAB-0013 ni se otorga aceptación física.
+
+Corte posterior a PR 38: fb54a997c45412d03a9cdb1565027d90479abacc.
+PR 38 quedó integrado en develop cb41985d. La RTM del corte ce13b73c
+se regeneró y verificó estrictamente (64 hojas, 11 914 filas,
+122 957 celdas, 166 fórmulas, cero errores y dos continuaciones
+lógicas íntegras); 27 etiquetas/19 claves conservadas. El ancestro
+histórico requerido permanece ausente: VISTA PREVIA, no aceptación.
+
+4e1a3ef1 incorpora el modo temporizado de siguiente episodio: exige
+opt-in explícito, cuenta regresiva visible de 10 s, cancelación y
+revalidación del dueño y preferencia antes de avanzar. Conserva los
+modos desactivado y confirmación manual. Expiración, cancelación,
+cambio de modo y temporizador retirado en dispositivo siguen NOT_RUN;
+cruce de temporada pendiente. El rail horizontal b3028b25 obtuvo
+7/7 dirigidos, 124/124 y 40/40 vecinos separados. 26f29dab incorpora
+caché VOD acotada por cuenta/columna/género (4 entradas, 128 filas,
+120 s), 16/16 dirigidos; no acredita rendimiento nativo. El resumen
+de audio observado/no confirmado de 87682a2c obtuvo 12/12 locales,
+sin acreditar audibilidad ni concordancia de idioma. No sumar estas
+poblaciones ni transferir CI de PR 38 al candidato fb54a997. La
+verificación combinada actual permanece pendiente, igual que la
+cualificación física; LAB-0013 no seleccionado y sin paquete nuevo.
+
+Al corte ae841d93e1baba2f98416250c787aa27adcf9f9e, e2fbd011
+recupera foco VOD desde la instantánea de alcance vigente sólo por
+ID inequívoco y acota el offset de fila; si hay duplicado o falta el
+ID, vuelve al primer elemento. 24/24 controles dirigidos. La
+navegación de episodios 609d1b9c admite el límite de temporadas
+adyacentes ya cargadas si la identidad padre e hija es exacta:
+Home 59/59, menú 12/12 y progreso 45/45, poblaciones separadas.
+Después, a5afebe6 (integrado localmente en 51e9e7b0) añade
+el caso de temporada adyacente conocida aún sin cargar. La respuesta
+itemData del Task y diálogo propietarios revalida cuenta, título,
+época y modo, ordena el hijo admitido y retira observadores/STOP
+al cancelar; el aviso retirado no actúa. Home 73/73, menú 13/13,
+terminal nativo simulado 47/47, BSC 132 y Gate 5/5. No se suman a
+las poblaciones anteriores. 8267527b rechaza metadatos explícitos
+contradictorios y extremos originales restringidos, malformados o
+ambiguos sin exigir metadatos ausentes: Home84/84, regresiones de
+temporadas47/47, BSC132 y Gate2/2; no se suman. No hubo proveedor
+ni Roku físico.
+No se selecciona LAB-0013.

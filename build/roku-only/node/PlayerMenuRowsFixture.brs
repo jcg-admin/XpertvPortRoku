@@ -62,6 +62,7 @@ sub Main()
         rows = BuildPlayerMenuRows()
         check_value("No effective selection is not reported as Off", "Sin selección confirmada", rows[3].val)
     end if
+    if m.checkEffectiveSummary then CheckEffectiveAudioSummary()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -109,6 +110,34 @@ sub CheckEpisodeNavigationMenu()
     m.vodSourceInstalled = true : m.top.episodeNavigation.nextId = "following"
     rows = BuildPlayerMenuRows()
     check_value("Both available episode routes carry their exact owner", true, rows.Count() = 9 and rows[8].id = "nextEpisode" and rows[8].episode.targetId = "following" and rows[8].episode.seriesId = "season")
+    m.top.episodeNavigation.nextId = "child"
+    m.top.episodeNavigation.nextSeriesId = "next-season"
+    rows = BuildPlayerMenuRows()
+    check_value("Cross-season menu carries distinct parent despite equal child", true, rows[8].episode.targetId = "child" and rows[8].episode.targetSeriesId = "next-season")
+    m.top.episodeNavigation.nextId = ""
+    m.top.episodeNavigation.nextPending = true
+    rows = BuildPlayerMenuRows()
+    check_value("Unloaded season exposes loading intent without fake child", true, rows[8].episode.targetId = "" and rows[8].episode.targetSeriesId = "next-season" and rows[8].episode.pending = true and rows[8].val = "Cargar episodios")
     m.top.vodContentId = "other"
     check_value("A retired origin cannot advertise a neighbor", 7, BuildPlayerMenuRows().Count())
+end sub
+
+sub CheckEffectiveAudioSummary()
+    m.menuMode = "vod"
+    m.audio = [{kind:"native",label:"Español"},{kind:"native",label:"Inglés"},{kind:"native",label:"Portugués"},{kind:"native",label:"Francés"}]
+    rows = BuildPlayerMenuRows()
+    check_value("Four available native tracks without effective ID are not a default", "Idioma no confirmado (4)", rows[2].val)
+    m.audio = [{kind:"native",label:"Inglés"}]
+    rows = BuildPlayerMenuRows()
+    check_value("One available native track without effective ID remains unconfirmed", "Idioma no confirmado", rows[2].val)
+    m.audio[0].active = true
+    rows = BuildPlayerMenuRows()
+    check_value("Effective audio still names its language", "Inglés", rows[2].val)
+    m.audio = [{kind:"pending",label:"Actualizando pistas…",active:false}]
+    rows = BuildPlayerMenuRows()
+    check_value("Loading audio roster remains explicitly pending", "Actualizando pistas…", rows[2].val)
+    m.menuMode = "live"
+    m.audio = [{kind:"native",label:"Inglés"}]
+    rows = BuildPlayerMenuRows()
+    check_value("Live preserves legacy default summary", "Por defecto", rows[1].val)
 end sub

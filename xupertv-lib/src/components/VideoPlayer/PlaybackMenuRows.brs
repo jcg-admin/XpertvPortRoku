@@ -10,7 +10,16 @@ function BuildPlayerMenuRows() as Object
     subItems = GetSubChoices()
     fmts = ScreenFormats()
     screenVal = fmts[m.screenModeIdx].name
-    audioVal = ActiveLabelOf(audioItems, "Por defecto")
+    audioFallback = "Por defecto"
+    if m.menuMode = "vod"
+        for each item in audioItems
+            if item.kind = "native" or item.kind = "tsidx"
+                audioFallback = "Idioma no confirmado"
+                exit for
+            end if
+        end for
+    end if
+    audioVal = ActiveLabelOf(audioItems, audioFallback)
     if audioItems.Count() > 1 then audioVal = audioVal + " (" + audioItems.Count().ToStr() + ")"
     subVal = ActiveLabelOf(subItems, "Sin selección confirmada")
     if subItems.Count() > 1 and subItems[0].active = true
@@ -52,8 +61,14 @@ function BuildPlayerMenuRows() as Object
         rows.Push({ id: "exit",      label: "Salir del video",     val: "Volver",  hasSub: false })
         episode = m.top.episodeNavigation
         if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
-            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,direction:"previous"}})
-            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,direction:"next"}})
+            previousSeries = SafeStr(episode.previousSeriesId)
+            if previousSeries = "" then previousSeries = episode.seriesId
+            nextSeries = SafeStr(episode.nextSeriesId)
+            if nextSeries = "" then nextSeries = episode.seriesId
+            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,targetSeriesId:previousSeries,direction:"previous"}})
+            if episode.previousPending = true and previousSeries <> episode.seriesId then rows.Push({id:"previousEpisode",label:"Temporada anterior",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:previousSeries,pending:true,direction:"previous"}})
+            if episode.nextPending = true and nextSeries <> episode.seriesId then rows.Push({id:"nextEpisode",label:"Temporada siguiente",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:nextSeries,pending:true,direction:"next"}})
+            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,targetSeriesId:nextSeries,direction:"next"}})
         end if
     end if
     return rows

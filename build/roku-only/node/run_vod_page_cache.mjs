@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+const [source,brs]=process.argv.slice(2);
+const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
+const code=["CurrentVodPageCacheKey","RememberVodPageCache","RestoreVodPageCache","StoreCatalogCacheEntry"].map(n=>routine(home,n)).filter(Boolean);
+if (!routine(home,"CurrentVodPageCacheKey")) code.push(`function CurrentVodPageCacheKey() as Dynamic
+ return invalid
+end function
+sub RememberVodPageCache(key as Dynamic, now as Integer)
+end sub
+function RestoreVodPageCache(now as Integer) as Boolean
+ return false
+end function`);
+code.push(routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"));
+for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible"]) {
+ const block=routine(home,name);
+ if (block) code.push(block);
+}
+if (!routine(home,"RememberVodCacheFocus")) code.push("sub RememberVodCacheFocus()\nend sub", "function HasCurrentVodCacheFocus() as Boolean\nreturn false\nend function");
+const viewport=readFileSync(join(source,"source/CatalogViewport.brs"),"utf8");
+code.push(routine(viewport,"CatalogViewportOffset"),routine(context,"WatchContextId"));
+const response=routine(home,"OnVodPageResp");
+if (routine(home,"VodCacheFocusId")) {
+ const select=routine(home,"Select_");
+ const enter=routine(home,"EnterContent");
+ assert.match(select,/not retainedPartial and not retainedCached/);
+ assert.match(enter,/id = "home" and not retainedCached/);
+ assert.match(routine(home,"EnsureRowVisible"),/RememberVodCacheFocus\(\)/);
+}
+assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("VodPageValidationError("));
+assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveVodPageProgress("));
+const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
+try {
+ const script=join(work,"Probe.brs");
+ writeFileSync(script,[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
+ assert.equal(result.status,0,result.stderr);
+ assert.equal(result.stderr,"");
+ console.log(result.stdout);
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(24).fill("PASS"));
+} finally {rmSync(work,{recursive:true,force:true});}

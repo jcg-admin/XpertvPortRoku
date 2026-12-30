@@ -1217,6 +1217,166 @@ del ZIP, resultado por paso, entorno y tiempo; si falla, distinguir
 primera capa observable y condición desconocida. No publicar evidencia
 privada. Cualificación final y publicación estable siguen reservadas.
 
+Extensión de oráculos UX para un futuro laboratorio
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La siguiente extensión de la matriz conserva el resultado histórico de
+cada laboratorio. LAB-0012 es inmutable: su ZIP privado y recibo se
+vinculan únicamente a la fuente 2629b7a4 y herramientas 06d7791b.
+No se le atribuyen las correcciones posteriores. El corte ce13b73c
+sólo prepara criterios para el siguiente candidato; LAB-0013 no está
+seleccionado, construido, admitido ni autorizado para instalar.
+Antes de ejecutar, Calidad debe confirmar el nuevo SHA de fuente,
+herramientas, admisiones y archivos Modelo B, y Dirección debe
+autorizar instalación y eventual retorno por separado. No reutilizar
+las huellas anteriores para validar otro ZIP.
+
+.. list-table:: Casos adicionales de observación individual
+   :header-rows: 1
+   :widths: 16 44 30 10
+
+   * - Criterio
+     - Secuencia y oráculo
+     - Registro mínimo
+     - Estado
+   * - UX-03/04, VIEWPORT
+     - Reproducir un VOD compatible y observar avance; volver a ficha
+       desde fullscreen. Observar una sola pausa efectiva, imagen
+       retenida visible dentro de apertura 16:9 (sin poster en lugar
+       del frame), fondo opaco fuera de ella y ausencia de OSD residual.
+       Navegar con D-pad por acciones/ficha sin mover el Video ni
+       emitir transporte. Volver explícitamente a fullscreen: recuperar
+       foco, geometría y avance desde posición retenida; cerrar ficha
+       sin audio oculto. Realizar en HD y FHD si el equipo permite
+       ambos; medir recorte/z-order, zona segura y legibilidad. No
+       clasificar como mini en movimiento una imagen pausada.
+     - Modelo, OS, resolución de interfaz y salida separadas, posición
+       observada antes/tras volver, control focal, frame visible,
+       ausencia de audio oculto y continuidad. Si no hay HD o FHD
+       disponible, ese caso queda NOT_RUN.
+     - NOT_RUN
+   * - UX-05, RES-01, SEC-01
+     - Usar dos cuentas de prueba autorizadas A/B que compartan IDs
+       de contenido/episodio pero tengan progreso diferencial. Guardar
+       progreso, favorito y último canal en A, iniciar sesión B;
+       repetir su mismo ID y verificar que no aparece dato, imagen o
+       fila de A. Cambiar cuenta durante carga de catálogo y durante
+       modal PIN; respuesta/confirmación retirada no debe actuar en B.
+       Volver a A y comprobar su estado sin migrar legado ambiguo.
+     - Alias A/B y C1 (no identidades reales), marcas de posición
+       observadas, filtros/filas, modal retirado, instante relativo de
+       cambio y resultado por acción. Si las cuentas no comparten ID,
+       dejar NOT_RUN el control de identidad coincidente.
+     - NOT_RUN
+   * - LIVE-01
+     - En A y B confirmar canales distintos, cerrar y reabrir por
+       separado. El último canal pertenece sólo a su cuenta vigente;
+       si el canal no es elegible, no sintonizar automáticamente.
+       Cambiar cuenta durante la petición y observar que la respuesta
+       retirada no sobrescribe el canal confirmado. No usar el nombre de
+       tarjeta como prueba de sintonía: confirmar imagen/sonido/avance.
+     - Alias de canal, cuenta, selección/foco, propietario observado
+       y avance previo/posterior; no copiar ID de proveedor ni URL.
+     - NOT_RUN
+   * - SET-01/02
+     - En A, comprobar memoria de progreso/favoritos/último canal y
+       cancelar el borrado explícito: sin cambios. Sólo con datos de
+       prueba y autorización de borrado, confirmar la operación de A
+       y volver a B: conservar sus registros. Regresar a A y comprobar
+       únicamente lo que la acción anuncia que borra. Si existe
+       legado, no migrarlo ni borrarlo; no sustituir esta prueba por
+       una limpieza indiscriminada ni una restauración general.
+     - Alias de cuenta, campos observados antes y después,
+       confirmación/cancelación, conservación de B y legado.
+       Si no se autoriza borrar, la confirmación queda NOT_RUN.
+     - NOT_RUN
+   * - SER-02
+     - Con episodios consecutivos y permitidos de una misma temporada,
+       confirmar que con preferencia desactivada no aparece oferta
+       automática al finalizar. Activarla, terminar episodio y probar
+       Cancelar (foco inicial en Cancelar, sin nuevo intento). Repetir
+       y aceptar explícitamente: destino exacto y una sola petición,
+       progreso del anterior conservado. Cambiar cuenta o salir
+       mientras se ofrece: no activar destino del dueño retirado.
+       Último episodio o destino restringido: sin oferta ficticia.
+       Seleccionar explícitamente modo temporizado: observar 10 s
+       de cuenta regresiva y una transición sólo al expirar; repetir
+       cancelando antes del plazo, cambiando el modo o retirando el
+       dueño antes de expirar, sin nuevo intento. Comprobar que un
+       temporizador retirado no activa el sucesor; repetir en modo
+       manual y desactivado. No adjudicar por simulación la precisión
+       temporal del equipo. En temporadas adyacentes ya cargadas,
+       probar anterior en el primer episodio y siguiente en el último,
+       con padre+hijo inequívocos: una sola transición al destino
+       permitido exacto y progreso por temporada. Destino ambiguo,
+       ausente o restringido no debe iniciar otro intento. Por separado,
+       cuando se conoce la temporada adyacente aún no cargada, confirmar
+       el destino y observar una única solicitud de detalle del dueño;
+       al responder, comprobar identidad padre/hijo, orden y modo
+       vigentes antes de iniciar. Cancelar durante la espera o sustituir
+       cuenta/título: retirar la petición; ningún aviso tardío inicia
+       reproducción ni cambia progreso. Si el dato es inválido o no
+       hay hijo permitido, no inventar un destino. Repetir con metadatos
+       explícitos contradictorios o un capítulo restringido o ambiguo
+       ubicado en el extremo original: no saltar ese límite. Ausencia
+       de metadatos opcionales no implica conflicto. No atribuir el
+       PASS sintético a respuesta real de proveedor ni a Roku.
+     - Preferencia/modo antes/después de reabrir, opción focal, tiempo
+       observado de expiración/cancelación, posición final, número de
+       transiciones y destino por alias.
+     - NOT_RUN
+   * - SER-01, CAT-02
+     - Recorrer temporadas horizontalmente: las flechas cambian foco,
+       OK confirma una temporada y sólo entonces solicita sus filas.
+       Volver a un resultado VOD validado por la misma cuenta, columna
+       y género dentro de 120 s; verificar contenido, foco y estado:
+       elegir una tarjeta única, desplazar filas y regresar, comprobar
+       identidad y offset dentro de la ventana. Con ID duplicado o
+       ausente, foco inicial en la primera fila válida; nunca inferir
+       identidad por posición anterior. No inferir ahorro sin observar
+       la petición. Variar más de cuatro
+       contextos o 128 filas y dejar expirar el lapso; la caché no debe
+       sustituir una petición/reintento vigente ni cruzar cuentas.
+     - Alias de temporada y página, foco, número de solicitudes
+       observado (sin URL), tiempo frío/caliente y expiración.
+       Si no se puede observar tráfico autorizado, el acierto de
+       caché o la reducción de solicitudes queda NOT_RUN.
+     - NOT_RUN
+   * - AUD-01/02, SUB-01/02
+     - Con fuente de prueba multitrack y SRT conocido, alternar pistas
+       de película y episodio. Distinguir inventario, selección
+       solicitada, pista efectiva y audio realmente oído (idioma
+       reconocible mediante contenido de prueba). Seleccionar SRT,
+       observar glifos visibles (incluidos acentos), contraste y zona
+       segura, cambio de tamaño y sincronía de cue con posición real.
+       Seek adelante/atrás, cambio de origen y desactivación: texto
+       retirado desaparece; reloj desconocido no muestra cue de cero.
+       Si el equipo no permite confirmar pista efectiva, no inferirla
+       por etiqueta ni por silencio.
+     - Alias de pista/cue sin transcripción del contenido, tiempo
+       observado, configuración de subtítulos, audio oído, glifo,
+       concordancia temporal y estado tras seek.
+     - NOT_RUN
+
+El caso previo al cambio de cuenta debe emplear registros de prueba,
+no datos de una cuenta ajena ni credenciales divulgadas. No provocar
+fallos mediante acceso a redes o servicios no autorizados. Si el
+equipo pierde acceso, la aplicación se cierra, aparece contenido de
+otra cuenta o no puede confirmarse la integridad del candidato,
+detener el recorrido afectado y preservar el hallazgo. No forzar
+reintentos ni reinstalaciones para convertir una prueba fallida en
+PASS; registrar cada intento con resultado y alcance.
+
+Para cada ejecución conservar el SHA del ZIP autorizado, fuente y
+fecha, perfil de dispositivo (modelo/OS/resolución), caso y pasos,
+resultado PASS/FAIL/PARTIAL/NOT_RUN con motivo, propietario de la
+observación y revisión independiente. No almacenar IP, serial,
+cuenta real, contraseña/PIN, URLs, tokens, títulos privados, capturas
+o audio del contenido en el repositorio. La evidencia puede quedar
+en expediente privado con huella y descripción depurada, previa
+autorización. El replay local y los arneses no reemplazan estos
+oráculos de imagen, mando, sonido, persistencia ni aislamiento físico.
+
 Procedimiento manual reproducible en Git Bash
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

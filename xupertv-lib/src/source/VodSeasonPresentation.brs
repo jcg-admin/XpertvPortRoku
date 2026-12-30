@@ -183,3 +183,122 @@ function ResolveVodEpisodeNeighbor(season as Dynamic, contentId as String, serie
     if count <> 1 then return invalid
     return {item:target,index:targetIndex}
 end function
+
+function ResolveVodSeriesNeighbor(seasons as Object, seasonIndex as Integer, contentId as String, seriesId as String, direction as Integer, validId as Dynamic, admitRow as Dynamic) as Dynamic
+    if seasonIndex < 0 or seasonIndex >= seasons.Count() then return invalid
+    source = seasons[seasonIndex]
+    same = ResolveVodEpisodeNeighbor(source, contentId, seriesId, direction, validId, admitRow)
+    if same <> invalid
+        same.seasonIndex = seasonIndex
+        same.seriesId = seriesId
+        return same
+    end if
+    if source.loaded <> true or SafeStr(source.seasonId) <> seriesId or not validId(seriesId) then return invalid
+    if direction <> 1 and direction <> -1 then return invalid
+    if Type(source.episodes) <> "roArray" or source.episodes.Count() = 0 then return invalid
+    boundary = 0
+    if direction = 1 then boundary = source.episodes.Count() - 1
+    origin = source.episodes[boundary]
+    if Type(origin) <> "roAssociativeArray" or not validId(origin.contentId) or SafeStr(origin.contentId) <> contentId or not admitRow(origin) then return invalid
+    occurrences = 0
+    for each row in source.episodes
+        if Type(row) = "roAssociativeArray" and validId(row.contentId) and SafeStr(row.contentId) = contentId then occurrences += 1
+    end for
+    if occurrences <> 1 then return invalid
+    targetSeasonIndex = seasonIndex + direction
+    if targetSeasonIndex < 0 or targetSeasonIndex >= seasons.Count() then return invalid
+    targetSeason = seasons[targetSeasonIndex]
+    targetSeries = SafeStr(targetSeason.seasonId)
+    if not validId(targetSeason.seasonId) or targetSeries = seriesId then return invalid
+    sourceNumber = VodSeasonNumericSortKey(source)
+    targetNumber = VodSeasonNumericSortKey(targetSeason)
+    if sourceNumber = "" or targetNumber = "" or Len(sourceNumber) > 5 or Len(targetNumber) > 5 then return invalid
+    if Val(sourceNumber) < 1 or Val(targetNumber) < 1 or Val(targetNumber) <> Val(sourceNumber) + direction then return invalid
+    sourceCount = 0 : targetCount = 0 : sourceNumberCount = 0 : targetNumberCount = 0
+    for each season in seasons
+        if SafeStr(season.seasonId) = seriesId then sourceCount += 1
+        if SafeStr(season.seasonId) = targetSeries then targetCount += 1
+        number = VodSeasonNumericSortKey(season)
+        if number = sourceNumber then sourceNumberCount += 1
+        if number = targetNumber then targetNumberCount += 1
+    end for
+    if sourceCount <> 1 or targetCount <> 1 or sourceNumberCount <> 1 or targetNumberCount <> 1 then return invalid
+    if targetSeason.loaded <> true
+        if Type(targetSeason.episodes) <> "roArray" or targetSeason.episodes.Count() <> 0 then return invalid
+        return {pending:true,seasonIndex:targetSeasonIndex,seriesId:targetSeries}
+    end if
+    if Type(targetSeason.episodes) <> "roArray" or targetSeason.episodes.Count() = 0 then return invalid
+    targetIndex = 0
+    if direction = -1 then targetIndex = targetSeason.episodes.Count() - 1
+    target = targetSeason.episodes[targetIndex]
+    if Type(target) <> "roAssociativeArray" or not validId(target.contentId) or not admitRow(target) then return invalid
+    targetId = SafeStr(target.contentId)
+    occurrences = 0
+    for each row in targetSeason.episodes
+        if Type(row) = "roAssociativeArray" and validId(row.contentId) and SafeStr(row.contentId) = targetId then occurrences += 1
+    end for
+    if occurrences <> 1 then return invalid
+    return {item:target,index:targetIndex,seasonIndex:targetSeasonIndex,seriesId:targetSeries}
+end function
+
+function VodExplicitSeasonNumberMatches(row as Object, season as Object) as Boolean
+    ' Sólo las variantes de número ya reconocidas por la agrupación.
+    expected = VodSeasonNumericSortKey(season)
+    for each field in ["seasonNumber", "season", "seasonNum", "seasonNo", "seriesNo"]
+        value = row[field]
+        if value <> invalid
+            hasValue = true
+            if Type(value) = "String" or Type(value) = "roString" then hasValue = value.Trim() <> ""
+            if hasValue
+                kind = LCase(Type(value))
+                if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return false
+                return VodSeasonNumericSortKey({key:SafeStr(value)}) = expected
+            end if
+        end if
+    end for
+    return true
+end function
+
+function ResolveVodRawSeasonBoundary(rows as Object, season as Object, direction as Integer, validId as Dynamic, admitRow as Dynamic) as Dynamic
+    if rows.Count() = 0 then return invalid
+    ordered = []
+    numbered = false
+    unplacedRejected = false
+    for each row in rows
+        if Type(row) <> "roAssociativeArray" then return invalid
+        if not VodExplicitSeasonNumberMatches(row, season) then return invalid
+        parent = row.seriesContentId
+        if parent <> invalid
+            if not validId(parent)
+                if Type(parent) <> "String" and Type(parent) <> "roString" then return invalid
+                if parent.Trim() <> "" then return invalid
+            else if SafeStr(parent) <> SafeStr(season.seasonId)
+                return invalid
+            end if
+        end if
+        orderKey = VodEpisodeOrderKey(row)
+        if orderKey <> ""
+            numbered = true
+        else if not validId(row.contentId) or not admitRow(row)
+            unplacedRejected = true
+        end if
+        ordered.Push(row)
+    end for
+    ' Una fila descartada sin posición no acredita que esté fuera del borde.
+    if numbered and unplacedRejected then return invalid
+    OrderVisibleVodEpisodes(ordered)
+    index = 0
+    if direction = -1 then index = ordered.Count() - 1
+    edge = ordered[index]
+    if not validId(edge.contentId) or not admitRow(edge) then return invalid
+    edgeId = SafeStr(edge.contentId)
+    edgeNumber = VodEpisodeOrderKey(edge)
+    identityCount = 0
+    numberCount = 0
+    for each row in ordered
+        if validId(row.contentId) and SafeStr(row.contentId) = edgeId then identityCount += 1
+        if edgeNumber <> "" and VodEpisodeOrderKey(row) = edgeNumber then numberCount += 1
+    end for
+    if identityCount <> 1 or numberCount > 1 then return invalid
+    return edgeId
+end function
