@@ -3406,18 +3406,40 @@ sub RenderTrackPanel()
             bg.translation = [columnX + 24, y]
             bg.width = 712 : bg.height = 68
             bg.color = Tern(focused, "0x174D76FF", "0x081321FF")
+            badge = ""
+            if item.pending = true or item.kind = "pending"
+                badge = "CARGANDO"
+            else if item.kind = "unavailable"
+                badge = "NO DISP."
+            else if item.active = true
+                if item.kind = "native" then badge = "ACTIVA"
+                if item.kind = "srt" or item.kind = "tsidx" then badge = "ELEGIDA"
+                if item.kind = "off" then badge = "APAGADOS"
+            end if
+
             label = m.playerMenu.CreateChild("Label")
             label.translation = [columnX + 45, y]
-            label.width = 670 : label.height = 68
+            label.width = Tern(badge <> "", 470, 670)
+            label.height = 68
             label.font = FormatMenuText("", 23, focused)
             label.vertAlign = "center" : label.ellipsisText = "..."
             label.color = Tern(focused, "0xFFFFFFFF", "0xE2E8F0FF")
-            prefix = ""
-            if item.active = true and item.pending <> true
-                if item.kind = "native" then prefix = "Activa: "
-                if item.kind = "srt" or item.kind = "tsidx" or item.kind = "off" then prefix = "Seleccionada: "
+            label.text = SafeStr(item.label)
+
+            ' La evidencia no comparte el espacio del idioma ni el foco.
+            if badge <> ""
+                badgeBg = m.playerMenu.CreateChild("Rectangle")
+                badgeBg.translation = [columnX + 540, y + 12]
+                badgeBg.width = 172 : badgeBg.height = 44
+                badgeBg.color = Tern(focused, "0x101F38FF", "0x174D76FF")
+                badgeLabel = m.playerMenu.CreateChild("Label")
+                badgeLabel.translation = [columnX + 540, y]
+                badgeLabel.width = 172 : badgeLabel.height = 68
+                badgeLabel.horizAlign = "center" : badgeLabel.vertAlign = "center"
+                badgeLabel.font = FormatMenuText("", 18, true)
+                badgeLabel.color = THEME_ACCENT_LT()
+                badgeLabel.text = badge
             end if
-            label.text = prefix + SafeStr(item.label)
         end for
     end for
     hint = m.playerMenu.CreateChild("Label")
