@@ -454,6 +454,31 @@ motor (58 pruebas de medios, nueve documentales, 26 aserciones
 BRS y 17 integraciones Linux) no acreditan CI hospedada de esa
 rama ni Roku físico.
 
+Secuencia de comprobación y credencial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La primera ejecución alojada sigue siendo evidencia de rechazo:
+``verify`` no encontró el pin externo y ``stage`` no corrió. No
+equivale a un despliegue ni a una verificación de permisos. Dirección
+comprueba primero la protección de la rama y del ambiente y fija el
+OID confiable. Ejecuta y verifica la fase sin credencial; sólo después
+puede configurar el PAT transitorio en el ambiente aprobado para la
+fase de escritura. No cambiar el controlador congelado ni el ancla
+experimental para lograr que un control pase. Si el pin deja de
+coincidir, detener la ejecución y conservar la revisión original.
+
+Para la futura alternativa App, la
+`documentación oficial de emisión <https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app>`_
+explica que el token de instalación caduca en una hora. La concesión
+debe enumerar el repositorio y los permisos indispensables. La
+`API oficial de instalaciones <https://docs.github.com/en/rest/apps/installations#revoke-an-installation-access-token>`_
+permite revocarlo con ``DELETE /installation/token``. Documentar el
+resultado de revocación sin conservar ni imprimir la credencial.
+El broker y cualquier workflow reutilizable deben verificarse sin
+ejecutar código del PR con permisos de escritura, y fijar por SHA
+la definición confiable. Un control local del contrato no prueba
+la política efectiva del ambiente alojado.
+
 Contrato del publicador y riesgos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
