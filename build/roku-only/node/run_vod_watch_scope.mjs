@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join} from "node:path";
 const [source,brs]=process.argv.slice(2);
 const path=join(source,"source/WatchPersistenceContext.brs");
 const context=existsSync(path)?readFileSync(path,"utf8").replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,""):`
@@ -31,7 +31,7 @@ const work=mkdtempSync(join(tmpdir(),"xpr-watch-scope-"));
 try {
  const script=join(work,"Probe.brs");
  writeFileSync(script,[context,fakeDigest,body,...["VodWatchScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
- const result=spawnSync(resolve(brs),["-r",work,script],{encoding:"utf8",timeout:15000});
+ const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
