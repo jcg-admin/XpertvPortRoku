@@ -3546,13 +3546,21 @@ end sub
 sub ClosePlayer(restoreFocus = true as Boolean)
     if not m.player.visible or m.closingPlayer then return
     m.closingPlayer = true
+    if m.vodDetailMode <> "" and m.vodDetailItem <> invalid and m.lastVodPlaybackItem <> invalid
+        originTitle = SafeStr(m.lastVodPlaybackItem.contentId)
+        originSeries = ""
+        if m.lastVodPlaybackSeriesMode then originSeries = SafeStr(m.lastVodPlaybackSeriesId)
+        if originTitle <> "" and originTitle = SafeStr(m.vodDetailItem.contentId) and originTitle = m.player.vodContentId and originSeries = m.player.vodSeriesContentId
+            m.player.CallFunc("CommitVodReturnProgress", originTitle, originSeries)
+        end if
+    end if
     RecoveryCancel()
-    m.player.visible = false
     m.livePreviewOwner = invalid
     m.switchingLive = false
     m.pendingLiveSave = invalid
     m.startupPlayback = false
     m.player.control = "stop"
+    m.player.visible = false
     m.player.detectedVideoFormat = ""
     m.player.detectedVideoCodec = ""
     m.player.detectedAudioFormat = ""
