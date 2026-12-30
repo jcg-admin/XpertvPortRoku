@@ -2597,7 +2597,13 @@ sub RenderVodPlayableDetail(g as Object)
     SetupVodDetailPoster(poster, item, data, 400, 600)
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
-    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
+    fallback = "Sin título"
+    if m.vodDetailMode = "episode"
+        number = VodVisibleNumber(EpisodeNumberText(item), item.contentId)
+        if number = "" and m.vodDetailEpisodeIdx <> invalid and m.vodDetailSeasons.Count() > 0 then number = (m.vodDetailEpisodeIdx + 1).ToStr()
+        if number <> "" then fallback = "Episodio " + number
+    end if
+    title.text = VodDetailTitle(item, data, fallback) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
     meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
@@ -2612,7 +2618,7 @@ sub RenderVodPlayableDetail(g as Object)
     synopsis.wrap = true : synopsis.maxLines = 10
     AddVodTechnicalTags(g, item, data, 560, 570)
     if m.vodDetailMode = "episode"
-        ep = EpisodeNumberText(item) : season = EpisodeSeasonKey(item)
+        ep = VodVisibleNumber(EpisodeNumberText(item), item.contentId) : season = VodVisibleNumber(EpisodeSeasonKey(item))
         episodeLine = ""
         if season <> "" then episodeLine = "Temporada " + season
         if ep <> ""
@@ -2704,7 +2710,12 @@ sub RenderVodSeriesDetail(g as Object)
         row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
         label = g.CreateChild("Label")
         label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
-        label.text = SafeStr(m.vodDetailSeasons[i].name) : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
+        seasonLabel = "Temporada sin número"
+        group = m.vodDetailSeasons[i]
+        if group.key = "" and group.seasonId = invalid then seasonLabel = "Episodios"
+        number = VodVisibleNumber(SafeStr(group.key), group.seasonId)
+        if number <> "" then seasonLabel = "Temporada " + number
+        label.text = seasonLabel : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
     end for
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
@@ -2746,9 +2757,14 @@ sub RenderVodSeriesDetail(g as Object)
         thumb = g.CreateChild("Poster")
         thumb.translation = [482, y + 6]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
-        epNo = EpisodeNumberText(ep)
-        epName = VodDetailTitle(ep, invalid)
-        if epNo <> "" then epName = "E" + epNo + "  ·  " + epName
+        epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
+        epName = VodDetailTitle(ep, invalid, "")
+        if epName = ""
+            if epNo = "" then epNo = (i + 1).ToStr()
+            epName = "Episodio " + epNo
+        else if epNo <> ""
+            epName = "E" + epNo + "  ·  " + epName
+        end if
         label = g.CreateChild("Label")
         label.translation = [586, y] : label.width = 820 : label.height = 62
         label.text = epName : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
@@ -2912,6 +2928,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
+                OrderVisibleVodEpisodes(episodes)
                 if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
                     trace.result = "accepted"
                     trace.admitted = episodes.Count()

@@ -113,6 +113,7 @@ sub Main()
     if IncludeMalformedSeason() then CheckMalformedSeasonCanRetry()
     if IncludeEpisodeArtworkFallback() then CheckEpisodeArtworkFallback()
     if IncludeSeasonOrder() then CheckSeasonOrder()
+    if IncludeEpisodeOrder() then CheckEpisodeOrder()
     print "FAILURES=";m.failures
 end sub
 
@@ -263,4 +264,33 @@ sub CheckSeasonOrder()
     check_value("Reordering does not detach cached chapters or admit locked seasons", true, found and ids.Count() = 6)
     HandleVodDetailKey("OK")
     check_value("Opening the first visible season resolves its actual ID", true, m.detailTask <> invalid and m.requests.Peek() = "season-one")
+end sub
+
+sub CheckEpisodeOrder()
+    grouped = BuildVodSeasonGroups([{contentId:"ten",season:"special",episodeNumber:10},{contentId:"one",season:"bonus",episodeNumber:1},{contentId:"two",season:"special",episodeNumber:2}], EpisodeSeasonKey)
+    check_value("Ordering chapters preserves first-seen unknown season groups", true, grouped[0].key = "special" and grouped[1].key = "bonus" and grouped[0].episodes[0].contentId = "two")
+    m.requests = []
+    m.vodDetailItem = {contentId:"series-root"} : m.vodDetailSeries = m.vodDetailItem
+    m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [] : m.vodSeasonRequest = invalid
+    StartVodDetailRequest("series-root", "0")
+    data = {assetData:{simpleProgramList:[{contentId:"ten",seasonNumber:1,seriesNumber:10},{contentId:"unknown",seasonNumber:1},{contentId:"two",seasonNumber:1,seriesNumber:"02"},{contentId:"same-number",seasonNumber:1,episodeNumber:2},{contentId:"locked",seasonNumber:1,episodeNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"second-season",seasonNumber:2}]}}
+    OnVodDetailResp(Reply(m.detailTask, data))
+    ids = []
+    for each ep in m.vodDetailSeasons[0].episodes
+        ids.Push(ep.contentId)
+    end for
+    check_value("Embedded chapters sort by numeric number with stable equal and unknown order", "two,same-number,ten,unknown", ids.Join(","))
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second-season",simpleProgramList:[{contentId:"later",seriesNumber:10},{contentId:"earlier",episodeNumber:3}]}}))
+    ids = []
+    for each ep in m.vodDetailSeasons[1].episodes
+        ids.Push(ep.contentId)
+    end for
+    check_value("Owned remote season uses the same ordering", "earlier,later", ids.Join(","))
+    HandleVodDetailKey("OK")
+    StartVodDetailPlayback()
+    check_value("Opening ordered episode still uses exact season and chapter IDs", true, m.played.chapter = "earlier" and m.played.parent = "second-season")
 end sub
