@@ -132,10 +132,19 @@ def observe_segment_video(ffprobe, path):
     return path.name, frames
 
 
-def verify_first_segment(ffprobe, path):
+def check_manifest_duration(advertised, frames, rate):
+    """Coteja EXTINF del fixture CFR con su intervalo de cuadros completo."""
+    interval = Fraction(len(frames), rate)
+    # FFmpeg representa EXTINF con seis posiciones decimales.
+    if abs(advertised - interval) > Fraction(1, 1_000_000):
+        raise ValueError("Inconsistent manifest duration")
+
+
+def verify_first_segment(ffprobe, path, advertised):
     """No declara disponibilidad por un nombre o tamaño sin decodificarlo."""
     _, frames = observe_segment_video(ffprobe, path)
     check_timeline(frames, 30, 60)
+    check_manifest_duration(advertised, frames, 30)
     audio = observe_segment_aac(ffprobe, path)
     if {language for _, language in audio} != {"eng", "spa"} or not all(audio.values()):
         raise ValueError("Expected two decoded AAC tracks in first segment")
@@ -145,6 +154,8 @@ def verify_segments(ffprobe, published):
     video = [observe_segment_video(ffprobe, path) for path, _ in published]
     audio = [observe_segment_aac(ffprobe, path) for path, _ in published]
     check_segments(video, 30, 3, 6)
+    for (_, advertised), (_, frames) in zip(published, video):
+        check_manifest_duration(advertised, frames, 30)
     return check_observed_aac_segments(audio)
 
 
@@ -174,7 +185,7 @@ def run_fixture(ffmpeg, ffprobe, scratch, *, cancel):
                         break
                     published = completed_segments(root)
                     if published and first_ready is None:
-                        verify_first_segment(ffprobe, published[0][0])
+                        verify_first_segment(ffprobe, *published[0])
                         if process.poll() is not None:
                             raise ValueError("First segment was not observed during production")
                         first_ready = time.monotonic() - started

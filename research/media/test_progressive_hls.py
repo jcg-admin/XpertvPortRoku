@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from progressive_hls import completed_segments, verify_segments
+from progressive_hls import completed_segments, verify_first_segment, verify_segments
 
 
 PACKET = b"\x47" + bytes(187)
@@ -118,3 +118,9 @@ class ManifestTimelineTest(unittest.TestCase):
                 self.assertEqual(sum(duration for _, duration in altered), expected_sum)
                 with self.assertRaisesRegex(ValueError, "manifest duration"):
                     verify_segments("ffprobe", altered)
+
+    def test_first_segment_requires_consistent_observed_duration(self):
+        path, duration = completed_segments(self.root)[0]
+        verify_first_segment("ffprobe", path, duration)
+        with self.assertRaisesRegex(ValueError, "manifest duration"):
+            verify_first_segment("ffprobe", path, Fraction(1))
