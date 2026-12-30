@@ -23,6 +23,9 @@ for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCac
  if (block) code.push(block);
 }
 if (!routine(home,"RememberVodCacheFocus")) code.push("sub RememberVodCacheFocus()\nend sub", "function HasCurrentVodCacheFocus() as Boolean\nreturn false\nend function");
+const metadata=readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8");
+for (const name of ["VodCacheMetadataRow","VodCacheMetadataScalar","VodCacheArtwork"]) code.push(routine(metadata,name));
+code.push(routine(home,"HasPlayableEpisodeId"));
 const viewport=readFileSync(join(source,"source/CatalogViewport.brs"),"utf8");
 code.push(routine(viewport,"CatalogViewportOffset"),routine(context,"WatchContextId"));
 const response=routine(home,"OnVodPageResp");
@@ -43,5 +46,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(31).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(34).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

@@ -423,6 +423,17 @@ sub CheckMetadataCache()
     CloseVodDetail()
     OpenVodDetail({contentId:"movie-1"})
     check_value("Oversized field is not retained", true, m.detailTask <> invalid)
+    CloseVodDetail()
+    m.NAV = [{id:"series"}]
+    OpenVodDetail({contentId:"other-series",programType:"teleplay"})
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{simpleProgramList:[{contentId:"other-first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"other-series",seasonNumber:1},{contentId:"other-second",seasonNumber:2}]}}))
+    HandleVodDetailKey("right")
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"other-second",_homeContinueScope:"v1:"+String(64,"b"),simpleProgramList:[{contentId:"foreign-episode"}]}}))
+    season = m.vodDetailSeasons[1]
+    check_value("Season with contradictory ownership marker cannot publish",true,season.failed=true and season.episodes.Count()=0)
+    check_value("Foreign season metadata cannot enter cache",true,Instr(1,FormatJson(m.vodMetadataCache),"foreign-episode")=0)
+
 end sub
 
 sub CheckDetailCoalescing()
