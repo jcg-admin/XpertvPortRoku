@@ -7,6 +7,9 @@ end function
 sub UnobserveTask(field as String)
 end sub
 function Api_OpTask(op as String, args as Object) as Object
+    if IncludeSearchComposite()
+        m.compositeRequests.Push({operation:op,args:args})
+    end if
     m.requests.Push(args.contentId)
     return {serial:m.requests.Count(), IsSameNode:SameTask, ObserveField:ObserveTask, UnobserveField:UnobserveTask}
 end function
@@ -50,6 +53,11 @@ end sub
 sub Main()
     m.failures = 0
     m.requests = []
+    if IncludeSearchComposite()
+        CheckSearchDetailComposite()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeDetailCoalescing()
         CheckDetailCoalescing()
         print "FAILURES=";m.failures
