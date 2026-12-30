@@ -40,6 +40,10 @@ const parts = [
     'function SafeStr(value as Dynamic) as String\nreturn CaptionFieldText(value)\nend function'] : []),
   `function CheckSubtitleCycle() as Boolean\nreturn ${cycle}\nend function`,
   ...(subtitles.includes("function CreateSubtitleCache(") ? [routine(subtitles, "CreateSubtitleCache")] : []),
+  ...(subtitles.includes("function SubtitleCacheNow(") ? [
+    'function SubtitleCacheNow() as Dynamic\nreturn m.fixtureSubtitleNow\nend function',
+    ...["RemoveSubtitleCacheEntry", "PruneSubtitleCache", "ReadSubtitleCache", "RememberSubtitleCache"].map(name => routine(subtitles, name)),
+  ] : []),
   ...["OnSrtParsed", "SubOff", "LoadSub", "ResetSubContent", "SubtitlePosition", "RenderSubAt"]
     .map((name) => routine(subtitles, name).replace('CreateObject("roSGNode", "SubtitleTask")', "CreateFixtureSubtitleTask()")),
   `function CheckSubtitleStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,

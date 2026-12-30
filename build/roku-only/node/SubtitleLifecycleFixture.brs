@@ -246,7 +246,10 @@ sub CheckCacheMenuRefresh()
     m.subLangIdx = 0
     m.video.position = 0.75
     m.nextSubtitleTask = invalid
-    m.subCache["owned.srt"] = [{s:0.5,e:1.0,t:"Cached cue"}]
+    ' Poblar mediante el callback dueño, no saltarse la política de caché.
+    m.menuOpen = false
+    DeliverSubtitleCacheFixture("owned.srt",[{s:0.5,e:1.0,t:"Cached cue"}])
+    m.menuOpen = true
     LoadSub("owned.srt")
     check_value("Cached SRT refreshes an open menu at fractional playhead", true, m.menuRefreshes = 1 and m.subLabel.text = "Cached cue" and m.srtTask = invalid)
     m.menuOpen = false

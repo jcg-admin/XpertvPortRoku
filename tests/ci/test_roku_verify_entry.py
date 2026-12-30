@@ -141,6 +141,7 @@ RUNNERS = (
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_vod_partial_page.mjs", "identity-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
+    ("run_subtitle_lifecycle.mjs", "bounded-cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),
     ("run_subtitle_lifecycle.mjs", "pending-clock-green"),
     ("run_subtitle_lifecycle.mjs", "seek-clock-green"),
