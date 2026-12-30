@@ -234,7 +234,19 @@ sub ConfirmNativeCaptionPreference()
     preference = m.nativeCaptionPreference
     if preference = invalid or not OwnsNativeCaptionPreference(preference) then return
     if preference.attempt <> m.audioMenuPlaybackSerial then return
-    if CaptionFieldText(m.video.currentSubtitleTrack) = preference.trackId then preference.confirmed = true
+    current = CaptionFieldText(m.video.currentSubtitleTrack)
+    if current <> preference.trackId then return
+    tracks = m.video.availableSubtitleTracks
+    if Type(tracks) <> "roArray" then return
+    count = 0
+    language = ""
+    for each track in tracks
+        if CaptionTrackId(track) = current
+            count += 1
+            language = NativeCaptionLanguageIdentity(track.Language)
+        end if
+    end for
+    if count = 1 and language = preference.language then preference.confirmed = true
 end sub
 
 sub RestoreNativeCaptionPreference()

@@ -224,4 +224,12 @@ sub CheckCaptionRememberedRequest()
     check_value("Another title cannot restore native CC", "spa", m.video.subtitleTrack)
     ApplySubChoice({kind:"off",label:"Off"})
     check_value("Explicit Off drops remembered language and disables native captions", true, m.nativeCaptionPreference = invalid and m.video.globalCaptionMode = "Off")
+    m.top.vodContentId = "title"
+    m.video.availableSubtitleTracks = [{Track:"reused",Language:"eng"}]
+    m.video.currentSubtitleTrack = "other"
+    ApplySubChoice({kind:"native",trackId:"reused",label:"Inglés"})
+    m.video.availableSubtitleTracks = [{Track:"reused",Language:"spa"}]
+    m.video.currentSubtitleTrack = "reused"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","reused",14))
+    check_value("Reused caption ID with changed language cannot confirm old request", false, m.nativeCaptionPreference.confirmed)
 end sub

@@ -56,7 +56,7 @@ try {
     "terminal-green": Array(8).fill("PASS"),
     "effective-green": Array(10).fill("PASS"),
     "restore-red": [...Array(4).fill("PASS"),"FAIL","FAIL","PASS","PASS","PASS"],
-    "restore-green": Array(14).fill("PASS"),
+    "restore-green": Array(15).fill("PASS"),
   }[phase];
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;

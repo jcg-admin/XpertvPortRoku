@@ -196,7 +196,18 @@ sub ConfirmNativeAudioPreference()
     current = m.video.currentAudioTrack
     currentType = Type(current)
     if currentType <> "String" and currentType <> "roString" then return
-    if current = preference.trackId then preference.confirmed = true
+    if current <> preference.trackId then return
+    tracks = m.video.availableAudioTracks
+    if Type(tracks) <> "roArray" then return
+    count = 0
+    language = ""
+    for each track in tracks
+        if NativeAudioTrackId(track) = current
+            count += 1
+            language = NativeAudioLanguageIdentity(track.Language)
+        end if
+    end for
+    if count = 1 and language = preference.language then preference.confirmed = true
 end sub
 
 sub RestoreNativeAudioPreference()

@@ -179,4 +179,11 @@ sub CheckRememberedAudioRequest()
     m.video.availableAudioTracks = [{Track:"und",Language:"und",Name:"English"}]
     RememberNativeAudioRequest("und")
     check_value("Display name alone cannot become a remembered language", true, m.nativeAudioPreference = invalid)
+    m.video.availableAudioTracks = [{Track:"reused",Language:"eng"}]
+    m.video.currentAudioTrack = "other"
+    RememberNativeAudioRequest("reused")
+    m.video.availableAudioTracks = [{Track:"reused",Language:"spa"}]
+    m.video.currentAudioTrack = "reused"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,14,"reused"))
+    check_value("Reused native ID with changed language cannot confirm old request", false, m.nativeAudioPreference.confirmed)
 end sub
