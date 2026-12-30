@@ -1,5 +1,9 @@
 sub Main()
     m.failures = 0
+    if IncludeEpisodeCards()
+        CheckHorizontalEpisodeCards()
+        return
+    end if
     CheckTitle("Movie preserves the selected catalog name", "movie", {name:"Selected"}, {name:"Alternate"}, "Selected")
     CheckTitle("Search title alias remains visible in movie detail", "movie", {title:"Movie title"}, invalid, "Movie title")
     CheckTitle("Owned series details supply a missing catalog title", "series", {contentId:"show",name:"  "}, {contentId:"show",title:"Series title"}, "Series title")
@@ -56,6 +60,9 @@ end sub
 sub SetupPoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
 end sub
 sub SetupEpisodePoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
+    poster.width = width
+    poster.height = height
+    poster.loadDisplayMode = displayMode
     SetupPoster(poster,item,width,height,displayMode)
 end sub
 function VodCodecForItem(item as Object) as String
@@ -460,4 +467,47 @@ sub CheckCinematicDetail()
     end for
     check_value("Retained mini aperture remains transparent with no artwork request", true, not overlap and m.artworkCalls = 0)
     m.vodRetainedDetail = invalid
+end sub
+
+sub RetireVodDetailProbe()
+end sub
+function EpisodeCardThumbs() as Object
+    thumbs = []
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "Poster" and (child.width = 86 or child.width = 288) then thumbs.Push(child)
+    end for
+    return thumbs
+end function
+sub CheckHorizontalEpisodeCards()
+    m.vodDetailSeries = {contentId:"series",name:"Synthetic series"} : m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
+    m.playRequests = 0 : m.closeRequests = 0
+    episodes = []
+    for i = 1 to 7
+        episodes.Push({contentId:"chapter-"+i.ToStr(),name:"Chapter "+i.ToStr(),episodeNumber:i})
+    end for
+    m.vodDetailSeasons = [{key:"1",seasonId:"season-a",loaded:true,episodes:episodes},{key:"2",seasonId:"season-b",loaded:true,episodes:[{contentId:"other",name:"Other"}]}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    HandleVodDetailKey("OK")
+    thumbs = EpisodeCardThumbs()
+    sameRow = thumbs.Count() = 5
+    previousRight = 0
+    for each thumb in thumbs
+        if thumb.width * 9 <> thumb.height * 16 or thumb.width <> 288 or thumb.height <> 162 or thumb.translation[1] <> 686 or thumb.translation[0] < 104 or thumb.translation[0] + thumb.width > 1708 or thumb.translation[0] < previousRight then sameRow = false
+        previousRight = thumb.translation[0] + thumb.width
+    end for
+    check_value("Actual series renderer draws five horizontal 16:9 episode images in safe bounds", true, sameRow)
+    frame = invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "FocusFrame" and child.translation[1] = 676 then frame = child
+    end for
+    check_value("Selected episode focus is a single rectangular card frame", true, frame <> invalid and frame.frameWidth = 308 and frame.frameHeight = 270 and frame.translation[0] = 104)
+    HandleVodDetailKey("right")
+    check_value("Right browses the next episode without changing season or playing", true, m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasonIdx = 0 and m.vodDetailRegion = "episodes" and m.playRequests = 0)
+    m.vodDetailEpisodeIdx = 1
+    HandleVodDetailKey("up")
+    check_value("Up from any episode returns to the season rail with its exact focus", true, m.vodDetailRegion = "seasons" and m.vodDetailSeasons[0].selectedEpisodeId = "chapter-2" and m.playRequests = 0)
 end sub
