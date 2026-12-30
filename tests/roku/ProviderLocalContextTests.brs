@@ -1,6 +1,9 @@
 function v4a25() as Object
     return m.session
 end function
+sub v4a23(session as Object)
+    m.session=session
+end sub
 function v4a26() as Boolean
     return m.authorized
 end function
@@ -61,11 +64,18 @@ sub Main()
     m.registry = {data:{historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)},failKey:"",Exists:MigrationExists,Read:MigrationRead,Write:MigrationWrite,Flush:MigrationFlush}
     before = FormatJson(m.registry.data)
     m.registry.failKey = "favoritesScopedV1"
-    MigrateLegacyWatchContext("provider",first)
+    pending = MigrateLegacyWatchContext("provider",first)
     check_value("Failed write restores all previous values",before,FormatJson(m.registry.data))
+    check_value("Failure retains exact opaque retry context",oldScope,pending)
+    m.session={portalCode:"provider",userId:"technical-two",watchScope:first,watchMigrationScope:pending}
+    check_value("Renewed session retains readable prior scope while migration pending",oldScope,CurrentWatchScope())
+    m.session.portalCode="other"
+    check_value("Pending migration cannot cross provider",invalid,CurrentWatchScope())
+    m.session.portalCode="provider"
     MigrateLegacyWatchContext("other",otherScope)
     check_value("Different provider cannot migrate legacy state",before,FormatJson(m.registry.data))
-    MigrateLegacyWatchContext("provider",first)
+    RetryCachedWatchMigration()
+    check_value("Cold retry clears pending and activates stable context",true,m.session.watchMigrationScope=invalid and CurrentWatchScope()=first)
     rows = ParseJson(m.registry.data.historyScopedV1)
     check_value("Migration rebinds exact proven history only",true,rows.Count()=3 and rows[0]._historyScope=first and rows[1]._historyScope=otherScope and rows[2]._historyScope=invalid)
     check_value("Favorites retained under stable local scope",true,ParseJson(m.registry.data.favoritesScopedV1)[0].scope=first)
@@ -79,5 +89,6 @@ sub Main()
     before = m.registry.data.historyScopedV1
     MigrateLegacyWatchContext("provider",first)
     check_value("Existing local destination never merges legacy rows",before,m.registry.data.historyScopedV1)
+    check_value("Mixed source and destination requires conservative recovery",invalid,PlanLocalWatchMigration(before,"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
     print "FAILURES="; m.failures
 end sub
