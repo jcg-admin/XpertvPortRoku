@@ -166,3 +166,25 @@ sub CheckDeferredSourceSwitch()
     TogglePlaybackPause(m.video,"vod",false,true)
     check_value("Changed TS roster cancels the stale choice",true,m.tsCalls=0 and m.video.control="resume")
 end sub
+
+sub CheckRejectedDeferredChoice()
+    ArrangeDeferredChange()
+    m.vodVariants[1].codec="H.265/HEVC"
+    m.hardwareInfo.hevc=true
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HEVC"})
+    m.hardwareInfo.hevc=false
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Capability rejection does not swallow explicit Play",true,m.directCalls=0 and m.video.control="resume" and m.vodVariantIdx=0 and m.vodDeferredSourceChoice=invalid)
+    check_value("Rejected replacement has visible feedback before resume confirmation",true,m.notice<>"Cambio pendiente; pulsa reproducir" and m.notice<>"Reproduciendo")
+    ArrangeDeferredChange()
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"English"})
+    m.tsSelectable=false
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Revoked TS capability falls back to explicit resume",true,m.tsCalls=0 and m.video.control="resume" and m.vodDeferredSourceChoice=invalid)
+    ArrangeDeferredChange()
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HD"})
+    m.probeTask={}
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Pending replacement does not resume an uncertain owner",true,m.directCalls=0 and m.video.control="pause")
+    check_value("Pending replacement rejection is clearly reported",true,m.notice<>"Cambio pendiente; pulsa reproducir" and m.notice<>"Reproduciendo")
+end sub

@@ -12,7 +12,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "seek-owner-red", "seek-owner-green", "deferred-red", "deferred-green", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "seek-owner-red", "seek-owner-green", "deferred-red", "deferred-green", "deferred-rejected-red", "deferred-rejected-green", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
@@ -49,6 +49,7 @@ const cases = [
 ];
 if (phase.startsWith("deferred-")) {
   cases.push(["paused source replacement", "CheckDeferredSourceSwitch()", 9, false]);
+  if (phase.startsWith("deferred-rejected-")) cases.push(["rejected deferred replacement", "CheckRejectedDeferredChoice()", 5, false]);
   parts.push(...["ApplySubItemChoice", "GetVodRetrySnapshot"].map(name => routine(player, name)));
   const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
   parts.push(...["TogglePlaybackPause", "PlaybackTransportAdmitted"].map(name => routine(transport, name)));
@@ -97,6 +98,10 @@ try {
       assert.equal(r.stderr, "");
       assert.match(r.stdout, /FAILURES= 2\s*$/);
       assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
+      process.stdout.write(r.stdout);
+    } else if (phase === "deferred-rejected-red" && name === "rejected deferred replacement") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 3\s*$/);
       process.stdout.write(r.stdout);
     } else if (phase === "deferred-red" && name === "paused source replacement") {
       assert.equal(r.stderr, "");
