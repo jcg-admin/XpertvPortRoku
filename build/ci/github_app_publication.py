@@ -61,11 +61,11 @@ def run_stage(phase, env, admit, publish_reviewed, transport_factory):
     rutas ni nombres configurables. El adaptador de red limita URL y destino.
     """
     private = env.pop(PRIVATE_KEY, None)
-    legacy = env.pop("XPR_DOT_GIT_CI", None)
+    legacy = [env.pop(name, None) for name in ("XPR_DOT_GIT_CI", "GH_TOKEN", "GITHUB_TOKEN")]
     client = env.pop(CLIENT, None)
     installation = env.pop(INSTALLATION, None)
     expected = env.pop(EXPECTED, None)
-    require(legacy is None, "Legacy credential is not admitted in App publication")
+    require(all(value is None for value in legacy), "Legacy credential is not admitted in App publication")
     controller = context(env)
     require(phase in ("verify", "stage"), "Unsupported publication stage")
     if phase == "verify":
@@ -91,7 +91,8 @@ def run_stage(phase, env, admit, publish_reviewed, transport_factory):
             private = None
             with installation_token(client, int(installation), REPOSITORY_ID, key) as token:
                 del key
-                result = publish_reviewed(quarantine, admitted, transport_factory(token))
+                with transport_factory(token, admitted["head"]) as transport:
+                    result = publish_reviewed(quarantine, admitted, transport)
                 require(result in ("published", "already_present"), "Invalid scoped publication outcome")
         except Exception:
             raise PublicationError("Scoped publication failed") from None

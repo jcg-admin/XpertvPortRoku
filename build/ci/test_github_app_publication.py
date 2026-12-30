@@ -33,9 +33,10 @@ class PublicationTest(unittest.TestCase):
                          ("synthetic-quarantine", self.head, "synthetic_transport"))
         return "published"
 
-    def transport(self, token):
-        self.assertEqual(token, "synthetic_token")
-        return "synthetic_transport"
+    @contextmanager
+    def transport(self, token, head):
+        self.assertEqual((token, head), ("synthetic_token", self.head))
+        yield "synthetic_transport"
 
     @contextmanager
     def token(self, client, installation, repository, key):
