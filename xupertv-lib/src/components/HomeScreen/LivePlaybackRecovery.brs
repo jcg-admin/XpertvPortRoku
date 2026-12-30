@@ -68,6 +68,10 @@ sub RecoveryQueue(reason as String)
     m.recoveryTried[RecoveryKey(m.gridIdx)] = true
     m.recoveryState = "RECOVERING"
     m.player.statusMessage = "Canal no disponible · Probando siguiente"
+    if m.livePreviewOwner <> invalid and m.livePreviewOwner.directSelection = true
+        m.player.statusMessage = "Canal no disponible"
+        if not m.recoveryRetryUsed then m.player.statusMessage = "Canal no disponible · Reintentando"
+    end if
     t = CreateObject("roSGNode", "Timer")
     if t <> invalid
         if t.AddField("generation", "integer", false) and t.AddField("reason", "string", false)
@@ -91,6 +95,22 @@ sub OnRecoveryTransition(event as Object)
     if not t.isSameNode(m.recoveryTimer) then return
     if t.generation <> m.recoveryGeneration or m.recoveryState <> "RECOVERING" then return
     current = m.gridIdx
+    owner = m.livePreviewOwner
+    if owner <> invalid and owner.directSelection = true
+        if owner.generation <> m.recoveryGeneration or owner.scope <> CurrentWatchScope() then return
+        if current < 0 or current >= m.items.Count() or owner.item = invalid then return
+        if SafeStr(owner.item.channelCode) = "" or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) or SafeStr(owner.item.channelCode) <> SafeStr(m.items[current].channelCode) then return
+        if LiveStableId(owner.item) <> LiveStableId(m.items[current]) or IsLocked(m.items[current]) then return
+        if not m.recoveryRetryUsed
+            m.recoveryRetryUsed = true
+            m.recoveryInternal = true
+            PlayLiveItem(current, true)
+            m.recoveryInternal = false
+        else
+            CompleteLiveRecoveryFailure("LIVE-003 · Canal no disponible · Atrás Regresar")
+        end if
+        return
+    end if
     if m.recoveryWasPlaying and not m.recoveryRetryUsed
         m.recoveryRetryUsed = true
         m.recoveryInternal = true

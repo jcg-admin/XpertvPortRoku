@@ -4710,7 +4710,7 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.recoveryWasPlaying = false
     m.switchingLive = true
     RecoveryWatch("startup", 15)
-    m.livePreviewOwner = {item:it, protected:protected, columnId:columnId, categoryName:catName}
+    m.livePreviewOwner = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:m.recoveryGeneration, directSelection:not IsLiveSection(m.NAV[m.navIdx].id)}
     m.player.channelCode = it.channelCode
     it["_historyColumnId"] = columnId
     if m.pendingLiveSave <> invalid then m.pendingLiveSave.historyItem = it
@@ -4733,7 +4733,16 @@ sub OnPlayerState(event as Object)
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
-    liveActive = IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible
+    liveSection = IsLiveSection(m.NAV[m.navIdx].id)
+    directLive = m.liveFullscreen = true and not liveSection
+    if directLive
+        owner = m.livePreviewOwner
+        if owner = invalid or owner.item = invalid or owner.directSelection <> true then return
+        if owner.generation <> m.recoveryGeneration or owner.scope <> CurrentWatchScope() then return
+        if SafeStr(owner.item.channelCode) = "" or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return
+        if state <> m.player.state then return
+    end if
+    liveActive = (liveSection or directLive) and m.player.visible
     liveFull = liveActive and m.liveFullscreen
     ' La vista previa también pertenece a una solicitud Live concreta.
     if (liveActive or m.pendingLiveSave <> invalid) and m.player.stateGeneration <> m.recoveryGeneration then return
