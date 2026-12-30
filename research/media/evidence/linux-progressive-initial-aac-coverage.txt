@@ -1,0 +1,32 @@
+Cobertura del primer segmento: fixture Linux x86-64, FFmpeg/FFprobe 7.1.6.
+Base experimental b586f6b812bb0b00fe5ee633ff65df20661dd38e.
+RED fb24e8661afff95d42e4b3dfe06cf9116de0f533: una prueba, dos fallas
+de subcaso tail/head. Preservan 60 cuadros, dos idiomas AAC no vacíos,
+PTS internos continuos y audio español <1.5 s; se aceptaban.
+GREEN intermedio 639cc76a64fba30812f720c9fee0be19837b9cc7:
+16/16 suite dirigida (SHA-256 del log
+d9f00d41583bdda19ba15112b78a15e8e2ebafc370f9a291dbe80c1e05a0fb2f).
+La campaña real posterior fue FAIL, no se emitió recibo success:
+ValueError: ('0x101', 'eng'): inconsistent AAC boundary
+Diagnóstico en otra ejecución con el mismo código, instrumentando sin
+cambiar el oráculo:
+video start/end 128999.97 309000.0 (ticks)
+('0x101', 'eng') offsets -2999.97 1305.0 units 96
+('0x102', 'spa') offsets -2999.97 1305.0 units 96
+actual rejected: ('0x101', 'eng'): inconsistent AAC boundary
+El límite simétrico confunde solape de AAC con ausencia de cobertura.
+RED adicional ae969120164595e50414848be24cb958570a7196:
+test_paced_hevc_first_segment_allows_audio_overlap, error ValueError
+reproducido, 1 prueba en 3.842 s, FAILED (errors=1).
+GREEN 18b4233f26da6238807317b633073e4d044ea17c:
+mismo umbral máximo de cobertura faltante en ambos extremos (2250 ticks,
+25 ms), sin penalizar solape anterior/posterior. Los dos casos de
+recorte y la nueva prueba real de solape pasan. Suite17/17, 18.828 s
+(SHA-256 del log a60d6feefdedf56f08ec4078cadc5ec1996906fa6eb411a8fb7b0fac2dcb0ee6).
+Nueva campaña completa y cancelada:
+linux-progressive-initial-aac-coverage.json
+SHA-256 b43553c577e0505769b231754f3318aa5e26ad2c0ef11358df934f3191e578aa.
+No se repitió la campaña sostenida 300/600 ni el carril experimental
+integral. Cliente, ARM físico, aceleración y Roku físico NOT_RUN.
+No interpreta el solape como sincronización perceptual ni acredita
+cobertura del audio de otra fuente, producto o plataforma.
