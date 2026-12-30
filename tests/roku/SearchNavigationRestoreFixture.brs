@@ -11,6 +11,7 @@ function Tern(value as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
 end function
 function Api_OpTask(op as String,args as Object) as Dynamic
     m.requests.Push({op:op,args:args})
+    if m.allocateSearchTasks = true then return {key:"task-" + m.requests.Count().ToStr(),IsSameNode:SameTask,UnobserveField:Unobserve,ObserveField:ObserveInflightTask,detached:0}
     return invalid
 end function
 sub RetireCatalogItemTask()
@@ -59,6 +60,7 @@ function EventData() as String
 end function
 function Api_ParseOp(value as String) as Dynamic
     m.parses++
+    if m.response <> invalid then return m.response
     return {resourceResult:{resourceList:[]}}
 end function
 function WatchContextId(value as Dynamic) as Boolean
@@ -89,6 +91,10 @@ sub PrepareSearch()
 end sub
 sub Main()
     m.failures = 0
+    if IncludeInflightSearch()
+        CheckInflightSearch()
+        return
+    end if
     PrepareSearch()
     task = m.searchTask
     SetSection(1)
@@ -219,4 +225,56 @@ sub CheckSearchTypeTabProjection()
     tabs = m.catRow.children
     check_value("All three actual search type controls are visible", true, tabs.Count() = 4 and tabs[0].children[1].text = "Todos" and tabs[1].children[1].text = "Películas" and tabs[2].children[2].text = "Series")
     check_value("Selected movie surface and focused series frame remain distinct", true, tabs[1].children[0].color = "selected" and tabs[2].children[0].color = "surface" and tabs[2].children[1].kind = "FocusFrame" and tabs[2].children[1].frameWidth = 222)
+end sub
+
+function ObserveInflightTask(field as String,callback as String) as Boolean
+    return true
+end function
+function MakeInflightKeyboard() as Object
+    m.keyboards++
+    return {key:"keyboard-" + m.keyboards.ToStr(),text:"",IsSameNode:SameTask,ObserveField:ObserveInflightTask,UnobserveField:Unobserve,detached:0}
+end function
+function InflightScene() as Object
+    return m.scene
+end function
+sub InflightFocus(value as Boolean)
+    m.focused = value
+end sub
+function HasRetainedLiveCategoryStatus() as Boolean
+    return false
+end function
+function Api_LicenseGone(value as Dynamic) as Boolean
+    return false
+end function
+sub SubmitInflightKeyboard(term as String)
+    dialog = m.searchDlg
+    dialog.text = term
+    OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:InflightButton})
+    OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:EventData})
+end sub
+function InflightButton() as Integer
+    return 0
+end function
+sub CheckInflightSearch()
+    PrepareSearch()
+    RetireSearchTask()
+    m.allocateSearchTasks = true
+    m.requests = [] : m.keyboards = 0 : m.lastSearch = invalid
+    m.region = "nav" : m.navCursor = 0
+    m.scene = {}
+    m.top = {visible:true,scene:m.scene,GetScene:InflightScene,SetFocus:InflightFocus}
+    HandleRemoteKey("OK")
+    SubmitInflightKeyboard("synthetic query")
+    first = m.searchTask
+    check_value("Real keyboard submission starts one first-page search Task", true, first <> invalid and m.requests.Count() = 1 and m.requests[0].args.page = 1 and m.gridState = "loading")
+    HandleRemoteKey("up")
+    HandleRemoteKey("right")
+    HandleRemoteKey("right")
+    HandleRemoteKey("OK")
+    HandleRemoteKey("back")
+    HandleRemoteKey("OK")
+    check_value("Back and reentry reopen keyboard with the pending exact query", true, m.searchDlg <> invalid and m.searchDlg.text = "synthetic query" and m.keyboards = 2)
+    SubmitInflightKeyboard("synthetic query")
+    check_value("Identical pending query retains the first Task without STOP or new request", true, m.searchTask.IsSameNode(first) and first.control = "RUN" and first.detached = 0 and m.requests.Count() = 1)
+    check_value("Repeated query reenters grid retaining selected type and loading owner", true, m.region = "grid" and m.searchTypeFilter = "series" and m.searchTypeCursor = 2 and m.gridState = "loading" and m.searchPendingPage = 1)
 end sub
