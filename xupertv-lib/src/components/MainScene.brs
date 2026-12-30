@@ -41,6 +41,8 @@ sub ActivateMainUi()
     m.enteredHome  = false
     m.introTimer   = invalid
     m.authDone     = v4a26()
+    m.startupScopeRecoveryPending = m.authDone
+    if m.authDone then RetryCachedWatchMigration()
     m.homeScreen.CallFunc("RetirePlaybackContext")
     m.homeScreen.CallFunc("RefreshHistoryScope")
     m.homeScreen.visible  = false
@@ -129,6 +131,11 @@ sub TryEnterHome()
     if m.introDone and m.authDone and not m.enteredHome
         m.enteredHome = true
         ShowHome()
+        ' Conserva Home utilizable y no fuerza reintentos con contexto válido.
+        if m.startupScopeRecoveryPending = true
+            m.startupScopeRecoveryPending = false
+            if m.renewing <> true and CurrentWatchScope() = invalid then RegisterAccount()
+        end if
     end if
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
@@ -136,6 +143,22 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if not m.introDone and (key = "OK" or key = "play" or key = "select")
         FinishIntro()
+        return true
+    end if
+    ' Sólo el setup visible y no autenticado controla estos comandos.
+    if m.setupScreen = invalid or m.setupScreen.visible <> true or m.authDone = true or m.enteredHome = true then return false
+    if key = "back" and (m.renewing = true or m.retryTimer <> invalid)
+        RetirePortalSetupWork()
+        m.renewing = false
+        m.setupRetryAllowed = true
+        m.setupScreen.busy = false
+        m.setupScreen.status = "Conexión cancelada. Presiona OK para reintentar."
+        return true
+    end if
+    if key = "OK" and m.setupRetryAllowed = true and m.renewing <> true and m.retryTimer = invalid
+        m.setupScreen.busy = true
+        m.setupScreen.status = "Conectando con XuperTV..."
+        RegisterAccount()
         return true
     end if
     return false
@@ -185,8 +208,10 @@ sub RetirePortalSetupWork()
 end sub
 sub ShowSetup()
     m.homeResumePending = false
+    m.startupScopeRecoveryPending = false
     RetirePortalSetupWork()
     m.portalRenewalRequired = false
+    m.portalRenewalBlocked = false
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
@@ -248,6 +273,7 @@ sub OnSessionStale(event as Object)
     if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     if event.GetData() <> true then return
     m.top.sessionStale = false
+    if m.portalRenewalBlocked = true then return
     if m.renewing = true then return
     if m.portalRenewalRequired = true and m.retryTimer <> invalid then return
     if not v4a26() then return
@@ -256,6 +282,7 @@ sub OnSessionStale(event as Object)
     RegisterAccount()
 end sub
 sub RegisterAccount()
+    m.setupRetryAllowed = false
     m.renewing = true
     if v4a21() = invalid
         RenewFailed("portal_config_unavailable")
@@ -345,6 +372,8 @@ sub OnRenewActive(event as Object)
         m.homeScreen.CallFunc("RetirePlaybackContext")
     end if
     id = v4a27()
+    pendingWatchMigration = invalid
+    if nextWatchScope <> invalid then pendingWatchMigration = MigrateLegacyWatchContext(portalCode, nextWatchScope)
     v4a23({
         sn:         m.newSn,
         snToken:    m.newSnToken,
@@ -354,6 +383,7 @@ sub OnRenewActive(event as Object)
         userToken:  SafeStr(data.userToken),
         portalCode: portalCode,
         watchScope: nextWatchScope,
+        watchMigrationScope: pendingWatchMigration,
         kv:         v4a21_activeKv()
     })
     m.portalRenewalRequired = false

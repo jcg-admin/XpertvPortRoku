@@ -32,6 +32,8 @@ sub Main()
     if CheckAudioNoticeEpoch() then CheckAudioTracksFromPreviousAttempt()
     if CheckTerminalAudioNotice() then CheckTerminalAudioNoticeOwnership()
     if CheckEffectiveTrackNotice() then CheckCurrentTrackOwnership()
+    if CheckAudioRestore() then CheckNativeAudioRestore()
+    if CheckAudioRemember() then CheckRememberedAudioRequest()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -112,4 +114,76 @@ sub CheckCurrentTrackOwnership()
     m.menuOpen = false
     OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 8, "eng"))
     check_value("Closed menu remains closed", 1, m.redraws)
+end sub
+
+sub CheckNativeAudioRestore()
+    m.osdMode = "vod"
+    m.menuOpen = false
+    m.vodGen = 9
+    m.audioMenuPlaybackSerial = 10
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.manualAudioSet = true
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.video = {id:1,IsSameNode:TrackVideoMatches,content:{},audioTrack:"old-eng",currentAudioTrack:"old-eng",playbackNoticeEpoch:10,
+        availableAudioTracks:[{Track:"old-eng",Language:"eng"},{Track:"old-spa",Language:"spa"}]}
+    m.currentAudioTrackHasNoticeEpoch = true
+    m.audioTracksHaveNoticeEpoch = true
+    m.nativeAudioPreference = {generation:9,contentId:"title",seriesId:"series",attempt:10,trackId:"old-eng",language:"eng",confirmed:false}
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video, 10, "old-eng"))
+    check_value("Owned effective notice confirms language even while menu is closed", true, m.nativeAudioPreference.confirmed)
+    m.nativeAudioPreference.confirmed = true
+    m.audioMenuPlaybackSerial = 11
+    m.video.playbackNoticeEpoch = 11
+    m.video.availableAudioTracks = [{Track:"new-spa",Language:"spa"},{Track:"new-eng",Language:"eng"}]
+    m.video.audioTrack = "new-spa"
+    m.video.currentAudioTrack = "new-spa"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:11}))
+    check_value("Confirmed English is restored by new unique track identity", "new-eng", m.video.audioTrack)
+    m.video.audioTrack = "new-spa"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:11}))
+    check_value("A repeated current roster does not spam audio requests", "new-spa", m.video.audioTrack)
+    m.audioMenuPlaybackSerial = 12
+    m.video.playbackNoticeEpoch = 12
+    m.video.availableAudioTracks = [{Track:"eng-a",Language:"eng"},{Track:"eng-b",Language:"eng"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:12}))
+    check_value("Ambiguous same-language roster does not select by ordinal", "new-spa", m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"newer-eng",Language:"eng"}]
+    m.top.vodContentId = "other"
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:12}))
+    check_value("Another title cannot inherit a confirmed preference record", "new-spa", m.video.audioTrack)
+end sub
+
+sub CheckRememberedAudioRequest()
+    m.top.vodContentId = "title"
+    m.video.availableAudioTracks = [{Track:"newer-eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    m.video.currentAudioTrack = "spa"
+    RememberNativeAudioRequest("newer-eng")
+    check_value("Request alone does not confirm a native language", true, m.nativeAudioPreference <> invalid and not m.nativeAudioPreference.confirmed)
+    m.audioMenuPlaybackSerial = 13
+    m.video.playbackNoticeEpoch = 13
+    m.video.audioTrack = "spa"
+    m.video.availableAudioTracks = [{Track:"eng-after",Language:"eng"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:13}))
+    check_value("Unconfirmed request cannot be restored to a successor", "spa", m.video.audioTrack)
+    m.video.currentAudioTrack = "eng-after"
+    RememberNativeAudioRequest("eng-after")
+    check_value("An already effective native ID records explicit language", true, m.nativeAudioPreference.confirmed and m.nativeAudioPreference.language = "eng")
+    m.audioMenuPlaybackSerial = 14
+    m.video.playbackNoticeEpoch = 14
+    m.audioTracksHaveNoticeEpoch = false
+    m.video.audioTrack = "spa"
+    m.video.availableAudioTracks = [{Track:"fresh-eng",Language:"eng"}]
+    OnAvailableAudioTracks(TracksEvent(m.video))
+    check_value("Legacy roster without epoch cannot restore across attempts", "spa", m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"und",Language:"und",Name:"English"}]
+    RememberNativeAudioRequest("und")
+    check_value("Display name alone cannot become a remembered language", true, m.nativeAudioPreference = invalid)
+    m.video.availableAudioTracks = [{Track:"reused",Language:"eng"}]
+    m.video.currentAudioTrack = "other"
+    RememberNativeAudioRequest("reused")
+    m.video.availableAudioTracks = [{Track:"reused",Language:"spa"}]
+    m.video.currentAudioTrack = "reused"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,14,"reused"))
+    check_value("Reused native ID with changed language cannot confirm old request", false, m.nativeAudioPreference.confirmed)
 end sub

@@ -161,7 +161,10 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
         if family = false then return false
         return invalid
     end if
-    if mainProfile = true and mainTenProfile = true then return true
+    if mainProfile = true and mainTenProfile = true
+        if family = false then return invalid
+        return true
+    end if
     if mainProfile = false and mainTenProfile = false then return false
     return invalid
 end function

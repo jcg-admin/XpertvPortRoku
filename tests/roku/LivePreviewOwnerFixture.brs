@@ -58,6 +58,8 @@ sub PreparePreview(protected as Boolean)
     m.player = {} : m.content = {} : m.rail = {} : m.liveCatOverlay = {}
     m.gridArea = {children:[],CreateChild:MakeNode,CallFunc:CaptureCatalogState}
     m.favs = {} : m.favList = [] : m.opened = []
+    m.favoritesScope = CurrentWatchScope()
+    m.favoritesPersistenceSuspended = false
     m.recoveryGeneration = 0 : m.recoveryInternal = false
     PlayLiveItem(0, false)
 end sub
@@ -125,8 +127,9 @@ sub RecoveryWatch(kind as String, seconds as Integer)
 end sub
 sub HistoryAdd(item as Object, kind as String)
 end sub
-sub FavSave()
-end sub
+function FavSave(candidate = invalid as Dynamic) as Boolean
+    return true
+end function
 sub RefreshFavCategoryLabel()
 end sub
 sub ShowUiNotice(message as String)

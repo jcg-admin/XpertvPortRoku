@@ -1,0 +1,31 @@
+/** Verifica el contexto local sin atribuir cuentas al proveedor. */
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {runDirectedBrs} from "./directed_brs.mjs";
+const [source,brs,phase="green"] = process.argv.slice(2);
+assert.ok(["red","green"].includes(phase));
+const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
+  "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
+const branches=pairs.map(pair=>`if pair = "${pair}" then return "v1:${createHash("sha256").update(pair).digest("hex")}"`);
+const context=actual.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"MigrationRegistry()").replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,`function WatchScopeDigest(pair as String) as Dynamic
+${branches.join("\n")}
+return invalid
+end function`);
+const work=mkdtempSync(join(tmpdir(),"xpr-provider-local-"));
+try {
+  const script=join(work,"Probe.brs");
+  writeFileSync(script,[context,...["ProviderLocalContextTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
+  assert.equal(result.status,0,result.stderr);
+  assert.equal(result.stderr,"");
+  console.log(result.stdout);
+  const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+  assert.equal(marks.length,26);
+  const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
+  if(phase==="green") assert.deepEqual(failed,[]);
+  else assert.ok(failed.includes("Technical identifier rotation does not change local scope") && failed.includes("Explicit provider scope needs no user identity"));
+} finally {rmSync(work,{recursive:true,force:true});}

@@ -130,6 +130,10 @@ sub Main()
         check_value("Connection refresh does not open PIN dialog", false, m.pinRequested)
         check_value("Connection refresh leaves focus on its option", 3, m.idx)
         check_value("Refresh describes the source of the result", "Estado de red de Roku actualizado.", m.status.text)
+        m.device = invalid
+        ActivateSetting()
+        check_value("Unavailable status does not report refresh success", "No se pudo consultar el estado de red de Roku.", m.status.text)
+        check_value("Unavailable status remains distinct from offline", "Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
         countBefore = device.samples
         m.top.visible = false
         ActivateSetting()

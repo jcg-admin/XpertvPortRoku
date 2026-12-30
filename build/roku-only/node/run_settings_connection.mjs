@@ -1,9 +1,9 @@
 /** Ejecuta el callback de Ajustes con nodos y roDeviceInfo sintéticos. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {dirname, join, resolve} from "node:path";
+import {dirname, join} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
 assert.ok(["red", "green", "characterize", "reopened", "layers-red", "layers-green", "refresh"].includes(phase));
@@ -45,7 +45,7 @@ try {
     assert.match(bodies[1], /deviceInfo\.GetInternetStatus\(\)/);
     assert.doesNotMatch(bodies.slice(0, 2).join("\n"), /(?:Bridge|roUrlTransfer|roRegistrySection|GetIpAddress)/i);
   }
-  const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(interpreter, ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
@@ -56,7 +56,7 @@ try {
     assert.deepEqual(outcomes, [...Array(5).fill("PASS"), ...observed]);
     assert.match(result.stdout, phase === "layers-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
   } else {
-    assert.deepEqual(outcomes, Array(phase === "refresh" ? 10 : phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
+    assert.deepEqual(outcomes, Array(phase === "refresh" ? 12 : phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
   }
 } finally {
   rmSync(root, {recursive: true, force: true});

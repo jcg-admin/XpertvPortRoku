@@ -11,11 +11,13 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
+    m.categoryFrames = [{},{},{},{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -25,13 +27,19 @@ sub Main()
     m.activated = -1
     HighlightSettings()
     check_value("Only reproduction panel visible initially", true, m.categoryPanels[0].visible = true and m.categoryPanels[1].visible = false)
+    check_value("Initial focus is one rectangle on the sidebar", true, m.categoryFrames[0].visible = true and m.categoryFrames[1].visible = false and m.actionFrames[4].visible = false)
     onKeyEvent("OK",true)
+    check_value("Focus moves from category to action rectangle", true, m.categoryFrames[0].visible = false and m.actionFrames[4].visible = true)
     check_value("Playback category enters explicit next episode action", true, m.settingsInActions and m.idx = 4 and m.activations = 0)
     onKeyEvent("back",true)
     onKeyEvent("down",true)
     onKeyEvent("OK",true)
-    check_value("Read-only category does not invoke an action", 0, m.activations)
-    for i = 1 to 4
+    check_value("Audio preference is reachable with explicit focus", true, m.settingsInActions and m.idx = 5 and m.actionFrames[5].visible and m.activations = 0)
+    onKeyEvent("back",true)
+    onKeyEvent("down",true)
+    onKeyEvent("OK",true)
+    check_value("Read-only Screen category does not invoke an action", true, not m.settingsInActions and m.activations = 0)
+    for i = 1 to 3
         onKeyEvent("down",true)
     end for
     check_value("Navigate to history and favorites without action", true, m.categoryIdx = 5 and m.categoryPanels[5].visible = true and not m.categoryPanels[0].visible and m.activations = 0)
@@ -48,6 +56,7 @@ sub Main()
     onKeyEvent("right",true)
     check_value("Parental category routes existing PIN index", true, m.categoryIdx = 6 and m.idx = 2 and m.activations = 1)
     onKeyEvent("back",true)
+    check_value("Back returns only the category focus rectangle", true, m.actionFrames[2].visible = false and m.categoryFrames[6].visible = true)
     check_value("Back from actions returns sidebar without closing", true, not m.settingsInActions and m.top.action = "")
     onKeyEvent("back",true)
     check_value("Back from sidebar closes Settings", "close", m.top.action)

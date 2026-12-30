@@ -37,7 +37,7 @@ end function
 
 function BuildVerifiedWatchScope(data as Object, selectedProvider as String) as Dynamic
     if Type(data) <> "roAssociativeArray" then return invalid
-    pair = WatchScopePair(selectedProvider,data.userId)
+    pair = ProviderLocalWatchPair(selectedProvider)
     if pair = invalid then return invalid
     explicitProvider = false
     if data.portalCode <> invalid
@@ -53,7 +53,8 @@ function BuildVerifiedWatchScope(data as Object, selectedProvider as String) as 
             explicitProvider = true
         end for
     end if
-    if not explicitProvider then return invalid
+    ' El valor predeterminado del contrato de activación existente no es una cuenta.
+    if not explicitProvider and selectedProvider <> "masnew" then return invalid
     return WatchScopeDigest(pair)
 end function
 
@@ -63,9 +64,112 @@ function CurrentWatchScope() as Dynamic
     if not v4a26() then return invalid
     session = v4a25()
     if Type(session) <> "roAssociativeArray" or not IsWatchScope(session.watchScope) then return invalid
+    pair = ProviderLocalWatchPair(session.portalCode)
+    if pair = invalid then return invalid
+    computed = WatchScopeDigest(pair)
+    if computed <> invalid and computed = session.watchScope
+        pending = session.watchMigrationScope
+        if IsWatchScope(pending) and pending <> computed then return pending
+        return computed
+    end if
+    ' La vinculación histórica exacta conserva acceso hasta una migración verificada.
+    return LegacyVerifiedWatchScope(session)
+end function
+
+
+function ProviderLocalWatchPair(provider as Dynamic) as Dynamic
+    if not WatchContextId(provider) then return invalid
+    ' Un contexto local único; los consumidores sólo reciben la huella opaca.
+    return "watch-local-v1:" + Len(provider).ToStr() + ":" + provider
+end function
+
+function LegacyVerifiedWatchScope(session as Dynamic) as Dynamic
+    if Type(session) <> "roAssociativeArray" or not IsWatchScope(session.watchScope) then return invalid
     pair = WatchScopePair(session.portalCode,session.userId)
     if pair = invalid then return invalid
     computed = WatchScopeDigest(pair)
     if computed = invalid or computed <> session.watchScope then return invalid
     return computed
 end function
+
+function PlanLocalWatchMigration(raw as String, field as String, previous as String, successor as String, provider as String, key as String, limit as Integer) as Dynamic
+    if Len(raw) > limit then return invalid
+    rows = ParseJSON(raw)
+    if Type(rows) <> "roArray" then return invalid
+    matches = 0
+    hasDestination = false
+    for each row in rows
+        if Type(row) <> "roAssociativeArray" then return invalid
+        if row[field] = successor then hasDestination = true
+        if row[field] = previous
+            if key = "lastLiveScopedV1" and row.provider <> provider then return invalid
+            matches++
+        end if
+    end for
+    if matches = 0 then return {changed:false}
+    if hasDestination then return invalid
+    if (key = "favoritesScopedV1" or key = "lastLiveScopedV1") and matches <> 1 then return invalid
+    for each row in rows
+        if row[field] = previous then row[field] = successor
+    end for
+    encoded = FormatJson(rows)
+    if Len(encoded) > limit then return invalid
+    return {changed:true,encoded:encoded}
+end function
+
+function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as Dynamic
+    if not IsWatchScope(nextScope) or not v4a26() then return invalid
+    pair = ProviderLocalWatchPair(provider)
+    if pair = invalid or WatchScopeDigest(pair) <> nextScope then return invalid
+    session = v4a25()
+    if session.portalCode <> provider then return invalid
+    previous = LegacyVerifiedWatchScope(session)
+    ' El marcador de reintento se crea sólo desde una vinculación histórica
+    ' comprobada; permanece unido al proveedor y alcance local actuales.
+    if previous = invalid and session.watchScope = nextScope and IsWatchScope(session.watchMigrationScope)
+        previous = session.watchMigrationScope
+    end if
+    if previous = invalid or previous = nextScope then return invalid
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return previous
+    collections = [{key:"historyScopedV1",field:"_historyScope",limit:32768},{key:"favoritesScopedV1",field:"scope",limit:32768},{key:"lastLiveScopedV1",field:"scope",limit:32768},{key:"watchProgress",field:"scope",limit:8192}]
+    plans = []
+    for each collection in collections
+        if reg.Exists(collection.key)
+            raw = reg.Read(collection.key)
+            plan = PlanLocalWatchMigration(raw, collection.field, previous, nextScope, provider, collection.key, collection.limit)
+            if plan = invalid then return previous
+            if plan.changed then plans.Push({key:collection.key,raw:raw,encoded:plan.encoded})
+        end if
+    end for
+    if plans.Count() = 0 then return invalid
+    attempted = []
+    saved = true
+    for each plan in plans
+        if not saved then exit for
+        attempted.Push(plan)
+        saved = reg.Write(plan.key,plan.encoded)
+    end for
+    if saved then saved = reg.Flush()
+    if saved then return invalid
+    ' No confirmar cambios parciales: restaurar las representaciones originales.
+    for each plan in attempted
+        reg.Write(plan.key,plan.raw)
+    end for
+    reg.Flush()
+    return previous
+end function
+
+sub RetryCachedWatchMigration()
+    if not v4a26() then return
+    session = v4a25()
+    if Type(session) <> "roAssociativeArray" or not IsWatchScope(session.watchMigrationScope) then return
+    pair = ProviderLocalWatchPair(session.portalCode)
+    if pair = invalid then return
+    nextScope = WatchScopeDigest(pair)
+    if nextScope = invalid or session.watchScope <> nextScope then return
+    if MigrateLegacyWatchContext(session.portalCode,nextScope) = invalid
+        session.Delete("watchMigrationScope")
+        v4a23(session)
+    end if
+end sub

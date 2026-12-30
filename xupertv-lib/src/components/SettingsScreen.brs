@@ -1,24 +1,28 @@
 sub init()
     m.info = m.top.FindNode("deviceInfo")
+    m.storageSnapshot = m.top.FindNode("storageSnapshot")
     m.codec = m.top.FindNode("codecStatus")
     m.codec2 = m.top.FindNode("codecStatus2")
     m.avcMark = m.top.FindNode("avcMark")
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5")]
+    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
     m.categoryLabels = []
     m.categoryBgs = []
     m.categoryPanels = []
+    m.categoryFrames = []
     for i = 0 to 7
         suffix = i.ToStr()
         m.categoryLabels.Push(m.top.FindNode("category" + suffix))
         m.categoryBgs.Push(m.top.FindNode("categoryBg" + suffix))
         m.categoryPanels.Push(m.top.FindNode("categoryPanel" + suffix))
+        m.categoryFrames.Push(m.top.FindNode("categoryFrame" + suffix))
     end for
     m.confirmAction = ""
     m.pinDlg = invalid
@@ -34,6 +38,7 @@ sub OnSettingsShown(event as Object)
     if m.top.visible = false then return
     device = CreateObject("roDeviceInfo")
     ShowConnectionSnapshot(device)
+    if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
     hw = Hardware_Detect()
     graphicsMode = invalid
     if device <> invalid then graphicsMode = device.GetDisplayMode()
@@ -52,9 +57,17 @@ sub OnSettingsShown(event as Object)
     end if
     m.labels[2].text = Tern(v4a10(), "Cambiar PIN +18", "Configurar PIN +18")
     if m.labels.Count() > 4 then m.labels[4].text = VodNextEpisodeOfferLabel()
+    if m.labels.Count() > 5 then m.labels[5].text = SettingsAudioLanguageLabel(AudioLanguagePreference())
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
+end sub
+sub RefreshSettingsStorage()
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    scope = CurrentWatchScope()
+    value = BuildSettingsStoragePresentation(reg, scope)
+    if scope <> CurrentWatchScope() then value = "Contexto local no disponible."
+    m.storageSnapshot.text = value
 end sub
 sub ShowConnectionSnapshot(deviceInfo as Object)
     linked = invalid
@@ -63,6 +76,7 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
         linked = deviceInfo.GetLinkStatus()
         online = deviceInfo.GetInternetStatus()
     end if
+    m.connectionSnapshotAvailable = linked <> invalid or online <> invalid
     presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
@@ -82,14 +96,16 @@ sub HighlightSettings()
     for i = 0 to m.categoryLabels.Count() - 1
         selected = i = m.categoryIdx
         m.categoryPanels[i].visible = selected
+        m.categoryFrames[i].visible = selected and not m.settingsInActions
         m.categoryBgs[i].color = Tern(selected and not m.settingsInActions, THEME_ACCENT(), Tern(selected, "0x142A46FF", "0x101F38FF"))
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and i = 4)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and i = 4) or (m.categoryIdx = 1 and i = 5)
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
+        m.actionFrames[i].visible = active
         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x101F38FF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
@@ -114,6 +130,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         if key = "up" then nextCategory = m.categoryIdx - 1
         if nextCategory >= 0 and nextCategory < m.categoryLabels.Count()
             m.categoryIdx = nextCategory
+            if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
             m.status.text = ""
             HighlightSettings()
         end if
@@ -151,7 +168,9 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 4
+    if m.idx = 5
+        ActivateAudioLanguageSetting()
+    else if m.idx = 4
         if m.categoryIdx <> 0 then return
         mode = VodNextEpisodeMode()
         nextMode = "off"
@@ -173,14 +192,19 @@ sub ActivateSetting()
         m.labels[4].text = VodNextEpisodeOfferLabel()
     else if m.idx = 3
         ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
-        m.status.color = "0xA4DEFFFF"
-        m.status.text = "Estado de red de Roku actualizado."
+        if m.connectionSnapshotAvailable
+            m.status.color = "0xA4DEFFFF"
+            m.status.text = "Estado de red de Roku actualizado."
+        else
+            m.status.color = "0xFFC83DFF"
+            m.status.text = "No se pudo consultar el estado de red de Roku."
+        end if
     else if m.idx = 0
         m.confirmScope = CurrentWatchScope()
         m.confirmAction = "history"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Borrar historial"
-        dlg.message = "¿Quieres borrar el historial y progreso de esta cuenta? Se conservarán otras cuentas y favoritos."
+        dlg.message = "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos."
         dlg.buttons = ["Cancelar", "Sí, borrar historial"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
@@ -190,8 +214,8 @@ sub ActivateSetting()
         m.confirmScope = CurrentWatchScope()
         m.confirmAction = "favorites"
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Vaciar canales favoritos"
-        dlg.message = "¿Quieres vaciar los favoritos de esta cuenta? Se conservarán otras cuentas."
+        dlg.title = "Vaciar favoritos multimedia"
+        dlg.message = "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial."
         dlg.buttons = ["Cancelar", "Sí, vaciar favoritos"]
         m.confirmDlg = dlg
         dlg.ObserveField("buttonSelected", "OnConfirmChoice")
@@ -203,6 +227,30 @@ sub ActivateSetting()
         OpenPin("current", "Cambiar PIN +18", "Escribe el PIN actual.")
     end if
 end sub
+function SettingsAudioLanguageLabel(mode as String) as String
+    if mode = "spanish" then return "Audio preferido: Español si disponible · OK: Inglés"
+    if mode = "english" then return "Audio preferido: Inglés si disponible · OK: Automático"
+    return "Audio preferido: Automático (prioriza español) · OK: Español"
+end function
+
+sub ActivateAudioLanguageSetting()
+    if m.top.visible <> true or m.categoryIdx <> 1 or m.idx <> 5 then return
+    mode = AudioLanguagePreference()
+    nextMode = "automatic"
+    if mode = "automatic" then nextMode = "spanish"
+    if mode = "spanish" then nextMode = "english"
+    saved = SaveAudioLanguagePreference(nextMode)
+    actual = AudioLanguagePreference()
+    m.labels[5].text = SettingsAudioLanguageLabel(actual)
+    if saved and actual = nextMode
+        m.status.color = "0xA4DEFFFF"
+        m.status.text = "Preferencia guardada. Se aplica si hay una pista identificable."
+    else
+        m.status.color = "0xFF5A6EFF"
+        m.status.text = "No se pudo confirmar la preferencia de audio."
+    end if
+end sub
+
 sub OnConfirmChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.confirmDlg = invalid or not dlg.isSameNode(m.confirmDlg) then return
@@ -236,7 +284,8 @@ sub ClearLocalHistory()
     scope = CurrentWatchScope()
     if ClearScopedCollections(reg, [{key:"historyScopedV1",field:"_historyScope"},{key:"watchProgress",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Historial y progreso de esta cuenta eliminados. Favoritos conservados."
+        m.status.text = "Historial y progreso locales eliminados. Favoritos conservados."
+        if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
         m.top.action = "historyCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo eliminar el historial local."
@@ -247,7 +296,8 @@ sub ClearLocalFavorites()
     scope = CurrentWatchScope()
     if ClearScopedCollections(reg, [{key:"favoritesScopedV1",field:"scope"}], scope)
         m.status.color = "0x34D399FF"
-        m.status.text = "Favoritos de esta cuenta eliminados."
+        m.status.text = "Favoritos del contexto local eliminados."
+        if m.storageSnapshot <> invalid and m.categoryIdx = 4 then RefreshSettingsStorage()
         m.top.action = "favoritesCleared"
     else
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo vaciar la lista de favoritos."

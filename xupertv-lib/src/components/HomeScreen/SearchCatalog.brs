@@ -2,7 +2,7 @@ sub RetireSearchTask()
     previousTask = m.searchTask
     m.searchTask = invalid
     if previousTask <> invalid
-        if m.searchPartialPageAdvanced = true then m.searchPageFailed = true
+        if m.searchPartialPageAdvanced = true or (m.searchPendingPage <> invalid and m.searchPendingPage > 1) then m.searchPageFailed = true
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")
         previousTask.control = "STOP"
@@ -13,6 +13,10 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     sender = event.GetRoSGNode()
     if sender = invalid or m.searchTask = invalid then return false
     if not m.searchTask.IsSameNode(sender) then return false
+    if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+        ClearRetiredSearchView()
+        return false
+    end if
     m.searchTask = invalid
     sender.UnobserveField("rawResp")
     sender.UnobserveField("error")
@@ -21,6 +25,15 @@ end function
 sub RunSearch(term as String)
     if m.NAV[m.navIdx].id <> "search" then return
     RetireSearchTask()
+    m.searchSnapshot = invalid
+    m.searchViewScope = CurrentWatchScope()
+    m.searchViewScopeBound = true
+    m.categories = []
+    m.seriesMode = false
+    m.seriesContentId = ""
+    m.adultUnlocked = false
+    m.adultPendingCat = -1
+    m.adultPendingIdx = -1
     m.lastSearch = term
     m.searchQuery = term
     m.searchPage = 0
@@ -204,4 +217,130 @@ sub MergeSearchPageRows(previous as Object, incoming as Object)
             seen[key] = true
         end if
     end for
+end sub
+
+function SearchSnapshotAvailable() as Boolean
+    entry = m.searchSnapshot
+    if entry = invalid then return false
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or entry.scope <> scope
+        m.searchSnapshot = invalid
+        m.lastSearch = invalid
+        return false
+    end if
+    return true
+end function
+
+function UniqueSearchFocusIndex(rows as Object, key as String) as Integer
+    if key = "" then return -1
+    found = -1
+    for i = 0 to rows.Count() - 1
+        if SearchRowKey(rows[i]) = key
+            if found >= 0 then return -1
+            found = i
+        end if
+    end for
+    return found
+end function
+
+sub RememberSearchNavigation()
+    m.searchSnapshot = invalid
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or m.searchViewScope <> scope then return
+    term = SafeStr(m.searchQuery)
+    if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
+    snapshot = {scope:scope,query:term,page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
+    if m.searchTask <> invalid
+        snapshot.failed = true
+        if m.rawItems.Count() = 0 then snapshot.state = "error"
+    end if
+    encoded = ""
+    if m.rawItems.Count() <= 128 then encoded = FormatJson(m.rawItems)
+    if Len(encoded) = 0 or Len(encoded) > 131072
+        ' Mantener la consulta, no truncar resultados ni simular agotamiento.
+        snapshot.rowsJson = "[]"
+        snapshot.page = 0
+        snapshot.exhausted = false
+        snapshot.partial = false
+        snapshot.failed = true
+        snapshot.state = "error"
+    else
+        snapshot.rowsJson = encoded
+        if m.items <> invalid and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
+            row = m.items[m.gridIdx]
+            id = SafeStr(row.contentId)
+            if WatchContextId(id)
+                key = SearchRowKey(row)
+                if UniqueSearchFocusIndex(m.items,key) = m.gridIdx and UniqueSearchFocusIndex(m.rawItems,key) >= 0 then snapshot.focusKey = key
+            end if
+        end if
+    end if
+    if scope = CurrentWatchScope() then m.searchSnapshot = snapshot
+end sub
+
+function RestoreSearchNavigation() as Boolean
+    if not SearchSnapshotAvailable() then return false
+    entry = m.searchSnapshot
+    rows = ParseJson(entry.rowsJson)
+    if Type(rows) <> "roArray" then return false
+    allowed = []
+    for each row in rows
+        if IsMergeableVodRow(row) and (row._searchResultKind = "resourceList" or row._searchResultKind = "seriesList")
+            restrictionType = Type(row.restricted)
+            lockType = Type(row.isLock)
+            if restrictionType <> "roAssociativeArray" and restrictionType <> "roArray" and lockType <> "roAssociativeArray" and lockType <> "roArray" and not IsLocked(row) then allowed.Push(row)
+        end if
+    end for
+    if entry.scope <> CurrentWatchScope() then return false
+    m.searchViewScope = entry.scope
+    m.searchViewScopeBound = true
+    m.searchQuery = entry.query
+    m.lastSearch = entry.query
+    m.searchPage = entry.page
+    m.searchPendingPage = invalid
+    m.searchPageFailed = entry.failed
+    m.searchPartialPageAdvanced = entry.partial
+    m.searchExhausted = entry.exhausted
+    m.rawItems = allowed
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.vodTotal = invalid
+    ApplyVodFilter(false)
+    index = UniqueSearchFocusIndex(m.items,entry.focusKey)
+    if index >= 0
+        m.gridIdx = index
+        m.rowOffset = entry.offset
+        EnsureRowVisible()
+    end if
+    if entry.state = "error" and allowed.Count() = 0
+        m.searchPageFailed = false
+        m.gridState = "error"
+        m.gridErrorScope = "search"
+        m.errorDetail = "Búsqueda: carga interrumpida. OK para reintentar."
+    end if
+    m.region = "grid"
+    m.pendingEnter = false
+    m.tileGridSignature = ""
+    return true
+end function
+
+sub ClearRetiredSearchView()
+    RetireSearchTask()
+    m.searchSnapshot = invalid
+    m.searchViewScope = invalid
+    m.searchViewScopeBound = false
+    m.searchQuery = ""
+    m.lastSearch = invalid
+    m.searchPage = 0
+    m.searchPendingPage = invalid
+    m.searchPageFailed = false
+    m.searchPartialPageAdvanced = false
+    m.searchExhausted = true
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0 : m.rowOffset = 0
+    m.gridState = "empty"
+    m.tileGridSignature = ""
+    RenderHeader() : RenderGrid()
 end sub

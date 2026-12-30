@@ -24,11 +24,18 @@ RUNNERS = (
     ("run_startup_timer_owner.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
     ("run_settings_sidebar.mjs", "green"),
+    ("run_shared_visual_widgets.mjs", "green"),
+    ("run_settings_storage_diagnostic.mjs", "green"),
+    ("run_settings_audio_preference.mjs", "green"),
+    ("run_home_header_geometry.mjs", "green"),
+    ("run_settings_connection.mjs", "refresh"),
     ("run_settings_preference_lifecycle.mjs", "green"),
     ("run_settings_storage.mjs", "green"),
     ("run_favorite_scope.mjs", "green"),
     ("run_favorite_storage.mjs", "green"),
+    ("run_vod_favorites.mjs", "green"),
     ("run_parental_pin_persistence.mjs", "green"),
+    ("run_parental_pin_lock.mjs", "green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_live_last_channel_owner.mjs", "green"),
     ("run_last_live_scope.mjs", "green"),
@@ -45,6 +52,9 @@ RUNNERS = (
     ("run_vod_resume_choice.mjs", "green"),
     ("run_vod_control_focus.mjs", "green"),
     ("run_vod_seek_intent.mjs", "green"),
+    ("run_vod_seek_burst.mjs", "green"),
+    ("run_vod_pause_ownership.mjs", "green"),
+    ("run_vod_unknown.mjs", "deferred-rejected-green"),
     ("run_vod_return_origin.mjs", "green"),
     ("run_vod_retained_pause.mjs", "green"),
     ("run_vod_retained_detail.mjs", "green"),
@@ -52,10 +62,18 @@ RUNNERS = (
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_next_episode_preference.mjs", "green"),
     ("run_vod_watch_scope.mjs", "green"),
+    ("run_provider_local_context.mjs", "green"),
+    ("run_watch_retention.mjs", "green"),
+    ("run_portal_stored_session.mjs", "shape"),
+    ("run_portal_stored_session.mjs", "allocation"),
+    ("run_home_continue_watching.mjs", "green"),
+    ("run_search_navigation_restore.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
     ("run_portal_setup_ownership.mjs", "decoded-registration"),
     ("run_portal_setup_ownership.mjs", "registration-green"),
+    ("run_portal_setup_ownership.mjs", "setup-keys"),
+    ("run_portal_stale_recovery.mjs", "terminal-denial"),
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_search_result_owner.mjs", "retirement-green"),
     ("run_search_result_owner.mjs", "partial-group-green"),
@@ -80,6 +98,7 @@ RUNNERS = (
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),
+    ("run_subtitle_lifecycle.mjs", "pending-clock-green"),
     ("run_subtitle_payload.mjs", "green"),
     ("run_caption_clock.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
@@ -90,11 +109,16 @@ RUNNERS = (
     ("run_native_audio_request.mjs", "menu-green"),
     ("run_native_audio_request.mjs", "ownership-green"),
     ("run_audio_tracks_owner.mjs", "effective-green"),
+    ("run_audio_tracks_owner.mjs", "restore-green"),
+    ("run_audio_language_preference.mjs", "green"),
+    ("run_vod_ts_audio_preference.mjs", "green"),
+    ("run_native_audio_preference_entry.mjs", "green"),
     ("run_ts_audio_roster.mjs", "anchor-green"),
     ("run_terminal_video_renewal.mjs", "handoff"),
     ("run_terminal_video_renewal.mjs", "context"),
     ("run_terminal_video_renewal.mjs", "state-rejection-green"),
     ("run_caption_roster.mjs", "green"),
+    ("run_caption_roster.mjs", "restore-green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
     ("run_codec_metadata_conflict.mjs", "green"),
@@ -102,6 +126,7 @@ RUNNERS = (
     ("run_vod_dimension_evidence.mjs", "green"),
     ("run_avc_capability_evidence.mjs", "green"),
     ("run_vod_score_capability.mjs", "green"),
+    ("run_vod_score_capability.mjs", "hevc-conflict-green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
     ("run_player_menu_rows.mjs", "effective-summary-green"),
@@ -161,7 +186,7 @@ case "$1" in
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_owned_cold_startup.mjs)
-    [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && [ "$4" = ack ] || exit 2
+    [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && { [ "$4" = ack ] || [ "$4" = scope-recovery ]; } || exit 2
     for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs components/MainScene.brs; do
         git cat-file blob "HEAD:xupertv-lib/src/$path" | cmp - "$2/$path" || exit 2
     done
@@ -171,9 +196,14 @@ case "$1" in
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -e "$3" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
-  build/roku-only/node/run_portal_setup_ownership.mjs)
+  build/roku-only/node/run_portal_setup_ownership.mjs|build/roku-only/node/run_portal_stale_recovery.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/MainScene.brs}/fixture-staged" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_settings_connection.mjs)
+    [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
+        [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs)
@@ -266,7 +296,7 @@ exit 2
         result = self.run_verification()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
-                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"] + PORTAL_PREFLIGHTS +
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] + PORTAL_PREFLIGHTS +
                          [f"{name} {phase}" for name, phase in RUNNERS] + ["replay"])
         self.assertIn("Directed Roku bootstrap checks passed", result.stdout)
         self.assertIn("Directed Roku Portal activation checks passed", result.stdout)
@@ -278,7 +308,7 @@ exit 2
         result = self.run_verification(fail_runner=fail_runner)
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
-                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"] + PORTAL_PREFLIGHTS +
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] + PORTAL_PREFLIGHTS +
                          [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 

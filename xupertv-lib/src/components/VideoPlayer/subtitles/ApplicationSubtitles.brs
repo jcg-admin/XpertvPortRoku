@@ -124,14 +124,20 @@ sub RenderSubAt(posn as Dynamic)
     positionType = LCase(Type(posn))
     validPosition = positionType = "integer" or positionType = "roint" or positionType = "longinteger" or positionType = "rolonginteger" or positionType = "float" or positionType = "rofloat" or positionType = "double" or positionType = "rodouble"
     if validPosition then validPosition = posn >= 0
+    if m.osdMode = "vod"
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then validPosition = false
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then validPosition = false
+    end if
     if not validPosition
         ' No inventar un reloj inicial ni mantener texto de una posición retirada.
         m.subLabel.text = ""
         m.subShadow.text = ""
         m.subCueIdx = 0
         m.lastSubtitleTime = invalid
+        if m.subGroup <> invalid then m.subGroup.visible = false
         return
     end if
+    if m.subGroup <> invalid then m.subGroup.visible = true
     look = posn - m.subOffset
     ' Al retroceder, una cue anterior puede solapar a la cue actual.
     if m.lastSubtitleTime <> invalid and look < m.lastSubtitleTime then m.subCueIdx = 0

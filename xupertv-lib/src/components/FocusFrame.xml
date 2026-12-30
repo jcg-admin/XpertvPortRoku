@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="FocusFrame" extends="Group">
+  <interface>
+    <field id="frameWidth" type="float" value="0" onChange="UpdateFocusFrame" />
+    <field id="frameHeight" type="float" value="0" onChange="UpdateFocusFrame" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/FocusFrame.brs" />
+  <children>
+    <Rectangle id="frameTop" color="0x39BBFFFF" />
+    <Rectangle id="frameBottom" color="0x39BBFFFF" />
+    <Rectangle id="frameLeft" color="0x39BBFFFF" />
+    <Rectangle id="frameRight" color="0x39BBFFFF" />
+  </children>
+</component>

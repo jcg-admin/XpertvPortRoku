@@ -11,19 +11,23 @@
       width="890" height="308"
       translation="[515,343]"
       loadDisplayMode="scaleToFit" />
+    <Rectangle width="1400" height="168" translation="[260,820]" color="0x101F38D9" />
     <Group id="busyGroup" visible="false">
-      <Rectangle width="900" height="84" translation="[510, 944]" color="0x101F38D9" />
-      <BusySpinner id="setupSpinner" translation="[544, 962]" />
-      <Label id="setupHint"
-        text="Conectando con XuperTV..."
-        color="0xF8FAFCFF"
-        horizAlign="left"
-        vertAlign="center"
-        width="760"
-        height="84"
-        translation="[624, 944]">
-        <Font role="font" uri="font:MediumBoldSystemFont" size="28" />
-      </Label>
+      <BusySpinner id="setupSpinner" translation="[300,870]" />
+      <Label text="Atrás: cancelar intento" translation="[420,950]"
+        width="1160" height="32" color="0xA9BFD6FF" horizAlign="left" />
     </Group>
+    <Label id="setupHint"
+      text="Conectando con XuperTV..."
+      color="0xF8FAFCFF"
+      horizAlign="center"
+      vertAlign="center"
+      wrap="true"
+      maxLines="3"
+      width="1160"
+      height="124"
+      translation="[400,820]">
+      <Font role="font" uri="font:MediumBoldSystemFont" size="28" />
+    </Label>
   </children>
 </component>

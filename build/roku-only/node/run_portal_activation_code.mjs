@@ -19,11 +19,11 @@ assert.ok(bodies.every(Boolean));
 const scopeEnabled=scene.includes("BuildVerifiedWatchScope(");
 if (scopeEnabled) {
   const context=readFileSync(join(sourceRoot,"source","WatchPersistenceContext.brs"),"utf8");
-  const pair="watch-v1:11:direct-code4:test";
-  const digest=createHash("sha256").update(pair).digest("hex");
+  const pairs=["watch-local-v1:11:direct-code","watch-local-v1:6:masnew"];
+  const branches=pairs.map(pair=>`if pair = "${pair}" then return "v1:${createHash("sha256").update(pair).digest("hex")}"`);
   bodies.push(context.replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,
     `function WatchScopeDigest(pair as String) as Dynamic
-    if pair = "${pair}" then return "v1:${digest}"
+    ${branches.join("\n")}
     return invalid
 end function`));
 }

@@ -117,6 +117,7 @@ done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
 printf '%s\n' 'Directed Roku Portal activation checks passed (separate library cohort)'
 "$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" ack
+"$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" scope-recovery
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
 "$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
@@ -134,11 +135,18 @@ run_directed run_catalog_overlay_focus green
 run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_sidebar green
+run_directed run_shared_visual_widgets green
+run_directed run_settings_storage_diagnostic green
+run_directed run_settings_audio_preference green
+run_directed run_home_header_geometry green
+"$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green
 run_directed run_favorite_scope green
 run_directed run_favorite_storage green
+run_directed run_vod_favorites green
 run_directed run_parental_pin_persistence green
+run_directed run_parental_pin_lock green
 run_directed run_live_item_observer_owner green
 run_directed run_live_last_channel_owner green
 run_directed run_last_live_scope green
@@ -155,6 +163,9 @@ run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
 run_directed run_vod_seek_intent green
+run_directed run_vod_seek_burst green
+run_directed run_vod_pause_ownership green
+run_directed run_vod_unknown deferred-rejected-green
 run_directed run_vod_return_origin green
 run_directed run_vod_retained_pause green
 run_directed run_vod_retained_detail green
@@ -162,6 +173,12 @@ run_directed run_vod_mini_viewport green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
+run_directed run_provider_local_context green
+run_directed run_watch_retention green
+run_directed run_portal_stored_session shape
+run_directed run_portal_stored_session allocation
+run_directed run_home_continue_watching green
+run_directed run_search_navigation_restore green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
@@ -169,6 +186,10 @@ printf '%s\n' 'Directed Roku registration response ownership'
     "$work_native/source/components/MainScene.brs" decoded-registration
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
     "$work_native/source/components/MainScene.brs" registration-green
+"$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
+    "$work_native/source/components/MainScene.brs" setup-keys
+"$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
+    "$work_native/source/components/MainScene.brs" terminal-denial
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green
@@ -203,6 +224,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle encoding-green
+run_directed run_subtitle_lifecycle pending-clock-green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_subtitle_selection green
@@ -213,11 +235,16 @@ run_directed run_native_audio_request route-green
 run_directed run_native_audio_request menu-green
 run_directed run_native_audio_request ownership-green
 run_directed run_audio_tracks_owner effective-green
+run_directed run_audio_tracks_owner restore-green
+run_directed run_audio_language_preference green
+run_directed run_vod_ts_audio_preference green
+run_directed run_native_audio_preference_entry green
 run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_caption_roster green
+run_directed run_caption_roster restore-green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
 run_directed run_codec_metadata_conflict green
@@ -225,6 +252,7 @@ run_directed run_vod_track_number green
 run_directed run_vod_dimension_evidence green
 run_directed run_avc_capability_evidence green
 run_directed run_vod_score_capability green
+run_directed run_vod_score_capability hevc-conflict-green
 run_directed run_vod_variant_height other-codec-green
 run_directed run_player_menu_rows caption-summary-green
 run_directed run_player_menu_rows effective-summary-green

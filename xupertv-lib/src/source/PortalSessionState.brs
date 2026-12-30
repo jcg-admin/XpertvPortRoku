@@ -51,14 +51,16 @@ sub v4a24()
 end sub
 function v4a25() as Object
     reg = CreateObject(q9([178,175,146,165,167,169,179,180,178,185,147,165,163,180,169,175,174],64), v4a18())
+    if reg = invalid then return {}
     if not reg.Exists(q9([196,182,196,196,186,192,191],81)) then return {}
     s = ParseJSON(reg.Read(q9([140,126,140,140,130,136,135],25)))
-    if s = invalid then return {}
+    if Type(s) <> "roAssociativeArray" then return {}
     return s
 end function
 function v4a26() as Boolean
     s = v4a25()
-    if not IsValidStr(SafeStr(s.userId)) then return false
+    if not IsValidStr(s.userId) then return false
+    if s.userId.Trim() = "" then return false
     return SafeStr(s.kv) = v4a21_activeKv()
 end function
 function v4a27() as Object

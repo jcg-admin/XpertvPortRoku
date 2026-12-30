@@ -15,7 +15,9 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsOptionNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsCodecPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
+  <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
@@ -26,6 +28,7 @@
     <Rectangle translation="[72,150]" width="450" height="744" color="0x101F38FF" />
     <Rectangle translation="[544,150]" width="1304" height="744" color="0x101F38FF" />
     <Rectangle id="categoryBg0" translation="[88,172]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame0" translation="[88,172]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Reproducción" translation="[110,172]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category0" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -45,18 +48,20 @@
       <Label id="codecStatus" translation="[0,220]" width="1200" height="108" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="23" />
       </Label>
-      <Label id="codecStatus2" translation="[0,350]" width="1200" height="108" wrap="true">
+      <Label id="codecStatus2" translation="[0,336]" width="1200" height="108" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="23" />
       </Label>
-      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,480]" width="1200" height="64" color="0xE2E8F0FF" wrap="true">
+      <Label text="La calidad se puede elegir durante la reproducción cuando hay opciones disponibles." translation="[0,456]" width="1200" height="64" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Rectangle id="optBg4" translation="[0,548]" width="1200" height="58" color="0x101F38FF" />
-      <Label id="opt4" text="Siguiente episodio: Desactivado · OK: Preguntar" translation="[24,548]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Rectangle id="optBg4" translation="[0,532]" width="1200" height="58" color="0x101F38FF" />
+      <FocusFrame id="optFrame4" translation="[0,532]" frameWidth="1200" frameHeight="58" visible="false" />
+      <Label id="opt4" text="Siguiente episodio: Desactivado · OK: Preguntar" translation="[24,532]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
     <Rectangle id="categoryBg1" translation="[88,256]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame1" translation="[88,256]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Audio y subtítulos" translation="[110,256]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category1" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -64,14 +69,20 @@
       <Label text="Audio y subtítulos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label id="audioCapability" translation="[0,110]" width="1200" height="100" color="0xA4DEFFFF">
+      <Label id="audioCapability" translation="[0,110]" width="1200" height="100" wrap="true" color="0xA4DEFFFF">
         <Font role="font" uri="font:SystemFontFile" size="23" />
       </Label>
-      <Label text="El idioma, los subtítulos y las pistas disponibles se consultan durante la reproducción." translation="[0,250]" width="1200" height="130" color="0xE2E8F0FF" wrap="true">
+      <Rectangle id="optBg5" translation="[0,250]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame5" translation="[0,250]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt5" text="Audio preferido: Automático · OK: Español" translation="[24,250]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+      <Label text="Preferencia local; se aplica si existe una pista identificable. Puedes elegir otra pista y los subtítulos durante la reproducción." translation="[0,350]" width="1200" height="130" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>
     <Rectangle id="categoryBg2" translation="[88,340]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame2" translation="[88,340]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Pantalla" translation="[110,340]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category2" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -87,6 +98,7 @@
       </Label>
     </Group>
     <Rectangle id="categoryBg3" translation="[88,424]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame3" translation="[88,424]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Red y diagnóstico" translation="[110,424]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category3" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -94,18 +106,20 @@
       <Label text="Red y diagnóstico" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label id="networkDiagnostic" translation="[0,96]" width="1200" height="95" wrap="true" color="0xCBD5E1FF">
-        <Font role="font" uri="font:SystemFontFile" size="18" />
+      <Label id="networkDiagnostic" translation="[0,96]" width="1200" height="95" wrap="true" color="0xE2E8F0FF">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label id="observabilityDiagnostic" translation="[0,200]" width="1200" height="110" wrap="true" color="0x94A3B8FF">
-        <Font role="font" uri="font:SystemFontFile" size="18" />
+      <Label id="observabilityDiagnostic" translation="[0,200]" width="1200" height="110" wrap="true" color="0xA4DEFFFF">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg3" translation="[0,360]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame3" translation="[0,360]" frameWidth="1200" frameHeight="72" visible="false" />
       <Label id="opt3" text="Actualizar estado de red de Roku" translation="[24,360]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg4" translation="[88,508]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame4" translation="[88,508]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Almacenamiento" translation="[110,508]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category4" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -116,11 +130,18 @@
       <Label text="XuperTV conserva preferencias, historial y favoritos en el almacenamiento local del dispositivo." translation="[0,100]" width="1200" height="120" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
-      <Label text="El espacio disponible no se ha medido. Para eliminar historial o favoritos, usa su categoría." translation="[0,250]" width="1200" height="120" color="0xE2E8F0FF" wrap="true">
+      <Label text="Entradas registradas del contexto local vigente:" translation="[0,250]" width="1200" height="44" color="0xE2E8F0FF" wrap="true">
+        <Font role="font" uri="font:SystemFontFile" size="24" />
+      </Label>
+      <Label id="storageSnapshot" text="Contexto local no disponible." translation="[0,306]" width="1200" height="90" color="0xA4DEFFFF" wrap="true">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+      <Label text="No mide espacio de disco ni uso de caché. Para eliminar historial o favoritos, usa su categoría." translation="[0,430]" width="1200" height="110" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>
     <Rectangle id="categoryBg5" translation="[88,592]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame5" translation="[88,592]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Historial y favoritos" translation="[110,592]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category5" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -128,19 +149,22 @@
       <Label text="Historial y favoritos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
-      <Label text="Elige una acción. Se requiere confirmación antes de eliminar datos." translation="[0,90]" width="1200" height="80" color="0xE2E8F0FF" wrap="true">
+      <Label text="Administra los datos del contexto local vigente. Se requiere confirmación antes de eliminar datos." translation="[0,90]" width="1200" height="80" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg0" translation="[0,200]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame0" translation="[0,200]" frameWidth="1200" frameHeight="72" visible="false" />
       <Label id="opt0" text="Borrar todo el historial" translation="[24,200]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
       <Rectangle id="optBg1" translation="[0,292]" width="1200" height="72" color="0x101F38FF" />
-      <Label id="opt1" text="Vaciar lista de canales favoritos" translation="[24,292]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
+      <FocusFrame id="optFrame1" translation="[0,292]" frameWidth="1200" frameHeight="72" visible="false" />
+      <Label id="opt1" text="Vaciar favoritos multimedia" translation="[24,292]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg6" translation="[88,676]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame6" translation="[88,676]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Control parental" translation="[110,676]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category6" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
@@ -152,11 +176,13 @@
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg2" translation="[0,220]" width="1200" height="72" color="0x101F38FF" />
+      <FocusFrame id="optFrame2" translation="[0,220]" frameWidth="1200" frameHeight="72" visible="false" />
       <Label id="opt2" text="Configurar PIN +18" translation="[24,220]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
     <Rectangle id="categoryBg7" translation="[88,760]" width="418" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame7" translation="[88,760]" frameWidth="418" frameHeight="72" visible="false" />
     <Label text="Información del sistema" translation="[110,760]" width="376" height="72" color="0xE2E8F0FF" wrap="true" id="category7" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>

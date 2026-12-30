@@ -28,5 +28,15 @@ sub Main()
     check_value("Express 3930 rejects declared UHD with identified AVC", true, Hardware_VariantSupported({modelNumber:"3930RW"}, "H.264/AVC", 2160) = false)
     check_value("Unidentified codec on Express at declared UHD remains unknown", true, Hardware_VariantSupported({model:"3900RW"}, "", 2160) = invalid)
     check_value("Unidentified model and missing codec remain unknown", true, Hardware_VariantSupported({}, "", 2160) = invalid)
+    if CheckHevcConflict()
+        hevc = "H.265/HEVC"
+        contradictory = {hevc:false,hevcMain1080:true,hevcMain10At1080:true,hevcMain4k:true,hevcMain10:true}
+        check_value("Contradictory HEVC HD probes do not prove capability", invalid, Hardware_VariantSupported(contradictory, hevc, 1080))
+        check_value("Contradictory HEVC UHD probes do not prove capability", invalid, Hardware_VariantSupported(contradictory, hevc, 2160))
+        check_value("Contradictory UHD evidence cannot promote the larger rendition", true, ScoreVariant(hevc,1080,contradictory) < ScoreVariant(hevc,2160,contradictory))
+        check_value("Consistent positive specific HEVC answers remain eligible", true, Hardware_VariantSupported({hevcMain4k:true,hevcMain10:true}, hevc, 2160))
+        check_value("Consistent rejected HEVC answers remain rejected", false, Hardware_VariantSupported({hevc:false,hevcMain4k:false,hevcMain10:false}, hevc, 2160))
+        check_value("Unrelated declared codec does not inherit HEVC uncertainty", true, Hardware_VariantSupported({avc:true,hevc:false,hevcMain4k:true,hevcMain10:true}, "H.264/AVC", 1080))
+    end if
     print "FAILURES=";m.failures
 end sub

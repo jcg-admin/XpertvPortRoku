@@ -35,6 +35,7 @@ function FixtureNode(control as String, fields as Object) as Object
 end function
 
 function FixtureNewTimer() as Object
+    if m.rejectTimer = true then return invalid
     return FixtureNode("", {})
 end function
 
@@ -81,6 +82,7 @@ function Api_OpTask(operation as String, args as Object) as Dynamic
 end function
 
 sub ResetSetup()
+    m.rejectTimer = false
     m.regTask = invalid
     m.actTask = invalid
     m.retryTimer = invalid
@@ -132,6 +134,7 @@ sub Main()
     if m.checkPrivateError = true then CheckPrivateError()
     if m.checkRegistration then CheckTaskObserverRegistration()
     if m.checkDecodedRegistration then CheckDecodedRegistration()
+    if m.checkSetupKeys then CheckSetupKeys()
     print "FAILURES=";m.failures
 end sub
 
@@ -292,4 +295,55 @@ sub CheckDecodedRegistration()
 end sub
 
 sub FixtureHistoryRefresh(name as String)
+end sub
+
+sub FinishIntro()
+    m.introDone = true
+end sub
+
+sub CheckSetupKeys()
+    ResetSetup()
+    m.top = {deferLibraryActivation:false}
+    m.parses = 0
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    old = m.regTask
+    check_value("Back cancels only the pending setup owner", true, onKeyEvent("back", true) and m.regTask = invalid and old.control = "STOP" and old.observers.Count() = 0)
+    check_value("Canceled setup displays an explicit retry", true, not m.renewing and not m.setupScreen.busy and Instr(1,m.setupScreen.status,"OK") > 0)
+    OnRenewSnToken({owner:old, GetRoSGNode:FixtureEventNode, payload:"late", GetData:FixtureEventData})
+    check_value("Canceled task cannot advance registration", true, m.parses = 0 and m.actTask = invalid)
+    m.nextTask = FixtureNode("", {})
+    check_value("Key release cannot restart setup", false, onKeyEvent("OK", false))
+    check_value("OK starts one fresh owned registration", true, onKeyEvent("OK", true) and m.regTask <> invalid and m.regTask.IsSameNode(m.nextTask) and m.setupScreen.busy)
+    check_value("Repeated OK cannot replace running registration", false, onKeyEvent("OK", true))
+    if m.regTask <> invalid then OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"http_403", GetData:FixtureEventData})
+    check_value("Access denial cannot restart on OK", true, not onKeyEvent("OK", true) and m.regTask = invalid and m.retryTimer = invalid)
+    ResetSetup()
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+    retry = m.retryTimer
+    check_value("Back also cancels the scheduled retry", true, onKeyEvent("back", true) and m.retryTimer = invalid and retry.control = "stop")
+    OnRetryTick({owner:retry, GetRoSGNode:FixtureEventNode})
+    check_value("Retired retry remains inert", true, m.regTask = invalid and not m.renewing)
+
+    ResetSetup()
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    m.rejectTimer = true
+    OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"transport_error", GetData:FixtureEventData})
+    check_value("Unavailable timer offers explicit retry without showing spinner", true, m.retryTimer = invalid and not m.setupScreen.busy and Instr(1,m.setupScreen.status,"OK") > 0)
+    m.nextTask = FixtureNode("", {})
+    check_value("OK recovers the transient unscheduled error", true, onKeyEvent("OK", true) and m.regTask <> invalid and m.regTask.IsSameNode(m.nextTask))
+    registration = m.regTask
+    m.nextTask = FixtureNode("", {})
+    OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:"authorized-fixture", GetData:FixtureEventData})
+    activation = m.actTask
+    canceled = onKeyEvent("back", true)
+    check_value("Back retires the current activation rather than its old registration", true, canceled and m.regTask = invalid and m.actTask = invalid and activation.control = "STOP" and activation.observers.Count() = 0)
+    m.authDone = true
+    check_value("A saved authenticated context does not consume setup retry commands", false, onKeyEvent("OK", true))
+    m.authDone = false
+    m.setupScreen.visible = false
+    check_value("A hidden setup does not consume retry commands", false, onKeyEvent("OK", true))
 end sub

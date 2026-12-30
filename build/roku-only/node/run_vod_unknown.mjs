@@ -12,7 +12,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "seek-owner-red", "seek-owner-green", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "seek-owner-red", "seek-owner-green", "deferred-red", "deferred-green", "deferred-rejected-red", "deferred-rejected-green", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
@@ -23,6 +23,13 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "ApplyAudioChoice", "CurPos"].map((name) => routine(player, name));
+const preference = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
+if (player.includes("RememberNativeAudioRequest(requested)")) {
+  parts.push(...["RememberNativeAudioRequest", "NativeAudioLanguageIdentity",
+    "ConfirmNativeAudioPreference", "OwnsNativeAudioPreference"].map(name => routine(preference, name)));
+}
+parts.push(read("source/NativeAudioTracks.brs"));
+
 parts.push(`function IsHistoricalAudioVariantCase() as Boolean\nreturn ${phase === "audio-red"}\nend function`);
 const cases = [
   ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
@@ -40,6 +47,16 @@ const cases = [
   ["rejected manual audio", 'CheckRejectedAudioChoice()', 3, false],
   ["unsupported without helper", 'RejectUnsupportedWithoutHelper()', 3, false],
 ];
+if (phase.startsWith("deferred-")) {
+  cases.push(["paused source replacement", "CheckDeferredSourceSwitch()", 9, false]);
+  if (phase.startsWith("deferred-rejected-")) cases.push(["rejected deferred replacement", "CheckRejectedDeferredChoice()", 5, false]);
+  parts.push(...["ApplySubItemChoice", "GetVodRetrySnapshot"].map(name => routine(player, name)));
+  const transport = read("components/VideoPlayer/PlaybackTransportControls.brs");
+  parts.push(...["TogglePlaybackPause", "PlaybackTransportAdmitted"].map(name => routine(transport, name)));
+  for (const name of ["QueueVodPausedSourceChoice","ResumeDeferredVodSourceChoice","VodSourceSwitchPosition"]) {
+    if (player.includes(`function ${name}(`)) parts.push(routine(player, name));
+  }
+}
 if (phase.startsWith("seek-owner-")) cases.push(["quality seek ownership", "CheckQualitySeekOwnership()", 2, false]);
 if (phase.startsWith("switch-format-")) cases.push(["quality format ownership", "CheckSwitchFormatOwnership()", 2, false]);
 if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player, "VodMenuSourcePending"));
@@ -81,6 +98,14 @@ try {
       assert.equal(r.stderr, "");
       assert.match(r.stdout, /FAILURES= 2\s*$/);
       assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
+      process.stdout.write(r.stdout);
+    } else if (phase === "deferred-rejected-red" && name === "rejected deferred replacement") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 3\s*$/);
+      process.stdout.write(r.stdout);
+    } else if (phase === "deferred-red" && name === "paused source replacement") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 9\s*$/);
       process.stdout.write(r.stdout);
     } else if ((phase === "switch-format-red" && name === "quality format ownership") || (phase === "seek-owner-red" && name === "quality seek ownership")) {
       assert.equal(r.stderr, "");

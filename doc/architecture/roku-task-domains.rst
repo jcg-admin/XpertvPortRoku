@@ -308,7 +308,7 @@ por propietario, generación o intento según su contrato. Mantén la
 presentación y las decisiones de usuario fuera del worker. En
 particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
 del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
-es compartido: no se duplica para autenticación, catálogo y reproducción.
+es compartido: no se duplica para inicialización técnica, catálogo y reproducción.
 
 El sondeo de códec vive bajo ``HomeScreen/``, no bajo
 ``VideoPlayer/``. Portal conserva la frontera compartida ``portal/``.
@@ -559,3 +559,160 @@ Dentro de ``playlet-lib/src/components/`` se observa:
 La adaptación es la propiedad del código y la cercanía de los
 colaboradores, no copiar el árbol completo, sus complementos de
 BrighterScript, su sistema de trabajos ni sus servicios.
+
+Contexto técnico de persistencia sin cuentas propias
+---------------------------------------------------
+
+Dirección aclaró el 30 de diciembre de 2026 que la arquitectura
+del canal no incorpora login, registro, cuentas propias, perfiles
+ni autenticación adicional. La inicialización y renovación de
+sesión del proveedor son fronteras técnicas; no constituyen un
+servicio de identidad humana de XPR. La privacidad y autorización
+de recursos y el PIN parental se mantienen.
+
+La identidad de persistencia prevista para datos locales debe ser
+estable por contexto técnico autorizado del proveedor/configuración,
+incluido el caso sin identificador verificable de usuario. No
+derivarla de credenciales, tokens, sesión volátil o URLs privadas.
+Separar identidad persistente del dueño/época de peticiones
+asíncronas: renovar sesión no debe borrar progreso ni permitir
+un callback retirado; cambiar contexto debe retirar dueño y
+evitar mezclar datos. No migrar registros ambiguos. Los arneses
+previos de scope/account conservan su alcance histórico; no
+demuestran el fallback de identidad hasta que Engineering y
+Quality lo implementen y verifiquen en el corte exacto.
+
+Evolución deliberada de contextos (Dirección, 00:14)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**AS-IS al corte integrado 5f79d730:** la infraestructura de
+persistencia existente verifica un alcance derivado de datos del
+proveedor. En ``WatchPersistenceContext.brs``, BuildVerifiedWatchScope
+y CurrentWatchScope aún consultan el campo técnico userId de la
+sesión. En PortalSessionState se usa en la validación y carga de
+datos de sesión del proveedor. Esto caracteriza el contrato actual,
+no establece un requisito de cuenta XPR ni de identidad humana;
+tampoco demuestra que la persistencia local funcione sin ese campo.
+
+**TO-BE vigente:** una aplicación autónoma con contexto local
+predeterminado, estable por proveedor/configuración autorizados
+aun sin userId verificable. Se conserva la autorización técnica
+necesaria para consultar el servicio, sin login propio, perfiles
+ni sincronización. El valor predeterminado no es un usuario
+ficticio. Si una configuración es ambigua, no unir registros
+históricos ni ampliar acceso. La política de retención y aislamiento
+se comprueba mediante cambio de proveedor/configuración, renovación
+de sesión y arranque frío, sin datos sensibles en registros.
+
+Las siguientes fronteras son conceptuales y no obligan a crear
+clases, nodos, interfaces ni un árbol nuevo:
+
+.. list-table:: Responsabilidades y evolución
+   :header-rows: 1
+   :widths: 20 43 37
+
+   * - Frontera
+     - Responsabilidad vigente
+     - Extensión eventual, no implementada
+   * - Provider
+     - Identidad/configuración técnica estable y disponibilidad;
+       no almacena progreso ni decide un perfil.
+     - Adaptadores adicionales sólo por necesidad aprobada.
+   * - Session
+     - Autorización técnica, renovación y época del dueño;
+       no es identidad persistente.
+     - Integración de autenticación propia sólo si Dirección
+       aprueba producto y política de acceso independientes.
+   * - Profile
+     - Contexto local predeterminado implícito; sin selector,
+       registro ni entidad de usuario.
+     - Perfiles múltiples/infantil, ámbito de preferencias y
+       gestión de identidad, sólo tras autorización.
+   * - Persistence
+     - Identidad local estable, esquema, límites, escritura/lectura,
+       limpieza explícita y migración conservadora.
+     - Sincronización remota, resolución de conflictos y
+       migraciones multiperfil sólo bajo diseño y autorización
+       nuevos; no se reserva una API de red anticipadamente.
+   * - Playback
+     - Progreso confirmado, intento, posición y observadores;
+       consume contexto autorizado sin conocer login o secretos.
+     - Podría recibir preferencias de otro contexto futuro
+       mediante el contrato vigente, sin asumir cuenta humana.
+
+SRP distingue identidad estable de sesión volátil, decisión de
+perfil y dueño del intento. OCP y DIP se aplican en los puntos
+de decisión existentes: evitar que los consumidores de progreso,
+favoritos, historial y Video dependan directamente del campo
+userId o de particularidades del proveedor cuando no sean parte
+del contrato técnico. Mantener funciones y datos propios y
+admitir dobles de prueba; no incorporar contenedores de inyección,
+jerarquías de perfiles, servidores o capas genéricas por si acaso.
+KISS y YAGNI: conservar el monolito modular y resolver sólo la
+necesidad actual; evaluar extensión cuando exista un caso aprobado
+y evidencia de necesidad.
+
+El diseño no concede permisos nuevos, no introduce un servicio
+externo obligatorio ni cambia el hito LAB-0013. Las futuras
+preferencias por perfil, restricciones infantiles diferenciadas
+del PIN actual, sincronización y autenticación propia son opciones
+de evolución, no requisitos comprometidos. No modificar el alcance
+vigente para prepararlas ni declarar que existen.
+
+Implementación local de contexto predeterminado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local 089ab233: ab019c4d y 16c5f81d implementan la frontera
+persistente descrita arriba. ProviderLocalWatchPair se deriva de
+un identificador técnico validado del proveedor seleccionado;
+BuildVerifiedWatchScope verifica la identidad declarada de la
+activación y genera una huella opaca. CurrentWatchScope la contrasta
+con el contexto técnico autorizado, sin que la clave nueva
+dependa de userId, token o sesión volátil. El contrato de sesión
+del proveedor aún valida su identificador técnico userId en
+PortalSessionState, sin convertirlo en perfil humano. No exigir
+login ni añadir servicio de identidad al producto.
+
+LegacyVerifiedWatchScope sólo reconoce la vinculación anterior
+exacta; MigrateLegacyWatchContext valida previamente colecciones
+acotadas, rechaza mezcla/destino ambiguos, intenta escribir y
+recupera representaciones originales ante fallo. Si queda pendiente,
+conserva el alcance reconocible y RetryCachedWatchMigration
+intenta una vez al arranque, sin solicitud adicional ni login.
+No declarar atomicidad del registro de Roku por simulación.
+26/26 contexto, 7/7 retención y 14/14 PIN compartido en sus
+poblaciones; revisión independiente del corte 58/58, BSC app9/lib135
+PASS. La migración y arranque observados son locales sintéticos;
+queda verificar persistencia y cambio de configuración en Roku.
+
+La proyección local Home del candidato b141818e consume la unión
+de historial admitido y progreso incompleto por identidad exacta;
+el consumidor sólo recibe el alcance opaco, no el identificador
+técnico crudo. No se amplía la capa a perfiles, identidad de
+usuario, sincronización remota ni autenticación propia. La
+integración de ese candidato y la verificación física se
+adjudican por separado.
+
+En la integración local posterior 92f32def, la proyección de
+Continuar viendo de b141818e y 5aa64610 se ubica junto a su
+consumidor en ``components/HomeScreen/HomeContinueWatching.brs``;
+HomeScreen.xml importa el colaborador y HomeScreen conserva la
+lectura/validación de contexto, foco y despacho de navegación.
+El colaborador proyecta historia admitida y progreso incompleto,
+no inicia reproducción ni escribe registro; CatalogSelection
+compartido conserva sus bytes mediante 34927d67. SearchCatalog
+continúa como colaborador del mismo propietario; su recuperación
+se verifica por separado. Esta propiedad concreta ejemplifica SRP
+sin crear una capa de perfiles. El corte local contiene los cambios,
+pero no acredita todavía una campaña combinada ni CI hospedada.
+
+El candidato local 608c0af3 incorpora preferencias de audio de
+Ajustes al consumidor nativo mediante 99e64201/00ebf11c y
+80e1602c. El contrato separa idioma preferido, solicitud y pista
+efectiva, mantiene la selección manual y limita la heurística
+TS a modo automático. 7077c3cd preserva el dueño pausado y
+aplaza la sustitución de fuente hasta una acción explícita de
+Play; eaca2e27 conserva la indeterminación HEVC cuando los
+datos de capacidad no concuerdan. Estas fronteras no introducen
+dependencias de Bridge ni perfiles. Preferencia del usuario
+local no equivale a cuenta ni a sincronización remota.

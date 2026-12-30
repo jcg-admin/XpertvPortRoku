@@ -21,7 +21,16 @@ function v4a26() as Boolean
     m.allSignalsInstalled = GetGlobalAA().startupObservations.Count() = 4
     return m.cachedSession
 end function
+sub RetryCachedWatchMigration()
+    m.cachedMigrationAttempts += 1
+    m.cachedMigrationBeforeHome = m.homeScreen.visible <> true and m.enteredHome <> true
+end sub
+function CurrentWatchScope() as Dynamic
+    return m.cachedWatchScope
+end function
 sub RegisterAccount()
+    m.activationStartedAfterHome = m.homeScreen.visible = true and m.homeScreen.start = true
+    m.renewing = true
     m.activationEntries = m.activationEntries + 1
 end sub
 sub PlayStartupIntro()
@@ -35,6 +44,14 @@ function IdentityVersion() as String
 end function
 sub ResetStartup(cached as Boolean)
     m.cachedSession = cached
+    m.cachedWatchScope = "existing-fixture-scope"
+    m.renewing = false
+    m.portalRenewalRequired = false
+    m.retryTimer = invalid
+    m.retryAllocations = 0
+    m.cachedMigrationAttempts = 0
+    m.cachedMigrationBeforeHome = false
+    m.activationStartedAfterHome = false
     m.activationEntries = 0
     m.introStarts = 0
     m.authReads = 0
@@ -69,6 +86,7 @@ sub Main()
     check_value("Startup completion is consumed once", false, m.top.nodes.homeScreen.start)
     manualSource = {fields:FixtureManifest(),GetTitle:IdentityTitle,GetVersion:IdentityVersion}
     check_value("Settings reports identity from the manually installed manifest", FixtureIdentity(), ReadAppTitleVersionLabel(manualSource))
+    if CheckStartupScopeRecovery() then VerifyStartupScopeRecovery()
     if CheckExplicitActivation()
         VerifyExplicitActivation(false)
         VerifyExplicitActivation(true)
@@ -152,4 +170,34 @@ sub VerifyLibraryActivation(cached as Boolean)
     registrations = 1
     if cached then registrations = 0
     check_value("Library activation runs once after observer wiring", true, m.allSignalsInstalled and m.authReads = 1 and m.introStarts = 1 and m.activationEntries = registrations)
+end sub
+
+function FixtureUnexpectedRetryTimer() as Dynamic
+    m.retryAllocations += 1
+    return invalid
+end function
+
+sub VerifyStartupScopeRecovery()
+    ResetStartup(true)
+    m.cachedWatchScope = invalid
+    InitScene()
+    check_value("Cached technical activation is not delayed while intro starts", true, m.activationEntries = 0 and m.authReads = 1)
+    check_value("Cached migration retries locally before Home is visible", true, m.cachedMigrationAttempts = 1 and m.cachedMigrationBeforeHome)
+    FinishIntro()
+    check_value("Missing persistence scope starts one technical repair after visible Home", true, m.activationEntries = 1 and m.activationStartedAfterHome and m.homeScreen.visible)
+    check_value("Scope repair is not forced session renewal", false, m.portalRenewalRequired)
+    if m.renewing = true then RenewFailed("transport_error")
+    check_value("Failed scope repair keeps usable Home without scheduling a retry", true, m.homeScreen.visible and m.retryTimer = invalid and m.retryAllocations = 0)
+    FinishIntro()
+    TryEnterHome()
+    check_value("Repeated intro and Home entry do not repeat scope repair", 1, m.activationEntries)
+    ActivateMainUi()
+    check_value("Duplicate startup cannot repeat the cached migration", 1, m.cachedMigrationAttempts)
+    ResetStartup(false)
+    m.cachedWatchScope = invalid
+    InitScene()
+    m.authDone = true
+    FinishIntro()
+    check_value("Fresh activated startup does not add a second repair for absent scope", true, m.activationEntries = 1 and m.homeScreen.visible)
+    check_value("Fresh technical activation does not retry an unrelated cached migration", 0, m.cachedMigrationAttempts)
 end sub

@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+const [source,brs]=process.argv.slice(2);
+const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
+const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));assert.ok(m,n);return m[0];};
+const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","ToggleFav","ToggleFavItem","GetCatId","HandleRemoteKey","IsVodFilterContext","IsCatAdult"];
+for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog"])
+  if(new RegExp("^(sub|function) "+n+"\\(","m").test(home))names.push(n);
+const extra=join(source,"components/HomeScreen/VodFavorites.brs");
+const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
+const code=[...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
+   routine(watch,"IsWatchProgressId"),routine(scope,"IsWatchScope"),
+   ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
+   ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
+   ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))];
+const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
+try{const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
+const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
+assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
+assert.equal(r.stdout.match(/^PASS /gm)?.length,22);assert.doesNotMatch(r.stdout,/^FAIL /m);
+}finally{rmSync(dir,{recursive:true,force:true});}

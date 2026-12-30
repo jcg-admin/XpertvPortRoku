@@ -65,7 +65,7 @@ sub ArmCatalogFixture()
     m.top = {focusCount:0, SetFocus:CountFocus, GetScene:FixtureScene, scene:{showSettings:false, HasField:FixtureHasSettings}}
     m.savedLiveCatIdx = 0
     m.liveSessionChannelId = ""
-    m.itemTask = {control:"RUN"}
+    m.itemTask = {control:"RUN",UnobserveField:Unobserve}
     m.searchTask = {control:"RUN", UnobserveField:Unobserve}
     m.activeItemCacheKey = "old-live"
     m.submitted = ""

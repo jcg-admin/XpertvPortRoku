@@ -1,3 +1,6 @@
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
 function SearchFixtureNode() as Dynamic
     return m.origin
 end function

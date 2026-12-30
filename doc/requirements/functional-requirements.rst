@@ -41,8 +41,9 @@ SK05, AT03, AT04 y AS01–AS03 son caracterizaciones que requieren adjudicar exp
 Requisito arquitectónico autorizado del TO-BE
 =============================================
 
-**XPR-REQ-TOBE-ROKU-AUTONOMY**: el canal autentica, consulta el catálogo y
-reproduce contenido compatible mediante la red disponible en el Roku.
+**XPR-REQ-TOBE-ROKU-AUTONOMY**: el canal inicializa el acceso técnico
+autorizado al proveedor, consulta el catálogo y reproduce contenido
+compatible mediante la red disponible en el Roku.
 Durante la reproducción no requiere computadora externa, IP privada
 fija, Bridge, FFmpeg ni Installer. El registro estructurado
 roku-operational-autonomy.json conserva la decisión, sus cinco criterios
@@ -77,3 +78,33 @@ casos nativos. Preparar o verificar un paquete embebido tampoco
 demuestra los cinco resultados. La campaña LAB-0010 y su adjudicación
 se conservan en :doc:`/quality/recovery-verification`; no se transfiere
 aceptación de un laboratorio anterior.
+
+Límite de identidad de producto (Dirección, 30 de diciembre de 2026)
+------------------------------------------------------------------
+
+En el TO-BE vigente, el canal no exige login, registro, cuentas
+propias, perfiles de usuario ni autenticación adicional. La sesión del proveedor es
+un contrato técnico de operación, no identidad humana. Los cinco
+criterios históricos mantienen sus IDs y evidencia; UX-01 se
+observa por inicialización técnica, disponibilidad y recuperación
+de red/proveedor. Para SEC-01, conservar autorización técnica,
+privacidad y restricciones parentales sin convertir un ID técnico
+en cuenta de usuario.
+
+Progreso, historial, favoritos, ajustes, último canal, caché y
+Continuar viendo funcionan sin login. Si falta identificador
+verificable, la identidad de persistencia prevista es un contexto
+estable de proveedor/configuración; nunca credencial, token,
+identificador volátil de sesión ni URL privada. La implementación se comprueba por corte exacto,
+contrato, aislamiento y regresión; la persistencia física
+requiere evidencia separada. No crear un requisito ni un ID paralelo.
+
+La ausencia de userId no debe impedir las operaciones locales.
+Un campo homónimo requerido por un protocolo de proveedor se
+evalúa únicamente dentro de esa frontera, no como contrato
+de todos los consumidores. La solución vigente es el contexto
+local predeterminado; perfiles, preferencias por perfil, infantil,
+sincronización y autenticación propia sólo serían evolución
+conceptual sujeta a autorización independiente. No introducir
+servicios, entidades ni interfaces futuras en la implementación
+actual. Véase :doc:`/architecture/roku-task-domains`.

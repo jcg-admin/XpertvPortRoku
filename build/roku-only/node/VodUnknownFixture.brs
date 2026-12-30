@@ -100,3 +100,91 @@ sub CheckQualitySeekOwnership()
     check_value("Manual quality is accepted after the old attempt fails", true, m.directCalls = 1 and m.vodVariantIdx = 1)
     check_value("The new attempt does not inherit an unexecuted seek from the failed source", 0, m.pendingVodSeek)
 end sub
+
+function SameDeferredRenderer(other as Object) as Boolean
+    return m.id = other.id
+end function
+sub ArrangeDeferredChange()
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodSourceInstalled = true
+    m.vodGen = 5
+    m.audioMenuPlaybackSerial = 6
+    m.vodVariantIdx = 0
+    m.vodUrlIdx = 0
+    m.vodVariants = [{codec:"H.264/AVC"},{codec:"H.264/AVC"}]
+    m.hardwareInfo = {avc:true}
+    m.host = ""
+    m.top = {vodContentId:"movie",vodSeriesContentId:"",displayMode:"fullscreen"}
+    m.rendererVodTitle = "movie"
+    m.rendererVodSeries = ""
+    m.video = {id:"renderer",IsSameNode:SameDeferredRenderer,state:"paused",control:"pause",content:{},position:500}
+    m.subLangIdx = -1
+    m.directCalls = 0
+    m.pendingVodSeek = 0
+    m.vodManualSeek = {generation:5,attempt:6,origin:100,target:500}
+    m.vodRetryProgress = {generation:5,attempt:6,contentId:"movie",seriesId:"",position:100}
+    m.vodDeferredSourceChoice = invalid
+    m.vodPauseIntent = invalid
+    m.tsSelectable = true
+    m.tsAudioTracks = [{pid:100,lang:"spa"},{pid:101,lang:"eng"}]
+    m.tsCalls = 0
+end sub
+
+sub PlayVodUrlAt(index as Integer)
+    m.tsCalls++
+    m.tsRoute = index
+end sub
+
+sub CheckDeferredSourceSwitch()
+    ArrangeDeferredChange()
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HD"})
+    check_value("Paused quality choice retains the exact paused renderer",true,m.directCalls=0 and m.video.control="pause" and m.vodVariantIdx=0)
+    check_value("Deferred quality is not presented as applied", true, m.vodDeferredSourceChoice <> invalid and m.notice <> "Calidad: HD")
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Explicit Play selects the admitted replacement once",true,m.directCalls=1 and m.vodVariantIdx=1 and m.video.control="stop")
+    check_value("Unconfirmed seek destination cannot replace confirmed resume point",100,m.pendingVodSeek)
+    ArrangeDeferredChange()
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HD"})
+    m.audioMenuPlaybackSerial++
+    m.video.control="pause"
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Stale choice does not change successor quality",true,m.directCalls=0 and m.video.control="resume" and m.vodVariantIdx=0)
+    ArrangeDeferredChange()
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HD"})
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:0,shortLabel:"actual"})
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Choosing original quality cancels deferred replacement",true,m.directCalls=0 and m.video.control="resume" and m.vodVariantIdx=0)
+    ArrangeDeferredChange()
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"English"})
+    check_value("Paused TS selection does not start a replacement",true,m.tsCalls=0 and m.video.control="pause")
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Explicit Play applies admitted TS choice with confirmed position",true,m.tsCalls=1 and m.vodTargetAudioIdx=1 and m.pendingVodSeek=100)
+    ArrangeDeferredChange()
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"English"})
+    m.tsAudioTracks[1].pid=202
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Changed TS roster cancels the stale choice",true,m.tsCalls=0 and m.video.control="resume")
+end sub
+
+sub CheckRejectedDeferredChoice()
+    ArrangeDeferredChange()
+    m.vodVariants[1].codec="H.265/HEVC"
+    m.hardwareInfo.hevc=true
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HEVC"})
+    m.hardwareInfo.hevc=false
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Capability rejection does not swallow explicit Play",true,m.directCalls=0 and m.video.control="resume" and m.vodVariantIdx=0 and m.vodDeferredSourceChoice=invalid)
+    check_value("Rejected replacement has visible feedback before resume confirmation",true,m.notice<>"Cambio pendiente; pulsa reproducir" and m.notice<>"Reproduciendo")
+    ArrangeDeferredChange()
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"English"})
+    m.tsSelectable=false
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Revoked TS capability falls back to explicit resume",true,m.tsCalls=0 and m.video.control="resume" and m.vodDeferredSourceChoice=invalid)
+    ArrangeDeferredChange()
+    ApplySubItemChoice("quality",{kind:"variant",varIdx:1,shortLabel:"HD"})
+    m.probeTask={}
+    TogglePlaybackPause(m.video,"vod",false,true)
+    check_value("Pending replacement does not resume an uncertain owner",true,m.directCalls=0 and m.video.control="pause")
+    check_value("Pending replacement rejection is clearly reported",true,m.notice<>"Cambio pendiente; pulsa reproducir" and m.notice<>"Reproduciendo")
+end sub

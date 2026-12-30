@@ -122,6 +122,7 @@ sub ApplySubChoice(it as Object)
         if current.url = "" or current.url <> it.url then return
     end if
     if it.kind = "off"
+        m.nativeCaptionPreference = invalid
         m.subLangIdx = -1
         m.nativeSubTrack = ""
         SubOff()
@@ -129,6 +130,7 @@ sub ApplySubChoice(it as Object)
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         FlashAV("Subtítulos: Apagados")
     else if it.kind = "srt"
+        m.nativeCaptionPreference = invalid
         m.nativeSubTrack = ""
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
@@ -144,6 +146,7 @@ sub ApplySubChoice(it as Object)
         SubOff()
         m.subLangIdx = -1
         m.nativeSubTrack = requested
+        if m.osdMode = "vod" and m.top <> invalid then RememberNativeCaptionRequest(requested)
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "On"
         m.video.subtitleTrack = requested
         prefix = "Subtítulos: "
@@ -154,7 +157,7 @@ end sub
 
 
 sub OnCaptionProjectionChanged(event as Object)
-    if m.osdMode <> "vod" or m.menuOpen <> true then return
+    if m.osdMode <> "vod" then return
     state = m.vodPlaybackState
     if state = "PLAYBACK_FAILED" or state = "PLAYBACK_CANCELLED" or state = "PLAYBACK_FINISHED" then return
     if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
@@ -168,6 +171,8 @@ sub OnCaptionProjectionChanged(event as Object)
         hasEpoch = m.currentSubtitleTrackHasNoticeEpoch = true
     else if field = "globalcaptionmode"
         hasEpoch = m.globalCaptionModeHasNoticeEpoch = true
+    else if field = "availablesubtitletracks"
+        hasEpoch = m.availableSubtitleTracksHasNoticeEpoch = true
     else
         return
     end if
@@ -177,6 +182,98 @@ sub OnCaptionProjectionChanged(event as Object)
         if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
     end if
     ' Se actualiza la selección informada, no la visibilidad de un cuadro.
-    if CaptionFieldText(event.GetData()) <> CaptionFieldText(m.video[field]) then return
-    RenderPlayerMenu()
+    if field <> "availablesubtitletracks"
+        if CaptionFieldText(event.GetData()) <> CaptionFieldText(m.video[field]) then return
+    end if
+    if m.nativeCaptionPreference <> invalid
+        if field = "currentsubtitletrack" then ConfirmNativeCaptionPreference()
+        if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid
+        if field = "availablesubtitletracks" and hasEpoch then RestoreNativeCaptionPreference()
+    end if
+    if m.menuOpen = true then RenderPlayerMenu()
+end sub
+
+function NativeCaptionLanguageIdentity(value as Dynamic) as String
+    language = LCase(CaptionFieldText(value).Trim())
+    if language = "" or language = "und" then return ""
+    tag = CreateObject("roRegex", "^[a-z]{2,3}(-[a-z0-9]{2,8})*$", "")
+    if not tag.IsMatch(language) then return ""
+    aliases = {"es":"spa","esp":"spa","en":"eng","fr":"fra","fre":"fra","de":"deu","ger":"deu","pt":"por","ja":"jpn"}
+    if aliases.DoesExist(language) then language = aliases[language]
+    return language
+end function
+
+sub RememberNativeCaptionRequest(requested as String)
+    m.nativeCaptionPreference = invalid
+    if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return
+    if m.top.vodContentId = invalid or m.top.vodContentId = "" then return
+    tracks = m.video.availableSubtitleTracks
+    if Type(tracks) <> "roArray" then return
+    language = ""
+    count = 0
+    for each track in tracks
+        if CaptionTrackId(track) = requested
+            count += 1
+            language = NativeCaptionLanguageIdentity(track.Language)
+        end if
+    end for
+    if count <> 1 or language = "" then return
+    m.nativeCaptionPreference = {generation:m.vodGen,contentId:m.top.vodContentId,
+        seriesId:m.top.vodSeriesContentId,attempt:m.audioMenuPlaybackSerial,
+        trackId:requested,language:language,confirmed:false}
+    ConfirmNativeCaptionPreference()
+end sub
+
+function OwnsNativeCaptionPreference(preference as Object) as Boolean
+    if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return false
+    if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
+    return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
+end function
+
+sub ConfirmNativeCaptionPreference()
+    preference = m.nativeCaptionPreference
+    if preference = invalid or not OwnsNativeCaptionPreference(preference) then return
+    if preference.attempt <> m.audioMenuPlaybackSerial then return
+    current = CaptionFieldText(m.video.currentSubtitleTrack)
+    if current <> preference.trackId then return
+    tracks = m.video.availableSubtitleTracks
+    if Type(tracks) <> "roArray" then return
+    count = 0
+    language = ""
+    for each track in tracks
+        if CaptionTrackId(track) = current
+            count += 1
+            language = NativeCaptionLanguageIdentity(track.Language)
+        end if
+    end for
+    if count = 1 and language = preference.language then preference.confirmed = true
+end sub
+
+sub RestoreNativeCaptionPreference()
+    preference = m.nativeCaptionPreference
+    if preference = invalid or not OwnsNativeCaptionPreference(preference) then return
+    if preference.confirmed <> true or preference.attempt = m.audioMenuPlaybackSerial or m.subLangIdx >= 0 then return
+    if m.vodSourceInstalled <> true or not m.video.HasField("subtitleTrack") then return
+    ' La elección del sistema tiene autoridad: no reactivar ni cambiar
+    ' el modo al restaurar una pista seleccionada en este título.
+    mode = CaptionFieldText(m.video.globalCaptionMode)
+    if mode <> "On" and mode <> "Instant replay" and mode <> "When mute" then return
+    tracks = m.video.availableSubtitleTracks
+    if Type(tracks) <> "roArray" then return
+    candidate = ""
+    matches = 0
+    for each track in tracks
+        tid = CaptionTrackId(track)
+        if tid <> "" and NativeCaptionLanguageIdentity(track.Language) = preference.language
+            candidate = tid
+            matches += 1
+        end if
+    end for
+    if matches <> 1 then return
+    counts = CaptionIdentityCounts(tracks)
+    if counts[candidate] <> 1 then return
+    preference.attempt = m.audioMenuPlaybackSerial
+    preference.trackId = candidate
+    m.nativeSubTrack = candidate
+    if CaptionFieldText(m.video.currentSubtitleTrack) <> candidate then m.video.subtitleTrack = candidate
 end sub
