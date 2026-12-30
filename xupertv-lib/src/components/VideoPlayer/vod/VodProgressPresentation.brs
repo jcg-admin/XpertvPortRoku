@@ -76,6 +76,18 @@ sub UpdateVodProgress(posn as Dynamic)
     validPosition = positionType = "integer" or positionType = "roint" or positionType = "longinteger" or positionType = "rolonginteger" or positionType = "float" or positionType = "rofloat" or positionType = "double" or positionType = "rodouble"
     if validPosition then validPosition = p >= 0
     if not validPosition then p = 0
+    if m.vodSeekBubble <> invalid and m.vodSeekIntent <> invalid
+        intent = m.vodSeekIntent
+        current = intent.generation = m.vodGen and intent.attempt = m.audioMenuPlaybackSerial and m.vodSourceInstalled = true
+        if m.video = invalid then current = false
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then current = false
+        arrived = false
+        if validPosition and Abs(p - intent.target) <= 2
+            if intent.target > intent.origin and p > intent.origin then arrived = true
+            if intent.target < intent.origin and p < intent.origin then arrived = true
+        end if
+        if not current or arrived then ClearVodSeekIntent()
+    end if
     SyncVodDurationFromVideo()
     isPaused = (m.uiPaused = true)
     if m.video <> invalid

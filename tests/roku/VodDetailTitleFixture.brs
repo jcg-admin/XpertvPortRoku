@@ -14,6 +14,7 @@ sub Main()
     CheckCatalogCodecBadge()
     CheckSynopsisProvenance()
     CheckExpandedSynopsis()
+    CheckSynopsisReaderOwnership()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data
@@ -24,7 +25,9 @@ sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic,
     check_value(label, expected, FixtureDetailText("title"))
 end sub
 function NewNode(kind as String) as Object
-    node = {kind:kind,focusCount:0,SetFocus:SynopsisFixtureFocus}
+    if m.nodeSerial = invalid then m.nodeSerial = 0
+    m.nodeSerial += 1
+    node = {kind:kind,serial:m.nodeSerial,focusCount:0,SetFocus:SynopsisFixtureFocus,CallFunc:FixtureDialogCall}
     m.children.Push(node)
     return node
 end function
@@ -176,6 +179,8 @@ sub CheckEpisodeProgressMarker()
 end sub
 
 sub RetireVodDetailPoster()
+    if m.posterRetireCount = invalid then m.posterRetireCount = 0
+    m.posterRetireCount += 1
 end sub
 
 function FixtureDetailText(kind as String) as String
@@ -291,4 +296,69 @@ sub CheckExpandedSynopsis()
     RenderVodDetail()
     HandleVodDetailKey("options")
     check_value("Missing synopsis cannot open an empty reader", true, m.vodSynopsisExpanded = false)
+end sub
+
+sub FixtureDialogCall(method as String, code as String, detail as String, choice as Integer)
+    if method = "SetPlaybackError" then m.errorShown = code
+end sub
+function ProbeNode() as Object
+    return m.source
+end function
+function ProbeData() as Object
+    return m.payload
+end function
+function ProbeSame(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+function IsVodFilterContext() as Boolean
+    return true
+end function
+sub SyncGridCodecProbeScope()
+end sub
+sub SaveVodCodec(key as String, id as String, codec as String)
+    m.codecWrites += 1
+end sub
+function ItemCode(item as Object) as String
+    return SafeStr(item.contentId)
+end function
+function FixtureSynopsisReader() as Dynamic
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "ScrollableText" then return child
+    end for
+    return invalid
+end function
+
+sub CheckSynopsisReaderOwnership()
+    m.vodDetailMode = "movie" : m.vodDetailRegion = "play"
+    m.vodDetailItem = {name:"Película",contentId:"fixture",description:"Texto original."}
+    m.vodDetailData = invalid : m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSeasonRequest = invalid
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.top = {focusCount:0,SetFocus:SynopsisFixtureFocus}
+    m.codecWrites = 0 : m.codecProbeGen = 4 : m.detailProbeGen = 5
+    m.codecProbeTaskScope = "fixture" : m.codecGridScope = "fixture"
+    m.codecResultOwner = {serial:21,IsSameNode:ProbeSame}
+    m.detailProbeTask = {serial:22,IsSameNode:ProbeSame}
+    RenderVodDetail()
+    HandleVodDetailKey("options")
+    original = FixtureSynopsisReader()
+    OnCodecProbeResult({source:m.codecResultOwner,payload:{generation:4,id:"fixture",key:"fixture",codec:"H.264/AVC"},GetRoSGNode:ProbeNode,GetData:ProbeData})
+    check_value("Owned grid codec refresh retains the same focused reader", true, original <> invalid and FixtureSynopsisReader().serial = original.serial and original.focusCount = 1 and m.codecWrites = 1)
+    OnDetailCodecProbeResult({source:m.detailProbeTask,payload:{generation:5,id:"fixture",key:"fixture",codec:"H.264/AVC"},GetRoSGNode:ProbeNode,GetData:ProbeData})
+    check_value("Owned detail codec refresh retains the same reader", true, FixtureSynopsisReader().serial = original.serial and m.codecWrites = 2 and original.focusCount = 1)
+    m.vodDetailData = {description:"Texto nuevo del mismo contenido."}
+    RenderVodDetail()
+    current = FixtureSynopsisReader()
+    check_value("New owned synopsis updates the same reader without stale text", true, current.serial = original.serial and current.text = "Texto nuevo del mismo contenido." and current.focusCount = 1)
+    m.vodErrorActive = true : m.vodErrorCode = "VOD-002" : m.vodErrorDetail = "" : m.vodErrorChoice = 0
+    RenderVodDetail()
+    errorShown = false
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "PlaybackErrorDialog" and child.errorShown = "VOD-002" then errorShown = true
+    end for
+    check_value("A terminal error retires the reader and remains visible", true, not m.vodSynopsisExpanded and FixtureSynopsisReader() = invalid and errorShown)
+    m.player = {visible:true}
+    before = m.posterRetireCount
+    RenderVodDetail()
+    check_value("Foreground player keeps poster retirement and hides detail", true, not m.vodDetailOverlay.visible and m.posterRetireCount = before + 1)
+    m.player = invalid
 end sub

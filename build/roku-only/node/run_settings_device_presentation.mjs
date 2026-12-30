@@ -38,8 +38,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, state, data]) => [state, JSON.parse(data).label]);
-  assert.equal(outcomes.length, 11);
-  assert.deepEqual(outcomes.map(([state]) => state), Array(11).fill(phase === "red" ? "FAIL" : "PASS"));
+  assert.equal(outcomes.length, 17);
+  assert.deepEqual(outcomes.map(([state]) => state), Array(17).fill(phase === "red" ? "FAIL" : "PASS"));
   const xml = read("components/SettingsScreen.xml");
   const attributes = id => {
     const element = xml.match(new RegExp('<(?:Label|Rectangle) id="' + id + '" ([^>]+)>'));

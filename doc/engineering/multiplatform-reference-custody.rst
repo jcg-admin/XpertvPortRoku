@@ -172,3 +172,71 @@ no evidencia de ejecución de XPR:
 Sólo lectura de los miembros citados; los tests de referencia no se
 ejecutaron ni se copiaron al producto. XPR conserva sus contratos
 SceneGraph y pruebas dirigidas propias.
+
+Ejemplos SDK de video, foco y observación
+----------------------------------------
+
+Se inspeccionaron miembros de segundo nivel de
+``samples2-master.tar.gz`` (SHA-256
+``af80071c0a2138e4da9df72fb455cc0921453f502dad145e8a5b4e7f6bff1a8a``).
+Las rutas siguientes son relativas a ``samples2-master/``; las líneas
+identifican los pasajes del archivo dentro de cada ZIP:
+
+* ``media/VideoExample.zip``, ``components/videoscene.xml`` (15–23):
+  asignar el contenido al nodo Video, darle foco e iniciar reproducción
+  nativa. No demuestra compatibilidad de todos los formatos ni
+  observación del búfer a lo largo de un título.
+* ``advertising/CustomBufferScreenSceneGraphSample.zip``,
+  ``source/FullRAFIntegration.brs`` (3–12) muestra un porcentaje de
+  carga del contexto publicitario RAF; no es un extremo temporal
+  de datos VOD disponibles. ``source/main.brs`` (77–83) suscribe avisos
+  de posición, estado y navegación; ``source/ServerSideAdInsertion.brs``
+  (50–75) los procesa por separado. No trasladar integración
+  publicitaria, fuentes de medios ni el porcentaje RAF a XPR.
+* ``ux components/events and observers/KeyEventsExample.zip``,
+  ``components/keyeventsscene.xml`` (21–38): el receptor de foco
+  maneja únicamente una pulsación reconocida e informa si consumió
+  la tecla. En XPR esto se limita al contexto del control vigente,
+  sin alterar el significado de Atrás en otros paneles.
+* ``ux components/events and observers/EventObserverExample.zip``,
+  ``components/eventobserverscene.xml`` (21–42): suscribir el evento
+  del Timer antes de iniciarlo y actualizar nodos al recibirlo.
+  El ejemplo no cubre retiro, sustitución ni avisos tardíos; XPR
+  mantiene sus guardas de identidad y época y retira el observador.
+
+El SDK archivado, ``docs/REFERENCES/scenegraph/media-playback-nodes/video.md``
+(347–351, 374–383), describe ``bufferingStatus.percentage`` durante
+la operación de carga y los campos de posición del búfer de pausa
+sólo para video en vivo. No permiten dibujar un extremo confirmado
+de búfer para VOD. La burbuja de destino de búsqueda de XPR debe
+permanecer separada de la posición observada, expirar si no llega
+confirmación y retirarse al ocultar controles o cambiar de fuente.
+Estas lecturas no acreditan tiempos, imagen ni audio físicos.
+
+No se ejecutaron los ejemplos ni se copiaron código, recursos o
+direcciones de medios.
+
+Centrado de indicadores y tamaño de la región
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la misma copia verificada de samples2 se consultaron los manifiestos
+y los siguientes miembros, sin ejecutar ni extraer activos:
+
+* ``media/PanelSet_and_Video.zip``, versión 1.0.2:
+  ``components/LoadingIndicator/LoadingIndicator.brs`` (28–44, 54–73,
+  88–96) observa dimensiones del padre, calcula proporciones y centra
+  el conjunto dentro de la región. No se trasladan animaciones.
+* ``ux components/widgets/BusySpinnerExample.zip``, versión 1.0.0:
+  ``components/busyspinnerscene.xml`` (15–25) observa la carga del
+  Poster nativo y usa sus dimensiones para centrar el spinner.
+* ``ux components/screen elements/layout_groups/LayoutGroupExample.zip``,
+  versión 1.0.0: ``components/layoutgroup.xml`` (14, 23–29) distingue
+  foco y cálculo de centro mediante rectángulos medidos.
+
+Aplicación propia en d6745279: caja nativa explícita sólo para el
+spinner de VideoPlayer, centrada respecto al viewport visible y no
+al Video ampliado por zoom, con separación del aviso. Los demás
+consumidores mantienen sus dimensiones predeterminadas. RED de
+geometría 2/5, GREEN 5/5 más dos controles de tamaño y control
+nativo simulado; no acredita dibujo, foco o rotación en Roku físico.
+No se copiaron código, recursos ni direcciones de los ejemplos.

@@ -32,6 +32,8 @@ sub init()
     m.vodPauseIcon   = m.top.FindNode("vodPauseIcon")
     m.vodElapsedLbl  = m.top.FindNode("vodElapsedLbl")
     m.vodTotalLbl    = m.top.FindNode("vodTotalLbl")
+    m.vodSeekBubble  = m.top.FindNode("vodSeekBubble")
+    m.vodSeekLbl     = m.top.FindNode("vodSeekLbl")
     m.uiPaused       = false
     m.avInfo      = m.top.FindNode("avInfo")
     m.subGroup    = m.top.FindNode("subGroup")
@@ -835,6 +837,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     m.vodObservedRouteFormat = invalid
     retiringProbe = m.probeTask
     m.probeTask = invalid
@@ -1557,6 +1560,7 @@ function RenewTerminalVodRenderer() as Boolean
 end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "" as String)
+    if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
     if fmt = ""
         ' El contexto explícito del llamador prevalece; sólo una ruta MPD cambia el valor Live.
         fmt = "hls"
@@ -2220,6 +2224,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())
         m.vodWatchProgressConfirmed = invalid
         m.vodWatchProgressSample = invalid

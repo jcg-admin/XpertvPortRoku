@@ -2,7 +2,9 @@
 <component name="LoadingIndicator" extends="Group">
   <interface>
     <field id="control" type="string" alias="busySpinner.control" />
+    <field id="spinnerSize" type="float" value="0" onChange="OnSpinnerSizeChanged" />
   </interface>
+  <script type="text/brightscript" uri="pkg:/components/LoadingIndicator.brs" />
   <children>
     <BusySpinner id="busySpinner" uri="theme:ActionHudSpinner" control="stop" />
   </children>

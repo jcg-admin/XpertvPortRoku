@@ -135,5 +135,47 @@ sub Main()
     check_value("Stop does not repeat saved pause or retain owner", true, afterPause = m.registry.writes and m.vodWatchProgressConfirmed = invalid)
     m.registry.raw = "[{""contentId"":""finished"",""seriesId"":"""",""position"":99,""duration"":100,""completed"":true},{""contentId"":""finished"",""seriesId"":"""",""position"":45}]"
     check_value("Duplicate completed and legacy identity cannot offer resume", invalid, ReadVodWatchPosition("finished",""))
+    m.registry.raw = ""
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressConfirmed = invalid
+    m.vodWatchProgressLastWrite = invalid
+    m.positionHasNoticeEpoch = true
+    m.videoStateHasNoticeEpoch = true
+    m.video.state = "playing"
+    p.position = 40
+    ObserveVodWatchProgress(p,300)
+    p.position = 41
+    ObserveVodWatchProgress(p,301)
+    p.position = 42
+    ObserveVodWatchProgress(p,302)
+    before = m.registry.writes
+    CommitVodReturnProgress("other","series-one")
+    check_value("A different origin cannot flush on return", before, m.registry.writes)
+    m.positionHasNoticeEpoch = false
+    CommitVodReturnProgress("chapter-two","series-one")
+    check_value("No contextual position notice cannot force exit persistence", before, m.registry.writes)
+    m.positionHasNoticeEpoch = true
+    CommitVodReturnProgress("chapter-two","series-one")
+    check_value("Owned return saves last confirmed advance inside ordinary cadence", true, m.registry.writes = before + 1 and ParseJson(m.registry.raw)[0].position = 42)
+    check_value("Return does not fabricate completed content", 42, ReadVodWatchPosition("chapter-two","series-one"))
+    before = m.registry.writes
+    CommitVodReturnProgress("chapter-two","series-one")
+    CompleteFixtureTerminal("stop",304)
+    check_value("Return and following STOP cannot write twice", before, m.registry.writes)
+    p.position = 43
+    ObserveVodWatchProgress(p,320)
+    p.position = 44
+    ObserveVodWatchProgress(p,321)
+    check_value("Queued positions from returned attempt cannot overwrite", before, m.registry.writes)
+    p.attempt = 4
+    p.position = 50
+    ObserveVodWatchProgress(p,322)
+    p.position = 51
+    ObserveVodWatchProgress(p,323)
+    check_value("New genuine attempt can update saved progress", 51, ReadVodWatchPosition("chapter-two","series-one"))
     print "FAILURES=";m.failures
 end sub
+
+function FixtureReturnNow() as Integer
+    return 303
+end function

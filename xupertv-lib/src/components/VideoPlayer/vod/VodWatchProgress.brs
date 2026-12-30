@@ -48,6 +48,7 @@ sub ObserveVodWatchProgress(progress as Object, now as Integer)
         m.vodWatchProgressConfirmed = invalid
         return
     end if
+    if SameWatchAttempt(m.vodWatchReturned, current) then return
     duration = WatchNativeDuration(progress.duration)
     if duration <> invalid and duration >= current.position then current.duration = duration
     previous = m.vodWatchProgressSample
@@ -108,6 +109,13 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
     if reg.Write("watchProgress", FormatJson(out)) then reg.Flush()
 end sub
 
+sub CommitVodReturnProgress(contentId as String, seriesId as String)
+    confirmed = m.vodWatchProgressConfirmed
+    if confirmed = invalid then return
+    if confirmed.contentId <> contentId or confirmed.seriesId <> seriesId then return
+    FinalizeVodWatchProgress("return", CreateObject("roDateTime").AsSeconds())
+end sub
+
 sub FinalizeVodWatchProgress(state as String, now as Integer)
     confirmed = m.vodWatchProgressConfirmed
     if confirmed = invalid then return
@@ -125,6 +133,14 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
         if duration - confirmed.position > 2 then return
         confirmed.completed = true
         m.vodWatchProgressConfirmed = invalid
+        SaveVodWatchProgress(confirmed, now, true)
+    else if state = "return"
+        if m.positionHasNoticeEpoch <> true or m.videoStateHasNoticeEpoch <> true then return
+        if m.video.state <> "paused" and m.video.state <> "playing" then return
+        ' La salida explícita consume una única muestra confirmada antes del STOP.
+        m.vodWatchReturned = confirmed
+        m.vodWatchProgressConfirmed = invalid
+        m.vodWatchProgressSample = invalid
         SaveVodWatchProgress(confirmed, now, true)
     else if state = "paused" or state = "stop"
         if state = "paused" and m.video.state <> "paused" then return
