@@ -1,0 +1,52 @@
+function RetainedVodPauseOwnerMatches(owner as Dynamic) as Boolean
+    if owner = invalid or m.video = invalid then return false
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.vodPlaybackState <> "PLAYBACK_PLAYING" then return false
+    if m.video.content = invalid or m.videoStateHasNoticeEpoch <> true then return false
+    if m.playingBridge = true or m.bridgeUsed = true or m.bridgeTask <> invalid or m.tsProxyTask <> invalid then return false
+    if m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid or m.vodSeekIntent <> invalid then return false
+    if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0 then return false
+    if not owner.renderer.IsSameNode(m.video) then return false
+    if m.top.vodContentId <> owner.contentId or m.top.vodSeriesContentId <> owner.seriesId then return false
+    if m.rendererVodTitle <> owner.contentId or m.rendererVodSeries <> owner.seriesId then return false
+    return m.vodGen = owner.generation and m.audioMenuPlaybackSerial = owner.attempt and m.video.playbackNoticeEpoch = owner.epoch
+end function
+
+function RequestVodRetainedPause(contentId as String, seriesId as String) as Boolean
+    ' Solicitar no acredita pausa ni autoriza ocultar o mover el Video.
+    if contentId = "" or m.video = invalid then return false
+    epoch = m.video.playbackNoticeEpoch
+    if Type(epoch) <> "Integer" and Type(epoch) <> "roInt" then return false
+    owner = {renderer:m.video, generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, epoch:epoch, contentId:contentId, seriesId:seriesId}
+    if not RetainedVodPauseOwnerMatches(owner) then return false
+    if m.vodRetainedPause <> invalid
+        if RetainedVodPauseOwnerMatches(m.vodRetainedPause) then return true
+        CancelVodRetainedPause()
+    end if
+    if m.video.state <> "playing" then return false
+    m.vodRetainedPause = owner
+    m.top.vodRetainedPauseStatus = "pending"
+    m.video.control = "pause"
+    return true
+end function
+
+sub ApplyVodRetainedPauseNotice(renderer as Object, state as String, epoch as Integer)
+    owner = m.vodRetainedPause
+    if owner = invalid or renderer = invalid or m.video = invalid then return
+    if not renderer.IsSameNode(m.video) or epoch <> m.video.playbackNoticeEpoch then return
+    if not RetainedVodPauseOwnerMatches(owner)
+        CancelVodRetainedPause()
+        return
+    end if
+    if state <> m.video.state then return
+    if state = "paused"
+        m.top.vodRetainedPauseStatus = "paused"
+    else if state <> "playing" or m.top.vodRetainedPauseStatus = "paused"
+        CancelVodRetainedPause()
+    end if
+end sub
+
+sub CancelVodRetainedPause()
+    ' Revocar el permiso de retener no equivale a reanudar ni a detener.
+    m.vodRetainedPause = invalid
+    m.top.vodRetainedPauseStatus = "idle"
+end sub

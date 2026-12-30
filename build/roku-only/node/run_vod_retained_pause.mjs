@@ -13,6 +13,21 @@ sub CancelVodRetainedPause()
 end sub
 sub ApplyVodRetainedPauseNotice(node as Object,state as String,epoch as Integer)
 end sub`;
+if (existsSync(file)) {
+ const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
+ const xml=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml"),"utf8");
+ assert.match(xml,/pkg:\/components\/VideoPlayer\/vod\/VodRetainedPause\.brs/);
+ for (const name of ["RequestVodRetainedPause","CancelVodRetainedPause"]) assert.ok(xml.includes('<function name="'+name+'" />'));
+ function routine(name) {
+   return player.match(new RegExp("^sub "+name+"\\([^\\n]*\\n[\\s\\S]*?^end sub","m"))?.[0];
+ }
+ const state=routine("OnVideoState");
+ assert.ok(state.indexOf("ApplyVodRetainedPauseNotice") > state.indexOf("noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch"));
+ for (const [name,change] of [["OnVodContentSet","m.vodGen = m.vodGen + 1"],["OnChannelCodeSet","m.vodGen = m.vodGen + 1"],["PlayUrl","m.video.content = content"],["OnControlChanged","m.vodGen = m.vodGen + 1"]]) {
+   const block=routine(name);
+   assert.ok(block.indexOf("CancelVodRetainedPause()") >= 0 && block.indexOf("CancelVodRetainedPause()") < block.indexOf(change),name);
+ }
+}
 const work=mkdtempSync(join(tmpdir(),"xpr-retained-pause-"));
 try {
  const script=join(work,"Probe.brs");
@@ -21,5 +36,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(11).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(14).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

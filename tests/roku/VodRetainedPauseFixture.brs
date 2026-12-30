@@ -54,5 +54,17 @@ sub Main()
     ArrangeRetainedPause()
     m.pendingVodSeek = 90
     check_value("Pending seek excludes retained pause", false, RequestVodRetainedPause("episode","season"))
+    m.pendingVodSeek = invalid
+    ArrangeRetainedPause()
+    m.playingBridge = true
+    check_value("Bridge-relative renderer cannot request retained pause", false, RequestVodRetainedPause("episode","season"))
+    m.playingBridge = false
+    ArrangeRetainedPause()
+    RequestVodRetainedPause("episode","season")
+    ApplyVodRetainedPauseNotice(m.video,"paused",4)
+    check_value("Paused event inconsistent with current state is not proof", "pending", m.top.vodRetainedPauseStatus)
+    m.video.state = "buffering"
+    ApplyVodRetainedPauseNotice(m.video,"buffering",4)
+    check_value("A buffering transition revokes pending retention", "idle", m.top.vodRetainedPauseStatus)
     print "FAILURES=";m.failures
 end sub
