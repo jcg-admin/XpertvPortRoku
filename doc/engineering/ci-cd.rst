@@ -844,6 +844,57 @@ de LAB-0011 permanecen NOT_RUN; la construcción y entrega privada
 no conceden instalación, aceptación funcional, OTA ni publicación
 estable. Bridge queda fuera de este corte.
 
+Preparación de admisión para LAB-0012
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reconoce para LAB-0011 la instalación y arranque físicos
+parciales del artefacto anterior; no transfiere su aceptación al
+nuevo corte. La política de admisión y los contratos de LAB-0010
+y LAB-0011 permanecen intactos. LAB-0012 tiene su propio perfil
+versionado, pendiente mientras la revisión de fuentes y el RED
+principal no estén fijados. El perfil no autoriza por sí solo.
+
+La receta nombrada de continuidad exige cohortes con etiquetas y
+orden exactos. En el corte de preparación se reprodujeron los dos
+RED independientes originales (seek y estado de carga), con tres
+fallos esperados, y en verde siete casos de seek, 22 de estado y
+12 de progreso persistido (41). Leer progreso no demuestra que la
+interfaz lo consuma. La ejecución no acredita reloj, audio, subtítulos
+o navegación físicamente observados. El loopback multimedia y el
+delta Git se vuelven a comprobar por fase; esta muestra dirigida
+no constituye la admisión integral del laboratorio.
+
+Para la ejecución privada futura, seleccionar externamente el OID
+completo de herramientas revisadas, que debe incluir el perfil,
+receta nueva y fuente productiva ancestral. Verificar checkout
+limpio y política inicial sin admisión. La custodia de herramientas
+local fija ``node.tgz``, ``cache/_cacache`` y los lockfiles
+``brs/`` y ``bsc/``; la receta los contrasta con Git, restaura
+Node 22.16.0/npm 10.9.2 sin red ni scripts npm y verifica brs 0.45.0.
+El ejecutor interno utiliza el ambiente privado, no el runner público.
+El paquete baseline es el original identificado por la política,
+no una nueva construcción ni un ZIP elegido por nombre.
+
+Una vez verificado el corte combinado exacto, sus controles de
+fuente y las identidades anteriores, la receta existente recibe los
+localizadores absolutos y directos. El directorio padre pertenece
+al operador, la custodia nueva no existe y el checkout confiable
+se encuentra en la revisión de herramientas. El siguiente comando
+es para la futura ejecución ya admitida por los gates internos,
+no una instrucción para construir ahora::
+
+   XPR_EXECUTION_LANE=private python3 -I -B build/roku/lab0010_private_build.py \
+      --source-revision "$revision" --tools-revision "$tools_revision" \
+      --toolchain "$toolchain" --baseline-package "$baseline_package" \
+      --custody "$custody" --through inner
+
+La fase exterior verifica adicionalmente la procedencia y huella
+real de la biblioteca interna, con una admisión separada y el mismo
+ancla de herramientas. No se generan paquetes de LAB-0012 mientras
+el perfil siga pendiente o falte la prueba integral. Instalación,
+aceptación física y promoción estable siguen siendo decisiones
+independientes.
+
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
