@@ -8,7 +8,7 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));assert.ok(m,n);return m[0];};
-const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","IsCatAdult"];
+const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","HandleRemoteKey","IsVodFilterContext","IsCatAdult"];
 for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","RetireVodFavoriteDialog"])
   if(new RegExp("^(sub|function) "+n+"\\(","m").test(home))names.push(n);
 const extra=join(source,"components/HomeScreen/VodFavorites.brs");
