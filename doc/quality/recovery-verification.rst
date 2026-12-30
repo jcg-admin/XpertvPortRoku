@@ -1452,3 +1452,186 @@ No se acreditan audio audible, subtítulos visibles, reproducción
 AVC, HEVC o recuperación física, ni publicación estable.
 El expediente y SHA-256 del paquete se conservan fuera del
 repositorio público; LAB-0010 no fue modificado.
+
+.. _xpr-redesign-physical-extension:
+
+Extensión física del rediseño integral (LAB-0013 y cortes posteriores)
+---------------------------------------------------------------------
+
+Este complemento reutiliza la matriz histórica de LAB-0011 y sus
+oráculos UX, sin alterar resultados, expedientes o referencias de
+retorno anteriores. Cubre las funciones posteriores del rediseño
+v1.0.0. No concede construcción, instalación, retorno ni promoción;
+la admisión exacta de Modelo B y la autorización de instalación
+se comprueban independientemente. Todas las observaciones iniciales
+de esta extensión son NOT_RUN hasta recibir evidencia individual.
+
+Antes de una sesión física autorizada, confirmar SHA-256 del ZIP
+instalable contra el recibo independiente del laboratorio y los
+OID de fuente y herramientas, versión, identidad de la biblioteca
+embebida y admisiones realmente aplicables al corte. Reutilizar
+el procedimiento manual Git Bash anterior con estas identidades,
+no introducir el SHA histórico de LAB-0011 ni presumir que el
+retorno a LAB-0010 esté autorizado para un laboratorio sucesor.
+Ante fallo de instalación o arranque, detener el recorrido;
+cualquier retorno requiere su propio expediente verificado y
+autorización.
+
+Realizar cada recorrido en HD y FHD cuando el equipo permita esas
+configuraciones; probar separadamente decode HD/4K en dispositivos
+con capacidades apropiadas. No confundir resolución de interfaz,
+salida y fuente con capacidad de decodificación. No forzar una
+configuración incompatible para obtener PASS ni sumar diferencias
+entre dispositivos como si fueran una ejecución única. Emplear
+fuentes de prueba o contenido autorizado, sin exponer metadatos
+privados. Con Bridge apagado, las funciones nativas deben operar
+sin ejecución multimedia externa ni descarga obligatoria de la
+biblioteca embebida.
+
+.. list-table:: Recorridos físicos complementarios
+   :header-rows: 1
+   :widths: 17 48 25 10
+
+   * - Criterios
+     - Secuencia y oráculo adicional
+     - Registro mínimo
+     - Estado
+   * - UX-01, QUAL-01
+     - Iniciar el único canal instalado con biblioteca local,
+       llegar a Home sin login, cerrar y reabrir. Interrumpir
+       y recuperar conectividad autorizada; distinguir arranque,
+       sesión técnica y disponibilidad real. No borrar estado
+       para acreditar recuperación.
+     - OID/SHA/versión, etapas, equipo/OS, tiempo, Bridge
+       apagado, resultado por intento.
+     - NOT_RUN
+   * - UX-02, HOME-01, CAT-01
+     - Entrar en Continuar viendo, Vistos recientemente y
+       Explorar catálogo. Usar el conmutador de rail compacto
+       en catálogo; navegar y regresar por D-pad con foco
+       visible único, alternar favoritos Live/VOD y comprobar
+       geometría fija del preview Live sin sintonía. Revisar
+       azul, texto largo, iconos, bordes, carga/ausencia/error
+       de arte y tasas de recorte en zona segura.
+     - Resolución interfaz/salida, alias de fila seleccionada,
+       foco, región, retorno y si inició transporte.
+     - NOT_RUN
+   * - UX-03, SER-01, CAT-02/03
+     - Abrir ficha panorámica, expandir/contraer sinopsis, recorrer
+       temporadas y tarjetas de episodios con retorno exacto.
+       Buscar mediante teclado, filtrar Todos/Películas/Series,
+       aceptar sugerencia de un título admitido del historial
+       vigente o cancelar sin petición. Cambiar ámbito o dejar
+       vencer resultados; conservar consulta y exigir actualización
+       explícita cuando corresponda. No inventar popularidad.
+       Observar páginas próximas/visibles, parcial/reintento,
+       deduplicación y estado de caché sin inferir ahorro.
+     - Alias de temporada/episodio, consulta de prueba,
+       foco/offset, solicitudes observables sin URL, frío/caliente,
+       vista exacta y caducidad.
+     - NOT_RUN
+   * - VID-01/02/03/04
+     - Con VOD compatible y avance real, pulsar Play/Pause con
+       OSD oculto y visible: una operación efectiva, sin menú
+       obligatorio. Seek adelante/atrás y ráfagas: observar
+       burbuja de destino, llegada, tolerancia correspondiente
+       al medio y continuidad. Repetir en pausa o búfer; probar
+       tiempo límite, cancelar y reintentar cuando proceda.
+       No inferir llegada por destino proyectado en UI.
+     - Posición antes/destino/después, duración observada,
+       intervalo tipado, estado, tiempo relativo y tolerancia
+       justificada según fuente.
+     - NOT_RUN
+   * - VID-05, RES-02, UX-04/05
+     - Verificar AVC/HEVC real en dispositivo adecuado y rutas
+       MP4/HLS/TS compatibles cuando disponibles. Alternar
+       calidad, audio y subtítulos manteniendo minuto confirmado
+       y pausa del dueño; comprobar recuperación de error
+       autorizado sin sustituir datos. Volver a ficha con frame
+       retenido, no póster, una pausa efectiva, sin audio oculto
+       ni OSD residual. Retornar a fullscreen únicamente por
+       acción explícita; conservar foco y avance.
+     - Formato/perfil/resolución observados, posición/estado,
+       pista antes/después, frame y audio oculto; capas
+       de fallo diferenciadas.
+     - NOT_RUN
+   * - AUD-01/02, SUB-01/02
+     - En una película y en un episodio multitrack elegir dos
+       idiomas reconocibles e inspeccionar todos los idiomas
+       realmente ofertados. La preferencia Automático/Español/
+       Inglés no restringe inventario. Distinguir pista solicitada,
+       activa efectiva y audible. Seleccionar SRT/WebVTT/
+       embebida cuando exista, verificar glifos y acentos,
+       tamaño y sincronía con posición real, seek y cambio de
+       fuente; Off debe retirar texto. No usar la etiqueta
+       seleccionada como evidencia de audio oído o texto visible.
+     - Alias de pistas/cues, preferencia, activa observada,
+       audio oído, visibilidad, tiempo real y estado Off,
+       sin transcribir contenido.
+     - NOT_RUN
+   * - SER-01/02
+     - Recorrer episodios anterior/siguiente, incluso límite
+       de temporada; destino permitido exacto. Comprobar barra
+       cerca de final, aviso y modo desactivado/preguntar/
+       temporizado 10 s; cancelar o retirar dueño antes del
+       plazo y no iniciar otro episodio. Último episodio,
+       ambigüedad o restricción no deben inventar sucesor.
+     - Alias padre/hijo, modo, posición, foco, tiempo de
+       aviso/cancelación y número de inicios efectivos.
+     - NOT_RUN
+   * - LIVE-01, SEC-01
+     - Buscar canal por nombre en categoría actual sin reemplazar
+       catálogo o sintonizar por foco. Probar vacío, cancelar,
+       cambiar categoría o contexto durante diálogo y volver;
+       restaurar identidad/offset y foco exactos. OK sintoniza
+       deliberadamente; verificar imagen/sonido/avance, cambio
+       y recuperación del último canal elegible tras reabrir.
+     - Alias canal/categoría/contexto, foco, instante de
+       solicitud, estado/avance y retorno tras cancelar.
+     - NOT_RUN
+   * - SET-01/02, RES-01
+     - Ajustar formato, calidad inicial compatible y primera
+       acción de reanudación; reabrir Ajustes y comprobar
+       lectura y efecto real. Cambiar preferencia no reproduce
+       ni borra progreso; confirmar diálogo de continuar o
+       desde inicio. Cancelar limpieza de caché y comprobar
+       conservación; con autorización de borrado de datos de
+       prueba, confirmar limpieza sólo de caché recreable,
+       mantener vista, progreso, historial, favoritos y
+       preferencias. Leer estado Portal/Video; no inferir
+       DNS/HTTP/CDN sin observación directa.
+     - Valores antes/después/reapertura, resultado de confirmación
+       y efectos observados; datos preservados, estado técnico
+       observado o desconocido; no atribuir bytes liberados.
+     - NOT_RUN
+   * - SEC-01, RES-01/02, UX-05
+     - Repetir contenido/episodio de prueba con ID coincidente en
+       contextos técnicos autorizados A/B. Aislar historial,
+       favoritos, progreso, último canal y restricciones.
+       Cambiar ámbito con diálogo PIN o solicitud activa:
+       callback retirado no concede acceso ni afecta B.
+       Retirar sólo progreso elegido (con confirmación
+       autorizada), conservar historial/favoritos y demás
+       episodios/contextos. Volver a A y reabrir sin login.
+     - Alias A/B y título, posición, marcado PIN sin valor,
+       acción confirmada/cancelada, datos preservados y
+       ausencia de acceso o audio no autorizados.
+     - NOT_RUN
+
+Para cada equipo conservar una fila por recorrido e intento,
+con modelo/OS, corte exacto, SHA del ZIP autorizado, entorno
+y condiciones, pasos, hora relativa, resultado, primera capa
+observable de fallo y revisor. Aplicar PASS sólo al oráculo
+completo; PARTIAL si faltó una observación, FAIL ante defecto
+constatado o NOT_RUN por medio/equipo/permiso no disponible.
+No repetir hasta convertir el fallo en PASS ni sumar arneses
+de Linux, QEMU, código fuente, CI o empaquetado como resultados
+físicos. Evitar identificadores, contraseñas/PIN, URLs, fotos,
+audio y títulos privados en evidencia pública.
+
+Quality y Business Analyst vinculan las observaciones a las
+27 etiquetas / 19 claves del rediseño en
+:doc:`/requirements/traceability`, con 23 criterios P0 aún
+sujetos a aceptación integral y cuatro P1 conservados. Este
+complemento no introduce una condición circular de construir
+el ZIP ni permite que una evidencia se conceda su admisión.
