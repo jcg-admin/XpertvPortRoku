@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -6,7 +7,7 @@ import {tmpdir} from "node:os";
 const [source,brs,mode]=process.argv.slice(2);
 const removal=mode==="remove-progress";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
+const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
 const extras=["HomeContinueWatchingRows","IsHomeContinueShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"];
 for(const name of extras) if(home.includes(" "+name+"(") && new RegExp("^(function|sub) "+name+"\\(","m").test(home)) routines.push(name);
 const extract=(text,name)=>{
@@ -18,7 +19,7 @@ const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgres
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 if(removal) routines.push("HandleRemoteKey","IsSeries");
-const parts=[...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
+const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
     ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),

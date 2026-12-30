@@ -1,4 +1,5 @@
 /** Ejecuta selección y propiedad de temporadas con tareas sintéticas. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,8 +18,9 @@ const helper = (code, name) => {
 const names = ["OpenVodDetail", "IsSeries", "VodContentVersion", "ApplyVodDetailData", "ApplyVodSeasonData","BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
   "TakeVodDetailTask", "RetireVodDetailTask", "StartVodDetailRequest", "HasPlayableEpisodeId",
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
-const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "HasVodSeasonRestrictionShape", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
+const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
+  restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),
   `function IncludeDetailCoalescing() as Boolean\nreturn ${mode.startsWith("detail-inflight-")}\nend function`,
   `function IncludeMetadataCache() as Boolean\nreturn ${mode === "metadata-cache"}\nend function`,
   `function IncludeHorizontalRail() as Boolean\nreturn ${mode === "horizontal-rail"}\nend function`,

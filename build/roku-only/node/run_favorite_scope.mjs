@@ -1,3 +1,4 @@
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
@@ -18,7 +19,7 @@ if (routine(home,"RetirePinContext")) {
  assert.ok(retire.includes("RetirePinContext()"));
  assert.match(start,/FavLoad\(true\)/);
 }
-if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(home,"HasVodSeasonRestrictionShape"),routine(context,"WatchContextId"),routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"));
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),routine(context,"WatchContextId"),routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"));
 const work=mkdtempSync(join(tmpdir(),"xpr-favorite-scope-"));
 try {
  const script=join(work,"Probe.brs");

@@ -1,4 +1,5 @@
 /** Reproduce los estados de catálogo sobre nodos sintéticos, sin dispositivo. */
+import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -33,8 +34,9 @@ const routines = names.map(name => {
 // favorite is synthesized: this fixture's anonymous title stays filter-only.
 const favoritePath = "components/HomeScreen/VodFavorites.brs";
 if (available && existsSync(join(source, favoritePath))) {
+  routines.push(restrictionShape(read("source/ProtocolAndParentalControls.brs"),home));
   const sources = [
-    [home, ["IsSeries", "IsLocked", "HasVodSeasonRestrictionShape", "IsAvailableVodSeasonRow"]],
+    [home, ["IsSeries", "IsLocked", "IsAvailableVodSeasonRow"]],
     [read(favoritePath), ["VodFavoriteKey", "VodFavoriteKind", "VodFavoriteLabel"]],
     [read("components/HomeScreen/LiveFavorites.brs"), ["LiveFavoriteRestrictionAllowed"]],
     [read("source/WatchPersistenceContext.brs"), ["IsWatchScope"]],
