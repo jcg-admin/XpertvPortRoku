@@ -15,6 +15,10 @@ function Api_ParseOp(value as String) as Object
     if value = "paged_restriction_shapes"
         return {resourceResult:{resourceList:[{contentId:"bad-object", restricted:{unknown:true}}, {contentId:"bad-array",isLock:["unknown"]}, {contentId:"bad-scalar",restricted:"unknown"},{contentId:"bad-lock-scalar",isLock:"false"}, {contentId:"locked",isLock:true}, {contentId:"next-valid",title:"Next valid row"}]}}
     end if
+    if value = "unopenable_rows"
+        return {resourceResult:{resourceList:[{title:"Missing ID"},{contentId:true,title:"Boolean ID"},{contentId:1.5,title:"Fractional ID"},{contentId:"bad/id",title:"Path ID"},{contentId:"",title:"Empty ID"},{contentId:"m1",title:"Movie"}]},seriesResult:{seriesList:[{contentId:"m1",title:"Series"},{contentId:"s2",title:"Localized series"}]}}
+    end if
+    if value = "only_unopenable" then return {resourceResult:{resourceList:[{contentId:false,title:"Invalid Boolean ID"},{title:"Missing ID"}]}}
     if value = "duplicate_hits"
         return {resourceResult:{resourceList:[{contentId:"hit",title:"Primary"}, {contentId:"hit",title:"Duplicate"}, {contentId:"HIT",title:"Distinct case"}]}, seriesResult:{seriesList:[{contentId:"hit",title:"Different result kind"}]}}
     end if
@@ -144,6 +148,7 @@ sub Main()
     CheckBlockedFirstPageContinuation()
     CheckBlockedLaterPageContinuation()
     CheckSearchObserverRetirement()
+    if IncludeOpenableIdentity() then CheckOpenableIdentity()
     print "FAILURES=";m.failures
 end sub
 
@@ -396,4 +401,16 @@ sub CheckRetiredFirstPageRecovery()
 end sub
 
 sub RenderCategories()
+end sub
+
+sub CheckOpenableIdentity()
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "unopenable_rows"))
+    check_value("Only rows with real playable identities can appear as search results",3,m.items.Count())
+    preserved = false
+    if m.items.Count() = 3 then preserved = m.items[0].contentId = "m1" and m.items[1]._searchResultKind = "seriesList" and m.items[2].contentId = "s2"
+    check_value("Distinct kinds and localized identities remain independent",true,preserved)
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "only_unopenable"))
+    check_value("Only malformed identities are invalid response, not an empty successful search",true,m.gridState = "error" and m.errorCode = "invalid_response")
 end sub

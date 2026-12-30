@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import {basename, dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth", "blocked-later-page-red", "blocked-later-page-green", "retirement-red", "retirement-green"].includes(phase));
+assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth", "blocked-later-page-red", "blocked-later-page-green", "retirement-red", "retirement-green","openable-id-red","openable-id-green"].includes(phase));
 const laterPageCase = phase.startsWith("blocked-later-page-");
 const retirementCase = phase.startsWith("retirement-");
 const observerCase = ["observer-red", "observer-green"].includes(phase);
@@ -49,7 +49,7 @@ try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...support, ...["SearchResultOwnerTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...support, `function IncludeOpenableIdentity() as Boolean\nreturn ${phase.startsWith("openable-id-")}\nend function`, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
       let fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
       if (phase !== "restriction-shape-green") fixture = fixture.replace("    CheckRestrictionShapeDuringPaging()\n", "");
@@ -75,6 +75,8 @@ try {
   if (phase === "red") {
     assert.equal(rows.length, 20);
     assert.equal(rows.filter((m) => m === "FAIL").length, 2);
+  } else if (phase.startsWith("openable-id-")) {
+    assert.deepEqual(rows,[...Array(35).fill("PASS"),...Array(3).fill(phase.endsWith("-red")?"FAIL":"PASS")]);
   } else if (retirementCase) {
     assert.deepEqual(rows, [...Array(35).fill("PASS"), ...(phase.endsWith("-red") ? ["FAIL", "PASS", "PASS", "FAIL", "FAIL", "FAIL"] : Array(6).fill("PASS"))]);
   } else if (laterPageCase) {
