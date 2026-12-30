@@ -181,7 +181,8 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("ClearFavoritesMemory")
     else if action = "runtimeDiagnosticRefresh"
         player = m.homeScreen.FindNode("player")
-        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player)
+        recentVod = m.homeScreen.CallFunc("GetRecentVodDiagnostic")
+        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod)
         m.settingsScreen.CallFunc("SetRuntimeDiagnostic", observation)
     else if action = "temporaryCacheClear"
         scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")

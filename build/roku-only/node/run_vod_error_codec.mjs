@@ -37,11 +37,18 @@ if (history) {
     const xml = read("components/HomeScreen/HomeScreen.xml");
     assert.match(xml, /<field id="recentVodErrors" type="array"/);
     assert.match(xml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
+    assert.match(xml, /<function name="GetRecentVodDiagnostic"/);
+    const home = read("components/HomeScreen/HomeScreen.brs");
+    parts.push(routine(home, "GetRecentVodDiagnostic"));
+    const retire = routine(home,"RetirePlaybackContext");
+    assert.match(retire,/m\.recentVodDiagnosticScope = invalid/);
+    assert.match(retire,/m\.top\.recentVodErrors = \[\]/);
   }
   const main = parts[1].indexOf("sub Main()");
   assert.ok(main > 0);
   parts[1] = parts[1].slice(0, main) + readFileSync(
     new URL("../../../tests/roku/VodDiagnosticHistoryTests.brs", import.meta.url), "utf8");
+  if (phase === "history-red") parts[1] = parts[1].slice(0, parts[1].indexOf('    check_value("Unscoped observations')) + '    print "FAILURES="; m.failures.ToStr()\nend sub';
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
@@ -53,7 +60,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = history ? [...Array(4).fill(phase === "history-red" ? "FAIL" : "PASS"), "PASS"] : diagnose
+  const expected = history ? [...Array(4).fill(phase === "history-red" ? "FAIL" : "PASS"), "PASS", ...(phase === "history-green" ? Array(9).fill("PASS") : [])] : diagnose
     ? [...Array(4).fill(phase === "diagnosis-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS")]
     : [phase === "red" ? "FAIL" : "PASS", ...Array(4).fill("PASS")];
   assert.deepEqual(outcomes, expected);

@@ -26,6 +26,7 @@ end sub
 
 sub ClosePlayer()
     m.player.visible = false
+    m.vodPlaybackScope = invalid
     m.playerCloses = m.playerCloses + 1
 end sub
 
