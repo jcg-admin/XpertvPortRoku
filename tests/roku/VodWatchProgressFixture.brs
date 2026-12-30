@@ -178,7 +178,7 @@ sub Main()
     p.position = 51
     ObserveVodWatchProgress(p,323)
     check_value("New genuine attempt can update saved progress", 51, ReadVodWatchPosition("chapter-two","series-one"))
-    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early","changed-account","no-position-epoch"]
+    for each mode in ["owned","retired","stopped","missing-next","changed-owner","early","changed-account","no-position-epoch","cross-season","changed-target-parent"]
         m.vodWatchProgressConfirmed = invalid
         m.vodWatchProgressSample = invalid
         m.vodWatchReturned = invalid
@@ -192,6 +192,10 @@ sub Main()
         ObserveVodWatchProgress(p,401)
         m.top.episodeNavigation = {epoch:7,contentId:"chapter-two",seriesId:"series-one",nextId:"chapter-three"}
         if mode = "missing-next" then m.top.episodeNavigation.nextId = ""
+        if mode = "cross-season" or mode = "changed-target-parent"
+            m.top.episodeNavigation.nextId = "chapter-two"
+            m.top.episodeNavigation.nextSeriesId = "series-next"
+        end if
         m.vodPlaybackState = "PLAYBACK_PLAYING"
         m.video.state = "finished"
         m.top.state = "finished"
@@ -201,12 +205,15 @@ sub Main()
         if mode = "retired" then m.vodGen += 1
         if mode = "stopped" then m.video.state = "stopped"
         if mode = "changed-owner" then m.top.episodeNavigation.epoch = 8
+        if mode = "changed-target-parent" then m.top.episodeNavigation.nextSeriesId = "series-other"
         m.fixtureScopeChanged = mode = "changed-account"
         receipt = TakeFixtureCompletion()
         m.fixtureScopeChanged = false
         if mode = "owned"
             check_value("Owned completion offers exact next and retires terminal field", true, receipt <> invalid and receipt.targetId = "chapter-three" and receipt.epoch = 7 and m.top.state = "loading")
             check_value("Completion receipt is consumed once", invalid, TakeFixtureCompletion())
+        else if mode = "cross-season"
+            check_value("Completion binds same child to distinct target season", true, receipt <> invalid and receipt.targetId = "chapter-two" and receipt.targetSeriesId = "series-next")
         else
             check_value("Completion refuses " + mode, invalid, receipt)
         end if

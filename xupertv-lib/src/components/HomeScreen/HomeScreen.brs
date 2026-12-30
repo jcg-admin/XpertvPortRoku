@@ -4578,12 +4578,17 @@ function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoc
     if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
     if m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return {}
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return {}
-    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
-    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:""}
-    previous = ResolveVodEpisodeNeighbor(season, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    following = ResolveVodEpisodeNeighbor(season, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if previous <> invalid then result.previousId = SafeStr(previous.item.contentId)
-    if following <> invalid then result.nextId = SafeStr(following.item.contentId)
+    result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:"",previousSeriesId:seriesId,nextSeriesId:seriesId}
+    previous = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    following = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if previous <> invalid
+        result.previousId = SafeStr(previous.item.contentId)
+        result.previousSeriesId = previous.seriesId
+    end if
+    if following <> invalid
+        result.nextId = SafeStr(following.item.contentId)
+        result.nextSeriesId = following.seriesId
+    end if
     return result
 end function
 
@@ -4719,8 +4724,12 @@ function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Bool
     if request.direction = "previous" and request.targetId = navigation.previousId and request.targetId = current.previousId then direction = -1
     if request.direction = "next" and request.targetId = navigation.nextId and request.targetId = current.nextId then direction = 1
     if direction = 0 or not HasPlayableEpisodeId(request.targetId) then return invalid
-    target = ResolveVodEpisodeNeighbor(m.vodDetailSeasons[m.vodDetailSeasonIdx], request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    if target = invalid or SafeStr(target.item.contentId) <> request.targetId then return invalid
+    targetSeries = request.targetSeriesId
+    if targetSeries = invalid then targetSeries = request.seriesId
+    if direction = 1 and (targetSeries <> navigation.nextSeriesId or targetSeries <> current.nextSeriesId) then return invalid
+    if direction = -1 and (targetSeries <> navigation.previousSeriesId or targetSeries <> current.previousSeriesId) then return invalid
+    target = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    if target = invalid or SafeStr(target.item.contentId) <> request.targetId or target.seriesId <> targetSeries then return invalid
     return target
 end function
 
@@ -4730,10 +4739,12 @@ function ApplyVodEpisodeNavigation(request as Dynamic, automatic as Boolean) as 
     m.player.episodeNavigation = {}
     if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
     RetireVodDetailProbe()
+    m.vodDetailSeasonIdx = target.seasonIndex
     m.vodDetailEpisodeIdx = target.index
+    m.vodEpisodeParentId = target.seriesId
     m.vodDetailItem = target.item
     m.vodDetailData = target.item
-    StartVodPlayback(target.item, true, request.seriesId)
+    StartVodPlayback(target.item, true, target.seriesId)
     return true
 end function
 

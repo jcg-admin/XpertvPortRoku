@@ -61,8 +61,12 @@ function BuildPlayerMenuRows() as Object
         rows.Push({ id: "exit",      label: "Salir del video",     val: "Volver",  hasSub: false })
         episode = m.top.episodeNavigation
         if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
-            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,direction:"previous"}})
-            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,direction:"next"}})
+            previousSeries = SafeStr(episode.previousSeriesId)
+            if previousSeries = "" then previousSeries = episode.seriesId
+            nextSeries = SafeStr(episode.nextSeriesId)
+            if nextSeries = "" then nextSeries = episode.seriesId
+            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,targetSeriesId:previousSeries,direction:"previous"}})
+            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,targetSeriesId:nextSeries,direction:"next"}})
         end if
     end if
     return rows

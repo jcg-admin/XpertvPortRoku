@@ -118,6 +118,50 @@ end sub
 sub Main()
     m.failures = 0
     PrepareAutoFixture()
+    m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]}, {seasonId:"next-season",key:"2",loaded:true,episodes:[{contentId:"b"},{contentId:"d"}]}]
+    m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodDetailEpisodeIdx = 0 : m.player.state = "playing"
+    navigation = BuildVodEpisodeNavigation("b","season",7)
+    m.player.episodeNavigation = navigation
+    check_value("Boundary action binds equal child ID to a different season", true, navigation.nextId = "b" and navigation.nextSeriesId = "next-season")
+    cross = {epoch:7,contentId:"b",seriesId:"season",targetId:"b",targetSeriesId:"wrong-season",direction:"next"}
+    OnVodEpisodeAction({owner:m.player,payload:cross,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Wrong target season never starts", invalid,m.started)
+    cross.targetSeriesId = "next-season"
+    OnVodEpisodeAction({owner:m.player,payload:cross,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Next season starts exact child and parent after preserving progress", true, m.started <> invalid and m.started.id = "b" and m.started.parent = "next-season" and m.player.saved[1] = "season" and m.vodDetailSeasonIdx = 1 and m.vodEpisodeParentId = "next-season")
+    m.started = invalid
+    m.player.vodSeriesContentId = "next-season" : m.lastVodPlaybackSeriesId = "next-season"
+    m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodEpisodeNavigationEpoch = 8
+    m.player.episodeNavigation = BuildVodEpisodeNavigation("b","next-season",8)
+    prior = {epoch:8,contentId:"b",seriesId:"next-season",targetId:"b",targetSeriesId:"season",direction:"previous"}
+    OnVodEpisodeAction({owner:m.player,payload:prior,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Previous season selects its last chapter without confusing IDs", true, m.started <> invalid and m.started.parent = "season" and m.vodDetailSeasonIdx = 0)
+    PrepareAutoFixture()
+    m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]},{seasonId:"next-season",key:"2",loaded:true,episodes:[{contentId:"c"}]}]
+    m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
+    m.vodDetailEpisodeIdx = 0
+    m.player.episodeNavigation = BuildVodEpisodeNavigation("b","season",7)
+    m.player.receipt = {epoch:7,contentId:"b",seriesId:"season",targetId:"c",targetSeriesId:"next-season",direction:"next"}
+    NotifyTerminal("finished",m.player)
+    NotifyNextChoice(m.vodDetailWarning,1,"buttonSelected")
+    check_value("Confirmed completion crosses only an admitted season boundary", true, m.started <> invalid and m.started.id = "c" and m.started.parent = "next-season" and m.vodDetailSeasonIdx = 1)
+    for each cause in ["protected","duplicate","gap","unknown","unloaded"]
+        PrepareAutoFixture()
+        m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]},{seasonId:"next-season",key:"2",loaded:true,episodes:[{contentId:"c"}]}]
+        m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
+        m.vodDetailEpisodeIdx = 0
+        following = m.vodDetailSeasons[1]
+        if cause = "protected" then following.episodes[0].isLock = true
+        if cause = "duplicate" then following.episodes.Push({contentId:"c"})
+        if cause = "gap" then following.key = "3"
+        if cause = "unknown" then following.key = ""
+        if cause = "unloaded" then following.loaded = false
+        navigation = BuildVodEpisodeNavigation("b","season",7)
+        check_value("No invented cross-season child for " + cause, "", navigation.nextId)
+    end for
+    PrepareAutoFixture()
     m.offerMode = "auto"
     NotifyTerminal("finished",m.player)
     dialog = m.vodDetailWarning
