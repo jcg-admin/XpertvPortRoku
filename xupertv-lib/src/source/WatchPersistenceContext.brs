@@ -68,8 +68,7 @@ function CurrentWatchScope() as Dynamic
     if pair = invalid then return invalid
     computed = WatchScopeDigest(pair)
     if computed <> invalid and computed = session.watchScope
-        pending = session.watchMigrationScope
-        if IsWatchScope(pending) and pending <> computed then return pending
+        if session.watchMigrationScope <> invalid then return VerifiedPendingWatchScope(session, computed)
         return computed
     end if
     ' La vinculación histórica exacta conserva acceso hasta una migración verificada.
@@ -90,6 +89,27 @@ function LegacyVerifiedWatchScope(session as Dynamic) as Dynamic
     computed = WatchScopeDigest(pair)
     if computed = invalid or computed <> session.watchScope then return invalid
     return computed
+end function
+
+function WatchMigrationBinding(previous as Dynamic, successor as Dynamic) as Dynamic
+    if not IsWatchScope(previous) or not IsWatchScope(successor) or previous = successor then return invalid
+    ' Vincula el marcador al contexto local sucesor, sin conservar un identificador
+    ' técnico anterior. Es una comprobación de consistencia, no autenticación.
+    return WatchScopeDigest("watch-migration-v1:" + successor + ":" + previous)
+end function
+
+function VerifiedPendingWatchScope(session as Object, successor as Dynamic) as Dynamic
+    previous = session.watchMigrationScope
+    binding = WatchMigrationBinding(previous, successor)
+    if binding = invalid then return invalid
+    if session.watchMigrationBinding = binding then return previous
+    ' Compatibilidad conservadora: un marcador antiguo sin prueba sólo se puede
+    ' recuperar si la identidad histórica aún coincide con el proveedor actual.
+    if session.watchMigrationBinding = invalid
+        pair = WatchScopePair(session.portalCode, session.userId)
+        if pair <> invalid and WatchScopeDigest(pair) = previous then return previous
+    end if
+    return invalid
 end function
 
 function PlanLocalWatchMigration(raw as String, field as String, previous as String, successor as String, provider as String, key as String, limit as Integer) as Dynamic
@@ -126,8 +146,8 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic) as 
     previous = LegacyVerifiedWatchScope(session)
     ' El marcador de reintento se crea sólo desde una vinculación histórica
     ' comprobada; permanece unido al proveedor y alcance local actuales.
-    if previous = invalid and session.watchScope = nextScope and IsWatchScope(session.watchMigrationScope)
-        previous = session.watchMigrationScope
+    if previous = invalid and session.watchScope = nextScope
+        previous = VerifiedPendingWatchScope(session, nextScope)
     end if
     if previous = invalid or previous = nextScope then return invalid
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -168,8 +188,10 @@ sub RetryCachedWatchMigration()
     if pair = invalid then return
     nextScope = WatchScopeDigest(pair)
     if nextScope = invalid or session.watchScope <> nextScope then return
+    if VerifiedPendingWatchScope(session, nextScope) = invalid then return
     if MigrateLegacyWatchContext(session.portalCode,nextScope) = invalid
         session.Delete("watchMigrationScope")
+        session.Delete("watchMigrationBinding")
         v4a23(session)
     end if
 end sub
