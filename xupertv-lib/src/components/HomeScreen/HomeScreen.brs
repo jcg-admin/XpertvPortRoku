@@ -2596,7 +2596,7 @@ sub RenderGrid()
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
-        if livePreviewLoading then m.activeLiveLoadingView = stateView
+        if m.gridState = "loading" then m.activeLiveLoadingView = stateView
         typeFilteredEmpty = false
         if nav.id = "search" and m.gridState = "empty" and m.rawItems <> invalid
             if m.rawItems.Count() > 0 and (m.searchTypeFilter = "movies" or m.searchTypeFilter = "series")
@@ -2607,7 +2607,15 @@ sub RenderGrid()
                 end for
             end if
         end if
+        ' El anfitrión declara lienzo lógico FHD; el rail y la retícula
+        ' ya están posicionados por RenderRail y RenderHeader.
+        railWidth = m.railLayoutWidth
+        if railWidth = invalid then railWidth = 300
+        gridOrigin = m.gridArea.translation
+        if gridOrigin = invalid then gridOrigin = [40, 250]
         stateView.CallFunc("PresentCatalogState", {
+            viewportWidth: 1920 - railWidth - gridOrigin[0] - 40
+            viewportHeight: 1080 - gridOrigin[1] - 40
             state: m.gridState
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
@@ -2848,7 +2856,13 @@ sub MakeTileGrid(isPoster as Boolean)
     tileH   = Tern(isPoster, POSTER_TILE_H(), CH_TILE_H())
     labelH  = TILE_LABEL_H()
     stepX   = TILE_W() + GRID_GAP()
-    if isPoster and m.railExtraContentWidth <> invalid then stepX += Int(m.railExtraContentWidth/(GRID_COLS()-1))
+    inset = 0
+    if isPoster
+        layout = CatalogPosterGridLayout(m.gridArea.translation, m.railLayoutWidth, VisRows())
+        tileH = layout.posterHeight
+        stepX = layout.stepX
+        inset = layout.inset
+    end if
     stepY   = tileH + labelH + GRID_GAP()
     cols    = GRID_COLS()
     firstIdx = m.rowOffset * cols
@@ -2857,6 +2871,7 @@ sub MakeTileGrid(isPoster as Boolean)
 
     navId = m.NAV[m.navIdx].id
     sig = navId + "|" + m.catIdx.ToStr() + "|" + SafeStr(m.vodFilter) + "|" + m.seriesMode.ToStr() + "|" + m.seriesContentId + "|" + m.rowOffset.ToStr() + "|" + m.items.Count().ToStr() + "|" + isPoster.ToStr()
+    sig += "|" + tileH.ToStr() + "|" + stepX.ToStr() + "|" + inset.ToStr()
     if m.renderedTiles <> invalid and m.renderedTiles.Count() > 0 and m.tileGridSignature = sig
         for each rt in m.renderedTiles
             focused = (m.region = "grid") and (rt.idx = m.gridIdx)
@@ -2879,7 +2894,7 @@ sub MakeTileGrid(isPoster as Boolean)
         row = Int(i / cols) - m.rowOffset
         focused = (m.region = "grid") and (i = m.gridIdx)
         tile = m.gridArea.CreateChild("Group")
-        tile.translation = [col * stepX, row * stepY]
+        tile.translation = [inset + col * stepX, inset + row * stepY]
 
         wrap = tile.CreateChild("Poster")
         wrap.uri = "pkg:/images/ui/card_white.9.png"

@@ -36,6 +36,10 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.write("xupertv-lib/src/components/SetupScreen.xml",
                    b'<component name="SetupScreen" extends="Group"><children>'
                    b'<Poster uri="pkg:/images/jglcustoms_logo.png"/></children></component>')
+        self.catalog = "components/CatalogStateView/CatalogStateView"
+        self.catalog_xml = "xupertv-lib/src/" + self.catalog + ".xml"
+        self.write("xupertv-lib/src/" + self.catalog + ".brs", b"sub PresentCatalogState(model as Object)\nend sub")
+        self.xml(self.catalog_xml, "CatalogStateView", "Group", "pkg:/" + self.catalog + ".brs")
         self.head = self.commit("Create fixture layout")
 
     def git(self, *args):
@@ -112,3 +116,26 @@ class ComponentBoundaryTest(unittest.TestCase):
         (self.root / ("xupertv-lib/src/" + self.task)).unlink()
         with self.assertRaisesRegex(ValueError, "Missing.*Bridge"):
             verify_component_boundaries(self.commit("Remove co-located task script"))
+
+    def test_catalog_state_requires_independent_owner(self):
+        old = "xupertv-lib/src/components/HomeScreen/CatalogStateView/CatalogStateView"
+        for suffix in (".xml", ".brs"):
+            current = self.root / ("xupertv-lib/src/" + self.catalog + suffix)
+            destination = self.root / (old + suffix)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            current.rename(destination)
+        self.xml(old + ".xml", "CatalogStateView", "Group",
+                 "pkg:/components/HomeScreen/CatalogStateView/CatalogStateView.brs")
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Reintroduce HomeScreen ownership"))
+
+    def test_catalog_state_script_not_imported_by_consumers(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.catalog + ".brs")
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Bypass CatalogStateView node contract"))
+
+    def test_catalog_state_requires_single_complete_component(self):
+        (self.root / self.catalog_xml).unlink()
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Remove CatalogStateView declaration"))
