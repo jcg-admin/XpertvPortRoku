@@ -3,7 +3,8 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,mode]=process.argv.slice(2);
+const removal=mode==="remove-progress";
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const routines=["LoadCategoriesForSection","LoadItemsForCurrentCategory","OpenItem","StartVodDetailPlayback","IsVodSection","IsLiveSection","ApplyVodFilter","ItemCode","IsLocked","HasVodSeasonRestrictionShape","IsAvailableVodSeasonRow","HasValidCatalogIdentity"];
 const extras=["HomeContinueWatchingRows","IsHomeContinueShelf","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"];
@@ -16,17 +17,21 @@ const extract=(text,name)=>{
 const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
+if(removal) routines.push("HandleRemoteKey","IsSeries");
 const parts=[...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
-    ...(existsSync(projection) ? [readFileSync(projection,"utf8")] : []),
+    ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
-    ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
+    `function IncludeRemoveProgress() as Boolean\nreturn ${removal}\nend function`,
+    ...(removal?["VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8"),name)):[]),
+    ...(removal?["ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),
+    ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>{let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");if(removal)fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m,"");return fixture;})];
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
   const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,13);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,removal?20:13);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}

@@ -4620,6 +4620,7 @@ sub OnErrorDlgClosed(event as Object)
     PinCancel()
 end sub
 sub ClearHistoryMemory()
+    if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf() then LoadHomeContinueShelf()
     if m.NAV[m.navIdx].id = "history"
         m.rawItems = []
@@ -4819,6 +4820,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.navIdx and m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     if i <> m.navIdx and m.NAV[m.navIdx].id = "search" then RememberSearchNavigation()
     if i <> m.navIdx
@@ -5020,6 +5022,7 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub ChooseCat(i as Integer)
     if i < 0 or i >= m.categories.Count() then return
+    if i <> m.catIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
         MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
     end if
@@ -5397,6 +5400,7 @@ function HandleRemoteKey(key as String) as Boolean
     end if
     if m.NAV[m.navIdx].id = "home" and IsHomeContinueShelf()
         if m.homeContinueScope <> CurrentWatchScope()
+            if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
             if m.player.visible then ClosePlayer(false)
             if m.vodDetailMode <> "" then CloseVodDetail(false)
             LoadHomeContinueShelf()
@@ -5459,6 +5463,9 @@ function HandleRemoteKey(key as String) as Boolean
         if RetryFailedVodPage() then return true
     end if
     if key = "options"
+        if m.NAV[m.navIdx].id = "home" and m.region = "grid"
+            if IsHomeContinueShelf() and ShowHomeContinueOptions() then return true
+        end if
         if m.region = "nav"
             if CountStarPress() then return true
         else if IsVodFilterContext()
@@ -5941,6 +5948,7 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
     columns = m.catTask
