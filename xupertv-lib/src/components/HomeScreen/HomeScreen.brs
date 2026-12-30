@@ -1487,22 +1487,22 @@ function HistoryItems() as Object
             end if
         end if
     end for
+    if CurrentWatchScope() <> scope then return []
     return safe
 end function
 sub HistoryAdd(it as Object, kind as String)
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return
     if kind <> "live" and kind <> "vod" then return
-    if not HasValidCatalogIdentity(it) or IsLocked(it) then return
+    if not HasValidCatalogIdentity(it) or not HasVodSeasonRestrictionShape(it) then return
+    if IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
     end if
-    copy = ParseJSON(FormatJson(it))
+    copy = ProjectHistoryDescriptor(it, kind, scope)
     if copy = invalid then return
-    copy["_historyKind"] = kind
-    copy["_historyScope"] = scope
     key = ItemCode(copy)
-    if key = "" then key = SafeStr(copy.contentId)
+    if kind = "vod" then key = SafeStr(copy.contentId)
     reg = CreateObject("roRegistrySection", "jglcustoms")
     history = ReadRawHistoryRows(reg)
     if history = invalid then return
@@ -1511,7 +1511,7 @@ sub HistoryAdd(it as Object, kind as String)
     for each old in history
         if Type(old) = "roAssociativeArray" and old._historyScope = scope and HasValidCatalogIdentity(old) and not IsLocked(old)
             oldKey = ItemCode(old)
-            if oldKey = "" then oldKey = SafeStr(old.contentId)
+            if kind = "vod" then oldKey = SafeStr(old.contentId)
             sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
             if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
             if not sameEntry and ownCount < 10
