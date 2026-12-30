@@ -39,6 +39,9 @@ function TogglePlaybackPause(video as Dynamic, mode as Dynamic, pending as Boole
         expected = "paused"
         command = "pause"
         if state = "paused"
+            if m.vodDeferredSourceChoice <> invalid
+                if ResumeDeferredVodSourceChoice() then return true
+            end if
             expected = "playing"
             command = "resume"
         end if
