@@ -34,7 +34,7 @@ sub Main()
     m.railToggleFocused = false : m.railExtraContentWidth = 0
     m.player = {visible:false}
     m.content = {translation:[300,0]}
-    m.top = {FindNode:FindRailNode,nodes:{railToggleFrame:{visible:false,frameWidth:0},railToggleBg:{width:0},railToggleLabel:{text:""}}}
+    m.top = {FindNode:FindRailNode,nodes:{railToggleFrame:{visible:false,frameWidth:0},railToggleBg:{width:0},railToggleLabel:{text:""},railToggleIcon:{translation:[0,0]}}}
     m.navRows = [] : m.navBgs = [] : m.navFocus = [] : m.navIcons = [] : m.navLabels = []
     for i = 0 to m.NAV.Count()-1
         m.navRows.Push({translation:[26,126+i*68]}) : m.navBgs.Push({width:248}) : m.navFocus.Push({}) : m.navIcons.Push({translation:[22,13]}) : m.navLabels.Push({width:180,translation:[62,0]})
@@ -52,8 +52,10 @@ sub Main()
     Move("down")
     check_value("Down after last row focuses explicit menu toggle", true,m.railToggleFocused = true and m.top.nodes.railToggleFrame.visible = true and m.navCursor = m.NAV.Count()-1)
     if m.railToggleFocused = true then Select_()
-    check_value("OK compacts the actual catalog rail", true,m.top.nodes.railBg.width = 152 and m.content.translation[0] = 152 and m.top.nodes.railToggleLabel.text = "Ampliar menú")
+    check_value("OK compacts the actual catalog rail", true,m.top.nodes.railBg.width = 152 and m.content.translation[0] = 152 and m.top.nodes.railToggleLabel.text = "Ampliar")
+    check_value("Focused compact toggle shows icon and action",true,m.top.nodes.railToggleIcon.translation[0] = 6 and m.top.nodes.railToggleLabel.visible = true)
     Move("up")
+    check_value("Unfocused compact toggle centers its icon",true,m.top.nodes.railToggleIcon.translation[0] = 54 and m.top.nodes.railToggleLabel.visible = false)
     check_value("Compact hides labels outside the focused row",true,m.navLabels[0].visible = false and m.navLabels[m.navCursor].visible = true)
     check_value("Focused compact icon and label fit without overlap",true,m.navIcons[m.navCursor].translation[0]+28 <= m.navLabels[m.navCursor].translation[0] and m.navLabels[m.navCursor].translation[0]+m.navLabels[m.navCursor].width <= m.navBgs[m.navCursor].width)
     Move("up")
@@ -65,6 +67,7 @@ sub Main()
     check_value("Compact retains panel and selection identities",true,m.navIdx=0 and m.catIdx=2 and m.gridIdx=6 and m.rowOffset=1 and m.entered=0)
     if m.railToggleFocused = true then Select_()
     check_value("Second OK restores expanded geometry and labels",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300 and m.navLabels[0].translation[0]=62)
+    check_value("Expanded toggle pairs a menu icon with its label",true,m.top.nodes.railToggleIcon.translation[0] = 14 and m.top.nodes.railToggleLabel.visible = true)
     if m.railToggleFocused = true then Select_()
     m.navIdx = 1
     RenderRail()

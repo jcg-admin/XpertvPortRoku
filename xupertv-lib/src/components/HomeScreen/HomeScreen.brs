@@ -1954,10 +1954,25 @@ sub RenderRail()
     toggleFrame.visible = canCompact and railOn and m.railToggleFocused = true
     toggleLabel = m.top.FindNode("railToggleLabel")
     toggleLabel.width = rowWidth
-    toggleLabel.text = Tern(compact,"Ampliar menú","Contraer menú")
+    toggleIcon = m.top.FindNode("railToggleIcon")
+    toggleIcon.translation = [14,13]
+    toggleLabel.translation = [48,0]
+    toggleLabel.width = rowWidth - 54
+    toggleLabel.horizAlign = "left"
+    toggleLabel.visible = true
+    toggleLabel.text = "Contraer menú"
+    if compact
+        toggleIcon.translation = [6,13]
+        toggleLabel.translation = [40,0]
+        toggleLabel.width = rowWidth - 44
+        toggleLabel.text = "Ampliar"
+        toggleLabel.visible = railOn and m.railToggleFocused = true
+        if not toggleLabel.visible then toggleIcon.translation = [Int((rowWidth-28)/2),13]
+    end if
     if not canCompact then toggleLabel.text = "Menú fijo"
+    toggleIcon.blendColor = Tern(canCompact,THEME_ACCENT_LT(),THEME_MUTED())
     toggleLabel.color = Tern(canCompact,THEME_TEXT(),THEME_MUTED())
-    toggleLabel.font = ThemeFont(Tern(compact,17,20),true)
+    toggleLabel.font = ThemeFont(Tern(compact,16,20),true)
     RefreshFavCategoryLabel()
     for i = 0 to m.NAV.Count() - 1
         active  = (i = m.navIdx)
