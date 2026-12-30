@@ -28,6 +28,7 @@ RUNNERS = (
     ("run_settings_storage_diagnostic.mjs", "green"),
     ("run_settings_audio_preference.mjs", "green"),
     ("run_settings_seek_preference.mjs", "green"),
+    ("run_settings_subtitle_presentation.mjs", "green"),
     ("run_home_header_geometry.mjs", "green"),
     ("run_settings_connection.mjs", "refresh"),
     ("run_settings_preference_lifecycle.mjs", "green"),
@@ -142,6 +143,7 @@ RUNNERS = (
     ("run_player_options.mjs", "panel-green"),
     ("run_player_options.mjs", "badge-green"),
     ("run_caption_off_badge.mjs", "green"),
+    ("run_subtitle_presentation_preferences.mjs", "green"),
     ("run_player_options.mjs", "episode-action"),
 )
 
