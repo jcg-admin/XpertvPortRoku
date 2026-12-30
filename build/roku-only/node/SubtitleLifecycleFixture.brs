@@ -102,6 +102,7 @@ sub Main()
         OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:failed, cues:cues})
         check_value("Invalid encoding rejects cues and clears old subtitle projection", true, m.subLangIdx = -1 and m.subCues.Count() = 0 and m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible and m.notice = "Codificación de subtítulos no válida")
     end if
+    if CheckPendingCaptionClock() then CheckSubtitleDuringSourceRecovery()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -259,4 +260,29 @@ sub CheckCacheMenuRefresh()
     before = m.menuRefreshes
     LoadSub("rejected.srt")
     check_value("Rejected observer clears pending choice in open menu", true, m.menuRefreshes = before + 1 and m.subLangIdx = -1 and m.srtTask = invalid)
+end sub
+
+sub CheckSubtitleDuringSourceRecovery()
+    ResetSubContent()
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    m.subOffset = 0
+    owned = {url:"same.srt",IsSameNode:SameTask,UnobserveField:StopObserving,resultCode:"ready"}
+    m.srtTask = owned
+    cues = [{s:0.5,e:1.0,t:"Earlier position"},{s:2.0,e:3.0,t:"Current position"}]
+    OnSrtParsed({GetRoSGNode:ReadNode,GetData:ReadCues,node:owned,cues:cues})
+    check_value("Recovery may cache selected cues but cannot project retained old position", true, m.subCache.Count() = 1 and m.subLangIdx = 0 and m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible)
+    m.vodSourceInstalled = true
+    m.vodIgnoreTerminal = false
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.position = 2.5
+    RenderSubAt(SubtitlePosition())
+    check_value("Owned successor position resumes existing cue list", true, m.subLabel.text = "Current position" and m.subShadow.text = "Current position" and m.subGroup.visible)
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    RenderSubAt(SubtitlePosition())
+    check_value("Terminal source cannot retain a displayed cue", true, m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible)
 end sub

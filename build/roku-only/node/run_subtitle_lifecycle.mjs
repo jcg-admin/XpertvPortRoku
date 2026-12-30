@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green", "cycle-owner-red", "cycle-owner-green", "caption-roster-red", "caption-roster-green", "cache-red", "cache-green", "encoding-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green", "cycle-owner-red", "cycle-owner-green", "caption-roster-red", "caption-roster-green", "cache-red", "cache-green", "encoding-green", "pending-clock-red", "pending-clock-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "utf8");
 const roster = phase.startsWith("caption-roster-");
 const cycle = phase.startsWith("cycle-") || roster;
@@ -21,6 +21,7 @@ const cycleOwner = phase.startsWith("cycle-owner-");
 const transport = readFileSync(join(source, "components/VideoPlayer/PlaybackTransportControls.brs"), "utf8");
 const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
 const parts = [
+  `function CheckPendingCaptionClock() as Boolean\nreturn ${phase.startsWith("pending-clock-")}\nend function`,
   `function CheckInvalidSubtitleEncoding() as Boolean\nreturn ${phase === "encoding-green"}\nend function`,
   `function CheckCachedSubtitleProjection() as Boolean\nreturn ${phase.startsWith("cache-")}\nend function`,
   `function CheckCaptionRoster() as Boolean\nreturn ${roster}\nend function`,
@@ -66,6 +67,7 @@ try {
   if (cycleOwner) tail.push(...(phase === "cycle-owner-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   if (phase.startsWith("cache-")) tail.push(...(phase === "cache-red" ? ["FAIL", "PASS", "FAIL", "FAIL"] : Array(4).fill("PASS")));
   if (phase === "encoding-green") tail.push("PASS");
+  if (phase.startsWith("pending-clock-")) tail.push(...(phase.endsWith("-red") ? ["FAIL","PASS","FAIL"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
   const fails = tail.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
