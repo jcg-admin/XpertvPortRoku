@@ -130,18 +130,152 @@ sub CheckRemoveProgress()
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.NAV = [{id:"home",vodCol:76177,label:"Inicio"}] : m.navIdx = 0 : m.catIdx = 0
     m.categories = [{homeShelf:"continue",tag:""}]
-    m.history = [{_historyScope:m.scope,_historyKind:"vod",contentId:"same",name:"Episode",_historySeriesMode:true,_historySeriesContentId:"season"}]
-    m.progress = [{scope:m.scope,contentId:"same",seriesId:"season",position:42}]
+    other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.history = [{_historyScope:m.scope,_historyKind:"vod",contentId:"same",name:"Episode",_historySeriesMode:true,_historySeriesContentId:"season"},{_historyScope:m.scope,_historyKind:"vod",contentId:"same",name:"Movie"},{_historyScope:m.scope,_historyKind:"vod",contentId:"same",name:"Other episode",_historySeriesMode:true,_historySeriesContentId:"other-season"}]
+    m.progress = [{scope:m.scope,contentId:"same",seriesId:"season",position:42},{scope:m.scope,contentId:"same",seriesId:"",position:10},{scope:m.scope,contentId:"same",seriesId:"other-season",position:22},{scope:other,contentId:"same",seriesId:"season",position:19},{contentId:"legacy",seriesId:"",position:5},"malformed"]
+    m.reg = {data:{watchProgress:FormatJson(m.progress),historyScopedV1:"history-unchanged",favoritesScopedV1:"favorites-unchanged"},Exists:RemoveRegistryExists,Read:RemoveRegistryRead,Write:RemoveRegistryWrite,Flush:RemoveRegistryFlush}
     m.items = HomeContinueWatchingRows()
     m.homeContinueScope = m.scope
     m.player = {visible:false} : m.region = "grid" : m.gridState = "ready" : m.gridIdx = 0
+    m.rawItems = m.items : m.rowOffset = 0 : m.vodFilter = "all"
     m.vodDetailMode = "" : m.filterCycles = 0
-    m.top = {visible:true,GetScene:RemoveFixtureScene}
     m.scene = {}
+    m.top = {visible:true,GetScene:RemoveFixtureScene,scene:m.scene}
     HandleRemoteKey("options")
     dlg = m.scene.dialog
     check_value("Options on a real Continue episode offers cancel-first removal", true, dlg <> invalid and dlg.buttons[0] = "Cancelar" and dlg.buttons[1] = "Quitar progreso")
+    original = m.reg.data.watchProgress
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",0))
+    check_value("Cancel closes the prompt without editing progress", true, dlg.close and m.homeContinueDialog = invalid and m.reg.data.watchProgress = original)
+    dlg = OpenRemoveFixture()
+    OnHomeContinueOptions(RemoveEvent(dlg,"wasClosed",invalid))
+    check_value("Closing dialog without choosing cannot remove progress", original, m.reg.data.watchProgress)
+    dlg = OpenRemoveFixture()
+    m.gridIdx = 1
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Changing selected row rejects earlier confirmation", original, m.reg.data.watchProgress)
+    m.gridIdx = 0
+    dlg = OpenRemoveFixture()
+    m.scope = other
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Scope change rejects earlier confirmation", original, m.reg.data.watchProgress)
+    m.scope = m.homeContinueScope
+    dlg = OpenRemoveFixture()
+    m.reg.rejectWrite = true
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Write failure keeps progress and visible card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
+    m.reg.rejectWrite = false
+    dlg = OpenRemoveFixture()
+    m.reg.rejectWriteAfterMutation = true
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("An unconfirmed write mutation is rolled back to owned prior bytes", true, m.reg.data.watchProgress = original and m.items.Count() = 3)
+    dlg = OpenRemoveFixture()
+    m.reg.rejectFlush = true
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Flush failure restores previous bytes and keeps the card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
+    m.reg.rejectFlush = false
+    dlg = OpenRemoveFixture()
+    newer = ParseJson(original)
+    newer[0].position = 43
+    m.reg.data.watchProgress = FormatJson(newer)
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("A changed position is not removed by an old prompt", FormatJson(newer), m.reg.data.watchProgress)
+    m.reg.data.watchProgress = original
+    dlg = OpenRemoveFixture()
+    duplicate = ParseJson(original)
+    duplicate.Push(ParseJson(FormatJson(duplicate[0])))
+    m.reg.data.watchProgress = FormatJson(duplicate)
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Ambiguous records cannot be removed by a stale prompt", FormatJson(duplicate), m.reg.data.watchProgress)
+    m.reg.data.watchProgress = original
+    dlg = OpenRemoveFixture()
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    expected = ParseJson(original)
+    expected.Shift()
+    check_value("Confirmation removes only selected scoped child and parent", FormatJson(expected), m.reg.data.watchProgress)
+    check_value("Actual shelf refresh keeps movie and other season", true, m.items.Count() = 2 and m.items[0].name = "Movie" and m.items[1].name = "Other episode")
+    check_value("History and favorites are unchanged and no playback starts", true, m.reg.data.historyScopedV1 = "history-unchanged" and m.reg.data.favoritesScopedV1 = "favorites-unchanged" and m.started = invalid)
+    check_value("Successful removal reports truthful outcome", "Progreso eliminado", m.notice)
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Duplicate confirmation cannot remove a second entry", FormatJson(expected), m.reg.data.watchProgress)
+    m.favoritesScope = m.scope
+    m.gridIdx = 0
+    dlg = OpenRemoveFixture()
+    check_value("Movie keeps existing favorite and filter choices", true, dlg.buttons.Count() = 4 and dlg.buttons[2] = "Cambiar filtro" and dlg.buttons[3] = "Agregar a Favoritos")
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",2))
+    check_value("Filter remains independent from destructive removal", true, m.filterCycles = 1 and m.reg.data.watchProgress = FormatJson(expected))
+    dlg = OpenRemoveFixture()
+    m.top.visible = false
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    check_value("Hidden screen cannot apply an earlier confirmation", FormatJson(expected), m.reg.data.watchProgress)
+    m.top.visible = true
+    dlg = OpenRemoveFixture()
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    expected.Shift()
+    check_value("Movie removal uses empty parent without deleting episode", true, m.reg.data.watchProgress = FormatJson(expected) and m.items.Count() = 1 and m.items[0].name = "Other episode")
+    m.gridIdx = 0
+    dlg = OpenRemoveFixture()
+    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+    expected.Shift()
+    check_value("Removing the last eligible card leaves a truthful empty shelf", true, m.reg.data.watchProgress = FormatJson(expected) and m.items.Count() = 0 and m.gridState = "empty" and m.started = invalid)
 end sub
 function RemoveFixtureScene() as Object
     return m.scene
+end function
+
+function RemoveRegistryExists(key as String) as Boolean
+    return m.data.DoesExist(key)
+end function
+function RemoveRegistryRead(key as String) as String
+    return m.data[key]
+end function
+function RemoveRegistryWrite(key as String,value as String) as Boolean
+    if m.rejectWrite = true then return false
+    m.data[key] = value
+    if m.rejectWriteAfterMutation = true
+        m.rejectWriteAfterMutation = false
+        return false
+    end if
+    return true
+end function
+function RemoveRegistryFlush() as Boolean
+    return m.rejectFlush <> true
+end function
+function RemoveFixtureRegistry() as Object
+    return m.reg
+end function
+function RemoveDialogSame(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+function RemoveFixtureDialog() as Object
+    if m.dialogSerial = invalid then m.dialogSerial = 0
+    m.dialogSerial++
+    return {serial:m.dialogSerial,IsSameNode:RemoveDialogSame,ObserveField:RemoveObserveDialog,UnobserveField:RemoveUnobserveDialog,close:false}
+end function
+function RemoveObserveDialog(field as String,callback as String) as Boolean
+    return true
+end function
+sub RemoveUnobserveDialog(field as String)
+end sub
+sub ShowUiNotice(text as String)
+    m.notice = text
+end sub
+
+
+function OpenRemoveFixture() as Dynamic
+    m.scene.dialog = invalid
+    HandleRemoteKey("options")
+    return m.scene.dialog
+end function
+function RemoveEvent(dlg as Object, field as String,value as Dynamic) as Object
+    return {node:dlg,field:field,value:value,GetRoSGNode:RemoveEventNode,GetField:RemoveEventField,GetData:RemoveEventValue}
+end function
+function RemoveEventNode() as Object
+    return m.node
+end function
+function RemoveEventField() as String
+    return m.field
+end function
+function RemoveEventValue() as Dynamic
+    return m.value
 end function
