@@ -12,7 +12,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green", "templates-red", "templates-green", "uhd-red", "uhd-green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green", "templates-red", "templates-green", "uhd-red", "uhd-green", "quality-red", "quality-green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
@@ -39,6 +39,23 @@ const cases = [
  ["unknown AV1 without Bridge", 'm.av1 = invalid\nRouteCase("unknown AV1 without Bridge", false, "", [Variant("AV1")],"AV1",1,0)', 3],
  ["AV1-only Bridge with HEVC-capable hardware", 'm.av1 = false\nRouteCase("AV1-only Bridge with HEVC-capable hardware", true, "bridge.invalid", [Variant("AV1")],"AV1",0,1)', 3],
 ];
+if (phase.startsWith("quality-")) {
+  cases.push(["initial quality preference", `m.qualityPreference = "720"
+lo = Variant("H.264/AVC")
+lo.height = 720
+lo.mediaCode = "lo"
+hi = Variant("H.264/AVC")
+hi.height = 1080
+hi.mediaCode = "hi"
+RouteCase("Native quality preference", false, "", [hi,lo], "H.264/AVC", 1, 0)
+check_value("Preferred 720p is selected",720,m.vodVariants[0].height)
+check_value("Unselected 1080p remains available",true,m.vodVariants.Count() = 4)
+m.qualityPreference = "2160"
+v = Variant("H.265/HEVC")
+v.height = 2160
+RouteCase("Compatibility precedes preferred UHD", false, "bridge.invalid", [v,hi], "H.264/AVC", 1, 0)
+check_value("Known native retains priority",1080,m.vodVariants[0].height)`,9]);
+}
 if (phase.startsWith("uhd-")) {
   cases.push(["Express prefers the available 1080p variant", `m.fixtureModel = "3930X"
 m.fixtureMain4k = false
@@ -127,7 +144,10 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     const oldCapability = phase === "red-capability" || phase === "red";
-    if (phase === "uhd-red" && name === "Express prefers the available 1080p variant") {
+    if (phase === "quality-red" && name === "initial quality preference") {
+      assert.equal(checks.length,9);
+      assert.equal(checks.filter(mark => mark === "FAIL").length,1);
+    } else if (phase === "uhd-red" && name === "Express prefers the available 1080p variant") {
       assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL"]);
     } else if (phase === "uhd-red" && name === "Express reports only incompatible UHD") {
       assert.deepEqual(checks, ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL"]);
