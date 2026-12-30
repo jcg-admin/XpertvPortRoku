@@ -1780,6 +1780,314 @@
       "indexed_sha256": "2dc7e42008f09b95576c181ccc6e503c500d5f601ac152f832730a95b5761724",
       "disposition": "known_test_boundary",
       "basis": "Revisión documental sobre 948ba36c: Replay independiente de transports.py en 561b6bd y c41db008: 428/426 +171/-173; observaciones SHA-256 02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4 coinciden. Q03-04 conserva 129 pares únicos, 12/9 no emparejados y 30/35 ambiguos; 128 pares con línea corroborada según provenance retenido; no se infiere conexión, cancelación ni recurso liberado. No se autoriza regenerar catálogo."
+    },
+    {
+      "unit": "XPR-KU-00065",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "92fefd408deb53ce44fa8b4cb2668db36f1b6ec2e6ed3dafaae39ada054a6c0f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: La matriz histórica research/runs/exec05/desktop.json conserva 18 entradas por C y D, 16 sin título y dos con título; D clasifica eng/American English como spa y deu/Africa como fra, C conserva eng/deu. C 9f85e2c8 ClassifyAudioTrack usa idioma explícito, expresiones con fronteras y prioridad; D 3c40d679 no está materializado y su resultado se conserva sólo como comparación histórica registrada. No se repitió PE/C#/audio oído ni se transfiere a la selección Roku actual."
+    },
+    {
+      "unit": "XPR-KU-00066",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "5934a082700c96af3ad0a4519f00a488362203e07af1d51c2a68062f81456e6a",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 82434d79: Se cotejaron revisions de desktop.json (8656d3b, 9f85e2c8, 3c40d679) y presencia Git local: las dos primeras existen, D falta. El comando desktop_delta.py/cmp exige las tres identidades y herramientas indicadas; no se ejecutó ni se accedió al upstream no autorizado. La receta es reproducibilidad condicionada, no un resultado repetido ni requisito operativo de CI actual."
+    },
+    {
+      "unit": "XPR-KU-00083",
+      "path": "doc/architecture/flows-detail.rst",
+      "indexed_sha256": "efda675739b571139dfef652c1a14f58e3912c466fcd96f0cd910a74ff576bd5",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 82434d79: Cotejo estático de 8656d3b: 29bd4 ShowHome emite start y 17c82 OnStart retorna si m.started es verdadero; OnVodPageError libera carga y MaybeLoadMoreVod incrementa vodPage antes de solicitar. Son las causas documentadas F-01/F-02 en ese corte. Nombres y líneas de R01–R11 son localizadores históricos, no contratos del Modelo B ni prueba de que los defectos persistan; sin sesión real ni aceptación."
+    },
+    {
+      "unit": "XPR-KU-00084",
+      "path": "doc/architecture/groups.rst",
+      "indexed_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: groups.log de EXEC-03 identifica FFmpeg 7.1.5, seis PID, retirada por cancelación/expiración y mapa de seis tonos; agrupación de cuatro omite 900/400 Hz y seis los conserva. Se cotejaron límites 800/2500 ms y oráculo DEFAULT=YES en groups.py; control usa proceso/FIFO Linux. La repetición W02 con mapa explícito no ejecuta el sondeo C#. No se repitió el ensayo ni se acredita sonido, selección HLS o sincronía en Roku/Windows."
+    },
+    {
+      "unit": "XPR-KU-00097",
+      "path": "doc/architecture/media.rst",
+      "indexed_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 82434d79: En 8656d3b, 5ac93 OnSrtParsed guarda por subPendingUrl y asigna subCues sin correlación; 68d2f IngestManifest admite marcas EXT-X sólo antes de primer segmento, conserva AddSeg y RunProxy. Estas ramas sustentan hallazgos M-01 potencial y M-02 estático en el árbol histórico, con límites de brs y ausencia de efecto físico. No equivalen a los nuevos propietarios de CaptionTrackSelection/ManifestProxy ni a una prueba de los defectos actuales."
+    },
+    {
+      "unit": "XPR-KU-00106",
+      "path": "doc/architecture/pipes.rst",
+      "indexed_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: Bitácoras exec03/pipes.log: 25/25 y 513/513 EOF, par CoreCLR pipe2 sin herencia por hijo en ambas muestras, no identidad retroactiva del ciclo antiguo. pipes_encoder_before.log en 497e95b conserva tres hijos lentos y fallback incorrecto con stderr grande; after tiene cero hijos y selección NVENC simulada. Cotejo de slow/normal/verbose y oráculo de pipes_encoder.py; no se reejecutó strace, encoder ni Windows, no prueba eliminación universal de fugas."
+    },
+    {
+      "unit": "XPR-KU-00160",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "b5f0ac2d7f432f53a419f96f2f996cd6efac3c686005deebe5d556a824730347",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: En 69f16db ProbeHlsManifest sale por timeout sin AsyncCancel; ProbeSupportsRange cancela explícitamente. En el CodecProbeTask reorganizado de 82434d79 también se solicita cancelación de manifiesto ante invalid. installer.log conserva response abierta de challenge en el baseline y cierre con dobles en corrección. La revisión estática WS15 no demuestra TLS efectivo ni fuga/túnel; no se ejecutó formulario o equipo."
+    },
+    {
+      "unit": "XPR-KU-00161",
+      "path": "doc/architecture/transports.rst",
+      "indexed_sha256": "1952327ba5e0d06da92143f7e63f3e594444152c40bd1cce57f908ca07bfee2a",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 82434d79: Cotejo probe.log: baseline 69f16db 12/13 (timeout sin cancelación), corrección 13/13; installer.log: doce renglones current ok=True con cero abiertas/pendientes y current=0. Son regresiones históricas acotadas, no una reejecución ni aceptación nativa C05/D05. El censo actual requiere cortes y oráculos propios; el catálogo histórico no se regenera."
+    },
+    {
+      "unit": "XPR-KU-00310",
+      "path": "doc/project-management/worker-activity-control.rst",
+      "indexed_sha256": "a1fe04410d2495254903ac5cbf8b1a6de70eab27c0f61d96d69553f80a578fcf",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: worker-control.json declara active21c9c841, no_new_dispatch=true y los tres trabajadores not_observed/not_dispatched. Es instantánea histórica de coordinación, no autoridad sobre el equipo o la línea Git actual ni señal de ejecución remota."
+    },
+    {
+      "unit": "XPR-KU-00311",
+      "path": "doc/project-management/worker-activity-control.rst",
+      "indexed_sha256": "964a39c539104d2a39ab23f525817061cf338613ec53161b9d7697998549f431",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: worker-control.json conserva XPR-W01-A0001, R01–R05, inc-0016 reportado/candidato, 17 rutas originales (10 unchanged y siete sólo original con destino propuesto), RKU01–04 2P0/2P1 identified_not_dispatched. No adjudica cambios de interfaz, ejecución SceneGraph ni Roku nativo."
+    },
+    {
+      "unit": "XPR-KU-00312",
+      "path": "doc/project-management/worker-activity-control.rst",
+      "indexed_sha256": "37ffa41e3f299d5990c3d67b63f220177c967fb203f71430841a3f13204c9737",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: worker-control.json conserva XPR-W02-A0001, D01–D05, inc-0015 reportado frente a inc-0014 candidato, diez rutas (dos unchanged y ocho sólo original con destino propuesto), DSK01–04 2P0/2P1 identified_not_dispatched. La custodia y obligación net48 no son orden vigente de construcción ni aceptación de Windows."
+    },
+    {
+      "unit": "XPR-KU-00313",
+      "path": "doc/project-management/worker-activity-control.rst",
+      "indexed_sha256": "8db24d28cdab82ae7c164b0ef51466a99759b619cc8661692d04fd5ed79f1443",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: worker-control.json conserva XPR-W03-A0001, Q01–Q03, inc-0013 reportado/candidato, doce rutas (diez unchanged y dos sólo original con destino propuesto), BLD01–04 2P0/2P1 identified_not_dispatched. No activa producto, distribución, BLD07, Windows ni render documental."
+    },
+    {
+      "unit": "XPR-KU-00314",
+      "path": "doc/project-management/worker-activity-control.rst",
+      "indexed_sha256": "655311bbc2dda86fc034edee5846682a844bc013ebe52c82a3a37fc56d0e4327",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: worker-control.json conserva ownership original sin habilitar los destinos propuestos y cuatro autoridades reservadas: interfaces/política, documentación/rutas, BLD07/recepción y Dirección. Candidato recibido no equivale a despacho activo; el flujo Git posterior no reescribe ni amplía esta autoridad histórica."
+    },
+    {
+      "unit": "XPR-KU-00271",
+      "path": "doc/project-management/historical-management-index.rst",
+      "indexed_sha256": "d35da0304b800fad4b6f2f5329236efdf5a29b4204cdb397ec710971728b1bde",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 5ecde879: Se comprobaron las siete rutas RST citadas por historical-management-index.rst: negocio, dashboard, recuperación, calidad, gobernanza, repositorio y lecciones. Constituye índice histórico de procedencia y remisión a autoridad por responsabilidad, no aceptación independiente de su contenido ni nueva obligación de producto."
+    },
+    {
+      "unit": "XPR-KU-00417",
+      "path": "doc/quality/quality-detail.rst",
+      "indexed_sha256": "c328ca1920598bc3da2e3a5ced1fb57465e3f6d834b668789ae51e0cee8ed387",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 5ecde879: Q03-03 evidence y manifiesto (11/11 archivos íntegros) conservan tres controles legacy: NODE_PATH y NODE_OPTIONS rechazados antes de resolver, entorno limpio rechazado por PATH; cero subprocesos y legacy_full_contracts_executed=0. No se reejecutaron los oráculos legacy ni se aprueban activación, exportaciones o ejecución nativa."
+    },
+    {
+      "unit": "XPR-KU-00437",
+      "path": "doc/quality/quality-detail.rst",
+      "indexed_sha256": "db7be771f3fac213829c3957f9ab0ea70e97bad049ea7d437d8cf22bf65626a0",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 5ecde879: Q03-04 manifiesto 15/15 íntegros; replay independiente de 561b6bd/c41db008 previamente confirmado en 82434d79 con igualdad de observación y discrepancia del catálogo. Evidence conserva tres negativos PASS (cardinalidad igual, desplazamiento, ambigüedad) y cuatro observaciones modelo puro de precedencia legacy. No confirma ejecución de contratos completos, equivalencia funcional ni BLD07."
+    },
+    {
+      "unit": "XPR-KU-00455",
+      "path": "doc/quality/quality-detail.rst",
+      "indexed_sha256": "0e01a63d62eafb7a195d61220cb4973253791d35d2f798093586afa07acbbb75",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 5ecde879: Q03-05 manifiesto 17/17 íntegros; se comprobaron ocho fuentes 03789bf con modo, blob, tamaño y SHA-256 exactos, iguales a destination_identity declarado. Disposición EXACT_RELOCATION_LAB_ONLY y original_retained; privado 7aea6847 no materializado. Consumer_resolution contiene ocho rutas, 17 prefijos y una dependencia semántica manual; no cubre referencias dinámicas. Igualdad del sucesor se conserva como resultado histórico, sin repetir ejecución ni autorizar migración."
+    },
+    {
+      "unit": "XPR-KU-00067",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "ce45d2b9fc425bf21fd4d555c6909012d2b4577c63a950ee62895cd089f11a5c",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se volvieron a leer como datos ambos PE originales de 1c03939f mediante ManagedImage: 164/164 identidades de artefacto, RVA, nombre, tamaño y SHA-256 de cuerpo coinciden con method_contracts.json. Niveles 57/19 Bridge y 73/15 Installer, cero promociones; firmas completas y D externo no se decodificaron/revalidaron. No se ejecutó EXE ni se acredita C# o Windows."
+    },
+    {
+      "unit": "XPR-KU-00069",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "81f21ae7c7c72bdf8ff74e55e45d9fde3f780367fc41827a7ceb21d90be8bbe4",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se reejecutó test_output_contract.py inc-0011 sobre blobs originales como datos: 10/10, cubre umbral flags, directorio, duplicado, externo, offset, bytes, identidad y Bridge sin recursos. RED previo se conserva como resultado histórico. method-gap-addendum registra 19+5=24 preparados, tres pendientes y Csharp_executed=0; no se compiló ni ejecutó PE candidato."
+    },
+    {
+      "unit": "XPR-KU-00070",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "56134012a4499a0099159824708be06f50670fbfb68dc5faf9d6a2b2d927ca53",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Replay de test_metadata_contract inc-0012: XPR_METADATA_LEGACY=1 rechaza con 12 pruebas y 14 fallas; candidato 12/12, modo -O 12/12, regresión resource10/10. Mutación F02 del tamaño #~ en offset14576 de 5472 a cero se verifica en memoria, sin alterar originales. Límites sintácticos PE32/CLR y no validación semántica, procedencia ni N4/N5."
+    },
+    {
+      "unit": "XPR-KU-00071",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "3f0e60f0f948bcd0cc4128fd271637392d9b31c24c44b758d424de5550bccfe9",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Replay test_callback_preparation inc-0012 2/2 comprueba generación y sustituciones exactas, tres identidades y contexto AcceptLoop. method-gap-resolution registra 24+3=27 preparados, historical_generated_equivalence=false, executed_csharp=0, L5=130/L6=34; las dos identidades generadas son sucesores semánticos. No acredita invocación WinForms, STA, cierre real o autorización de X01."
+    },
+    {
+      "unit": "XPR-KU-00073",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "8ac03d6782872e402b50e699edcce0034f98e6d6447f6fbe9b42e8283a5c9a19",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 6f06a8ca: Cotejo disposition.json coord-0030: evidencia previa ocho PE Roslyn/682 registros CIL, MSBuild ocho construcciones y cuatro pares idénticos, PE32 v2 8/8, hashes PE completos distintos; cinco Bridge/14 léxicos y dos Installer PASS/nueve fallas según recepción. La aceptación registrada es evidencia técnica provisional, sin corrección productiva W02 ni OTA, no se repitió compilación, no se transfiere autorización del TDD localizado."
+    },
+    {
+      "unit": "XPR-KU-00351",
+      "path": "doc/architecture/desktop.rst",
+      "indexed_sha256": "3cd9ddbfcc6a430adada1ef833aec871ecc162ea114cfcebe13b30ee4c8a03a4",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Receipt AS-IS D05-01 conserva huella exacta del parche desktop.rst, custody recovered_verified, documentary partial, acceptance not_granted, privado d20d0d95 no materializado; no se vuelven a afirmar sus callbacks. D03-F01 se contrastó directamente en 561b6bd: DetectEncoder propone QSV/NVENC/AMF y LaunchTranscode sólo ramas QSV/NVENC, resto libx264. Identificación no prueba encoder efectivo, ejecución Windows ni resolución técnica."
+    },
+    {
+      "unit": "XPR-KU-00353",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "94345aa226c93e25f65e194a5ddb698a5ea9cda4e544aedd0bb2165867233f51",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Receipt AS-IS D01-01 conserva huella exacta del parche desktop-delta.rst, estado awaiting_review, documentary partial, acceptance not_granted. Los 164 métodos históricos se verificaron leyendo PE 1c03939f y niveles 130 L5/34 L6 intactos; 27 prioridades del artefacto histórico no son 27 métodos equivalentes. Privado d20d0d95 ausente, no se sustituye identidad CIL ni se concede equivalencia."
+    },
+    {
+      "unit": "XPR-KU-00467",
+      "path": "doc/architecture/desktop-delta.rst",
+      "indexed_sha256": "99c277eba6fbd64a70bf119a07bfe4ab515c3ec7ca31d4bc599ad01b44b06ff7",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 6f06a8ca: Se verificó manifiesto ASIS-0007 12/12 y residual_consumer_dispositions: 19 relaciones repartidas 1/4/3/8/3, execution_performed=false en todas, manifest locator cero. Siete originales citados materializados; siete destinos propuestos no existen en el árbol de revisión, identidad candidata no revalidada. Conservar originales, variantes divergentes y localizadores históricos; no autoriza traslado/retirada, ejecución de consumidores ni BLD07."
+    },
+    {
+      "unit": "XPR-KU-00170",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "974db778e14ce49e6ec9798aa07133e7f56b06f8ce74fb935d86f58de0fb88cb",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Replay de las primeras 23 ventanas con brs 0.45.0: 69f16db 3P/20F y 49143032 23/23. hls.log conserva cinco ventanas originales con siete marcas esperadas y cero observadas. La corrección es del ensamblador histórico M-02, no prueba continuidad perceptible de audio/video."
+    },
+    {
+      "unit": "XPR-KU-00171",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "8ebec0e473b6d23f79de52c38a67d9c4a37c426145bbd68679da277597292f1b",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Se ejecutaron cases/program de windows_hls.py en memoria sobre los cuatro blobs históricos exactos: 69f16db 3/23, 49143032 23/23, 9bdfecd 26/31, d0209804 31/31. Se usó brs 0.45.0 recuperado y localizadores Git, no el path plano PROXY de la receta histórica. No se modificó el oráculo ni se confirma la receta sobre el árbol actual."
+    },
+    {
+      "unit": "XPR-KU-00172",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "3fcb0b84be0517a815d883ce6b2a01d7f2073b86e605056438ec121bf54e46d3",
+      "disposition": "contract_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: En 69f16db IngestManifest trata EXT-X como cabecera antes de sawSeg; 49143032 separa transición, discBefore por clave, MAX_KEEP=24 y salida base del primer bloque. El replay conserva 23/23 listas y no inventa segmentos ante saltos. El criterio HLS local histórico no garantiza identidad de origen, causalidad ni reproducción real."
+    },
+    {
+      "unit": "XPR-KU-00173",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "8a24aaa21568cc737ada49dd8041f9931c2c7fd475967b801d036e692200cee3",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Cases/program extrae ensamblador e inyecta FetchManifest sintético. Las 23 ventanas repiten desplazamiento, reinicio local, tres lecturas, saltos, gaps, nombres y bases; el replay 23/23 comprueba líneas y lecturas/acumulados. No abre sockets ni ejecuta Video, no acredita STOP, mapas, llaves o contadores extremos."
+    },
+    {
+      "unit": "XPR-KU-00174",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "033d4c351d9ac768af093207d5072791c5ece7f5630b5eb3eea341f8ef4b2375",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: hls_green.log declara SHA-256 6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc de 49143032; blob Git y replay23/23 coinciden. Su población forma parte de la corrección histórica, no se suma como ensayos nuevos ni confirma dispositivo."
+    },
+    {
+      "unit": "XPR-KU-00175",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "0fc76b5da2bdc4f2574bb91ae62ac9b2b7ac3c4d0f87fa7f37e6ce9c562d16da",
+      "disposition": "retained_historical",
+      "basis": "Revisión documental sobre 66dfd3ca: hls.log identifica 69f16db por SHA-256 18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953; cinco ventanas pierden siete marcas esperadas, replay ampliado de 23 reproduce veinte fallas. Se conserva RED original, sin convertirlo en fallo productivo vigente."
+    },
+    {
+      "unit": "XPR-KU-00176",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "3509e470982fea80a1c7f9f8678e044446cd29efdab635d925920591223cf427",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: 9bdfecd usa Val(key) y SegKey; d0209804 admite MEDIA-SEQUENCE, posición y cambio de candidato. Replay ampliado 26P/5F a 31/31, SHA-256 sucesor e46f9a1596ac42f2e2d0d0f6ff2046f634de308929087a0b1cf70dacefc80588 coincide identity_green.log. No extrapola a reinicio remoto, renovación de URL, PTS ni Roku."
+    },
+    {
+      "unit": "XPR-KU-00367",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "dfab533540bfde2bb77ccbc8a17d3f11ba9515496665913d7e8e1971ebb88091",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Los tres logs inc-0013 reubicados en audio-observation-inc-0013 coinciden exactamente con hashes y tamaños del receipt R01-03: 31 ventanas, nueve restart, 14 proyecciones lógicas y 15 callbacks actuales. Se comprobó prefijo igual 0–20 s y baja secuencia tras sustitución; privado 61fa6c ausente, no se repitió aquella suite. No confundir retención/owner local con identidad remota o entrega física."
+    },
+    {
+      "unit": "XPR-KU-00403",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "c22d6bcc472c4b756c63ba4c3d5627e9d5bb8a292dcaea589145f426e5bd4917",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Manifest R01-03 8/8 íntegro y epochs/restart históricos exactos: cinco parejas de atraso/reinicio iguales (0–20 s), una distinta a 25 s, nueva tarea admite 3/4 o 4/5; callbacks Ready/Error vigentes y retirados se separan. Es revisión de seis parejas de proyecciones concretas, no umbral universal ni testigo de origen disponible. Sin intercambio nativo ni cambio de política."
+    },
+    {
+      "unit": "XPR-KU-00447",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "1804cbd2b9b7fb63120c7a0aff0d6ff821c34a4e570aac4096ab509d510bae3f",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre 66dfd3ca: Manifest R01-05 13/13 íntegro y replay test_hls_instance_identity.py idéntico en las once filas al test-results.json: ocho PASS_MODEL y tres NEGATIVE_REJECTED, siete casos retenidos/cuatro nuevos. behavior_preservation mantiene expectativas; el testigo hipotético y modelo local no demuestran que el origen lo exponga, equivalencia funcional, entrega ni cambio de política."
+    },
+    {
+      "unit": "XPR-KU-00058",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "f3a2e96ba20691cbe26a4f2760187967ccd2d284a8b21463b51a90c4fb58c432",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Los dos coverage.json retenidos identifican 76 y 88 métodos, 164 representados y pending-review, y huellas de representación independiente. Se verificaron los cuerpos CIL de los dos PE originales 1c03939f sin ejecutar binarios; no se comprobó ni expuso directorio privado de extracción, ni se afirma recuperación actual de sus bytes decompilados."
+    },
+    {
+      "unit": "XPR-KU-00059",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "f321768be1bcee184d84026b0692d9d9f3d34ef47b3a717c940fb0607d25a1e3",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: Coverage de Bridge/Installer: 38871/35631 bytes declarados de C#, 32/33 ordinarios, 3/3 constructores, 0/16 accesores y 41/36 generados; 164/164 cil coinciden con ManagedImage de los originales y con multiset managed.json. Los recibos fijan paquete ILSpy y opciones; no se ejecutó ILSpy, net48 o Roslyn ni se verificó la representación C# privada."
+    },
+    {
+      "unit": "XPR-KU-00060",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "9a92072f516621d7ce9c6a13ecc5ce818a0cbf17621ba306ef717533110f1b5b",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Semantics.json y coverage conservan tokens Bridge 0b/0d/0e/11 y Installer1f/25/2b con cuerpos exactos. Recurso único de Installer original extraído como datos por ManagedImage: 1480538 bytes y SHA-256 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64 igual al ZIP Manguangua del mismo corte. No valida semántica, reejecución de contratos ni disponibilidad de custodia privada."
+    },
+    {
+      "unit": "XPR-KU-00061",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "indexed_sha256": "4bf7e1b2dece8487cd0dfed226f4b95844374792028ec554d972f52a8a32dfd8",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: Semantics exec04 retiene 164/164 hashes CIL comprobados en PE originales, niveles Bridge 15/52/9 e Installer34/46/8 L4/L5/L6. Las revisiones 69e04d3,1d46b10,5650277,8d59c27 existen; matrices y differential.log conservan diagnóstico de seis de 16 etiquetas y nueve casos XML/resumen, no se reejecutó arnés privado. L6 de método no acredita equivalencia integral ni ejecución del PE."
+    },
+    {
+      "unit": "XPR-KU-00085",
+      "path": "doc/engineering/source-document-inventory.rst",
+      "indexed_sha256": "801e687415e545c85c6283de52656d668352a4844138ee6d08a6ba13b57e54ac",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Se verificaron 48/48 destinos RST de las referencias del índice source-document-inventory. Es inventario de procedencia de fuentes reubicadas: enlace resoluble no adjudica significado, no prueba renderer/compilación ni implica nueva autoridad sobre el catálogo vigente."
+    },
+    {
+      "unit": "XPR-KU-00096",
+      "path": "doc/engineering/managed-inventory.rst",
+      "indexed_sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+      "disposition": "known_test_boundary",
+      "basis": "Revisión documental sobre e775626c: managed.json conserva métricas Bridge76 métodos/4410 instrucciones/49 regiones/911 sitios de llamada e Installer88/3805/42/934. Se contrastó SHA-256 de ambos PE y multiset de cuerpos con ManagedImage local y coverage (164/164), no se reprodujo el decodificador dnfile/dncil/pefile ni análisis de referencias completo. Grafo estático y hash normalizado no implican ejecución, liberación ni equivalencia."
+    },
+    {
+      "unit": "XPR-KU-00186",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "9b0dd1440c6ea27bdaf72df902fffcc15b5e32452f5199294566f1a3d86f551f",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: semantic-baseline.json identifica 21c9c841 activo histórico y 510cd22f candidato con estado candidate_not_authorized. Ambas revisiones materializadas; se comprobaron blob y SHA-256 de 83 rutas en cada una. Esta base de inventario no autoriza la migración física o actualización de las autoridades vigentes."
+    },
+    {
+      "unit": "XPR-KU-00187",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "d3ffc91c54e0bb6dce7ce95b307bdef087c4815c2e84f679354638ee81255bb9",
+      "disposition": "method_boundary",
+      "basis": "Revisión documental sobre e775626c: Se verificaron 166 identidades de blobs/bytes sobre 21c9c841 y 510cd22f: 83 rutas, 60 RST/11 PlantUML/11 SVG/1 Python; 78 iguales y cinco RST distintos desktop_delta/duration/player_integration/reach/ts_proxy. La matriz conserva 303 registros de secciones, 206 referencias y 11 parejas de diagrama, no 303 requisitos ni render comprobado."
+    },
+    {
+      "unit": "XPR-KU-00190",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "indexed_sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+      "disposition": "scope_boundary",
+      "basis": "Revisión documental sobre e775626c: Las bases 21c9c841 y fd0c16cb existen y la comparación coord-0030 conserva ocho perfiles y 682/682 registros CIL iguales; hashes PE completos distintos según disposition. Worker-control histórico distingue inc-0015 reportado e inc-0014 candidato de W02. No se repitió MSBuild/Roslyn ni se declaró procedencia de construcción, postimagen inc-0015 o aprobación de producto."
     }
   ],
   "bounded_replay": {
