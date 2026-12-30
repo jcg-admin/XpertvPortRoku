@@ -5167,6 +5167,7 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx and m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
     if i <> m.navIdx and m.liveSearchDialog <> invalid then RetireLiveCategorySearchDialog()
     if i <> m.navIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if i <> m.navIdx and m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
@@ -5291,6 +5292,8 @@ sub ShowSearchDialog()
     dlg = CreateObject("roSGNode", "KeyboardDialog")
     dlg.title = "Buscar pelicula o serie (escribe y pulsa Buscar o Back)"
     dlg.buttons = ["Buscar", "Cancelar"]
+    if HistorySearchSuggestions().Count() > 0 then dlg.buttons = ["Buscar", "Cancelar", "Desde tu historial"]
+    m.searchHistoryRequested = false
     m.searchText = ""
     if m.lastSearch <> invalid
         dlg.text = m.lastSearch
@@ -5325,7 +5328,11 @@ sub OnSearchButton(event as Object)
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
     idx = event.GetData()
-    if idx <> 0 and idx <> 1 then return
+    if idx = 2 and dlg.buttons.Count() > 2
+        m.searchHistoryRequested = true
+    else if idx <> 0 and idx <> 1
+        return
+    end if
     if idx = 1 then m.searchCancel = true   ' "Cancelar"
     dlg.close = true
 end sub
@@ -5335,6 +5342,8 @@ sub OnSearchClosed(event as Object)
     if not dlg.isSameNode(m.searchDlg) then return
     term = dlg.text
     cancel = m.searchCancel
+    fromHistory = m.searchHistoryRequested = true
+    m.searchHistoryRequested = false
     m.searchDlg = invalid
     dlg.UnobserveField("text")
     dlg.UnobserveField("buttonSelected")
@@ -5347,20 +5356,26 @@ sub OnSearchClosed(event as Object)
         return
     end if
     m.searchDialogScopeBound = false
-    if not cancel and term <> invalid and Len(term.Trim()) > 0
-        if target <> invalid
-            if target <> m.navIdx
-                RetireCatalogItemTask()
-                outgoingColumns = m.catTask
-                m.catTask = invalid
-                if outgoingColumns <> invalid then outgoingColumns.control = "STOP"
-                if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
-            end if
-            m.navIdx = target
-            m.section = "search"
-        end if
-        RunSearch(term)
+    if fromHistory and not cancel
+        ShowHistorySearchSuggestions(target)
+        return
     end if
+    if not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
+end sub
+
+sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = false as Boolean)
+    if target <> invalid
+        if target <> m.navIdx
+            RetireCatalogItemTask()
+            outgoingColumns = m.catTask
+            m.catTask = invalid
+            if outgoingColumns <> invalid then outgoingColumns.control = "STOP"
+            if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
+        end if
+        m.navIdx = target
+        m.section = "search"
+    end if
+    RunSearch(term,preserveType)
 end sub
 function IsCatAdult(cat as Object) as Boolean
     name = LCase(SafeStr(cat.name))
@@ -6353,6 +6368,8 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    if m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
+    m.searchHistoryRequested = false
     if m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
     if m.vodFavoriteDialog <> invalid then RetireVodFavoriteDialog()
     ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
