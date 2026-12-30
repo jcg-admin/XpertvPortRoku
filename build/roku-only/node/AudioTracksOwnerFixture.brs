@@ -34,6 +34,7 @@ sub Main()
     if CheckEffectiveTrackNotice() then CheckCurrentTrackOwnership()
     if CheckAudioRestore() then CheckNativeAudioRestore()
     if CheckAudioRemember() then CheckRememberedAudioRequest()
+    if CheckAudioOverride() then CheckNativeAudioOverride()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -186,4 +187,31 @@ sub CheckRememberedAudioRequest()
     m.video.currentAudioTrack = "reused"
     OnCurrentAudioTrack(EffectiveTrackEvent(m.video,14,"reused"))
     check_value("Reused native ID with changed language cannot confirm old request", false, m.nativeAudioPreference.confirmed)
+end sub
+
+sub CheckNativeAudioOverride()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 20
+    m.manualAudioSet = true : m.currentAudioTrackHasNoticeEpoch = true : m.audioTracksHaveNoticeEpoch = true
+    m.video = {id:1,IsSameNode:TrackVideoMatches,content:{},playbackNoticeEpoch:20,
+        audioTrack:"eng",currentAudioTrack:"eng",availableAudioTracks:[{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]}
+    RememberNativeAudioRequest("eng")
+    m.video.currentAudioTrack = "spa"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,20,"spa"))
+    check_value("Effective fallback mismatch does not discard manually confirmed language", true, m.nativeAudioPreference <> invalid and m.nativeAudioPreference.confirmed)
+    m.video.audioTrack = "spa"
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,19,"spa"))
+    check_value("Retired epoch cannot revoke current audio preference", true, m.nativeAudioPreference <> invalid)
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"},{Track:"spa",Language:"por"}]
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,20,"spa"))
+    check_value("Ambiguous requested ID cannot revoke audio preference", true, m.nativeAudioPreference <> invalid)
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    OnCurrentAudioTrack(EffectiveTrackEvent(m.video,20,"spa"))
+    check_value("New matching requested and effective audio supersede old app preference", true, m.nativeAudioPreference = invalid)
+    m.audioMenuPlaybackSerial = 21 : m.video.playbackNoticeEpoch = 21
+    m.video.audioTrack = "new-spa" : m.video.currentAudioTrack = "new-spa"
+    m.video.availableAudioTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    OnAvailableAudioTracks(AudioEpochEvent(m.video,{playbackNoticeEpoch:21}))
+    check_value("Superseded app preference cannot overwrite the next owned source", "new-spa", m.video.audioTrack)
 end sub
