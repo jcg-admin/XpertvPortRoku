@@ -58,5 +58,24 @@ sub Main()
         OnTransport({GetData:CommandOf,command:"seekfwd"})
         check_value("Paused owned renderer still permits seek", 15, m.lastSeek)
     end if
+    if CheckRendererState()
+        ' Una muestra no reconocida no debe sustituir un destino de recuperación.
+        for each unknownState in [invalid, "", "none", "connecting"]
+            m.video.state = unknownState
+            m.lastSeek = invalid
+            OnTransport({GetData:CommandOf,command:"seekfwd"})
+            check_value("Unestablished renderer blocks forward seek", invalid, m.lastSeek)
+            OnTransport({GetData:CommandOf,command:"seekback"})
+            check_value("Unestablished renderer blocks backward seek", invalid, m.lastSeek)
+        end for
+        for each admittedState in ["playing", "paused", "buffering"]
+            m.video.state = admittedState
+            m.lastSeek = invalid
+            OnTransport({GetData:CommandOf,command:"seekfwd"})
+            check_value("Established renderer permits forward seek: " + admittedState, 15, m.lastSeek)
+            OnTransport({GetData:CommandOf,command:"seekback"})
+            check_value("Established renderer permits backward seek: " + admittedState, -15, m.lastSeek)
+        end for
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
