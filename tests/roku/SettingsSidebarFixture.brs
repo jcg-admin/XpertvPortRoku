@@ -16,6 +16,8 @@ sub Main()
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
+    m.categoryFrames = [{},{},{},{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -25,7 +27,9 @@ sub Main()
     m.activated = -1
     HighlightSettings()
     check_value("Only reproduction panel visible initially", true, m.categoryPanels[0].visible = true and m.categoryPanels[1].visible = false)
+    check_value("Initial focus is one rectangle on the sidebar", true, m.categoryFrames[0].visible = true and m.categoryFrames[1].visible = false and m.actionFrames[4].visible = false)
     onKeyEvent("OK",true)
+    check_value("Focus moves from category to action rectangle", true, m.categoryFrames[0].visible = false and m.actionFrames[4].visible = true)
     check_value("Playback category enters explicit next episode action", true, m.settingsInActions and m.idx = 4 and m.activations = 0)
     onKeyEvent("back",true)
     onKeyEvent("down",true)
@@ -48,6 +52,7 @@ sub Main()
     onKeyEvent("right",true)
     check_value("Parental category routes existing PIN index", true, m.categoryIdx = 6 and m.idx = 2 and m.activations = 1)
     onKeyEvent("back",true)
+    check_value("Back returns only the category focus rectangle", true, m.actionFrames[2].visible = false and m.categoryFrames[6].visible = true)
     check_value("Back from actions returns sidebar without closing", true, not m.settingsInActions and m.top.action = "")
     onKeyEvent("back",true)
     check_value("Back from sidebar closes Settings", "close", m.top.action)
