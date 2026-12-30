@@ -85,8 +85,8 @@ sub SeekBy(secs as Integer)
     now = CreateObject("roDateTime").AsSeconds()
     if m.vodManualSeek <> invalid
         pending = m.vodManualSeek
-        current = m.osdMode = "vod" and m.vodSourceInstalled = true and pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial
-        current = current and now >= pending.issuedAt and now - pending.issuedAt < 3
+        owned = m.osdMode = "vod" and m.vodSourceInstalled = true and pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial
+        current = owned and now >= pending.issuedAt and now - pending.issuedAt < 3
         arrived = false
         if Abs(posn - pending.target) <= 2
             if pending.target > pending.origin and posn > pending.origin then arrived = true
@@ -96,6 +96,9 @@ sub SeekBy(secs as Integer)
             prior = pending
             base = pending.target
         else
+            if owned
+                m.vodPostSeekSample = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:posn}
+            end if
             m.vodManualSeek = invalid
         end if
     end if
@@ -130,6 +133,7 @@ sub SeekBy(secs as Integer)
         end if
     end if
     m.vodAltProbeProgress = invalid
+    m.vodPostSeekSample = invalid
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
     if m.osdMode = "vod" and m.vodSourceInstalled = true

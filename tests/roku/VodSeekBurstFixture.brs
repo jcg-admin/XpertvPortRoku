@@ -95,6 +95,7 @@ sub Main()
     DeliverPosition(21)
     check_value("Expiry notice does not fabricate confirmed progress",true,m.vodRetryProgress=invalid and m.vodManualSeek=invalid)
     if CheckPostSeekObservation() then CheckPostSeekAdvance()
+    if CheckPostSeekObservation() then CheckNearEndSeekBurst()
     if CheckPostSeekSwitch() then CheckSourceSwitchAfterLanding()
     if CheckSeekIntervals() then CheckSeekIntervalCommands()
     if CheckSeekIntervalStorage() then CheckSeekIntervalRegistry()
@@ -223,4 +224,19 @@ sub CheckSourceSwitchAfterLanding()
     check_value("Quality or TS audio successor uses last confirmed time after landing",20,VodSourceSwitchPosition())
     DeliverPosition(36)
     check_value("A source change can use actual post-seek advance",36,VodSourceSwitchPosition())
+end sub
+
+sub CheckNearEndSeekBurst()
+    for each waitState in ["paused","buffering"]
+        ArrangeSeek()
+        m.video.state=waitState
+        m.video.control=waitState
+        m.video.position=110
+        SendSeek("seekfwd")
+        check_value(waitState + " seek clamps to last safe position",118,m.video.seek)
+        SendSeek("seekfwd")
+        check_value(waitState + " repeated forward at the clamp preserves target and intent",true,m.video.seek=118 and m.vodManualSeek.target=118 and m.video.control=waitState)
+        SendSeek("seekback")
+        check_value(waitState + " reversal uses pending destination without resuming",true,m.video.seek=103 and m.video.control=waitState)
+    end for
 end sub

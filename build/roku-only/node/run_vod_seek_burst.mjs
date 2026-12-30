@@ -27,7 +27,7 @@ try {
  assert.equal(result.stderr,"");
  console.log(result.stdout);
  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),[...Array(13).fill("PASS"),
-    ...(phase==="landing-red"?["FAIL","PASS","FAIL","PASS","FAIL","PASS","FAIL","PASS","PASS"]:phase==="green"?Array(9).fill("PASS"):[]),
+    ...(phase==="landing-red"?["FAIL","PASS","FAIL","PASS","FAIL","PASS","FAIL","PASS","PASS",...Array(6).fill("PASS")]:phase==="green"?Array(15).fill("PASS"):[]),
     ...(phase==="switch-landing-red"?["FAIL","PASS"]:phase==="green"?Array(2).fill("PASS"):[]),
     ...(phase==="interval-red"?["FAIL","FAIL","PASS","PASS","FAIL","FAIL","FAIL","FAIL","PASS","PASS","FAIL","FAIL","FAIL","PASS"]
       :phase==="interval-green"?Array(24).fill("PASS"):[])]);
