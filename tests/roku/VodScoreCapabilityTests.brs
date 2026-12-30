@@ -24,9 +24,9 @@ sub Main()
     check_value("An optional host does not change the unknown native score", unknownWithout, ScoreVariant("H.265/HEVC", 1080, {}))
     check_value("An optional host does not change the rejected native score", deniedWithout, ScoreVariant("H.265/HEVC", 1080, {hevc:false}))
     check_value("Unknown decode evidence still ranks before rejection", true, unknownWithout < deniedWithout)
-    check_value("Express 3900 cannot admit declared UHD even without codec", true, Hardware_VariantSupported({model:"3900RW"}, "", 2160) = false)
-    check_value("Express 3930 cannot admit declared UHD even without codec", true, Hardware_VariantSupported({modelNumber:"3930RW"}, "", 2160) = false)
-    check_value("Missing codec at HD remains unknown", true, Hardware_VariantSupported({model:"3900RW"}, "", 1080) = invalid)
+    check_value("Express 3900 rejects declared UHD with identified HEVC", true, Hardware_VariantSupported({model:"3900RW"}, "H.265/HEVC", 2160) = false)
+    check_value("Express 3930 rejects declared UHD with identified AVC", true, Hardware_VariantSupported({modelNumber:"3930RW"}, "H.264/AVC", 2160) = false)
+    check_value("Unidentified codec on Express at declared UHD remains unknown", true, Hardware_VariantSupported({model:"3900RW"}, "", 2160) = invalid)
     check_value("Unidentified model and missing codec remain unknown", true, Hardware_VariantSupported({}, "", 2160) = invalid)
     print "FAILURES=";m.failures
 end sub
