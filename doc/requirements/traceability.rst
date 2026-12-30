@@ -179,13 +179,13 @@ una alternativa soportada.
    * - UX-03 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
-     - 1a5e03cc y 51bc8571: portada/sinopsis; mini no acreditado. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
-     - Implementación parcial; GitHub parcial; QA local previa de alcance. Físico posterior NOT_RUN; aceptación pendiente.
+     - 1a5e03cc y 51bc8571: portada/sinopsis; mini era pendiente al corte anterior. Arte 16:9 o placeholder, metadatos válidos, sin autoplay.
+     - 5620a742 incorpora apertura de ficha 16:9 para Video nativo retenido y pausado; sin confirmar imagen visible. QA local dirigida; z-order/HD/FHD y Roku físico NOT_RUN.
    * - UX-04 / P0
-     - nuevo
+     - parcial
      - live-vod-attempt-state / Video/Architecture
-     - Live embebido y arranque VOD existentes; mini VOD no demostrado. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
-     - PR37 integrado: pausa retenida. Después, 5c6feca8/deba19aa conservan dueño y retorno a ficha, sin mini visible real. QA local de reproducción; compuesto/hosted y físico posteriores pendientes.
+     - Live embebido y arranque VOD existentes. Al regresar a ficha pausar una vez; misma sesión o recrear controladamente conservando minuto.
+     - 0047450f/3ef41067: apertura mini sólo del dueño de pausa confirmada; restaurar fullscreen antes de reanudar, conservar foco y transporte separados. Viewport 9/9, dueño retenido 18/18 (5 mini incluidos); no acredita frame físico.
    * - UX-05 / P0
      - parcial
      - application-state-restoration / Catalog/Video
@@ -255,7 +255,7 @@ una alternativa soportada.
      - parcial
      - catalog-state-boundary / Catalog/Video
      - Rail no anuncia destinos ficticios; anterior/siguiente no acreditado. Destino permitido real, aviso cancelable, auto según preferencia y fin correcto.
-     - 50d07861 navegación manual; 416b25e8 auto-next tras fin nativo propio, misma temporada únicamente: Home 19/19, progreso 43/43, terminal 17/17, poblaciones separadas. Cruce de temporada/aviso cancelable y físico pendientes.
+     - 50d07861 navegación manual; 416b25e8 auto-next tras fin nativo propio, misma temporada: Home 19/19, progreso 43/43 y terminal 17/17 separados. Configuración y aviso cancelable previo al avance, además de cruce de temporada, siguen pendientes.
    * - CAT-01 / P0
      - parcial
      - lab-vod-detail-poster-fallback / Catalog/SceneGraph
@@ -358,3 +358,24 @@ verificar. El reloj SRT ausente ya no se interpreta como minuto cero:
 77a3d5604575e650aee16cca5ae96bbffe3a40b3 pasó CI pública local; no
 transfiere conformidad al corte 24085b76. Verificación combinada,
 hosted y físico pendientes; LAB-0013 continúa sin seleccionar.
+
+Al corte 3ef41067ec79eaa65a64b79e29911e234f75ff66, la
+implementación 5620a742 integra una apertura 16:9 acotada de la ficha
+para la pausa confirmada del renderer nativo retenido. No inicia otro
+Video ni anuncia reproducción en movimiento mientras está pausado.
+La geometría fullscreen se restaura antes de solicitar reanudación.
+Controles locales: viewport 9/9; dueño retenido 18/18, incluidos cinco
+del mini; siete vecinos PASS por separado. El carril portable llama
+el arnés de viewport; no sustituye una prueba del marco visible,
+la superposición/z-order, foco y dimensiones HD/FHD en Roku.
+Estos resultados físicos permanecen NOT_RUN.
+
+La revisión de referencias de 128289db conserva en
+:doc:`/engineering/multiplatform-reference-custody` la huella de
+samples2, 14 ubicaciones ZIP con CRC conforme (13 identidades), sus
+patrones de geometría, foco y carga medidos y sus límites. No se
+ejecutaron ejemplos, copiaron recursos ni acreditó la composición
+visual física de XPR. El aviso configurable y cancelable de siguiente
+episodio sigue pendiente de verificación propia; el auto-next de
+misma temporada previamente comprobado no acredita ese criterio.
+No se generó paquete ni se seleccionó LAB-0013; aceptación pendiente.
