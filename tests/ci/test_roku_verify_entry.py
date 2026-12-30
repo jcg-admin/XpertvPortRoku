@@ -48,6 +48,7 @@ RUNNERS = (
     ("run_grid_direction.mjs", "after"),
     ("run_grid_direction.mjs", "embedded-preview"),
     ("run_live_catalog_layout.mjs", "green"),
+    ("run_live_overlay_focus.mjs", "green"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_catalog_viewport.mjs", "after"),
     ("run_category_rail_layout.mjs", "rectangular-green"),

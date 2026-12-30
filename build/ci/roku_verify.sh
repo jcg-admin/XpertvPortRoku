@@ -159,6 +159,7 @@ run_directed run_catalog_rectangular_focus green
 run_directed run_grid_direction after
 run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
+run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green

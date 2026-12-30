@@ -2281,17 +2281,22 @@ sub RenderLiveCategories()
         focused = (i = m.liveCatCursor) and m.region = "cats"
         row = m.liveCatOverlay.CreateChild("Group")
         row.translation = [328, y]
-        if focused and not isFavEntry
-            rb = row.CreateChild("Poster")
-            rb.uri = "pkg:/images/ui/pill_white.9.png"
-            rb.width = 422 : rb.height = 62 : rb.translation = [-1, -1]
-            rb.blendColor = "0x39BBFFFF"
+        if focused
+            bg = row.CreateChild("Rectangle")
+            bg.color = Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT())
+        else
+            bg = row.CreateChild("Poster")
+            bg.uri = "pkg:/images/ui/pill_white.9.png"
+            bg.blendColor = Tern(selected, "0x174D76D8", "0x101F38D8")
         end if
-        bg = row.CreateChild("Poster")
-        bg.uri = "pkg:/images/ui/pill_white.9.png"
         bg.width = 420
         bg.height = 60
-        bg.blendColor = Tern(focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), Tern(selected, "0x174D76D8", "0x101F38D8"))
+        if focused
+            frame = row.CreateChild("FocusFrame")
+            frame.translation = [0, 0]
+            frame.frameWidth = 420
+            frame.frameHeight = 60
+        end if
         bar = row.CreateChild("Rectangle")
         bar.width = 5
         bar.height = 38
