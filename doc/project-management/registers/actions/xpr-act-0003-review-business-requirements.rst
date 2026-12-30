@@ -22,3 +22,5 @@ Relevo: SHA base/punta y huella de mbox, archivos, controles y evidencia
 negativa; NOT_RUN donde aplique, revisión independiente antes de
 integración. Destino: rama documental revisada bajo Coordinación;
 no autoriza publicación, empaque o ejecución física.
+
+Ampliación autorizada: doc/requirements/index.rst sólo para enlace al TO-BE existente.

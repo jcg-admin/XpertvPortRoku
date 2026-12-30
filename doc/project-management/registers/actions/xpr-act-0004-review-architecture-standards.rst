@@ -22,3 +22,5 @@ Relevo: SHA base/punta y huella de mbox, archivos, controles y evidencia
 negativa; NOT_RUN donde aplique, revisión independiente antes de
 integración. Destino: rama documental revisada bajo Coordinación;
 no autoriza publicación, empaque o ejecución física.
+
+Ampliación autorizada: enlace en índice KB de referencias sólo si se justifica; no modificar evidencia histórica.
