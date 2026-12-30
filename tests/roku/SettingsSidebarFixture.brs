@@ -11,13 +11,13 @@ sub ActivateSetting()
 end sub
 sub Main()
     m.failures = 0
-    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
-    m.bgs = [{},{},{},{},{},{},{}]
+    m.labels = [{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true},{visible:true}]
+    m.bgs = [{},{},{},{},{},{},{},{},{},{}]
     m.categoryLabels = [{},{},{},{},{},{},{},{}]
     m.categoryBgs = [{},{},{},{},{},{},{},{}]
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
     m.categoryFrames = [{},{},{},{},{},{},{},{}]
-    m.actionFrames = [{},{},{},{},{},{},{}]
+    m.actionFrames = [{},{},{},{},{},{},{},{},{},{}]
     m.top = {action:""}
     m.status = {text:""}
     m.idx = 0
@@ -39,6 +39,14 @@ sub Main()
     onKeyEvent("down",true)
     onKeyEvent("OK",true)
     check_value("Audio preference is reachable with explicit focus", true, m.settingsInActions and m.idx = 5 and m.actionFrames[5].visible and m.activations = 0)
+    onKeyEvent("down",true)
+    check_value("External subtitle size is a separate focus row", true, m.idx = 7 and m.actionFrames[7].visible and not m.actionFrames[5].visible)
+    onKeyEvent("down",true)
+    check_value("External subtitle decrement has explicit focus", true, m.idx = 8 and m.actionFrames[8].visible)
+    onKeyEvent("down",true)
+    check_value("External subtitle increment has explicit focus", true, m.idx = 9 and m.actionFrames[9].visible)
+    onKeyEvent("down",true)
+    check_value("Subtitle row cannot navigate into a different category", 9, m.idx)
     onKeyEvent("back",true)
     onKeyEvent("down",true)
     onKeyEvent("OK",true)

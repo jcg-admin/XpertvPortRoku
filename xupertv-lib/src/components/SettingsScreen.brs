@@ -7,9 +7,9 @@ sub init()
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
     m.audioCapability = m.top.FindNode("audioCapability")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5"), m.top.FindNode("opt6")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5"), m.top.FindNode("optBg6")]
-    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5"), m.top.FindNode("optFrame6")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4"), m.top.FindNode("opt5"), m.top.FindNode("opt6"), m.top.FindNode("opt7"), m.top.FindNode("opt8"), m.top.FindNode("opt9")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4"), m.top.FindNode("optBg5"), m.top.FindNode("optBg6"), m.top.FindNode("optBg7"), m.top.FindNode("optBg8"), m.top.FindNode("optBg9")]
+    m.actionFrames = [m.top.FindNode("optFrame0"), m.top.FindNode("optFrame1"), m.top.FindNode("optFrame2"), m.top.FindNode("optFrame3"), m.top.FindNode("optFrame4"), m.top.FindNode("optFrame5"), m.top.FindNode("optFrame6"), m.top.FindNode("optFrame7"), m.top.FindNode("optFrame8"), m.top.FindNode("optFrame9")]
     m.idx = 0
     m.categoryIdx = 0
     m.settingsInActions = false
@@ -59,6 +59,7 @@ sub OnSettingsShown(event as Object)
     if m.labels.Count() > 4 then m.labels[4].text = VodNextEpisodeOfferLabel()
     if m.labels.Count() > 5 then m.labels[5].text = SettingsAudioLanguageLabel(AudioLanguagePreference())
     if m.labels.Count() > 6 then m.labels[6].text = SettingsSeekIntervalLabel(SeekIntervalPreference())
+    if m.labels.Count() > 9 then UpdateSubtitlePresentationLabels()
     m.status.text = ""
     m.settingsInActions = false
     HighlightSettings()
@@ -102,7 +103,7 @@ sub HighlightSettings()
         m.categoryLabels[i].color = Tern(selected, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
     for i = 0 to m.labels.Count() - 1
-        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and (i = 4 or i = 6)) or (m.categoryIdx = 1 and i = 5)
+        included = (m.categoryIdx = 5 and i < 2) or (m.categoryIdx = 6 and i = 2) or (m.categoryIdx = 3 and i = 3) or (m.categoryIdx = 0 and (i = 4 or i = 6)) or (m.categoryIdx = 1 and (i = 5 or i >= 7))
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
@@ -169,7 +170,9 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
 end function
 sub ActivateSetting()
     if m.top.visible = false then return
-    if m.idx = 6
+    if m.idx >= 7 and m.idx <= 9
+        ActivateSubtitlePresentationSetting()
+    else if m.idx = 6
         ActivateSeekIntervalSetting()
     else if m.idx = 5
         ActivateAudioLanguageSetting()
@@ -253,6 +256,60 @@ sub ActivateSeekIntervalSetting()
     else
         m.status.color = "0xFF5A6EFF"
         m.status.text = "No se pudo confirmar el intervalo de avance y retroceso."
+    end if
+end sub
+
+function SettingsSubtitleSizeName(size as Integer) as String
+    if size = 0 then return "Pequeño"
+    if size = 2 then return "Grande"
+    return "Mediano"
+end function
+
+function SettingsSubtitleOffsetText(offset as Float) as String
+    halfSteps = Int(Abs(offset) * 2.0)
+    value = Int(halfSteps / 2).ToStr()
+    if halfSteps mod 2 = 1 then value = value + ".5"
+    if offset < 0 then value = "-" + value
+    if offset > 0 then value = "+" + value
+    return value + " s"
+end function
+
+sub UpdateSubtitlePresentationLabels()
+    size = SubtitleSizePreference()
+    offset = SettingsSubtitleOffsetText(SubtitleOffsetPreference())
+    nextSize = (size + 1) mod 3
+    m.labels[7].text = "Tamaño externo: " + SettingsSubtitleSizeName(size) + " · OK: " + SettingsSubtitleSizeName(nextSize)
+    m.labels[8].text = "Sincronía externa: " + offset + " · OK: -0.5 s"
+    m.labels[9].text = "Sincronía externa: " + offset + " · OK: +0.5 s"
+end sub
+
+sub ActivateSubtitlePresentationSetting()
+    if m.top.visible <> true or m.categoryIdx <> 1 or m.idx < 7 or m.idx > 9 then return
+    saved = false
+    if m.idx = 7
+        nextSize = (SubtitleSizePreference() + 1) mod 3
+        saved = SaveSubtitleSizePreference(nextSize)
+        saved = saved and SubtitleSizePreference() = nextSize
+    else
+        currentOffset = SubtitleOffsetPreference()
+        nextOffset = currentOffset + 0.5
+        if m.idx = 8 then nextOffset = currentOffset - 0.5
+        if nextOffset < -30.0 or nextOffset > 30.0
+            m.status.color = "0xA4DEFFFF"
+            m.status.text = "Límite de sincronía externa: " + SettingsSubtitleOffsetText(currentOffset) + "."
+            UpdateSubtitlePresentationLabels()
+            return
+        end if
+        saved = SaveSubtitleOffsetPreference(nextOffset)
+        saved = saved and SubtitleOffsetPreference() = nextOffset
+    end if
+    UpdateSubtitlePresentationLabels()
+    if saved
+        m.status.color = "0xA4DEFFFF"
+        m.status.text = "Preferencia guardada para subtítulos externos."
+    else
+        m.status.color = "0xFF5A6EFF"
+        m.status.text = "No se pudo confirmar la preferencia de subtítulos externos."
     end if
 end sub
 
