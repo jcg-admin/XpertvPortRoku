@@ -15,3 +15,5 @@ Alcance: xupertv-lib/src/components/VideoPlayer/VideoPlayer.brs, NativeAudioPref
 DoD: TDD del callback productivo: ante cambio asincrónico currentAudioTrack, UI sólo proyecta pista efectiva vigente, sin aplicar una selección nueva. Rechazar datos de renderer retirado o generación ajena; preservar vecinos. No equivale a audibilidad ni compatibilidad física.
 
 Relevo: SHA base y punta, mbox/huella, rutas, RED/GREEN si defecto y controles vecinos, evidencia negativa y NOT_RUN. Destino Coordinación para revisión independiente; sin publicación, paquete ni instalación.
+
+Reserva exacta confirmada: xupertv-lib/src/components/VideoPlayer/audio/NativeAudioPreference.brs; build/roku-only/node/AudioTracksOwnerFixture.brs, run_audio_tracks_owner.mjs y TerminalVideoRenewalFixture.brs. El sexto observador debe preservar los cinco controles anteriores y agregar control específico.

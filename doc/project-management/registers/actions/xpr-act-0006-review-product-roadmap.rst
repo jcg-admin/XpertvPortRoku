@@ -15,3 +15,5 @@ Alcance: Inventario de Engineering 37 y Product 3 de sólo lectura; reserva de e
 DoD: Distinguir historia de alcance activo, Model B y autonomía sin elevar aceptación; comprobar enlaces y diff.
 
 Relevo: SHA base y punta, mbox/huella, rutas, RED/GREEN si defecto y controles vecinos, evidencia negativa y NOT_RUN. Destino Coordinación para revisión independiente; sin publicación, paquete ni instalación.
+
+Ampliación autorizada: doc/product/index.rst y doc/engineering/index.rst sólo para corregir orientación actual y enlace NOTICE obsoleto.
