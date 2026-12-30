@@ -141,6 +141,8 @@ run_directed run_settings_audio_preference green
 run_directed run_settings_seek_preference green
 run_directed run_settings_subtitle_presentation green
 run_directed run_home_header_geometry green
+run_directed run_live_catalog_layout green
+run_directed run_catalog_viewport after
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_storage green
@@ -180,6 +182,7 @@ run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
 run_directed run_retained_episode_list green
+run_directed run_composite_vod_journey green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_near_end_notice green
@@ -255,6 +258,7 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
+run_directed run_subtitle_lifecycle seek-clock-green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_subtitle_selection green
