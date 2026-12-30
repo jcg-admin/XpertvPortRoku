@@ -164,6 +164,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return true
     end if
     if key = "OK" and m.setupRetryAllowed = true and m.renewing <> true and m.retryTimer = invalid
+        m.retryDelay = 0
         m.setupScreen.busy = true
         m.setupScreen.status = "Conectando con XuperTV..."
         RegisterAccount()
