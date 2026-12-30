@@ -251,3 +251,51 @@ continúan reservadas a Dirección. Aplicar continuidad efectiva
 hasta completar el alcance local ejecutable o documentar
 impedimentos externos específicos, no detenerse sólo por
 entregar un incremento intermedio.
+
+
+Seguimiento del candidato material posterior a LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se incorpora al registro el corte local de fuentes
+d3b85f9a9dbe162175fba4cfdec91aa0b9e6aa1d. La conciliación anterior
+a43eac854dfa01f86a265e2a67abae47d561be80 permanece íntegra en Git.
+PM y BA no alteran los PBI, criterios ni responsables formales;
+la evidencia exacta y estado sucesor están en
+:doc:`/requirements/traceability`. Se conservan 27 etiquetas
+y 19 claves, 23 P0 y cuatro P1, todas pendientes de aceptación:
+20 I-F, tres I-D y cuatro P-R por alcance, no por aprobación.
+
+Los trabajos locales despachados de arte Live, caché/insumo de
+subtítulos, numeración de episodios, Home Favoritos/recientes,
+navegación Live directa, diagnóstico reciente y registro adverso
+de sesión/cooldown/último canal/historial produjeron candidatos
+con RED/GREEN y verificaciones independientes por alcance.
+Quality también recuperó el watchdog previo sin cambiar el
+oráculo. Se conserva la relación con el mismo Sprint Goal;
+no se abren tareas duplicadas por criterio compartido.
+
+Siguiente ejecución: SceneGraph/Quality revisan geometría
+y foco de las otras vistas; Catalog/Library/Quality revisan
+el contrato transversal de caché y precarga pertinente, sin
+inventar datos ni mediciones. Security/Library/Portal revisan
+los consumidores y matriz SEC-01 restante, clasificando defecto
+sólo con prueba localizada; ninguna revisión física se marca
+PASS mediante un doble. Se despacha cualquier brecha local
+confirmada mediante TDD y revisión independiente, mientras
+Build/Quality preparan la admisión del candidato exacto.
+
+La nueva construcción privada LAB-0014 requiere necesidad
+material y ambas admisiones automatizadas conformes.
+C06, BLD07 y Quality Gate conservan sus condiciones; no
+se solicita aprobación humana rutinaria ni se presume
+autorización de instalación, promoción o publicación estable.
+LAB-0013 y anteriores quedan inmutables; campaña de Dirección
+por dispositivo independiente (3940MX y 3930RW).
+
+El frente documental 6f06a8ca registra una proyección de
+190 pendientes, sujeta a integración y recálculo independiente;
+no modifica la evidencia histórica de la RTM. No se excluyen
+unidades por ausencia de ancestro ni se crea nuevo libro.
+El carril multimedia experimental y el publicador de workflows
+siguen separados del candidato productivo. DevOps mantiene
+verificación independiente de las condiciones de publicación.
