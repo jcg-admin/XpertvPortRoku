@@ -334,6 +334,22 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
     p.fallbackIdx = 0
     p.retried = false
     p.origHost = UrlHost(rawUrls[0])
+    if p.ownedEpisodeArtwork = true
+        owner = FindEpisodeArtworkOwner(p)
+        if owner = invalid then return
+        owner.observed = p.ObserveField("loadStatus", "OnEpisodePosterLoadStatus")
+        if owner.observed <> true
+            FailEpisodeArtwork(owner)
+            return
+        end if
+        if not ArmEpisodeArtworkDeadline()
+            FailEpisodeArtwork(owner)
+            return
+        end if
+        SetEpisodeArtworkState(owner,"loading")
+        p.uri = urls[0]
+        return
+    end if
     if p.ownedGridArtwork = true
         owner = FindGridArtworkOwner(p)
         if owner = invalid then return
@@ -371,6 +387,9 @@ end sub
 sub OnPosterLoadStatus(event as Object)
     p = event.GetRoSGNode()
     if p = invalid then return
+    if p.ownedEpisodeArtwork = true
+        if not IsCurrentEpisodeArtwork(p) then return
+    end if
     if p.ownedVodDetail = true
         if m.vodDetailPoster = invalid or not m.vodDetailPoster.IsSameNode(p) then return
         if m.vodDetailOverlay = invalid or not m.vodDetailOverlay.visible then return
@@ -572,4 +591,189 @@ sub OnVodDetailArtworkDeadline(event as Object)
         return
     end if
     FailVodDetailArtwork(p)
+end sub
+
+sub SetupEpisodePoster(p as Object,item as Object,w as Integer,h as Integer,displayMode as String)
+    if p = invalid then return
+    if m.episodeArtworkOwners = invalid
+        m.episodeArtworkOwners = []
+        m.episodeArtworkBatchComplete = false
+        m.episodeArtworkOverlay = m.vodDetailOverlay
+        m.episodeArtworkOverlayObserved = false
+        if m.episodeArtworkOverlay <> invalid
+            m.episodeArtworkOverlayObserved = m.episodeArtworkOverlay.ObserveField("visible","OnEpisodeArtworkVisibility")
+            if m.episodeArtworkOverlayObserved <> true then m.episodeArtworkOverlay.UnobserveField("visible")
+        end if
+    end if
+    p.AddField("ownedEpisodeArtwork","boolean",false)
+    p.ownedEpisodeArtwork = true
+    spinner = p.CreateChild("BusySpinner")
+    if spinner <> invalid
+        spinner.uri = "theme:ActionHudSpinner"
+        spinner.translation = [Int((w-24)/2),Int((h-24)/2)]
+        spinner.poster.width = 24
+        spinner.poster.height = 24
+    end if
+    label = p.CreateChild("Label")
+    if label <> invalid
+        label.width = w
+        label.height = h
+        label.horizAlign = "center"
+        label.vertAlign = "center"
+        label.wrap = true
+        label.font = ThemeFont(14,false)
+        label.color = "0xA4DEFFFF"
+    end if
+    owner = {poster:p,spinner:spinner,label:label,observed:false,state:"missing"}
+    m.episodeArtworkOwners.Push(owner)
+    SetEpisodeArtworkState(owner,"missing")
+    SetupPoster(p,item,w,h,displayMode)
+end sub
+
+function FindEpisodeArtworkOwner(p as Object) as Dynamic
+    if p = invalid or m.episodeArtworkOwners = invalid then return invalid
+    for each owner in m.episodeArtworkOwners
+        if owner.poster.IsSameNode(p) then return owner
+    end for
+    return invalid
+end function
+
+function IsCurrentEpisodeArtwork(p as Object) as Boolean
+    owner = FindEpisodeArtworkOwner(p)
+    if owner = invalid or owner.state <> "loading" then return false
+    if m.vodDetailMode <> "series" or m.episodeArtworkOverlay = invalid or m.vodDetailOverlay = invalid then return false
+    return m.episodeArtworkOverlay.IsSameNode(m.vodDetailOverlay)
+end function
+
+sub SetEpisodeArtworkState(owner as Object,state as String)
+    owner.state = state
+    animate = false
+    if state = "loading" and owner.spinner <> invalid and m.episodeArtworkTimer <> invalid and m.episodeArtworkOverlayObserved = true
+        animate = m.episodeArtworkOverlay.visible = true
+        if m.top <> invalid and m.top.visible <> true then animate = false
+    end if
+    if owner.spinner <> invalid
+        owner.spinner.visible = animate
+        if animate
+            owner.spinner.control = "start"
+        else
+            owner.spinner.control = "stop"
+        end if
+    end if
+    if owner.label <> invalid
+        owner.label.visible = state = "missing" or state = "error" or (state = "loading" and not animate)
+        if state = "missing"
+            owner.label.text = "Sin imagen"
+        else if state = "error"
+            owner.label.text = "No disponible"
+        else if state = "loading"
+            owner.label.text = "Cargando…"
+        end if
+    end if
+end sub
+
+function ArmEpisodeArtworkDeadline() as Boolean
+    if m.episodeArtworkTimer <> invalid then return true
+    if m.episodeArtworkDeadlineAttempted = true then return false
+    m.episodeArtworkDeadlineAttempted = true
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.duration = 15
+    timer.repeat = false
+    if timer.ObserveField("fire","OnEpisodeArtworkDeadline") <> true
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+        return false
+    end if
+    m.episodeArtworkTimer = timer
+    timer.control = "start"
+    return true
+end function
+
+sub RetireEpisodeArtworkDeadline()
+    timer = m.episodeArtworkTimer
+    m.episodeArtworkTimer = invalid
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
+end sub
+
+sub FailEpisodeArtwork(owner as Object)
+    owner.observed = false
+    owner.poster.UnobserveField("loadStatus")
+    owner.poster.uri = ""
+    SetEpisodeArtworkState(owner,"error")
+    StopSettledEpisodeArtworkDeadline()
+end sub
+
+sub OnEpisodeArtworkVisibility(event as Object)
+    source = event.GetRoSGNode()
+    if source = invalid or m.episodeArtworkOwners = invalid or m.episodeArtworkOverlay = invalid then return
+    if not source.IsSameNode(m.episodeArtworkOverlay) then return
+    for each owner in m.episodeArtworkOwners
+        if owner.state = "loading" then SetEpisodeArtworkState(owner,"loading")
+    end for
+end sub
+
+sub OnEpisodePosterLoadStatus(event as Object)
+    p = event.GetRoSGNode()
+    if p = invalid or not IsCurrentEpisodeArtwork(p) then return
+    owner = FindEpisodeArtworkOwner(p)
+    state = SafeStr(event.GetData())
+    if p.uri = "" or p.loadStatus <> state then return
+    if state = "ready"
+        OnPosterLoadStatus(event)
+        owner.observed = false
+        p.UnobserveField("loadStatus")
+        SetEpisodeArtworkState(owner,"ready")
+        StopSettledEpisodeArtworkDeadline()
+    else if state = "failed"
+        if p.fallbackIdx + 1 >= p.fallbackUrls.Count() and p.retried = true
+            FailEpisodeArtwork(owner)
+        else
+            OnPosterLoadStatus(event)
+        end if
+    end if
+end sub
+
+sub OnEpisodeArtworkDeadline(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.episodeArtworkTimer = invalid then return
+    if not timer.IsSameNode(m.episodeArtworkTimer) then return
+    RetireEpisodeArtworkDeadline()
+    if m.episodeArtworkOwners = invalid then return
+    for each owner in m.episodeArtworkOwners
+        if owner.state = "loading" then FailEpisodeArtwork(owner)
+    end for
+end sub
+
+sub RetireEpisodePosterArtwork()
+    owners = m.episodeArtworkOwners
+    m.episodeArtworkOwners = invalid
+    RetireEpisodeArtworkDeadline()
+    m.episodeArtworkDeadlineAttempted = false
+    m.episodeArtworkBatchComplete = false
+    if m.episodeArtworkOverlayObserved = true and m.episodeArtworkOverlay <> invalid then m.episodeArtworkOverlay.UnobserveField("visible")
+    m.episodeArtworkOverlayObserved = false
+    m.episodeArtworkOverlay = invalid
+    if owners = invalid then return
+    for each owner in owners
+        if owner.observed then owner.poster.UnobserveField("loadStatus")
+        owner.observed = false
+        if owner.state = "loading" then owner.poster.uri = ""
+        SetEpisodeArtworkState(owner,"retired")
+    end for
+end sub
+
+sub FinishEpisodeArtworkBatch()
+    m.episodeArtworkBatchComplete = true
+    StopSettledEpisodeArtworkDeadline()
+end sub
+
+sub StopSettledEpisodeArtworkDeadline()
+    if m.episodeArtworkBatchComplete <> true or m.episodeArtworkOwners = invalid or m.episodeArtworkTimer = invalid then return
+    for each owner in m.episodeArtworkOwners
+        if owner.state = "loading" then return
+    end for
+    RetireEpisodeArtworkDeadline()
 end sub

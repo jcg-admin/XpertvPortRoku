@@ -55,6 +55,9 @@ end sub
 
 sub SetupPoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
 end sub
+sub SetupEpisodePoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
+    SetupPoster(poster,item,width,height,displayMode)
+end sub
 function VodCodecForItem(item as Object) as String
     return ""
 end function
