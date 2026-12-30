@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase]=process.argv.slice(2);
 assert.ok(source && brs);
 const read=p=>readFileSync(join(source,p),"utf8");
 const routine=(code,name)=>{
@@ -17,6 +17,8 @@ const home=read("components/HomeScreen/HomeScreen.brs");
 const geometry=read("components/HomeScreen/VodDetailLayout.brs");
 const theme=read("source/VisualTheme.brs");
 const code=[
+  `function IncludeArtworkChainLoad() as Boolean\nreturn ${phase === "art-chain-load"}\nend function`,
+  routine(read("source/VodSeasonPresentation.brs"),"AdmitVodEpisodes"),
   ...["RenderVodDetail","RenderVodSeriesDetail","CloseVodDetail","EpisodeNumberText","HasPlayableEpisodeId"].map(n=>routine(home,n)),
   ...["VodPanoramicSources","ResolveVodDetailLayout","ResolveVodEpisodeCardViewport","VodEpisodeCardGeometry"].map(n=>routine(geometry,n)),
   read("source/VodMetadataPresentation.brs"),
@@ -35,6 +37,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,19);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "art-chain-load" ? 23 : 19);
   assert.doesNotMatch(result.stdout,/^FAIL \{/m);
 } finally { rmSync(temp,{recursive:true,force:true}); }
