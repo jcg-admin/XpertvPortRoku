@@ -2814,3 +2814,6 @@ La construcción no acredita automáticamente ninguno de los
 incremento. LAB-0014 conserva su NO-GO histórico e inmutable;
 la RTM sigue VISTA PREVIA y no se modifica la población de
 criterios ni se concede aceptación física o estable.
+
+POST: CI posterior 52917685550 PASS, comprobada por separado.
+No cambia QUAL-01 ni la disposición NO-GO histórica de LAB-0014.

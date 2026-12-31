@@ -687,3 +687,7 @@ que condicionaban la construcción del laboratorio a su admisión
 se conservan como antecedente: el alcance técnico privado y
 la liberación del laboratorio se controlan ahora por separado.
 PM/BA conservan QUAL-01, el backlog y RTM VISTA PREVIA.
+
+POST: la CI posterior al merge 52917685550 terminó PASS.
+La comprobación hospedada no constituye admisión de laboratorio
+ni acredita ejecución física; se mantiene la separación anterior.
