@@ -34,5 +34,9 @@ export function liveCatalogCacheFunctions(source, blocks) {
     if m.fixtureLiveScope <> invalid then return m.fixtureLiveScope
     return "v1:" + String(64,"a")
 end function`);
+    if (!/^function CurrentPortalCatalogContext\(/im.test([...blocks,...extra].join("\n"))) extra.push(`function CurrentPortalCatalogContext() as Dynamic
+    if m.fixturePortalContextInvalid = true then return invalid
+    return "fixture"
+end function`);
     return extra;
 }

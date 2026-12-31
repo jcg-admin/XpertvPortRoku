@@ -75,7 +75,7 @@ sub CheckLocalCategory(favorite as Boolean, expected as String)
     m.categories = [{id:23, favorite:favorite}]
     m.catIdx = 0
     m.itemCache = {"live:23":[{id:"cached"}]}
-    m.liveCatalogCacheStamps = {"items:live:23":{scope:"v1:"+String(64,"a"),at:CreateObject("roDateTime").AsSeconds()}}
+    m.liveCatalogCacheStamps = {"items:live:23":{scope:"v1:"+String(64,"a"),catalogContext:CurrentPortalCatalogContext(),at:CreateObject("roDateTime").AsSeconds()}}
     m.activeItemCacheKey = "old_category"
     m.parseCount = 0
     m.focusEffects = 0

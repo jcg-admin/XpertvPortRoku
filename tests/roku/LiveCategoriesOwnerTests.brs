@@ -220,7 +220,7 @@ sub CheckColumnsCacheRevisit()
     SetSection(1)
     SetSection(0)
     check_value("A populated columns cache still avoids a redundant request", true, FormatJson(m.columnRequests) = "[13,13]" and m.catTask = invalid)
-    m.liveCatalogCacheStamps = {"categories:vivo":{scope:"v1:"+String(64,"a"),at:CreateObject("roDateTime").AsSeconds()-120}}
+    m.liveCatalogCacheStamps = {"categories:vivo":{scope:"v1:"+String(64,"a"),catalogContext:CurrentPortalCatalogContext(),at:CreateObject("roDateTime").AsSeconds()-120}}
     SetSection(1)
     SetSection(0)
     check_value("Expired populated columns require the next request",true,FormatJson(m.columnRequests)="[13,13,13]" and m.catTask<>invalid)
