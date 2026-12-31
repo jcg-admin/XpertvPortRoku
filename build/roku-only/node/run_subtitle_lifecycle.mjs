@@ -14,6 +14,7 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green", "cycle-owner-red", "cycle-owner-green", "caption-roster-red", "caption-roster-green", "cache-red", "cache-green", "encoding-green", "pending-clock-red", "pending-clock-green", "seek-clock-red", "seek-clock-green", "bounded-cache-red", "bounded-cache-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "utf8");
+const captionSelection = readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8");
 const roster = phase.startsWith("caption-roster-");
 const cycle = phase.startsWith("cycle-") || roster;
 const nativeReset = phase.startsWith("native-reset-");
@@ -30,7 +31,7 @@ const parts = [
   `function CheckCycleOwner() as Boolean\nreturn ${cycleOwner}\nend function`,
   ...(cycleOwner ? [routine(transport, "OnTransport"), ...guard] : []),
   `function CheckNativeCaptionReset() as Boolean\nreturn ${nativeReset}\nend function`,
-  ...(nativeReset || cycle ? [routine(readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice")] : []),
+  ...(nativeReset || cycle ? [routine(captionSelection, "ApplySubChoice"), ...(captionSelection.includes("function CaptionRendererRetired(") ? [routine(captionSelection, "CaptionRendererRetired")] : [])] : []),
   ...(nativeReset ? [
     routine(readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8"), "CaptionFieldText"),
     routine(readFileSync(join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs"), "utf8"), "CaptionTrackId"),

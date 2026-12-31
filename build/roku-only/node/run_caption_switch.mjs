@@ -25,6 +25,7 @@ const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("compone
 const parts = [routine(captions, "ApplySubChoice"),
   readFileSync(new URL("caption_switch_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (captions.includes("function CaptionRendererRetired(")) parts.push(routine(captions, "CaptionRendererRetired"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-caption-switch-"));
 try {
   const fixture = parts[1];

@@ -24,6 +24,17 @@ function CaptionIdentityCounts(tracks as Object) as Object
     return counts
 end function
 
+function CaptionRendererRetired() as Boolean
+    ' Video puede terminar antes del aviso al controlador.
+    if m.osdMode = "vod"
+        state = m.vodPlaybackState
+        if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return true
+    end if
+    if m.video = invalid then return false
+    state = m.video.state
+    return state = "error" or state = "finished" or state = "stopped"
+end function
+
 function GetSubChoices() as Object
     items = []
     ' El modo del Video refleja también las elecciones del sistema Roku.
@@ -43,11 +54,8 @@ function GetSubChoices() as Object
     if m.osdMode = "vod" and not offConfirmed then offLabel = "Apagar subtítulos"
     items.Push({ kind: "off", label: offLabel, active: offActive,
         offConfirmed: offConfirmed, offRequested: offRequested })
+    if CaptionRendererRetired() then return items
     if m.osdMode = "vod"
-        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return items
-        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
-            if m.video.state = "error" or m.video.state = "finished" then return items
-        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
     end if
@@ -126,11 +134,8 @@ end function
 
 sub ApplySubChoice(it as Object)
     if it = invalid or m.video = invalid then return
+    if CaptionRendererRetired() then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
-        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
-        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
-            if m.video.state = "error" or m.video.state = "finished" then return
-        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
@@ -186,8 +191,7 @@ end sub
 
 sub OnCaptionProjectionChanged(event as Object)
     if m.osdMode <> "vod" then return
-    state = m.vodPlaybackState
-    if state = "PLAYBACK_FAILED" or state = "PLAYBACK_CANCELLED" or state = "PLAYBACK_FINISHED" then return
+    if CaptionRendererRetired() then return
     if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     if m.video = invalid or m.video.content = invalid then return
     src = event.GetRoSGNode()
