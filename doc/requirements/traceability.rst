@@ -3784,3 +3784,30 @@ hasta recibir evidencia del corte siguiente.
 RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
 conservadas. No generar nuevo libro ni modificar
 artefactos históricos.
+
+Recuperación acotada de arte Live y revalidación de Historial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H23/H30/H33, CAT-01/02, SEC-01 y SET-02: ac20a255
+rehidrata arte Live durante la vista exclusivamente desde
+evidencia de caché de categoría pública vigente, con
+solicitudes opcionales limitadas, identidad/contexto
+comprobados y expiración. No persiste firma ni referencia
+visual privada, ni altera el registro duradero.
+
+a484a1d9 revalida filas de Historial al volver de Ajustes,
+conserva vista sin cambios y separa arte transitorio
+de snapshot persistido. 78690960 reinicia hidratación
+sólo al retorno del overlay vigente y rechaza contexto
+retirado. Controles dirigidos 27/27, 17/17 y 34/34 PASS
+separados; 06fe42b4 mantiene la revalidación en el carril
+CI Roku local. No acredita arranque frío, conteo o
+persistencia física ni recuperación de arte sin caché
+Live elegible.
+
+H30 abierto, sin atribuir causa física a discrepancia
+de LAB-0043. LAB-0047 2.0.90 en preparación, construcción
+y campaña integral exacta no acreditadas. P0 disponibilidad
+VOD físico abierto; LAB-0046 inmutable. RTM VISTA PREVIA,
+admisión y aceptación no otorgadas. No publicar
+localizadores ni material privado.

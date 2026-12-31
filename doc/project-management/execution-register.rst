@@ -1947,3 +1947,42 @@ como parte del ZIP LAB-0046.
 RTM VISTA PREVIA, sin suplir ancestro ni cambiar
 denominadores y criterios. El corte de laboratorio y
 sus evidencias permanecen inmutables.
+
+H30 y consistencia de Historial: recuperación acotada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST LAB-0046: Catalog/Library y Security Engineering
+avanzan sobre la disposición pendiente de H23/H30/H33
+sin modificar el corte anterior. ac20a255 recupera
+temporalmente arte Live desde evidencia de categoría
+pública vigente en caché y contrato de canales existente.
+Limita solicitudes opcionales, exige identidad y contexto
+admisibles y retira la referencia visual al vencer la
+vista; no escribe una fila de Historial con firma ni
+persiste localizadores privados. Los resultados no
+acreditan recuperar logos de fuentes no presentes en la
+caché Live vigente ni tras arranque frío.
+
+a484a1d9 revalida filas persistidas en el retorno de Ajustes
+antes de restaurar Home: conserva vista no modificada y
+arte transitorio separado, retira dueños obsoletos y
+recupera sólo el contexto comprobado. 78690960 restablece
+la hidratación acotada cuando el overlay dueño devuelve
+el foco, sin sustituir el snapshot duradero ni reabrir
+un contexto retirado. No se deduce la causa física de
+los conteos divergentes de LAB-0043.
+
+Controles dirigidos 27/27, 17/17 y 34/34 PASS, cada
+población por separado. El carril Roku existente incluye
+la revalidación de Historial mediante 06fe42b4;
+verificación integral del corte sucesor se mantiene
+independiente. La integración final de cambios y sus
+regresiones adicionales se registrará por revisión exacta.
+
+LAB-0047 versión 2.0.90 en preparación. No se acredita
+todavía construcción ni QA integral del corte. H30
+permanece abierto: recuperación sin caché vigente,
+verificación visual y persistencia/reinicio físicos no
+acreditados. P0 disponibilidad VOD físico LAB-0043
+sigue abierto. Admisión y aceptación no otorgadas,
+RTM VISTA PREVIA. LAB-0046 permanece inmutable.
