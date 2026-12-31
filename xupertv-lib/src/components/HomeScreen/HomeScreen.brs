@@ -2811,6 +2811,7 @@ sub RenderGrid()
             isHistory: nav.id = "history"
             isSearch: nav.id = "search"
             searchTypeFiltered: typeFilteredEmpty
+            searchCodecFiltered: nav.id = "search" and CanRecoverFilteredSearch()
             isFilteredEmpty: m.gridState = "empty" and IsVodFilterContext() and m.vodFilter <> "all" and m.rawItems <> invalid and m.rawItems.Count() > 0
             errorDetail: m.errorDetail
             tileHeight: Tern(IsVodSection(nav.id) or nav.id = "search" or nav.id = "history", POSTER_TILE_H(), CH_TILE_H())
@@ -3355,6 +3356,33 @@ function VodFilterLabel() as String
     if m.vodFilter = "only_h264" then return "Solo H.264"
     return "Todas"
 end function
+
+function CanRecoverFilteredSearch() as Boolean
+    if m.NAV = invalid or m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return false
+    if m.NAV[m.navIdx].id <> "search" or m.gridState <> "empty" then return false
+    if m.vodFilter <> "hide_hevc" and m.vodFilter <> "only_h264" then return false
+    if m.rawItems = invalid or m.rawItems.Count() = 0 then return false
+    ' No ofrecer quitar el códec si el tipo seleccionado no tiene resultados.
+    for each row in m.rawItems
+        if m.searchTypeFilter = "movies"
+            if row._searchResultKind = "resourceList" then return true
+        else if m.searchTypeFilter = "series"
+            if row._searchResultKind = "seriesList" then return true
+        else
+            return true
+        end if
+    end for
+    return false
+end function
+
+sub RecoverFilteredSearch()
+    if not CanRecoverFilteredSearch() then return
+    ' El usuario solicitó ver los resultados ocultos; no se repite la consulta.
+    m.vodFilter = "all"
+    VodFilterPref_Save(m.vodFilter)
+    ApplyVodFilter(true)
+    RenderHeader() : RenderGrid()
+end sub
 
 sub CycleVodFilter()
     if m.vodFilter = "all"
@@ -6808,7 +6836,11 @@ sub Select_()
                 LoadItemsForCurrentCategory()
             end if
         else if m.gridState = "empty" and m.NAV[m.navIdx].id = "search"
-            RequestMoreSearchResults()
+            if CanRecoverFilteredSearch()
+                RecoverFilteredSearch()
+            else
+                RequestMoreSearchResults()
+            end if
         else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
             MaybeLoadMoreVod()
             RenderHeader()
