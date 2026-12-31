@@ -48,13 +48,22 @@ sub Main()
     m.vodDurTask = replacement
     m.vodSourceInstalled = true
     m.vodPlaybackState = "PLAYBACK_PLAYING"
-    m.video.state = "buffering"
+    m.video.state = "playing"
     m.video.duration = 90
-    m.vodDuration = 90
-    m.vodPreviousNativeDuration = invalid
+    m.vodDuration = 30
+    m.vodPreviousNativeDuration = 0
+    SyncVodDurationFromVideo()
+    check_value("Production native sync accepts current duration", 90, m.vodDuration)
+    m.video.state = "buffering"
+    m.video.duration = 0
     OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:140})
-    check_value("Late estimated duration cannot overwrite established native duration during buffering", 90, m.vodDuration)
+    check_value("Late estimated duration cannot overwrite native duration when buffering reports zero", 90, m.vodDuration)
     m.video.duration = 91
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:150})
+    check_value("Late estimated duration cannot overwrite native duration when buffering changes value", 90, m.vodDuration)
+    m.video.duration = 91
+    m.vodNativeDurationConfirmed = false
+    m.vodDuration = 90
     m.video.state = "error"
     OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:160})
     check_value("Queued native error cannot publish a late duration", 90, m.vodDuration)

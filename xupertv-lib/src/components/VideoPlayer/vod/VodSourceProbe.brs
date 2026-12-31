@@ -9,6 +9,7 @@ sub PlayVodUrl()
     m.vodUrlHeaders = variant.urlHeaders
     m.vodHeaders = variant.headers
     m.vodDuration = variant.duration
+    m.vodNativeDurationConfirmed = false
     ' La variante admitida aporta únicamente su propio indicio de códec.
     ' Los formatos observados se publican cuando el nuevo Video los confirma.
     m.top.detectedVideoCodec = SafeStr(variant.codec)

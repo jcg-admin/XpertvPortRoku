@@ -16,6 +16,7 @@ sub SyncVodDurationFromVideo()
     if vd = m.vodPreviousNativeDuration then return
     m.vodPreviousNativeDuration = invalid
     m.vodDuration = Int(vd)
+    if m.vodDuration > 0 then m.vodNativeDurationConfirmed = true
 end sub
 sub UpdateVodOsdMeta()
     if m.vodCoverPoster <> invalid and SafeStr(m.vodCoverPoster.uri) = ""

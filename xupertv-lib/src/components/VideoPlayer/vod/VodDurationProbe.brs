@@ -32,9 +32,7 @@ sub OnVodDurDone(event as Object)
             end if
             ' El cálculo PTS es provisional. No sustituir el reloj nativo
             ' ya aceptado, incluso si una interrupción suspendió SyncVodDuration.
-            if m.vodPreviousNativeDuration = invalid and m.vodDuration <> invalid and m.video.duration <> invalid
-                if m.video.duration > 0 and m.vodDuration = Int(m.video.duration) then return
-            end if
+            if m.vodNativeDurationConfirmed = true then return
         end if
     end if
     dur = event.GetData()
