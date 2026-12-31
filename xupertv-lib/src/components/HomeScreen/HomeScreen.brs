@@ -1985,6 +1985,7 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
     out = [copy]
     ownCount = 1
     matchingRecords = 0
+    artworkConflict = false
     priorArtwork = invalid
     for each old in history
         eligible = false
@@ -2017,13 +2018,25 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
                 ownCount++
             end if
         else
+            ' Una fila restringida o de alcance contradictorio no es
+            ' utilizable, pero puede volver ambigua la misma identidad.
+            if Type(old) = "roAssociativeArray" and old._historyScope = scope and old._historyKind = kind and key <> ""
+                if kind = "live"
+                    sourceId = old.channelCode
+                    if sourceId = invalid then sourceId = old.contentId
+                    if sourceId = invalid then sourceId = old.id
+                    if HistoryDescriptorId(sourceId) = key then artworkConflict = true
+                else if HistoryDescriptorId(old.contentId) = key and HistoryVodParentsMatch(copy, old)
+                    artworkConflict = true
+                end if
+            end if
             ' Las filas ajenas o no vinculadas se conservan sin migrarlas.
             out.Push(old)
         end if
     end for
     ' Una respuesta parcial no elimina la portada pública del mismo
     ' registro inequívoco. Nunca heredar rutas de otro propietario.
-    if copy.posterUrl = invalid and matchingRecords = 1 and priorArtwork <> invalid then copy.posterUrl = priorArtwork
+    if copy.posterUrl = invalid and matchingRecords = 1 and not artworkConflict and priorArtwork <> invalid then copy.posterUrl = priorArtwork
     encoded = FormatJson(out)
     ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
