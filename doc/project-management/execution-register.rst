@@ -2491,3 +2491,97 @@ negativos de respuestas retiradas. Cierre funcional
 sólo con evidencia física suficiente. RTM VISTA
 PREVIA; no modificar versiones ni artefactos
 anteriores, admisión/aceptación no otorgadas.
+
+Recepción física de la versión 2.0.96
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección reporta que en 2.0.96 (fuente asociada
+7fbaec1f) cargan Películas y Series. Es avance físico
+reportado de disponibilidad de esas vistas, no aceptación
+integral de catálogo ni confirmación independiente de
+identidad binaria instalada. Se reportan además dificultades
+de foco, navegación hacia abajo y opciones del reproductor;
+temporadas duplicadas y episodios que no cargan; búsqueda
+que no carga e Historial sin portada. No se infiere causa
+ni se adjudican otros recorridos no reportados.
+
+PM/BA mantienen P0 de disponibilidad VOD abierto. Se
+conciliará cada hallazgo con los trabajos existentes:
+
+* H04/H05/H09/H26/H34, CAT-01/03, UX-01 y QUAL-01:
+  Catalog/Portal/Library con QA independiente verifican
+  carga de las cuatro categorías, Inicio, paginación,
+  reintento, retorno y búsqueda; Películas/Series positivas
+  no acreditan Infantil/Anime ni todos los recorridos.
+* H15/H18, UX-02/05, VID-01/03 y controles de reproducción:
+  Video/SceneGraph caracterizan foco, D-pad y opciones;
+  navegación descendente y selección conservan propietario
+  vigente y no ejecutan otra acción. QA incorpora negativos
+  de eventos retirados y confirma controles físicos.
+* H20/H21/H28/H30, CAT-01/02, SER-01/02 y RES-01:
+  Catalog/Library/Video verifican identidad de serie,
+  temporadas y episodios, deduplicación y admisión,
+  conservación de lista/foco, recuperación y retorno.
+  No inferir identidad sólo por etiqueta o índice.
+* H22/H29, CAT-03/CAT-02 transversal, UX-03/05 y SEC-01:
+  Catalog/Search reproduce teclado, envío, dueño,
+  respuesta, selección de resultados, filtro y retorno.
+  Mantener acceso sin autenticación interactiva, propiedad
+  y aislamiento de contexto.
+* H23/H30/H33, HOME-01, RES-01, SEC-01 y SET-02:
+  Persistence/Catalog/Settings verifican identidad y
+  alcance del arte de Historial, caché y persistencia,
+  recuperación y conteos, sin divulgar firmas ni
+  localizadores. La falta de portada no prueba pérdida
+  de registro ni establece su causa.
+
+Cada frente caracteriza RED/GREEN sobre fuente exacta,
+con revisión independiente y negativos de aislamiento,
+propiedad y contexto. DoD técnico y repetición física
+se conservan separados; no se cierra P0 por cantidad
+de pruebas ni por carga parcial de las vistas. Los
+resultados de encargos en curso se incorporarán por
+revisión exacta. No se publican capturas ni nuevos
+identificadores. RTM VISTA PREVIA, aceptación no otorgada,
+denominadores y disposiciones históricas intactos.
+
+Resultados dirigidos del incremento posterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: las siguientes correcciones se integraron
+localmente después de 7fbaec1f; no pertenecen a los
+bytes de 2.0.96 ya probados.
+
+* 8722c1ae: navegación vertical Down hacia Opciones y
+  Up al control anterior, sin emitir seek ni pausa;
+  conserva navegación horizontal y apertura/cierre
+  del menú. Control dirigido 22/22 PASS.
+* 6879c0b1: vista de búsqueda permite consulta nueva
+  en acceso directo, sin adoptar un snapshot anterior
+  no delimitado; retiene el requisito de scope
+  verificado para resultados conservados. SceneGraph
+  6/6 y navegación35/35 dirigidos PASS separados.
+* af466240/a7a98b50: directorios de temporadas con
+  identidad contradictoria requieren solicitud explícita
+  sin enlazar números contradictorios; no reproducir
+  episodios sin vínculo desde raíz cuando directorio
+  está sin resolver. Aviso explícito reemplaza tarjetas
+  no disponibles y conserva otras temporadas válidas.
+  Identidad15/15 y vecinos172/172, tarjetas22/22 y
+  detalle48/48 dirigidos PASS por separado.
+* cbcfebb8: verifica identidad, tipo, padre y scope del
+  sobre externo antes de arte anidado; rechaza controles
+  ASCII de URI completa, conserva bytes query legítimos.
+  QA envelope40/40, VOD51/51 y cold41/41 PASS separados.
+  No acredita arte visible físico, ni divulga las
+  referencias privadas. 7131aac9 incorpora controles
+  de temporadas y arte/arranque frío en el carril CI
+  Roku vigente.
+
+Verificación integral del corte sucesor pendiente;
+los ensayos dirigidos no prueban aceptación física ni
+la causa de todos los síntomas. P0 disponibilidad
+permanece abierto hasta repetir criterios físicos de
+catálogo, búsqueda, temporadas, reproducción, controles,
+retorno e Historial. No se adjudica nuevo estado de
+aceptación ni se modifica 2.0.96.

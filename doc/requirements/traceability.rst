@@ -4119,3 +4119,64 @@ El arranque fue reportado OK; los demás recorridos
 no están acreditados físicamente. RTM VISTA PREVIA,
 sin aceptación, versión nueva ni modificación de
 artefactos históricos.
+
+Seguimiento físico de versión 2.0.96
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta carga correcta de Películas y Series
+en 2.0.96, fuente asociada 7fbaec1f. No acredita
+identidad binaria instalada independiente ni cierre
+integral P0. Se reportan además foco/abajo/opciones,
+temporadas duplicadas/episodios no cargan, búsqueda
+no carga e Historial sin portada.
+
+H04/H05/H09/H26/H34 (CAT-01/03, UX-01, QUAL-01):
+verificar todas las vistas y retornos, no extrapolar
+Películas/Series OK a otros recorridos. H15/H18
+(UX-02/05, controles VID): D-pad, opciones y foco
+con dueño vigente. H20/H21/H28/H30 (CAT-01/02,
+SER-01/02 y RES-01): identidad real, deduplicación,
+admisión episódica, recuperación, retorno y foco.
+H22/H29 (CAT-03/CAT-02 transversal, UX-03/05,
+SEC-01): teclado, envío, respuesta y selección,
+filtros y retorno sin exigir login. H23/H30/H33
+(HOME-01, RES-01, SEC-01, SET-02): arte del mismo
+título, alcance y conservación del registro; no
+inferir pérdida por ausencia de portada.
+
+Criterios/roles existentes, QA independiente y
+RED/GREEN por revisión exacta; repetir físicamente
+los casos después de corregir. No adjudicar causas o
+PASS de trabajos aún en curso. RTM VISTA PREVIA,
+H01–H38, 27 etiquetas y 19 claves conservadas;
+P0 abierto y aceptación no otorgada.
+
+Correcciones dirigidas posteriores a 2.0.96
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H15/H18: 8722c1ae Down/Up mueve foco de Opciones
+sin seek/pausa; horizontal y apertura/cierre conservados,
+22/22 dirigidos PASS. H22/H29: 6879c0b1 permite
+consulta nueva en acceso directo sin adoptar snapshot
+sin scope, requisito persistente intacto;
+SceneGraph6/6 y navegación35/35 separados.
+
+H20/H21/H28/H30: af466240/a7a98b50 conservan directorios
+contradictorios para solicitud explícita, rechazan
+asignación numérica contradictoria y reproducción raíz
+sin vínculo de directorio; aviso explícito y otras
+temporadas válidas intactas. Identidad15/15, vecinos
+172/172, tarjetas22/22 y detalle48/48 separados.
+
+H23/H30/H33: cbcfebb8 valida identidad/tipo/padre/
+scope externo antes de arte anidado y rechaza
+controles ASCII de URI completa, conserva query
+legítima; envelope40/40, VOD51/51 y cold41/41
+separados. 7131aac9 incorpora controles al carril
+Roku existente. No acreditar arte físico, persistencia
+ni reproducción por controles dirigidos.
+
+Campaña integral del sucesor pendiente; P0 físico
+abierto, aceptación no otorgada, RTM VISTA PREVIA.
+No atribuir cambios a bytes previos ni declarar
+causa física única. Sin capturas o datos privados.
