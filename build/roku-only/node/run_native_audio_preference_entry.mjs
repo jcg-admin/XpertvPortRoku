@@ -31,6 +31,6 @@ try {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
-    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 4);
+    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 8);
     assert.match(result.stdout, /FAILURES= 0\s*$/);
 } finally { rmSync(work, {recursive:true, force:true}); }
