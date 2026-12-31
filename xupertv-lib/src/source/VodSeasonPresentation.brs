@@ -6,7 +6,6 @@ function BuildVodSeasonGroups(episodes as Object, seasonKeyFor as Dynamic) as Ob
         key = NormalizeVodSeasonKey(seasonKeyFor(ep))
         parent = VodEpisodeDeclaredSeasonId(ep)
         mapKey = FormatJson([key,parent])
-        if parent <> "" then mapKey = FormatJson(["parent",parent])
         idxValue = positions[mapKey]
         if idxValue = invalid
             label = "Episodios"
@@ -30,6 +29,23 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
     seen.SetModeCaseSensitive()
     keyCounts = {}
     keyCounts.SetModeCaseSensitive()
+    directoryIds = {}
+    directoryIds.SetModeCaseSensitive()
+    directoryKeyCounts = {}
+    directoryKeyCounts.SetModeCaseSensitive()
+    for each descriptor in directory
+        if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId)
+            directoryId = SafeStr(descriptor.contentId)
+            if not directoryIds.DoesExist(directoryId)
+                directoryIds[directoryId] = true
+                if validId(descriptor.seasonNumber)
+                    directoryKey = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
+                    if directoryKeyCounts[directoryKey] = invalid then directoryKeyCounts[directoryKey] = 0
+                    directoryKeyCounts[directoryKey] += 1
+                end if
+            end if
+        end if
+    end for
     accepted = []
     initialCount = groups.Count()
     for each descriptor in directory
@@ -51,12 +67,30 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
         seasonId = descriptor.seasonId
         key = descriptor.key
         matched = invalid
+        ownerMatches = 0
         for each group in groups
             if group.seasonId = invalid and group.declaredSeasonId = seasonId
-                matched = group
-                exit for
+                ' El identificador declarado podría ser de la serie completa.
+                ' No atribuir un número contradictorio a este directorio.
+                if key = "" or group.key = "" or group.key = key
+                    matched = group
+                    ownerMatches += 1
+                end if
             end if
         end for
+        if ownerMatches <> 1 then matched = invalid
+        ' El ID de la ficha sólo es un ámbito de serie cuando no aparece
+        ' en el directorio. El número debe identificar una sola temporada.
+        rootMatch = false
+        if matched = invalid and ownerMatches = 0 and currentId <> "" and not directoryIds.DoesExist(currentId) and key <> "" and directoryKeyCounts[key] = 1
+            for each group in groups
+                if group.seasonId = invalid and group.declaredSeasonId = currentId and group.key = key
+                    matched = group
+                    rootMatch = true
+                    exit for
+                end if
+            end for
+        end if
         for each group in groups
             if matched <> invalid then exit for
             if group.seasonId = invalid and group.declaredSeasonId = invalid
@@ -71,7 +105,7 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             if key <> "" then label = "Temporada " + key
             groups.Push({key:key, name:label, seasonId:seasonId, episodes:[], loaded:false})
         else
-            if matched.declaredSeasonId = seasonId and key <> "" and keyCounts[key] = 1 and matched.key = key
+            if (matched.declaredSeasonId = seasonId or rootMatch) and key <> "" and keyCounts[key] = 1 and matched.key = key
                 ' Sólo el número inequívoco del directorio puede completar
                 ' la fila que ya tiene el propietario explícito.
                 for idx = groups.Count() - 1 to 0 step -1
