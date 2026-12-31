@@ -7,6 +7,7 @@ end function
 function LivePinContextMatches(owner as Dynamic) as Boolean
     if Type(owner) <> "roAssociativeArray" or m.top.visible <> true then return false
     if not IsWatchScope(owner.scope) or CurrentWatchScope() <> owner.scope then return false
+    if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() then return false
     if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return false
     return owner.navIdx = m.navIdx and owner.navId = m.NAV[m.navIdx].id and owner.catIdx = m.catIdx and owner.category = LivePinCategoryIdentity()
 end function
@@ -42,7 +43,7 @@ function ResolveLivePinOwner(owner as Dynamic) as Integer
     end for
     if target < 0 then return -1
     if not IsLocked(m.items[target]) and not IsLivePreviewCategoryProtected() then return -1
-    if CurrentWatchScope() <> owner.scope then return -1
+    if not LivePinContextMatches(owner) then return -1
     return target
 end function
 
@@ -56,20 +57,26 @@ function CaptureLivePinOwner(idx as Integer, fullscreen as Boolean) as Dynamic
     if not WatchContextId(identity) or not WatchContextId(code) then return invalid
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return invalid
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return invalid
     generation = invalid
     if fullscreen
         if m.player = invalid then return invalid
         generation = m.player.requestGeneration
         if generation = invalid then return invalid
     end if
-    owner = {scope:scope,navIdx:m.navIdx,navId:m.NAV[m.navIdx].id,catIdx:m.catIdx,category:LivePinCategoryIdentity(),identity:identity,code:code,fullscreen:fullscreen,generation:generation}
+    owner = {scope:scope,catalogContext:catalogContext,navIdx:m.navIdx,navId:m.NAV[m.navIdx].id,catIdx:m.catIdx,category:LivePinCategoryIdentity(),identity:identity,code:code,fullscreen:fullscreen,generation:generation}
     if ResolveLivePinOwner(owner) <> idx then return invalid
     return owner
 end function
 
 function LiveChannelPinGrantMatches(item as Dynamic) as Boolean
     grant = m.liveChannelPinGrant
-    if not LivePinContextMatches(grant) then return false
+    if not LivePinContextMatches(grant)
+        ' Un contexto retirado no recupera su permiso al volver a la configuración anterior.
+        m.liveChannelPinGrant = invalid
+        return false
+    end if
     return LivePinRowMatches(grant,item)
 end function
 

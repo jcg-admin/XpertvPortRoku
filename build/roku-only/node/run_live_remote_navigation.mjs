@@ -53,7 +53,7 @@ try {
   const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
   if (!["red", "guide-red"].includes(phase)) expected.push(phase === "channel-red" ? "FAIL" : "PASS", "PASS");
-  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(30).fill("PASS")));
+  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(35).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));

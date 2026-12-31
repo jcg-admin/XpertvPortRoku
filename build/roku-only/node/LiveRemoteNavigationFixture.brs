@@ -256,6 +256,7 @@ sub SeedLivePinSelection()
     m.pinContext="" : m.adultPendingIdx=-1 : m.adultPendingCat=-1
     m.liveChannelPinOwner=invalid : m.liveChannelPinGrant=invalid
     m.pinRequests=0 : m.pinTestScope=invalid
+    m.pinCatalogContext="provider-config-A"
     m.player.visible=true : m.player.channelCode="playing"
     m.player.requestGeneration=m.recoveryGeneration
     m.livePreviewOwner={item:m.items[0],generation:m.recoveryGeneration,scope:CurrentWatchScope(),protected:false}
@@ -327,6 +328,24 @@ sub CheckLivePinOwnership()
     m.items[1]._historyScope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     UnlockAndOpenPending()
     check_value("Contradictory local row ownership rejects embedded confirmation",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    priorScope=CurrentWatchScope()
+    m.pinCatalogContext="provider-config-B"
+    UnlockAndOpenPending()
+    check_value("Same watch scope with changed technical config retires pending approval",true,CurrentWatchScope()=priorScope and m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    UnlockAndOpenPending()
+    check_value("Unchanged technical config preserves exact current channel grant",true,m.requested=1 and RecoveryOwnerRow()=1 and LiveChannelPinGrantMatches(m.items[1]))
+    m.pinCatalogContext="provider-config-B"
+    check_value("Active grant cannot recover or expand a successor technical config",true,RecoveryOwnerRow()=-1 and not CanExpandLivePreview(1))
+    m.pinCatalogContext="provider-config-A"
+    check_value("Observed technical retirement cannot revive on reverting config",true,not LiveChannelPinGrantMatches(m.items[1]) and m.liveChannelPinGrant=invalid)
+    SeedLivePinSelection()
+    m.pinCatalogContext=invalid
+    RequestFullLiveChannel(1)
+    check_value("Unavailable technical context cannot issue a Live PIN owner",true,m.pinRequests=0 and m.requested=invalid)
 end sub
 sub DoOpenItem(idx as Integer)
     PlayLiveItem(idx,false)
@@ -349,3 +368,7 @@ end sub
 sub PinShowCreate()
     m.pinRequests++
 end sub
+
+function CurrentPortalCatalogContext() as Dynamic
+    return m.pinCatalogContext
+end function
