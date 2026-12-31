@@ -2308,7 +2308,11 @@ sub OnPosition(event as Object)
                 else if posn > m.vodRebufferSeekSample
                     RetireVodWatchdog()
                 end if
-            else if m.vodRebufferPosition <> invalid and posn > m.vodRebufferPosition
+            else if m.vodRebufferPosition = invalid
+                ' El primer reloj disponible es referencia, no avance.
+                ' Mantener el plazo original hasta otra muestra posterior.
+                if posn >= 0 then m.vodRebufferPosition = posn
+            else if posn > m.vodRebufferPosition
                 RetireVodWatchdog()
             end if
         end if
