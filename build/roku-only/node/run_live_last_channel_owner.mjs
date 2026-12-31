@@ -14,7 +14,7 @@ function routine(body,name) {
 const code=["OnPlayerState","SavePendingLive","IsLiveSection","ReadLastLiveRows","ProjectLastLiveRecord","LastLiveRegistryMatches","RestoreLastLiveRegistry","LiveStableId"].map(name=>routine(home,name)
   .replace('CreateObject("roRegistrySection", "jglcustoms")',"FakeLiveRegistry()"));
 code.push(routine(util,"SafeStr"),routine(util,"IsValidStr"));
-const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const scope=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 code.push(routine(scope,"IsWatchScope"),routine(scope,"WatchContextId"));
 const work=mkdtempSync(join(tmpdir(),"xpr-live-last-owner-"));
 try {

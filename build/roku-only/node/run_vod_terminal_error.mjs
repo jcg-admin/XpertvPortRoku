@@ -24,7 +24,7 @@ const startVod = retry ? routine(home, "StartVodPlayback") : "";
 if (retry) {
   const xml = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.xml"), "utf8");
   const homeXml = readFileSync(join(source, "components/HomeScreen/HomeScreen.xml"), "utf8");
-  assert.match(homeXml, /pkg:\/source\/WatchPersistenceContext\.brs/);
+  assert.match(homeXml, /pkg:\/source\/WatchPersistence\/WatchPersistenceContext\.brs/);
   assert.match(xml, /<field id="vodContentId"[^>]*alwaysNotify="true"/);
   const trigger = startVod.indexOf("m.player.vodContentId =");
   for (const field of ["columnId", "vodSeriesContentId"]) {

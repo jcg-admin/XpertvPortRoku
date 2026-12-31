@@ -65,7 +65,52 @@ class ComponentBoundaryTest(unittest.TestCase):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         self.xml("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", "Group",
                  *("pkg:/" + member for member in self.settings_parts))
+        self.install_watch_fixture()
         self.head = self.commit("Create fixture layout")
+
+    def install_watch_fixture(self):
+        self.watch_context = "source/WatchPersistence/WatchPersistenceContext.brs"
+        self.watch_store = "source/WatchPersistence/WatchProgressStore.brs"
+        for member in (self.watch_context, self.watch_store):
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        components = [
+            (self.player, "VideoPlayer", True),
+            ("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", False),
+            ("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", True),
+            ("xupertv-lib/src/components/MainScene.xml", "MainScene", False),
+            ("xupertv-lib/src/components/LibraryRoot.xml", "LibraryRoot", False),
+        ]
+        for path, name, progress in components:
+            full = self.root / path
+            if not full.exists():
+                self.xml(path, name, "Group")
+            raw = full.read_text()
+            additions = f'<script uri="pkg:/{self.watch_context}"/>'
+            if progress:
+                additions += f'<script uri="pkg:/{self.watch_store}"/>'
+            self.write(path, raw.replace("</component>", additions + "</component>").encode())
+
+    def test_watch_persistence_rejects_obsolete_or_private_paths(self):
+        self.assertEqual(verify_component_boundaries(self.head)["watch_persistence_boundary"], "PASS")
+        self.write("xupertv-lib/src/source/WatchPersistenceContext.brs", b"duplicated context")
+        with self.assertRaisesRegex(ValueError, "WatchPersistence"):
+            verify_component_boundaries(self.commit("Restore dispersed persistence context"))
+        (self.root / "xupertv-lib/src/source/WatchPersistenceContext.brs").unlink()
+        (self.root / ("xupertv-lib/src/" + self.watch_store)).unlink()
+        with self.assertRaisesRegex(ValueError, "WatchPersistence"):
+            verify_component_boundaries(self.commit("Remove persistence store"))
+
+    def test_watch_persistence_rejects_unexpected_consumer(self):
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.watch_context)
+        with self.assertRaisesRegex(ValueError, "WatchPersistence.*consumer"):
+            verify_component_boundaries(self.commit("Borrow persistence from unrelated component"))
+
+    def test_watch_persistence_requires_shared_explicit_imports(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.watch_store)
+        with self.assertRaisesRegex(ValueError, "WatchPersistence.*consumer"):
+            verify_component_boundaries(self.commit("Remove persistence context import"))
 
     def git(self, *args):
         return subprocess.check_output(
@@ -202,6 +247,7 @@ class ComponentBoundaryTest(unittest.TestCase):
 
     def test_portal_shared_dependencies_allow_explicit_consumers(self):
         self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.watch_context, "pkg:/" + self.watch_store,
                  *("pkg:/" + member for member in self.portal_shared))
         proof = verify_component_boundaries(self.commit("Import shared Portal dependencies"))
         self.assertEqual(proof["portal_service_boundary"], "PASS")

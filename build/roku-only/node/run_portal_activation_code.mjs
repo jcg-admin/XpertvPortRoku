@@ -20,7 +20,7 @@ assert.ok(bodies.every(Boolean));
 const scopeEnabled=scene.includes("BuildVerifiedWatchScope(");
 let bindingEnabled=false;
 if (scopeEnabled) {
-  const context=readFileSync(join(sourceRoot,"source","WatchPersistenceContext.brs"),"utf8");
+  const context=readFileSync(join(sourceRoot,"source","WatchPersistence","WatchPersistenceContext.brs"),"utf8");
   bindingEnabled=context.includes("function WatchMigrationBinding(");
   const pairs=["watch-local-v1:11:direct-code","watch-local-v1:6:masnew","watch-v1:11:direct-code3:old"];
   const hash=pair=>"v1:"+createHash("sha256").update(pair).digest("hex");

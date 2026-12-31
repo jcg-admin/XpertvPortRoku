@@ -7,7 +7,7 @@ import {join,resolve} from "node:path";
 const [source,brs]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const utils=readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
-const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const context=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 const code=["FavLoad","FavSave","ItemCode","HasValidCatalogIdentity","IsLocked","OnPinVerifyButton"].map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()"));
 for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(routine(home,n)) code.push(routine(home,n));

@@ -26,7 +26,7 @@ const parts = [
   routine(home, "OpenItem"),
   ...["LivePinCategoryIdentity","LivePinContextMatches","LivePinRowMatches","ResolveLivePinOwner","CaptureLivePinOwner","LiveChannelPinGrantMatches","CaptureFullLiveCategoryPin","ResolveFullLiveCategoryPin"].map(name=>routine(navigation,name)),
   ...["IsLivePreviewCategoryProtected","CanExpandLivePreview"].map(name=>routine(home,name)),
-  ...["WatchContextId","IsWatchScope"].map(name=>routine(readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8"),name)),
+  ...["WatchContextId","IsWatchScope"].map(name=>routine(readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8"),name)),
   routine(utilities, "IsValidStr"),
   routine(recovery, "RecoveryOwnerRow"),
   routine(navigation, "RequestFullLiveChannel"),

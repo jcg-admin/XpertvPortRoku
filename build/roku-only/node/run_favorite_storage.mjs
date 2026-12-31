@@ -25,13 +25,13 @@ if (/^function RecoverFavoriteStorage\(/m.test(readFileSync(join(source,home),"u
 const code = [
   ...read(home, names),
   ...read("source/ChannelUtilities.brs", ["SafeStr"]),
-  ...read("source/WatchPersistenceContext.brs", ["IsWatchScope"]),
+  ...read("source/WatchPersistence/WatchPersistenceContext.brs", ["IsWatchScope"]),
   ...["FavoriteStorageFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
 ];
 if(readFileSync(join(source,home),"utf8").includes("ProjectLiveFavoriteDescriptor(")) {
   code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),
-    restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),...read("source/WatchPersistenceContext.brs",["WatchContextId"]),
+    restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),...read("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId"]),
     ...read("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]));
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-favorite-storage-"));

@@ -13,7 +13,7 @@ const recentLive=phase.startsWith("recent-live-");
 const overview=phase.startsWith("overview-");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const watch=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"));
-const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const scope=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const routine=(s,n)=>{const m=s.match(new RegExp("^(sub|function) "+n+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));assert.ok(m,n);return m[0];};
 const names=["FavLoad","FavSave","ReadFavoriteGroups","FavItems","ItemCode","IsLocked","HasValidCatalogIdentity","IsAvailableVodSeasonRow","IsSeries","IsVodSection","IsLiveSection","LoadCategoriesForSection","LoadItemsForCurrentCategory","ChooseCat","OpenItem","DoOpenItem","ToggleFav","ToggleFavItem","GetCatId","HandleRemoteKey","IsHomeShelf","IsVodFilterContext","IsCatAdult"];
 for(const n of ["IsVodFavoriteShelf","LoadFavoriteShelf","ShowVodFavoriteOptions","OnVodFavoriteChoice","ApplyVodFavoriteChoice","RetireVodFavoriteDialog","LoadHomeFavoriteShelf","HomeFavoriteKind","IsCurrentHomeFavoriteItem","LoadHomeRecentLiveShelf","OpenHomeRecentLiveItem","HomeRecentWatchingRows","LoadHomeRecentShelf","OpenHomeRecentItem","IsCurrentHomeRecentItem","LoadHomeContinueShelf","OpenHomeContinueItem","IsCurrentHomeContinueItem"])

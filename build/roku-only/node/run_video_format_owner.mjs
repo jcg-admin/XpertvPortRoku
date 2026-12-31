@@ -30,7 +30,7 @@ const cacheOwner = phase === "finished-green" || phase === "cache-owner-red";
 parts.push(`function CheckVodCodecCacheOwner() as Boolean\nreturn ${cacheOwner}\nend function`);
 if (cacheOwner) {
   const home = read("components/HomeScreen/HomeScreen.brs");
-  parts.push(routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"));
+  parts.push(routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"));
   parts.push(...["OnDetectedVideoCodec","SaveVodCodec","ItemCode","VodCodecKey","VodContentVersion","VodCodecScopePrefix","EnsureVodCodecCache"].map(name => routine(home,name)));
 }
 if (player.includes("function OwnsVideoFormatEvent(")) {

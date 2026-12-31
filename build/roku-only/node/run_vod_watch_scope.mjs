@@ -5,7 +5,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs]=process.argv.slice(2);
-const path=join(source,"source/WatchPersistenceContext.brs");
+const path=join(source,"source/WatchPersistence/WatchPersistenceContext.brs");
 const context=existsSync(path)?readFileSync(path,"utf8").replace(/^function WatchScopeDigest\([^\n]*\n[\s\S]*?^end function/m,""):`
 function BuildVerifiedWatchScope(data as Object,provider as String) as Dynamic
  return invalid
@@ -26,7 +26,7 @@ if (existsSync(path)) {
   assert.match(scene,/watchScope:\s*nextWatchScope/);
   assert.match(player,/m\.vodWatchAttemptScope = CurrentWatchScope\(\)/);
   for (const xml of ["MainScene.xml","LibraryRoot.xml","HomeScreen/HomeScreen.xml","VideoPlayer/VideoPlayer.xml"])
-    assert.match(readFileSync(join(source,"components",xml),"utf8"),/pkg:\/source\/WatchPersistenceContext\.brs/);
+    assert.match(readFileSync(join(source,"components",xml),"utf8"),/pkg:\/source\/WatchPersistence\/WatchPersistenceContext\.brs/);
 }
 const work=mkdtempSync(join(tmpdir(),"xpr-watch-scope-"));
 try {

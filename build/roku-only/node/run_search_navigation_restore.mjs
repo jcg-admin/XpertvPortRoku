@@ -17,7 +17,7 @@ const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(m,name);return m[0].replace('CreateObject("roSGNode", "KeyboardDialog")',"MakeInflightKeyboard()");
 });
-const persistence=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const persistence=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const identity=persistence.match(/^function WatchContextId\([^\n]*\n[\s\S]*?^end function/m)[0];
 const scope=persistence.match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)[0];
 parts.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),search.replace('CreateObject("roSGNode", "StandardMessageDialog")', "MakeInflightKeyboard()"),scope,identity,readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"));

@@ -509,8 +509,17 @@ arranque y los consumidores externos a la composición.
   reproducción. Moverlos al ámbito exclusivo de componentes
   produjo siete referencias BS1140 no resueltas en
   ``WatchPersistenceContext``; la agrupación bajo el dominio fuente
-  preserva la dirección de esa dependencia sin trasladar ni duplicar
-  el servicio de persistencia. El auxiliar
+  preserva la dirección de esa dependencia. El servicio compartido
+  ``source/WatchPersistence/`` agrupa ``WatchPersistenceContext.brs``
+  (contexto, migración y exclusión de acceso) y
+  ``WatchProgressStore.brs`` (lectura y escritura de progreso).
+  El primero conserva el ámbito de fuentes necesario para compartir
+  los contratos técnicos de sesión con MainScene, LibraryRoot,
+  HomeScreen, SettingsScreen y VideoPlayer; el segundo es consumido
+  por HomeScreen y VideoPlayer. No se mueve a un componente privado
+  ni se duplican implementaciones. La migración sólo cambia rutas y
+  no altera contratos, datos persistidos ni nombres públicos.
+  El auxiliar
   puro ``PortalValueFormatting`` se mantiene en ``source/``:
   la coerción también participa en selección de códec.
   ``PortalRetrySchedule`` permanece con la coordinación de escena

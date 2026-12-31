@@ -40,7 +40,7 @@ for (const name of ["ResolveSearchPageAdmission", "LoadSearchPage", "FinishSearc
   if (implementation) nodes.push(implementation);
 }
 if (nodes.some(node => node[0].includes("HasPlayableEpisodeId(row.contentId)"))) {
-  for (const [name, content] of [["HasPlayableEpisodeId", source],["WatchContextId", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")],["IsWatchScope", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")]]) {
+  for (const [name, content] of [["HasPlayableEpisodeId", source],["WatchContextId", readFileSync(join(sharedSourceDirectory,"WatchPersistence/WatchPersistenceContext.brs"),"utf8")],["IsWatchScope", readFileSync(join(sharedSourceDirectory,"WatchPersistence/WatchPersistenceContext.brs"),"utf8")]]) {
     const match = content.match(new RegExp("^(function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match,name);
     nodes.push(match);

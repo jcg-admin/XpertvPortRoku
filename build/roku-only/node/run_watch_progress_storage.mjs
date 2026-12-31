@@ -8,7 +8,7 @@ const [source, brs, phase] = process.argv.slice(2);
 assert.equal(phase, "green");
 const store = readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8")
   .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
-const context = readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const context = readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const scopeValidator = context.match(/^function IsWatchScope\([^\n]*[\s\S]*?^end function/m)?.[0];
 assert.ok(scopeValidator);
 const fixtures = ["WatchProgressStorageFixture.brs","check_value.brs"].map(name =>

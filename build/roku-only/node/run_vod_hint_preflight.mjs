@@ -22,7 +22,7 @@ function extract(source, name) {
 }
 if (home.includes("function OfferVodResumeChoice(")) names.push("OfferVodResumeChoice");
 if (home.includes("function IsHomeShelf(")) names.push("IsHomeShelf");
-const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn \"v1:\" + String(64,\"a\")\nend function", "function CodecCache_Load(scoped = false as Boolean) as Object\nreturn {}\nend function", extract(from("roku:/source/WatchPersistenceContext.brs"), "IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"), "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
+const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn \"v1:\" + String(64,\"a\")\nend function", "function CodecCache_Load(scoped = false as Boolean) as Object\nreturn {}\nend function", extract(from("roku:/source/WatchPersistence/WatchPersistenceContext.brs"), "IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"), "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
   ...["Hardware_CodecLabel", "Hardware_CodecFromMetadata", "Hardware_CodecSupported"].map((name) => extract(hardware, name))];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-hint-"));
 try {

@@ -32,7 +32,7 @@ const portal = metadataSource("PortalService/PortalSessionState.brs");
 code.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?^end function/m)[0]);
 if (cacheHelpers.length) {
   code.push(readFileSync(join(dirname(source), "VodMetadataCache.brs"),"utf8"));
-  const scope = metadataSource("WatchPersistenceContext.brs");
+  const scope = metadataSource("WatchPersistence/WatchPersistenceContext.brs");
   for (const name of ["WatchContextId","IsWatchScope"]) code.push(scope.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"))[0]);
 }
 if (app.includes("AdmitVodEpisodes(")) {

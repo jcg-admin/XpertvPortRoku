@@ -305,7 +305,7 @@ class RokuVerifyEntryTest(unittest.TestCase):
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
         self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
         self.write(self.project / "xupertv-lib/src/source/SceneOverlayNavigation.brs", b"fixture overlay owner\n")
-        self.write(self.project / "xupertv-lib/src/source/WatchPersistenceContext.brs", b"fixture watch scope\n")
+        self.write(self.project / "xupertv-lib/src/source/WatchPersistence/WatchPersistenceContext.brs", b"fixture watch scope\n")
         self.write(self.project / "xupertv-lib/src/manifest", b"fixture manifest\n")
         self.write(self.project / "tests/roku/replay_sessions.sh",
                    b'printf "replay\\n" >> "$TRACE"\n')
@@ -330,7 +330,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_owned_cold_startup.mjs)
     [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && { [ "$4" = ack ] || [ "$4" = scope-recovery ]; } || exit 2
-    for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs components/MainScene.brs; do
+    for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs source/WatchPersistence/WatchPersistenceContext.brs components/MainScene.brs; do
         git cat-file blob "HEAD:xupertv-lib/src/$path" | cmp - "$2/$path" || exit 2
     done
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"

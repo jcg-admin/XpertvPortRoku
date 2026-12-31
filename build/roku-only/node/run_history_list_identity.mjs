@@ -30,7 +30,7 @@ const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
-  ...extract("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+  ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
   `function IncludeLegacyHistoryStorage() as Boolean\nreturn ${phase==="confirmed-storage-red"}\nend function`,
   `function IncludeHistoryOwnerCase() as Boolean\nreturn ${phase.startsWith("owner-")}\nend function`,
   `function IncludeConfirmedHistoryStorageCase() as Boolean\nreturn ${phase.startsWith("confirmed-storage-")}\nend function`,
