@@ -348,7 +348,7 @@ sub OnRenewSnToken(event as Object)
         RenewFailed("portal_registration_response_invalid")
         return
     end if
-    if IsValidStr(data.sn)
+    if IsValidStr(data.sn) and data.sn.Trim() <> ""
         m.newSn = data.sn
     else
         k = v4a21()
