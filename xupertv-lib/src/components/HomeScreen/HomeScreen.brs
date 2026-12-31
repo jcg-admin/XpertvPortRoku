@@ -3188,10 +3188,23 @@ sub SaveVodCodec(key as String, itemId as String, codec as String)
     end if
 end sub
 sub OnDetectedVideoCodec(event as Object)
+    ' Sólo la reproducción VOD vigente puede publicar en el caché del título.
+    if m.player = invalid or m.player.visible <> true or m.livePreviewOwner <> invalid then return
+    if m.lastVodPlaybackItem = invalid or SafeStr(m.activeVodCodecKey) = "" then return
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
+    if m.player.vodPlaybackState <> "PLAYBACK_LOADING" and m.player.vodPlaybackState <> "PLAYBACK_PLAYING" then return
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.player) then return
+    itemId = ItemCode(m.lastVodPlaybackItem)
+    if itemId = "" or SafeStr(m.player.vodContentId) <> itemId then return
+    expectedSeries = ""
+    if m.lastVodPlaybackSeriesMode = true then expectedSeries = SafeStr(m.lastVodPlaybackSeriesId)
+    if SafeStr(m.player.vodSeriesContentId) <> expectedSeries then return
+    if VodCodecKey(m.lastVodPlaybackItem) <> m.activeVodCodecKey then return
+    ' La declaración de la licencia no acredita el formato informado por Video.
     codec = Hardware_CodecLabel(event.GetData())
-    if codec = "" then return
-    itemId = ""
-    if m.lastVodPlaybackItem <> invalid then itemId = ItemCode(m.lastVodPlaybackItem)
+    if codec = "" or codec <> Hardware_CodecLabel(m.player.detectedVideoCodec) then return
+    if codec <> Hardware_CodecLabel(m.player.detectedVideoFormat) then return
     SaveVodCodec(m.activeVodCodecKey, itemId, codec)
 end sub
 

@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green", "finished-red", "finished-green"].includes(phase),
+assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green", "finished-red", "finished-green", "cache-owner-red"].includes(phase),
   "Usage: node run_video_format_owner.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,11 +21,17 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer/VideoPlayer.brs");
-const finished = phase.startsWith("finished-");
+const finished = phase.startsWith("finished-") || phase === "cache-owner-red";
 const terminal = phase.startsWith("terminal-") || finished;
 const parts = ["OnVideoFormat", "OnAudioFormat"].map((name) => routine(player, name));
 parts.push(`function CheckTerminalFormats() as Boolean\nreturn ${terminal}\nend function`);
 parts.push(`function CheckFinishedFormats() as Boolean\nreturn ${finished}\nend function`);
+const cacheOwner = phase === "finished-green" || phase === "cache-owner-red";
+parts.push(`function CheckVodCodecCacheOwner() as Boolean\nreturn ${cacheOwner}\nend function`);
+if (cacheOwner) {
+  const home = read("components/HomeScreen/HomeScreen.brs");
+  parts.push(...["OnDetectedVideoCodec","SaveVodCodec","ItemCode","VodCodecKey","VodContentVersion"].map(name => routine(home,name)));
+}
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
 }
@@ -47,6 +53,7 @@ try {
     ...Array(2).fill(phase === "green" || terminal ? "PASS" : "FAIL"), "PASS"];
   if (terminal) expected.push(...Array(3).fill(phase === "terminal-red" ? "FAIL" : "PASS"), "PASS");
   if (finished) expected.push(...Array(2).fill(phase === "finished-red" ? "FAIL" : "PASS"), "PASS");
+  if (cacheOwner) expected.push("PASS", ...Array(12).fill(phase === "cache-owner-red" ? "FAIL" : "PASS"), "PASS", "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
