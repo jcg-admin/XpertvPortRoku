@@ -35,6 +35,8 @@ sub init()
     m.top.ObserveField("visible", "OnSettingsShown")
 end sub
 sub OnSettingsShown(event as Object)
+    ' Ignorar el aviso de ocultación que ya no corresponde a la vista.
+    if m.top.visible = true and event.GetData() <> true then return
     if event.GetData() <> true or m.top.visible = false
         m.cacheClearScope = invalid
         if m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
@@ -133,7 +135,7 @@ sub HighlightSettings()
     end for
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if not press then return false
+    if not press or m.top.visible <> true then return false
     ' El diálogo activo conserva las teclas hasta que se cierre.
     if m.confirmDlg <> invalid or m.pinDlg <> invalid then return false
     if m.settingsInActions
