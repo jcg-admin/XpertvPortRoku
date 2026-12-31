@@ -1196,3 +1196,44 @@ La verificación integral del sucesor, su corte de construcción
 y CI hospedada aún no se acreditan. RTM VISTA PREVIA,
 admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. Se conservan los laboratorios previos.
+
+Recepción PR #69 y verificación LAB-0032
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: el PR #69 (https://github.com/jcg-admin/XpertvPortRoku/pull/69)
+retiene exactamente el candidato publicado
+``7e579e2a6def49fe214cfd5e82e3a0d6ff0c5188``, con base
+``959b0d51d1a67028316f8661208f4207dd7ff260``.
+La revisión especializada local concluyó PASS y se registró
+como COMMENT; no equivale a una aprobación formal ni a la
+integración. CI hospedada 52992615962 en curso al registrar.
+No se atribuye esa CI a ningún corte posterior.
+
+El transporte Git autenticado desde el entorno local sigue
+limitado; Dirección publicó el candidato mediante el carril
+autorizado. El alcance del rango exige revisión especializada
+por sensibilidad, independientemente de la conectividad.
+Se mantienen Git Gate, G01/G02 y las protecciones de ramas:
+no crear publicadores redundantes ni mover el HEAD del PR.
+
+LAB-0032, versión 2.0.75, corte
+``1c2920a61232abebcdc02f3aea1dd53f898ef1fe``: construcción
+privada, verificación pública local y repetición de
+construcción byte-idéntica PASS. Primera campaña Roku
+integral FAIL por ETIMEDOUT; réplica serial en curso.
+Se conserva el FAIL y no se declara PASS global Roku.
+
+El siguiente candidato, versión 2.0.76, revisión
+``39cc7babe8f382d02560a27eae366b13f8e76245``, integra
+198b6ab5/77505189 (Portal: restitución comprobada de
+cooldown ante escritura, flush o readback no confirmados)
+y 6b23e14d/31cee7db (SEC-01: migración conservadora,
+revalidación de colecciones y guarda ante conflicto).
+QA independiente PASS en ambos frentes dirigidos. No
+trasladar esa evidencia al corte LAB-0032; la construcción
+y verificación integral del siguiente candidato aún están
+en preparación. No se concede aceptación transversal.
+
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. Se conservan
+las disposiciones y artefactos históricos.

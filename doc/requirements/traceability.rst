@@ -3195,3 +3195,35 @@ RTM VISTA PREVIA; H01–H38, 27 etiquetas y 19 claves se
 conservan. Admisión NOT_GRANTED; instalación, cualificación
 física y promoción NOT_RUN. CI hospedada del corte exacto
 pendiente. No cambiar los artefactos ni la aceptación.
+
+Recepción LAB-0032 y persistencia del sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0032, 2.0.75, fuente
+``1c2920a61232abebcdc02f3aea1dd53f898ef1fe``, construcción
+técnica privada, verificación pública local y repetición
+byte-idéntica PASS. Primera campaña Roku integral FAIL
+por ETIMEDOUT, réplica serial en curso. El control integral
+no se declara PASS hasta concluir con evidencia exacta.
+
+El PR #69 tiene candidato 7e579e2a, base 959b0d51,
+revisión especializada local PASS registrada COMMENT;
+CI hospedada 52992615962 en curso. No acredita integración,
+CI del corte LAB-0032 ni aprobación formal.
+
+UX-01 y SEC-01: 198b6ab5/77505189 restituyen el registro
+previo de cooldown Portal ante almacenamiento no confirmado;
+no se emite una renovación genérica por ese fallo.
+SEC-01: 6b23e14d/31cee7db verifican escritura y flush de
+migración de persistencia, revalidan cada colección y
+conservan guarda ante datos contradictorios; sólo se
+restituyen escrituras propias verificadas. QA independiente
+PASS de los controles dirigidos de ambos frentes, sin
+aceptación transversal ni acreditación física. Son cambios
+posteriores a LAB-0032, integrados en 39cc7bab (versión
+2.0.76 en preparación); no se atribuyen al laboratorio
+anterior.
+
+RTM VISTA PREVIA, 27 etiquetas/19 claves/H01–H38 intactos.
+Admisión NOT_GRANTED; instalación, físico y promoción
+NOT_RUN. No se modifican artefactos ni criterios canónicos.
