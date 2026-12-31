@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"] = process.argv.slice(2);
-assert.ok(["red","green","same-language-red","same-language-green","provisional-red","live-red"].includes(phase));
+assert.ok(["red","green","same-language-red","same-language-green","provisional-red","live-red","terminal-red","terminal-green"].includes(phase));
 const read = path => readFileSync(join(source,path),"utf8");
 function routine(code,name) {
     const match=code.match(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1`,"mi"));
@@ -22,6 +22,7 @@ const parts=[audio,prefs,metadata,read("source/NativeAudioTracks.brs"),read("sou
 parts.push("function CheckSameLanguageChoices() as Boolean\nreturn " + (phase === "green" || phase.startsWith("same-language-")) + "\nend function");
 parts.push("function CheckProvisionalInventory() as Boolean\nreturn " + (phase === "green" || phase === "provisional-red") + "\nend function");
 parts.push("function CheckLiveNativeInventory() as Boolean\nreturn " + (phase === "green" || phase === "live-red") + "\nend function");
+parts.push("function CheckAudioTerminalInventory() as Boolean\nreturn " + phase.startsWith("terminal-") + "\nend function");
 const work=mkdtempSync(join(tmpdir(),"xpr-dynamic-audio-"));
 try {
     const entry=join(work,"Probe.brs");
@@ -36,5 +37,6 @@ try {
     if (phase === "green" || phase.startsWith("same-language-")) expected.push("PASS",phase.endsWith("-red")?"FAIL":"PASS",phase.endsWith("-red")?"FAIL":"PASS","PASS","PASS");
     if (phase === "green" || phase === "provisional-red") expected.push("PASS",phase === "provisional-red"?"FAIL":"PASS","PASS","PASS","PASS");
     if (phase === "green" || phase === "live-red") expected.push(...(phase === "live-red" ? ["FAIL","FAIL","FAIL","PASS","PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL"] : Array(12).fill("PASS")));
+    if(phase.startsWith("terminal-")) expected.push(...Array(12).fill(phase.endsWith("-red")?"FAIL":"PASS"),"PASS");
     assert.deepEqual(outcomes,expected);
 } finally {rmSync(work,{recursive:true,force:true});}

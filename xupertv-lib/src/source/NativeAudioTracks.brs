@@ -43,3 +43,14 @@ function ResolveEffectiveNativeAudioTrack(video as Dynamic, allowRequested = tru
     end if
     return ""
 end function
+
+function NativeAudioSelectionRetired(video as Dynamic) as Boolean
+    ' El renderer puede terminar antes de que el controlador reciba su aviso.
+    if m.osdMode = "vod"
+        state = m.vodPlaybackState
+        if state = "PLAYBACK_FAILED" or state = "PLAYBACK_CANCELLED" or state = "PLAYBACK_FINISHED" then return true
+    end if
+    if video = invalid then return false
+    state = video.state
+    return state = "error" or state = "finished" or state = "stopped"
+end function

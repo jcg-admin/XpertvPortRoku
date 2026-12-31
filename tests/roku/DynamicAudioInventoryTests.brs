@@ -82,6 +82,7 @@ sub Main()
     if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
     if CheckProvisionalInventory() then CheckEmptyInventoryRetainsRows()
     if CheckLiveNativeInventory() then CheckLiveNativeAudioInventory()
+    if CheckAudioTerminalInventory() then CheckRetiredAudioInventory()
     print "FAILURES=";m.failures
 end sub
 
@@ -182,4 +183,43 @@ sub CheckLiveNativeAudioInventory()
     m.renders = 0
     OnAvailableAudioTracks(InventoryNotice(m.video,7,""))
     check_value("Retired Live inventory notice cannot refresh menu", 0, m.renders)
+end sub
+
+
+sub CheckRetiredAudioInventory()
+    m.osdMode="vod"
+    m.registry.mode="english"
+    m.tsSelectable=false
+    m.vodSourceInstalled=true
+    m.video.content={}
+    m.video.availableAudioTracks=[{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.state="playing"
+    for each state in ["PLAYBACK_FAILED","PLAYBACK_FINISHED","PLAYBACK_CANCELLED"]
+        m.vodPlaybackState=state
+        m.video.audioTrack="spa"
+        m.video.currentAudioTrack="spa"
+        m.manualAudioSet=false
+        m.autoAudioPicked=false
+        AutoSelectSpanishAudio()
+        rows=GetAudioChoices()
+        check_value("Terminal controller offers no effective or selectable audio: "+state,true,rows.Count()=1 and rows[0].kind="unavailable" and not rows[0].active)
+        check_value("Terminal controller cannot select automatic English: "+state,"spa",m.video.audioTrack)
+    end for
+    m.vodPlaybackState="PLAYBACK_PLAYING"
+    for each state in ["error","finished","stopped"]
+        m.video.state=state
+        m.video.audioTrack="spa"
+        m.video.currentAudioTrack="spa"
+        m.manualAudioSet=false
+        m.autoAudioPicked=false
+        AutoSelectSpanishAudio()
+        rows=GetAudioChoices()
+        check_value("Retired renderer offers no effective audio: "+state,true,rows.Count()=1 and rows[0].kind="unavailable" and not rows[0].active)
+        check_value("Retired renderer cannot select automatic English: "+state,"spa",m.video.audioTrack)
+    end for
+    m.video.state="playing"
+    m.autoAudioPicked=false
+    AutoSelectSpanishAudio()
+    rows=GetAudioChoices()
+    check_value("Current renderer remains selectable and requests English",true,m.video.audioTrack="eng" and ActiveInventoryId(rows)="spa")
 end sub

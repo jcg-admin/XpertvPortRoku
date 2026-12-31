@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green"].includes(phase));
+assert.ok(source && brs && ["red","green","terminal-red","terminal-green"].includes(phase));
 const read = path => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
 const audio = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
@@ -18,6 +18,7 @@ function routine(data, name) {
 const work = mkdtempSync(join(tmpdir(), "xpr-audio-preference-entry-"));
 try {
     const parts = [routine(player, "ApplyAudioChoice"),
+        `function CheckTerminalAudioEntry() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
         ...["OnCurrentAudioTrack","OnAvailableAudioTracks","NativeAudioLanguageIdentity",
             "RememberNativeAudioRequest","OwnsNativeAudioPreference",
             "ConfirmNativeAudioPreference","RestoreNativeAudioPreference"].map(name => routine(audio, name)),
@@ -32,6 +33,9 @@ try {
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-    assert.deepEqual(outcomes, phase === "red"
+    if(phase.startsWith("terminal-")) {
+      assert.equal(outcomes.length,26);
+      if(phase==="terminal-red") assert.deepEqual(outcomes,[...Array(12).fill("PASS"),...Array(12).fill("FAIL"),"PASS","PASS"]); else assert.deepEqual(outcomes,Array(26).fill("PASS"));
+    } else assert.deepEqual(outcomes, phase === "red"
         ? [...Array(8).fill("PASS"),"FAIL","FAIL","PASS","PASS"] : Array(12).fill("PASS"));
 } finally { rmSync(work, {recursive:true, force:true}); }
