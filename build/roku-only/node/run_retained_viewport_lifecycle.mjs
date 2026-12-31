@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 /** Ejecuta juntos el permiso de retención y la geometría de producción. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -27,7 +28,7 @@ const temp=mkdtempSync(join(tmpdir(),"xpr-retained-lifecycle-"));
 try {
     const script=join(temp,"Probe.brs");
     writeFileSync(script,[...modules,formats,preference,...["RetainedViewportLifecycleFixture.brs","check_value.brs"].map(name=>
-        readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+        readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));addLivePreviewOwnerFixture(script);
     const result=runDirectedBrs(brs,["-r",temp,script],{encoding:"utf8",timeout:15000});
     assert.ifError(result.error); assert.equal(result.status,0,result.stderr);
     assert.equal(result.stderr,"");
