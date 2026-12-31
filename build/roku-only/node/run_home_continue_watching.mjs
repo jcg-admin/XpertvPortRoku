@@ -41,6 +41,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     ...["FavoriteVodRows","VodFavoriteKind","VodFavoriteLabel","VodFavoriteKey"].map(name=>extract(favoriteSource,name)),
     ...(existsSync(overview)?[readFileSync(overview,"utf8")]:[]),
     readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
+    extract(readFileSync(join(source,"components/HomeScreen/CatalogPosterArtwork.brs"),"utf8"),"ImageUrlsForItem"),
     ...(storageFixture?[
         extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),
     ...(storageFixture?["ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),

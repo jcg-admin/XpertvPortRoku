@@ -59,9 +59,11 @@ function ProjectHistoryDescriptor(item as Object, kind as String, scope as Strin
         category = HistoryDescriptorText(item._favCategoryName,128)
         if category <> invalid then descriptor._favCategoryName = category
     end if
-    for each field in ["posterUrl","showIconUrl","showPosterUrl","coverUrl","imageUrl"]
-        if item[field] <> invalid and VodCacheArtwork(item[field]) and item[field] <> ""
-            descriptor.posterUrl = item[field]
+    ' Reutilizar los candidatos de imagen que consume el catálogo, pero
+    ' persistir solamente una ruta pública admitida, nunca la lista ni firmas.
+    for each url in ImageUrlsForItem(item)
+        if VodCacheArtwork(url) and url <> ""
+            descriptor.posterUrl = url
             exit for
         end if
     end for
