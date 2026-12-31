@@ -50,10 +50,16 @@ VISUAL_OWNERS = {
     for name in VISUAL_COMPONENTS
 }
 
+SEARCH_XML = "components/SearchScreen/SearchScreen.xml"
+SEARCH_SCRIPT = "components/SearchScreen/SearchScreen.brs"
+SEARCH_ADAPTER = "components/HomeScreen/SearchRequestOwnerAdapter.brs"
+SEARCH_FILES = {SEARCH_XML, SEARCH_SCRIPT, SEARCH_ADAPTER}
+HOME_XML = "components/HomeScreen/HomeScreen.xml"
+
 WATCH_CONTEXT = "source/WatchPersistence/WatchPersistenceContext.brs"
 WATCH_STORE = "source/WatchPersistence/WatchProgressStore.brs"
 WATCH_CONSUMERS = {
-    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer"},
+    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen"},
     WATCH_STORE: {"HomeScreen", "VideoPlayer"},
 }
 
@@ -150,6 +156,15 @@ def verify_component_boundaries(revision):
                         and (owner != LIB_ROOT or path not in (script, declaration))):
                     raise ValueError(f"Misplaced or duplicate {name} component")
 
+    search_names = {path.rsplit("/", 1)[-1].casefold() for path in SEARCH_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in search_names
+                    and (owner != LIB_ROOT or name not in SEARCH_FILES)):
+                raise ValueError(f"Misplaced or duplicate SearchScreen member: {name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in SEARCH_FILES):
+        raise ValueError("Missing SearchScreen owner member")
+
     watch_names = {path.rsplit("/", 1)[-1].casefold() for path in WATCH_CONSUMERS}
     for owner, table in tables.items():
         for name in table:
@@ -162,7 +177,8 @@ def verify_component_boundaries(revision):
 
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
                  **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
-                 **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE}}
+                 **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE},
+                 SEARCH_SCRIPT: [], SEARCH_ADAPTER: []}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -246,12 +262,18 @@ def verify_component_boundaries(revision):
     for private_member in PORTAL_PRIVATE:
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
+    search_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + SEARCH_XML))
+    if search_node.get("name") != "SearchScreen" or search_node.get("extends") != "Group":
+        raise ValueError("Invalid SearchScreen owner declaration")
+    if consumers[SEARCH_SCRIPT] != [(LIB_ROOT, SEARCH_XML)] or consumers[SEARCH_ADAPTER] != [(LIB_ROOT, HOME_XML)]:
+        raise ValueError("Invalid SearchScreen script consumer")
     for member, expected in WATCH_CONSUMERS.items():
         if watch_consumers[member] != {(LIB_ROOT, component) for component in expected}:
             raise ValueError(f"Invalid WatchPersistence script consumers: {member}")
     return {
         "main_scene_boundary": "PASS",
         "watch_persistence_boundary": "PASS",
+        "search_screen_boundary": "PASS",
         "settings_boundary": "PASS",
         "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",
