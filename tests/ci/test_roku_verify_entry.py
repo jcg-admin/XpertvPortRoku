@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOTSTRAP = "run_embedded_library_bootstrap.mjs"
 PORTAL_ACTIVATION = "run_portal_activation_owner.mjs"
 LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
+PORTAL_CATALOG_JOURNEY = "run_vod_portal_context_journey.mjs"
 PORTAL_PREFLIGHTS = [
     "run_bundled_portal_resource.mjs green",
     "run_portal_activation_code.mjs green",
@@ -55,6 +56,7 @@ RUNNERS = (
     ("run_catalog_screen_owner.mjs", "green"),
     ("run_catalog_screen_owner.mjs", "wire"),
     ("run_catalog_page_identity.mjs", "green"),
+    (PORTAL_CATALOG_JOURNEY, "journey"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_live_preview_owner.mjs", "dialog-owner-green"),
     ("run_live_preview_owner.mjs", "design-focus-green"),
@@ -394,8 +396,12 @@ case "$1" in
     [ "$#" -eq 3 ] && [ "$2" = "$EXPECTED_BRS" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$3" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_vod_portal_context_journey.mjs)
+    [ "$#" -eq 3 ] && [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" journey >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_*.mjs)
-    [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
+    [ "$#" -eq 4 ] && [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   *) exit 2 ;;
@@ -479,6 +485,7 @@ exit 2
                          [f"{name} {phase}" for name, phase in RUNNERS] + ["replay"])
         self.assertIn("Directed Roku bootstrap checks passed", result.stdout)
         self.assertIn("Directed Roku Portal activation checks passed", result.stdout)
+        self.assertIn("Directed Roku Portal catalog journey passed", result.stdout)
         self.assertIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_directed_failure_stops_before_general_replay(self):
@@ -489,6 +496,18 @@ exit 2
         self.assertEqual(self.trace.read_text().splitlines(),
                          [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] + PORTAL_PREFLIGHTS +
                          [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_portal_catalog_journey_failure_stops_before_remaining_directed_and_replay(self):
+        stop = next(i for i, (name, _) in enumerate(RUNNERS)
+                    if name == PORTAL_CATALOG_JOURNEY) + 1
+        result = self.run_verification(fail_runner=PORTAL_CATALOG_JOURNEY)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
+                          f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
+                         PORTAL_PREFLIGHTS + [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
+        self.assertNotIn("Directed Roku Portal catalog journey passed", result.stdout)
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_bootstrap_failure_stops_before_flat_directed_and_replay(self):
