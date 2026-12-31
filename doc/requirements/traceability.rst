@@ -3681,3 +3681,42 @@ PREVIA, 27 etiquetas/19 claves/H01–H38 y ancestro
 histórico. No publicar capturas ni localizadores privados.
 Aceptación integral no otorgada; no bloquear trabajos
 independientes ni modificar el laboratorio probado.
+
+Correcciones dirigidas de catálogo y diagnóstico
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H04/H05/H09/H26/H34, CAT-01/CAT-03, UX-01, QUAL-01:
+comparación local 0940a60d/de1457dc/9221cc74 no reproduce
+la indisponibilidad general con respuestas válidas.
+HTTP 500 y contexto cambiado eran indistinguibles en el
+mensaje de error. 58eb7d5b diferencia estados reconocidos
+de causa desconocida, sin afirmar fallo de red ni exponer
+detalles privados. RED 11 PASS/12 FAIL, campaña ampliada
+GREEN sin FAIL. 0847cc0f reintenta página inicial fallida
+desde rail seleccionado con dueño vigente, QA 55/55.
+9beddbf1/ab106dd0 caracterizan propietario SceneGraph y
+scope persistente con proveedor simulado, sin acreditar
+contrato físico. P0 disponibilidad sigue abierto.
+
+H23/H30/H33: 8d0cf6f5 evita heredar arte ante identidad
+contradictoria/protegida, sin borrar registro. RED
+23 PASS/2 FAIL, QA GREEN 25/25. No acredita persistencia
+física ni pérdida anterior. H08/H02: e611d974 evita
+solape de avisos de capacidad en pestañas Favoritos y
+conserva avisos completos en Live; revisión dirigida
+local, visibilidad física pendiente.
+
+H35/H38: 9c9b5f58/e7af63c8 distinguen familia, perfil y
+nivel probado, con observaciones positiva/negativa/
+faltante/mixta y recuperación; 5c5cef0e mantiene
+desconocido cuando consulta estrecha negativa no prueba
+incompatibilidad de toda resolución. Debug RED 2 PASS/
+5 FAIL, GREEN 7/7; QA selección 22/22 separada.
+No acredita reproducción HEVC ni capacidad 4K física.
+
+49eb5e2a registra controles en CI local; entrada 7/7 PASS.
+Integración local 9597c6a4, siguiente versión candidata:
+campaña exacta integral, construcción y CI hospedada
+pendientes. Estados/prioridades canónicas preservadas.
+RTM VISTA PREVIA; LAB-0043 FAIL físico reportado intacto,
+sin aceptación ni publicación de material privado.

@@ -1802,3 +1802,64 @@ La disponibilidad física de LAB-0043 permanece FAIL
 reportado; aceptación integral no otorgada, sin promoción.
 La construcción técnica de incrementos independientes
 no queda bloqueada por la revalidación física.
+
+Resultados locales del diagnóstico posterior a LAB-0043
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: en el sucesor local se contrastó el recorrido de
+propietario de catálogo con respuestas válidas sobre
+0940a60d, de1457dc y 9221cc74. No se reprodujo la falla
+general de disponibilidad física con esos datos. Esto
+no exime la investigación P0 ni acredita contrato real
+del proveedor. Los escenarios HTTP 500 y cambio de
+contexto podían producir el mismo mensaje genérico;
+58eb7d5b diferencia códigos HTTP de servidor reconocidos
+y contexto retirado de causas desconocidas o datos
+malformados, sin exponer detalles privados ni atribuir
+conectividad. RED dirigido 11 PASS/12 FAIL; GREEN
+sin FAIL en la campaña ampliada de controles separados.
+
+0847cc0f corrige OK de reintento desde el rail seleccionado:
+reintenta página inicial fallida sólo con dueño vigente,
+sin duplicación ni modificar navegación ajena. QA
+independiente 55/55 PASS. 9beddbf1/ab106dd0 cubren el
+recorrido SceneGraph de propietario real con proveedor
+sintético, incluyendo scope local válido e identidad de
+caché, sin equipararlo con acceso físico. QA local
+verifica respuestas y retiro; no reproduce la causa
+de disponibilidad reportada.
+
+H23/H30/H33: 8d0cf6f5 rechaza heredar arte cuando
+identidades almacenadas son protegidas o contradictorias;
+conserva registros sin consumirlos ni borrarlos.
+RED 23 PASS/2 FAIL, QA independiente GREEN 25/25.
+No acredita conteos físicos ni pérdida previa de datos.
+
+H08/H02: e611d974 conserva indicadores compactos de
+capacidad en Favoritos de canales sin superponer resumen
+o pestañas y restituye avisos completos en Live. Revisión
+local dirigida del layout; pendiente verificación visual
+y persistencia física.
+
+H35/H38: 9c9b5f58 muestra consulta general separada de
+perfiles HEVC Main/Main10 y niveles exactos HD/UHD;
+e7af63c8 amplía el oráculo ante observación positiva,
+negativa, faltante, mixta y recuperación de snapshot.
+5c5cef0e evita declarar resolución incompatible por una
+consulta de nivel fija negativa si evidencia de familia
+es positiva o no observada; mantiene límites documentados
+y rechazo general consistente. 7 controles de Debug
+PASS tras RED 2 PASS/5 FAIL; QA de selección 22/22
+separada. Ningún resultado implica reproducción efectiva.
+
+49eb5e2a incorpora regresiones a verificación Roku
+existente; control de entrada CI local PASS (7 pruebas).
+Los cambios están integrados localmente en 9597c6a4.
+La siguiente versión es candidata en preparación;
+verificación integral exacta, construcción y CI hospedada
+no se acreditan aquí. LAB-0043 conserva FAIL físico
+disponibilidad; otros recorridos permanecen pendientes
+de revalidación y el P0 sigue abierto.
+
+RTM VISTA PREVIA, aceptación no otorgada, sin datos ni
+localizadores privados. Se conservan todos los artefactos.
