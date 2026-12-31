@@ -593,3 +593,37 @@ corrección amplía la regresión existente sin cambiar la
 entrada CI. Portal/QA mantienen verificación combinada del
 corte y recuperación real del proveedor pendientes; no
 modifica autorización, aceptación ni LAB-0014.
+
+Adjudicación de recepción del PR 66 y despacho
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la integración del PR #66 en
+``27f945e5a0079c95dc5e2e776267335639bbee19``. La CI del
+candidato 52893817264 y la posterior al merge 52894227879
+terminaron PASS. El árbol del merge coincide con el candidato;
+se preservaron los 112 commits de trabajo. La recepción no
+constituye aceptación funcional ni física.
+
+El candidato local ``3e1abdc1208702243550ef11ce0f1c3e3f7f3554``
+contiene 23 commits sobre ese merge. Se conserva su expediente de
+contingencia y se verifica su ascendencia en un clon independiente.
+La publicación requiere Git autenticado; el diagnóstico de
+`push --dry-run` sin interacción terminó con código 128 al no
+disponer de credencial HTTPS. No se alteraron ramas permanentes.
+
+Despacho vigente:
+
+* DevOps y Quality: presentar la adjudicación individual del merge
+  histórico 56b162a6 del PR #58. Preservar el FAIL posterior y
+  verificar OID, padres, árbol y procedencia antes de cualquier decisión.
+* Build y Quality: preparar el corte exacto siguiente mediante el
+  Quality Gate; mantener LAB-0014 NO-GO hasta resolver la decisión
+  histórica y reunir evidencia propia. No reutilizar admisiones de
+  cortes anteriores ni generar instalables por este registro.
+* Roku, Media y SceneGraph: continuar recorridos de reproducción,
+  propiedad de pistas, foco y recuperación; probar código productivo
+  con negativos y revisión independiente. La prueba física continúa
+  separada de los dobles y de la CI.
+* PM/BA: conservar las 27 etiquetas y 19 claves canónicas, los
+  denominadores de sus cohortes y la RTM en vista previa. Actualizar
+  estados sólo con evidencia del corte correspondiente.
