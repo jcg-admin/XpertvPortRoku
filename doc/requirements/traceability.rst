@@ -2666,3 +2666,31 @@ los recorridos de reproducción efectiva, datos del proveedor,
 regresión integral de la revisión y CI hospedada mantienen sus
 comprobaciones independientes. No reemplaza evidencia física
 ni modifica LAB-0013 o el NO-GO de LAB-0014.
+
+Recepción integrada del candidato de rediseño
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #66 incorporó 867c1576c475944f9993331d59e05bc7febfb8c5
+en 27f945e5a0079c95dc5e2e776267335639bbee19, preservando
+los 112 commits sobre 00d89a1e y el árbol del candidato.
+La CI hospedada del head exacto (52893817264) fue PASS.
+El merge alojado suma un commit de integración, no una
+funcionalidad. La verificación local del candidato registró
+206 ejecuciones dirigidas y replay histórico 362/362;
+no se suman ni se atribuyen al merge sin su propia verificación.
+
+Conservar todos los estados de aceptación de H01–H38 y los
+27 criterios de alcance: la recepción acredita integración,
+no aceptación física. Continúan pendientes las pruebas compuestas
+de navegación, continuidad de minirreproductor, pistas audibles y
+subtítulos visibles, respuesta de proveedor, geometría efectiva y
+aislamiento transversal. Los siguientes despachos y responsables
+constan en :doc:`../project-management/execution-register`.
+
+Mantener RTM VISTA PREVIA, sin nueva declaración de autoridad ni
+recuento de unidades a partir de commits. Se conserva la disposición
+de 135 unidades pendientes declaradas (99 semánticas, 36 de
+conciliación), 493 unidades y cohorte 436 del corte documentado.
+LAB-0014 sigue NO-GO; el incidente histórico 56b162a6 no se
+adjudica por este registro, y la cualificación física seguirá
+siendo distinta de compilación, pruebas locales y CI hospedada.
