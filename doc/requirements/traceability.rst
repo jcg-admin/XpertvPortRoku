@@ -3868,3 +3868,30 @@ acreditada; LAB-0046 inmutable y FAIL 2.0.88
 preservado. No atribuir aceptación a CI local.
 RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
 conservadas, sin material privado ni nueva promoción.
+
+Identidad coherente y propietario local de catálogo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01, QUAL-01 y
+SEC-01: 19944c17/4888c263 conservan ticket de Home
+ligado a nodo/generación, capturan scope/contexto/
+clave de caché coherentes una vez, mantienen fórmula
+persistida y rechazan divergencia. Retiro y reentrada
+Load preservan sucesor; diagnóstico categórico sin
+reintento automático ni relajación de aislamiento.
+
+La transición scope/clave inválidos a válidos reproduce
+diferencia 0040 vs 0043/0046 en escenario local; una
+renovación normal retira el dueño, de modo que la
+causa física de context_changed permanece no acreditada.
+c9e82f47 comprueba transferencia y callbacks mediante
+llamadas SceneGraph simuladas y transporte diferido:
+115/115 wire, identidad 36/36, vecinos 95/95, 47/47
+y 57/57 separados. f5a25c51 incorpora controles al
+carril CI Roku existente. No acredita ejecución física.
+
+LAB-0047 2.0.90 en preparación, construcción y campaña
+integral exacta pendientes. P0 disponibilidad física
+continúa abierto; H23/H30 y menú independientes sin
+nueva adjudicación. RTM VISTA PREVIA y aceptación no
+otorgada; preservar LAB-0046 y fallas históricas.
