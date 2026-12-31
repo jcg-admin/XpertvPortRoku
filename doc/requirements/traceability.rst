@@ -3074,3 +3074,54 @@ verificada; ningún H recibe aceptación automática. RTM VISTA
 PREVIA. Admisión NOT_GRANTED; físico/instalación/promoción
 NOT_RUN. No se sustituye el FAIL histórico ni la disposición
 de LAB-0014.
+
+Trazabilidad del incremento de propiedad funcional
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte ``18ce531fafce8a38cd18d4289af09a24b7147f58``. Se conservan
+los resultados dirigidos por identidad de commit; no sumarlos
+como medida de cobertura ni atribuirlos al comportamiento
+físico:
+
+* UX-02 y organización modular: 570d9091 encapsula FocusFrame
+  y LoadingIndicator; RED tres fallas/17 pruebas, GREEN 17/17
+  en control independiente. eb378351 adecua arnés compartido,
+  26/26. Se conserva ENOENT de spinner_viewport por URI
+  histórica de fixture; b1bdd73e corrige el consumidor,
+  integrado en e3156cc0. Verificar el corte sucesor.
+  b79773f5 ajusta zonas seguras de Settings, RED de diez
+  elementos y GREEN dirigido 40/40.
+* SUB-01/02, VID-03/04 y RES-02: fc55fcac y 322d1192
+  protegen publicación de subtítulos frente a intento terminal
+  o renderer terminal antes de su aviso lógico (25/25 y
+  36/36 respectivamente; poblaciones separadas). Visibilidad,
+  sincronización y recuperación físicas no probadas.
+* CAT-02, SEC-01 y LIVE-01: f1044575 vincula columnas Live
+  al proveedor técnico, con terminales y recuperación
+  independientes, 16/16 dirigidos. 23b8cf37 delimita la
+  caché por configuración técnica, 21/21 dirigidos. 75b26c1b limita el PIN
+  de categoría fullscreen por identidad y renderer, 57/57.
+  La matriz transversal de autorización continúa abierta.
+* SET-01/02, SEC-01 y RES-01: af2c2484 evita transacción
+  de retiro sin escritura, con 35/35 controles ampliados.
+  106d8e6a delimita la cadencia de escritura de progreso
+  por dueño, con 54/54. No se acredita almacenamiento físico.
+
+La comprobación integral del corte combinado continúa por
+separado. Se conservan H01–H38, las 27 etiquetas y 19 claves,
+los estados vigentes y RTM VISTA PREVIA. No se adjudica
+aceptación, cualificación física ni promoción de un
+laboratorio por estas pruebas.
+
+Recepción técnica de LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, versión 2.0.73, corte
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``.
+Construcción técnica privada Modelo B PASS, expediente y
+huella SHA-256 comprobados en custodia privada.
+CI pública y Roku integral de ese OID en ejecución al
+registrar; no se concede aceptación. Admisión NOT_GRANTED;
+instalación, cualificación física y promoción NOT_RUN.
+RTM VISTA PREVIA. Se preservan los artefactos anteriores
+y no se modifican los criterios funcionales por esta recepción.
