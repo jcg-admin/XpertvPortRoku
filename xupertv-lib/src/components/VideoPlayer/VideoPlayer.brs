@@ -2352,7 +2352,13 @@ sub OnPosition(event as Object)
                 format = SafeStr(m.video.content.streamformat)
                 if m.vodSourceInstalled = true and m.playingBridge <> true and m.bridgeUsed <> true and m.tsProxyTask = invalid and (format = "hls" or format = "dash")
                     snapshot = GetVodRetrySnapshot()
-                    if snapshot <> invalid and posn >= snapshot.position then m.vodRebufferPosition = posn
+                    if snapshot <> invalid and posn >= snapshot.position
+                        ' El contexto solicitado puede adelantarse a los campos del renderer.
+                        ' La película no necesita una serie, pero sí una identidad de título.
+                        if SafeStr(m.rendererVodTitle) = snapshot.contentId and SafeStr(m.rendererVodSeries) = snapshot.seriesId
+                            m.vodRebufferPosition = posn
+                        end if
+                    end if
                 end if
             end if
         end if

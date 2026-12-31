@@ -147,6 +147,7 @@ sub Init()
     if CheckBufferedPosition() then CheckBufferedRecoveryPosition()
     if CheckMissingRebufferClock() then CheckMissingRebufferPosition()
     if CheckBufferClockCorrection() then CheckCorrectedBufferClock()
+    if CheckBufferClockTitleOwner() then CheckCorrectedBufferTitleOwner()
     if CheckRecoveryCaptions() then CheckRecoveryCaptionHandoff()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
@@ -738,5 +739,39 @@ sub CheckCorrectedBufferClock()
         SendCurrentVodPosition(30)
         SendCurrentVodPosition(31)
         check_value(format + " retired attempt cannot authorize reanchor", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRebufferPosition = 90)
+    end for
+end sub
+
+sub CheckCorrectedBufferTitleOwner()
+    for each format in ["hls", "dash"]
+        for each mismatch in ["title", "series", "unknown"]
+            timer = BeginBufferedRecoveryPosition(format)
+            if mismatch = "title" then m.rendererVodTitle = "other"
+            if mismatch = "series" then m.rendererVodSeries = "other-series"
+            if mismatch = "unknown" then m.rendererVodTitle = invalid
+            SendCurrentVodPosition(90)
+            PublishState("playing")
+            SendCurrentVodPosition(30)
+            SendCurrentVodPosition(31)
+            check_value(format + " contradictory " + mismatch + " owner cannot retire buffering deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRebufferPosition = 90)
+        end for
+        timer = BeginBufferedRecoveryPosition(format)
+        ' Una película puede no declarar serie, tanto en el campo como en el nodo.
+        m.top.vodSeriesContentId = invalid
+        m.rendererVodSeries = invalid
+        SendCurrentVodPosition(90)
+        PublishState("playing")
+        SendCurrentVodPosition(30)
+        SendCurrentVodPosition(31)
+        check_value(format + " movie without series still confirms a corrected clock", true, m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31)
+        timer = BeginBufferedRecoveryPosition(format)
+        m.top.vodContentId = "chapter" : m.rendererVodTitle = "chapter"
+        m.top.vodSeriesContentId = "series" : m.rendererVodSeries = "series"
+        m.vodRetryProgress.contentId = "chapter" : m.vodRetryProgress.seriesId = "series"
+        SendCurrentVodPosition(90)
+        PublishState("playing")
+        SendCurrentVodPosition(30)
+        SendCurrentVodPosition(31)
+        check_value(format + " matching chapter and parent still confirm a corrected clock", true, m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31 and m.vodRetryProgress.seriesId = "series")
     end for
 end sub
