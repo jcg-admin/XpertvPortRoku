@@ -2161,3 +2161,36 @@ integración y campaña sucesora.
 RTM VISTA PREVIA, sin regenerar libro ni sustituir
 ancestro; prioridades, criterios y evidencias históricas
 intactos. Aceptación no otorgada.
+
+Propiedad de acciones de menú en el sucesor de LAB-0047
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: candidato local LAB-0048, versión 2.0.91, revisión
+29b03f68, todavía sin construcción acreditada. 15bd1d8d
+enlaza cada aviso menuAction a la generación vigente de
+reproducción y rechaza avisos ausentes, retirados o
+ajenos sin cambiar el contrato de texto. 468e1c7f
+captura la época de selección de Home antes del cambio
+de fuente, separa Favoritos del cursor grid, verifica
+identidad del canal efectivo y rechaza ambigüedad y
+restricción parental. 39465cb7 incorpora los controles
+de propiedad al carril CI Roku existente.
+
+cbb5b787 corrige el caso de Live directo desde Historial
+o Búsqueda sin fila correspondiente en grid: usa sólo
+descriptor directo y metadatos de categoría comprobados,
+conserva dueño/generación/ámbito y control parental,
+no modifica una fila ajena ni el descriptor del dueño.
+QA independiente RED 28 PASS/2 FAIL en 468e1c7f, GREEN
+30/30 y writer 6/6 PASS, negativos de identidad
+contradictoria, dueño no directo y fila restringida.
+Son controles separados; no acredita Favoritos duraderos
+en dispositivo físico ni audibilidad/reproducción.
+
+La intercalación artificial de eventos de menú no
+acreditada queda como residual, no como PASS implícito.
+Verificación integral y construcción del siguiente
+corte pendientes; no se asigna aceptación física.
+P0 disponibilidad LAB-0046 conserva FAIL reportado,
+LAB-0047 2.0.90 sigue sin cualificación física.
+RTM VISTA PREVIA; prioridades y denominadores intactos.

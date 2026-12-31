@@ -3926,3 +3926,29 @@ RTM VISTA PREVIA; 27 etiquetas, 19 claves y H01–H38
 intactos, sin nuevo libro ni cambio de evidencias
 históricas. Ninguna aceptación física se deriva
 de la verificación local.
+
+Menú: propietario de reproducción y Live directo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H15/H18, UX-02/05, LIVE-01 y SEC-01: 15bd1d8d liga
+menuAction a generación vigente; 468e1c7f captura
+época de selección antes del cambio de fuente y
+resuelve Favoritos sobre canal verificado, no cursor
+grid. cbb5b787 cubre Live directo desde Historial o
+Búsqueda sin fila grid, descriptor y categoría
+comprobados, ámbito/generación y control parental
+intactos, sin mutar otra identidad o descriptor.
+
+QA independiente RED 28 PASS/2 FAIL en 468e1c7f,
+GREEN 30/30 y writer 6/6 PASS separados, negativos de
+identidad contradictoria, dueño no directo y fila
+restringida. 39465cb7 incorpora el control de propiedad
+al carril Roku; intercalación artificial de menú
+sigue residual no acreditado. No implica persistencia
+o navegación física verificadas.
+
+LAB-0048 2.0.91, 29b03f68 candidato local en preparación
+sin construcción ni campaña integral acreditadas.
+P0 disponibilidad LAB-0046 FAIL físico preservado;
+LAB-0047 2.0.90 cualificación física pendiente.
+RTM VISTA PREVIA; aceptación no otorgada.
