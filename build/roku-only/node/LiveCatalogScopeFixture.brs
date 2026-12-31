@@ -1,11 +1,28 @@
-function v4a26() as Boolean
-    return m.portalSession <> invalid
+function v4a21() as Dynamic
+    return m.portalConfig
+end function
+function v4a21_activeKv() as String
+    if m.portalConfig = invalid then return ""
+    return m.portalConfig.kv
 end function
 function v4a25() as Dynamic
     return m.portalSession
 end function
 function SameNode(other as Object) as Boolean
     return m.id = other.id
+end function
+function ObserveField(field as String, callback as String) as Boolean
+    return true
+end function
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function FirstImageUrl(item as Object) as String
+    return ""
+end function
+function Api_OpTask(operation as String, args as Object) as Dynamic
+    return m.offeredTask
 end function
 sub UnobserveField(field as String)
     m.unobserved = true
@@ -40,6 +57,7 @@ function Api_LicenseGone(value as Dynamic) as Boolean
 end function
 sub SetGridError(scope as String, reason as Dynamic)
     m.errors += 1
+    m.errorScope = scope
 end sub
 sub RenderHeader()
 end sub
@@ -57,7 +75,8 @@ sub MarkVodCacheRetry(key as Dynamic, page as Dynamic)
 end sub
 sub StartRequest(scope as Dynamic)
     m.scope = scope
-    m.portalSession = {portalCode:scope,kv:"configuration"}
+    m.portalSession = {portalCode:scope}
+    m.portalConfig = {kv:"configuration"}
     m.NAV = [{id:"vivo"}]
     m.navIdx = 0
     m.categories = [{id:7}]
@@ -107,12 +126,34 @@ sub Main()
     check_value("Live works without a local persistence scope", true, m.parses = previousParses + 1 and m.items[0].id = 7)
     StartRequest("scope-a")
     task = m.itemTask
-    m.portalSession = {portalCode:"scope-a",kv:"new-configuration",token:"private-marker"}
+    m.portalSession = {portalCode:"scope-a",token:"private-marker"}
+    m.portalConfig = {kv:"new-configuration"}
     previousParses = m.parses
     OnItemsResp(Response("owned"))
     check_value("Changed configuration rejects old response", true, m.parses = previousParses and task.control = "STOP")
     check_value("Context contains no session credentials", true, Instr(1,CurrentPortalCatalogContext(),"private-marker") = 0)
-    m.portalSession = {portalCode:"scope-a",kv:""}
-    check_value("Incomplete provider context is unavailable", true, CurrentPortalCatalogContext() = invalid)
+    m.portalConfig = invalid
+    check_value("Missing technical configuration is unavailable", true, CurrentPortalCatalogContext() = invalid)
+    m.portalConfig = {kv:"configuration"}
+    m.portalSession = invalid
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
+    check_value("Direct catalog needs no user or session", true, m.activeItemCatalogContext <> invalid)
+    StartRequest("scope-a")
+    m.itemTask = invalid
+    m.sectionTitle = {text:"Catálogo"}
+    m.items = []
+    m.rawItems = []
+    m.offeredTask = {id:"owned",IsSameNode:SameNode,ObserveField:ObserveField,UnobserveField:UnobserveField}
+    OpenSeries({contentId:"series-a",name:"Serie"})
+    oldErrors = m.errors
+    OnItemsError(Response("owned"))
+    check_value("Owned episode error remains actionable", true, m.errors = oldErrors + 1 and m.errorScope = "itemData" and m.itemTask = invalid)
+    m.offeredTask = {id:"owned",IsSameNode:SameNode,ObserveField:ObserveField,UnobserveField:UnobserveField}
+    OpenSeries({contentId:"series-a",name:"Serie"})
+    m.seriesContentId = "series-b"
+    oldErrors = m.errors
+    task = m.itemTask
+    OnItemsError(Response("owned"))
+    check_value("Retired episode error cannot affect a different series", true, m.errors = oldErrors and m.itemTask = invalid and task.control = "STOP")
     print "FAILURES="; m.failures
 end sub

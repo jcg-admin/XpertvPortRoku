@@ -22,14 +22,15 @@ try {
   parts.push(...liveCatalogCacheFunctions(source,parts));
     parts.push(...liveCatalogContextFunctions(source,parts));
   const program = join(dir, "probe.brs");
-  writeFileSync(program, parts.join("\n"));
+  const sourceCode = parts.join("\n");
+  writeFileSync(program, phase === "green" ? sourceCode.replace("sub Main()", "sub Main()\n    m.testContextGuard = true") : sourceCode);
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.stderr, "");
   assert.equal(result.status, 0);
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = phase === "red" ? ["FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : phase === "ttl-red" ? [...Array(9).fill("PASS"),"FAIL","FAIL","FAIL","FAIL"] : Array(13).fill("PASS");
+  const expected = phase === "red" ? ["FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : phase === "ttl-red" ? [...Array(9).fill("PASS"),"FAIL","FAIL","FAIL","FAIL"] : Array(14).fill("PASS");
   assert.deepEqual(outcomes, expected);
   console.log(`SUMMARY ${outcomes.filter((x) => x === "PASS").length} PASS ${outcomes.filter((x) => x === "FAIL").length} FAIL`);
 } finally {

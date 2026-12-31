@@ -1174,10 +1174,11 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     if candidate <> invalid
         responseObserved = candidate.ObserveField("rawResp", "OnItemsResp")
         errorObserved = candidate.ObserveField("error", "OnItemsError")
-        if responseObserved = true and errorObserved = true
+        catalogContext = CurrentPortalCatalogContext()
+        if responseObserved = true and errorObserved = true and catalogContext <> invalid
             m.activeItemCacheKey = cacheKey
             m.activeItemCacheContext = cacheKey
-            m.activeItemCatalogContext = CurrentPortalCatalogContext()
+            m.activeItemCatalogContext = catalogContext
             m.itemTask = candidate
             candidate.control = "RUN"
             return
@@ -1369,7 +1370,14 @@ sub OnItemsError(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
-    if not LiveCatalogRequestContextCurrent()
+    episodeRequest = m.seriesMode = true
+    if episodeRequest
+        if m.episodeErrorSeriesId = invalid or m.episodeErrorSeriesId = "" or m.episodeErrorSeriesId <> m.seriesContentId
+            m.episodeErrorSeriesId = ""
+            RetireCatalogItemTask()
+            return
+        end if
+    else if not LiveCatalogRequestContextCurrent()
         RetireCatalogItemTask()
         return
     end if
@@ -1377,7 +1385,12 @@ sub OnItemsError(event as Object)
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
     m.activeItemCatalogContext = invalid
+    if episodeRequest then m.episodeErrorSeriesId = ""
     if Api_LicenseGone(event.GetData()) then return
+    if episodeRequest
+        SetGridError("itemData", event.GetData())
+        return
+    end if
     if m.startupActive
         if TryNextStartupCategory() then return
         m.startupActive = false
@@ -4544,6 +4557,7 @@ sub OpenSeries(it as Object)
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
     candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
