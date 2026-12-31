@@ -31,18 +31,31 @@ const watch=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceCo
 code.push(watch.match(/^function WatchContextId\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
-  const program=join(dir,"probe.brs");
-  writeFileSync(program,[...code,readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
-    ...["VodEpisodeNavigationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));addLivePreviewOwnerFixture(program);
-  const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
-  assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
-  process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?145:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84);
-  if(phase==="provider-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
-  else if(phase==="episode-modal-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,4);
-  else if(phase==="resume-boundary-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,13);
-  else if(phase==="resume-status-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
-  else if(phase==="resume-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,1);
-  else if(phase==="near-end-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,1);
-  else assert.doesNotMatch(result.stdout,/^FAIL /m);
+  // Los recorridos que comparten objeto y acciones consecutivas permanecen
+  // juntos; los escenarios con inicialización independiente tienen su plazo.
+  const expected=phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?145:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
+  const groups=phase==="green"
+    ? [["season",35],["player",49],["resume",39],["boundary",22]]
+    : [["all",expected]];
+  let output="";
+  for(const [group,count] of groups) {
+    const program=join(dir,"probe.brs");
+    writeFileSync(program,[...code,`function EpisodeFixtureGroup() as String\nreturn "${group}"\nend function`,
+      readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
+      ...["VodEpisodeNavigationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+    addLivePreviewOwnerFixture(program);
+    const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
+    assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+    process.stdout.write(result.stdout);
+    assert.equal(result.stdout.match(/^PASS /gm)?.length,count);
+    output+=result.stdout;
+  }
+  assert.equal(output.match(/^PASS /gm)?.length,expected);
+  if(phase==="provider-season-red") assert.equal(output.match(/^FAIL /gm)?.length,6);
+  else if(phase==="episode-modal-red") assert.equal(output.match(/^FAIL /gm)?.length,4);
+  else if(phase==="resume-boundary-red") assert.equal(output.match(/^FAIL /gm)?.length,13);
+  else if(phase==="resume-status-red") assert.equal(output.match(/^FAIL /gm)?.length,6);
+  else if(phase==="resume-season-red") assert.equal(output.match(/^FAIL /gm)?.length,1);
+  else if(phase==="near-end-red") assert.equal(output.match(/^FAIL /gm)?.length,1);
+  else assert.doesNotMatch(output,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}

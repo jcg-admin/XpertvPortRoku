@@ -180,6 +180,16 @@ sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
 end sub
 sub Main()
     m.failures = 0
+    group = EpisodeFixtureGroup()
+    if group = "all" or group = "season" then CheckSeasonTransfers()
+    if group = "all" or group = "player" then CheckPlayerNavigation()
+    if group = "all" or group = "resume" then CheckResumeJourneys()
+    if group = "all" or group = "boundary"
+        if IncludeResumeBoundary() then CheckResumeSeasonBoundary()
+    end if
+end sub
+
+sub CheckSeasonTransfers()
     PrepareAutoFixture()
     m.vodDetailSeasons = [{seasonId:"season",key:"1",loaded:true,episodes:[{contentId:"b"}]}, {seasonId:"next-season",key:"2",loaded:true,episodes:[{contentId:"b"},{contentId:"d"}]}]
     m.vodDetailItem = m.vodDetailSeasons[0].episodes[0] : m.lastVodPlaybackItem = m.vodDetailItem
@@ -296,6 +306,9 @@ sub Main()
     m.offerEnabled = false
     NotifySeasonResult(m.lastTask,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"c"}]}})
     check_value("Preference change while loading cannot start automatically", true, m.started = invalid and m.vodEpisodeSeasonRequest = invalid and m.closes = 1)
+end sub
+
+sub CheckPlayerNavigation()
     PrepareAutoFixture()
     m.offerMode = "auto"
     NotifyTerminal("finished",m.player)
@@ -481,11 +494,13 @@ sub Main()
         check_value("Explicit near-end cancel suppresses exact terminal automatic offer",true,m.vodNextEpisodeTimer=invalid and m.vodDetailWarning=invalid and m.closes=1)
     end if
     if CheckNearEndHome() then CheckHomeNoticeActions()
+end sub
+
+sub CheckResumeJourneys()
     if IncludeEpisodeModalCases() then CheckEpisodeModalCases()
     if IncludeProviderSeasonCases() then CheckProviderSeasonCases()
     if IncludeResumeSeasonCases() then CheckResumeSeasonLegacy()
     if IncludeResumeSeasonHydration() then CheckResumeSeasonHydration()
-    if IncludeResumeBoundary() then CheckResumeSeasonBoundary()
 end sub
 
 sub PrepareNearEndHome()
