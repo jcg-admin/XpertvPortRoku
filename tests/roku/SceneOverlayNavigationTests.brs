@@ -13,7 +13,8 @@ end function
 sub RecordFocus(value as Boolean)
     if value and m.visible then m.focusCount++
 end sub
-sub RecordHomeAction(action as String)
+sub RecordHomeAction(action as String, refresh = false as Boolean)
+    if action = "RefreshHistoryScope" then return
     m.lastAction = action
 end sub
 sub ShowHome()

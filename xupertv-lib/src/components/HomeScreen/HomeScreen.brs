@@ -226,13 +226,43 @@ sub UpdateClock()
     t.ToLocalTime()
     m.clockLabel.text = FormatClock12h(t)
 end sub
-sub RefreshHistoryScope()
+sub RefreshHistoryScope(recheckStorage = false as Boolean)
     if m.NAV = invalid then return
     if m.NAV[m.navIdx].id <> "history" then return
     scope = CurrentWatchScope()
-    if scope = m.historyRenderScope then return
+    if scope = m.historyRenderScope
+        if not recheckStorage then return
+        rows = HistoryItems()
+        if scope = CurrentWatchScope()
+            snapshot = FormatJson(rows)
+            previousSnapshot = m.historyStorageViewSnapshot
+            if previousSnapshot = invalid then previousSnapshot = FormatJson(m.rawItems)
+            if snapshot = previousSnapshot
+                m.historyScopeNeedsReload = false
+                return
+            end if
+            ' Ajustes no debe conservar contenido retirado de la colección.
+            if m.vodDetailMode <> "" then CloseVodDetail(false)
+            if m.player <> invalid and m.player.visible then ClosePlayer(false)
+            if scope = CurrentWatchScope()
+                m.rawItems = rows
+                m.historyStorageViewSnapshot = snapshot
+                m.historyScopeNeedsReload = false
+                ApplyVodFilter(true)
+                if m.items.Count() = 0 and (m.region = "grid" or m.region = "grid_fav" or m.region = "preview")
+                    m.region = "nav"
+                    m.navCursor = m.navIdx
+                    RenderRail()
+                end if
+                RenderHeader() : RenderGrid()
+                return
+            end if
+        end if
+        scope = CurrentWatchScope()
+    end if
     m.historyRenderScope = scope
     m.historyScopeNeedsReload = true
+    m.historyStorageViewSnapshot = invalid
     m.rawItems = []
     m.items = []
     m.gridIdx = 0
@@ -248,6 +278,21 @@ sub RefreshHistoryScope()
     m.vodRetrySnapshot = invalid
     m.vodErrorActive = false
     m.vodErrorDetail = invalid
+    if recheckStorage
+        rows = HistoryItems()
+        if scope = CurrentWatchScope()
+            m.rawItems = rows
+            m.historyStorageViewSnapshot = FormatJson(rows)
+            m.historyScopeNeedsReload = false
+            ApplyVodFilter(false)
+            if m.items.Count() = 0 and (m.region = "grid" or m.region = "grid_fav" or m.region = "preview")
+                m.region = "nav"
+                m.navCursor = m.navIdx
+                RenderRail()
+            end if
+            RenderHeader() : RenderCategories()
+        end if
+    end if
     RenderGrid()
 end sub
 sub OnStart(event as Object)
@@ -386,6 +431,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         m.historyScopeNeedsReload = false
         m.categories = []
         m.rawItems   = HistoryItems()
+        m.historyStorageViewSnapshot = FormatJson(m.rawItems)
         ApplyVodFilter(false)
         RenderHeader() : RenderCategories() : RenderGrid()
         MaybeEnterPending()

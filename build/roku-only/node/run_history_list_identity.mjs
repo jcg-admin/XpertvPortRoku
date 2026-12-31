@@ -32,6 +32,7 @@ const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
   `function IncludeArtworkConflictCase() as Boolean\nreturn ${phase==="storage-artwork-green" || phase==="storage-artwork-conflict-red"}\nend function`,
+  `function IncludeOverlaySnapshotCase() as Boolean\nreturn ${phase==="overlay-history-green"}\nend function`,
   `function IncludeHistoryOverlayCase() as Boolean\nreturn ${phase.startsWith("overlay-history-")}\nend function`,
   `function IncludeStorageArtworkCase() as Boolean\nreturn ${phase.startsWith("storage-artwork-")}\nend function`,
   `function IncludeHistoryReadRecoveryCase() as Boolean\nreturn ${phase.startsWith("read-recovery-")}\nend function`,
@@ -90,7 +91,7 @@ try {
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   if(phase.startsWith("overlay-history-")) {
-    assert.equal(marks.length,13);
+    assert.equal(marks.length,phase==="overlay-history-green"?17:13);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     assert.deepEqual(failed,phase.endsWith("-red") ? ["Owned Settings return retires stale History rows","Scope change under Settings retires predecessor and reads only successor"] : []);
   } else if(phase.startsWith("storage-artwork-")) {

@@ -229,6 +229,12 @@ end sub
 sub RenderGrid()
     m.scopeRenders++
 end sub
+sub RenderRail()
+end sub
+sub RenderHeader()
+end sub
+sub RenderCategories()
+end sub
 
 function ReadVodWatchSnapshot() as Object
     return m.progress
@@ -602,6 +608,7 @@ sub CheckHistoryOverlay()
     m.vodFilter="all" : m.vodDetailMode=""
     m.registry.data={historyScopedV1:FormatJson([{_historyKind:"live",_historyScope:a,channelCode:"one",name:"One"}])}
     m.rawItems=HistoryItems() : m.items=m.rawItems
+    m.historyStorageViewSnapshot=FormatJson(m.rawItems)
     m.historyRenderScope=a : m.gridState="ready"
     m.scopeRenders=0 : m.scopeDetailCloses=0 : m.scopePlayerCloses=0
     m.player={visible:false}
@@ -612,23 +619,40 @@ sub CheckHistoryOverlay()
     m.homeResumePending=false
     OverlayHistoryOpen()
     check_value("Opening unchanged History keeps its rows and focus owner",true,m.settingsScreen.visible and m.settingsScreen.focusCount=1 and m.rawItems.Count()=1 and m.scopeRenders=0)
+    if IncludeOverlaySnapshotCase()
+        m.rawItems[0].posterUrl="https://fixture.invalid/ephemeral.png"
+        OverlayHistoryClose(m.settingsScreen)
+        check_value("Transient artwork does not look like a persisted history change",true,m.scopeRenders=0 and m.rawItems[0].posterUrl="https://fixture.invalid/ephemeral.png")
+        OverlayHistoryOpen()
+    end if
     m.registry.data.historyScopedV1="[]"
     check_value("Diagnostic independently reads actual empty scoped storage","Historial: 0 · Progreso: 0 · Favoritos: 0",BuildSettingsStoragePresentation(m.registry,a))
     OverlayHistoryClose({serial:2})
     check_value("Foreign overlay close cannot revalidate or change History",true,m.settingsScreen.visible and m.rawItems.Count()=1 and m.scopeRenders=0)
     OverlayHistoryClose(m.settingsScreen)
-    check_value("Owned Settings return retires stale History rows",true,not m.settingsScreen.visible and m.rawItems.Count()=0 and m.items.Count()=0 and m.gridState="empty" and m.homeScreen.focusCount=1)
+    check_value("Owned Settings return retires stale History rows",true,not m.settingsScreen.visible and m.rawItems.Count()=0 and m.items.Count()=0 and m.gridState="empty" and m.homeScreen.focusCount=Tern(IncludeOverlaySnapshotCase(),2,1))
     count=m.scopeRenders
     OverlayHistoryOpen()
     OverlayHistoryClose(m.settingsScreen)
-    check_value("Repeated unchanged overlay return does not rebuild History",true,count=m.scopeRenders and m.homeScreen.focusCount=2)
+    check_value("Repeated unchanged overlay return does not rebuild History",true,count=m.scopeRenders and m.homeScreen.focusCount=Tern(IncludeOverlaySnapshotCase(),3,2))
+    if IncludeOverlaySnapshotCase() then check_value("Empty History returns focus region to its section",true,m.region="nav" and m.navCursor=m.navIdx)
 
     m.registry.data.historyScopedV1=FormatJson([{_historyKind:"live",_historyScope:a,channelCode:"one",name:"One"},{_historyKind:"live",_historyScope:b,channelCode:"two",name:"Two"}])
     m.rawItems=HistoryItems() : m.items=m.rawItems : m.gridState="ready"
+    m.historyStorageViewSnapshot=FormatJson(m.rawItems)
     OverlayHistoryOpen()
     m.historyScope=b
     OverlayHistoryClose(m.settingsScreen)
     check_value("Scope change under Settings retires predecessor and reads only successor",true,m.historyRenderScope=b and m.items.Count()=1 and m.items[0].channelCode="two")
+    if IncludeOverlaySnapshotCase()
+        OverlayHistoryOpen()
+        m.historyScope=a
+        RefreshHistoryScope()
+        check_value("Renewal under Settings first revokes predecessor rows",true,m.rawItems.Count()=0 and m.historyScopeNeedsReload=true)
+        m.homeResumePending=true
+        OverlayHistoryClose(m.settingsScreen)
+        check_value("Returning after renewal reloads once and consumes deferred start",true,m.historyRenderScope=a and m.items.Count()=1 and m.items[0].channelCode="one" and not m.historyScopeNeedsReload and not m.homeResumePending and m.homeScreen.start=true)
+    end if
     m.historyScope=a
     m.navIdx=1
     m.rawItems=[{channelCode:"untouched"}] : m.items=m.rawItems
