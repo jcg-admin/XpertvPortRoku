@@ -45,5 +45,31 @@ sub Main()
     StopVodDurTask()
     OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:150})
     check_value("Ownerless queued result does not reappear after clearing", true, m.vodDuration = 120 and m.metadataUpdates = 1)
+    m.vodDurTask = replacement
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.state = "buffering"
+    m.video.duration = 90
+    m.vodDuration = 90
+    m.vodPreviousNativeDuration = invalid
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:140})
+    check_value("Late estimated duration cannot overwrite established native duration during buffering", 90, m.vodDuration)
+    m.video.duration = 91
+    m.video.state = "error"
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:160})
+    check_value("Queued native error cannot publish a late duration", 90, m.vodDuration)
+    m.video.state = "finished"
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:170})
+    check_value("Queued native finish cannot publish a late duration", 90, m.vodDuration)
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    m.video.state = "playing"
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:replacement, duration:180})
+    check_value("Logical cancellation rejects duration despite retained playing renderer", 90, m.vodDuration)
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodSourceInstalled = false
+    m.vodDuration = 0
+    m.vodDurTask = {identity:"new",generation:6,IsSameNode:SameTask,UnobserveField:RemoveObserver,control:"RUN"}
+    OnVodDurDone({GetRoSGNode:ReadNode, GetData:ReadDuration, node:m.vodDurTask, duration:200})
+    check_value("Replacement loading route still accepts its own duration estimate", 200, m.vodDuration)
     print "FAILURES="; m.failures.ToStr()
 end sub

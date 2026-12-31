@@ -11,7 +11,8 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(["green", "red"].includes(phase));
 assert.ok(source && brs, "Usage: node run_vod_duration_owner.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const durationProbe = read("components/VideoPlayer/vod/VodDurationProbe.brs");
@@ -32,9 +33,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(8).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 8 PASS 0 FAIL");
+  const expected = [...Array(8).fill("PASS"), ...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS"];
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(x => x === "FAIL").length;
+  assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
+  console.log(`SUMMARY ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
