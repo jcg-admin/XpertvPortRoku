@@ -2608,3 +2608,30 @@ sin divulgar sus datos; 18be1986 añade cola acotada
 al carril Roku canónico. Verificación integral y
 física del corte sucesor pendientes; no se concede
 aceptación ni se cierra P0.
+
+LAB-0054: construcción técnica y retención por CI local
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0054 2.0.97, fuente f324cad3, construido
+privadamente dos veces; HOLD/no entregado.
+La verificación pública integral registró FAIL en
+test_roku_verify_entry, tres pruebas de orquestación:
+seis entradas del carril dirigidas no estaban incluidas
+en la expectativa exacta RUNNERS. Se conserva ese FAIL
+y sus artefactos, sin declarar aceptación ni reusar
+el identificador para otro corte.
+
+297b661e agrega las seis entradas exactas:
+season-identity, cold-green, vod-green, vod-type-green,
+envelope-green y queue-green. Los controles conservan
+orden, staging común y fail-fast previo a replay
+general; no se alteró fuente productiva ni se
+debilitaron aserciones. Revalidación dirigida 11/11
+PASS. El resultado no sustituye el FAIL de f324cad3.
+
+El sucesor b0827358 reserva 2.0.98; campañas públicas
+e integral Roku exactas todavía pendientes. Mantener
+P0 disponibilidad y recorridos físicos pendientes,
+RTM VISTA PREVIA y aceptación no otorgada. No
+entregar LAB-0054, modificar sus artefactos ni
+atribuir resultados de otra revisión.
