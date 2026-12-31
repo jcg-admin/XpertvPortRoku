@@ -4196,3 +4196,18 @@ GREEN3/3, envelope40/VOD51/cold41/return38 separados.
 cbcfebb8 rechaza cinco contradicciones de sobre/URI;
 18be1986 integra cola al carril CI Roku. No acredita
 arte físico ni cierre de P0; RTM VISTA PREVIA.
+
+Retención LAB-0054 y oráculo de orquestación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0054 2.0.97 f324cad3, doble construcción
+privada, HOLD/no entregado; pública integral FAIL
+en tres pruebas test_roku_verify_entry debido a seis
+entradas faltantes en RUNNERS. 297b661e incorpora
+esos modos sin omitir ni debilitar aserciones de
+orden/staging/fail-fast. 11/11 PASS dirigido.
+Preservar FAIL original y bytes del corte retenido.
+
+b0827358, 2.0.98 sucesor: campaña pública/Roku integral
+exacta pendiente. Sin aceptación física ni cierre
+P0, RTM VISTA PREVIA; no modificar históricos.
