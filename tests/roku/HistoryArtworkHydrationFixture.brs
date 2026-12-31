@@ -17,8 +17,8 @@ function SameTask(other as Object) as Boolean
     return m.requestId = other.requestId
 end function
 function Api_OpTask(op as String, args as Object) as Dynamic
-    if op <> "channels" then stop
-    task={requestId:m.requests.Count()+1,column:args.columnId,control:"",unobserved:0,ObserveField:TaskObserve,UnobserveField:TaskUnobserve,IsSameNode:SameTask}
+    if op <> "channels" and op <> "columns" and op <> "itemData" then stop
+    task={requestId:m.requests.Count()+1,operation:op,column:args.columnId,contentId:args.contentId,itemType:args.itemType,control:"",unobserved:0,ObserveField:TaskObserve,UnobserveField:TaskUnobserve,IsSameNode:SameTask}
     m.requests.Push(task)
     return task
 end function
@@ -256,4 +256,125 @@ sub CheckHistoryArtworkOverlay()
     m.navIdx=1
     OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
     check_value("Other section does not initiate History request",0,m.requests.Count())
+end sub
+
+sub ColdHistorySetup()
+    ArrangeHistoryArtwork()
+    m.catCache=invalid : m.liveCatalogCacheStamps=invalid
+    m.NAV[1].rootCol=76175
+    m.rawItems=[MakeRow("a",1),MakeRow("b",1),MakeRow("adult",5)]
+    m.items=[] : m.items.Append(m.rawItems)
+end sub
+sub CheckHistoryArtworkCold()
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    allocated=m.requests.Count()=1
+    check_value("Cold History requests provider columns first",true,allocated and m.requests[0].operation="columns" and m.requests[0].column=76175)
+    if allocated
+        first=m.requests[0]
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"},{id:5,name:"18 Adult"}]}))
+        check_value("Fresh cold categories authorize only public exact column",true,m.requests.Count()=2 and m.requests[1].operation="channels" and m.requests[1].column=1)
+        if m.requests.Count()=2
+            OnHistoryArtworkResponse(FixtureEvent(m.requests[1],{channelList:[{channelCode:"a",id:"a",posterUrl:"https://fixture.invalid/a.png?sig=synthetic"},{channelCode:"b",id:"b",posterUrl:"https://fixture.invalid/b.png"}]}))
+        end if
+        check_value("Cold results hydrate exact visual rows and never restricted category",true,m.rawItems[0].posterUrl<>invalid and m.rawItems[1].posterUrl<>invalid and m.rawItems[2].posterUrl=invalid)
+        check_value("Cold signed art remains transient",invalid,ProjectHistoryDescriptor(m.rawItems[0],"live",m.scope).posterUrl)
+        timer=m.historyArtworkOwner.timer
+        OnHistoryArtworkDeadline(FixtureEvent(timer,true))
+        check_value("Cold deadline retires artwork",true,m.rawItems[0].posterUrl=invalid and m.historyArtworkOwner=invalid)
+    end if
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    if m.requests.Count()=1
+        first=m.requests[0]
+        m.context="replacement"
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"}]}))
+        check_value("Cold response from replaced provider cannot allocate channels",true,m.requests.Count()=1 and first.control="STOP" and m.parses=0)
+    end if
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    if m.requests.Count()=1
+        first=m.requests[0]
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"}],list:[{id:1,name:"Other"}]}))
+        check_value("Conflicting cold category aliases reject before channel lookup",true,m.requests.Count()=1 and m.historyArtworkOwner=invalid)
+    end if
+end sub
+
+sub VodHistorySetup(episode as Boolean)
+    ArrangeHistoryArtwork()
+    m.catCache=invalid : m.liveCatalogCacheStamps=invalid
+    row={_historyKind:"vod",_historyScope:m.scope,contentId:"title",name:"Fixture title",type:"1",_historySeriesMode:episode}
+    if episode then row._historySeriesContentId="parent"
+    m.rawItems=[row] : m.items=[] : m.items.Append(m.rawItems)
+end sub
+sub CheckHistoryArtworkVod()
+    if IncludeHistoryIdentityAlias() then CheckHistoryIdentityAlias()
+    VodHistorySetup(false)
+    StartHistoryArtworkHydration()
+    allocated=m.requests.Count()=1
+    check_value("Cold VOD requests exact detail without requiring Live categories",true,allocated and m.requests[0].operation="itemData" and m.requests[0].contentId="title" and m.requests[0].itemType="1")
+    if allocated
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:{contentId:"title",posterUrl:"https://fixture.invalid/movie.jpg?sig=synthetic"}}))
+        check_value("Exact VOD artwork hydrates presentation rows",true,m.rawItems[0].posterUrl<>invalid and m.items[0].posterUrl=m.rawItems[0].posterUrl and m.renders=1)
+        check_value("VOD signed art does not enter history storage",invalid,ProjectHistoryDescriptor(m.rawItems[0],"vod",m.scope).posterUrl)
+        RetireHistoryArtwork()
+        check_value("VOD retirement removes owned transient URI",invalid,m.rawItems[0].posterUrl)
+    end if
+    if allocated
+        VodHistorySetup(false)
+        m.NAV[1].rootCol=76175
+        m.rawItems.Push(MakeRow("live",1))
+        StartHistoryArtworkHydration()
+        first=m.requests[0]
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:"bad"}))
+        check_value("A failed optional Live category response does not block VOD",true,m.requests.Count()=2 and m.requests[1].operation="itemData")
+        VodHistorySetup(false)
+        for each id in ["second","third","fourth"]
+            row={_historyKind:"vod",_historyScope:m.scope,contentId:id,type:"1"}
+            m.rawItems.Push(row)
+        end for
+        StartHistoryArtworkHydration()
+        for i=0 to 2
+            if m.requests.Count()>i then OnHistoryArtworkError(FixtureEvent(m.requests[i],"timeout"))
+        end for
+        check_value("VOD artwork budget stops after three independent requests",true,m.requests.Count()=3 and m.historyArtworkOwner=invalid)
+    end if
+    for each kind in ["foreign","scope","locked","provider","type","parent-mismatch","parent-absent","parent-match"]
+        episode=Instr(1,kind,"parent-")=1
+        VodHistorySetup(episode)
+        StartHistoryArtworkHydration()
+        if m.requests.Count()=1
+            data={contentId:"title",posterUrl:"https://fixture.invalid/movie.jpg?sig=synthetic"}
+            if kind="foreign" then data.contentId="different"
+            if kind="scope" then data._historyScope="v1:"+String(64,"b")
+            if kind="locked" then data.restricted=true
+            if kind="type" then data.type="0"
+            if kind="provider" then m.changeOnParse=true
+            if kind="parent-mismatch" then data.seasonId="different"
+            if kind="parent-match" then data.seasonId="parent"
+            OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:data}))
+            check_value("VOD current identity and parent admission "+kind,kind="parent-match",m.rawItems[0].posterUrl<>invalid)
+        end if
+    end for
+end sub
+
+sub CheckHistoryArtworkTypeChange()
+    for each mode in ["changed","lost","fallback"]
+        VodHistorySetup(false)
+        if mode="fallback" then m.rawItems[0].Delete("type")
+        StartHistoryArtworkHydration()
+        if m.requests.Count()=1
+            if mode="changed" then m.rawItems[0].type="0"
+            if mode="lost" then m.rawItems[0].Delete("type")
+            OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:{contentId:"title",type:"1",posterUrl:"https://fixture.invalid/late.jpg"}}))
+            check_value("VOD item type remains owned at application "+mode,mode="fallback",m.rawItems[0].posterUrl<>invalid)
+        end if
+    end for
+end sub
+
+sub CheckHistoryIdentityAlias()
+    check_value("Observed integer alias is admitted without unrelated types",true,HistoryDescriptorIdentityType("roInteger") and not HistoryDescriptorIdentityType("Float") and not HistoryDescriptorIdentityType("Boolean"))
+    boxed=CreateObject("roInt") : boxed.SetInt(17)
+    check_value("History boxed identity survives projection", "17",HistoryDescriptorId(boxed))
+    check_value("History malformed identities remain rejected",true,HistoryDescriptorId(1!)=invalid and HistoryDescriptorId(true)=invalid and HistoryDescriptorId(invalid)=invalid and HistoryDescriptorId("a/b")=invalid)
 end sub

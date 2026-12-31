@@ -474,7 +474,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         ApplyVodFilter(false)
         RenderHeader() : RenderCategories() : RenderGrid()
         MaybeEnterPending()
-        if m.liveCatalogCacheStamps <> invalid and m.catCache <> invalid then StartHistoryArtworkHydration()
+        StartHistoryArtworkHydration()
         return
     end if
     if nav.id = "search"
