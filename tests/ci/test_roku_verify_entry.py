@@ -87,6 +87,7 @@ RUNNERS = (
     ("run_live_warm_origin_retry.mjs", "watchdog"),
     ("run_last_live_scope.mjs", "green"),
     ("run_last_live_scope.mjs", "storage-green"),
+    ("run_last_live_scope.mjs", "owner-green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
     ("run_spinner_viewport.mjs", "green"),
     ("run_live_vod_recovery_scope.mjs", "green"),

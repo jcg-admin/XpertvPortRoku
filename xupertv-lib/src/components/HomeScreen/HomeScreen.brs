@@ -1498,10 +1498,16 @@ function ProjectLastLiveRecord(data as Dynamic) as Dynamic
     end if
     return record
 end function
-function ReadLastLiveRows(reg as Object) as Dynamic
+function ReadLastLiveRows(reg as Object, snapshot = invalid as Dynamic) as Dynamic
     if reg = invalid then return invalid
-    if not reg.Exists("lastLiveScopedV1") then return []
-    raw = reg.Read("lastLiveScopedV1")
+    existed = reg.Exists("lastLiveScopedV1")
+    raw = ""
+    if existed then raw = reg.Read("lastLiveScopedV1")
+    if snapshot <> invalid
+        snapshot.existed = existed
+        snapshot.raw = raw
+    end if
+    if not existed then return []
     if Len(raw) > 32768 then return invalid
     rows = ParseJSON(raw)
     if Type(rows) <> "roArray" then return invalid
@@ -1551,7 +1557,8 @@ sub SavePendingLive()
     m.liveSessionCatId = record.categoryId
     m.savedLiveCatIdx = m.catIdx
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    rows = ReadLastLiveRows(reg)
+    snapshot = {}
+    rows = ReadLastLiveRows(reg,snapshot)
     if rows = invalid then return
     out = [record]
     for each old in rows
@@ -1560,9 +1567,9 @@ sub SavePendingLive()
     encoded = FormatJson(out)
     ' Conserva el registro histórico sin asignarle una cuenta desconocida.
     if Len(encoded) > 32768 or CurrentWatchScope() <> record.scope or LiveProviderId() <> record.provider then return
-    existed = reg.Exists("lastLiveScopedV1")
-    existing = ""
-    if existed then existing = reg.Read("lastLiveScopedV1")
+    existed = snapshot.existed
+    existing = snapshot.raw
+    if not LastLiveRegistryMatches(reg,existed,existing) then return
     if CurrentWatchScope() <> record.scope or LiveProviderId() <> record.provider then return
     accepted = true
     if not existed or existing <> encoded
@@ -1575,7 +1582,7 @@ sub SavePendingLive()
     if accepted then accepted = CurrentWatchScope() = record.scope and LiveProviderId() = record.provider
     if not accepted
         ' No dejar bytes provisionales como si fueran el canal confirmado.
-        if not RestoreLastLiveRegistry(reg,existed,existing)
+        if not RestoreLastLiveRegistry(reg,existed,existing,encoded)
             m.lastLivePersistenceSuspended = true
             m.startupRecord = invalid
             m.lastSavedSignature = ""
@@ -1595,8 +1602,9 @@ function LastLiveRegistryMatches(reg as Object, existed as Boolean, raw as Strin
     if not existed then return true
     return reg.Read("lastLiveScopedV1") = raw
 end function
-function RestoreLastLiveRegistry(reg as Object, existed as Boolean, raw as String) as Boolean
+function RestoreLastLiveRegistry(reg as Object, existed as Boolean, raw as String, encoded as String) as Boolean
     if not LastLiveRegistryMatches(reg,existed,raw)
+        if not LastLiveRegistryMatches(reg,true,encoded) then return false
         restored = false
         if existed
             restored = reg.Write("lastLiveScopedV1",raw)
