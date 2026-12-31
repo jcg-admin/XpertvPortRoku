@@ -2090,6 +2090,9 @@ sub RenderRail()
             icon.opacity = 0.85
             lbl.color = THEME_TEXT()
         end if
+        ' El marco y la superficie conservan el foco compacto; no superponer
+        ' el indicador decorativo sobre el icono cuando ambos ocupan el mismo espacio.
+        focus.visible = not compact
         ' En el menú compacto sólo la fila enfocada revela su nombre.
         ' El icono permanece centrado cuando no se está explorando la fila.
         lbl.visible = not compact or focused
@@ -2102,14 +2105,27 @@ sub RenderRail()
             lbl.width = rowWidth - 44
             lbl.height = 54
             lbl.horizAlign = "left"
-            lbl.font = ThemeFont(16,true)
+            ' Dos renglones de 18 px efectivos dentro de la fila de 54 px.
+            lbl.wrap = true
+            lbl.maxLines = 2
+            lbl.font = ThemeFont(15,true)
         else
             icon.translation = [22,13]
             lbl.translation = [62,0]
             lbl.width = 180
             lbl.height = 54
             lbl.horizAlign = "left"
+            lbl.wrap = false
+            lbl.maxLines = 1
             lbl.font = ThemeFont(24,true)
+            ' El contador de favoritos puede ser más largo que el nombre del menú.
+            if i = 2 and lbl.text <> invalid
+                if Len(lbl.text) > 9
+                    lbl.wrap = true
+                    lbl.maxLines = 2
+                    lbl.font = ThemeFont(19,true)
+                end if
+            end if
         end if
     end for
 end sub

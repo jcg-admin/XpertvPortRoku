@@ -88,6 +88,24 @@ sub Main()
     m.navCursor = 0
     RenderRail()
     check_value("Unfocused favorites do not use a separate warning color",true,m.navIcons[2].blendColor=THEME_MUTED() and m.navLabels[2].color=THEME_TEXT())
+    m.navCursor=1
+    m.navLabels[1].text="TV en vivo"
+    RenderRail()
+    check_value("Compact focused label has two lines without covering content",true,m.navLabels[1].wrap=true and m.navLabels[1].maxLines=2 and m.navLabels[1].height=54 and m.navLabels[1].font.size<=15 and m.navLabels[1].translation[0]+m.navLabels[1].width<=m.navBgs[1].width)
+    check_value("Compact icon never covers a visible active accent marker",true,m.navFocus[1].visible=false and m.top.nodes.navFrame1.visible=true and m.navIcons[1].translation[0]+28<=m.navLabels[1].translation[0])
+    m.navCursor=2
+    m.navLabels[2].text="Favoritos (100)"
+    RenderRail()
+    check_value("Compact count label reserves the second line and exclusive focus",true,m.navLabels[2].wrap=true and m.navLabels[2].maxLines=2 and m.navLabels[2].visible and not m.navLabels[1].visible and m.navFocus[2].visible=false and m.top.nodes.navFrame2.visible)
+    size=m.navLabels[2].font.size
+    width=m.navLabels[2].width
+    check_value("Theme width bounds fit all rail words and two text baselines",true,TextW("Favoritos",size)<=width and TextW("Películas",size)<=width and TextW("TV en",size)<=width and TextW("vivo",size)<=width and TextW("(100)",size)<=width and ThemeScaledSize(size)*2<=m.navLabels[2].height)
+    m.railCompactRequested=false
+    RenderRail()
+    check_value("Expanded rail keeps counted favorite text and marker",true,m.navLabels[2].wrap=true and m.navLabels[2].maxLines=2 and m.navLabels[2].font.size<=19 and m.navFocus[2].visible=true and m.navLabels[2].translation[0]=62 and m.top.nodes.navFrame2.visible)
+    m.navCursor=0 : m.navLabels[0].text="Inicio"
+    RenderRail()
+    check_value("Expanded ordinary row restores the original one-line format",true,m.navLabels[0].wrap=false and m.navLabels[0].maxLines=1 and m.navLabels[0].font.size=24 and m.navFocus[0].visible=true)
     print "FAILURES=";m.failures
 end sub
 
