@@ -403,6 +403,7 @@ run_directed run_caption_roster regional-green
 run_directed run_caption_roster roster-confirmation-green
 run_directed run_caption_roster override-green
 run_directed run_caption_roster retired-green
+run_directed run_vod_menu_readiness caption-owner-green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
 run_directed run_codec_metadata_conflict green
