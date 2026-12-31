@@ -108,10 +108,10 @@ end sub`);
  home=scene.CreateChild("HomeProbe")
  home.CallFunc("RunCatalogChecks")
 end sub`);
- verify(main,phase==="wire"?36:11);
+ verify(main,phase==="wire"?39:11);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
  writeComponent("FixtureCommon.brs",commonReal.replace("return invalid\nend function\nfunction Api_OpTask","return \"v1:"+"a".repeat(64)+"\"\nend function\nfunction Api_OpTask"));
- verify(main,phase==="wire"?36:11);
+ verify(main,phase==="wire"?39:11);
  }
  }
 } finally {rmSync(root,{recursive:true,force:true});}

@@ -42,7 +42,7 @@ function CatalogPageProbeSummary(trace as Dynamic, compact = false as Boolean) a
     if compact
         identityStage = "identityOut"
         if trace.identityOut = invalid then identityStage = "identity"
-        stages = ["load",identityStage,"wire","configure","stored","homeAppend","getIn","getOut","take","match"]
+        stages = ["load",identityStage,"wire","configure","stored","homeAppend","getIn","getOut","childTerminal","take","match"]
     end if
     for each stage in stages
         if trace[stage] <> invalid
@@ -51,13 +51,15 @@ function CatalogPageProbeSummary(trace as Dynamic, compact = false as Boolean) a
             summary += labels[stage]+":"+CatalogPageProbeText(trace[stage])
         end if
     end for
-    if compact then return summary
     for each flag in ["owner","bindingOwner","generation","context"]
         labels = {owner:"O",bindingOwner:"V",generation:"G",context:"K"}
         if Type(trace[flag]) = "Boolean"
             suffix = "-"
             if trace[flag] then suffix = "+"
-            summary += " "+labels[flag]+suffix
+            if not compact or not trace[flag]
+                if summary <> "" then summary += " "
+                summary += labels[flag]+suffix
+            end if
         end if
     end for
     return summary

@@ -111,6 +111,7 @@ sub CheckCatalogWire()
     m.top.fixtureCatalogContext="next-provider"
     transport.rawResp=FormatJson({assetList:[{contentId:"foreign"}],totalSize:1})
     check_value("Changed technical context between dispatch and response cannot publish",true,m.items.Count()=0 and m.fixtureErrorDetail="context_changed" and m.vodPageRequestOwner=invalid)
+    check_value("Compact context failure includes child terminal and evaluated mismatch",true,Instr(1,m.vodPageProbeFailure,"E:I1")>0 and Instr(1,m.vodPageProbeFailure,"K-")>0 and Instr(1,m.vodPageProbeFailure,"O+")=0)
 
     PrepareSceneCatalog(2,"deferred")
     m.top.fixtureCatalogScope="v1:"+String(64,"b")
@@ -148,7 +149,7 @@ sub CheckCatalogPageProbe()
         trace=m.vodPageProbeFailure
         argument=sample.kind
         if sample.argument<>invalid then argument=sample.argument
-        check_value("Probe identifies first divergent boundary without admitting malformed page",true,m.fixtureErrorDetail="context_changed" and m.vodPageIdentityMismatch="identity_page-type" and m.items.Count()=0 and trace="L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:"+sample.kind+" g:"+sample.kind+" T:"+sample.kind+" M:"+argument)
+        check_value("Probe identifies first divergent boundary without admitting malformed page",true,m.fixtureErrorDetail="context_changed" and m.vodPageIdentityMismatch="identity_page-type" and m.items.Count()=0 and trace="L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:"+sample.kind+" g:"+sample.kind+" E:I1 T:"+sample.kind+" M:"+argument)
         check_value("Probe strips payload and private values",true,Instr(1,trace,"SECRET")=0 and Instr(1,trace,"123456")=0 and Len(trace)<100)
     end for
     PrepareSceneCatalog(1,"deferred")
@@ -159,4 +160,6 @@ sub CheckCatalogPageProbe()
     check_value("Fresh owner cannot inherit failed diagnostics",true,m.vodPageProbeFailure=invalid and m.items.Count()=1 and m.items[0].contentId="fresh")
     check_value("Probe bounds numeric values and never renders textual data",true,CatalogPageProbeText(CatalogPageProbeCode(2147483648&))="L?" and CatalogPageProbeText(CatalogPageProbeCode("123"))="S?" and CatalogPageProbeText(CatalogPageProbeCode({token:"SECRET"}))="O?")
     check_value("Probe summary cannot reproduce arbitrary fields", "L:-",CatalogPageProbeSummary({load:"SECRET",unknown:"SECRET"},true))
+    check_value("Compact probe exposes evaluated failing flags only","E:I1 O- G-",CatalogPageProbeSummary({childTerminal:10001,owner:false,bindingOwner:true,generation:false,context:"SECRET"},true))
+    check_value("Complete probe retains true and false evaluated flags","E:I1 O- V+ G-",CatalogPageProbeSummary({childTerminal:10001,owner:false,bindingOwner:true,generation:false,context:"SECRET"}))
 end sub
