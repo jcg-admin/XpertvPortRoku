@@ -13,6 +13,12 @@ function routine(name) {
   assert.equal(matches.length,1,name);
   return matches[0][0];
 }
+const stateView = readFileSync(join(source,"components/CatalogStateView/CatalogStateView.brs"),"utf8");
+if (expected === "green") {
+  assert.match(home,/searchCodecFiltered: nav\.id = "search" and CanRecoverFilteredSearch\(\)/);
+  assert.match(stateView,/model\.searchCodecFiltered = true/);
+  assert.match(stateView,/Presiona OK para cambiar el filtro global de códec a Todas/);
+}
 const blocks = ["Select_","ApplyVodFilter"].map(routine);
 if (home.includes("function CanRecoverFilteredSearch(")) blocks.push(routine("CanRecoverFilteredSearch"));
 if (home.includes("sub RecoverFilteredSearch(")) blocks.push(routine("RecoverFilteredSearch"));

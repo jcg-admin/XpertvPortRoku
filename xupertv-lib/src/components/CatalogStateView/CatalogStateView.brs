@@ -143,7 +143,7 @@ sub MakeCatalogEmptyState(model as Object)
     else if model.searchTypeFiltered = true
         sub_.text = "Presiona Arriba para cambiar el tipo de resultado."
     else if model.searchCodecFiltered = true
-        sub_.text = "Presiona OK para mostrar todos los códecs sin repetir la búsqueda."
+        sub_.text = "Presiona OK para cambiar el filtro global de códec a Todas."
     else if model.isFilteredEmpty = true
         sub_.text = "Cambia el filtro de códec para ver los títulos disponibles."
     else if model.isSearch = true

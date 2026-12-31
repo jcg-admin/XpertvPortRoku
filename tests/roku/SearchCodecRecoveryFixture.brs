@@ -73,5 +73,14 @@ sub Main()
     m.NAV = [{id:"movies"}]
     m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"}]
     check_value("The search recovery action does not affect other screens", false, CanRecoverFilteredSearch())
+    m.savedFilter = "untouched"
+    RecoverFilteredSearch()
+    check_value("Other screens cannot reset the global preference through search", true, m.vodFilter = "only_h264" and m.savedFilter = "untouched")
+    m.NAV = [{id:"search"}]
+    m.searchTypeFilter = "series"
+    m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"}]
+    ApplyVodFilter(false)
+    RecoverFilteredSearch()
+    check_value("An unmatched type cannot reset the global preference", true, m.vodFilter = "only_h264" and m.savedFilter = "untouched")
     print "FAILURES="; m.failures.ToStr()
 end sub
