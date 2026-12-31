@@ -5,10 +5,17 @@ function RegistryExists(key as String) as Boolean
     return m.data.DoesExist(key)
 end function
 function RegistryRead(key as String) as String
-    return m.data[key]
+    value = m.data[key]
+    if m.replaceAfterRead <> invalid
+        m.data[key] = m.replaceAfterRead
+        m.replaceAfterRead = invalid
+    end if
+    return value
 end function
 function RegistryWrite(key as String, value as String) as Boolean
     m.data[key] = value
+    if m.writes = invalid then m.writes=0
+    m.writes++
     if m.writeRejects <> invalid and m.writeRejects > 0
         m.writeRejects--
         return false
@@ -22,6 +29,10 @@ end function
 function RegistryFlush() as Boolean
     if m.flushes = invalid then m.flushes = 0
     m.flushes++
+    if m.replaceOnFlush <> invalid
+        m.data["historyScopedV1"] = m.replaceOnFlush
+        m.replaceOnFlush = invalid
+    end if
     return m.rejectFlush <> true
 end function
 function RegistryDelete(key as String) as Boolean
@@ -137,16 +148,25 @@ sub Main()
         m.registry.flushes=0
         HistoryAdd({channelCode:"fourth",name:"Fourth",_historyColumnId:7},"live",true)
         check_value("Unconfirmed restoration never flushes or clears uncertainty",true,m.registry.flushes=0 and m.homeRecentLiveStorageUncertain=true)
+        m.historyStorageRecovery=invalid
         m.registry.writeRejects=0
         m.registry.data.historyScopedV1=prior
         m.registry.corruptWrite=true
         m.registry.flushes=0
         HistoryAdd({channelCode:"fifth",name:"Fifth",_historyColumnId:7},"live",true)
-        check_value("Inconsistent write readback restores old bytes",true,m.registry.data.historyScopedV1=prior and m.homeRecentLiveStorageUncertain=true)
-        check_value("Only restoration is flushed",1,m.registry.flushes)
+        if IncludeLegacyHistoryStorage()
+            check_value("Inconsistent write readback restores old bytes",true,m.registry.data.historyScopedV1=prior and m.homeRecentLiveStorageUncertain=true)
+            check_value("Only restoration is flushed",1,m.registry.flushes)
+        else
+            check_value("Unknown history bytes are preserved and not exposed",true,m.registry.data.historyScopedV1="[]" and m.homeRecentLiveStorageUncertain=true and HistoryItems().Count()=0)
+            check_value("Unknown history bytes are not flushed",0,m.registry.flushes)
+            m.historyStorageRecovery=invalid
+            m.registry.data.historyScopedV1=prior
+        end if
         HistoryAdd({channelCode:"sixth",name:"Sixth",_historyColumnId:7},"live",true)
         check_value("Verified retry clears uncertainty and records exact owner",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="sixth")
     end if
+    if IncludeHistoryOwnerCase() then CheckHistoryOwner()
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
     if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
     if IncludeRestrictionShapeCase() then CheckRestrictionShapeContract()
@@ -309,4 +329,41 @@ sub CheckRestrictionShapeContract()
     check_value("Cache rejects malformed nested restriction",invalid,VodCacheMetadataRow({contentId:"root",simpleProgramList:[{contentId:"child",isLock:"false"}]},true))
     projected=VodCacheMetadataRow({contentId:"root",simpleProgramList:[{contentId:"child",restricted:"1"},{contentId:"public",isLock:false}]},true)
     check_value("Cache retains known flags including locked children",true,projected<>invalid and projected.simpleProgramList.Count()=2 and projected.simpleProgramList[0].restricted="1" and projected.simpleProgramList[1].isLock=false)
+end sub
+
+
+sub CheckHistoryOwner()
+    a = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    prior = FormatJson([{_historyScope:a,_historyKind:"vod",contentId:"one",name:"One"},{_historyScope:b,_historyKind:"vod",contentId:"old",name:"Old"}])
+    replacement = FormatJson([{_historyScope:a,_historyKind:"vod",contentId:"one",name:"One"},{_historyScope:b,_historyKind:"vod",contentId:"other",name:"Other"}])
+    for each kind in ["live","vod"]
+        m.historyScope=a
+        m.historyStorageRecovery=invalid
+        m.homeRecentLiveStorageUncertain=false
+        m.registry.data={historyScopedV1:prior}
+        m.registry.writes=0
+        m.registry.flushes=0
+        item={contentId:"new",channelCode:"new",name:"New",_historyColumnId:7}
+        m.registry.replaceAfterRead=replacement
+        HistoryAdd(item,kind,kind="live")
+        check_value("Stale history read cannot write "+kind,true,m.registry.writes=0 and m.registry.flushes=0 and m.registry.data.historyScopedV1=replacement)
+        m.registry.data.historyScopedV1=prior
+        m.registry.writes=0
+        m.registry.flushes=0
+        m.registry.replaceOnFlush=replacement
+        HistoryAdd(item,kind,kind="live")
+        check_value("History replacement preserves owner bytes "+kind,true,m.registry.data.historyScopedV1=replacement and m.registry.writes=1 and m.registry.flushes=1)
+        check_value("History conflict denies consumption "+kind,true,HistoryItems().Count()=0 and m.homeRecentLiveStorageUncertain=true)
+        m.historyScope=b
+        HistoryAdd(item,kind,kind="live")
+        check_value("Successor cannot write through unsettled history "+kind,true,HistoryItems().Count()=0 and m.registry.data.historyScopedV1=replacement and m.registry.writes=1)
+        m.historyScope=a
+        HistoryAdd(item,kind,kind="live")
+        check_value("Predecessor cannot overwrite foreign replacement "+kind,true,m.registry.data.historyScopedV1=replacement and m.registry.writes=1)
+        m.historyStorageRecovery=invalid
+        m.historyScope=b
+        rows=HistoryItems()
+        check_value("Fresh runtime reads only actual successor history "+kind,true,rows.Count()=1 and rows[0].contentId="other")
+    end for
 end sub

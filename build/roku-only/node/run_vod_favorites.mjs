@@ -7,7 +7,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green","overview-options-red","overview-options-green","overview-focus-red","overview-focus-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","storage-owner-red","storage-owner-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green","overview-options-red","overview-options-green","overview-focus-red","overview-focus-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
 const overview=phase.startsWith("overview-");
@@ -36,7 +36,9 @@ if(existsSync(overviewPath)) {
   code.push(readFileSync(overviewPath,"utf8"));
   code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
 }
-code.push(`function CheckFavoriteStorage() as Boolean\nreturn ${phase.startsWith("storage-")}\nend function`,
+code.push(`function CheckFavoriteStorageLegacyBaseline() as Boolean\nreturn ${phase==="storage-red"}\nend function`,
+ `function CheckFavoriteStorageOwnership() as Boolean\nreturn ${phase.startsWith("storage-owner-")}\nend function`,
+ `function CheckFavoriteStorage() as Boolean\nreturn ${phase==="storage-red"||phase==="storage-green"}\nend function`,
  `function CheckOverviewFavoriteOptions() as Boolean\nreturn ${phase.startsWith("overview-options-")}\nend function`,
  `function CheckOverviewFavoriteOptionsExtended() as Boolean\nreturn ${phase==="overview-options-green"}\nend function`,
  `function CheckOverviewSingle() as Boolean\nreturn ${phase.startsWith("overview-single-")}\nend function`,
@@ -54,7 +56,12 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
 try{code.push(...catalogRowContextSupport(source,code));code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
-if(phase.startsWith("storage-")) {
+if(phase.startsWith("storage-owner-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+   assert.equal(marks.length,16);
+   const failed=marks.filter(row=>row[1]==="FAIL").map(row=>JSON.parse(row[2]).label);
+   if(phase.endsWith("-red")) assert.deepEqual(failed,["live","vod"].flatMap(kind=>["Stale read rejects ","Stale read preserves concurrent bytes ","Post-flush replacement preserves owner bytes ","Reload cannot recover over foreign bytes ","Other owner does not consume pending snapshot ","Original owner cannot overwrite conflict on retry ","Fresh runtime reads only replacement owner's favorite "].map(label=>label+kind))); else assert.deepEqual(failed,[]);
+} else if(phase.startsWith("storage-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","PASS"]:Array(15).fill("PASS"));
 } else if(phase.startsWith("overview-options-")) {

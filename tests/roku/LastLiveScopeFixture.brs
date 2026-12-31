@@ -9,7 +9,12 @@ function RegistryExists(key as String) as Boolean
     return m.data.DoesExist(key)
 end function
 function RegistryRead(key as String) as String
-    return m.data[key]
+    value = m.data[key]
+    if m.replaceAfterRead <> invalid
+        m.data[key] = m.replaceAfterRead
+        m.replaceAfterRead = invalid
+    end if
+    return value
 end function
 function RegistryWrite(key as String, value as String) as Boolean
     m.writes++
@@ -30,6 +35,10 @@ function RegistryFlush() as Boolean
     if m.failFlush = true
         m.failFlush = false
         return false
+    end if
+    if m.replaceOnFlush <> invalid
+        m.data.lastLiveScopedV1 = m.replaceOnFlush
+        m.replaceOnFlush = invalid
     end if
     if m.corruptOnFlush = true
         m.corruptOnFlush = false
@@ -124,6 +133,7 @@ sub Main()
     SavePendingLive()
     check_value("Ambiguous persisted records remain untouched", corrupt, m.registry.data.lastLiveScopedV1)
     if TestFailedStorage() then CheckFailedStorage(a,b,legacy)
+    if TestStorageOwner() then CheckStorageOwner(a,b,legacy)
     print "FAILURES=";m.failures
 end sub
 
@@ -173,7 +183,13 @@ sub CheckFailedStorage(a as String,b as String,legacy as String)
     ArrangeStorage(a,"second")
     m.registry.corruptOnFlush=true
     SavePendingLive()
-    check_value("Readback mismatch restores old bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1)
+    if TestLegacyStorage()
+        check_value("Readback mismatch restores old bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1)
+    else
+        check_value("Readback mismatch preserves unowned bytes and suspends",true,m.registry.data.lastLiveScopedV1="[]" and LastLiveLoad()=invalid and m.historyCalls=1)
+        m.lastLivePersistenceSuspended=false
+        m.registry.data.lastLiveScopedV1=raw
+    end if
     ArrangeStorage(a,"first")
     m.pendingLiveSave.historyItem.id="unrelated"
     SavePendingLive()
@@ -202,4 +218,32 @@ sub CheckFailedStorage(a as String,b as String,legacy as String)
     SavePendingLive()
     check_value("Scope changes during write prohibit confirmation and restore bytes",true,m.registry.data.lastLiveScopedV1=raw and m.historyCalls=1 and LastLiveLoad()=invalid)
     GetGlobalAA().fixtureScope=invalid
+end sub
+
+
+sub CheckStorageOwner(a as String,b as String,legacy as String)
+    PrepareStorage(a,legacy)
+    ArrangeStorage(a,"first")
+    SavePendingLive()
+    prior = m.registry.data.lastLiveScopedV1
+    replacement = FormatJson([{scope:a,provider:"provider",categoryId:"7",channelId:"shared",channelCode:"first",protected:false},{scope:b,provider:"provider",categoryId:"9",channelId:"shared",channelCode:"new-b",protected:false}])
+    beforeWrites = m.registry.writes
+    beforeFlushes = m.registry.flushes
+    m.registry.replaceAfterRead = replacement
+    ArrangeStorage(a,"next")
+    SavePendingLive()
+    check_value("Stale last channel mutation preserves concurrent owner",true,m.registry.data.lastLiveScopedV1=replacement and m.registry.writes=beforeWrites and m.registry.flushes=beforeFlushes and m.historyCalls=1)
+    m.registry.data.lastLiveScopedV1=prior
+    m.registry.replaceOnFlush=replacement
+    beforeWrites=m.registry.writes
+    beforeFlushes=m.registry.flushes
+    ArrangeStorage(a,"next")
+    SavePendingLive()
+    check_value("Last channel flush conflict preserves replacement",true,m.registry.data.lastLiveScopedV1=replacement and m.registry.writes=beforeWrites+1 and m.registry.flushes=beforeFlushes+1)
+    check_value("Last channel conflict withdraws recovery marker",true,LastLiveLoad()=invalid and m.startupRecord=invalid and m.lastSavedSignature="" and m.historyCalls=1)
+    m.scope=b
+    check_value("Last channel conflict cannot be reused by successor",invalid,LastLiveLoad())
+    m.lastLivePersistenceSuspended=false
+    loaded=LastLiveLoad()
+    check_value("Fresh runtime reads only successor's last channel",true,loaded<>invalid and loaded.channelCode="new-b")
 end sub

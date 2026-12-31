@@ -180,6 +180,7 @@ run_directed run_vod_favorites home-green
 run_directed run_vod_favorites recent-live-green
 run_directed run_vod_favorites direct-key-green
 run_directed run_vod_favorites storage-green
+run_directed run_vod_favorites storage-owner-green
 run_directed run_vod_favorites overview-green
 run_directed run_vod_favorites overview-focus-green
 run_directed run_vod_favorites overview-read-green
@@ -198,6 +199,7 @@ run_directed run_live_recovery_transition direct-green
 run_directed run_live_warm_origin_retry watchdog
 run_directed run_last_live_scope green
 run_directed run_last_live_scope storage-green
+run_directed run_last_live_scope owner-green
 run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
@@ -309,6 +311,7 @@ run_directed run_history_list_identity legacy-restrictions
 run_directed run_history_list_identity restriction-contract
 run_directed run_history_list_identity confirmed-live
 run_directed run_history_list_identity confirmed-storage-green
+run_directed run_history_list_identity owner-green
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green
