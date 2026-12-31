@@ -2752,3 +2752,23 @@ FAIL y GREEN 18/18; cuatro oráculos vecinos independientes
 demuestra disponibilidad ni respuesta del proveedor real,
 recuperación en Roku físico o aceptación. Mantener CI exacta
 y admisión del laboratorio independientes.
+
+Recepción y controles posteriores al PR 66
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El merge ``27f945e5a0079c95dc5e2e776267335639bbee19`` conserva
+el árbol del candidato del PR #66; su CI posterior 52894227879
+terminó PASS, distinta de la CI del candidato 52893817264.
+La recepción de 112 commits originales no adjudica H01–H38 ni
+completa los 27 criterios de alcance. La RTM permanece VISTA PREVIA.
+
+QUAL-01: el corte local 3e1abdc1 contiene 23 commits desde el merge.
+La incidencia del merge 56b162a6 del PR #58 conserva CI del
+candidato 52801249455 PASS y CI posterior 52801953267 FAIL.
+El fallo de identidad corresponde al merge histórico alojado, no al
+trabajo nuevo; exige revisión individual de Dirección, no una
+excepción general de Git Gate. Ver :doc:`../engineering/ci-cd`.
+
+LAB-0014 sigue NO-GO. La construcción de otro corte exige su propia
+admisión, pruebas, procedencia y huellas; ni la CI ni el análisis
+local acreditan instalación, reproducción o aceptación física.
