@@ -93,6 +93,36 @@ function ResumeVodSeasonNumber(row as Object) as Dynamic
     return number
 end function
 
+function ResumeVodSeasonDirectory(ad as Object, current as Object) as Object
+    ' La relación sólo procede del directorio del padre exacto, nunca de IDs inferidos.
+    fallback = {seasons:[current],index:0}
+    directory = ad.sameSeasonSeriesList
+    if Type(directory) <> "roArray" or directory.Count() = 0 or directory.Count() > 100 then return fallback
+    key = current.key
+    if key = "" or Len(key) > 5 or Val(key) < 1 then return fallback
+    seenIds = {} : seenIds.SetModeCaseSensitive()
+    seenNumbers = {}
+    found = false
+    seasons = [current]
+    for each descriptor in directory
+        if Type(descriptor) <> "roAssociativeArray" or not HasPlayableEpisodeId(descriptor.contentId) then return fallback
+        id = SafeStr(descriptor.contentId)
+        number = ResumeVodSeasonNumber(descriptor)
+        if not WatchContextId(id) or number = invalid or number = "" or Len(number) > 5 or Val(number) < 1 then return fallback
+        if seenIds.DoesExist(id) or seenNumbers.DoesExist(number) then return fallback
+        seenIds[id] = true : seenNumbers[number] = true
+        if not VodCatalogRowContextAllowed(descriptor) then return fallback
+        if id = current.seasonId
+            if number <> key or not IsAvailableVodSeasonRow(descriptor) then return fallback
+            found = true
+        else if Val(number) = Val(key) + 1 and IsAvailableVodSeasonRow(descriptor)
+            seasons.Push({seasonId:id,key:number,name:"Temporada "+number,loaded:false,episodes:[]})
+        end if
+    end for
+    if not found then return fallback
+    return {seasons:seasons,index:0}
+end function
+
 function BuildVodResumeSeasonSnapshot(request as Object, data as Dynamic) as Dynamic
     if Type(data) <> "roAssociativeArray" then return invalid
     ad = data.assetData
@@ -139,7 +169,9 @@ function BuildVodResumeSeasonSnapshot(request as Object, data as Dynamic) as Dyn
         if SafeStr(rows[i].contentId) = request.child then currentIndex = i
     end for
     if currentIndex < 0 then return invalid
-    return {child:request.child,parent:request.parent,epoch:request.epoch,serial:request.serial,scope:request.scope,catalogContext:request.catalogContext,detail:ad,season:{seasonId:request.parent,key:seasonNumber,name:"Episodios",loaded:true,episodes:rows},index:currentIndex}
+    season = {seasonId:request.parent,key:seasonNumber,name:"Episodios",loaded:true,episodes:rows}
+    related = ResumeVodSeasonDirectory(ad,season)
+    return {child:request.child,parent:request.parent,epoch:request.epoch,serial:request.serial,scope:request.scope,catalogContext:request.catalogContext,detail:ad,season:season,seasons:related.seasons,seasonIndex:related.index,index:currentIndex}
 end function
 
 sub OnVodResumeSeasonResponse(event as Object)
@@ -159,7 +191,7 @@ sub OnVodResumeSeasonResponse(event as Object)
     m.vodResumeSeasonSnapshot = snapshot
     navigation = BuildVodEpisodeNavigation(request.child,request.parent,request.epoch)
     navigation.resumeSerial = request.serial
-    if navigation.nextId = invalid or navigation.nextId = "" then navigation.resumeState = "no-next"
+    if navigation.nextPending <> true and (navigation.nextId = invalid or navigation.nextId = "") then navigation.resumeState = "no-next"
     m.player.episodeNavigation = navigation
 end sub
 

@@ -5,14 +5,14 @@ import {existsSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","near-end-red","near-end-green","episode-modal-red","episode-modal-green","provider-season-red","resume-season-red","resume-status-red"].includes(phase));
+assert.ok(["green","near-end-red","near-end-green","episode-modal-red","episode-modal-green","provider-season-red","resume-season-red","resume-status-red","resume-boundary-red"].includes(phase));
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const resumePath = join(source,"components/HomeScreen/VodResumeSeason.brs");
 const resumeModule = existsSync(resumePath) ? readFileSync(resumePath,"utf8") : "";
 const resume = (resumeModule || home).includes("sub StartVodResumeSeason(");
 const combined = home+"\n"+resumeModule;
 if (resumeModule) assert.match(readFileSync(join(source,"components/HomeScreen/HomeScreen.xml"),"utf8"),/pkg:\/components\/HomeScreen\/VodResumeSeason\.brs/);
-const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading"] : []),...(resume ? ["RetireVodResumeSeasonRequest","RetireVodResumeSeason","VodResumeSeasonCurrent","StartVodResumeSeason","ResumeVodSeasonNumber","BuildVodResumeSeasonSnapshot","OnVodResumeSeasonResponse","OnVodResumeSeasonError"] : []),"BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function StartVodEpisodeSeasonRequest(") ? ["StartResolvedVodEpisode","StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest","OnVodEpisodeSeasonCancel","OnVodEpisodeSeasonResponse","OnVodEpisodeSeasonError","FinishVodEpisodeSeasonRequest"] : []),...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","OnVodNextEpisodeChoice","RetireVodDetailWarning"] : []),...(home.includes("sub OnVodNextEpisodeTimer(") ? ["ArmVodNextEpisodeTimer","RetireVodNextEpisodeTimer","OnVodNextEpisodeTimer","FinishVodNextEpisodeChoice","VodNextEpisodeCountdownText"] : [])].map(name=>{
+const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading",...(resumeModule.includes("function ResumeVodSeasonDirectory(") ? ["ResumeVodSeasonDirectory"] : [])] : []),...(resume ? ["RetireVodResumeSeasonRequest","RetireVodResumeSeason","VodResumeSeasonCurrent","StartVodResumeSeason","ResumeVodSeasonNumber","BuildVodResumeSeasonSnapshot","OnVodResumeSeasonResponse","OnVodResumeSeasonError"] : []),"BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function StartVodEpisodeSeasonRequest(") ? ["StartResolvedVodEpisode","StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest","OnVodEpisodeSeasonCancel","OnVodEpisodeSeasonResponse","OnVodEpisodeSeasonError","FinishVodEpisodeSeasonRequest"] : []),...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","OnVodNextEpisodeChoice","RetireVodDetailWarning"] : []),...(home.includes("sub OnVodNextEpisodeTimer(") ? ["ArmVodNextEpisodeTimer","RetireVodNextEpisodeTimer","OnVodNextEpisodeTimer","FinishVodNextEpisodeChoice","VodNextEpisodeCountdownText"] : [])].map(name=>{
   const match=combined.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(match,name);
   return match[0].replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeNextDialog()").replace('CreateObject("roSGNode", "Timer")', "FakeNextTimer()");
@@ -20,7 +20,8 @@ const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading"]
 if(home.includes("VodNearEndWasCancelled(")) code.push(readFileSync(join(source,"components/HomeScreen/HomeVodNearEndNotice.brs"),"utf8"));
 const portal=readFileSync(join(source,"source/PortalService/PortalSessionState.brs"),"utf8");
 code.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?^end function/m)[0]);
-code.push(`function IncludeResumeSeasonCases() as Boolean\nreturn ${phase==="green" || phase==="resume-season-red" || phase==="resume-status-red"}\nend function`,
+code.push(`function IncludeResumeBoundary() as Boolean\nreturn ${phase==="green" || phase==="resume-boundary-red"}\nend function`,
+  `function IncludeResumeSeasonCases() as Boolean\nreturn ${phase==="green" || phase==="resume-season-red" || phase==="resume-status-red"}\nend function`,
   `function IncludeResumeSeasonHydration() as Boolean\nreturn ${(phase==="green" || phase==="resume-status-red") && resume}\nend function`,
   `function IncludeProviderSeasonCases() as Boolean\nreturn ${phase==="green" || phase==="provider-season-red" || phase==="resume-status-red"}\nend function`,
   `function IncludeEpisodeModalCases() as Boolean\nreturn ${phase.startsWith("episode-modal-")}\nend function`,
@@ -36,9 +37,10 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?123:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?145:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84);
   if(phase==="provider-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
   else if(phase==="episode-modal-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,4);
+  else if(phase==="resume-boundary-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,13);
   else if(phase==="resume-status-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
   else if(phase==="resume-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,1);
   else if(phase==="near-end-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,1);
