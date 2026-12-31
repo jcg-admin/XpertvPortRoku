@@ -79,8 +79,12 @@ function HistoryArtworkSafeUri(selected as Object) as Dynamic
             if query > 0 then base = Left(url,query-1)
             if base <> "" and VodCacheArtwork(base)
                 safe = true
-                for each bad in ["@","#"," ","\",Chr(9),Chr(10),Chr(13)]
+                for each bad in ["@","#"," ","\"]
                     if Instr(1,url,bad) > 0 then safe = false
+                end for
+                for index = 1 to Len(url)
+                    code = Asc(Mid(url,index,1))
+                    if code < 32 or code = 127 then safe = false : exit for
                 end for
                 if safe and IsSafeArtworkHost(UrlHost(base)) then return url
             end if
@@ -127,7 +131,16 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
     if CurrentWatchScope() <> scope or Type(data) <> "roAssociativeArray" then return invalid
     if Type(data.assetData) = "roAssociativeArray"
         if data.contentId <> invalid and HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+        if data.type <> invalid and HistoryDescriptorId(data.type) <> target.itemType then return invalid
         if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
+        for each field in ["seasonId","seriesContentId"]
+            if data[field] <> invalid
+                outerParent = HistoryDescriptorId(data[field])
+                if outerParent = invalid then return invalid
+                if target.episode and outerParent <> target.parent then return invalid
+                if data.assetData[field] <> invalid and HistoryDescriptorId(data.assetData[field]) <> outerParent then return invalid
+            end if
+        end for
         data = data.assetData
     else if data.assetData <> invalid
         return invalid
@@ -491,6 +504,7 @@ function HistoryArtworkStrictRows(data as Dynamic, fields as Object) as Dynamic
     ' No elegir entre aliases contradictorios ni descartar una fila ajena
     ' antes de verificar unicidad. Una respuesta parcial no acredita logos.
     if Type(data) <> "roAssociativeArray" then return invalid
+    if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
     rows = invalid
     for each field in fields
         if data.DoesExist(field)
