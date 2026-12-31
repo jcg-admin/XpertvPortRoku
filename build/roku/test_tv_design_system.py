@@ -52,10 +52,10 @@ class TelevisionDesignSystemTest(unittest.TestCase):
         focus = rgb(self.tokens["ThemeFocusColor"])
         self.assertGreater(focus[2], focus[0])
         self.assertLess(focus[2] - focus[1], .35)
-        declaration = ElementTree.parse(LIBRARY / "components/FocusFrame.xml")
+        declaration = ElementTree.parse(LIBRARY / "components/FocusFrame/FocusFrame.xml")
         for edge in declaration.findall(".//Rectangle"):
             self.assertEqual(edge.attrib["color"], "0x" + self.tokens["ThemeFocusColor"])
-        self.assertIn("ThemeFocusColor()", (LIBRARY / "components/FocusFrame.brs").read_text())
+        self.assertIn("ThemeFocusColor()", (LIBRARY / "components/FocusFrame/FocusFrame.brs").read_text())
 
     def test_favorite_accent_is_blue_and_legible_with_dark_text(self):
         selected = rgb(self.tokens["THEME_GOLD"])

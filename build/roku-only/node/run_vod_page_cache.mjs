@@ -9,6 +9,7 @@ const [source,brs]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
+const portal=readFileSync(join(source,"source/PortalService/PortalSessionState.brs"),"utf8");
 const code=["CurrentVodPageCacheKey","RememberVodPageCache","RestoreVodPageCache","StoreCatalogCacheEntry","IsHomeShelf"].map(n=>routine(home,n)).filter(Boolean);
 if (!routine(home,"CurrentVodPageCacheKey")) code.push(`function CurrentVodPageCacheKey() as Dynamic
  return invalid
@@ -18,6 +19,7 @@ end sub
 function RestoreVodPageCache(now as Integer) as Boolean
  return false
 end function`);
+code.push(routine(portal,"CurrentPortalCatalogContext"));
 code.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),routine(context,"IsWatchScope"),routine(home,"LoadItemsForCurrentCategory"),routine(home,"OnVodPageResp"),routine(home,"OnVodPageError"),routine(home,"FinishVodPageFailure"),routine(home,"RetryFailedVodPage"),routine(home,"ChooseCat"),routine(home,"RetireCatalogItemTask").replace("sub RetireCatalogItemTask()","sub RetireCatalogItemTask()\n    m.retired++"),readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"));
 for (const name of ["VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","HasCurrentVodCacheFocus","EnsureRowVisible","MarkVodCacheRetry"]) {
  const block=routine(home,name);
@@ -37,8 +39,18 @@ if (routine(home,"VodCacheFocusId")) {
  assert.match(enter,/id = "home" and not retainedCached/);
  assert.match(routine(home,"EnsureRowVisible"),/RememberVodCacheFocus\(\)/);
 }
-assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("VodPageValidationError("));
-assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveVodPageProgress("));
+if (process.argv[4] === "boundary-red") {
+ assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("VodPageValidationError("));
+ assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("ResolveVodPageProgress("));
+} else {
+ const admission=routine(readFileSync(join(source,"source/VodCatalogPageData.brs"),"utf8"),"ResolveVodPageAdmission");
+ assert.ok(admission);
+ assert.ok(admission.indexOf("VodPageValidationError(") < admission.indexOf("MergeVodPageRows("));
+ assert.ok(response.indexOf("ResolveVodPageAdmission(") >= 0);
+ assert.ok(response.indexOf("RememberVodPageCache(") > response.indexOf("admission.acceptedPage"));
+ assert.ok(response.indexOf("admission.acceptedPage") > response.indexOf('admission.state = "partial"'));
+ assert.doesNotMatch(response,/\.assetList|\.totalSize|MergeVodPageRows\(|ResolveVodPageProgress\(/);
+}
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
 try {
  const script=join(work,"Probe.brs");
@@ -48,5 +60,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(34).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "boundary-red" ? [...Array(41).fill("PASS"),"FAIL","PASS","FAIL","PASS","PASS","PASS"] : process.argv[4] === "provider-red" ? [...Array(38).fill("PASS"),...Array(3).fill("FAIL")] : process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(47).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

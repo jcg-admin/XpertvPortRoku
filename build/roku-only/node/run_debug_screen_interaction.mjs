@@ -32,7 +32,7 @@ try {
     assert.equal(result.stderr,"");
     console.log(result.stdout);
     const rows=[...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-    assert.equal(rows.length,phase==="reset-green"?15:13);
+    assert.equal(rows.length,phase==="reset-green"?18:16);
     if (phase==="red") assert.ok(rows.includes("FAIL"));
-    else assert.deepEqual(rows,Array(phase==="reset-green"?15:13).fill("PASS"));
+    else assert.deepEqual(rows,Array(phase==="reset-green"?18:16).fill("PASS"));
 } finally {rmSync(lab,{recursive:true,force:true});}

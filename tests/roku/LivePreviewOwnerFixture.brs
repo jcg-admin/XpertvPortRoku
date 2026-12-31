@@ -392,6 +392,38 @@ sub CheckLiveDialogOwnership()
     m.top.focus = false
     OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
     check_value("Replaced keyboard cannot steal focus or commit stale filter",true,m.liveSearchDialog = invalid and m.top.globalScene.dialog.IsSameNode(replacement) and not m.top.focus and not LiveCategorySearchActive())
+
+    PreparePreview(false)
+    m.fixtureNoWatchScope = true
+    m.fixturePortalContext = "provider-one"
+    m.region = "grid"
+    m.top = {GetScene:LiveSearchScene,SetFocus:LiveSearchFocus,focus:false,globalScene:{}}
+    HandleRemoteKey("up")
+    check_value("Direct access Live catalog offers local search without persistence identity",true,m.region = "live_search")
+    ApplyLiveCategorySearch("candidate")
+    check_value("Direct access filters existing channels without tuning",true,LiveCategorySearchActive() and m.gridIdx = 1 and m.items.Count() = 2 and m.opened.Count() = 0)
+    HandleRemoteKey("up")
+    HandleRemoteKey("OK")
+    owner = m.liveSearchDialog
+    check_value("Direct access keyboard is owned by current provider",true,owner<>invalid)
+    if owner<>invalid
+        dlg = owner.node
+        dlg.text = "active"
+    end if
+    m.fixturePortalContext = "provider-two"
+    check_value("Different technical provider cannot inherit prior category query",true,not LiveCategorySearchActive())
+    m.top.focus = false
+    if owner<>invalid
+        OnLiveCategorySearchButton({node:dlg,GetRoSGNode:LiveSearchNode,button:0,GetData:LiveSearchButton})
+        OnLiveCategorySearchClosed({node:dlg,GetRoSGNode:LiveSearchNode,closed:true,GetData:LiveSearchClosedValue})
+    end if
+    check_value("Retired provider keyboard cannot publish text or reclaim focus",true,m.liveSearchDialog=invalid and not LiveCategorySearchActive() and not m.top.focus)
+    m.fixturePortalUnavailable = true
+    ApplyLiveCategorySearch("active")
+    check_value("Unavailable provider context cannot start an owned filter",true,not LiveCategorySearchActive())
+    m.fixtureNoWatchScope = false
+    m.fixturePortalContext = invalid
+    m.fixturePortalUnavailable = false
 end sub
 
 function CountLiveFocus(group as Object, width as Integer, height as Integer) as Integer

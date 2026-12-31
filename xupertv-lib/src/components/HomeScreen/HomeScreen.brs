@@ -80,7 +80,8 @@ sub init()
     m.favoritesScope = invalid
     m.catCache    = {}
     m.itemCache   = {}
-    m.vodCodecCache = CodecCache_Load()
+    m.vodCodecCache = CodecCache_Load(true)
+    m.codecCacheLoaded = true
     m.vodAudioCache = {}
     m.activeVodCodecKey = ""
     m.codecWarningDlg = invalid
@@ -339,10 +340,13 @@ sub SetGridError(context as String, detail as Dynamic)
     RenderGrid()
 end sub
 sub LoadCategoriesForSection(retrying = false as Boolean)
+    m.liveColumnsPartial = false
+    m.liveItemsPartial = false
     m.retryColumns = false
     m.columnsRetried = retrying
     if m.catTask <> invalid then m.catTask.control = "STOP"
     m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
     m.seriesMode      = false
     m.seriesContentId = ""
     m.savedGrid       = invalid
@@ -370,10 +374,11 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     if nav.id = "search"
         m.categories = []
         if not RestoreSearchNavigation()
-            if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+            if m.searchViewScopeBound = true and SearchViewContextChanged()
                 m.searchQuery = ""
                 m.lastSearch = invalid
                 m.searchViewScopeBound = false
+                m.searchViewCatalogContext = invalid
             end if
             m.rawItems = [] : m.items = []
             m.gridIdx = 0 : m.rowOffset = 0
@@ -452,7 +457,9 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     columnsTask = m.catTask
     responseObserved = columnsTask.ObserveField("rawResp", "OnCategoriesResp")
     errorObserved = columnsTask.ObserveField("error", "OnCategoriesError")
-    if nav.id = "vivo" and (responseObserved <> true or errorObserved <> true)
+    catalogContext = invalid
+    if nav.id = "vivo" then catalogContext = CurrentPortalCatalogContext()
+    if nav.id = "vivo" and (responseObserved <> true or errorObserved <> true or catalogContext = invalid)
         m.catTask = invalid
         columnsTask.UnobserveField("rawResp")
         columnsTask.UnobserveField("error")
@@ -460,6 +467,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         SetGridError("columns", "operation_unavailable")
         return
     end if
+    m.activeColumnCatalogContext = catalogContext
     columnsTask.control = "RUN"
 end sub
 function LiveCategoryArray(value as Dynamic) as Boolean
@@ -469,20 +477,65 @@ function LiveCategoryArray(value as Dynamic) as Boolean
     end for
     return true
 end function
-function AdmitLiveCatalogRows(value as Dynamic) as Dynamic
-    if not LiveCategoryArray(value) then return invalid
-    rows = []
-    for each row in value
-        if CatalogRowLocalScopeAllowed(row) then rows.Push(row)
+function ResolveLiveCatalogAdmission(data as Dynamic, listFields as Object) as Object
+    ' Categorías y canales comparten la admisión de sus aliases. El resultado
+    ' no decide foco, inicio, caché, mensajes ni estado del renderer.
+    if Type(data) <> "roAssociativeArray" then return {state:"invalid", detail:"invalid_response"}
+    explicitEmpty = false
+    partial = invalid
+    for each key in listFields
+        candidate = data[key]
+        if Type(candidate) = "roArray"
+            if candidate.Count() = 0
+                explicitEmpty = true
+            else
+                rows = []
+                for each row in candidate
+                    if Type(row) = "roAssociativeArray"
+                        if CatalogRowLocalScopeAllowed(row) then rows.Push(row)
+                    end if
+                end for
+                ' Filtrar ámbitos ajenos no es un error de transporte. Una
+                ' lista sólo contradictoria/malformada nunca prueba vacío.
+                if rows.Count() > 0
+                    if LiveCategoryArray(candidate)
+                        return {state:"complete", detail:"", rows:rows}
+                    else if partial = invalid
+                        partial = {state:"partial", detail:"invalid_list", rows:rows}
+                    end if
+                end if
+            end if
+        end if
     end for
-    ' Una lista con sólo propietarios contradictorios no es una respuesta vacía.
-    if value.Count() > 0 and rows.Count() = 0 then return invalid
-    return rows
+    ' Conservar la prioridad histórica de cualquier alias completo no vacío.
+    if partial <> invalid then return partial
+    if explicitEmpty then return {state:"complete", detail:"", rows:[]}
+    return {state:"invalid", detail:"invalid_list"}
+end function
+function TakeLiveColumnsTask(event as Object) as Boolean
+    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return false
+    if m.NAV[m.navIdx].id <> "vivo" then return false
+    owner = m.catTask
+    context = m.activeColumnCatalogContext
+    m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
+    owner.UnobserveField("rawResp")
+    owner.UnobserveField("error")
+    if context = invalid or context <> CurrentPortalCatalogContext()
+        ' El proveedor retirado no puede publicar categorías ni renovar sesión.
+        m.categories = [] : m.items = []
+        m.catCache = {} : m.itemCache = {}
+        m.catCacheOrder = [] : m.itemCacheOrder = []
+        m.liveCatalogCacheStamps = invalid
+        m.gridIdx = 0 : m.rowOffset = 0 : m.catIdx = 0
+        m.liveColumnsPartial = false : m.liveItemsPartial = false
+        SetGridError("columns", "context_changed")
+        return false
+    end if
+    return true
 end function
 sub OnCategoriesResp(event as Object)
-    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
-    if m.NAV[m.navIdx].id <> "vivo" then return
-    m.catTask = invalid
+    if not TakeLiveColumnsTask(event) then return
     raw = event.GetData()
     status = {renewing: false}
     data = Api_ParseOp(raw, status)
@@ -491,24 +544,18 @@ sub OnCategoriesResp(event as Object)
         SetGridError("columns", "invalid_response")
         return
     end if
-    cats = []
-    if Type(data) <> "roAssociativeArray"
-        SetGridError("columns", "invalid_response")
+    admission = ResolveLiveCatalogAdmission(data, ["childColumnList", "list"])
+    if admission.state = "invalid"
+        SetGridError("columns", admission.detail)
         return
     end if
-    childRows = AdmitLiveCatalogRows(data.childColumnList)
-    listRows = AdmitLiveCatalogRows(data.list)
-    hasChildren = childRows <> invalid
-    hasList = listRows <> invalid
-    if hasChildren then cats = childRows
-    if hasList and cats.Count() = 0 then cats = listRows
-    if not hasChildren and not hasList
-        SetGridError("columns", "invalid_list")
-        return
-    end if
+    cats = admission.rows
+    m.liveColumnsPartial = admission.state = "partial"
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
+    if not m.liveColumnsPartial
+        m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
+    end if
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -523,9 +570,7 @@ sub OnCategoriesResp(event as Object)
     LoadItemsForCurrentCategory()
 end sub
 sub OnCategoriesError(event as Object)
-    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
-    if m.NAV[m.navIdx].id <> "vivo" then return
-    m.catTask = invalid
+    if not TakeLiveColumnsTask(event) then return
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
@@ -769,6 +814,9 @@ end sub
 function CurrentVodPageCacheKey() as Dynamic
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return invalid
+    ' La persistencia local no identifica la configuración técnica.
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return invalid
     if m.NAV = invalid or m.categories = invalid then return invalid
     if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
     nav = m.NAV[m.navIdx]
@@ -778,7 +826,7 @@ function CurrentVodPageCacheKey() as Dynamic
     tag = m.categories[m.catIdx].tag
     if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
     if Len(tag) > 128 or nav.vodCol = invalid then return invalid
-    return FormatJson([scope,nav.id,nav.vodCol,tag])
+    return FormatJson([scope,catalogContext,nav.id,nav.vodCol,tag])
 end function
 
 function VodCacheFocusId(row as Dynamic) as String
@@ -963,38 +1011,32 @@ sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     cacheKey = m.vodPageRequestKey
-    if cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey() then return
+    contextChanged = cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey()
     m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
     finishedTask.UnobserveField("error")
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
-    validationError = VodPageValidationError(data, m.pendingVodPage)
-    if validationError <> ""
-        FinishVodPageFailure(validationError)
+    if contextChanged
+        FinishVodPageFailure("context_changed")
         return
     end if
-    newItems = data.assetList
-    previousCount = m.rawItems.Count()
-    if m.vodRetryInFlight = true
-        MergeRetriedVodPageRows(m.rawItems, newItems)
-    else
-        MergeVodPageRows(m.rawItems, newItems)
+    retryingPartial = m.vodRetryInFlight = true
+    admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), m.pendingVodPage, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
+    if admission.state = "invalid"
+        FinishVodPageFailure(admission.detail)
+        return
     end if
-    if HasMalformedVodPageRows(newItems)
+    m.rawItems = admission.rows
+    if admission.state = "partial"
         ' Conservar las filas válidas, pero no avanzar ni almacenar una página incompleta.
         ApplyVodFilter(true)
-        FinishVodPageFailure("invalid_list")
+        FinishVodPageFailure(admission.detail)
         RenderHeader() : RenderGrid()
         return
     end if
-    m.vodPage = m.pendingVodPage
-    progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
-    m.vodTotal = progress.total
-    retryingPartial = m.vodRetryInFlight = true
+    m.vodPage = admission.acceptedPage
+    m.vodTotal = admission.total
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     if cacheKey <> invalid then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
@@ -1005,7 +1047,7 @@ sub OnVodPageResp(event as Object)
     MaybeEnterPending()
     if retryingPartial or m.vodTotal = invalid then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
-    if not progress.advanced then return
+    if not admission.advanced then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
         if m.vodAutoFetchCount = invalid then m.vodAutoFetchCount = 0
         if m.vodAutoFetchCount < 25
@@ -1023,12 +1065,16 @@ end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
-    if m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey() then return
+    contextChanged = m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey()
     m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
     finishedTask.UnobserveField("error")
+    if contextChanged
+        FinishVodPageFailure("context_changed")
+        return
+    end if
     if Api_LicenseGone(event.GetData()) then return
     FinishVodPageFailure(event.GetData())
 end sub
@@ -1037,6 +1083,18 @@ sub FinishVodPageFailure(detail as Dynamic)
     m.vodLoadingMore = false
     m.vodRetryInFlight = false
     m.itemTask = invalid
+    if detail = "context_changed"
+        ' Un resultado del ámbito retirado no autoriza conservar sus filas o cursor.
+        m.vodCacheActiveKey = invalid
+        m.vodFailedPage = invalid
+        m.pendingVodPage = invalid
+        m.vodPage = 0
+        m.vodTotal = invalid
+        m.rawItems = [] : m.items = []
+        m.gridIdx = 0 : m.rowOffset = 0
+        m.pendingEnter = false
+        RenderHeader()
+    end if
     if m.rawItems.Count() = 0
         SetGridError("filter", detail)
     else
@@ -1093,6 +1151,7 @@ sub MaybeLoadMoreVod()
     end if
 end sub
 sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
+    m.liveItemsPartial = false
     if allowReuse and m.itemTask <> invalid and m.vodPageRequestKey <> invalid
         if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
     end if
@@ -1214,9 +1273,16 @@ function ReadLiveCatalogCacheEntry(cache as Object, key as String, kind as Strin
     stamp = invalid
     if m.liveCatalogCacheStamps <> invalid then stamp = m.liveCatalogCacheStamps[kind + ":" + key]
     scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
+    ' Una consulta de otro proveedor no debe consumir ni invalidar la entrada.
+    if catalogContext = invalid or not IsWatchScope(scope) then return invalid
+    if stamp <> invalid
+        if stamp.catalogContext <> invalid and stamp.catalogContext <> catalogContext then return invalid
+        if stamp.scope <> invalid and stamp.scope <> scope then return invalid
+    end if
     valid = false
     if stamp <> invalid
-        if IsWatchScope(scope) and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
+        if stamp.catalogContext = catalogContext and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
     end if
     if not valid
         cache.Delete(key)
@@ -1228,7 +1294,8 @@ end function
 
 function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as String, rows as Object, limit as Integer, kind as String, now as Integer) as Dynamic
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then return order
+    catalogContext = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or catalogContext = invalid then return order
     if rows.Count() > 512 then return order
     projected = []
     for each row in rows
@@ -1245,7 +1312,7 @@ function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as
             if cache[Mid(stampKey,Len(prefix)+1)] = invalid then m.liveCatalogCacheStamps.Delete(stampKey)
         end if
     end for
-    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,at:now}
+    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,catalogContext:catalogContext,at:now}
     return order
 end function
 
@@ -1300,29 +1367,8 @@ sub OnItemsResp(event as Object)
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
     m.activeItemCatalogContext = invalid
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    items = []
-    failure = ""
-    if Type(data) <> "roAssociativeArray"
-        failure = "invalid_response"
-    else
-        foundList = false
-        for each key in ["channelList", "liveList", "list"]
-            candidate = data[key]
-            if candidate <> invalid
-                ' Categorías y canales usan registros de catálogo con la misma forma.
-                admitted = AdmitLiveCatalogRows(candidate)
-                if admitted <> invalid
-                    foundList = true
-                    items = admitted
-                    if items.Count() > 0 then exit for
-                end if
-            end if
-        end for
-        if not foundList then failure = "invalid_list"
-    end if
-    if failure <> ""
+    admission = ResolveLiveCatalogAdmission(Api_ParseOp(event.GetData()), ["channelList", "liveList", "list"])
+    if admission.state = "invalid"
         if m.startupActive = true
             if TryNextStartupCategory() then return
             m.startupActive = false
@@ -1332,11 +1378,13 @@ sub OnItemsResp(event as Object)
             m.fullPanelMode = "categories"
             RenderFullLivePanel()
         end if
-        SetGridError("channelList", failure)
+        SetGridError("channelList", admission.detail)
         return
     end if
-    m.items     = items
-    if cacheKey <> invalid and cacheKey <> ""
+    items = admission.rows
+    m.liveItemsPartial = admission.state = "partial"
+    m.items = items
+    if not m.liveItemsPartial and cacheKey <> invalid and cacheKey <> ""
         m.itemCacheOrder = RememberLiveCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12, "items", CreateObject("roDateTime").AsSeconds())
     end if
     m.gridIdx   = 0
@@ -1731,12 +1779,8 @@ function InjectFavCategory(cats as Object) as Object
     return out
 end function
 sub RefreshFavCategoryLabel()
-    if m.catCache <> invalid and m.catCache["vivo"] <> invalid
-        vivoCats = m.catCache["vivo"]
-        if vivoCats.Count() > 0 and IsFavCat(vivoCats[0])
-            vivoCats[0].name = "Favoritos (" + m.favList.Count().ToStr() + ")"
-        end if
-    end if
+    ' La etiqueta local se refresca al mostrar categorías, no en snapshots
+    ' reutilizables que pueden pertenecer a otra configuración.
     if m.categories <> invalid and m.categories.Count() > 0 and IsFavCat(m.categories[0]) and m.NAV[m.navIdx].id = "vivo"
         m.categories[0].name = "Favoritos (" + m.favList.Count().ToStr() + ")"
     end if
@@ -2046,6 +2090,9 @@ sub RenderRail()
             icon.opacity = 0.85
             lbl.color = THEME_TEXT()
         end if
+        ' El marco y la superficie conservan el foco compacto; no superponer
+        ' el indicador decorativo sobre el icono cuando ambos ocupan el mismo espacio.
+        focus.visible = not compact
         ' En el menú compacto sólo la fila enfocada revela su nombre.
         ' El icono permanece centrado cuando no se está explorando la fila.
         lbl.visible = not compact or focused
@@ -2058,14 +2105,27 @@ sub RenderRail()
             lbl.width = rowWidth - 44
             lbl.height = 54
             lbl.horizAlign = "left"
-            lbl.font = ThemeFont(16,true)
+            ' Dos renglones de 18 px efectivos dentro de la fila de 54 px.
+            lbl.wrap = true
+            lbl.maxLines = 2
+            lbl.font = ThemeFont(15,true)
         else
             icon.translation = [22,13]
             lbl.translation = [62,0]
             lbl.width = 180
             lbl.height = 54
             lbl.horizAlign = "left"
+            lbl.wrap = false
+            lbl.maxLines = 1
             lbl.font = ThemeFont(24,true)
+            ' El contador de favoritos puede ser más largo que el nombre del menú.
+            if i = 2 and lbl.text <> invalid
+                if Len(lbl.text) > 9
+                    lbl.wrap = true
+                    lbl.maxLines = 2
+                    lbl.font = ThemeFont(19,true)
+                end if
+            end if
         end if
     end for
 end sub
@@ -2144,6 +2204,14 @@ sub RenderHeader()
         m.sectionSub.color = THEME_GOLD()
         m.sectionSub.text = m.uiNotice
         return
+    end if
+    if nav.id = "vivo" and m.gridState <> "loading" and m.gridState <> "error"
+        if m.liveColumnsPartial = true or m.liveItemsPartial = true
+            m.sectionSub.color = THEME_GOLD()
+            m.sectionSub.text = "Canales parciales · vuelve a elegir la categoría"
+            if m.liveColumnsPartial = true then m.sectionSub.text = "Categorías parciales · vuelve a abrir TV en vivo"
+            return
+        end if
     end if
     m.sectionSub.color = THEME_MUTED()
     count = m.items.Count()
@@ -2235,7 +2303,7 @@ sub RenderCategories()
         return
     end if
     if nav.id = "search"
-        if m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and SafeStr(m.searchQuery).Trim() <> ""
+        if m.searchViewScopeBound = true and not SearchViewContextChanged() and SafeStr(m.searchQuery).Trim() <> ""
             RenderSearchTypeTabs()
         else
             m.catRow.visible = false
@@ -2434,11 +2502,12 @@ sub RenderFullLivePanel()
         return
     end if
     m.liveCatOverlay.visible = true
-    PANEL_X = 24
+    ' Reservar margen seguro de 96 px aun durante la entrada de 52 px.
+    PANEL_X = 148
     PANEL_Y = 74
     PANEL_W = m.fullPanelWidth
     PANEL_H = 932
-    ROW_X = 44
+    ROW_X = PANEL_X + 20
     ROW_W = PANEL_W - 40
     shade = m.liveCatOverlay.CreateChild("Rectangle")
     shade.width = 1920 : shade.height = 1080 : shade.color = "0x00000070"
@@ -2611,13 +2680,16 @@ sub RenderFullLivePanel()
     end if
 end sub
 sub OpenFullLivePanel(focusFav = false as Boolean)
-    RecoveryCancel()
+    ' Abrir la guía no retira la reproducción ni sus observadores.
     m.fullPanelFavFocus = focusFav
     if m.gridState = "ready" and m.items.Count() > 0
         m.fullPanelMode = "channels"
         CalculateFullPanelWidth("channels")
-        m.fullPanelCursor = m.gridIdx
-        if m.fullPanelCursor < 0 or m.fullPanelCursor >= m.items.Count() then m.fullPanelCursor = 0
+        m.fullPanelCursor = RecoveryOwnerRow()
+        if m.fullPanelCursor < 0
+            m.fullPanelCursor = 0
+            m.fullPanelFavFocus = false
+        end if
     else
         m.fullPanelFavFocus = false
         m.fullPanelMode = "categories"
@@ -2755,7 +2827,11 @@ function CanExpandLivePreview(playingIdx as Integer) as Boolean
     if owner = invalid or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
     rowLocked = IsLocked(m.items[playingIdx])
     if rowLocked and not owner.protected then return false
-    if owner.protected or rowLocked or IsLivePreviewCategoryProtected() then return m.adultUnlocked = true
+    if owner.protected or rowLocked or IsLivePreviewCategoryProtected()
+        if m.adultUnlocked = true then return true
+        if m.liveChannelPinGrant = invalid then return false
+        return LiveChannelPinGrantMatches(owner.item) and LiveChannelPinGrantMatches(m.items[playingIdx])
+    end if
     return true
 end function
 function CanFavoriteLivePreview() as Boolean
@@ -3138,44 +3214,85 @@ function VodContentVersion(it as Object) as String
     end for
     return ""
 end function
+function VodCodecScopePrefix(itemId as String) as String
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or itemId = "" then return ""
+    context = CurrentPortalCatalogContext()
+    if Type(context) <> "String" and Type(context) <> "roString" then return ""
+    if context = "" then return ""
+    ' La configuración técnica puede cambiar sin cambiar el contexto persistente.
+    binding = WatchScopeDigest(FormatJson(["codec-cache-v1", scope, context, itemId]))
+    if not IsWatchScope(binding) then return ""
+    return binding + "|"
+end function
 function VodCodecKey(it as Object) as String
     id = ItemCode(it)
     if id = "" then return ""
-    return id + "|" + VodContentVersion(it)
+    prefix = VodCodecScopePrefix(id)
+    ' El aviso de UI conserva la identidad lógica si falta contexto;
+    ' ninguna entrada no verificada se admite en el caché.
+    if prefix = "" then return id + "|" + VodContentVersion(it)
+    return prefix + VodContentVersion(it)
 end function
+sub EnsureVodCodecCache()
+    if m.codecCacheLoaded = false
+        m.vodCodecCache = CodecCache_Load(true)
+        m.codecCacheLoaded = true
+    end if
+end sub
 function VodCodecForItem(it as Object) as String
     if it = invalid then return ""
     fromApi = Hardware_CodecFromMetadata(it)
     if fromApi <> "" then return fromApi
-    key = VodCodecKey(it)
-    if key <> "" and m.vodCodecCache[key] <> invalid then return SafeStr(m.vodCodecCache[key])
     id = ItemCode(it)
-    if id <> "" and m.vodCodecCache[id] <> invalid then return SafeStr(m.vodCodecCache[id])
+    prefix = VodCodecScopePrefix(id)
+    if prefix = "" then return ""
+    EnsureVodCodecCache()
+    key = prefix + VodContentVersion(it)
+    if m.vodCodecCache[key] <> invalid then return SafeStr(m.vodCodecCache[key])
+    if m.vodCodecCache[prefix] <> invalid then return SafeStr(m.vodCodecCache[prefix])
     return ""
 end function
 function VodCodecForPreflight(it as Object) as String
     if it = invalid then return ""
     fromApi = Hardware_CodecFromMetadata(it)
     if fromApi <> "" then return fromApi
-    id = ItemCode(it)
+    prefix = VodCodecScopePrefix(ItemCode(it))
     version = VodContentVersion(it)
-    if id = "" or version = "" then return ""
-    ' La pista por ID sin versión se conserva sólo como indicio en catálogo.
-    return SafeStr(m.vodCodecCache[id + "|" + version])
+    if prefix = "" or version = "" then return ""
+    ' La pista sin versión sólo orienta la presentación del catálogo.
+    EnsureVodCodecCache()
+    return SafeStr(m.vodCodecCache[prefix + version])
 end function
-sub SaveVodCodec(key as String, itemId as String, codec as String)
-    if codec = "" then return
-    if key <> "" then m.vodCodecCache[key] = codec
-    if itemId <> ""
-        m.vodCodecCache[itemId] = codec
-        CodecCache_Save(itemId, codec)
-    end if
-end sub
+function SaveVodCodec(key as String, itemId as String, codec as String) as Boolean
+    if codec = "" then return false
+    prefix = VodCodecScopePrefix(itemId)
+    ' La clave de la tarea o reproducción captura el contexto de origen.
+    if prefix = "" or Left(key, Len(prefix)) <> prefix then return false
+    EnsureVodCodecCache()
+    m.vodCodecCache[key] = codec
+    m.vodCodecCache[prefix] = codec
+    CodecCache_Save(prefix, codec, true)
+    return true
+end function
 sub OnDetectedVideoCodec(event as Object)
+    ' Sólo la reproducción VOD vigente puede publicar en el caché del título.
+    if m.player = invalid or m.player.visible <> true or m.livePreviewOwner <> invalid then return
+    if m.lastVodPlaybackItem = invalid or SafeStr(m.activeVodCodecKey) = "" then return
+    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
+    if m.player.vodPlaybackState <> "PLAYBACK_LOADING" and m.player.vodPlaybackState <> "PLAYBACK_PLAYING" then return
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.player) then return
+    itemId = ItemCode(m.lastVodPlaybackItem)
+    if itemId = "" or SafeStr(m.player.vodContentId) <> itemId then return
+    expectedSeries = ""
+    if m.lastVodPlaybackSeriesMode = true then expectedSeries = SafeStr(m.lastVodPlaybackSeriesId)
+    if SafeStr(m.player.vodSeriesContentId) <> expectedSeries then return
+    if VodCodecKey(m.lastVodPlaybackItem) <> m.activeVodCodecKey then return
+    ' La declaración de la licencia no acredita el formato informado por Video.
     codec = Hardware_CodecLabel(event.GetData())
-    if codec = "" then return
-    itemId = ""
-    if m.lastVodPlaybackItem <> invalid then itemId = ItemCode(m.lastVodPlaybackItem)
+    if codec = "" or codec <> Hardware_CodecLabel(m.player.detectedVideoCodec) then return
+    if codec <> Hardware_CodecLabel(m.player.detectedVideoFormat) then return
     SaveVodCodec(m.activeVodCodecKey, itemId, codec)
 end sub
 
@@ -3455,7 +3572,7 @@ sub OnCodecProbeResult(event as Object)
     codec = SafeStr(res.codec)
     if codec = "" then return
     resultKey = SafeStr(res.key)
-    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if not SaveVodCodec(resultKey, SafeStr(res.id), codec) then return
     if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
             if rt.key = resultKey
@@ -3477,7 +3594,7 @@ sub OnDetailCodecProbeResult(event as Object)
     codec = SafeStr(res.codec)
     if codec = "" then return
     resultKey = SafeStr(res.key)
-    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if not SaveVodCodec(resultKey, SafeStr(res.id), codec) then return
     if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
             if rt.key = resultKey
@@ -3545,8 +3662,10 @@ function TakeVodDetailTask(event as Object) as Boolean
     if task = invalid or source = invalid then return false
     if not source.IsSameNode(task) then return false
     requestScope = m.vodDetailTaskScope
+    requestContext = m.vodDetailTaskCatalogContext
     RetireVodDetailTask()
-    if requestScope <> CurrentWatchScope()
+    if requestScope <> CurrentWatchScope() or requestContext = invalid or requestContext <> CurrentPortalCatalogContext()
+        ' El terminal retirado no debe publicar ni reintentar la consulta.
         m.vodSeasonRequest = invalid
         m.vodDetailLoading = false
         return false
@@ -3557,6 +3676,7 @@ sub RetireVodDetailTask()
     task = m.detailTask
     m.detailTask = invalid
     m.vodDetailTaskScope = invalid
+    m.vodDetailTaskCatalogContext = invalid
     m.vodDetailTaskKey = invalid
     if task = invalid then return
     task.UnobserveField("rawResp")
@@ -3632,7 +3752,10 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     RenderVodDetail()
 end sub
 function StartVodDetailRequest(contentId as String, itemType as String, requestKey = invalid as Dynamic) as Boolean
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return false
     m.vodDetailTaskScope = CurrentWatchScope()
+    m.vodDetailTaskCatalogContext = catalogContext
     m.vodDetailTaskKey = requestKey
     m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
     if m.detailTask = invalid
@@ -4671,7 +4794,7 @@ sub OpenItem(idx as Integer)
         OpenHomeContinueItem(it)
         return
     end if
-    if nav.id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if nav.id = "search" and m.searchViewScopeBound = true and SearchViewContextChanged()
         ClearRetiredSearchView()
         return
     end if
@@ -4712,6 +4835,12 @@ sub OpenItem(idx as Integer)
         end if
     end if
     if IsLocked(it) and not m.adultUnlocked
+        if not vodContext
+            pending = CaptureLivePinOwner(idx, false)
+            if pending = invalid then return
+            m.liveChannelPinOwner = pending
+            m.pinContext = "channel"
+        end if
         m.adultPendingIdx = idx
         if not v4a10()
             PinShowCreate()   ' primera vez: crear PIN
@@ -4881,6 +5010,9 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         m.recoveryRetryUsed = false
     end if
     it = m.items[idx]
+    if m.liveChannelPinGrant <> invalid
+        if not LiveChannelPinGrantMatches(it) then m.liveChannelPinGrant = invalid
+    end if
     m.gridIdx = idx
     m.player.displayMode = Tern(fullscreen, "fullscreen", "embedded")
     m.liveFullscreen = fullscreen
@@ -5107,6 +5239,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     end if
     RecoveryCancel()
     m.livePreviewOwner = invalid
+    m.liveChannelPinGrant = invalid
     m.switchingLive = false
     m.pendingLiveSave = invalid
     m.startupPlayback = false
@@ -5189,8 +5322,12 @@ sub OnPinCreateButton(event as Object)
                 m.pinDlg = invalid
                 m.adultPin = "configured"
                 m.pinEntry1 = ""
-                v4a15()
-                UnlockAndOpenPending()
+                if v4a15()
+                    UnlockAndOpenPending()
+                else
+                    PinCancel()
+                    ShowUiNotice("PIN guardado; no se pudo verificar el control de intentos.")
+                end if
             else
                 PinScheduleReset(dlg, "Los PIN no coinciden. Repite el PIN de confirmación.")
             end if
@@ -5247,11 +5384,14 @@ sub OnPinVerifyButton(event as Object)
             if remain > 0
                 PinScheduleReset(dlg, "Demasiados intentos. Espera " + remain.ToStr() + " segundos.")
             else if v4a12(pin)
+                if not v4a15()
+                    PinScheduleReset(dlg, "No se pudo verificar el control de intentos.")
+                    return
+                end if
                 dlg.UnobserveField("buttonSelected")
                 dlg.UnobserveField("wasClosed")
                 dlg.close = true
                 m.pinDlg = invalid
-                v4a15()
                 UnlockAndOpenPending()
             else
                 remain = v4a14()
@@ -5316,13 +5456,45 @@ sub UnlockAndOpenPending()
     idx = m.adultPendingIdx
     cat = m.adultPendingCat
     context = m.pinContext
-    if context <> "voddetail" then m.adultUnlocked = true
+    liveOwner = m.liveChannelPinOwner
+    categoryOwner = m.liveCategoryPinOwner
+    m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
     owner = m.pinVodDetailOwner
     m.pinVodDetailOwner = invalid
     m.pinContext = ""
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode = ""
+    if context = "channel" or context = "fullchannel"
+        row = ResolveLivePinOwner(liveOwner)
+        if row < 0 then return
+        m.liveChannelPinGrant = liveOwner
+        m.top.SetFocus(true)
+        if context = "fullchannel" or not IsLiveSection(m.NAV[m.navIdx].id)
+            PlayLiveItem(row,true)
+        else
+            PlayLiveItem(row,false)
+            RenderGrid()
+        end if
+        return
+    end if
+    if context = "fullcategory"
+        target = ResolveFullLiveCategoryPin(categoryOwner)
+        if target < 0 then return
+        m.adultUnlocked = true
+        m.top.SetFocus(true)
+        RecoveryCancel()
+        m.catIdx = target
+        m.savedLiveCatIdx = target
+        m.fullPanelMode = "loading"
+        m.fullPanelWaiting = true
+        RenderFullLivePanel()
+        LoadItemsForCurrentCategory()
+        return
+    end if
+    if context = "" and idx < 0 and cat < 0 then return
+    if context <> "voddetail" then m.adultUnlocked = true
     m.top.SetFocus(true)
     if context = "voddetail"
         if owner = invalid or owner.scope <> CurrentWatchScope() or owner.navIdx <> m.navIdx or owner.catIdx <> m.catIdx then return
@@ -5338,20 +5510,6 @@ sub UnlockAndOpenPending()
             end if
         end for
         OpenVodDetail(item,owner)
-        return
-    end if
-    if context = "fullchannel"
-        PlayLiveItem(idx, true)
-        return
-    else if context = "fullcategory"
-        if cat >= 0 and cat < m.categories.Count()
-            m.catIdx = cat
-            m.savedLiveCatIdx = cat
-            m.fullPanelMode = "loading"
-            m.fullPanelWaiting = true
-            RenderFullLivePanel()
-            LoadItemsForCurrentCategory()
-        end if
         return
     end if
     if idx >= 0
@@ -5381,6 +5539,8 @@ sub PinCancel()
     m.adultPendingCat = -1
     m.pinMode         = ""
     m.pinVodDetailOwner = invalid
+    m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
     m.vodDetailPinGrant = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
@@ -5756,7 +5916,7 @@ sub MaybeEnterPending()
 end sub
 sub ShowSearchDialog()
     if m.searchDlg <> invalid then return
-    if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if m.searchViewScopeBound = true and SearchViewContextChanged()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
@@ -5856,6 +6016,7 @@ sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = fal
             RetireCatalogItemTask()
             outgoingColumns = m.catTask
             m.catTask = invalid
+            m.activeColumnCatalogContext = invalid
             if outgoingColumns <> invalid then outgoingColumns.control = "STOP"
             if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
         end if
@@ -6137,13 +6298,15 @@ sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Bo
 end sub
 
 function StartVodEpisodeSeasonRequest(request as Object, target as Object, automatic as Boolean) as Boolean
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return false
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog <> invalid then return false
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return false
     task = Api_OpTask("itemData", {contentId:target.seriesId,itemType:"0"})
     if task = invalid then return false
-    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
+    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,catalogContext:catalogContext,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
     if not task.ObserveField("rawResp", "OnVodEpisodeSeasonResponse") or not task.ObserveField("error", "OnVodEpisodeSeasonError") or not dlg.ObserveField("buttonSelected", "OnVodEpisodeSeasonCancel") or not dlg.ObserveField("wasClosed", "OnVodEpisodeSeasonCancel")
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6190,6 +6353,10 @@ sub OnVodEpisodeSeasonResponse(event as Object)
     sender = event.GetRoSGNode()
     if owner = invalid or sender = invalid then return
     if not owner.task.IsSameNode(sender) then return
+    if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() or owner.scope = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodPlaybackScope
+        RetireVodEpisodeSeasonRequest()
+        return
+    end if
     FinishVodEpisodeSeasonRequest(owner, Api_ParseOp(event.GetData()))
 end sub
 
@@ -6209,6 +6376,8 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
         dialogOwned = owner.dialog.IsSameNode(scene.dialog) and owner.dialog.wasClosed <> true
     end if
     RetireVodEpisodeSeasonRequest()
+    ' Un terminal o cancelación de otro contexto no controla el reproductor.
+    if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() or owner.scope = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodPlaybackScope then return
     if m.player = invalid or not m.player.visible then return
     request = owner.request
     if request.epoch <> m.vodEpisodeNavigationEpoch or request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
@@ -6286,7 +6455,7 @@ function HandleRemoteKey(key as String) as Boolean
     if IsHomeShelf("overview")
         if m.homeOverview = invalid or m.homeOverview.scope <> CurrentWatchScope() then LoadHomeOverviewShelf() : return true
     end if
-    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true and SearchViewContextChanged()
         ClearRetiredSearchView()
         return true
     end if
@@ -6703,7 +6872,10 @@ sub Move(d as String)
             else if m.gridState = "ready"
                 m.region = "grid"
                 retainedPartial = IsVodSection(m.NAV[m.navIdx].id) and m.vodFailedPage <> invalid
-                if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+                if IsHomeShelf("overview") and m.homeOverview <> invalid
+                    ' El índice lógico debe coincidir con la tarjeta del renglón enfocado.
+                    SetHomeOverviewFocus(m.homeOverview.rowIndex,m.homeOverview.cardIndex)
+                else if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
                     m.gridIdx = 0
                     m.rowOffset = 0
                 end if
@@ -6958,6 +7130,8 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    m.liveColumnsPartial = false
+    m.liveItemsPartial = false
     if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     if m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
     m.searchHistoryRequested = false
@@ -6966,6 +7140,7 @@ sub RetireCatalogContext()
     ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
     columns = m.catTask
     m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
     if columns <> invalid
         columns.UnobserveField("rawResp")
         columns.UnobserveField("error")
@@ -7029,6 +7204,7 @@ sub RetireCatalogContext()
     m.pendingVodPage = invalid
     m.searchSnapshot = invalid
     m.searchViewScope = invalid
+    m.searchViewCatalogContext = invalid
     m.searchViewScopeBound = false
     m.searchDialogScopeBound = false
     m.searchQuery = ""
@@ -7064,6 +7240,7 @@ sub RetireCatalogContext()
     m.historyScopeNeedsReload = false
     m.catalogContextNeedsReload = true
     m.vodCodecCache = {}
+    m.codecCacheLoaded = false
     m.vodAudioCache = {}
     m.favList = []
     m.favs = {}
@@ -7102,6 +7279,9 @@ sub RetirePinContext()
     m.pinMode = ""
     m.pinContext = ""
     m.pinVodDetailOwner = invalid
+    m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
+    m.liveChannelPinGrant = invalid
     m.vodDetailPinGrant = invalid
     m.adultPendingIdx = -1
     m.adultPendingCat = -1

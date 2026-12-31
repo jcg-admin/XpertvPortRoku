@@ -8,7 +8,9 @@ export function liveCatalogContextFunctions(source, blocks) {
     const contains = name => new RegExp("^\\s*(?:sub|function) " + name + "\\(", "im")
         .test([...blocks, ...result].join("\n"));
     if (!/^function LiveCatalogRequestContextCurrent\(/m.test(home)) return [];
-    for (const name of ["LiveCatalogRequestContextCurrent", "RetireCatalogItemTask"]) {
+    const names = ["LiveCatalogRequestContextCurrent", "RetireCatalogItemTask"];
+    if ([...blocks].join("\n").includes("TakeLiveColumnsTask(")) names.push("TakeLiveColumnsTask");
+    for (const name of names) {
         if (contains(name)) continue;
         const routine = home.match(new RegExp("^(sub|function) " + name +
             "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "im"));
@@ -20,4 +22,21 @@ export function liveCatalogContextFunctions(source, blocks) {
         result.push('function CurrentPortalCatalogContext() as Dynamic\n    if m.fixturePortalContextInvalid = true then return invalid\n    return "fixture"\nend function');
     }
     return result;
+}
+
+/** Incorpora la frontera real de búsqueda y simula sólo el proveedor. */
+export function searchCatalogContextFunctions(source, blocks) {
+    const body = blocks.join("\n");
+    if (!body.includes("SearchViewContextChanged(") && !body.includes("CurrentPortalCatalogContext(")) return [];
+    const extra = [];
+    if (!/^function SearchViewContextChanged\(/m.test(body) && body.includes("SearchViewContextChanged(")) {
+        const search = readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
+        const routine = search.match(/^function SearchViewContextChanged\([^\n]*\)[\s\S]*?^end function/m);
+        if (!routine) throw new Error("Missing production search context");
+        extra.push(routine[0]);
+    }
+    if (!/^function CurrentPortalCatalogContext\(/m.test(body)) {
+        extra.push('function CurrentPortalCatalogContext() as Dynamic\n    return "fixture"\nend function');
+    }
+    return extra;
 }

@@ -70,6 +70,23 @@ sub Main()
     RenderHeader()
     check_value("Leaving Live restores shared header dimensions", true,
                 m.sectionSub.width = 1200 and m.sectionSub.height = 30)
+    m.navIdx=0
+    m.gridState="ready"
+    m.uiNotice=""
+    m.liveItemsPartial=true
+    RenderHeader()
+    check_value("Partial channel status remains visible in the live header",true,m.sectionSub.visible and Instr(1,m.sectionSub.text,"Canales parciales")=1)
+    m.liveColumnsPartial=true
+    RenderHeader()
+    check_value("Partial category status distinguishes category renewal from channel renewal",true,Instr(1,m.sectionSub.text,"Categorías parciales")=1)
+    m.uiNotice="Aviso prioritario"
+    RenderHeader()
+    check_value("Transient user feedback is not hidden by partial catalog status",m.uiNotice,m.sectionSub.text)
+    m.uiNotice=""
+    m.gridState="error"
+    RenderHeader()
+    check_value("Actual error takes precedence over earlier partial status","Error de señal",m.sectionSub.text)
+    m.liveColumnsPartial=false : m.liveItemsPartial=false
 
     m.top = NewVisual("CatalogStateView")
     PresentCatalogState({state:"loading", isLive:true, tileHeight:120, visibleRows:2})

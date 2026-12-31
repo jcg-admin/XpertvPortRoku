@@ -1,3 +1,9 @@
+function SearchViewContextChanged() as Boolean
+    if m.searchViewScopeBound <> true then return false
+    ' La sesión técnica y la persistencia local no son la misma identidad.
+    return m.searchViewScope <> CurrentWatchScope() or m.searchViewCatalogContext <> CurrentPortalCatalogContext()
+end function
+
 sub RetireSearchTask()
     previousTask = m.searchTask
     m.searchTask = invalid
@@ -13,7 +19,7 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     sender = event.GetRoSGNode()
     if sender = invalid or m.searchTask = invalid then return false
     if not m.searchTask.IsSameNode(sender) then return false
-    if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if SearchViewContextChanged()
         ClearRetiredSearchView()
         return false
     end if
@@ -25,9 +31,10 @@ end function
 sub RunSearch(term as String, preserveType = false as Boolean)
     if m.NAV[m.navIdx].id <> "search" then return
     scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
     ' Sólo reutilizar el mismo trabajo pendiente; un reintento explícito,
     ' otra página, consulta o contexto conserva la ruta de reemplazo.
-    if not preserveType and scope <> invalid and m.searchViewScopeBound = true and m.searchTask <> invalid
+    if not preserveType and scope <> invalid and catalogContext <> invalid and m.searchViewScopeBound = true and not SearchViewContextChanged() and m.searchTask <> invalid
         if m.searchViewScope = scope and m.searchQuery = term and m.searchPage = 0 and m.searchPendingPage = 1
             m.lastSearch = term
             m.region = "grid"
@@ -36,12 +43,13 @@ sub RunSearch(term as String, preserveType = false as Boolean)
         end if
     end if
     retainedType = "all"
-    if preserveType and m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and m.searchQuery = term
+    if preserveType and m.searchViewScopeBound = true and not SearchViewContextChanged() and m.searchQuery = term
         if m.searchTypeFilter = "movies" or m.searchTypeFilter = "series" then retainedType = m.searchTypeFilter
     end if
     RetireSearchTask()
     m.searchSnapshot = invalid
-    m.searchViewScope = CurrentWatchScope()
+    m.searchViewScope = scope
+    m.searchViewCatalogContext = catalogContext
     m.searchViewScopeBound = true
     m.categories = []
     m.seriesMode = false
@@ -73,6 +81,10 @@ end sub
 
 function RequestMoreSearchResults() as Boolean
     if m.NAV[m.navIdx].id <> "search" or m.searchTask <> invalid then return false
+    if SearchViewContextChanged()
+        ClearRetiredSearchView()
+        return false
+    end if
     if m.searchPage = invalid or m.searchExhausted = true then return false
     if m.searchPage < 1 and not (m.searchPageFailed = true and m.searchPartialPageAdvanced = true) then return false
     LoadSearchPage(m.searchPage + 1)
@@ -100,6 +112,16 @@ function SearchPageNotice() as String
 end function
 
 sub LoadSearchPage(page as Integer)
+    if m.searchViewScopeBound = true
+        if SearchViewContextChanged()
+            ClearRetiredSearchView()
+            return
+        end if
+        if m.searchViewCatalogContext = invalid
+            FinishSearchPageFailure(page, "operation_unavailable")
+            return
+        end if
+    end if
     m.searchPendingPage = page
     m.searchPageFailed = false
     m.searchTask = Api_OpTask("search", { value: m.searchQuery, page: page })
@@ -125,11 +147,36 @@ sub OnSearchResp(event as Object)
     page = m.searchPendingPage
     if page = invalid then page = 1
     m.searchPendingPage = invalid
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    if Type(data) <> "roAssociativeArray"
-        FinishSearchPageFailure(page, "invalid_response")
+    admission = ResolveSearchPageAdmission(Api_ParseOp(event.GetData()), page, m.rawItems, m.searchPartialPageAdvanced = true)
+    if admission.state = "invalid"
+        FinishSearchPageFailure(page, admission.detail)
         return
+    end if
+    if admission.replace
+        m.gridIdx = 0
+        m.rowOffset = 0
+    end if
+    if admission.changed then m.rawItems = admission.rows
+    m.searchExhausted = admission.exhausted
+    m.searchPartialPageAdvanced = admission.partialAdvanced
+    if admission.state = "partial"
+        if admission.replace then m.searchPage = 0
+        if admission.changed then ApplyVodFilter(not admission.replace)
+        FinishSearchPageFailure(page, admission.detail)
+        if admission.changed then RenderGrid()
+        return
+    end if
+    m.searchPage = admission.acceptedPage
+    m.searchPageFailed = false
+    ApplyVodFilter(not admission.replace)
+    RenderHeader() : RenderGrid()
+end sub
+
+function ResolveSearchPageAdmission(data as Dynamic, page as Integer, previousRows as Object, previousPartial as Boolean) as Object
+    ' Contrato de admisión de los dos grupos de búsqueda. El resultado describe
+    ' datos y avance; el llamador conserva tarea, selección, filtro y reintento.
+    if Type(data) <> "roAssociativeArray"
+        return {state:"invalid", detail:"invalid_response"}
     end if
     items = []
     pageEvidence = {hasRestrictedRows:false}
@@ -137,56 +184,38 @@ sub OnSearchResp(event as Object)
     seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList", pageEvidence)
     malformedGroup = (data.DoesExist("resourceResult") and not resourceValid) or (data.DoesExist("seriesResult") and not seriesValid)
     if malformedGroup and items.Count() = 0
-        FinishSearchPageFailure(page, "invalid_response")
-        return
+        return {state:"invalid", detail:"invalid_response"}
     end if
-    keepSelection = page > 1 or m.searchPartialPageAdvanced = true
-    if page = 1 and m.searchPartialPageAdvanced <> true
-        m.rawItems = items
-        m.gridIdx = 0
-        m.rowOffset = 0
-        if malformedGroup
-            m.searchPage = 0
-            m.searchExhausted = false
-            m.searchPartialPageAdvanced = true
-            ApplyVodFilter(false)
-            FinishSearchPageFailure(page, "invalid_response")
-            RenderGrid()
-            return
-        end if
-        m.searchExhausted = items.Count() = 0 and not pageEvidence.hasRestrictedRows
-        m.searchPartialPageAdvanced = false
-    else
-        previousCount = m.rawItems.Count()
-        MergeSearchPageRows(m.rawItems, items)
-        advanced = m.rawItems.Count() <> previousCount
-        if malformedGroup
-            m.searchExhausted = false
-            if advanced
-                m.searchPartialPageAdvanced = true
-                ApplyVodFilter(true)
-            end if
-            FinishSearchPageFailure(page, "invalid_response")
-            if advanced then RenderGrid()
-            return
-        end if
-        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true and not pageEvidence.hasRestrictedRows
-        m.searchPartialPageAdvanced = false
+    replace = page = 1 and not previousPartial
+    advanced = items.Count() > 0
+    rows = items
+    if not replace
+        rows = []
+        rows.Append(previousRows)
+        MergeSearchPageRows(rows, items)
+        advanced = rows.Count() <> previousRows.Count()
     end if
-    m.searchPage = page
-    m.searchPageFailed = false
-    ApplyVodFilter(keepSelection)
-    RenderHeader() : RenderGrid()
-end sub
+    changed = replace or advanced
+    if malformedGroup
+        return {state:"partial", detail:"invalid_response", rows:rows, replace:replace, changed:changed, acceptedPage:invalid, exhausted:false, partialAdvanced:previousPartial or changed}
+    end if
+    exhausted = not advanced and not previousPartial and not pageEvidence.hasRestrictedRows
+    return {state:"complete", detail:"", rows:rows, replace:replace, changed:changed, acceptedPage:page, exhausted:exhausted, partialAdvanced:false}
+end function
 function AppendSearchRows(items as Object, group as Dynamic, listField as String, evidence as Object) as Boolean
     if Type(group) <> "roAssociativeArray" then return false
     rows = group[listField]
     if Type(rows) <> "roArray" then return false
     validGroup = rows.Count() = 0
+    malformedMember = false
     allowedRows = []
     for each row in rows
-        if IsMergeableVodRow(row)
-            if HasVodSeasonRestrictionShape(row)
+        if Type(row) <> "roAssociativeArray"
+            malformedMember = true
+        else if HasVodSeasonRestrictionShape(row)
+            if Type(row.contentId) = "roAssociativeArray" or Type(row.contentId) = "roArray"
+                malformedMember = true
+            else if IsMergeableVodRow(row)
                 if IsLocked(row)
                     ' Una fila bloqueada confirma que la página no está vacía,
                     ' pero nunca se presenta sin autorización.
@@ -195,6 +224,8 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
                 else if HasPlayableEpisodeId(row.contentId) and WatchContextId(SafeStr(row.contentId))
                     validGroup = true
                     allowedRows.Push(row)
+                else
+                    malformedMember = true
                 end if
             end if
         end if
@@ -202,10 +233,14 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     uniqueRows = []
     MergeVodPageRows(uniqueRows, allowedRows)
     for each row in uniqueRows
-        row["_searchResultKind"] = listField
-        items.Push(row)
+        ' La etiqueta del resultado pertenece a búsqueda, no al dato del
+        ' proveedor. Dos grupos pueden referir el mismo objeto de origen.
+        resultRow = {}
+        resultRow.Append(row)
+        resultRow["_searchResultKind"] = listField
+        items.Push(resultRow)
     end for
-    return validGroup
+    return validGroup and not malformedMember
 end function
 sub OnSearchErr(event as Object)
     if not TakeOwnedSearchTask(event) then return
@@ -251,7 +286,8 @@ function SearchSnapshotAvailable() as Boolean
     entry = m.searchSnapshot
     if entry = invalid then return false
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) or entry.scope <> scope
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or entry.scope <> scope or context = invalid or entry.catalogContext <> context
         m.searchSnapshot = invalid
         m.lastSearch = invalid
         return false
@@ -275,15 +311,16 @@ sub RememberSearchNavigation()
     previous = m.searchSnapshot
     m.searchSnapshot = invalid
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) or m.searchViewScope <> scope then return
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or m.searchViewScope <> scope or context = invalid or m.searchViewCatalogContext <> context then return
     term = SafeStr(m.searchQuery)
     if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
     now = CreateObject("roDateTime").AsSeconds()
     at = now
     if previous <> invalid
-        if previous.scope = scope and previous.query = term then at = previous.at
+        if previous.scope = scope and previous.catalogContext = context and previous.query = term then at = previous.at
     end if
-    snapshot = {scope:scope,query:term,at:at,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
+    snapshot = {scope:scope,catalogContext:context,query:term,at:at,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
     if m.searchTask <> invalid
         snapshot.failed = true
         if m.rawItems.Count() = 0 then snapshot.state = "error"
@@ -326,7 +363,7 @@ sub RememberSearchNavigation()
             end if
         end if
     end if
-    if scope = CurrentWatchScope() then m.searchSnapshot = snapshot
+    if scope = CurrentWatchScope() and context = CurrentPortalCatalogContext() then m.searchSnapshot = snapshot
 end sub
 
 function RestoreSearchNavigation() as Boolean
@@ -353,8 +390,9 @@ function RestoreSearchNavigation() as Boolean
             if HasVodSeasonRestrictionShape(row) and not IsLocked(row) and HasPlayableEpisodeId(row.contentId) and WatchContextId(SafeStr(row.contentId)) then allowed.Push(row)
         end if
     end for
-    if entry.scope <> CurrentWatchScope() then return false
+    if entry.scope <> CurrentWatchScope() or entry.catalogContext <> CurrentPortalCatalogContext() then return false
     m.searchViewScope = entry.scope
+    m.searchViewCatalogContext = entry.catalogContext
     m.searchViewScopeBound = true
     m.searchQuery = entry.query
     m.lastSearch = entry.query
@@ -394,7 +432,7 @@ end function
 sub ClearRetiredSearchView()
     ' Un cambio de contexto retira también la ficha y el renderer que la
     ' búsqueda abrió; reiniciar resultados dentro del mismo ámbito no lo hace.
-    ownerChanged = m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    ownerChanged = SearchViewContextChanged()
     restoreFocus = false
     RetireSearchTask()
     if ownerChanged
@@ -425,6 +463,7 @@ sub ClearRetiredSearchView()
     end if
     m.searchSnapshot = invalid
     m.searchViewScope = invalid
+    m.searchViewCatalogContext = invalid
     m.searchViewScopeBound = false
     m.searchQuery = ""
     m.searchTypeFilter = "all"
@@ -488,7 +527,7 @@ end sub
 
 function HandleSearchTypeKey(key as String) as Boolean
     if m.searchViewScopeBound <> true or not IsWatchScope(m.searchViewScope) then return false
-    if m.searchViewScope <> CurrentWatchScope()
+    if SearchViewContextChanged()
         ClearRetiredSearchView()
         return true
     end if

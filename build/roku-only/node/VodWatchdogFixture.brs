@@ -142,6 +142,8 @@ sub Init()
     if CheckEstablishedResume() then CheckMissingPositionAfterPause()
     if CheckMatureRecovery() then CheckMatureBufferingRecovery()
     if CheckBufferedPosition() then CheckBufferedRecoveryPosition()
+    if CheckMissingRebufferClock() then CheckMissingRebufferPosition()
+    if CheckRecoveryCaptions() then CheckRecoveryCaptionHandoff()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
@@ -657,4 +659,49 @@ sub CheckFirstAdvanceDeadline()
     check_value("Positive but unconfirmed position cannot suppress resume deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup")
     SendCurrentVodPosition(2)
     check_value("Actual advance after resume retires its own deadline", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 2)
+end sub
+
+sub CheckMissingRebufferPosition()
+    ignored = BeginBufferedRecoveryPosition()
+    RetireVodWatchdog()
+    m.video.position = invalid
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    check_value("Unknown buffering clock still arms an owned deadline", true,timer <> invalid and m.vodRebufferPosition = invalid)
+    PublishState("playing")
+    SendCurrentVodPosition(30)
+    SendCurrentVodPosition(30)
+    check_value("First return sample and duplicate retain the recovery deadline", true,m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer))
+    check_value("Unconfirmed return sample preserves last proven position",29,m.vodRetryProgress.position)
+    SendCurrentVodPosition(31)
+    check_value("Subsequent playing advance resolves unknown buffering clock", true,m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31)
+    Fire(timer)
+    check_value("Resolved recovery cannot redirect the renderer", 0,m.routeOrders.Count())
+end sub
+
+sub CheckRecoveryCaptionHandoff()
+    timer = BeginBufferedRecoveryPosition()
+    m.vodVariants = [{codec:"H.264/AVC"}]
+    m.vodSubs = [{url:"https://synthetic.invalid/caption.srt",lang:"spa"}]
+    m.subLangIdx = 0
+    m.preserveSubsOnPlay = false
+    Fire(timer)
+    check_value("Mature recovery chooses one alternate route",1,m.routeOrders.Count())
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Same title automatic route retains selected SRT",0,m.subLangIdx)
+    m.vodRetrySeek = {generation:m.vodGen,position:29}
+    m.subLangIdx = 0
+    m.vodSubs = [{url:{malformed:true}}]
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Invalid subtitle resource cannot survive a route handoff",-1,m.subLangIdx)
+    m.vodSubs = [{url:"https://synthetic.invalid/caption.srt",lang:"spa"}]
+    m.vodRetrySeek = {generation:m.vodGen - 1,position:29}
+    m.subLangIdx = 0
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Retired retry ticket cannot preserve captions",-1,m.subLangIdx)
+    m.top.vodContentId = "other"
+    m.vodRetrySeek = {generation:m.vodGen,position:29}
+    m.subLangIdx = 0
+    PlayUrl("https://synthetic.invalid/other.mp4",invalid,false,"mp4")
+    check_value("Another title cannot inherit prior SRT selection",-1,m.subLangIdx)
 end sub

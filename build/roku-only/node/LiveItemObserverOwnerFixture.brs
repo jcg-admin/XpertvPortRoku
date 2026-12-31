@@ -83,7 +83,7 @@ sub Main()
         m.itemCache = {"vivo:4":[{channelCode:"cached-channel",name:"Cached"}]}
         now = CreateObject("roDateTime").AsSeconds()
         scope = "v1:" + String(64,"a")
-        stamp = {scope:scope,at:now}
+        stamp = {scope:scope,catalogContext:CurrentPortalCatalogContext(),at:now}
         if mode = "expired" then stamp.at = now - 120
         if mode = "reversed" then stamp.at = now + 60
         if mode = "foreign" then stamp.scope = "v1:" + String(64,"b")

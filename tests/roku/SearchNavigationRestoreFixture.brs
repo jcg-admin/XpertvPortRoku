@@ -1,3 +1,12 @@
+function v4a21() as Dynamic
+    return {}
+end function
+function v4a21_activeKv() as String
+    return m.catalogVersion
+end function
+function v4a25() as Dynamic
+    return {portalCode:"provider"}
+end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
@@ -67,10 +76,15 @@ function GRID_COLS() as Integer
     return 2
 end function
 sub PrepareSearch()
+    m.catalogVersion = "config-a"
+    m.licenseChecks = 0
+    m.response = invalid
+    m.allocateSearchTasks = false
     m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.NAV = [{id:"search",label:"Buscar"},{id:"settings",label:"Ajustes"}]
     m.navIdx = 0 : m.navCursor = 0 : m.section = "search" : m.region = "grid"
     m.searchQuery = "owned query" : m.lastSearch = m.searchQuery
+    m.searchViewCatalogContext = CurrentPortalCatalogContext()
     m.searchViewScope = m.scope
     m.searchViewScopeBound = true
     m.parses = 0
@@ -170,6 +184,7 @@ sub Main()
     RunSearch(m.searchQuery,true)
     check_value("Explicit refresh of stale results restarts at first page", true,m.searchSnapshot = invalid and m.requests.Count() = 1 and m.requests[0].args.value = "owned query" and m.requests[0].args.page = 1)
     CheckSearchTypeNavigation()
+    if IncludeProviderContext() then CheckSearchProviderContext()
 
 end sub
 
@@ -271,6 +286,7 @@ function HasRetainedLiveCategoryStatus() as Boolean
     return false
 end function
 function Api_LicenseGone(value as Dynamic) as Boolean
+    m.licenseChecks++
     return false
 end function
 sub SubmitInflightKeyboard(term as String)
@@ -474,4 +490,69 @@ sub CheckExplicitKeyboard()
     check_value("Explicit Search commits current term exactly once",true,m.requests.Count() = before+1 and m.requests.Peek().args.value = "explicit selection" and m.searchDlg = invalid and m.top.focused)
     OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
     check_value("Repeated close cannot create a second request",before+1,m.requests.Count())
+end sub
+
+sub CheckSearchProviderContext()
+    PrepareSearch()
+    m.allocateSearchTasks=true
+    RunSearch("same term")
+    old=m.searchTask
+    m.catalogVersion="config-b"
+    m.response={resourceResult:{resourceList:[{contentId:"foreign"}]}}
+    OnSearchResp({node:old,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Provider context change rejects owned stale result before parsing",true,m.parses=0 and m.searchTask=invalid and old.detached=2 and m.items.Count()=0)
+    PrepareSearch()
+    m.allocateSearchTasks=true
+    RunSearch("same term")
+    old=m.searchTask
+    m.catalogVersion="config-b"
+    OnSearchErr({node:old,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Provider context change rejects stale error before license handling",true,m.licenseChecks=0 and m.searchTask=invalid and old.detached=2 and m.items.Count()=0)
+    PrepareSearch()
+    SetSection(1)
+    m.catalogVersion="config-b"
+    m.navCursor=0
+    EnterContent()
+    check_value("Same local watch scope cannot restore another technical snapshot",true,m.navIdx=1 and m.keyboards=1 and m.searchSnapshot=invalid)
+    PrepareSearch()
+    m.searchTask=invalid
+    m.searchPendingPage=invalid
+    m.searchPageFailed=true
+    m.catalogVersion="config-b"
+    requested=RequestMoreSearchResults()
+    check_value("Retired context cannot retry old query or page",true,not requested and m.requests.Count()=0 and m.items.Count()=0 and m.searchQuery="")
+    PrepareSearch()
+    m.allocateSearchTasks=true
+    RunSearch("same term")
+    old=m.searchTask
+    m.catalogVersion="config-b"
+    RunSearch("same term")
+    check_value("Identical query after technical change starts a distinct owner",true,m.searchTask<>invalid and not m.searchTask.IsSameNode(old) and old.control="STOP" and m.requests.Count()=2)
+    active=m.searchTask
+    OnSearchResp({node:old,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Stale predecessor cannot consume new owner",true,m.searchTask<>invalid and m.searchTask.IsSameNode(active) and m.parses=0)
+    m.response={resourceResult:{resourceList:[{contentId:"valid"}]}}
+    OnSearchResp({node:active,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Same technical context publishes valid result",true,m.parses=1 and m.items.Count()=1 and m.items[0].contentId="valid")
+    PrepareSearch()
+    m.scope=invalid
+    m.allocateSearchTasks=true
+    RunSearch("direct")
+    old=m.searchTask
+    m.catalogVersion="config-b"
+    m.response={resourceResult:{resourceList:[{contentId:"foreign"}]}}
+    OnSearchResp({node:old,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Direct access without watch scope also rejects stale technical owner",true,m.parses=0 and m.searchTask=invalid and m.items.Count()=0)
+    PrepareSearch()
+    m.scope=invalid
+    m.allocateSearchTasks=true
+    RunSearch("direct")
+    m.response={resourceResult:{resourceList:[{contentId:"available"}]}}
+    OnSearchResp({node:m.searchTask,GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Direct search admits same technical owner without account or watch scope",true,m.parses=1 and m.items.Count()=1 and m.items[0].contentId="available")
+    PrepareSearch()
+    m.catalogVersion=""
+    m.allocateSearchTasks=true
+    RunSearch("unknown config")
+    check_value("Unavailable provider context cannot allocate a search owner",true,m.searchTask=invalid and m.requests.Count()=0 and m.gridState="error")
 end sub

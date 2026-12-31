@@ -13,7 +13,7 @@ const preference=`function ScreenModePreference() as Integer
 return m.screenModeIdx
 end function`;
 const module=readFileSync(join(source,"components/VideoPlayer/VideoViewportLayout.brs"),"utf8");
-const spinner=readFileSync(join(source,"components/LoadingIndicator.brs"),"utf8");
+const spinner=readFileSync(join(source,"components/LoadingIndicator/LoadingIndicator.brs"),"utf8");
 const temp=mkdtempSync(join(tmpdir(),"xpr-spinner-viewport-"));
 try {
   const file=join(temp,"probe.brs");

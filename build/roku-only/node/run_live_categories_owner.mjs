@@ -1,3 +1,5 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {dirname} from "node:path";
 /** Ejecuta el consumo de categorías Live con dobles locales. */
@@ -46,8 +48,11 @@ try {
         .replace((cacheCase || observerCase) ? /^(sub|function) (?:LoadCategoriesForSection|InjectFavCategory|IsFavCat)\([^\n]*\)[\s\S]*?^end \1\n/gm : /$a/, "")
         .replace(phase === "red" ? "    CheckColumnFailureAndRetry()" : "sub SetGridError(op as String, payload as Dynamic)\n    m.gridState = \"error\"\nend sub", "")),
   ];
-  writeFileSync(script,[...fixtureBlocks,...liveCatalogCacheFunctions(join(dirname(file),"../.."),fixtureBlocks)].join("\n"));
-  const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
+  const rootSource=join(dirname(file),"../..");
+  fixtureBlocks.push(...liveCatalogCacheFunctions(rootSource,fixtureBlocks));
+  fixtureBlocks.push(...liveCatalogContextFunctions(rootSource,fixtureBlocks));
+  writeFileSync(script,fixtureBlocks.join("\n"));
+  const result = runDirectedBrs(interpreter, ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

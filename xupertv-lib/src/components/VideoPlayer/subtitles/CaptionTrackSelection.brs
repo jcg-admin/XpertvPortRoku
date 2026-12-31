@@ -44,6 +44,10 @@ function GetSubChoices() as Object
     items.Push({ kind: "off", label: offLabel, active: offActive,
         offConfirmed: offConfirmed, offRequested: offRequested })
     if m.osdMode = "vod"
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return items
+        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
+            if m.video.state = "error" or m.video.state = "finished" then return items
+        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
     end if
@@ -123,6 +127,10 @@ end function
 sub ApplySubChoice(it as Object)
     if it = invalid or m.video = invalid then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
+            if m.video.state = "error" or m.video.state = "finished" then return
+        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
@@ -223,7 +231,13 @@ sub OnCaptionProjectionChanged(event as Object)
                     end if
                 end if
             end if
-            if m.nativeCaptionPreference <> invalid then ConfirmNativeCaptionPreference()
+            ' El aviso efectivo no confirma una solicitud sustituida, ni
+            ' una selección nativa apagada o reemplazada por el overlay.
+            if m.nativeCaptionPreference <> invalid and m.subLangIdx < 0
+                mode = CaptionFieldText(m.video.globalCaptionMode)
+                nativeEnabled = mode = "On" or mode = "Instant replay" or mode = "When mute"
+                if nativeEnabled and CaptionFieldText(m.video.subtitleTrack) = m.nativeCaptionPreference.trackId then ConfirmNativeCaptionPreference()
+            end if
         end if
         if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid
         if field = "availablesubtitletracks" and hasEpoch and m.nativeCaptionPreference <> invalid

@@ -190,7 +190,8 @@ sub OnSettingsAction(event as Object)
     else if action = "runtimeDiagnosticRefresh"
         player = m.homeScreen.FindNode("player")
         recentVod = m.homeScreen.CallFunc("GetRecentVodDiagnostic")
-        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod)
+        recentLive = m.homeScreen.CallFunc("GetRecentLiveDiagnostic")
+        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod, recentLive)
         m.settingsScreen.CallFunc("SetRuntimeDiagnostic", observation)
     else if action = "temporaryCacheClear"
         scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")
@@ -348,7 +349,7 @@ sub OnRenewSnToken(event as Object)
         RenewFailed("portal_registration_response_invalid")
         return
     end if
-    if IsValidStr(data.sn)
+    if IsValidStr(data.sn) and data.sn.Trim() <> ""
         m.newSn = data.sn
     else
         k = v4a21()
@@ -387,11 +388,11 @@ sub OnRenewActive(event as Object)
         return
     end if
     portalCode = "masnew"
-    if IsValidStr(data.portalCode) then portalCode = data.portalCode
+    if IsValidStr(data.portalCode) and data.portalCode.Trim() <> "" then portalCode = data.portalCode
     entries = data.portalCodeList
     if Type(entries) = "roArray" and entries.Count() > 0
         firstEntry = entries[0]
-        if Type(firstEntry) = "roAssociativeArray" and IsValidStr(firstEntry.portalCode)
+        if Type(firstEntry) = "roAssociativeArray" and IsValidStr(firstEntry.portalCode) and firstEntry.portalCode.Trim() <> ""
             portalCode = firstEntry.portalCode
         end if
     end if

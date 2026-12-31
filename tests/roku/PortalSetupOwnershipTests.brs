@@ -59,6 +59,8 @@ function Api_ParseOp(payload as String) as Object
     m.parses = m.parses + 1
     if payload = "blank-token" then return {snToken:"   ", sn:"fixture"}
     if payload = "array-body" then return ["invalid"]
+    if payload = "blank-serial" then return {snToken:"synthetic-token", sn:"   "}
+    if payload = "missing-serial" then return {snToken:"synthetic-token"}
     return {snToken:payload, sn:"fixture"}
 end function
 
@@ -67,7 +69,7 @@ function IsValidStr(value as Dynamic) as Boolean
 end function
 
 function v4a21() as Object
-    return {}
+    return {snSecret:"fixture-secret"}
 end function
 
 function v4a16(value as String) as String
@@ -291,6 +293,19 @@ sub CheckDecodedRegistration()
         m.nextTask = FixtureNode("", {})
         OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:payload, GetData:FixtureEventData})
         check_value("Malformed registration never starts activation: " + payload, true, m.lastOperation = "" and m.regTask = invalid and m.actTask = invalid and not m.renewing and m.retryTimer <> invalid and registration.observers.Count() = 0)
+    end for
+
+    for each payload in ["blank-serial", "missing-serial", "provided-serial"]
+        ResetSetup()
+        registration = FixtureNode("RUN", {rawResp:"OnRenewSnToken", error:"OnRenewError"})
+        m.regTask = registration
+        m.renewing = true
+        m.lastOperation = ""
+        m.nextTask = FixtureNode("", {})
+        OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:payload, GetData:FixtureEventData})
+        expected = "synthetic-tokenfixture-secret"
+        if payload = "provided-serial" then expected = "fixture"
+        check_value("Activation retains valid serial or derives missing serial: " + payload, true, m.newSn = expected and m.lastOperation = "active" and m.regTask = invalid and m.actTask.IsSameNode(m.nextTask))
     end for
 end sub
 

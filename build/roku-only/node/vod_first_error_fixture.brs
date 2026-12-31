@@ -75,5 +75,24 @@ sub Main()
     m.video.state = "stopped"
     OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"stopped"})
     check_value("Transient stopped remains suppressed during replacement", "buffering", m.top.state)
+    if CheckAccessErrors() then CheckNativeAccessErrors()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckNativeAccessErrors()
+    for each category in ["drm", "http"]
+        InitFixture()
+        PlayUrl("https://synthetic.invalid/next.mp4", invalid, false, "mp4")
+        m.video.state = "error"
+        m.video.errorInfo = {category:category,errcode:0,dbgmsg:"http 403"}
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
+        check_value("Access or ambiguous HTTP cannot consume alternate: " + category,0,m.hostStarts.Count())
+        check_value("Access or ambiguous HTTP reaches terminal failure: " + category,"PLAYBACK_FAILED",m.vodPlaybackState)
+    end for
+    InitFixture()
+    PlayUrl("https://synthetic.invalid/next.mp4", invalid, false, "mp4")
+    m.video.state = "error"
+    m.video.errorInfo = {category:"mediaplayer",errcode:1}
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
+    check_value("Existing non-access startup fallback remains available",1,m.hostStarts.Count())
 end sub

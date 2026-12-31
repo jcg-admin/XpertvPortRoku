@@ -68,5 +68,93 @@ sub Main()
     choices = GetSubChoices()
     check_value("Owned successful completion becomes ready with actual overlay text", true, choices[2].pending = false and choices[2].active = true and m.subGroup.visible and m.subLabel.text = "Texto segundo")
     check_value("Refresh reflects ready selection without changing playback position", true, m.menuRefreshes = 2 and m.video.position = 1.5 and m.notice = "Subtítulos preparados")
+    if CheckTerminalCaptionOwnership() then CheckTerminalSubtitles()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckTerminalSubtitles()
+    selected = GetSubChoices()[2]
+    ' Un Video terminal aún puede mantener campos y su contenido anterior.
+    for each terminal in ["PLAYBACK_FAILED", "PLAYBACK_FINISHED", "PLAYBACK_CANCELLED"]
+        m.vodPlaybackState = "PLAYBACK_PLAYING"
+        m.nextTask = {identity:"pending", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture, resultCode:"ready"}
+        m.subCache = CreateSubtitleCache()
+        m.subCachePolicy = invalid
+        ApplySubChoice(selected)
+        pending = m.srtTask
+        m.vodPlaybackState = terminal
+        m.notice = "terminal"
+        OnSrtParsed({GetRoSGNode:FixtureSource, GetData:FixtureResult, source:pending, cues:[{s:1.0,e:2.0,t:"Retired"}]})
+        check_value(terminal + " rejects completion", true, m.srtTask = invalid and m.subCache.Count() = 0 and not m.subGroup.visible and m.notice = "terminal")
+        m.nextTask = {identity:"forbidden", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture}
+        ApplySubChoice(selected)
+        check_value(terminal + " rejects track request", true, m.srtTask = invalid and m.notice = "terminal")
+        m.video.availableSubtitleTracks = [{TrackName:"cc",Language:"en"}]
+        m.notice = "terminal"
+        ApplySubChoice({kind:"native",trackId:"cc",label:"English"})
+        check_value(terminal + " rejects native track", true, m.video.subtitleTrack = "" and m.notice = "terminal")
+        m.notice = "terminal"
+        CycleSub()
+        check_value(terminal + " ignores cycle shortcut", "terminal", m.notice)
+        check_value(terminal + " hides stale roster", 1, GetSubChoices().Count())
+        m.video.availableSubtitleTracks = []
+        m.video.subtitleTrack = ""
+        m.video.globalCaptionMode = "Off"
+        m.nativeSubTrack = ""
+    end for
+    if CheckRendererCaptionRace() then CheckRendererTerminalSubtitles(selected)
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.state = "playing"
+    m.subCache = CreateSubtitleCache()
+    m.subCachePolicy = invalid
+    m.nextTask = {identity:"current", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture}
+    ApplySubChoice(selected)
+    check_value("Current source still starts subtitle request", true, m.srtTask <> invalid)
+end sub
+
+sub CheckRendererTerminalSubtitles(selected as Object)
+    ' El campo Video.state puede adelantarse a OnVideoState en la cola.
+    for each rendererState in ["error","finished"]
+        m.vodPlaybackState = "PLAYBACK_PLAYING"
+        m.video.state = "playing"
+        m.subCache = CreateSubtitleCache()
+        m.subCachePolicy = invalid
+        m.nextTask = {identity:"race", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture, resultCode:"ready"}
+        ApplySubChoice(selected)
+        pending = m.srtTask
+        m.video.state = rendererState
+        m.notice = "terminal"
+        OnSrtParsed({GetRoSGNode:FixtureSource, GetData:FixtureResult, source:pending, cues:[{s:1.0,e:2.0,t:"Retired"}]})
+        check_value(rendererState + " queued completion is rejected", true, m.srtTask = invalid and m.subCache.Count() = 0 and not m.subGroup.visible and m.notice = "terminal")
+        m.nextTask = {identity:"forbidden", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture}
+        ApplySubChoice(selected)
+        check_value(rendererState + " queued request is rejected", true, m.srtTask = invalid and m.notice = "terminal")
+        m.video.availableSubtitleTracks = [{TrackName:"cc",Language:"en"}]
+        m.notice = "terminal"
+        ApplySubChoice({kind:"native",trackId:"cc",label:"English"})
+        check_value(rendererState + " queued native request is rejected", true, m.video.subtitleTrack = "" and m.notice = "terminal")
+        m.notice = "terminal"
+        CycleSub()
+        check_value(rendererState + " queued cycle is rejected", "terminal", m.notice)
+        check_value(rendererState + " queued roster is hidden", 1, GetSubChoices().Count())
+        m.video.availableSubtitleTracks = []
+        m.video.subtitleTrack = ""
+        m.video.globalCaptionMode = "Off"
+        m.nativeSubTrack = ""
+    end for
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.state = "playing"
+    m.subCache = CreateSubtitleCache()
+    m.subCachePolicy = invalid
+    m.nextTask = {identity:"recovery", ObserveField:ObserveFixture, UnobserveField:UnobserveFixture, IsSameNode:SameFixture, resultCode:"ready"}
+    ApplySubChoice(selected)
+    pending = m.srtTask
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.state = "error"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    OnSrtParsed({GetRoSGNode:FixtureSource, GetData:FixtureResult, source:pending, cues:[{s:1.0,e:2.0,t:"Retained"}]})
+    check_value("Same title recovery retains cues without projecting old clock", true, m.srtTask = invalid and m.subCache.Count() = 1 and m.subCues.Count() = 1 and not m.subGroup.visible)
+    m.vodIgnoreTerminal = false
+    m.vodSourceInstalled = true
 end sub

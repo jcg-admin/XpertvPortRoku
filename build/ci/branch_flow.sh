@@ -4,7 +4,7 @@ set -eu
 set -f
 
 usage() {
-    printf '%s\n' 'Usage: sh build/ci/branch_flow.sh plan|apply BRANCH FULL_COMMIT' \
+    printf '%s\n' 'Usage: sh build/ci/branch_flow.sh plan|check-transport|apply BRANCH FULL_COMMIT' \
         '       sh build/ci/branch_flow.sh pr WORK_BRANCH FULL_COMMIT TITLE' \
         '       sh build/ci/branch_flow.sh pr-audit WORK_BRANCH FULL_HEAD FULL_BASE PR_NUMBER' \
         '       sh build/ci/branch_flow.sh pr-merge WORK_BRANCH FULL_HEAD FULL_BASE PR_NUMBER REVIEWER RULESET [--apply]' >&2
@@ -18,7 +18,7 @@ head=$3
 case "$head" in ''|*[!0-9a-f]*) usage ;; esac
 [ "${#head}" -eq 40 ] || usage
 case "$action" in
-    plan|apply) [ "$#" -eq 3 ] || usage ;;
+    plan|check-transport|apply) [ "$#" -eq 3 ] || usage ;;
     pr) [ "$#" -eq 4 ] || usage ;;
     pr-audit) [ "$#" -eq 5 ] || usage ;;
     pr-merge)
@@ -45,7 +45,19 @@ fi
 if [ "$action" = pr ]; then
     exec "$python" -B "$helper" pr "$branch" "$head" "$4"
 fi
-plan=$("$python" -B "$helper" plan "$branch" "$head")
+if [ "$action" = check-transport ]; then
+    # Protege también las consultas de planificación que usan Git.
+    unset GIT_TRACE GIT_TRACE_PACKET GIT_TRACE_CURL GIT_CURL_VERBOSE \
+        GIT_TRACE2 GIT_TRACE2_EVENT GIT_TRACE2_PERF
+    GIT_ASKPASS=/bin/false GCM_INTERACTIVE=never
+    export GIT_ASKPASS GCM_INTERACTIVE
+    if ! plan=$("$python" -B "$helper" plan "$branch" "$head" 2>/dev/null); then
+        printf '%s\n' 'TRANSPORT_UNVERIFIED; plan or Git transport not verified; no ref updated' >&2
+        exit 1
+    fi
+else
+    plan=$("$python" -B "$helper" plan "$branch" "$head")
+fi
 # La salida del verificador contiene exclusivamente dos OID completos.
 # shellcheck disable=SC2086
 set -- $plan
@@ -57,6 +69,18 @@ printf 'branch=%s\nhead=%s\nverification_base=%s\nremote_before=%s\n' \
 if [ "$action" = plan ]; then
     printf '%s\n' 'READY; no remote write'
     exit 0
+fi
+if [ "$action" = check-transport ]; then
+    # Conserva el mismo plan y hook G02; la simulación no actualiza refs.
+    # No se conserva ni se imprime la salida de los gestores de credenciales.
+    if XPR_BRANCH_FLOW=apply XPR_FLOW_EXPECTED="$previous" \
+        git -c push.followTags=false -c push.recurseSubmodules=no \
+        push --dry-run --porcelain origin "$head:refs/heads/$branch" >/dev/null 2>&1; then
+        printf '%s\n' 'TRANSPORT_DRY_RUN_PASS; no ref updated; hosted controls not evaluated'
+        exit 0
+    fi
+    printf '%s\n' 'TRANSPORT_UNVERIFIED; no ref updated; check the Git credential manager and connectivity' >&2
+    exit 1
 fi
 # El plan y el hook ya verifican la genealogía, publicación y Git Gate.
 # El PR ejecuta CI hospedada; nunca se promociona una rama sólo por publicar.

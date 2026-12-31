@@ -49,6 +49,8 @@ sub SyncVodDurationFromVideo()
     m.vodDuration=m.video.duration
 end sub
 sub ArrangeNearEnd()
+    m.subLangIdx = -1
+    m.subCues = []
     m.scope="fixture-scope"
     m.mode="ask"
     m.vodNextEpisodeProjectionEnabled=true
@@ -162,5 +164,33 @@ sub Main()
         NoticePosition(92)
         check_value("New owned playing advance restores the observed countdown",true,HasNotice() and m.top.vodNextEpisodeNotice.remainingSeconds=8)
     end if
+    if CheckCaptionStateOwnership() then CheckCaptionStateTransitions()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckCaptionStateTransitions()
+    ArrangeNearEnd()
+    m.subLabel = {text:""}
+    m.subShadow = {text:""}
+    m.subGroup = {visible:false}
+    m.subLangIdx = 0
+    m.subCueIdx = 0
+    m.subOffset = 0
+    m.subCues = [{s:89,e:95,t:"Actual"}]
+    NoticePosition(90)
+    check_value("Observed caption starts visible", true,m.subLabel.text = "Actual" and m.subGroup.visible)
+    m.video.state = "buffering"
+    OnVideoState({node:m.video,data:"buffering",epoch:11,GetRoSGNode:NoticeNode,GetData:NoticeData,GetInfo:NoticeInfo})
+    check_value("Retired state cannot clear current caption", "Actual",m.subLabel.text)
+    NoticeState("buffering")
+    check_value("Buffering notice clears caption without a position event", true,m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible)
+    check_value("Buffering retains the selected cue resource", true,m.subLangIdx = 0 and m.subCues.Count() = 1)
+    NoticeState("playing")
+    check_value("Playing notice alone cannot restore an unconfirmed caption", "",m.subLabel.text)
+    NoticePosition(91)
+    check_value("Confirmed playing progression restores caption", "Actual",m.subLabel.text)
+    NoticeState("paused")
+    check_value("Pause preserves a confirmed frame caption", "Actual",m.subLabel.text)
+    NoticeState("finished")
+    check_value("Finish clears caption without a position event", true,m.subLabel.text = "" and m.subShadow.text = "" and not m.subGroup.visible)
 end sub

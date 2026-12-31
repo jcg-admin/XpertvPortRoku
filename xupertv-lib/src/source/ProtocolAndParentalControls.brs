@@ -87,12 +87,15 @@ function v4a09() as Object
     return CreateObject("roRegistrySection", "rucotv_parental")
 end function
 function v4a10() as Boolean
+    ' Esta consulta elige verificación o alta inicial, no prueba la credencial.
+    ' Un registro inaccesible, parcial o legado nunca acredita ausencia de PIN.
     reg = v4a09()
-    if reg = invalid then return false
-    if reg.Exists("pin_hash") and reg.Exists("pin_salt") then return true
+    if reg = invalid or ParentalStorageUnavailable() then return true
+    if reg.Exists("pin_hash") or reg.Exists("pin_salt") or reg.Exists("pin_version") then return true
     if reg.Exists("adult_pin")
         oldPin = reg.Read("adult_pin")
-        if Len(oldPin) = 4 then return v4a11(oldPin)
+        if Len(oldPin) = 4 and ValidParentalCounter(oldPin) then v4a11(oldPin)
+        return true
     end if
     return false
 end function
@@ -149,12 +152,17 @@ function RestoreParentalPinFields(reg as Object, fields as Object, previous as O
     return restored
 end function
 function v4a12(pin as String) as Boolean
+    if Len(pin) <> 4 or not ValidParentalCounter(pin) then return false
     if v4a13() > 0 then return false
-    if not v4a10() then return false
+    if not v4a10() or ParentalStorageUnavailable() then return false
     reg = v4a09()
     if reg = invalid then return false
+    if not reg.Exists("pin_hash") or not reg.Exists("pin_salt") then return false
+    if reg.Exists("pin_version") and reg.Read("pin_version") <> "2" then return false
     expected = reg.Read("pin_hash")
-    actual = v4a08("jglcustoms|pin|v2|" + reg.Read("pin_salt") + "|" + pin)
+    salt = reg.Read("pin_salt")
+    if expected = "" or salt = "" then return false
+    actual = v4a08("jglcustoms|pin|v2|" + salt + "|" + pin)
     return actual <> "" and actual = expected
 end function
 function ValidParentalCounter(value as String) as Boolean
@@ -193,13 +201,7 @@ function v4a13() as Integer
     if not ValidParentalCounter(untilText) then return 30
     remain = Val(untilText) - CreateObject("roDateTime").AsSeconds()
     if remain <= 0
-        removed = reg.Delete("lock_until")
-        if removed and reg.Exists("failed_count") then removed = reg.Delete("failed_count")
-        if removed then removed = reg.Flush()
-        if not removed
-            MarkParentalStorageUnavailable()
-            return 30
-        end if
+        if not v4a15() then return 30
         return 0
     end if
     if remain > 30 then return 30
@@ -209,27 +211,87 @@ function v4a14() as Integer
     existingLock = v4a13()
     if existingLock > 0 then return existingLock
     reg = v4a09()
-    if reg = invalid then return 30
+    if reg = invalid or ParentalStorageUnavailable()
+        MarkParentalStorageUnavailable()
+        return 30
+    end if
+    fields = ["failed_count", "lock_until"]
+    previous = {}
     count = 0
-    if reg.Exists("failed_count") then count = Val(reg.Read("failed_count"))
+    if reg.Exists("failed_count")
+        value = reg.Read("failed_count")
+        if not ValidParentalCounter(value) or Val(value) > 4
+            MarkParentalStorageUnavailable()
+            return 30
+        end if
+        previous.failed_count = value
+        count = Val(value)
+    end if
+    ' Otro intento pudo bloquear el registro después de consultar su estado.
+    ' No reemplazar ese bloqueo ni asumir que el contador anterior sigue vigente.
+    if reg.Exists("lock_until") then return 30
     count = count + 1
-    saved = true
+    expected = {}
     if count >= 5
-        saved = reg.Write("lock_until", (CreateObject("roDateTime").AsSeconds() + 30).ToStr())
+        expected.lock_until = (CreateObject("roDateTime").AsSeconds() + 30).ToStr()
         count = 0
     end if
-    if saved then saved = reg.Write("failed_count", count.ToStr())
+    expected.failed_count = count.ToStr()
+    saved = true
+    if expected.DoesExist("lock_until") then saved = reg.Write("lock_until", expected.lock_until)
+    if saved then saved = reg.Write("failed_count", expected.failed_count)
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
     if saved then saved = reg.Flush()
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
     if not saved
+        ' Una escritura aparente no autoriza perder intentos. Restaurar sólo
+        ' los marcadores de intentos y retirar el permiso en todo componente.
+        ' Si apareció un bloqueo que no escribimos, conservarlo.
+        RestoreParentalPinFields(reg, expected.Keys(), previous)
         MarkParentalStorageUnavailable()
         return 30
     end if
     return v4a13()
 end function
-sub v4a15()
+function v4a15() as Boolean
+    ' El permiso parental sólo continúa tras verificar el retiro persistente.
     reg = v4a09()
-    reg.Delete("failed_count") : reg.Delete("lock_until") : reg.Flush()
-end sub
+    if reg = invalid or ParentalStorageUnavailable()
+        MarkParentalStorageUnavailable()
+        return false
+    end if
+    fields = ["failed_count", "lock_until"]
+    previous = {}
+    for each key in fields
+        if reg.Exists(key)
+            value = reg.Read(key)
+            if not ValidParentalCounter(value)
+                MarkParentalStorageUnavailable()
+                return false
+            end if
+            if key = "failed_count" and Val(value) > 4
+                MarkParentalStorageUnavailable()
+                return false
+            end if
+            if key = "lock_until" and Val(value) > CreateObject("roDateTime").AsSeconds() then return false
+            previous[key] = value
+        end if
+    end for
+    if previous.Count() = 0 then return true
+    removed = true
+    for each key in fields
+        if removed and previous.DoesExist(key) then removed = reg.Delete(key)
+    end for
+    expected = {}
+    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
+    if removed then removed = reg.Flush()
+    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
+    if removed then return true
+    ' Restaurar sólo los contadores afectados, no la credencial ni su legado.
+    RestoreParentalPinFields(reg, fields, previous)
+    MarkParentalStorageUnavailable()
+    return false
+end function
 
 function HasVodSeasonRestrictionShape(row as Object) as Boolean
     if Type(row) <> "roAssociativeArray" then return false

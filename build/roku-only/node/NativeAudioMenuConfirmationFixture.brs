@@ -27,7 +27,7 @@ sub CheckMenuConfirmation()
     m.video.currentAudioTrack = invalid
     m.video.audioTrack = "eng"
     rows = GetAudioChoices()
-    check_value("Live preserves its legacy selected-track fallback", true, not rows[0].active and rows[1].active)
+    check_value("Live request alone does not mark either native row active", true, not rows[0].active and not rows[1].active)
     if CheckAudioRoutes() then CheckOwnedAudioRouteInventory()
     if CheckAudioRoutes() then CheckDuplicateNativeRows()
 end sub

@@ -35,6 +35,8 @@ sub init()
     m.top.ObserveField("visible", "OnSettingsShown")
 end sub
 sub OnSettingsShown(event as Object)
+    ' Ignorar el aviso de ocultación que ya no corresponde a la vista.
+    if m.top.visible = true and event.GetData() <> true then return
     if event.GetData() <> true or m.top.visible = false
         m.cacheClearScope = invalid
         if m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
@@ -133,7 +135,7 @@ sub HighlightSettings()
     end for
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if not press then return false
+    if not press or m.top.visible <> true then return false
     ' El diálogo activo conserva las teclas hasta que se cierre.
     if m.confirmDlg <> invalid or m.pinDlg <> invalid then return false
     if m.settingsInActions
@@ -212,7 +214,8 @@ sub ActivateSetting()
         nextMode = "off"
         if mode = "off" then nextMode = "ask"
         if mode = "ask" then nextMode = "auto"
-        if SaveVodNextEpisodeMode(nextMode)
+        saved = SaveVodNextEpisodeMode(nextMode)
+        if saved and VodNextEpisodeMode() = nextMode
             m.status.color = "0xA4DEFFFF"
             if nextMode = "ask"
                 m.status.text = "Se preguntará antes de reproducir el siguiente episodio."
@@ -415,7 +418,7 @@ sub ClearLocalFavorites()
 end sub
 function PrepareScopedRemoval(reg as Object, collection as Object, scope as String) as Dynamic
     key = collection.key
-    if not reg.Exists(key) then return {key:key,changed:false}
+    if not reg.Exists(key) then return {key:key,changed:false,existed:false}
     raw = reg.Read(key)
     if Type(raw) <> "String" and Type(raw) <> "roString" then return invalid
     limit = 32768
@@ -447,7 +450,7 @@ function PrepareScopedRemoval(reg as Object, collection as Object, scope as Stri
         end if
         if not owns then out.Push(row)
     end for
-    if out.Count() = data.Count() then return {key:key,changed:false}
+    if out.Count() = data.Count() then return {key:key,changed:false,existed:true,original:raw}
     return {key:key,changed:true,original:raw,encoded:FormatJson(out)}
 end function
 
@@ -479,16 +482,34 @@ function RecoverScopedRemoval(reg as Object, scope as String) as Boolean
     return true
 end function
 
+function UnchangedScopedCollectionsMatch(reg as Object, plans as Object) as Boolean
+    for each plan in plans
+        if reg.Exists(plan.key) <> plan.existed then return false
+        if plan.existed and not ScopedRemovalMatches(reg,plan,plan.original) then return false
+    end for
+    return true
+end function
+
 function ClearScopedCollections(reg as Object, collections as Object, scope as Dynamic) as Boolean
     if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
     if not RecoverScopedRemoval(reg,scope) then return false
     plans = []
+    unchanged = []
     for each collection in collections
         plan = PrepareScopedRemoval(reg,collection,scope)
         if plan = invalid then return false
-        if plan.changed then plans.Push(plan)
+        if plan.changed
+            plans.Push(plan)
+        else
+            unchanged.Push(plan)
+        end if
     end for
     if CurrentWatchScope() <> scope then return false
+    ' Si no hay escritura, sólo confirmar la instantánea. No crear recuperación ficticia.
+    if plans.Count() = 0
+        if not UnchangedScopedCollectionsMatch(reg,unchanged) then return false
+        return CurrentWatchScope() = scope
+    end if
     m.settingsStorageRecovery = {scope:scope,plans:plans}
     accepted = true
     for each plan in plans
@@ -507,6 +528,11 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
         for each plan in plans
             if not ScopedRemovalMatches(reg,plan,plan.encoded) then accepted = false
         end for
+    end if
+    if accepted
+        ' Una colección que no requería escritura también pertenece al borrado.
+        ' No confirmar si apareció un nuevo valor durante el intento.
+        accepted = UnchangedScopedCollectionsMatch(reg,unchanged)
     end if
     if accepted then accepted = CurrentWatchScope() = scope
     if not accepted
@@ -563,7 +589,12 @@ sub OnSettingsPinButton(event as Object)
     stage = m.pinStage
     if stage = "current"
         if v4a12(pin)
-            v4a15()
+            if not v4a15()
+                msg = "No se pudo verificar el control de intentos."
+                m.status.color = "0xFF5A6EFF" : m.status.text = msg
+                SettingsPinScheduleReset(dlg, msg)
+                return
+            end if
             CloseSettingsPin(dlg)
             OpenPin("new1", "PIN nuevo", "Escribe el PIN nuevo de 4 dígitos.")
         else
@@ -589,8 +620,12 @@ sub OnSettingsPinButton(event as Object)
             m.firstPin = "" : m.status.color = "0xFF5A6EFF" : m.status.text = "Los PIN no coinciden. Inténtalo nuevamente."
             OpenPin(Tern(stage = "create2", "create1", "new1"), "PIN +18", "Escribe nuevamente el PIN nuevo.")
         else if v4a11(pin)
-            m.firstPin = "" : v4a15()
-            m.status.color = "0x34D399FF" : m.status.text = "PIN +18 guardado correctamente."
+            m.firstPin = ""
+            if v4a15()
+                m.status.color = "0x34D399FF" : m.status.text = "PIN +18 guardado correctamente."
+            else
+                m.status.color = "0xFF5A6EFF" : m.status.text = "PIN guardado; no se pudo verificar el control de intentos."
+            end if
             RefreshParentalOptions()
         else
             m.firstPin = ""

@@ -10,6 +10,10 @@ export function liveCatalogCacheFunctions(source, blocks) {
         ["source/WatchPersistenceContext.brs", ["IsWatchScope"]],
         ["source/ChannelUtilities.brs", ["SafeStr"]]
     ];
+    if (blocks.join("\n").includes("ResolveLiveCatalogAdmission(")) {
+        tables.push(["components/HomeScreen/HomeScreen.brs",["ResolveLiveCatalogAdmission","LiveCategoryArray"]]);
+        tables.push(["source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed"]]);
+    }
     if (blocks.join("\n").includes("AdmitLiveCatalogRows(")) {
         tables.push(["components/HomeScreen/HomeScreen.brs",["AdmitLiveCatalogRows","LiveCategoryArray"]]);
         tables.push(["source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed"]]);
@@ -29,6 +33,10 @@ export function liveCatalogCacheFunctions(source, blocks) {
     if (!/^function CurrentWatchScope\(/im.test([...blocks,...extra].join("\n"))) extra.push(`function CurrentWatchScope() as Dynamic
     if m.fixtureLiveScope <> invalid then return m.fixtureLiveScope
     return "v1:" + String(64,"a")
+end function`);
+    if (!/^function CurrentPortalCatalogContext\(/im.test([...blocks,...extra].join("\n"))) extra.push(`function CurrentPortalCatalogContext() as Dynamic
+    if m.fixturePortalContextInvalid = true then return invalid
+    return "fixture"
 end function`);
     return extra;
 }

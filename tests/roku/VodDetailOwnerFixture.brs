@@ -53,6 +53,7 @@ end function
 sub ResetDetail()
     m.NAV = [{id:"movies"}] : m.navIdx = 0
     m.detailTask = FixtureTask("current")
+    m.vodDetailTaskCatalogContext = CurrentPortalCatalogContext()
     m.vodDetailData = {title:"current"}
     m.vodDetailItem = {contentId:"current"}
     m.vodDetailMode = "movie"
@@ -322,3 +323,13 @@ sub RetireVodDetailWarning()
 end sub
 sub RetireVodDetailProbe()
 end sub
+
+function v4a21() as Dynamic
+    return {kv:"fixture"}
+end function
+function v4a21_activeKv() as String
+    return "fixture"
+end function
+function v4a25() as Dynamic
+    return invalid
+end function

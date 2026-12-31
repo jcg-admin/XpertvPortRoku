@@ -1675,3 +1675,176 @@ La ruta debe ser absoluta, directa, externa al checkout y de un archivo
 regular acotado; no se aceptan enlaces ni claves JSON duplicadas. Esta
 entrada no modifica el árbol fuente para registrar su propio OID, no
 reemplaza la propuesta histórica y no confiere admisión.
+
+Resultado técnico LAB-0015, versión 2.0.58
+-----------------------------------------
+
+El corte ``1823c808f574ce916ba8659c7d21fd78644785ed`` se construyó
+privadamente mediante el Modelo B. Dos ejecuciones independientes
+generaron bytes iguales. La huella SHA-256 del ZIP y la del recibo
+se cotejaron en custodia privada del expediente XPR-ROKU-LAB-0015.
+Resultado de construcción técnica: PASS; admisión: NOT_GRANTED.
+La verificación exacta de CI hospedada sigue pendiente.
+
+El expediente permite revisar identidad y repetibilidad, no
+adjudicarse la propia admisión. Instalación en Roku, cualificación
+física y promoción estable permanecen NOT_RUN. No se modifica el
+NO-GO histórico de LAB-0014. Este registro es posterior al corte
+construido y no constituye una nueva construcción.
+
+Resultado técnico LAB-0016, versión 2.0.59
+-----------------------------------------
+
+XPR-ROKU-LAB-0016 identifica la construcción del corte
+``dfd839223f9db0f95a464a10c03497473d5e9498``.
+Dos ejecuciones independientes produjeron bytes idénticos;
+el resultado técnico es PASS y el artefacto se conserva
+privadamente bajo esa identidad. Esta anotación posterior
+no cambia el corte ni reconstruye el ZIP.
+
+Admisión NOT_GRANTED; CI hospedada del corte exacto pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+La comparación de bytes no acredita aceptación funcional ni
+reemplaza la revisión independiente de admisión. Se conserva
+LAB-0015 inmutable y el NO-GO histórico de LAB-0014.
+
+Resultado técnico LAB-0017, versión 2.0.60
+-----------------------------------------
+
+El corte ``95e8d8ec5a827d5f972ac2ef63cf67dfdf407e3d`` se
+construyó privadamente bajo la identidad XPR-ROKU-LAB-0017;
+dos construcciones independientes produjeron bytes iguales.
+Construcción técnica PASS, artefacto en custodia privada.
+La anotación es posterior al corte construido y no lo modifica.
+
+Publicación y CI hospedada del corte exacto pendientes; admisión
+NOT_GRANTED. Instalación, pruebas físicas y promoción NOT_RUN.
+La CI aprobada del PR #68 no se transfiere a esta revisión.
+No se alteran los artefactos previos ni se concede aceptación.
+
+Resultado técnico LAB-0018, versión 2.0.61
+-----------------------------------------
+
+El corte ``e58cfb02dce6727d1088f1bac7311c1706f46f93`` corresponde
+a XPR-ROKU-LAB-0018. Dos construcciones técnicas independientes
+generaron bytes idénticos; resultado PASS. La huella SHA-256 del
+ZIP fue comprobada y el artefacto permanece en custodia privada
+bajo la identidad del laboratorio. Este registro posterior no
+modifica el corte ni constituye otra construcción.
+
+Admisión NOT_GRANTED, instalación, cualificación física y
+promoción NOT_RUN. CI local seguía en ejecución al consultar;
+CI hospedada exacta y publicación pendientes. No se transfieren
+resultados de la CI del PR #68 al corte nuevo. LAB-0015 a
+LAB-0017 son inmutables y LAB-0014 conserva su NO-GO histórico.
+
+Resultado técnico LAB-0019, versión 2.0.62
+-----------------------------------------
+
+XPR-ROKU-LAB-0019 identifica el corte
+``46c0b86b88becf53386818c221588b19d7975d8f``. Dos construcciones
+técnicas independientes produjeron bytes iguales. Construcción
+PASS y artefacto conservado en custodia privada. Esta actualización
+es posterior a la construcción; no cambia el código ni el ZIP.
+
+CI integral local en ejecución al registrar, CI hospedada exacta
+y publicación pendientes. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. No se transfieren
+resultados hospedados del PR #68 ni se altera la identidad
+o disposición de los anteriores laboratorios.
+
+
+Resultados técnicos LAB-0020 y LAB-0021
+---------------------------------------
+
+LAB-0020 versión 2.0.63, corte
+``c8e3d4d81355edcee3453dea4e798888d82be46d``, conserva dos ZIP
+byte-idénticos y verificación pública local PASS. LAB-0021
+versión 2.0.64, corte ``580f9050bb6fafc0a6cfe89d153ea98101198f64``,
+registra un ZIP técnico privado y pruebas dirigidas sin fallas
+en navegación Live, recuperación, Portal y recorrido VOD.
+Registrar la repetibilidad y verificación integral de cada
+revisión sólo al contar con el resultado de sus ejecuciones.
+
+La construcción técnica no concede admisión. En ambos cortes:
+admisión NOT_GRANTED, instalación, cualificación física y
+promoción NOT_RUN; CI hospedada exacta y publicación pendientes.
+Esta anotación posterior no cambia los cortes construidos ni
+constituye una nueva construcción.
+
+Estado del corte técnico LAB-0022, versión 2.0.65
+-------------------------------------------------
+
+XPR-ROKU-LAB-0022 corresponde a
+``c9dc673f4f45c8926af204baa22f89e332089322``. Las pruebas de
+retorno de vistas vacías de Continuar viendo y Favoritos
+no reportaron fallas. Se conserva por separado la repetición
+byte-idéntica de dos ZIP de LAB-0021. La construcción de LAB-0022
+y los resultados integrales pendientes de los cortes se acreditan
+únicamente al concluir y confirmar cada ejecución.
+
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. CI hospedada exacta y publicación pendientes.
+No se transfiere evidencia entre revisiones ni se reconstruyen
+paquetes anteriores.
+
+Verificación técnica LAB-0023 y LAB-0024
+----------------------------------------
+
+La verificación pública de LAB-0022 terminó PASS; la primera
+campaña integral Roku terminó FAIL por ETIMEDOUT bajo carga.
+Se conserva la evidencia, repetición pendiente. No se convierte
+el FAIL en PASS ni se confirma un defecto del producto únicamente
+por el timeout.
+
+LAB-0023 versión 2.0.66, corte
+``d9a0dc17c7a4485928055db5ace0e5464e91239a``: construcción
+doble y revisión independiente PASS; verificación pública
+e integral Roku en ejecución.
+
+LAB-0024 versión 2.0.67, corte
+``d5a023311771f3a3a34714ee366c262e266722a0``: controles
+dirigidos PASS, construcción técnica en ejecución. Actualizar
+sólo con evidencia de su resultado exacto. No se confiere
+admisión, instalación, aceptación física ni promoción.
+
+
+Verificación técnica LAB-0025 a LAB-0028
+----------------------------------------
+
+LAB-0025, 2.0.68, conserva pública PASS y primer Roku FAIL por
+ETIMEDOUT. La repetición se registra sin borrar ese intento. LAB-0026,
+2.0.69, obtuvo pública y Roku local PASS. LAB-0027, 2.0.70, obtuvo
+pública PASS; la campaña Roku integral sigue pendiente al registrar.
+LAB-0028, 2.0.71, ``efd6d4018604acca9a3f8b95fc6511d8d10fcc5b``, pasó
+las pruebas dirigidas de permiso Live por configuración técnica,
+49/49, y Git Gate 87/87. Cada par de construcciones técnicas
+LAB-0025 a LAB-0028 coincide byte a byte dentro de su propia revisión.
+
+La verificación física, audibilidad, subtítulos visibles, instalación
+y promoción permanecen NOT_RUN; admisión NOT_GRANTED. No utilizar
+resultados locales como sustituto de CI hospedada o cualificación.
+
+
+Verificación técnica LAB-0029
+-----------------------------
+
+LAB-0029, 2.0.72, corte
+``093a7f70f30b848715274b54254eed00377a3f75``: dos ZIP y recibos
+idénticos byte a byte, CRC del paquete anfitrión y biblioteca
+embebida PASS. Git Gate 92/92 y revisión dirigida PASS.
+Search admission-boundary 46/46; Live mixed-admission 21/21,
+presentación 13/13 y propietario Live 33/33. El arnés propietario
+original fallaba antes de las aserciones por un helper omitido;
+el arnés corregido pasa también sobre la base.
+
+La verificación integral local y CI hospedada se registran para
+este corte exacto sin trasladar evidencia de otros. Admisión
+NOT_GRANTED; instalación, cualificación física y promoción
+NOT_RUN. No inferir audibilidad, visibilidad de subtítulos o
+respuesta del mando físico de la simulación.
+
+POST LAB-0029: la verificación pública local y la campaña integral de
+fuentes/replay Roku terminaron PASS para el corte 093a7f70.
+Los resultados físicos, admisión y promoción continúan independientes;
+no se ha ejecutado CI hospedada para este corte.

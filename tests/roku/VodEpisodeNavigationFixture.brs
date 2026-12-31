@@ -83,6 +83,7 @@ function Api_OpTask(op as String, args as Object) as Dynamic
     return m.lastTask
 end function
 function Api_ParseOp(value as Dynamic) as Dynamic
+    m.seasonParses++
     return value
 end function
 function FirstImageUrl(item as Object) as String
@@ -123,7 +124,20 @@ sub NotifyNextChoice(dialog as Dynamic, selected as Dynamic, field as String)
     if dialog = invalid then return
     OnVodNextEpisodeChoice({owner:dialog,payload:selected,field:field,GetRoSGNode:EventOwner,GetData:EventPayload,GetField:EventField})
 end sub
+function v4a21() as Dynamic
+    return m.fixtureProviderConfig
+end function
+function v4a21_activeKv() as String
+    if m.fixtureProviderConfig=invalid then return ""
+    return m.fixtureProviderConfig.kv
+end function
+function v4a25() as Dynamic
+    return m.fixtureProviderSession
+end function
 sub PrepareAutoFixture()
+    m.fixtureProviderConfig={kv:"A"}
+    m.fixtureProviderSession={portalCode:"provider",token:"A-token"}
+    m.seasonParses=0
     m.vodNearEndCancelled=invalid
     m.vodNearEndPanel=invalid
     m.vodNearEndScene=invalid
@@ -462,6 +476,7 @@ sub Main()
     end if
     if CheckNearEndHome() then CheckHomeNoticeActions()
     if IncludeEpisodeModalCases() then CheckEpisodeModalCases()
+    if IncludeProviderSeasonCases() then CheckProviderSeasonCases()
 end sub
 
 sub PrepareNearEndHome()
@@ -559,4 +574,40 @@ sub CheckEpisodeModalCases()
     check_value("Nonterminal season dialog notification cannot cancel the owned transfer",true,m.vodEpisodeSeasonRequest <> invalid and task.control = "RUN")
     NotifySeasonResult(task,{assetData:{contentId:"next-season",simpleProgramList:[{contentId:"valid"}]}})
     check_value("Owned unloaded-season response still starts exact child after false close",true,m.started <> invalid and m.started.id = "valid" and m.started.parent = "next-season")
+end sub
+
+sub CheckProviderSeasonCases()
+    payload={assetData:{contentId:"next-season",simpleProgramList:[{contentId:"next-chapter"}]}}
+    PrepareUnloadedSeason(false)
+    task=m.lastTask
+    m.fixtureProviderSession.token="renewed"
+    NotifySeasonResult(task,payload)
+    check_value("Token renewal admits original owned season",true,m.started<>invalid and m.started.id="next-chapter" and m.seasonParses=1)
+    for each auto in [false,true]
+        PrepareUnloadedSeason(auto)
+        task=m.lastTask
+        dialog=m.vodEpisodeSeasonRequest.dialog
+        m.fixtureProviderConfig.kv="B"
+        NotifySeasonResult(task,payload)
+        check_value("Retired provider response never parses or starts; auto="+SafeStr(auto),true,m.started=invalid and m.seasonParses=0 and m.vodEpisodeSeasonRequest=invalid and task.control="STOP" and dialog.close and m.closes=0)
+    end for
+    PrepareUnloadedSeason(true)
+    task=m.lastTask
+    m.fixtureProviderConfig.kv="B"
+    OnVodEpisodeSeasonError({owner:task,payload:invalid,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Retired provider error must not close current player",true,m.started=invalid and m.closes=0 and task.control="STOP" and m.vodEpisodeSeasonRequest=invalid)
+    PrepareUnloadedSeason(true)
+    task=m.lastTask
+    dialog=m.vodEpisodeSeasonRequest.dialog
+    m.fixtureProviderConfig.kv="B"
+    NotifySeasonCancel(dialog,0,"buttonSelected")
+    check_value("Retired provider cancel does not close current player",true,m.closes=0 and task.control="STOP" and m.vodEpisodeSeasonRequest=invalid)
+    PrepareUnloadedSeason(false)
+    RetireVodEpisodeSeasonRequest()
+    m.top.scene.dialog=invalid
+    m.lastTask=invalid
+    m.fixtureProviderConfig=invalid
+    request={epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
+    OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Unavailable provider cannot start a season transfer",true,m.lastTask=invalid and m.vodEpisodeSeasonRequest=invalid)
 end sub

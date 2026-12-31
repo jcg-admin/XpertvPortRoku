@@ -137,6 +137,7 @@ sub init()
     m.top.ObserveField("statusMessage", "OnStatusMessage")
     m.top.ObserveField("isFavorite", "OnFavoriteChanged")
     m.vodDuration = 0
+    m.vodNativeDurationConfirmed = false
     m.slbCacheData = invalid
     m.slbCacheAt = 0
     m.liveChannelCode = ""
@@ -867,6 +868,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodNativeDurationConfirmed = false
     if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodDeferredSourceChoice = invalid
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
@@ -1009,6 +1011,7 @@ function StreamFormatForUrl(url as String, fallback = "hls" as String) as String
     return fallback
 end function
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
+    m.vodNativeDurationConfirmed = false
     StopVodDurTask()
     m.tsSelectable = (fmt = "ts" and Left(LCase(url), 7) = "http://")
     m.tsActiveAudioIdx = 0
@@ -1590,6 +1593,7 @@ function RenewTerminalVodRenderer() as Boolean
         return false
     end if
     m.video = replacement
+    m.vodNativeDurationConfirmed = false
     m.vodSourceInstalled = false
     m.vodIgnoreTerminal = true
     previous.control = "stop"
@@ -1664,6 +1668,22 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.notificationInterval = 0.1
         if m.vodDuration > 0 then content.length = m.vodDuration
     end if
+    ' Una recuperación nativa con el mismo título conserva el recurso SRT
+    ' vigente; otro título o un índice sin recurso no hereda la selección.
+    if identifiableVod and m.preserveSubsOnPlay <> true and m.vodRetrySeek <> invalid
+        if m.vodRetrySeek.generation = m.vodGen and (m.vodRetrySeek.attempt = invalid or m.vodRetrySeek.attempt = m.audioMenuPlaybackSerial) and m.rendererVodTitle = currentTitle and m.rendererVodSeries = currentSeries
+            if Type(m.vodSubs) = "roArray" and m.subLangIdx <> invalid
+                if m.subLangIdx >= 0 and m.subLangIdx < m.vodSubs.Count()
+                    selectedSub = m.vodSubs[m.subLangIdx]
+                    if Type(selectedSub) = "roAssociativeArray"
+                        urlKind = Type(selectedSub.url)
+                        if (urlKind = "String" or urlKind = "roString") and selectedSub.url <> "" then m.preserveSubsOnPlay = true
+                    end if
+                end if
+            end if
+        end if
+    end if
+    if not isLive and m.preserveSubsOnPlay = true and m.subLabel <> invalid and m.subShadow <> invalid then RenderSubAt(invalid)
     if not isLive and not m.preserveSubsOnPlay
         SubOff()
         m.subLangIdx = -1      ' -1 = subtítulos apagados
@@ -1694,6 +1714,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
+    m.vodNativeDurationConfirmed = false
     m.vodWatchPriorDuration = m.video.duration
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
@@ -1918,6 +1939,13 @@ sub OnVideoState(event as Object)
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
     end if
+    ' No esperar otro aviso de posición cuando Video deja de proyectar.
+    ' La pausa confirmada conserva el cuadro y sus subtítulos asociados.
+    if m.osdMode = "vod" and m.subLabel <> invalid and m.subShadow <> invalid
+        if state = "buffering" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
+            RenderSubAt(invalid)
+        end if
+    end if
     if m.vodNextEpisodeProjectionEnabled = true and state <> "playing" then ClearVodNearEndNotice()
     if m.vodDeferredSourceChoice <> invalid and state <> "paused" then m.vodDeferredSourceChoice = invalid
     if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
@@ -2003,7 +2031,17 @@ sub OnVideoState(event as Object)
             RetireVodWatchdog()
         end if
     end if
-    if state = "error" and m.osdMode = "vod" and m.playingVod = true and IsFormatError()
+    accessError = false
+    if state = "error" and m.osdMode = "vod"
+        info = m.video.errorInfo
+        if Type(info) = "roAssociativeArray"
+            category = LCase(SafeStr(info.category).Trim())
+            ' HTTP no acredita su estado de respuesta: errcode es interno.
+            ' No buscar otra ruta ante acceso denegado o diagnóstico ambiguo.
+            accessError = category = "drm" or category = "http"
+        end if
+    end if
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and not accessError and IsFormatError()
         CapturePlaybackError()
         m.playingVod = false
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and Type(m.vodUrls) = "roArray"
@@ -2021,7 +2059,7 @@ sub OnVideoState(event as Object)
         m.top.state = "nocodec"
         return
     end if
-    if state = "error" and m.osdMode = "vod" and m.playingVod = true and m.vodUrls <> invalid
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and m.vodUrls <> invalid and not accessError
         m.vodUrlIdx = m.vodUrlIdx + 1
         if m.vodUrlIdx < m.vodUrls.Count()
             SetPlaybackUiState("loading")
@@ -2301,7 +2339,11 @@ sub OnPosition(event as Object)
                 else if posn > m.vodRebufferSeekSample
                     RetireVodWatchdog()
                 end if
-            else if m.vodRebufferPosition <> invalid and posn > m.vodRebufferPosition
+            else if m.vodRebufferPosition = invalid
+                ' El primer reloj disponible es referencia, no avance.
+                ' Mantener el plazo original hasta otra muestra posterior.
+                if posn >= 0 then m.vodRebufferPosition = posn
+            else if posn > m.vodRebufferPosition
                 RetireVodWatchdog()
             end if
         end if
@@ -2390,6 +2432,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodNativeDurationConfirmed = false
         if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
         m.vodManualSeek = invalid
         m.vodPostSeekSample = invalid
@@ -2657,31 +2700,25 @@ function VodMenuSourcePending() as Boolean
 end function
 
 function GetAudioChoices() as Object
+    if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return [{kind:"pending",label:"Actualizando pistas…",active:false}]
     if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando pistas…", active:false}]
     items = []
     at = invalid
     if m.video <> invalid then at = m.video.availableAudioTracks
-    curTrack = ""
-    if m.osdMode = "vod"
-        curTrack = ResolveEffectiveNativeAudioTrack(m.video, false)
-    else
-        curTrack = GetActiveAudioTrackId()
-    end if
+    ' La solicitud de pista no acredita la pista efectiva en ningún medio.
+    curTrack = ResolveEffectiveNativeAudioTrack(m.video, false)
     if Type(at) = "roArray"
         identityCounts = CreateObject("roAssociativeArray")
         identityCounts.SetModeCaseSensitive()
-        if m.osdMode = "vod"
-            for each track in at
-                trackId = NativeAudioTrackId(track)
-                if trackId <> ""
-                    if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
-                    identityCounts[trackId] += 1
-                end if
-            end for
-        end if
+        for each track in at
+            trackId = NativeAudioTrackId(track)
+            if trackId <> ""
+                if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
+                identityCounts[trackId] += 1
+            end if
+        end for
         varTokens = invalid
         useOrdinalMetadata = false
-        matchedAny = false
         idx = 0
         for each t in at
             tid = NativeAudioTrackId(t)
@@ -2708,12 +2745,10 @@ function GetAudioChoices() as Object
                 end if
                 if lbl = "" then lbl = "Audio " + (idx + 1).ToStr()
                 isAct = (tid <> "" and tid = curTrack)
-                if isAct then matchedAny = true
                 items.Push({ kind: "native", trackId: tid, label: lbl, active: isAct })
             end if
             idx = idx + 1
         end for
-        if m.osdMode <> "vod" and curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
     ' Dos pistas del mismo idioma pueden ser independientes. Mostrar un
     ' ordinal de presentación sin cambiar la identidad de selección.
@@ -3043,30 +3078,28 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
     end if
     if it.kind = "native" and SafeStr(it.trackId) <> ""
         requested = SafeStr(it.trackId)
+        ' El inventario vigente es la autoridad también al cambiar de canal.
+        if m.video = invalid then return
+        if m.osdMode = "live" and (m.video.content = invalid or m.acceptLiveVideoEvents = false) then return
+        tracks = m.video.availableAudioTracks
+        if Type(tracks) <> "roArray" then return
+        matches = 0
+        for each track in tracks
+            if NativeAudioTrackId(track) = requested then matches += 1
+        end for
+        if matches <> 1 then return
         if m.osdMode = "vod"
-            ' El menú puede haber quedado abierto mientras cambió el inventario.
-            if m.video = invalid then return
-            tracks = m.video.availableAudioTracks
-            if Type(tracks) <> "roArray" then return
-            matches = 0
-            for each track in tracks
-                if NativeAudioTrackId(track) = requested then matches += 1
-            end for
-            if matches <> 1 then return
             m.vodDeferredSourceChoice = invalid
             RememberNativeAudioRequest(requested)
         end if
         m.manualAudioSet = true
         m.video.audioTrack = requested
         prefix = "Audio: "
-        if m.osdMode = "vod"
-            ' audioTrack es la solicitud; sólo currentAudioTrack acredita la pista efectiva.
-            effective = m.video.currentAudioTrack
-            fieldType = Type(effective)
-            if (fieldType <> "String" and fieldType <> "roString") or effective <> requested
-                prefix = "Audio solicitado: "
-            end if
-        end if
+        ' El campo de solicitud no demuestra una salida efectiva.
+        effective = m.video.currentAudioTrack
+        effectiveId = NativeAudioFieldText(effective)
+        if Type(effective) = "roAssociativeArray" then effectiveId = NativeAudioTrackId(effective)
+        if effectiveId <> requested then prefix = "Audio solicitado: "
         FlashAV(prefix + SafeStr(it.label))
     else if it.kind = "tsidx" and it.idx <> invalid and m.tsSelectable = true
         if m.osdMode = "vod"

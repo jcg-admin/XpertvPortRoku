@@ -88,6 +88,9 @@ RUNNERS = (
     ("run_spinner_viewport.mjs", "green"),
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
+    ("run_video_format_owner.mjs", "finished-green"),
+    ("run_scoped_codec_cache.mjs", "green"),
+    ("run_grid_probe_result.mjs", "scope"),
     ("run_vod_watchdog.mjs", "mature-recovery-green"),
     ("run_vod_watchdog.mjs", "first-advance-green"),
     ("run_vod_resume_osd.mjs", "green"),
@@ -96,6 +99,7 @@ RUNNERS = (
     ("run_playback_status_projection.mjs", "rebuffer-green"),
     ("run_video_position_owner.mjs", "persist-owner"),
     ("run_vod_watch_progress.mjs", "green"),
+    ("run_vod_duration_owner.mjs", "green"),
     ("run_watch_progress_storage.mjs", "green"),
     ("run_playing_notice.mjs", "finished-handoff"),
     ("run_vod_resume_choice.mjs", "green"),
@@ -135,6 +139,7 @@ RUNNERS = (
     ("run_home_progress_readback.mjs", "green"),
     ("run_home_continue_watching.mjs", "overview-options-green"),
     ("run_search_navigation_restore.mjs", "green"),
+    ("run_search_navigation_restore.mjs", "provider-context-green"),
     ("run_search_navigation_restore.mjs", "inflight"),
     ("run_search_navigation_restore.mjs", "keyboard-confirmation-green"),
     ("run_search_scope_return.mjs", "green"),
@@ -149,6 +154,7 @@ RUNNERS = (
     ("run_search_result_owner.mjs", "retirement-green"),
     ("run_search_result_owner.mjs", "partial-group-green"),
     ("run_search_result_owner.mjs", "openable-id-green"),
+    ("run_search_result_owner.mjs", "admission-boundary-green"),
     ("run_catalog_poster_shape.mjs", "episode-art-green"),
     ("run_catalog_poster_shape.mjs", "nested-art-green"),
     ("run_vod_badge_layout.mjs", "bounded-green"),
@@ -179,7 +185,10 @@ RUNNERS = (
     ("run_live_catalog_scope.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_row_scope.mjs", "green"),
+    ("run_live_category_owner.mjs", "empty-cache-green"),
     ("run_live_catalog_row_scope.mjs", "green"),
+    ("run_live_catalog_row_scope.mjs", "mixed-admission-green"),
+    ("run_live_catalog_row_scope.mjs", "column-provider-green"),
     ("run_season_row_scope.mjs", "green"),
     ("run_catalog_context_retirement.mjs", "green"),
     ("run_vod_detail_poster.mjs", "green"),
@@ -206,6 +215,7 @@ RUNNERS = (
     ("run_caption_clock.mjs", "green"),
     ("run_caption_seek_clock.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
+    ("run_subtitle_selection.mjs", "terminal-green"),
     ("run_subtitle_status.mjs", "allocation-green"),
     ("run_subtitle_status.mjs", "encoding-green"),
     ("run_subtitle_status.mjs", "body-budget-green"),
@@ -338,7 +348,7 @@ case "$1" in
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\n' "${1##*/}" green >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
-  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
+  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs|build/roku-only/run_live_category_owner.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"

@@ -2817,3 +2817,357 @@ criterios ni se concede aceptación física o estable.
 
 POST: CI posterior 52917685550 PASS, comprobada por separado.
 No cambia QUAL-01 ni la disposición NO-GO histórica de LAB-0014.
+
+Recepción técnica privada de LAB-0015
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0015, versión 2.0.58, corte
+``1823c808f574ce916ba8659c7d21fd78644785ed``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas, ZIP y recibo verificados por SHA-256 y conservados
+en el expediente privado correspondiente a esa identidad.
+
+Admisión NOT_GRANTED; CI hospedada de ese OID pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+No se atribuye aceptación funcional a la reproducción del
+empaquetado. Los 27 criterios y sus 19 claves conservan la
+disposición correspondiente; la RTM continúa VISTA PREVIA.
+LAB-0014 permanece NO-GO e inmutable; registrar la evidencia
+de la nueva revisión sin sustituir la del laboratorio anterior.
+
+Recepción técnica privada de LAB-0016
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0016, versión 2.0.59, revisión
+``dfd839223f9db0f95a464a10c03497473d5e9498``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas y artefacto conservado en su expediente privado.
+Admisión NOT_GRANTED; CI hospedada del OID exacto pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+
+El PR #68 se integró mediante ``959b0d51``; CI del candidato
+52919795878 PASS y CI posterior 52920218793 aún pendiente en
+la consulta. No atribuir dichos resultados al corte construido.
+Los criterios de alcance y estados funcionales se mantienen;
+RTM VISTA PREVIA. No se alteran LAB-0014 ni LAB-0015.
+
+POST: CI posterior del PR #68, 52920218793 PASS. No se atribuye
+el resultado a ``dfd83922``, ni a la admisión de LAB-0016.
+
+Recepción técnica privada de LAB-0017
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0017, versión 2.0.60, revisión
+``95e8d8ec5a827d5f972ac2ef63cf67dfdf407e3d``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas; artefacto conservado bajo su identidad privada.
+
+CI posterior del PR #68 52920218793 PASS, atribuida únicamente
+a su merge. Publicación y CI del corte nuevo pendientes.
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. Se preservan los 27 criterios, 19 claves,
+38 hallazgos y RTM VISTA PREVIA. No se concede aceptación
+funcional por la construcción ni se alteran laboratorios previos.
+
+Recepción técnica privada de LAB-0018
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0018, versión 2.0.61, revisión
+``e58cfb02dce6727d1088f1bac7311c1706f46f93``.
+Construcción técnica PASS por dos ejecuciones independientes
+byte-idénticas, ZIP y SHA-256 en expediente privado.
+No se acredita aceptación funcional, audibilidad ni visibilidad
+en Roku físico por repetibilidad del empaquetado.
+
+El PR #68 y ambas CI 52919795878/52920218793 conservan PASS en
+sus respectivas revisiones. La CI local del corte nuevo seguía
+en ejecución; publicación y CI hospedada exacta pendientes.
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. La RTM sigue VISTA PREVIA y se preservan las
+27 etiquetas, 19 claves y los 38 hallazgos, sin alterar laboratorios
+previos.
+
+Recepción técnica privada de LAB-0019
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0019, versión 2.0.62, revisión
+``46c0b86b88becf53386818c221588b19d7975d8f``.
+Construcción técnica PASS, dos ejecuciones independientes
+byte-idénticas y custodia privada bajo la identidad lógica.
+No acredita aceptación funcional o física del nuevo corte.
+
+Las CI 52919795878 y 52920218793 del PR #68 conservan PASS
+en sus revisiones respectivas, no en LAB-0019. CI integral local
+del corte en ejecución al consultar; CI hospedada exacta y
+publicación pendientes. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. Se preserva RTM
+VISTA PREVIA, las 27 etiquetas, 19 claves, 38 hallazgos
+y las disposiciones de los laboratorios anteriores.
+
+
+Recepción técnica de LAB-0020 y LAB-0021
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0020, versión 2.0.63, revisión
+``c8e3d4d81355edcee3453dea4e798888d82be46d``, construcción
+técnica repetida con resultado byte-idéntico y verificación
+pública local PASS. LIVE-01: preservar dueño de reproducción
+al abrir la guía, sin retiro anticipado del intento.
+
+LAB-0021, versión 2.0.64, revisión
+``580f9050bb6fafc0a6cfe89d153ea98101198f64``, un ZIP técnico
+privado obtenido. LIVE-01 y UX-02: navegación y favoritos por
+identidad realmente reproducida; UX-01: activación Portal
+utilizable sin asumir autoridad de datos contradictorios;
+VID-02 y RES-01: retorno explícito conserva progreso previamente
+confirmado, no la posición del error. Pruebas dirigidas sin
+fallas en las fases revisadas, sin acreditar recorridos físicos.
+
+Conservar independientes las pruebas públicas, las regresiones
+dirigidas, la campaña integral aún pendiente y evidencia física.
+CI hospedada y publicación de ambos cortes pendientes; admisión
+NOT_GRANTED; instalación, cualificación física y promoción
+NOT_RUN. RTM VISTA PREVIA; no se alteran las 27 etiquetas,
+19 claves, 38 hallazgos o disposiciones de otros laboratorios.
+
+Corte técnico LAB-0022
+~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0022, revisión
+``c9dc673f4f45c8926af204baa22f89e332089322``, versión 2.0.65.
+UX-02 e Inicio: foco alcanzable tras quedar vacía una vista
+(128a8dc9); VID-02: rechazo de DRM/HTTP ambiguo (cf8bb59d);
+CAT-02: retiro de respuestas por ámbito técnico (5506f114).
+Las pruebas dirigidas de retorno de vistas vacías de Continuar
+viendo y Favoritos no reportaron fallas.
+
+LAB-0021 conserva dos ZIP independientes byte-idénticos comprobados.
+Las verificaciones integrales de los tres cortes se registran
+cuando sus resultados exactos estén confirmados; no se presupone
+construcción terminada en LAB-0022. Publicación y CI hospedada
+exacta pendientes; admisión NOT_GRANTED; instalación, cualificación
+física y promoción NOT_RUN. RTM VISTA PREVIA y alcance intacto.
+
+Continuidad de LAB-0023 y LAB-0024
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0022 obtuvo verificación pública PASS y primera
+campaña integral Roku FAIL por ETIMEDOUT bajo carga; conservar
+el fallo, repetir de forma independiente y no inferir por sí
+solo un defecto funcional confirmado.
+
+LAB-0023, 2.0.66, ``d9a0dc17c7a4485928055db5ace0e5464e91239a``:
+doble construcción técnica y revisión independiente PASS;
+SUB-01/02, 467b1798 retiene SRT al recuperar una ruta para el
+mismo título. CI pública e integral Roku en ejecución.
+
+LAB-0024, 2.0.67, ``d5a023311771f3a3a34714ee366c262e266722a0``:
+SET-01, e1d6631f coteja persistencia de preferencia de siguiente
+episodio mediante readback y rollback; CAT-02, 200ee03f aísla
+la caché VOD según configuración técnica del proveedor. Sus
+pruebas dirigidas PASS, construcción técnica en ejecución.
+
+No se conceden estados de admisión o cualificación física.
+Instalación, cualificación y promoción NOT_RUN; publicación
+y CI hospedada exacta pendientes. RTM VISTA PREVIA y alcance
+vigente sin cambios ni nuevos identificadores.
+
+
+Trazabilidad técnica LAB-0025 a LAB-0028
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+AUD-01/02: 92b9c124 separa selección solicitada y efectiva en Live/VOD.
+CAT-02: 737b2b9c delimita admisión de páginas VOD; 88feae30 aísla
+búsqueda por configuración técnica. VID-05: 4aecad15 exige observación
+del renderer vigente y 347ac903 delimita caché por contexto local y
+configuración técnica.
+
+SEC-01: 9a3a5f17 distingue ausencia real de PIN de estado incierto;
+f3228053 y 85f477bd verifican retiro y escritura de contadores. 0635d9bf
+limita PIN Live a la identidad del canal; 209722d1 revoca la autorización
+al cambiar la configuración técnica incluso con ámbito local estable.
+UX-02: 01567a9e corrige la zona segura de la guía. LAB-0028,
+2.0.71, ``efd6d4018604acca9a3f8b95fc6511d8d10fcc5b``, conserva pruebas
+dirigidas PASS, sin cerrar la matriz SEC-01 ni acreditar hardware.
+
+QUAL-01: resultados integrales de cada corte registrados por separado;
+LAB-0025 primer Roku FAIL ETIMEDOUT y reintento en curso. LAB-0026
+pública/Roku local PASS. Admisión NOT_GRANTED, cualificación física y
+promoción NOT_RUN; RTM VISTA PREVIA.
+
+
+Trazabilidad técnica LAB-0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CAT-02/CAT-03: ae684392 clasifica Search en completo, parcial o
+inválido sin mutar descriptores del proveedor o filas publicadas.
+a6c71533 aplica la admisión explícita a categorías y canales Live;
+la vista conserva propiedad, foco y reintento. c017ef16 reintegra
+el arnés de propietario Live con 33/33 controles, también PASS
+sobre la base anterior con el arnés corregido. No se atribuye
+el fallo histórico de extracción a la fuente productiva.
+
+POST: LAB-0025 repetición Roku PASS tras FAIL ETIMEDOUT; LAB-0026,
+LAB-0027 y LAB-0028 pública/Roku local PASS. LAB-0029 conserva
+Git Gate 92/92, doble construcción técnica y revisión dirigida
+independiente PASS. La campaña integral de este corte se registra
+separadamente. SEC-01, CAT-02 y UX-02 no reciben aceptación física
+por estas pruebas. RTM VISTA PREVIA; admisión NOT_GRANTED.
+
+POST LAB-0029: la verificación pública local y la campaña integral de
+fuentes/replay Roku terminaron PASS para el corte 093a7f70.
+Los resultados físicos, admisión y promoción continúan independientes;
+no se ha ejecutado CI hospedada para este corte.
+
+Conciliación de alcance sobre LAB-0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El cotejo PM/BA de la directiva acumulativa v0.7.0 comprende
+H01–H38 y sus relaciones con las 27 etiquetas y 19 claves de
+la tabla sucesora. Se mantienen 23 P0 y cuatro P1, sin
+reclasificar estados por cantidad de commits ni crear nuevas
+identidades. LAB-0029, fuente 093a7f70, verificó CI pública local
+y campaña Roku integral PASS; b0e625bd es registro posterior.
+No constituye revisión visual integral, aceptación física ni
+CI hospedada. Se conserva el expediente privado de Dirección.
+
+Los residuales P0 ejecutables de mayor valor son:
+
+* UX-02 / scenegraph-navigation-controls (H01–H04, H05,
+  H07, H25, H32): verificar con medidas y recorridos el foco
+  único, geometría del rail, estado vacío y carga en todas las
+  superficies pertinentes. 128a8dc9/01567a9e corrigen retorno
+  vacío y zona segura de guía; no acreditan todos los layouts.
+  CatalogStateView está en su módulo propio y acepta viewport;
+  la carga Live usa geometría fija. Comparar con su preview
+  efectivo, caracterizar y corregir sólo una discrepancia
+  reproducida.
+* CAT-02/CAT-03 / catalog-pagination-owner y SEC-01 /
+  parental-policy-boundary (H06, H09, H22–H23, H28–H31,
+  H33, H36–H37): contrastar todos los consumidores de admisión,
+  PIN y persistencia con el contexto técnico estable o cambiado.
+  88feae30/200ee03f/209722d1 separan ámbitos, ae684392/a6c71533
+  separan admisión y vista, y 0635d9bf/85f477bd limitan grant
+  Live y protegen intentos. Queda la matriz transversal con
+  retiro, respuesta parcial/ambigua, origen/foco, datos legados,
+  fallo de actualización y autorización. No inferir una
+  vulneración sin caso RED; no introducir login ni perfil propio.
+* UX-01, UX-04/05, VID-01–04, RES-01/02, AUD-01/02,
+  SUB-01/02, SER-01/02 y CAT-01, en sus claves existentes:
+  conservar implementación y oráculos y ampliar recorridos
+  compuestos sólo en brechas comprobables. Las rutas de datos
+  reales UX-03 y VID-05 (I-D) no se completan con datos
+  inventados ni con evidencia Linux/Bridge; la audibilidad,
+  sincronía, estabilidad y reanudación físicas se prueban
+  separadamente. HOME-01, LIVE-01 y SET-01/02 conservan alcance
+  P1 y sus relaciones con defectos de seguridad y foco P0.
+* QUAL-01 / architecture-rtm-boundary: controles del corte,
+  trazabilidad y revisión independiente de construcción,
+  admisión y liberación. No confundir con lógica productiva.
+
+La refactorización funcional de 6.6 conserva las relaciones
+anteriores y las actividades de organización modular existentes.
+No equivale a un cierre por número de carpetas. Se preservan
+los estados de aceptación vigentes (20 I-F, tres I-D y cuatro
+P-R como último censo documentado), hasta nueva conciliación
+verificada; ningún H recibe aceptación automática. RTM VISTA
+PREVIA. Admisión NOT_GRANTED; físico/instalación/promoción
+NOT_RUN. No se sustituye el FAIL histórico ni la disposición
+de LAB-0014.
+
+Trazabilidad del incremento de propiedad funcional
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte ``18ce531fafce8a38cd18d4289af09a24b7147f58``. Se conservan
+los resultados dirigidos por identidad de commit; no sumarlos
+como medida de cobertura ni atribuirlos al comportamiento
+físico:
+
+* UX-02 y organización modular: 570d9091 encapsula FocusFrame
+  y LoadingIndicator; RED tres fallas/17 pruebas, GREEN 17/17
+  en control independiente. eb378351 adecua arnés compartido,
+  26/26. Se conserva ENOENT de spinner_viewport por URI
+  histórica de fixture; b1bdd73e corrige el consumidor,
+  integrado en e3156cc0. Verificar el corte sucesor.
+  b79773f5 ajusta zonas seguras de Settings, RED de diez
+  elementos y GREEN dirigido 40/40.
+* SUB-01/02, VID-03/04 y RES-02: fc55fcac y 322d1192
+  protegen publicación de subtítulos frente a intento terminal
+  o renderer terminal antes de su aviso lógico (25/25 y
+  36/36 respectivamente; poblaciones separadas). Visibilidad,
+  sincronización y recuperación físicas no probadas.
+* CAT-02, SEC-01 y LIVE-01: f1044575 vincula columnas Live
+  al proveedor técnico, con terminales y recuperación
+  independientes, 16/16 dirigidos. 23b8cf37 delimita la
+  caché por configuración técnica, 21/21 dirigidos. 75b26c1b limita el PIN
+  de categoría fullscreen por identidad y renderer, 57/57.
+  La matriz transversal de autorización continúa abierta.
+* SET-01/02, SEC-01 y RES-01: af2c2484 evita transacción
+  de retiro sin escritura, con 35/35 controles ampliados.
+  106d8e6a delimita la cadencia de escritura de progreso
+  por dueño, con 54/54. No se acredita almacenamiento físico.
+
+La comprobación integral del corte combinado continúa por
+separado. Se conservan H01–H38, las 27 etiquetas y 19 claves,
+los estados vigentes y RTM VISTA PREVIA. No se adjudica
+aceptación, cualificación física ni promoción de un
+laboratorio por estas pruebas.
+
+Recepción técnica de LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, versión 2.0.73, corte
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``.
+Construcción técnica privada Modelo B PASS, expediente y
+huella SHA-256 comprobados en custodia privada.
+CI pública y Roku integral de ese OID en ejecución al
+registrar; no se concede aceptación. Admisión NOT_GRANTED;
+instalación, cualificación física y promoción NOT_RUN.
+RTM VISTA PREVIA. Se preservan los artefactos anteriores
+y no se modifican los criterios funcionales por esta recepción.
+
+Controles dirigidos posteriores a LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, fuente 5ed8e075, pública local exacta
+PASS, construcción privada repetida byte-idéntica y CRC
+10/161 miembros. Cualificación local integral Roku aún en
+ejecución al consultar; no se confunde con instalación física.
+Admisión NOT_GRANTED; físico/promoción NOT_RUN.
+
+El corte sucesor ``d47b9d06e39eda4f1af95e2429a948e997d8ffc8``
+integra 9c5f14df (AUD-01/02, recuperación de pista preferida
+sin reemplazar solicitud manual; 24/24), 194d2422 (UX-02/05
+rail compacto legible, 27/27), 1ebd52ad (CAT-02/SER-01,
+caché por configuración técnica, 30/30) y a014412d
+(CAT-02/SER-01/SEC-01, retiro de detalle y temporada por cambio
+de proveedor antes de interpretar terminal; 18/18). Cada
+control conserva su propia población y RED previo. No se
+consideran pruebas físicas ni sustituyen el control integral
+de cada revisión. Versión 2.0.74 en preparación; construcción
+y verificación exactas pendientes. RTM VISTA PREVIA y alcance
+27 etiquetas/19 claves/H01–H38 intacto.
+
+Recepción local LAB-0030 y corte LAB-0031
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, 2.0.73, revisión 5ed8e075, pública
+y Roku integral local independiente PASS, Git Gate 117/117,
+dos construcciones byte-idénticas. Roku: 221 fases dirigidas
+y 5337 marcadores crudos; replay histórico 362/362 separado.
+No sumar poblaciones ni trasladar resultados a otro OID.
+
+H21, SER-01/02, UX-04 y SEC-01: 50ce851f asocia la transferencia
+entre temporadas al contexto técnico vigente; rechaza
+respuesta, error o cancelación retirados antes de afectar
+el intento sucesor. RED 85 PASS/5 FAIL y GREEN 90/90.
+No acredita navegación episódica ni reproducción física.
+
+LAB-0031, 2.0.74, fuente
+``29356a0c37ae383d9b278d6e2438766ac890af0d``: construcción
+técnica privada PASS, CI local pública/Roku en ejecución.
+a3796da0 documenta el diagnóstico de transporte y alcance
+para el carril de revisión existente; no se acredita
+publicación o CI hospedada. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. RTM VISTA PREVIA,
+sin modificar criterios o entregas históricas.

@@ -14,9 +14,10 @@ function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
 end function
-sub SaveVodCodec(key as String, itemId as String, codec as String)
+function SaveVodCodec(key as String, itemId as String, codec as String) as Boolean
     m.projections = m.projections + 1
-end sub
+    return true
+end function
 sub RenderVodDetail()
     if m.renders = invalid then m.renders = 0
     m.renders += 1

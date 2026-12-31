@@ -17,9 +17,10 @@ end function
 function SafeStr(v as Dynamic) as String
     return v
 end function
-sub SaveVodCodec(key as String, id as String, codec as String)
+function SaveVodCodec(key as String, id as String, codec as String) as Boolean
     m.saved += 1
-end sub
+    return true
+end function
 sub RenderVodDetail()
     m.renders += 1
 end sub

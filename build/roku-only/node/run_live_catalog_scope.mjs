@@ -1,3 +1,4 @@
+import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 /** Verifica propiedad del ámbito técnico en respuestas Live reales. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -22,7 +23,8 @@ const checks = readFileSync(new URL("../../../tests/roku/check_value.brs", impor
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-scope-"));
 try {
     const program = join(dir, "probe.brs");
-    writeFileSync(program, [owner[0], scope[0], ...routines, fixture, checks].join("\n"));
+    const blocks=[owner[0], scope[0], ...routines, fixture, checks];
+    writeFileSync(program, [...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
     const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);

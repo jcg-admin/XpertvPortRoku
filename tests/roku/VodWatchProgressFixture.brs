@@ -226,9 +226,58 @@ sub Main()
             check_value("Completion refuses " + mode, invalid, receipt)
         end if
     end for
+    CheckWatchWriteOwnership()
     print "FAILURES=";m.failures
 end sub
 
 function FixtureReturnNow() as Integer
     return 303
 end function
+
+sub CheckWatchWriteOwnership()
+    m.registry.raw = ""
+    m.vodWatchProgressSample = invalid
+    m.vodWatchProgressLastWrite = invalid
+    m.vodWatchReturned = invalid
+    m.vodWatchAttemptScope = CurrentWatchScope()
+    p = {contentId:"episode-a",seriesId:"series-a",generation:90,attempt:90,position:10}
+    ObserveVodWatchProgress(p,500)
+    p.position = 11
+    ObserveVodWatchProgress(p,501)
+    before = m.registry.writes
+    p.position = 12
+    ObserveVodWatchProgress(p,502)
+    check_value("Same identity retains bounded cadence", before, m.registry.writes)
+    p.contentId = "episode-b"
+    p.generation = 91
+    p.attempt = 91
+    p.position = 20
+    ObserveVodWatchProgress(p,503)
+    check_value("Next title cannot save first observation", before, m.registry.writes)
+    p.position = 21
+    ObserveVodWatchProgress(p,504)
+    check_value("Next title saves confirmed advance within previous cadence", 21, ReadVodWatchPosition("episode-b","series-a"))
+    before = m.registry.writes
+    p.position = 22
+    ObserveVodWatchProgress(p,505)
+    check_value("Next title establishes its own bounded cadence", before, m.registry.writes)
+    p.seriesId = "series-b"
+    p.generation = 92
+    p.attempt = 92
+    p.position = 30
+    ObserveVodWatchProgress(p,506)
+    p.position = 31
+    ObserveVodWatchProgress(p,507)
+    check_value("Same episode ID in another season has independent cadence", 31, ReadVodWatchPosition("episode-b","series-b"))
+    m.fixtureScopeChanged = true
+    m.vodWatchAttemptScope = CurrentWatchScope()
+    p.generation = 93
+    p.attempt = 93
+    p.position = 40
+    ObserveVodWatchProgress(p,508)
+    p.position = 41
+    ObserveVodWatchProgress(p,509)
+    check_value("Replacement private scope has independent cadence", 41, ReadVodWatchPosition("episode-b","series-b"))
+    m.fixtureScopeChanged = false
+    check_value("Previous scope keeps its own saved position", 31, ReadVodWatchPosition("episode-b","series-b"))
+end sub

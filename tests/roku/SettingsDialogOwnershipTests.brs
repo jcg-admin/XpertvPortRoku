@@ -129,5 +129,12 @@ sub Main()
     OnSettingsPinResetFire(FixtureEvent(timer))
     check_value("Superseded PIN timer cannot change input", "2468", dlg.pin)
     check_value("Superseded PIN timer cannot request focus", 0, dlg.pinPad.focusCount)
+    ResetDialogOwnership()
+    ActivateSetting()
+    dlg = m.confirmDlg
+    OnSettingsShown({GetData:HiddenSettingsEvent})
+    check_value("Queued old hide cannot retire newly visible dialog", true, m.confirmDlg <> invalid and m.confirmDlg.IsSameNode(dlg))
+    check_value("Queued old hide cannot close current dialog", false, dlg.close)
+    check_value("Queued old hide cannot release current observers", 0, dlg.releases)
     print "FAILURES=";m.failures
 end sub

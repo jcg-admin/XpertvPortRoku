@@ -15,7 +15,7 @@ const bodies = routines.map(name => {
   assert.ok(match, name);
   return match[0];
 });
-if (app.includes("MergeVodPageRows(")) {
+if (app.includes("MergeVodPageRows(") || app.includes("ResolveVodPageAdmission(")) {
   bodies.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
 }
 const tests = new URL("../../tests/roku/", import.meta.url);

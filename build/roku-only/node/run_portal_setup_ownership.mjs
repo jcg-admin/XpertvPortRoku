@@ -40,7 +40,7 @@ try {
   if (phase === "conflict-green") expected.push("PASS");
   if (phase === "privacy-green") expected.push("PASS", "PASS");
   if (phase.startsWith("registration-")) expected.push(...Array(4).fill(phase === "registration-red" ? "FAIL" : "PASS"));
-  if (phase === "decoded-registration") expected.push(...Array(2).fill("PASS"));
+  if (phase === "decoded-registration") expected.push(...Array(5).fill("PASS"));
   if (phase === "setup-keys" || phase === "startup-budget-red") expected.push(...Array(17).fill("PASS"), ...Array(3).fill(phase === "startup-budget-red" ? "FAIL" : "PASS"), "PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   if (phase === "setup-keys") {

@@ -1,3 +1,27 @@
+function ResolveVodPageAdmission(data as Dynamic, page as Integer, previousRows as Object, previousTotal as Dynamic, retrying as Boolean, recommended as Boolean) as Object
+    ' El resultado sólo contiene datos de catálogo y su admisión. La vista
+    ' posee el cursor, los observadores, la caché y las acciones de reintento.
+    if recommended then data = NormalizeRecommendedPage(data)
+    failure = VodPageValidationError(data, page)
+    if failure <> ""
+        return {state:"invalid", detail:failure, rows:previousRows, acceptedPage:invalid, total:previousTotal, advanced:false}
+    end if
+    ' Copia únicamente la lista de referencias: ninguna fila se modifica.
+    ' Los resultados ya publicados no cambian durante el cálculo.
+    rows = []
+    rows.Append(previousRows)
+    if retrying
+        MergeRetriedVodPageRows(rows, data.assetList)
+    else
+        MergeVodPageRows(rows, data.assetList)
+    end if
+    if HasMalformedVodPageRows(data.assetList)
+        return {state:"partial", detail:"invalid_list", rows:rows, acceptedPage:invalid, total:previousTotal, advanced:false}
+    end if
+    progress = ResolveVodPageProgress(page, data.totalSize, previousTotal, previousRows.Count(), rows.Count())
+    return {state:"complete", detail:"", rows:rows, acceptedPage:page, total:progress.total, advanced:progress.advanced}
+end function
+
 function NormalizeRecommendedPage(data as Dynamic) as Dynamic
     if Type(data) <> "roAssociativeArray" then return data
     ' No sustituir una lista directa declarada pero inválida.

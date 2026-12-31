@@ -38,7 +38,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = [phase === "red" ? "FAIL" : "PASS", "PASS", "PASS"];
+  const expected = [phase === "red" ? "FAIL" : "PASS", "PASS", phase.endsWith("-red") || phase === "red" ? "FAIL" : "PASS"];
   if (roster) expected.push(...(phase === "roster-red" ? ["PASS", "FAIL", "FAIL"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = outcomes.filter((mark) => mark === "FAIL").length;

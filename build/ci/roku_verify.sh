@@ -199,6 +199,9 @@ run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
+run_directed run_video_format_owner finished-green
+run_directed run_scoped_codec_cache green
+run_directed run_grid_probe_result scope
 run_directed run_vod_watchdog mature-recovery-green
 run_directed run_vod_watchdog first-advance-green
 run_directed run_vod_resume_osd green
@@ -207,6 +210,7 @@ run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
+run_directed run_vod_duration_owner green
 run_directed run_watch_progress_storage green
 run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
@@ -246,6 +250,7 @@ run_directed run_home_continue_watching remove-progress
 run_directed run_home_progress_readback green
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
+run_directed run_search_navigation_restore provider-context-green
 run_directed run_search_navigation_restore inflight
 run_directed run_search_navigation_restore keyboard-confirmation-green
 run_directed run_search_scope_return green
@@ -273,6 +278,8 @@ printf '%s\n' 'Directed Roku first-page partial recovery'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" partial-group-green
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" openable-id-green
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" admission-boundary-green
 run_directed run_catalog_poster_shape episode-art-green
 run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
@@ -304,7 +311,11 @@ run_directed run_catalog_cache green
 run_directed run_live_catalog_scope green
 run_directed run_vod_page_cache green
 run_directed run_catalog_row_scope green
+"$node" build/roku-only/run_live_category_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" empty-cache-green
 run_directed run_live_catalog_row_scope green
+run_directed run_live_catalog_row_scope mixed-admission-green
+run_directed run_live_catalog_row_scope column-provider-green
 run_directed run_season_row_scope green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
@@ -339,6 +350,7 @@ run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_caption_seek_clock green
 run_directed run_subtitle_selection green
+run_directed run_subtitle_selection terminal-green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green
 run_directed run_subtitle_status body-budget-green

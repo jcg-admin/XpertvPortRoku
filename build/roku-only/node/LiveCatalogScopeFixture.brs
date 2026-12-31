@@ -37,9 +37,6 @@ function Api_ParseOp(raw as Dynamic) as Dynamic
     m.parses += 1
     return raw
 end function
-function AdmitLiveCatalogRows(value as Dynamic) as Dynamic
-    return value
-end function
 function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as String, rows as Object, limit as Integer, kind as String, now as Integer) as Dynamic
     cache[key] = rows
     return order

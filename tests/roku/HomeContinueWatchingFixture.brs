@@ -429,4 +429,5 @@ sub CheckOverviewContinueOptions()
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     if fresh<>invalid then OnHomeContinueOptions(RemoveEvent(fresh,"buttonSelected",1))
     check_value("Changed scope rejects progress mutation and discards return",true,m.homeContinueDialog=invalid and m.homeOverviewReturn=invalid and IsHomeShelf("overview") and m.items.Count()=0 and m.reg.data.watchProgress=original)
+    check_value("Empty overview restores reachable category focus without loading or playback",true,m.region="cats" and m.gridState="empty" and m.remotePages=0 and m.started=invalid)
 end sub

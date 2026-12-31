@@ -17,9 +17,11 @@ end function
 function ItemCode(item as Object) as String
     return item.code
 end function
-sub SaveVodCodec(key as String, itemId as String, codec as String)
+function SaveVodCodec(key as String, itemId as String, codec as String) as Boolean
+    if m.codecContextRejected = true then return false
     m.writes = m.writes + 1
-end sub
+    return true
+end function
 sub ApplyTileCodecBadge(bg as Object, lbl as Object, codec as String)
     lbl.applied = codec
 end sub
@@ -63,6 +65,7 @@ sub Main()
     check_value("Queued result for the completed batch is still delivered", 2, m.writes)
     CheckEditionBadge(activeNode)
     if IncludeResultScopeCase() then CheckResultScope(activeNode)
+    if IncludeResultScopeCase() then CheckRejectedCachePublication(activeNode)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -107,4 +110,21 @@ sub CheckResultScope(owner as Object)
     m.codecProbeTaskScope = m.codecGridScope
     OnCodecProbeResult(Notice(owner,result))
     check_value("The matching current query still persists and paints", true, m.writes = 1 and label.applied = "H.264/AVC")
+end sub
+
+sub CheckRejectedCachePublication(owner as Object)
+    m.NAV = [{id:"vod"}] : m.navIdx = 0 : m.catIdx = 0
+    SyncGridCodecProbeScope()
+    m.codecProbeTaskScope = m.codecGridScope
+    m.codecResultOwner = owner
+    m.codecContextRejected = true
+    label = {applied:""}
+    m.renderedTiles = [{key:"title|edition-new",codecBg:{},codecLbl:label}]
+    OnCodecProbeResult(Notice(owner,{generation:11,key:"title|edition-new",id:"title",codec:"H.265/HEVC"}))
+    check_value("Cache rejection also prevents stale grid badge", "", label.applied)
+    m.detailProbeTask = owner
+    m.detailProbeGen = 22
+    label.applied = ""
+    OnDetailCodecProbeResult(Notice(owner,{generation:22,key:"title|edition-new",id:"title",codec:"H.265/HEVC"}))
+    check_value("Cache rejection also prevents stale detail badge", "", label.applied)
 end sub

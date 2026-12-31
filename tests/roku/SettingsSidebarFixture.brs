@@ -18,7 +18,7 @@ sub Main()
     m.categoryPanels = [{},{},{},{},{},{},{},{}]
     m.categoryFrames = [{},{},{},{},{},{},{},{}]
     m.actionFrames = [{},{},{},{},{},{},{},{},{},{},{}]
-    m.top = {action:""}
+    m.top = {action:"",visible:true}
     m.status = {text:""}
     m.idx = 0
     m.categoryIdx = 0
@@ -97,5 +97,12 @@ sub Main()
     m.pinDlg = invalid
     check_value("Navigation resumes after modal closes", true, onKeyEvent("back",true))
     check_value("Back restores category after modal closes", false, m.settingsInActions)
+    m.top.visible = false
+    m.top.action = ""
+    check_value("Hidden settings cannot consume Down", false, onKeyEvent("down",true))
+    check_value("Hidden settings cannot change category", 0, m.categoryIdx)
+    check_value("Hidden settings cannot enter actions", false, onKeyEvent("OK",true))
+    check_value("Hidden settings cannot request closing", false, onKeyEvent("back",true))
+    check_value("Hidden queued keys preserve action", "", m.top.action)
     print "FAILURES=";m.failures
 end sub

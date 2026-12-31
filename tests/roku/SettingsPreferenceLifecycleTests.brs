@@ -37,8 +37,9 @@ function v4a11(pin as String) as Boolean
     m.pinWrites++
     return true
 end function
-sub v4a15()
-end sub
+function v4a15() as Boolean
+    return true
+end function
 function v4a14() as Integer
     return 0
 end function

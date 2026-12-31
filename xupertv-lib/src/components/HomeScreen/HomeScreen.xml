@@ -9,6 +9,7 @@
     <field id="showSettings" type="boolean" alwaysNotify="true" />
     <function name="RetirePlaybackContext" />
     <function name="GetRecentVodDiagnostic" />
+    <function name="GetRecentLiveDiagnostic" />
     <function name="ClearHistoryMemory" />
     <function name="RefreshHistoryScope" />
     <function name="ClearFavoritesMemory" />

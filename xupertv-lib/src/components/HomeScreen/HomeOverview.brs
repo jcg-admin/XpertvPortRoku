@@ -136,6 +136,9 @@ sub LoadHomeOverviewShelf(rows = invalid as Dynamic, preferred = invalid as Dyna
             if rows[i].kind = selectedKind then chosen = i : exit for
         end for
         SetHomeOverviewFocus(chosen,HomeOverviewCardIndex(rows[chosen],selections[rows[chosen].kind]))
+    else if m.region = "grid"
+        ' Sin tarjetas, devolver el foco a la categoría y conservar la vista local.
+        m.region = "cats"
     end if
     m.tileGridSignature = ""
     RenderHeader() : RenderCategories() : RenderGrid()

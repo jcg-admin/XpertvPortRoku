@@ -324,6 +324,7 @@ sub CheckNativeCaptionRosterConfirmation()
     m.video.subtitleTrack = "new-spa"
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",31))
     check_value("Repeated successor caption roster does not request another track", "new-spa", m.video.subtitleTrack)
+    if CheckOvertakenCaption() then CheckOvertakenCaptionRequest()
 end sub
 
 sub CheckEqualLanguageCaptions()
@@ -368,4 +369,39 @@ sub CheckRegionalCaptionPreference()
     m.video.availableSubtitleTracks = [{Track:"first",Language:"es-MX"},{Track:"second",Language:"spa-MX"}]
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",33))
     check_value("Equivalent caption language candidates are ambiguous", "default", m.video.subtitleTrack)
+end sub
+
+sub CheckOvertakenCaptionRequest()
+    m.audioMenuPlaybackSerial = 40
+    m.video.playbackNoticeEpoch = 40
+    m.video.globalCaptionMode = "On"
+    m.video.subtitleTrack = "spa"
+    m.video.currentSubtitleTrack = "spa"
+    m.video.availableSubtitleTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    ApplySubChoice({kind:"native",trackId:"eng",label:"Inglés"})
+    m.video.subtitleTrack = "spa"
+    m.video.currentSubtitleTrack = "eng"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","eng",40))
+    check_value("Late effective notice cannot confirm an overtaken caption", false, m.nativeCaptionPreference.confirmed)
+    m.audioMenuPlaybackSerial = 41
+    m.video.playbackNoticeEpoch = 41
+    m.video.subtitleTrack = "new-spa"
+    m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"new-spa",Language:"spa"},{Track:"new-eng",Language:"eng"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",41))
+    check_value("Overtaken caption cannot override successor", "new-spa", m.video.subtitleTrack)
+    ApplySubChoice({kind:"native",trackId:"new-eng",label:"Inglés"})
+    m.video.currentSubtitleTrack = "new-eng"
+    m.video.globalCaptionMode = "Off"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","new-eng",41))
+    check_value("System Off before its notice cannot confirm effective caption", false,m.nativeCaptionPreference.confirmed)
+    m.video.globalCaptionMode = "On"
+    m.subLangIdx = 0
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","new-eng",41))
+    check_value("External overlay cannot confirm effective native caption", false,m.nativeCaptionPreference.confirmed)
+    m.subLangIdx = -1
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","new-eng",40))
+    check_value("Retired effective caption cannot confirm the new request", false,m.nativeCaptionPreference.confirmed)
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","new-eng",41))
+    check_value("Matching enabled current caption confirms preference", true,m.nativeCaptionPreference.confirmed)
 end sub

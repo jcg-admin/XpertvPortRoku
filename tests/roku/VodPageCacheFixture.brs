@@ -1,3 +1,12 @@
+function v4a21() as Dynamic
+    return {}
+end function
+function v4a21_activeKv() as String
+    return m.catalogVersion
+end function
+function v4a25() as Dynamic
+    return {portalCode:"provider"}
+end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
@@ -24,6 +33,7 @@ end sub
 sub MaybeEnterPending()
 end sub
 sub ArrangeCache()
+    m.catalogVersion="config-a"
     m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.NAV=[{id:"vod",vodCol:76177},{id:"vod",vodCol:76178},{id:"vod",vodCol:76180}]
     m.navIdx=0
@@ -157,11 +167,27 @@ sub Main()
     check_value("Oversized page snapshot is not cached", false, RestoreVodPageCache(301))
     m.vodPageRequestKey=currentKey
     m.vodLoadingMore=true
-    m.itemTask={id:"owned",IsSameNode:SamePageOwner}
+    m.itemTask={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
     m.parses=0
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-    OnVodPageResp({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData})
+    OnVodPageResp({node:{id:"retired"},GetRoSGNode:EventNode,GetData:EventData})
     check_value("Old scope response cannot parse or consume a current pointer", true, m.parses=0 and m.itemTask.id="owned")
+    for each outcome in ["response","error"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2 : m.vodPage=1
+        old={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=old
+        m.items=m.rawItems
+        m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        if outcome="response"
+            OnVodPageResp({node:old,GetRoSGNode:EventNode,GetData:EventData,payload:{assetList:[{contentId:"stale"}]}})
+        else
+            OnVodPageError({node:old,GetRoSGNode:EventNode,GetData:EventData})
+        end if
+        check_value("Terminal stale " + outcome + " releases exact owner and observers",true,m.itemTask=invalid and old.detached=2 and not m.vodLoadingMore and m.parses=0)
+        check_value("Terminal stale " + outcome + " discards old view and exposes explicit retry",true,m.items.Count()=0 and m.rawItems.Count()=0 and m.vodPage=0 and m.pendingVodPage=invalid and m.gridState="error")
+    end for
     ArrangeCache()
     m.rawItems=[]
     for i=1 to 8
@@ -216,6 +242,47 @@ sub Main()
     m.rawItems=[{contentId:"foreign",name:"Foreign",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
     RememberVodPageCache(key,802)
     check_value("Contradictory scoped row cannot replace last valid page",true,RestoreVodPageCache(803) and m.rawItems[0].contentId="private-page")
+    ArrangeCache()
+    key=CurrentVodPageCacheKey()
+    RememberVodPageCache(key,900)
+    m.catalogVersion="config-b"
+    check_value("A new provider configuration cannot restore prior presentation even with stable watch scope",false,RestoreVodPageCache(901))
+    for each outcome in ["response","error"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2
+        owner={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=owner
+        m.items=m.rawItems
+        m.catalogVersion="config-b"
+        if outcome="response"
+            OnVodPageResp({node:owner,GetRoSGNode:EventNode,GetData:EventData,payload:{assetList:[{contentId:"stale"}]}})
+        else
+            OnVodPageError({node:owner,GetRoSGNode:EventNode,GetData:EventData})
+        end if
+        check_value("Changed technical configuration retires " + outcome + " before presentation",true,m.itemTask=invalid and owner.detached=2 and m.parses=0 and m.items.Count()=0 and m.vodPage=0 and m.gridState="error")
+    end for
+    for each outcome in ["complete","partial","invalid"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2
+        owner={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=owner
+        publishedRows=m.rawItems
+        m.items=publishedRows
+        incoming={assetList:[{contentId:"next"}],totalSize:2}
+        if outcome="partial" then incoming.assetList.Push(false)
+        if outcome="invalid" then incoming.assetList=[false]
+        OnVodPageResp({node:owner,GetRoSGNode:EventNode,GetData:EventData,payload:incoming})
+        check_value("Previously published list remains stable after " + outcome,true,publishedRows.Count()=1 and publishedRows[0].contentId="first")
+        if outcome="complete"
+            check_value("Complete page commits rows and cursor together",true,m.rawItems.Count()=2 and m.vodPage=2 and m.vodTotal=2 and m.vodFailedPage=invalid)
+        else if outcome="partial"
+            check_value("Partial page publishes valid rows but retains prior cursor and count",true,m.rawItems.Count()=2 and m.vodPage=1 and m.vodTotal=50 and m.vodFailedPage=2)
+        else
+            check_value("Rejected page does not publish data or advance cursor",true,m.rawItems.Count()=1 and m.vodPage=1 and m.vodTotal=50 and m.vodFailedPage=2)
+        end if
+    end for
     print "FAILURES=";m.failures
 end sub
 
@@ -253,6 +320,7 @@ sub MaybeLoadMoreVod()
 end sub
 
 sub UnobservePage(field as String)
+    if m.detached <> invalid then m.detached++
 end sub
 function Api_LicenseGone(detail as Dynamic) as Boolean
     return false

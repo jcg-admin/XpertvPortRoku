@@ -34,6 +34,7 @@ if (checkEmbedded) {
     append(home + ".brs", ["GetCatId"]);
     append("roku:/source/ChannelUtilities.brs", ["SafeStr"]);
     append("roku:/source/WatchPersistenceContext.brs", ["IsWatchScope"]);
+    program.push('function CurrentPortalCatalogContext() as Dynamic\nreturn "provider-fixture"\nend function');
     append("roku:/source/CatalogViewport.brs", ["CatalogViewportOffset"]);
   }
 }

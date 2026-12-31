@@ -128,6 +128,15 @@ sub Main()
     check_value("Missing optional code retains the existing default", true, m.completed and m.session.portalCode = "masnew")
     if CheckActivationWatchScope() then check_value("Default technical activation binds local scope", true, m.session.watchScope <> invalid and Left(m.session.watchScope,3) = "v1:")
 
+    if CheckActivationWatchScope()
+        RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[{portalCode:"   "}]})
+        check_value("Blank listed code cannot replace a usable direct provider",true,m.completed and m.session.portalCode="direct-code")
+        check_value("Explicit malformed provider evidence does not bind persistence",invalid,m.session.watchScope)
+        RunActivation({userId:"test", portalCode:"   "})
+        check_value("Blank optional direct code retains established default for transport",true,m.completed and m.session.portalCode="masnew")
+        check_value("Blank provider evidence cannot assign default local persistence",invalid,m.session.watchScope)
+    end if
+
     RunActivation({portalCode:"direct-code"})
     check_value("Missing user still rejects activation", true, not m.completed and m.failure = "portal_activation_response_invalid")
     if CheckMigrationBinding()

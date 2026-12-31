@@ -17,8 +17,9 @@ function routine(name, optional = false, text = home) {
 }
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "IsHomeShelf", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
-code.push('function CurrentWatchScope() as Dynamic\nif m.testScope <> invalid then return m.testScope\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
+code.push('function CurrentWatchScope() as Dynamic\nif m.fixtureNoWatchScope = true then return invalid\nif m.testScope <> invalid then return m.testScope\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
 code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
+code.push('function CurrentPortalCatalogContext() as Dynamic\nif m.fixturePortalUnavailable = true then return invalid\nif m.fixturePortalContext <> invalid then return m.fixturePortalContext\nreturn "provider-fixture"\nend function');
 if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),routine("WatchContextId",false,read("source/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
 const xml = read("components/HomeScreen/HomeScreen.xml");
@@ -77,7 +78,7 @@ try {
     assert.match(result.stdout,/^FAILURES= 2\s*$/m);
     process.exitCode = 0;
   } else {
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "design-focus-green" ? 48 : mode === "dialog-owner-green" ? 43 : mode === "navigation-owner-green" ? 44 : 41).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "design-focus-green" ? 48 : mode === "dialog-owner-green" ? 49 : mode === "navigation-owner-green" ? 44 : 41).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
   }
 } finally {

@@ -14,6 +14,8 @@ sub FlashAV(message as String)
     m.notice = message
 end sub
 sub RenderPlayerMenu()
+    if m.renders = invalid then m.renders = 0
+    m.renders++
 end sub
 sub PlayVodUrlAt(index as Integer)
     m.routeWrites++
@@ -79,6 +81,7 @@ sub Main()
     CheckTsInventory()
     if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
     if CheckProvisionalInventory() then CheckEmptyInventoryRetainsRows()
+    if CheckLiveNativeInventory() then CheckLiveNativeAudioInventory()
     print "FAILURES=";m.failures
 end sub
 
@@ -136,4 +139,47 @@ sub CheckEmptyInventoryRetainsRows()
     m.video.availableAudioTracks = []
     rows = GetAudioChoices()
     check_value("Successor attempt cannot reuse previous native track rows", true, rows.Count() = 1 and rows[0].kind <> "pending")
+end sub
+
+sub CheckLiveNativeAudioInventory()
+    m.osdMode = "live"
+    m.acceptLiveVideoEvents = true
+    m.nativeAudioPreference = invalid
+    m.tsSelectable = false
+    m.video.availableAudioTracks = [{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.currentAudioTrack = ""
+    m.video.audioTrack = ""
+    check_value("Live roster without an effective report does not invent an active first track", "", ActiveInventoryId(GetAudioChoices()))
+    m.video.audioTrack = "spa"
+    check_value("Live requested track is not an effective report", "", ActiveInventoryId(GetAudioChoices()))
+    m.video.currentAudioTrack = "spa"
+    ApplyAudioChoice(GetAudioChoices()[1])
+    check_value("Live manual request reports pending while retaining effective track", true, m.video.audioTrack = "eng" and ActiveInventoryId(GetAudioChoices()) = "spa" and m.notice = "Audio solicitado: Inglés")
+    m.menuOpen = true
+    m.renders = 0
+    m.video.currentAudioTrack = "eng"
+    OnCurrentAudioTrack(InventoryNotice(m.video,6,"eng"))
+    check_value("Live prior epoch cannot refresh the current menu", 0, m.renders)
+    OnCurrentAudioTrack(InventoryNotice(m.video,7,"spa"))
+    check_value("Live superseded scalar cannot refresh the current menu", 0, m.renders)
+    OnCurrentAudioTrack(InventoryNotice(m.video,7,"eng"))
+    check_value("Live effective report refreshes menu and confirms only matching identity", true, m.renders = 1 and ActiveInventoryId(GetAudioChoices()) = "eng")
+    stale = GetAudioChoices()[0]
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"}]
+    ApplyAudioChoice(stale)
+    check_value("Removed Live menu identity does not dispatch to renderer", "eng", m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"},{Track:"spa",Language:"fra"}]
+    rows = GetAudioChoices()
+    check_value("Ambiguous Live ID is excluded instead of first-match selection", true, rows.Count() = 1 and rows[0].trackId = "eng")
+    ApplyAudioChoice(stale)
+    check_value("Ambiguous Live identity does not dispatch to renderer", "eng", m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    m.acceptLiveVideoEvents = false
+    rows = GetAudioChoices()
+    check_value("Retired Live source exposes only pending inventory", true, rows.Count() = 1 and rows[0].kind = "pending" and not rows[0].active)
+    ApplyAudioChoice(stale)
+    check_value("Retired Live renderer cannot receive track request", "eng", m.video.audioTrack)
+    m.renders = 0
+    OnAvailableAudioTracks(InventoryNotice(m.video,7,""))
+    check_value("Retired Live inventory notice cannot refresh menu", 0, m.renders)
 end sub

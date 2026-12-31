@@ -262,3 +262,21 @@ inventarios disponibles como susceptibles de ampliarse cuando
 el renderer identifica pistas. El campo efectivo no acredita
 idioma oído ni subtítulo visible. No se amplía por ello la
 compatibilidad del decodificador físico.
+
+Recuperación independiente del carril experimental
+--------------------------------------------------
+
+Se recuperó en un clon independiente el corte experimental
+``c9eb9f4fc0f88071af26126bdc92bde9e4148fa1`` de un expediente
+autorizado. Se conservaron tres commits originales sobre
+``789d7596db8f7eff564110c7e63c84dd5824330d``. Ascendencia,
+Git Gate 3/3, fsck y diff-check PASS. El resultado corresponde
+a recuperación local de genealogía, no a una publicación.
+La autenticación Git para el transporte no está disponible
+en el entorno; queda pendiente la publicación mediante el
+carril experimental autorizado e independiente de develop.
+
+No se acredita aquí un nuevo resultado de transcodificación
+física, ni se modifica la arquitectura productiva, el Modelo
+B o los laboratorios anteriores. El trabajo experimental y
+sus escenarios Linux/Roku conservan evaluaciones separadas.
