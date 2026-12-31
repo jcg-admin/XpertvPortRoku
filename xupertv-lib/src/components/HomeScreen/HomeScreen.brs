@@ -990,11 +990,14 @@ end function
 
 sub RememberVodPageCache(key as Dynamic, now as Integer)
     if key = invalid or key <> CurrentVodPageCacheKey() then return
-    if m.vodPage < 1 or m.rawItems = invalid then return
+    cachedPage% = PositiveVodCatalogInteger(m.vodPage)
+    if cachedPage% < 1 or m.rawItems = invalid then return
     if m.rawItems.Count() = 0 or m.rawItems.Count() > 128 then return
+    cacheTotal = invalid
     if m.vodTotal <> invalid
-        if Type(m.vodTotal) <> "Integer" and Type(m.vodTotal) <> "roInt" then return
-        if m.vodTotal <= 0 or m.rawItems.Count() > m.vodTotal then return
+        total% = PositiveVodCatalogInteger(m.vodTotal)
+        if total% < 1 or m.rawItems.Count() > total% then return
+        cacheTotal = total%
     end if
     ' Instantánea independiente y limitada al contrato de presentación.
     ' Una fila no proyectable deja intacta la última respuesta válida.
@@ -1012,7 +1015,7 @@ sub RememberVodPageCache(key as Dynamic, now as Integer)
         m.vodPageCache.SetModeCaseSensitive()
     end if
     previous = m.vodPageCache[key]
-    entry = {key:key, storedAt:now, page:m.vodPage, total:m.vodTotal, rowsJson:encoded}
+    entry = {key:key, storedAt:now, page:cachedPage%, total:cacheTotal, rowsJson:encoded}
     if previous <> invalid and previous.key = key
         entry.focusId = previous.focusId
         entry.focusOffset = previous.focusOffset
@@ -1023,11 +1026,14 @@ end sub
 
 sub MarkVodCacheRetry(key as Dynamic, page as Dynamic)
     if key = invalid or m.vodPageCache = invalid or key <> CurrentVodPageCacheKey() then return
-    if Type(page) <> "Integer" and Type(page) <> "roInt" then return
+    retryPage% = PositiveVodCatalogInteger(page)
+    if retryPage% < 1 then return
     entry = m.vodPageCache[key]
-    if entry = invalid or entry.key <> key or entry.page <> m.vodPage or page <> entry.page + 1 then return
+    if entry = invalid or entry.key <> key then return
+    cachedPage% = PositiveVodCatalogInteger(entry.page)
+    if cachedPage% < 1 or cachedPage% <> PositiveVodCatalogInteger(m.vodPage) or retryPage% <> cachedPage% + 1 then return
     ' Conservar el tiempo de la última respuesta válida; cancelar no renueva caché.
-    entry.retryPage = page
+    entry.retryPage = retryPage%
     RememberVodCacheFocus()
 end sub
 
@@ -1056,7 +1062,9 @@ function RestoreVodPageCache(now as Integer) as Boolean
     m.vodTotal = entry.total
     m.vodAutoFetchCount = 0
     m.vodFailedPage = invalid
-    if (Type(entry.retryPage) = "Integer" or Type(entry.retryPage) = "roInt") and entry.retryPage = entry.page + 1 then m.vodFailedPage = entry.retryPage
+    retryPage% = PositiveVodCatalogInteger(entry.retryPage)
+    cachedPage% = PositiveVodCatalogInteger(entry.page)
+    if retryPage% > 0 and cachedPage% > 0 and retryPage% = cachedPage% + 1 then m.vodFailedPage = retryPage%
     m.pendingVodPage = invalid
     m.vodRetryInFlight = false
     ' Aplicar el filtro actual sin reentrar la paginación durante la restauración.
@@ -1088,9 +1096,10 @@ end function
 function CurrentVodPageIdentity(page as Dynamic, reason = invalid as Dynamic) as Dynamic
     if reason <> invalid then reason.probeIn = CatalogPageProbeCode(page)
     failure = ""
-    if Type(page) <> "Integer" and Type(page) <> "roInt"
+    canonicalPage% = PositiveVodCatalogInteger(page)
+    if not IsVodCatalogIntegerType(Type(page))
         failure = "identity_page-type"
-    else if page < 1
+    else if canonicalPage% < 1
         failure = "identity_page-value"
     else if m.NAV = invalid
         failure = "identity_nav-missing"
@@ -1120,7 +1129,7 @@ function CurrentVodPageIdentity(page as Dynamic, reason = invalid as Dynamic) as
     end if
     if reason <> invalid then reason.code = failure
     if failure <> "" then return invalid
-    identity = {navIndex:m.navIdx,categoryIndex:m.catIdx,sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext}
+    identity = {navIndex:m.navIdx,categoryIndex:m.catIdx,sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:canonicalPage%,scope:CurrentWatchScope(),catalogContext:catalogContext}
     identity.cacheKey = CurrentVodPageCacheKey(identity)
     if reason <> invalid then reason.probeOut = CatalogPageProbeCode(identity.page,identity.DoesExist("page"))
     return identity
@@ -1144,7 +1153,7 @@ function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic, reason = inv
             mismatch = "column"
         else if ticket.tag <> current.tag
             mismatch = "category"
-        else if ticket.page <> current.page
+        else if PositiveVodCatalogInteger(ticket.page) <> PositiveVodCatalogInteger(current.page)
             mismatch = "page"
         else if ticket.scope <> current.scope
             mismatch = "scope"
@@ -1205,7 +1214,9 @@ function TakeVodPageOwner(event as Object) as Dynamic
         return invalid
     end if
     ' La página de la solicitud no depende del cursor temporal de presentación.
-    m.pendingVodPage = ticket.page
+    acceptedPage% = PositiveVodCatalogInteger(ticket.page)
+    ticket.page = acceptedPage%
+    m.pendingVodPage = acceptedPage%
     if trace <> invalid
         m.vodPageProbeTerminal = trace
     end if

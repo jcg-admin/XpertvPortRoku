@@ -10,7 +10,7 @@ const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
 const adapter=read("components/HomeScreen/VodPageRequestOwnerAdapter.brs");
-const probe=read("source/VodCatalogPageProbe.brs");
+const probe=read("source/VodCatalogPageProbe.brs")+"\n"+read("source/VodCatalogPageNumber.brs");
 assert.doesNotMatch(home,/Api_OpTask\("filter"/);
 assert.match(adapter,/CreateChild\("CatalogScreen"\)/);
 assert.match(adapter,/CallFunc\("RetireCatalogPageRequest",completed\)/);
@@ -108,10 +108,10 @@ end sub`);
  home=scene.CreateChild("HomeProbe")
  home.CallFunc("RunCatalogChecks")
 end sub`);
- verify(main,phase==="wire"?39:11);
+ verify(main,phase==="wire"?51:11);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
  writeComponent("FixtureCommon.brs",commonReal.replace("return invalid\nend function\nfunction Api_OpTask","return \"v1:"+"a".repeat(64)+"\"\nend function\nfunction Api_OpTask"));
- verify(main,phase==="wire"?39:11);
+ verify(main,phase==="wire"?51:11);
  }
  }
 } finally {rmSync(root,{recursive:true,force:true});}

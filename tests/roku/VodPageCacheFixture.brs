@@ -295,6 +295,17 @@ sub Main()
             check_value("Rejected page does not publish data or advance cursor",true,m.rawItems.Count()=1 and m.vodPage=1 and m.vodTotal=50 and m.vodFailedPage=2)
         end if
     end for
+    ArrangeCache()
+    m.vodPage=BoxCachePageNumber(1)
+    m.vodTotal=BoxCachePageNumber(48)
+    key=CurrentVodPageCacheKey()
+    RememberVodPageCache(key,950)
+    m.rawItems=[]
+    check_value("Boxed page and total retain verified cache rows",true,RestoreVodPageCache(951) and m.rawItems.Count()=1 and m.vodPage=1 and m.vodTotal=48)
+    MarkVodCacheRetry(key,BoxCachePageNumber(2))
+    check_value("Boxed next page preserves exact retry on cache restoration",true,RestoreVodPageCache(952) and m.vodFailedPage=2)
+    MarkVodCacheRetry(key,"2")
+    check_value("Text cannot replace cached retry owner",true,RestoreVodPageCache(953) and m.vodFailedPage=2)
     print "FAILURES=";m.failures
 end sub
 
@@ -350,3 +361,7 @@ function IsCatAdult(cat as Object) as Boolean
 end function
 sub RenderCategories()
 end sub
+
+function BoxCachePageNumber(value as Object) as Object
+    return value
+end function

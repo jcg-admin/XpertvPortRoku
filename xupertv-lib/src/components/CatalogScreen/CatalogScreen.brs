@@ -9,10 +9,7 @@ function ConfigureCatalogPageRequest(ticket as Dynamic) as Boolean
     m.top.probeConfigure = CatalogPageProbeCode(ticket.page,ticket.DoesExist("page"))
     if Type(ticket.sectionId) <> "String" and Type(ticket.sectionId) <> "roString" then return false
     if ticket.sectionId <> "vod" and ticket.sectionId <> "anime" and ticket.sectionId <> "home" then return false
-    if Type(ticket.columnId) <> "Integer" and Type(ticket.columnId) <> "roInt" then return false
-    if Type(ticket.page) <> "Integer" and Type(ticket.page) <> "roInt" then return false
-    if Type(ticket.generation) <> "Integer" and Type(ticket.generation) <> "roInt" then return false
-    if ticket.columnId < 1 or ticket.page < 1 or ticket.generation < 1 then return false
+    if PositiveVodCatalogInteger(ticket.columnId) < 1 or PositiveVodCatalogInteger(ticket.page) < 1 or PositiveVodCatalogInteger(ticket.generation) < 1 then return false
     if Type(ticket.tag) <> "String" and Type(ticket.tag) <> "roString" then return false
     if Len(ticket.tag) > 128 then return false
     if Type(ticket.catalogContext) <> "String" and Type(ticket.catalogContext) <> "roString" then return false

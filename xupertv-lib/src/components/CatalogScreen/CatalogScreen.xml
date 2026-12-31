@@ -13,6 +13,7 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodCatalogPageProbe.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodCatalogPageNumber.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/WatchPersistence/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/components/PortalService/PortalRouting.brs" />

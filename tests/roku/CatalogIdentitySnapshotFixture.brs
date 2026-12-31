@@ -41,6 +41,7 @@ sub Main()
     PrepareIdentity(invalid,invalid,"provider-a","provider-a")
     check_value("Direct access still does not create a persisted cache key",invalid,CurrentVodPageCacheKey())
     if IncludeGuardCases() then CheckRejectedIdentityGuards()
+    if IncludeIntegerCases() then CheckOwnedPageIntegerTypes()
     print "FAILURES=";m.failures
 end sub
 
@@ -65,4 +66,24 @@ sub CheckRejectedIdentityGuards()
         admitted=VodPageIdentityMatches(ticket,page,reason)
         check_value("View identity guard "+cause+" remains closed with exact bounded reason",true,not admitted and reason.code=expected)
     end for
+end sub
+
+function BoxPageInteger(value as Object) as Object
+    return value
+end function
+
+sub CheckOwnedPageIntegerTypes()
+    check_value("Observed firmware integer alias is recognized",true,IsVodCatalogIntegerType("roInteger"))
+    check_value("Other numeric and textual type names remain outside page identity",true,not IsVodCatalogIntegerType("LongInteger") and not IsVodCatalogIntegerType("Float") and not IsVodCatalogIntegerType("String"))
+    maximum%=2147483647
+    for each value in [1,BoxPageInteger(1),maximum%,BoxPageInteger(maximum%)]
+        expected%=value
+        check_value("Positive page integer preserves exact scalar "+Type(value),expected%,PositiveVodCatalogInteger(value))
+    end for
+    for each value in [0,-1,BoxPageInteger(0),1&,1!,1#,"1",true,invalid]
+        check_value("Page integer contract rejects unrelated or nonpositive "+Type(value),0,PositiveVodCatalogInteger(value))
+    end for
+    PrepareIdentity(invalid,invalid,"provider-a","provider-a")
+    ticket=CurrentVodPageIdentity(BoxPageInteger(1))
+    check_value("Boxed Integer identity remains comparable to the dispatched page",true,ticket<>invalid and VodPageIdentityMatches(ticket,BoxPageInteger(1)) and not VodPageIdentityMatches(ticket,BoxPageInteger(2)))
 end sub

@@ -65,7 +65,10 @@ end function
 
 function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dynamic
     totalType = LCase(Type(total))
-    if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger"
+    if IsVodCatalogIntegerType(totalType)
+        integerTotal% = NonnegativeVodCatalogInteger(total)
+        if integerTotal% >= 0 then return integerTotal%
+    else if totalType = "longinteger" or totalType = "rolonginteger"
         if total >= 0 then return total
     end if
     if totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"

@@ -48,6 +48,7 @@ function RunCatalogChecks() as Boolean
     if IncludeWireCases()
         CheckCatalogWire()
         CheckCatalogPageProbe()
+        CheckOwnedBoxedPageContract()
     end if
     print "FAILURES=";m.failures
     return m.failures=0
@@ -162,4 +163,54 @@ sub CheckCatalogPageProbe()
     check_value("Probe summary cannot reproduce arbitrary fields", "L:-",CatalogPageProbeSummary({load:"SECRET",unknown:"SECRET"},true))
     check_value("Compact probe exposes evaluated failing flags only","E:I1 O- G-",CatalogPageProbeSummary({childTerminal:10001,owner:false,bindingOwner:true,generation:false,context:"SECRET"},true))
     check_value("Complete probe retains true and false evaluated flags","E:I1 O- V+ G-",CatalogPageProbeSummary({childTerminal:10001,owner:false,bindingOwner:true,generation:false,context:"SECRET"}))
+end sub
+
+function BoxCatalogInteger(value as Object) as Object
+    return value
+end function
+
+sub CheckOwnedBoxedPageContract()
+    PrepareSceneCatalog(0,"deferred")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    task=owner.CallFunc("GetTransportForFixture")
+    m.vodPageRequestBinding.ticket.page=BoxCatalogInteger(1)
+    task.rawResp=FormatJson({assetList:[{contentId:"first"}],totalSize:1})
+    check_value("Owned boxed Integer page admits first response",true,m.gridState="ready" and m.vodPage=1 and m.items.Count()=1 and m.items[0].contentId="first")
+    PrepareSceneCatalog(1,"deferred")
+    LoadVodPage(1)
+    task=m.vodPageRequestOwner.CallFunc("GetTransportForFixture")
+    task.rawResp=FormatJson({assetList:[{contentId:"first"}],totalSize:2})
+    LoadVodPage(2)
+    task=m.vodPageRequestOwner.CallFunc("GetTransportForFixture")
+    m.vodPageRequestBinding.ticket.page=BoxCatalogInteger(2)
+    task.rawResp=FormatJson({assetList:[{contentId:"second"}],totalSize:2})
+    check_value("Owned boxed Integer page preserves pagination",true,m.gridState="ready" and m.vodPage=2 and m.items.Count()=2 and m.items[1].contentId="second")
+    PrepareSceneCatalog(2,"deferred")
+    LoadVodPage(1)
+    task=m.vodPageRequestOwner.CallFunc("GetTransportForFixture")
+    task.error="timeout_20s"
+    LoadVodPage(1)
+    task=m.vodPageRequestOwner.CallFunc("GetTransportForFixture")
+    m.vodPageRequestBinding.ticket.page=BoxCatalogInteger(1)
+    task.rawResp=FormatJson({assetList:[{contentId:"retry"}],totalSize:1})
+    check_value("Retry admits same owned boxed Integer page",true,m.gridState="ready" and m.vodPage=1 and m.items.Count()=1 and m.items[0].contentId="retry")
+
+    ' Configure del propietario SceneGraph conserva las mismas restricciones.
+    ticket=CurrentVodPageIdentity(1)
+    ticket.generation=1
+    ticket.page=BoxCatalogInteger(1)
+    child=m.top.CreateChild("CatalogScreen")
+    accepted=child.CallFunc("ConfigureCatalogPageRequest",ticket)
+    check_value("Child configure accepts the documented Integer wrapper",true,accepted=true)
+    child.CallFunc("RetireCatalogPageRequest")
+    m.top.RemoveChild(child)
+    for each value in [0,-1,1&,1!,1#,"1",true,invalid]
+        child=m.top.CreateChild("CatalogScreen")
+        ticket.page=value
+        accepted=child.CallFunc("ConfigureCatalogPageRequest",ticket)
+        check_value("Child configure rejects nonpositive or unrelated page "+Type(value),false,accepted)
+        child.CallFunc("RetireCatalogPageRequest")
+        m.top.RemoveChild(child)
+    end for
 end sub

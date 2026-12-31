@@ -62,5 +62,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "boundary-red" ? [...Array(41).fill("PASS"),"FAIL","PASS","FAIL","PASS","PASS","PASS"] : process.argv[4] === "provider-red" ? [...Array(38).fill("PASS"),...Array(3).fill("FAIL")] : process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(47).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),process.argv[4] === "boundary-red" ? [...Array(41).fill("PASS"),"FAIL","PASS","FAIL","PASS","PASS","PASS"] : process.argv[4] === "provider-red" ? [...Array(38).fill("PASS"),...Array(3).fill("FAIL")] : process.argv[4] === "red" ? [...Array(31).fill("PASS"),"FAIL","PASS","FAIL"] : Array(50).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}

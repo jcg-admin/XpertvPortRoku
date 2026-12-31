@@ -7,6 +7,8 @@ export function addVodPageOwnerFixture(path,home,source) {
  const extra=[];
  const probe=source+"/source/VodCatalogPageProbe.brs";
  if(source&&existsSync(probe)&&missing("CatalogPageProbeCode")) extra.push(readFileSync(probe,"utf8"));
+ const pageNumber=source+"/source/VodCatalogPageNumber.brs";
+ if(source&&existsSync(pageNumber)&&missing("PositiveVodCatalogInteger")) extra.push(readFileSync(pageNumber,"utf8"));
  for(const name of ["CurrentVodPageIdentity","VodPageIdentityMatches","TakeVodPageOwner","RetireVodPageOwner"]) {
    if(missing(name)) {
      const routine=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));

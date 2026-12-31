@@ -575,6 +575,16 @@ sub CheckPageTotalContract()
     check_value("Explicit demand still requests the next page", "[1,2]", FormatJson(m.requests))
     check_value("Fractional numeric totals preserve the previous valid total", 12, ResolveVodPageTotal(2.5,12))
     check_value("Whole numeric float totals remain compatible", 12, ResolveVodPageTotal(12.0,invalid))
+    check_value("Boxed zero is a known empty total", 0, ResolveVodPageTotal(BoxCatalogTotal(0),invalid))
+    check_value("Boxed positive total preserves provider count", 48, ResolveVodPageTotal(BoxCatalogTotal(48),invalid))
+    check_value("Negative boxed total retains previous valid count", 12, ResolveVodPageTotal(BoxCatalogTotal(-1),12))
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.vodPageRequestOwner, {assetList:[],totalSize:BoxCatalogTotal(0)}))
+    Move("down")
+    check_value("Boxed zero through response ends paging without speculative fetch",true,m.gridState="empty" and FormatJson(m.requests)="[1]")
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.vodPageRequestOwner, {assetList:[{contentId:"A"}],totalSize:BoxCatalogTotal(48)}))
+    check_value("Boxed positive total through response continues the next owned page",true,m.vodTotal=48 and FormatJson(m.requests)="[1,2]")
 end sub
 
 sub CheckPageEnvelope()
@@ -688,3 +698,7 @@ sub CheckSelectedNavFirstPageRetry()
     Select_()
     check_value("Repeated OK does not duplicate the active retry",true,m.retryCalls=1 and FormatJson(m.requests)="[1,1]")
 end sub
+
+function BoxCatalogTotal(value as Object) as Object
+    return value
+end function

@@ -10,7 +10,8 @@ const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
 const adapter=read("components/HomeScreen/VodPageRequestOwnerAdapter.brs");
-const probe=read("source/VodCatalogPageProbe.brs");
+const pageNumber=read("source/VodCatalogPageNumber.brs");
+const probe=read("source/VodCatalogPageProbe.brs")+"\n"+pageNumber;
 assert.doesNotMatch(home,/Api_OpTask\("filter"/);
 assert.match(adapter,/CreateChild\("CatalogScreen"\)/);
 assert.match(adapter,/CallFunc\("RetireCatalogPageRequest",completed\)/);
@@ -28,8 +29,20 @@ function verify(script,expected,failures=0) {
 }
 try{
  const script=join(root,"probe.brs");
- writeFileSync(script,[probe,routine(home,"CurrentVodPageIdentity"),routine(home,"CurrentVodPageCacheKey"),routine(home,"VodPageIdentityMatches"),...checks,"function IncludeGuardCases() as Boolean\nreturn "+(phase==="green"||phase==="guard-red")+"\nend function",fixture("CatalogIdentitySnapshotFixture.brs"),fixture("check_value.brs")].join("\n"));
- if(phase!=="red" && phase!=="view-red") verify(script,phase==="snapshot-red"?4:phase==="green"?18:7,phase==="snapshot-red"?3:phase==="guard-red"?11:0);
+ const snapshot=[probe,routine(home,"CurrentVodPageIdentity"),routine(home,"CurrentVodPageCacheKey"),routine(home,"VodPageIdentityMatches"),...checks,"function IncludeGuardCases() as Boolean\nreturn "+(phase==="green"||phase==="guard-red")+"\nend function","function IncludeIntegerCases() as Boolean\nreturn "+(phase==="green")+"\nend function",fixture("CatalogIdentitySnapshotFixture.brs"),fixture("check_value.brs")].join("\n");
+ writeFileSync(script,snapshot);
+ if(phase!=="red" && phase!=="view-red") verify(script,phase==="snapshot-red"?4:phase==="green"?34:7,phase==="snapshot-red"?3:phase==="guard-red"?11:0);
+ if(phase==="green") {
+  // BRS 0.45 can box an Integer as roInt, but not construct the Roku
+  // roInteger alias. Simulate only the observed Type label, keeping the
+  // actual boxed numeric value and production conversion unchanged.
+  const aliasType=`function FixturePageType(value as Dynamic) as String
+  if Type(value)="roInt" then return "roInteger"
+  return Type(value)
+end function`;
+  writeFileSync(script,snapshot.replace("IsVodCatalogIntegerType(Type(value))","IsVodCatalogIntegerType(FixturePageType(value))").replace("IsVodCatalogIntegerType(Type(page))","IsVodCatalogIntegerType(FixturePageType(page))")+"\n"+aliasType);
+  verify(script,34);
+ }
  if(phase!=="snapshot-red" && phase!=="guard-red") {
  const bound=transport.replace(/(not |if )CatalogPageContextCurrent\(/g,"$1m.CatalogPageContextCurrent(")
  .replace(/= (CurrentWatchScope|CurrentPortalCatalogContext)\(/g,"= m.$1(")

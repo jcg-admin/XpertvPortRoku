@@ -20,7 +20,7 @@ try {
  write("CatalogScreen.xml",xml);
  write("CatalogScreen.brs",read(src+"components/CatalogScreen/CatalogScreen.brs")+"\nfunction FixtureTask() as Dynamic\nreturn m.transportTask\nend function");
  const shared=read(src+"source/WatchPersistence/WatchPersistenceContext.brs");
- write("Common.brs",[read(src+"source/VodCatalogPageProbe.brs"),routine(shared,"IsWatchScope"),routine(shared,"WatchContextId"),routine(read(src+"source/ChannelUtilities.brs"),"SafeStr"),...["Api_OpTask","Api_ParseOp","Api_ReadReturnCode"].map(n=>routine(portal,n)),`
+ write("Common.brs",[read(src+"source/VodCatalogPageProbe.brs"),read(src+"source/VodCatalogPageNumber.brs"),routine(shared,"IsWatchScope"),routine(shared,"WatchContextId"),routine(read(src+"source/ChannelUtilities.brs"),"SafeStr"),...["Api_OpTask","Api_ParseOp","Api_ReadReturnCode"].map(n=>routine(portal,n)),`
 function FixtureContextOwner() as Object
     if m.top.HasField("fixtureScope") then return m.top
     return m.top.GetParent()
