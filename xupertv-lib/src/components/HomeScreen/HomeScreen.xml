@@ -47,6 +47,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeContinueWatching.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeOverview.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeVodNearEndNotice.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodResumeSeason.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeRetainedEpisodeList.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodMetadataCache.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/TemporaryCatalogCache.brs" />
