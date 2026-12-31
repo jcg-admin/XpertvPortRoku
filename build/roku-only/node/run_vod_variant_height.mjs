@@ -24,7 +24,7 @@ try {
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
   const results = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(results, [...Array(4).fill(phase === "red" ? "FAIL" : "PASS").map((mark,index) => phase === "other-codec-order-red" && index === 0 ? "FAIL" : mark), ...Array(6).fill("PASS"), ...(avc ? [phase === "avc-red" ? "FAIL" : "PASS", "PASS", "PASS"] : []), ...(gilbert ? Array(4).fill("PASS") : []), ...(otherCodec ? (phase === "other-codec-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS", "PASS", "FAIL"] : Array(7).fill("PASS")) : []), ...(phase === "other-codec-order-red" ? ["FAIL","FAIL","PASS","PASS","PASS","PASS","FAIL","FAIL","PASS"] : phase === "other-codec-green" ? Array(9).fill("PASS") : [])]);
+  assert.deepEqual(results, [...Array(4).fill(phase === "red" ? "FAIL" : "PASS").map((mark,index) => phase === "other-codec-order-red" && index === 0 ? "FAIL" : mark), ...Array(6).fill("PASS"), ...(avc ? [phase === "avc-red" ? "FAIL" : "PASS", "PASS", "PASS"] : []), ...(phase === "other-codec-order-red" ? ["FAIL"] : phase === "other-codec-green" ? ["PASS"] : []), ...(gilbert ? Array(4).fill("PASS") : []), ...(otherCodec ? (phase === "other-codec-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS", "PASS", "FAIL"] : Array(7).fill("PASS")) : []), ...(phase === "other-codec-order-red" ? ["FAIL","FAIL","PASS","PASS","PASS","PASS","FAIL","FAIL","PASS"] : phase === "other-codec-green" ? Array(9).fill("PASS") : [])]);
 } finally {
   rmSync(temp, {recursive:true, force:true});
 }
