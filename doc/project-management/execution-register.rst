@@ -659,3 +659,35 @@ siguiente laboratorio no se construye hasta superar el Gate vigente.
 Roku, Media, Portal, Catálogo y SceneGraph continúan sus actividades
 funcionales independientes. RTM permanece VISTA PREVIA, sin sumar
 poblaciones de pruebas ni modificar los denominadores históricos.
+
+Recepción del PR 67 y separación de controles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #67 quedó integrado en ``develop`` mediante
+``ecf730ea2dedb10e3d35bf4f6c9377e77efde62a``, cuyo árbol
+coincide con el de ``3f82702d9d2e47d29f9f33a692e773674a2cb31e``.
+CI del candidato 52917199969: PASS. En esta comprobación la CI
+posterior 52917685550 seguía en ejecución. No se atribuye al
+merge el resultado de la CI del candidato.
+
+La disposición posterior de Dirección distingue la construcción
+técnica del producto de su admisión y liberación. Build puede
+preparar y ejecutar la construcción técnica privada conforme a
+sus controles específicos, sin representar ese resultado como
+admisión, liberación, instalación o aceptación de laboratorio.
+Quality verifica por separado las entradas, el corte exacto,
+la identidad y huellas del resultado y la evidencia exigida
+por cada fase. Un resultado técnico no puede adjudicarse su
+propia admisión. No se registra aquí un ZIP construido.
+
+LAB-0014 y su NO-GO histórico permanecen intactos. La adjudicación
+del PR #58 no modifica el FAIL histórico ni las exigencias de
+Git Gate, G01, G02 y cualificación. Las disposiciones anteriores
+que condicionaban la construcción del laboratorio a su admisión
+se conservan como antecedente: el alcance técnico privado y
+la liberación del laboratorio se controlan ahora por separado.
+PM/BA conservan QUAL-01, el backlog y RTM VISTA PREVIA.
+
+POST: la CI posterior al merge 52917685550 terminó PASS.
+La comprobación hospedada no constituye admisión de laboratorio
+ni acredita ejecución física; se mantiene la separación anterior.

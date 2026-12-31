@@ -2794,3 +2794,26 @@ criterios funcionales mantienen sus estados de aceptación; la RTM
 sigue VISTA PREVIA. LAB-0014 permanece NO-GO e inmutable. El
 siguiente corte requiere perfil, baseline y admisiones exactos;
 cualificación física y promoción estable continúan independientes.
+
+Recepción del PR 67 y alcance de construcción técnica
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: el PR #67 incorporó ``3f82702d`` en develop,
+merge ``ecf730ea2dedb10e3d35bf4f6c9377e77efde62a`` con
+árbol idéntico al candidato. CI del head 52917199969 PASS;
+CI posterior 52917685550 en ejecución al consultar. Se conservan
+los 38 commits del candidato y los estados funcionales vigentes.
+
+La construcción técnica privada se distingue de la admisión y
+liberación del laboratorio según la disposición posterior de
+Dirección. Deben verificarse y registrarse por separado el
+corte, insumos, integridad y resultado técnico, así como los
+criterios de admisión, decisión de liberación y prueba física.
+La construcción no acredita automáticamente ninguno de los
+últimos estados. No se registra un paquete construido en este
+incremento. LAB-0014 conserva su NO-GO histórico e inmutable;
+la RTM sigue VISTA PREVIA y no se modifica la población de
+criterios ni se concede aceptación física o estable.
+
+POST: CI posterior 52917685550 PASS, comprobada por separado.
+No cambia QUAL-01 ni la disposición NO-GO histórica de LAB-0014.
