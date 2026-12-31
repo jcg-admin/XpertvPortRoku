@@ -1691,3 +1691,19 @@ adjudicarse la propia admisión. Instalación en Roku, cualificación
 física y promoción estable permanecen NOT_RUN. No se modifica el
 NO-GO histórico de LAB-0014. Este registro es posterior al corte
 construido y no constituye una nueva construcción.
+
+Resultado técnico LAB-0016, versión 2.0.59
+-----------------------------------------
+
+XPR-ROKU-LAB-0016 identifica la construcción del corte
+``dfd839223f9db0f95a464a10c03497473d5e9498``.
+Dos ejecuciones independientes produjeron bytes idénticos;
+el resultado técnico es PASS y el artefacto se conserva
+privadamente bajo esa identidad. Esta anotación posterior
+no cambia el corte ni reconstruye el ZIP.
+
+Admisión NOT_GRANTED; CI hospedada del corte exacto pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+La comparación de bytes no acredita aceptación funcional ni
+reemplaza la revisión independiente de admisión. Se conserva
+LAB-0015 inmutable y el NO-GO histórico de LAB-0014.

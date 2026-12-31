@@ -715,3 +715,26 @@ Quality y Build continúan la revisión de admisión con el recibo
 exacto, DevOps verifica publicación y CI cuando corresponda y
 las especialidades productivas prosiguen el siguiente incremento.
 RTM VISTA PREVIA, sin aceptación física ni cambio de población.
+
+Recepción del PR 68 y construcción técnica LAB-0016
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #68 se integró en ``develop`` mediante
+``959b0d51d1a67028316f8661208f4207dd7ff260``. La CI del candidato
+52919795878 terminó PASS; la posterior 52920218793 seguía pendiente
+al consultar. No se traslada el resultado a otro OID.
+
+XPR-ROKU-LAB-0016, versión 2.0.59, corresponde al corte
+``dfd839223f9db0f95a464a10c03497473d5e9498``. Build ejecutó
+dos construcciones técnicas independientes byte-idénticas.
+Construcción PASS, artefacto conservado en el expediente privado
+bajo esa identidad. El registro es posterior y no cambia el ZIP,
+el corte construido ni los resultados de LAB-0015.
+
+Admisión NOT_GRANTED. Instalación, cualificación física y
+promoción estable NOT_RUN; CI hospedada del corte construido
+requiere comprobación específica. PM/BA conservan QUAL-01,
+el backlog y la RTM VISTA PREVIA. DevOps verifica la CI posterior
+del PR y la del corte exacto; Quality revisa la admisión y
+custodia separadamente. Las demás especialidades mantienen
+sus tareas de producto. No cambiar el NO-GO histórico de LAB-0014.

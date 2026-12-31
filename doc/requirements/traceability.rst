@@ -2834,3 +2834,19 @@ empaquetado. Los 27 criterios y sus 19 claves conservan la
 disposición correspondiente; la RTM continúa VISTA PREVIA.
 LAB-0014 permanece NO-GO e inmutable; registrar la evidencia
 de la nueva revisión sin sustituir la del laboratorio anterior.
+
+Recepción técnica privada de LAB-0016
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0016, versión 2.0.59, revisión
+``dfd839223f9db0f95a464a10c03497473d5e9498``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas y artefacto conservado en su expediente privado.
+Admisión NOT_GRANTED; CI hospedada del OID exacto pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+
+El PR #68 se integró mediante ``959b0d51``; CI del candidato
+52919795878 PASS y CI posterior 52920218793 aún pendiente en
+la consulta. No atribuir dichos resultados al corte construido.
+Los criterios de alcance y estados funcionales se mantienen;
+RTM VISTA PREVIA. No se alteran LAB-0014 ni LAB-0015.
