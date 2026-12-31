@@ -73,7 +73,7 @@ sub Main()
     check_value("Current displayed rows, category, detail, favorites and Live session remain",true,m.items[0].id="current" and m.categories[0].id="category" and m.vodDetailData.id="detail" and m.favList[0].id="favorite" and m.liveSessionChannelId="live")
     check_value("History, progress, preferences and provider session preserved",true,m.registry.history="history" and m.registry.progress=10 and m.registry.preferences="keep" and m.registry.session="technical")
     check_value("Repeated cleanup is safe", "cleared",ClearTemporaryCatalogCache("scope"))
-    m.top = {visible:true,action:"",SetFocus:SetFocus}
+    m.top = {visible:true,action:"",SetFocus:SetFocus,scene:{dialog:invalid},GetScene:FixtureCacheScene}
     m.categoryIdx = 4
     m.cacheClearScope = "scope"
     check_value("Confirmed request is consumed once by scene",true,TakeTemporaryCacheRequest()="scope" and TakeTemporaryCacheRequest()=invalid)
@@ -85,11 +85,13 @@ sub Main()
     check_value("Context replacement retires confirmed request",true,TakeTemporaryCacheRequest()=invalid and m.cacheClearScope=invalid)
     dlg = {id:1,IsSameNode:SameDialog,UnobserveField:Unobserve}
     m.confirmDlg = dlg
+    m.top.scene.dialog = dlg
     m.confirmAction = "temporaryCache"
     m.confirmScope = "scope"
     OnConfirmChoice(EventWith(dlg,0))
     check_value("Cancel closes dialog without authorizing cleanup",true,m.cacheClearScope=invalid and m.top.action="" and m.confirmDlg=invalid)
     m.confirmDlg = dlg
+    m.top.scene.dialog = dlg
     m.confirmAction = "temporaryCache"
     m.confirmScope = "scope"
     OnConfirmChoice(EventWith({id:2,IsSameNode:SameDialog},1))
@@ -99,6 +101,7 @@ sub Main()
     m.cacheClearScope=invalid
     m.top.action=""
     m.confirmDlg=dlg
+    m.top.scene.dialog = dlg
     m.confirmAction="temporaryCache"
     m.confirmScope="scope"
     m.scope="other"
@@ -131,3 +134,7 @@ sub Main()
     check_value("Resume action retains its own reproduction category",true,m.labels[12].visible and m.actionFrames[12].visible and not m.labels[13].visible)
     print "FAILURES=";m.failures
 end sub
+
+function FixtureCacheScene() as Object
+    return m.scene
+end function
