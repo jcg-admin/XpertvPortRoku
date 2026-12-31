@@ -340,6 +340,7 @@ run_directed run_history_artwork_hydration cold-green
 run_directed run_history_artwork_hydration vod-green
 run_directed run_history_artwork_hydration vod-type-green
 run_directed run_history_artwork_hydration envelope-green
+run_directed run_history_artwork_hydration queue-green
 run_directed run_history_artwork_hydration return-green
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
