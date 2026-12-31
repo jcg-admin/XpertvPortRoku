@@ -4227,3 +4227,18 @@ poblaciones separadas; no reemplazan FAIL original.
 y cualificación física pendientes. P0 abierto,
 RTM VISTA PREVIA, aceptación no otorgada. No se
 modifican artefactos ni disposiciones históricas.
+
+Distinción visual de identidades de temporada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H20/H21/H28, UX-02, CAT-01/02, SER-01/02: candidato
+2.0.99 construido privado HOLD por etiquetas ambiguas.
+c706ab7c numera opciones únicamente para IDs distintos
+con número visible compartido, conserva orden/foco/ruta
+y temporadas únicas. RED48 PASS/2 FAIL, GREEN51/51,
+tarjetas22/22 separado. No acredita episodio físico
+ni resolución de identidad contradictoria.
+
+2.0.100, 9faf53d7, campaña integral/físico pendientes.
+P0 abierto, RTM VISTA PREVIA, aceptación no otorgada;
+conservar expedientes y estados históricos.
