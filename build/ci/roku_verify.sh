@@ -169,6 +169,7 @@ run_directed run_catalog_page_identity green
 "$node" build/roku-only/node/run_vod_portal_context_journey.mjs "$work_native/source" "$brs_cli"
 printf '%s\n' 'Directed Roku Portal catalog journey passed (separate cohort)'
 run_directed run_vod_detail_context_journey green
+run_directed run_catalog_page_probe green
 run_directed run_live_preview_owner green
 run_directed run_live_preview_owner dialog-owner-green
 run_directed run_live_preview_owner design-focus-green
@@ -408,6 +409,7 @@ run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_vod_terminal_error home-retry
 run_directed run_vod_terminal_error history-art-green
+run_directed run_vod_terminal_error retry-context-green
 run_directed run_vod_format_help focus-green
 run_directed run_vod_format_help four-k-help
 run_directed run_vod_format_help denial-green

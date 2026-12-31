@@ -14,6 +14,8 @@ PORTAL_ACTIVATION = "run_portal_activation_owner.mjs"
 LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
 PORTAL_CATALOG_JOURNEY = "run_vod_portal_context_journey.mjs"
 VOD_DETAIL_CONTEXT = "run_vod_detail_context_journey.mjs"
+CATALOG_PAGE_PROBE = "run_catalog_page_probe.mjs"
+VOD_TERMINAL_ERROR = "run_vod_terminal_error.mjs"
 PORTAL_PREFLIGHTS = [
     "run_bundled_portal_resource.mjs green",
     "run_portal_activation_code.mjs green",
@@ -59,6 +61,7 @@ RUNNERS = (
     ("run_catalog_page_identity.mjs", "green"),
     (PORTAL_CATALOG_JOURNEY, "journey"),
     (VOD_DETAIL_CONTEXT, "green"),
+    (CATALOG_PAGE_PROBE, "green"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_live_preview_owner.mjs", "dialog-owner-green"),
     ("run_live_preview_owner.mjs", "design-focus-green"),
@@ -273,6 +276,7 @@ RUNNERS = (
     ("run_terminal_video_renewal.mjs", "state-rejection-green"),
     ("run_vod_terminal_error.mjs", "home-retry"),
     ("run_vod_terminal_error.mjs", "history-art-green"),
+    (VOD_TERMINAL_ERROR, "retry-context-green"),
     ("run_vod_format_help.mjs", "focus-green"),
     ("run_vod_format_help.mjs", "four-k-help"),
     ("run_vod_format_help.mjs", "denial-green"),
@@ -405,7 +409,7 @@ case "$1" in
   build/roku-only/node/run_*.mjs)
     [ "$#" -eq 4 ] && [ -f "$2/fixture-staged" ] && [ "$3" = "$EXPECTED_BRS" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
-    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+    [ "${1##*/}" != "$FAIL_RUNNER" ] && [ "${1##*/} $4" != "$FAIL_RUNNER" ] || exit 7 ;;
   *) exit 2 ;;
 esac
 """)
@@ -520,6 +524,27 @@ exit 2
                          [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
                           f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
                          PORTAL_PREFLIGHTS + [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_catalog_page_probe_failure_stops_before_remaining_directed_and_replay(self):
+        stop = RUNNERS.index((CATALOG_PAGE_PROBE, "green")) + 1
+        result = self.run_verification(fail_runner=CATALOG_PAGE_PROBE)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
+                          f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
+                         PORTAL_PREFLIGHTS + [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_retry_context_failure_stops_before_remaining_directed_and_replay(self):
+        phase = "retry-context-green"
+        stop = RUNNERS.index((VOD_TERMINAL_ERROR, phase)) + 1
+        result = self.run_verification(fail_runner=f"{VOD_TERMINAL_ERROR} {phase}")
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
+                          f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
+                         PORTAL_PREFLIGHTS + [f"{name} {mode}" for name, mode in RUNNERS[:stop]])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_bootstrap_failure_stops_before_flat_directed_and_replay(self):
