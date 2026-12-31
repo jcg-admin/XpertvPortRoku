@@ -66,6 +66,7 @@ sub ArmColumns()
 end sub
 sub ArmItems()
     m.itemTask={id:"owned",IsSameNode:SameNode}
+    m.activeItemCatalogContext = "fixture"
     m.error=""
     m.ownedFocus=0
     m.activeItemCacheKey="vivo:1"

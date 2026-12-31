@@ -1,3 +1,4 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
@@ -11,6 +12,7 @@ const retire=routine(home,"RetireCatalogContext")??"sub RetireCatalogContext()\n
 const code=[retire,routine(home,"RetireCatalogItemTask"),routine(search,"RetireSearchTask"),routine(home,"OnVodItemsResp"),routine(home,"OnCategoriesResp"),routine(home,"OnItemsResp"),routine(search,"TakeOwnedSearchTask"),...["FavLoad","FavSave"].map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeFavoriteRegistry()"))];
 for(const n of ["FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]) if(new RegExp("^function "+n+"\\(","m").test(home)) code.push(routine(home,n));
 assert.ok(code.every(Boolean));
+code.push(...liveCatalogContextFunctions(source,code));
 if (routine(home,"RetireCatalogContext")) {
  const context=routine(home,"RetirePlaybackContext");
  assert.ok(context.indexOf("RetireCatalogContext()") < context.indexOf("ClosePlayer(false)"));

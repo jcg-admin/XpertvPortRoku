@@ -1177,6 +1177,7 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
         if responseObserved = true and errorObserved = true
             m.activeItemCacheKey = cacheKey
             m.activeItemCacheContext = cacheKey
+            m.activeItemCatalogContext = CurrentPortalCatalogContext()
             m.itemTask = candidate
             candidate.control = "RUN"
             return
@@ -1264,10 +1265,19 @@ function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key a
     end while
     return order
 end function
+function LiveCatalogRequestContextCurrent() as Boolean
+    ' La respuesta pertenece al ámbito de inicio, no al ámbito al recibirla.
+    return m.activeItemCatalogContext <> invalid and m.activeItemCatalogContext = CurrentPortalCatalogContext()
+end function
+
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    if not LiveCatalogRequestContextCurrent()
+        RetireCatalogItemTask()
+        return
+    end if
     cacheKey = m.activeItemCacheKey
     if m.activeItemCacheContext <> invalid
         if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
@@ -1277,6 +1287,7 @@ sub OnItemsResp(event as Object)
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     items = []
@@ -1358,9 +1369,14 @@ sub OnItemsError(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    if not LiveCatalogRequestContextCurrent()
+        RetireCatalogItemTask()
+        return
+    end if
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     if Api_LicenseGone(event.GetData()) then return
     if m.startupActive
         if TryNextStartupCategory() then return
@@ -5555,6 +5571,7 @@ sub RetireCatalogItemTask()
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     if previousTask <> invalid
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")

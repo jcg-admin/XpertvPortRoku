@@ -38,6 +38,7 @@ sub Deliver(id as Integer, payload as Dynamic, sender = "owned" as String)
     m.activeItemCacheKey = "vivo:" + id.ToStr()
     m.activeItemCacheContext = m.activeItemCacheKey
     m.itemTask = {id:"owned", IsSameNode:SameNode}
+    m.activeItemCatalogContext = "fixture"
     OnItemsResp({source:{id:sender, IsSameNode:SameNode}, data:payload, GetRoSGNode:EventNode, GetData:EventData})
 end sub
 sub Main()
@@ -61,6 +62,7 @@ sub Main()
     m.activeItemCacheKey = "vivo:15"
     m.activeItemCacheContext = "vivo:15"
     m.itemTask = {id:"owned", IsSameNode:SameNode}
+    m.activeItemCatalogContext = "fixture"
     before = m.parses
     OnItemsResp({source:{id:"owned", IsSameNode:SameNode}, data:{channelList:[{id:15}]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Matching node outside current category is ignored", true, m.parses = before and m.itemCache["vivo:15"] = invalid and m.items[0].id = 14)

@@ -1,3 +1,4 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {dirname} from "node:path";
 /** Ejecuta el callback real con nodos sintéticos; no abre conexiones. */
@@ -23,7 +24,10 @@ try {
   const entry = join(lab, "Test.brs");
   const fixtureBlocks = [...nodes.map((node) => node[0]), ...["LiveItemsCompletionTests.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL(name, fixtureRoot), "utf8"))];
-  writeFileSync(entry,[...fixtureBlocks,...liveCatalogCacheFunctions(join(dirname(path),"../.."),fixtureBlocks)].join("\n"));
+  const sourceRoot = join(dirname(path),"../..");
+  fixtureBlocks.push(...liveCatalogCacheFunctions(sourceRoot,fixtureBlocks));
+  fixtureBlocks.push(...liveCatalogContextFunctions(sourceRoot,fixtureBlocks));
+  writeFileSync(entry,fixtureBlocks.join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

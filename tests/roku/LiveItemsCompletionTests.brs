@@ -53,6 +53,7 @@ sub Main()
     accepted = {task:task, payload:"good", GetRoSGNode:Sender, GetData:Datum}
     retired = {task:stale, payload:"bad", GetRoSGNode:Sender, GetData:Datum}
     m.itemTask = task
+    m.activeItemCatalogContext = "fixture"
     OnItemsResp(retired)
     check_value("Other category may not parse or consume current request", true, m.parseCount = 0 and m.itemTask <> invalid)
     OnItemsResp(accepted)
@@ -62,6 +63,7 @@ sub Main()
     OnItemsError(accepted)
     check_value("Queued current error cannot erase ready rows", "ready", m.gridState)
     m.itemTask = task
+    m.activeItemCatalogContext = "fixture"
     m.recoveryChecks = 0
     OnItemsError(accepted)
     OnItemsError(accepted)

@@ -328,3 +328,15 @@ function v4a37(rc as String) as Boolean
     if not reg.Exists(key) then return false
     return reg.Read(key) = timestamp
 end function
+
+' Identidad efímera del dueño de una consulta; nunca incluye credenciales.
+function CurrentPortalCatalogContext() as Dynamic
+    if not v4a26() then return invalid
+    session = v4a25()
+    if Type(session) <> "roAssociativeArray" then return invalid
+    if Type(session.portalCode) <> "String" and Type(session.portalCode) <> "roString" then return invalid
+    if Type(session.kv) <> "String" and Type(session.kv) <> "roString" then return invalid
+    if session.portalCode.Trim() = "" or session.kv.Trim() = "" then return invalid
+    if Len(session.portalCode) > 128 or Len(session.kv) > 128 then return invalid
+    return FormatJson([session.portalCode, session.kv])
+end function
