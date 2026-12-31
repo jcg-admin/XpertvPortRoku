@@ -3312,3 +3312,39 @@ Git autenticado dry-run rc 128 por credencial.
 RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
 intactos. Admisión NOT_GRANTED; instalación,
 cualificación física y promoción NOT_RUN.
+
+Verificación de cortes LAB-0035 a LAB-0037
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0035 2.0.78, fuente 7e825a65, pública local
+528/14 suites y contrato 121/121 separado; construcción
+doble PASS, Roku integral serial PASS 230 fases/5581
+marcadores y replay histórico 362/362 separado.
+
+LAB-0036 2.0.79, fuente 46b51b3e, pública local 531/14
+suites, contrato histórico 121/121 separado y doble
+construcción PASS. QA focalizada PASS de retiro de audio,
+diálogo episódico, bootstrap y organización Settings/Debug.
+Roku integral FAIL RC1, cuatro fases iniciadas/tres completas,
+393 marcadores por conteo fijo de propietarios 4 vs 5;
+replay NOT_RUN. a0e03b84 corrige el oráculo con propiedad
+explícita y negativos; no modifica el FAIL del corte.
+
+El candidato 364c45ea, con MainScene y WatchPersistence
+cohesionados, tuvo preflight público FAIL por ruta obsoleta
+en test_library_root_layout; sin ZIP. 3dd72cbc corrige
+el localizador preservando equivalencia, tres controles
+PASS y seis negativos.
+
+LAB-0037 2.0.80, fuente ebaf0cdd, pública local 540/14
+suites y contrato histórico 121/121 separado, construcción
+doble PASS, Roku integral PASS: 233 fases/5842 marcadores
+PASS y replay histórico 362/362 separado. No sumar las
+poblaciones como cobertura única ni trasladar evidencias.
+
+CAT-02: candidato LAB-0038 bb06801c, propiedad de transporte
+de SearchScreen. Pública local 542/14 suites y contrato
+121/121 separado PASS; construcción y QA Roku pendientes.
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
+Admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. CI hospedada exacta no acreditada.

@@ -1342,3 +1342,57 @@ conservar carril existente y no solicitar secretos.
 RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. Se preservan
 los laboratorios anteriores y sus disposiciones.
+
+Recepción LAB-0035 a LAB-0037 y despacho LAB-0038
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0035, versión 2.0.78, fuente 7e825a65,
+pública local PASS 528 pruebas/14 suites, contrato
+histórico 121/121 separado. Construcción doble byte-idéntica
+PASS; campaña Roku serial PASS, 230 fases, 5581 marcadores,
+replay histórico 362/362 separado. Expediente privado
+conservado; ninguna aceptación física.
+
+LAB-0036, versión 2.0.79, fuente
+``46b51b3e17ef6a783320dc1236f549987ddc61e8``: pública
+local PASS 531 pruebas/14 suites, contrato histórico
+121/121 separado y construcción doble byte-idéntica PASS.
+Integra correcciones de retiro de audio y diálogo
+episódico, confirmación del retiro de biblioteca en
+bootstrap, y agrupación cohesionada de Settings y Debug.
+QA focalizada independiente PASS. La campaña Roku integral
+registró FAIL RC1: cuatro fases iniciadas, tres completas,
+393 marcadores; el oráculo de retiro esperaba cuatro
+propietarios cuando existían cinco. Replay NOT_RUN.
+No sustituir el resultado por el de otra revisión.
+
+a0e03b84 corrige el oráculo: verifica propietarios y ramas
+explícitos, admite el quinto propietario legítimo de retiro
+de biblioteca y rechaza ausencia, duplicación, desplazamiento
+o falta de guarda. El corte 364c45ea incorpora además
+agrupación de MainScene y servicio de persistencia Watch,
+pero registró preflight público FAIL en test_library_root_layout
+por ruta obsoleta; no produjo ZIP. 3dd72cbc corrige el
+localizador con tres controles PASS y seis negativos,
+preservando equivalencia de layout y scripts.
+
+LAB-0037, versión 2.0.80, fuente
+``ebaf0cdd67542f6cc20a3eb2c6813ced19f704cd``: pública
+local PASS 540 pruebas/14 suites, contrato histórico
+121/121 separado y doble construcción byte-idéntica PASS.
+QA Roku integral PASS: 233 fases, 5842 marcadores PASS,
+replay histórico 362/362 separado. Se conservan recibos,
+huellas y logs exactos en custodia privada. El FAIL de
+LAB-0036 y el preflight fallido no se alteran.
+
+LAB-0038 en preparación, fuente
+``bb06801c4fa7e3929ecc4bce7dd70902af3ac99f``: cambio
+de propiedad del transporte de SearchScreen, pública
+local PASS 542 pruebas/14 suites y contrato histórico
+121/121 separado. Construcción y QA Roku pendientes al
+registrar; no se atribuyen resultados de LAB-0037.
+
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. CI hospedada
+de estos cortes no acreditada; preservar todos los
+laboratorios anteriores y la genealogía.
