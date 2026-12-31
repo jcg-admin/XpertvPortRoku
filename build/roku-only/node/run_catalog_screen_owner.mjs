@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","diagnostic-red","stage-red"].includes(phase));
+assert.ok(["green","diagnostic-red","stage-red","wire"].includes(phase));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
@@ -20,7 +20,7 @@ const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta
 const root=mkdtempSync(join(tmpdir(),"xpr-detail-screen-owner-"));
 function verify(script,expected,failures=0) {
  const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
- assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+ assert.ifError(result.error);if(result.stderr) process.stdout.write(result.stdout);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  process.stdout.write(result.stdout);
  assert.equal(result.stdout.match(/^FAIL /gm)?.length ?? 0,failures);
  assert.equal(result.stdout.match(/^PASS /gm)?.length,expected);
@@ -45,7 +45,7 @@ try{
  writeFileSync(script,[bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,
  `function IncludeStageCases() as Boolean\nreturn true\nend function`,fixture("CatalogScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,phase==="stage-red"?11:18,phase==="stage-red"?7:0);
- if(phase==="green") {
+ if(phase==="green" || phase==="wire") {
  // Custom roSGNode + XML interface: production owner and Home callback
  // routines execute without rewriting calls or manually invoking observers.
  const componentDir=join(root,"components"),sourceDir=join(root,"source");
@@ -57,10 +57,27 @@ try{
    .replace("</component>",'<script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/CatalogScreen.brs"/></component>');
  writeComponent("CatalogScreen.xml",testXml);
  writeComponent("CatalogScreen.brs",transport+'\nfunction GetTransportForFixture() as Dynamic\nreturn m.transportTask\nend function');
- const commonReal=[...checks,`function CurrentPortalCatalogContext() as Dynamic
+ const commonReal=[...checks,`function IncludeWireCases() as Boolean
+ return ${phase==="wire"}
+end function
+function CurrentPortalCatalogContext() as Dynamic
+ if IncludeWireCases()
+  owner=m.top
+  if not owner.HasField("fixtureCatalogContext") then owner=owner.GetParent()
+  if owner <> invalid and owner.fixtureCatalogContext<>"" then return owner.fixtureCatalogContext
+ end if
  return "provider"
 end function
 function CurrentWatchScope() as Dynamic
+ if IncludeWireCases()
+  owner=m.top
+  if not owner.HasField("fixtureCatalogScope") then owner=owner.GetParent()
+  if owner<>invalid and owner.fixtureCatalogScope<>""
+   scope=owner.fixtureCatalogScope
+   if scope="none" then return invalid
+   return scope
+  end if
+ end if
  return invalid
 end function
 function Api_OpTask(op as String,args as Object) as Dynamic
@@ -81,7 +98,7 @@ end function`].join("\n");
         m.top.rawResp=FormatJson({assetList:[{contentId:m.top.columnId.ToStr()+"-"+m.top.page.ToStr()}],totalSize:m.top.page})
     end if
 end sub`);
- writeComponent("HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="RunCatalogChecks"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/></component>');
+ writeComponent("HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="RunCatalogChecks"/><field id="fixtureCatalogContext" type="string"/><field id="fixtureCatalogScope" type="string"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/></component>');
  const homeParts=["CurrentVodPageIdentity","VodPageIdentityMatches","RetireVodPageOwner","TakeVodPageOwner","LoadVodPage","OnVodPageResp","OnVodPageError","FinishVodPageFailure","MaybeLoadMoreVod","IsVodSection","IsHomeShelf","IsVodFavoriteShelf","CurrentVodPageCacheKey"].map(n=>routine(home,n));
  writeComponent("HomeProbe.brs",[...homeParts,adapter,read("source/VodCatalogPageData.brs"),routine(read("source/ProtocolAndParentalControls.brs"),"HasVodSeasonRestrictionShape"),routine(util,"SafeStr"),fixture("CatalogScreenSceneGraphFixture.brs"),fixture("check_value.brs")].join("\n"));
  const main=join(sourceDir,"Main.brs");
@@ -90,10 +107,10 @@ end sub`);
  home=scene.CreateChild("HomeProbe")
  home.CallFunc("RunCatalogChecks")
 end sub`);
- verify(main,11);
+ verify(main,phase==="wire"?21:11);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
- writeComponent("FixtureCommon.brs",commonReal.replace("function CurrentWatchScope() as Dynamic\n return invalid","function CurrentWatchScope() as Dynamic\n return \"v1:"+"a".repeat(64)+"\""));
- verify(main,11);
+ writeComponent("FixtureCommon.brs",commonReal.replace("return invalid\nend function\nfunction Api_OpTask","return \"v1:"+"a".repeat(64)+"\"\nend function\nfunction Api_OpTask"));
+ verify(main,phase==="wire"?21:11);
  }
  }
 } finally {rmSync(root,{recursive:true,force:true});}

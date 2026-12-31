@@ -45,6 +45,7 @@ function RunCatalogChecks() as Boolean
     nextTransport=nextOwner.CallFunc("GetTransportForFixture")
     nextTransport.rawResp=FormatJson({assetList:[{contentId:"current"}],totalSize:1})
     check_value("Current transport publishes exactly once",true,m.items.Count()=1 and m.items[0].contentId="current" and m.vodPageRequestOwner=invalid)
+    if IncludeWireCases() then CheckCatalogWire()
     print "FAILURES=";m.failures
     return m.failures=0
 end function
@@ -58,7 +59,7 @@ end sub
 sub MaybeEnterPending()
 end sub
 sub SetGridError(context as String, detail as Dynamic)
-    m.gridState="error"
+    m.gridState="error" : m.fixtureErrorDetail=detail
 end sub
 sub MarkVodCacheRetry(key as Dynamic, page as Dynamic)
 end sub
@@ -74,3 +75,50 @@ function Tern(flag as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
     if flag then return yes
     return no
 end function
+
+sub CheckCatalogWire()
+    m.top.fixtureCatalogContext=FormatJson(["provider","49920"])
+    m.top.fixtureCatalogScope=""
+    PrepareSceneCatalog(0,"deferred")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    transport=owner.CallFunc("GetTransportForFixture")
+    snapshot=owner.CallFunc("GetCatalogPageRequest")
+    initial=CurrentVodPageIdentity(1)
+    check_value("CallFunc returns precise scalar ticket and generation",true,VodPageIdentityMatches(snapshot,1) and snapshot.generation=m.vodPageRequestGeneration and snapshot.catalogContext=initial.catalogContext and snapshot.scope=initial.scope and snapshot.cacheKey=initial.cacheKey)
+    check_value("CallFunc preserves exact column page tag types",true,Type(snapshot.columnId)=Type(initial.columnId) and Type(snapshot.page)=Type(initial.page) and Type(snapshot.tag)=Type(initial.tag))
+    copy=owner.CallFunc("GetCatalogPageRequest")
+    copy.tag="modified"
+    check_value("Caller mutation never changes owner's immutable ticket",true,owner.CallFunc("GetCatalogPageRequest").tag="deferred")
+    transport.rawResp=FormatJson({assetList:[{contentId:"stable"}],totalSize:1})
+    check_value("Delayed response under intact ticket is admitted",true,m.items.Count()=1 and m.items[0].contentId="stable" and m.vodPage=1 and m.vodPageRequestOwner=invalid)
+    check_value("Caller snapshot remains usable after owner retires and detaches",true,snapshot.generation=m.vodPageRequestGeneration and VodPageIdentityMatches(snapshot,1))
+    check_value("Retired getter returns invalid, saved ticket remains intact",true,owner.CallFunc("GetCatalogPageRequest")=invalid and snapshot.tag="deferred")
+
+    PrepareSceneCatalog(1,"deferred")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    transport=owner.CallFunc("GetTransportForFixture")
+    m.top.fixtureCatalogContext="next-provider"
+    transport.rawResp=FormatJson({assetList:[{contentId:"foreign"}],totalSize:1})
+    check_value("Changed technical context between dispatch and response cannot publish",true,m.items.Count()=0 and m.fixtureErrorDetail="context_changed" and m.vodPageRequestOwner=invalid)
+
+    PrepareSceneCatalog(2,"deferred")
+    m.top.fixtureCatalogScope="v1:"+String(64,"b")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    snapshot=owner.CallFunc("GetCatalogPageRequest")
+    check_value("Verified scope and exact cache key survive CallFunc",true,snapshot.scope=m.top.fixtureCatalogScope and snapshot.cacheKey=CurrentVodPageCacheKey() and snapshot.cacheKey<>invalid)
+    transport=owner.CallFunc("GetTransportForFixture")
+    m.top.fixtureCatalogScope="v1:"+String(64,"c")
+    transport.rawResp=FormatJson({assetList:[{contentId:"foreign"}],totalSize:1})
+    check_value("Changed verified scope retires without publishing",true,m.items.Count()=0 and m.fixtureErrorDetail="context_changed" and m.vodPageRequestOwner=invalid)
+    PrepareSceneCatalog(3,"deferred")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    transport=owner.CallFunc("GetTransportForFixture")
+    m.top.fixtureCatalogScope="none"
+    transport.rawResp=FormatJson({assetList:[{contentId:"removed"}],totalSize:1})
+    check_value("Scope retirement fails closed without preserving obsolete rows",true,m.items.Count()=0 and m.fixtureErrorDetail="context_changed" and m.vodPageRequestOwner=invalid)
+    m.top.fixtureCatalogContext="" : m.top.fixtureCatalogScope=""
+end sub
