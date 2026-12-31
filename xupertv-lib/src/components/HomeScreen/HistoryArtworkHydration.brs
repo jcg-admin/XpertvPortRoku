@@ -4,8 +4,10 @@ function HistoryArtworkNow() as Integer
 end function
 
 function HistoryArtworkColumnAllowed(column as Integer, now as Integer) as Boolean
-    if m.catCache = invalid or column <= 0 then return false
-    categories = ReadLiveCatalogCacheEntry(m.catCache,"vivo","categories",now)
+    if column <= 0 then return false
+    categories = invalid
+    if m.historyArtworkOwner <> invalid then categories = m.historyArtworkOwner.categories
+    if categories = invalid and m.catCache <> invalid then categories = ReadLiveCatalogCacheEntry(m.catCache,"vivo","categories",now)
     if Type(categories) <> "roArray" then return false
     matches = 0
     allowed = false
@@ -151,7 +153,6 @@ sub ResumeHistoryArtwork()
     if m.historyRenderScope <> CurrentWatchScope() or m.vodDetailMode <> "" then return
     if m.player <> invalid and m.player.visible then return
     if m.historyArtworkOwner <> invalid then return
-    if m.liveCatalogCacheStamps = invalid or m.catCache = invalid then return
     StartHistoryArtworkHydration()
 end sub
 
@@ -160,7 +161,71 @@ sub StartHistoryArtworkHydration()
     scope = CurrentWatchScope()
     context = CurrentPortalCatalogContext()
     if not IsWatchScope(scope) or context = invalid then return
+    if m.top.visible <> true or m.NAV = invalid or m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return
+    if m.NAV[m.navIdx].id <> "history" or m.vodDetailMode <> "" then return
+    if m.player <> invalid and m.player.visible then return
     now = HistoryArtworkNow()
+    categories = invalid
+    if m.catCache <> invalid then categories = ReadLiveCatalogCacheEntry(m.catCache,"vivo","categories",now)
+    columns = []
+    if categories <> invalid
+        columns = HistoryArtworkEligibleColumns(scope,now)
+        if columns.Count() = 0 then return
+        stamp = m.liveCatalogCacheStamps["categories:vivo"]
+        if stamp = invalid then return
+        deadline = stamp.at + 120
+    else
+        ' La columna raíz proviene de la configuración de navegación vigente.
+        ' Sin una fila local válida no iniciar una solicitud de catálogo.
+        rootColumn = invalid
+        for each nav in m.NAV
+            if nav.id = "vivo" then rootColumn = LiveFavoriteColumn(nav.rootCol)
+        end for
+        if rootColumn = invalid then return
+        needed = false
+        for each row in m.rawItems
+            if HistoryArtworkRowMissing(row,scope) then needed = true : exit for
+        end for
+        if not needed then return
+        deadline = now + 120
+    end if
+    remaining = deadline - now
+    if remaining <= 0 or remaining > 120 then return
+    timer = CreateObject("roSGNode","Timer")
+    if timer = invalid then return
+    timer.duration = remaining
+    timer.repeat = false
+    if not timer.ObserveField("fire","OnHistoryArtworkDeadline")
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+        return
+    end if
+    if m.historyArtworkGeneration = invalid then m.historyArtworkGeneration = 0
+    m.historyArtworkGeneration++
+    m.historyArtworkOwner = {scope:scope,context:context,started:now,columns:columns,task:invalid,column:invalid,generation:m.historyArtworkGeneration,timer:timer,deadline:deadline,hydrated:[],categories:invalid,loadingCategories:categories=invalid}
+    timer.control = "start"
+    if categories = invalid
+        owner = m.historyArtworkOwner
+        task = Api_OpTask("columns",{columnId:rootColumn})
+        if task <> invalid
+            responseObserved = task.ObserveField("rawResp","OnHistoryArtworkResponse")
+            errorObserved = task.ObserveField("error","OnHistoryArtworkError")
+            if responseObserved and errorObserved and HistoryArtworkViewCurrent(owner)
+                owner.task = task
+                task.control = "RUN"
+                return
+            end if
+            task.UnobserveField("rawResp")
+            task.UnobserveField("error")
+            task.control = "STOP"
+        end if
+        if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+        return
+    end if
+    AdvanceHistoryArtwork()
+end sub
+
+function HistoryArtworkEligibleColumns(scope as String, now as Integer) as Object
     columns = []
     for each row in m.rawItems
         if HistoryArtworkRowMissing(row,scope)
@@ -175,27 +240,8 @@ sub StartHistoryArtworkHydration()
             end if
         end if
     end for
-    if columns.Count() = 0 then return
-    stamp = m.liveCatalogCacheStamps["categories:vivo"]
-    if stamp = invalid then return
-    deadline = stamp.at + 120
-    remaining = deadline - now
-    if remaining <= 0 or remaining > 120 then return
-    timer = CreateObject("roSGNode","Timer")
-    if timer = invalid then return
-    timer.duration = remaining
-    timer.repeat = false
-    if not timer.ObserveField("fire","OnHistoryArtworkDeadline")
-        timer.UnobserveField("fire")
-        timer.control = "stop"
-        return
-    end if
-    if m.historyArtworkGeneration = invalid then m.historyArtworkGeneration = 0
-    m.historyArtworkGeneration++
-    m.historyArtworkOwner = {scope:scope,context:context,started:now,columns:columns,task:invalid,column:invalid,generation:m.historyArtworkGeneration,timer:timer,deadline:deadline,hydrated:[]}
-    timer.control = "start"
-    AdvanceHistoryArtwork()
-end sub
+    return columns
+end function
 
 sub AdvanceHistoryArtwork()
     owner = m.historyArtworkOwner
@@ -244,6 +290,27 @@ end function
 sub OnHistoryArtworkResponse(event as Object)
     owner = TakeHistoryArtworkTask(event)
     if owner = invalid then return
+    if owner.loadingCategories = true
+        data = Api_ParseOp(event.GetData())
+        if not HistoryArtworkViewCurrent(owner)
+            if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+            return
+        end if
+        rows = HistoryArtworkStrictRows(data,["childColumnList","list"])
+        if rows = invalid
+            RetireHistoryArtwork()
+            return
+        end if
+        if Len(FormatJson(rows)) > 131072
+            RetireHistoryArtwork()
+            return
+        end if
+        owner.loadingCategories = false
+        owner.categories = rows
+        owner.columns = HistoryArtworkEligibleColumns(owner.scope,HistoryArtworkNow())
+        AdvanceHistoryArtwork()
+        return
+    end if
     if HistoryArtworkColumnAllowed(owner.column,HistoryArtworkNow())
         data = Api_ParseOp(event.GetData())
         if not HistoryArtworkViewCurrent(owner)
@@ -283,11 +350,15 @@ sub OnHistoryArtworkError(event as Object)
 end sub
 
 function HistoryArtworkResponseRows(data as Dynamic) as Dynamic
+    return HistoryArtworkStrictRows(data,["channelList","liveList","list"])
+end function
+
+function HistoryArtworkStrictRows(data as Dynamic, fields as Object) as Dynamic
     ' No elegir entre aliases contradictorios ni descartar una fila ajena
     ' antes de verificar unicidad. Una respuesta parcial no acredita logos.
     if Type(data) <> "roAssociativeArray" then return invalid
     rows = invalid
-    for each field in ["channelList","liveList","list"]
+    for each field in fields
         if data.DoesExist(field)
             candidate = data[field]
             if Type(candidate) <> "roArray" or candidate.Count() > 512 then return invalid

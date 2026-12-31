@@ -17,8 +17,8 @@ function SameTask(other as Object) as Boolean
     return m.requestId = other.requestId
 end function
 function Api_OpTask(op as String, args as Object) as Dynamic
-    if op <> "channels" then stop
-    task={requestId:m.requests.Count()+1,column:args.columnId,control:"",unobserved:0,ObserveField:TaskObserve,UnobserveField:TaskUnobserve,IsSameNode:SameTask}
+    if op <> "channels" and op <> "columns" then stop
+    task={requestId:m.requests.Count()+1,operation:op,column:args.columnId,control:"",unobserved:0,ObserveField:TaskObserve,UnobserveField:TaskUnobserve,IsSameNode:SameTask}
     m.requests.Push(task)
     return task
 end function
@@ -256,4 +256,46 @@ sub CheckHistoryArtworkOverlay()
     m.navIdx=1
     OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
     check_value("Other section does not initiate History request",0,m.requests.Count())
+end sub
+
+sub ColdHistorySetup()
+    ArrangeHistoryArtwork()
+    m.catCache=invalid : m.liveCatalogCacheStamps=invalid
+    m.NAV[1].rootCol=76175
+    m.rawItems=[MakeRow("a",1),MakeRow("b",1),MakeRow("adult",5)]
+    m.items=[] : m.items.Append(m.rawItems)
+end sub
+sub CheckHistoryArtworkCold()
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    allocated=m.requests.Count()=1
+    check_value("Cold History requests provider columns first",true,allocated and m.requests[0].operation="columns" and m.requests[0].column=76175)
+    if allocated
+        first=m.requests[0]
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"},{id:5,name:"18 Adult"}]}))
+        check_value("Fresh cold categories authorize only public exact column",true,m.requests.Count()=2 and m.requests[1].operation="channels" and m.requests[1].column=1)
+        if m.requests.Count()=2
+            OnHistoryArtworkResponse(FixtureEvent(m.requests[1],{channelList:[{channelCode:"a",id:"a",posterUrl:"https://fixture.invalid/a.png?sig=synthetic"},{channelCode:"b",id:"b",posterUrl:"https://fixture.invalid/b.png"}]}))
+        end if
+        check_value("Cold results hydrate exact visual rows and never restricted category",true,m.rawItems[0].posterUrl<>invalid and m.rawItems[1].posterUrl<>invalid and m.rawItems[2].posterUrl=invalid)
+        check_value("Cold signed art remains transient",invalid,ProjectHistoryDescriptor(m.rawItems[0],"live",m.scope).posterUrl)
+        timer=m.historyArtworkOwner.timer
+        OnHistoryArtworkDeadline(FixtureEvent(timer,true))
+        check_value("Cold deadline retires artwork",true,m.rawItems[0].posterUrl=invalid and m.historyArtworkOwner=invalid)
+    end if
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    if m.requests.Count()=1
+        first=m.requests[0]
+        m.context="replacement"
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"}]}))
+        check_value("Cold response from replaced provider cannot allocate channels",true,m.requests.Count()=1 and first.control="STOP" and m.parses=0)
+    end if
+    ColdHistorySetup()
+    StartHistoryArtworkHydration()
+    if m.requests.Count()=1
+        first=m.requests[0]
+        OnHistoryArtworkResponse(FixtureEvent(first,{childColumnList:[{id:1,name:"News"}],list:[{id:1,name:"Other"}]}))
+        check_value("Conflicting cold category aliases reject before channel lookup",true,m.requests.Count()=1 and m.historyArtworkOwner=invalid)
+    end if
 end sub
