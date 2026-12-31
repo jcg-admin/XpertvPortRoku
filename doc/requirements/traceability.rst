@@ -3575,3 +3575,37 @@ contexto; un reemplazo ajeno no se sobrescribe. RED 11 PASS/6 FAIL
 y GREEN 17/17, con vecinos independientes. El almacenamiento y
 reinicio físicos siguen sin cualificar; no se demuestra que ésta
 haya sido la causa del informe de LAB-0040.
+
+Criterios de continuidad, foco y arneses históricos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H21, SER-01/02, RES-01 y UX-04/05: comprobar continuidad
+entre temporadas con identidad real de serie/temporada/
+episodio. No inferir identidad de posición o etiqueta.
+Conservar progreso y origen, titularidad de contexto y
+respuesta, rechazar retiros, duplicados y respuesta
+contradictoria. Catalog/Video/Library y QA: recorrido
+compuesto con frontera de temporada, recuperación, cambio
+de contexto y retorno; no acreditar reproducción física.
+
+SET-01, UX-02/05: SettingsScreen mantiene foco y acción
+válidos por categoría, restaura selección al volver y
+rechaza notificaciones de diálogos retirados; ninguna
+acción ajena al panel vigente. SceneGraph/Library y QA
+verifican cada categoría, extremos, retorno y negativas.
+La prioridad de SET-01 no cambia por este despacho.
+
+SUB-01/02, AUD-01/02 y QUAL-01: run_caption_switch
+(owner-green) y run_caption_dedup (green) conservan FAIL
+histórico documentado. QA y Audio/Video contrastan contrato
+actual, extracción, disposición real de pistas y rechazo
+de ID ambiguo. Corregir únicamente una causa demostrada
+con positivos y negativos; no omitir ni rebajar aserciones
+para ocultar regresión. Reincorporar obligaciones vigentes
+al carril pertinente o mantener evidencia histórica y
+trazabilidad del control canónico. Sin PASS nuevo.
+
+Se conservan estados, 27 etiquetas, 19 claves y H01–H38.
+RTM VISTA PREVIA, aceptación no otorgada. El resultado de
+cada encargo se registra por revisión exacta posteriormente,
+sin modificar el laboratorio previo ni la disposición física.

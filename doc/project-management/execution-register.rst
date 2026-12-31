@@ -1654,3 +1654,59 @@ La revisión visual de 17 SVG confirma igualdad RGBA local, no
 aceptación del dispositivo. Los dos arneses históricos de subtítulos
 fuera del carril activo conservan su falla de base documentada en
 traceability.rst; no se eliminan ni se contabilizan como aprobados.
+
+Despacho posterior a LAB-0043
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Base operativa local de seguimiento de1457dc. El laboratorio
+anterior permanece inmutable; los siguientes trabajos
+independientes utilizan las actividades y responsables
+existentes, sin crear nuevas claves ni cambiar prioridades.
+
+* H21, SER-01/02, RES-01 y UX-04/05:
+  Catalog, Video y Roku Library Engineering, con revisión
+  independiente de Quality Engineering, verifican continuidad
+  entre temporadas mediante identidad efectiva de serie,
+  temporada y episodio, no por etiqueta, posición de fila
+  o número inferido. Conservar el propietario y contexto
+  de la solicitud, progreso y origen; una respuesta retirada,
+  incompleta, duplicada o contradictoria no podrá iniciar
+  otro título ni desplazar la selección vigente. El
+  siguiente episodio requiere el modo/acción autorizados.
+  Reutilizar VodResumeSeason, VodDetailScreen y la navegación
+  existente; no crear una ruta paralela de reproducción.
+  DoD: RED/GREEN ante fronteras, último episodio, retorno,
+  reintento, cambio de configuración técnica y recuperación
+  de posición; recorrido compuesto e integración exacta.
+* SET-01, UX-02 y UX-05: SceneGraph y Roku Library
+  Engineering verifican foco de categorías y acciones
+  de SettingsScreen. Cada categoría conserva su selección
+  válida al volver; al cambiar categoría, retirar el foco
+  anterior y restaurar una acción perteneciente al panel
+  vigente. Atrás, diagonales de navegación, cierre de
+  diálogo y avisos tardíos no ejecutarán una acción de
+  otro panel ni dejarán foco invisible. QA independiente:
+  todas las categorías, primer/último elemento,
+  restauración de foco y negativos de diálogo retirado.
+  DoD: RED/GREEN si hay defecto, regresiones de navegación
+  y geometría; no confundir foco simulado con uso físico.
+* SUB-01/02, AUD-01/02 y QUAL-01: Quality Engineering
+  con Audio/Video verifica los arneses históricos
+  run_caption_switch y run_caption_dedup frente al contrato
+  vigente. Reproducir la falla en referencia anterior,
+  revisar colaboradores movidos, semántica de pistas
+  nativas, ID ambiguo y consumidor actual. Corregir sólo
+  causas de extracción, fixture u oráculo demostrablemente
+  obsoleto; conservar FAIL original y no cambiar criterios
+  funcionales para obtener PASS. Si el arnés mantiene una
+  obligación vigente, reincorporar su control al carril
+  correspondiente; si es histórico, documentar procedencia
+  y cobertura canónica sin eliminar evidencia. DoD:
+  pruebas positivas y negativas sensibles al defecto,
+  regresiones de roster/readiness y verificación independiente.
+
+No se declara ejecución PASS de estos encargos hasta recibir
+evidencia de sus cortes. Se conservan las prioridades
+canónicas de H21, SET-01, UX-02 y los demás criterios.
+RTM VISTA PREVIA; sin modificación de admisión, aceptación
+ni cualificación física. Los demás frentes continúan.
