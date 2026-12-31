@@ -150,6 +150,8 @@ RUNNERS = (
     ("run_home_progress_readback.mjs", "green"),
     ("run_home_continue_watching.mjs", "overview-options-green"),
     ("run_search_screen_owner.mjs", "green"),
+    ("run_search_codec_recovery.mjs", "green"),
+    ("run_search_scenegraph_journey.mjs", "green"),
     ("run_search_navigation_restore.mjs", "green"),
     ("run_search_navigation_restore.mjs", "provider-context-green"),
     ("run_search_navigation_restore.mjs", "inflight"),
