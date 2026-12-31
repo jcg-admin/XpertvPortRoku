@@ -97,6 +97,58 @@ class BranchFlowTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.base(FEATURE)
 
+    def test_new_experimental_work_starts_at_experimental_tip(self):
+        experimental = "refs/heads/feature/experimental-media-engine"
+        experimental_tip = "c" * 40
+        self.remote.update({flow.DEVELOP: PREVIOUS, experimental: experimental_tip})
+        self.divergent.add((PREVIOUS, HEAD))
+        for ref in ("refs/heads/feature/experimental-segments",
+                    "refs/heads/fix/experimental-audio"):
+            with self.subTest(ref=ref):
+                self.assertEqual(self.base(ref), experimental_tip)
+        self.assertIn(("merge-base", "--is-ancestor", experimental_tip, HEAD), self.calls)
+        self.assertNotIn(("merge-base", "--is-ancestor", PREVIOUS, HEAD), self.calls)
+
+    def test_experimental_work_rejects_missing_or_divergent_anchor(self):
+        experimental = "refs/heads/feature/experimental-media-engine"
+        ref = "refs/heads/feature/experimental-segments"
+        self.remote[flow.DEVELOP] = PREVIOUS
+        with self.assertRaises(ValueError):
+            self.base(ref)
+        self.remote[experimental] = "c" * 40
+        self.divergent.add(("c" * 40, HEAD))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.base(ref)
+
+    def test_similar_work_name_does_not_select_experimental_lane(self):
+        self.remote[flow.DEVELOP] = PREVIOUS
+        self.assertEqual(self.base("refs/heads/feature/experimentalism"), PREVIOUS)
+
+    def test_experimental_pr_targets_only_experimental_line(self):
+        ref = "refs/heads/fix/experimental-audio"
+        self.remote.update({flow.DEVELOP: PREVIOUS, flow.EXPERIMENTAL: "c" * 40,
+                            ref: HEAD})
+        api = Mock(return_value={"number": 42})
+        self.assertEqual(flow.open_work_pr(self.git, ref, "fix/experimental-audio",
+                                           HEAD, "Check audio", api), {"number": 42})
+        self.assertEqual(api.call_args.args[1]["base"], "feature/experimental-media-engine")
+        self.assertNotIn(("ls-remote", "origin", flow.DEVELOP), self.calls)
+        self.divergent.add(("c" * 40, HEAD))
+        with self.assertRaises(subprocess.CalledProcessError):
+            flow.open_work_pr(self.git, ref, "fix/experimental-audio", HEAD, "Check audio", api)
+        self.assertEqual(api.call_count, 1)
+
+    def test_experimental_line_cannot_be_pushed_directly(self):
+        self.remote[flow.EXPERIMENTAL] = PREVIOUS
+        with self.assertRaisesRegex(ValueError, "pull request"):
+            self.base(flow.EXPERIMENTAL, PREVIOUS)
+
+    def test_experimental_destination_race_rejects_stale_plan(self):
+        ref = "refs/heads/fix/experimental-audio"
+        self.remote.update({flow.EXPERIMENTAL: "c" * 40, ref: PREVIOUS})
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.base(ref, flow.ZERO)
+
     def test_test_requires_exact_develop_and_hosted_success(self):
         self.remote[flow.DEVELOP] = HEAD
         self.assertEqual(self.base(flow.TEST), flow.BOOTSTRAP_BASE)

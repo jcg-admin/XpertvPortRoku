@@ -65,7 +65,7 @@ case "${XPR_LOCAL_CI:-preflight}" in
     *) printf '%s\n' 'Unsupported local CI mode' >&2; exit 2 ;;
 esac
 case "$branch" in
-    feature/experimental-*|develop|test)
+    feature/experimental-*|fix/experimental-*|refactor/experimental-*|docs/experimental-*|qa/experimental-*|develop|test)
         XPR_CI_PROFILE=full XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$base" ;;
     *)
         if [ "${XPR_LOCAL_CI:-preflight}" = full ]; then
