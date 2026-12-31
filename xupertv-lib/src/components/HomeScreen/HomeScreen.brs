@@ -4002,10 +4002,14 @@ function TakeVodDetailTask(event as Object) as Boolean
     source = event.GetRoSGNode()
     if owner = invalid or source = invalid or not source.IsSameNode(owner) then return false
     ticket = CurrentVodDetailTicket()
+    generation = m.vodDetailRequestGeneration
     RetireVodDetailTask()
+    if m.vodDetailRequestOwner <> invalid or generation <> m.vodDetailRequestGeneration then return false
     if ticket = invalid or ticket.scope <> CurrentWatchScope() or ticket.catalogContext = invalid or ticket.catalogContext <> CurrentPortalCatalogContext()
         m.vodSeasonRequest = invalid
         m.vodDetailLoading = false
+        m.vodDetailContextRetired = true
+        if m.vodDetailOverlay <> invalid and m.vodDetailOverlay.visible = true then CloseVodDetail()
         return false
     end if
     if m.vodSeasonRequest <> invalid
@@ -4017,6 +4021,8 @@ function TakeVodDetailTask(event as Object) as Boolean
     if not matches
         m.vodSeasonRequest = invalid
         m.vodDetailLoading = false
+        m.vodDetailContextRetired = true
+        if m.vodDetailOverlay <> invalid and m.vodDetailOverlay.visible = true then CloseVodDetail()
         return false
     end if
     return true
@@ -4035,6 +4041,7 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     if not HasPlayableEpisodeId(item.contentId) then return
     if not WatchContextId(SafeStr(item.contentId)) then return
     scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
     for each field in ["_historyScope","_homeContinueScope"]
         owner = item[field]
         if owner <> invalid
@@ -4069,6 +4076,9 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     m.vodDetailItem = item
+    ' Una ficha conserva su procedencia aun cuando su transporte termine.
+    m.vodDetailViewContext = {scope:scope,catalogContext:catalogContext}
+    m.vodDetailContextRetired = false
     m.vodDetailPinGrant = titlePinOwner
     m.vodDetailData = invalid
     m.vodDetailSeries = invalid
@@ -4087,6 +4097,12 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     m.content.visible = false
     m.rail.visible = false
     m.vodDetailOverlay.visible = true
+    if scope <> CurrentWatchScope() or catalogContext = invalid or catalogContext <> CurrentPortalCatalogContext()
+        m.vodDetailContextRetired = true
+        m.vodDetailLoading = false
+        CloseVodDetail()
+        return
+    end if
     RenderVodDetail()
     ProbeDetailItemCodec(item, false, "")
     key = VodMetadataCacheKey("detail", item, SafeStr(item.contentId), m.vodDetailReqType)
@@ -4139,7 +4155,18 @@ sub OnVodDetailResp(event as Object)
         FinishVodSeasonResponse(event, true)
         return
     end if
+    generation = m.vodDetailRequestGeneration
     data = Api_ParseOp(event.GetData())
+    if m.vodDetailRequestOwner <> invalid or generation <> m.vodDetailRequestGeneration then return
+    if m.vodDetailContextRetired = true then return
+    origin = m.vodDetailViewContext
+    if origin <> invalid
+        if origin.catalogContext = invalid or origin.scope <> CurrentWatchScope() or origin.catalogContext <> CurrentPortalCatalogContext()
+            m.vodDetailContextRetired = true
+            CloseVodDetail()
+            return
+        end if
+    end if
     trace = {stage:"detail", result:"invalid_response", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
     ad = invalid
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
@@ -4190,6 +4217,7 @@ sub ApplyVodDetailData(data as Dynamic, cacheKey as Dynamic, fromCache = false a
                 m.vodDetailEpisodes = []
                 m.vodDetailSeasons = []
                 m.vodDetailLoading = false
+                m.vodDetailContextRetired = true
                 if not fromCache then LogVodDetailTrace(trace, invalid)
                 CloseVodDetail()
                 ShowUiNotice("No se pudo verificar el contenido")
@@ -4259,6 +4287,8 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.vodEpisodeParentId = ""
     RetireVodDetailProbe()
     m.vodDetailMode = ""
+    m.vodDetailViewContext = invalid
+    m.vodDetailContextRetired = true
     m.vodResumeHint = invalid
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
@@ -4646,6 +4676,16 @@ sub ReturnToVodSeriesDetail()
     RenderVodDetail()
 end sub
 sub StartVodDetailPlayback(choice = "start" as String, selectedResume = invalid as Dynamic)
+    if m.vodDetailContextRetired = true then return
+    origin = m.vodDetailViewContext
+    if origin <> invalid
+        if m.vodDetailLoading = true then return
+        if origin.catalogContext = invalid or origin.scope <> CurrentWatchScope() or origin.catalogContext <> CurrentPortalCatalogContext()
+            m.vodDetailContextRetired = true
+            CloseVodDetail()
+            return
+        end if
+    end if
     if IsHomeShelf("favorites")
         if not IsWatchScope(m.homeFavoriteScope) or m.homeFavoriteScope <> CurrentWatchScope() then return
     end if
@@ -4752,6 +4792,15 @@ sub OnVodResumeChoice(event as Object)
 end sub
 sub PlayVodDetail()
     if m.vodDetailLoading = true then return
+    if m.vodDetailContextRetired = true then return
+    origin = m.vodDetailViewContext
+    if origin <> invalid
+        if origin.catalogContext = invalid or origin.scope <> CurrentWatchScope() or origin.catalogContext <> CurrentPortalCatalogContext()
+            m.vodDetailContextRetired = true
+            CloseVodDetail()
+            return
+        end if
+    end if
     if m.vodRetainedDetail <> invalid
         if ResumeRetainedVodDetail() then return
         ClosePlayer(false)
@@ -7903,6 +7952,8 @@ sub RetirePlaybackContext()
     RetireVodDetailPoster()
     m.vodSeasonRequest = invalid
     m.vodDetailMode = ""
+    m.vodDetailViewContext = invalid
+    m.vodDetailContextRetired = true
     m.vodDetailItem = invalid
     m.vodDetailSeries = invalid
     m.vodDetailData = invalid
