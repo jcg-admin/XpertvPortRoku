@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green", "panel-red", "panel-green", "episode-action", "badge-red", "badge-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green", "submenu-play-red", "panel-red", "panel-green", "episode-action", "badge-red", "badge-green"].includes(phase),
   "Usage: node run_player_options.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -30,7 +30,7 @@ const parts = [...pause,
   (phase === "panel-green" || phase.startsWith("badge-")) ? routine(player, "RenderTrackPanel") : "sub RenderTrackPanel()\nend sub",
   `function CheckTrackPanel() as Boolean\nreturn ${phase.startsWith("panel-") || phase.startsWith("badge-")}\nend function`,
   `function CheckTrackBadges() as Boolean\nreturn ${phase.startsWith("badge-")}\nend function`,
-  `function CheckMenuPauseOwner() as Boolean\nreturn ${phase.startsWith("pause-owner-")}\nend function`,routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
+  `function CheckMenuPauseOwner() as Boolean\nreturn ${(phase.startsWith("pause-owner-") || phase === "submenu-play-red")}\nend function`,routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
   readFileSync(new URL("player_options_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-player-options-"));
@@ -45,7 +45,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const initialFails = phase === "red" ? 2 : 0;
   const expected = [...Array(initialFails).fill("FAIL"), ...Array(4-initialFails).fill("PASS")];
-  if (phase.startsWith("pause-owner-")) expected.push(...Array(2).fill(phase.endsWith("-red") ? "FAIL" : "PASS"), "PASS");
+  if (phase.startsWith("pause-owner-") || phase === "submenu-play-red") expected.push(...Array(2).fill(phase === "pause-owner-red" ? "FAIL" : "PASS"), "PASS", ...Array(2).fill(phase.endsWith("-red") ? "FAIL" : "PASS"), "PASS");
   if (phase.startsWith("panel-")) expected.push(...Array(4).fill(phase === "panel-red" ? "FAIL" : "PASS"));
   if (phase === "panel-green") expected.push(...Array(3).fill("PASS"));
   if (phase.startsWith("badge-")) expected.push(...Array(7).fill("PASS"), ...Array(6).fill(phase === "badge-red" ? "FAIL" : "PASS"));
