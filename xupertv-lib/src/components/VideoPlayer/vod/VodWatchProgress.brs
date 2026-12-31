@@ -95,7 +95,9 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
         SaveVodWatchProgress(confirmed, now, true)
     else if state = "return"
         if m.positionHasNoticeEpoch <> true or m.videoStateHasNoticeEpoch <> true then return
-        if m.video.state <> "paused" and m.video.state <> "playing" then return
+        ' El buffer puede suspender la reproducción después de un avance ya
+        ' acreditado; guardar esa evidencia, nunca la posición del buffer.
+        if m.video.state <> "paused" and m.video.state <> "playing" and m.video.state <> "buffering" then return
         ' La salida explícita consume una única muestra confirmada antes del STOP.
         m.vodWatchReturned = confirmed
         m.vodWatchProgressConfirmed = invalid
