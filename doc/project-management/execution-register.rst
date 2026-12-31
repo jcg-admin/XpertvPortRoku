@@ -1271,3 +1271,41 @@ RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. Se conservan
 las disposiciones y artefactos anteriores; este registro
 posterior no modifica el corte construido.
+
+Verificación LAB-0033 y corrección SEC-01 posterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0033, 2.0.76, fuente 1edf6141, verificación
+pública local, construcción, repetición byte-idéntica y
+campaña Roku integral serial PASS. La última comprende
+225 fases y 5421 marcadores estructurados; el replay
+histórico 362/362 constituye una población separada.
+CI hospedada del PR #69 permanece PASS en su propio corte.
+
+SEC-01: se reprodujo un defecto de concurrencia de marcas
+de intentos parentales en 7e579e2a, 1c2920a6 y 1edf6141.
+6587843f revalida cada snapshot antes de confirmar o retirar
+el intento, restituye sólo cambios observados atribuibles
+a la operación vigente y conserva la guarda compartida
+ante cambios de otro propietario. QA independiente PASS
+96/96 y 77/77, poblaciones separadas. La corrección es
+posterior a PR #69 y LAB-0033; no se atribuye a esos cortes
+ni se concede aceptación integral de SEC-01.
+
+LAB-0034, versión 2.0.77, corte
+``47d792c497686da65e1f09152c9afc822c7f73a7``: construcción
+técnica privada y repetición byte-idéntica PASS, comprobadas
+por recibos exactos y SHA-256 coincidente. Los reintentos
+sobre un destino de custodia existente devolvieron FAIL 2
+por rechazo de colisión; se conserva ese resultado, sin
+confundirlo con fallo del artefacto ya construido. Pública
+exacta y QA Roku integral en ejecución al registrar.
+
+El runner histórico run_vod_timeout_resources reproduce
+ENOENT por rutas antiguas en 29356a0c y 0a236657; no está
+invocado por CI vigente y no acredita fallo productivo.
+Mantener la limitación visible sin modificar denominadores.
+
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. No modificar
+los artefactos históricos ni sus disposiciones.

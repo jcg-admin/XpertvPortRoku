@@ -3252,3 +3252,33 @@ Admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. RTM VISTA PREVIA, 27 etiquetas,
 19 claves y H01–H38 conservados. Ninguna aceptación
 funcional se deriva exclusivamente de estas evidencias.
+
+Verificación LAB-0033 y protección parental posterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0033, 2.0.76, fuente 1edf6141, construcción,
+repetición byte-idéntica, pública local y campaña Roku
+integral serial PASS: 225 fases, 5421 marcadores estructurados;
+replay histórico 362/362 separado.
+
+SEC-01: defecto de concurrencia de intentos parentales
+reproducido en 7e579e2a, 1c2920a6 y 1edf6141. 6587843f
+revalida snapshots y restituye únicamente cambios propios
+observados, conservando la guarda ante concurrencia;
+QA independiente 96/96 y 77/77 en poblaciones separadas.
+No atribuir esta corrección al PR #69 ni al artefacto
+inmutable LAB-0033; aceptación transversal pendiente.
+
+LAB-0034, 2.0.77, fuente
+``47d792c497686da65e1f09152c9afc822c7f73a7``: construcción
+técnica privada y repetición byte-idéntica PASS; reintentos
+sobre destino existente rechazados por colisión (FAIL 2).
+Pública y QA Roku integral del corte en ejecución.
+El runner histórico run_vod_timeout_resources reproduce
+ENOENT de rutas antiguas en 29356a0c y 0a236657, fuera de
+CI vigente; no acredita falla funcional del producto.
+
+RTM VISTA PREVIA; H01–H38, 27 etiquetas y 19 claves intactos.
+Admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. Sin transferencia de resultados
+entre fuentes ni modificación de artefactos.
