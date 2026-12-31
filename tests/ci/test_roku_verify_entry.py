@@ -269,6 +269,8 @@ RUNNERS = (
     ("run_caption_roster.mjs", "roster-confirmation-green"),
     ("run_caption_roster.mjs", "override-green"),
     ("run_caption_roster.mjs", "retired-green"),
+    ("run_caption_switch.mjs", "owner-green"),
+    ("run_caption_dedup.mjs", "green"),
     ("run_vod_menu_readiness.mjs", "caption-owner-green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
