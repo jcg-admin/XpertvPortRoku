@@ -60,6 +60,17 @@ sub Main()
     check_value("Reopen resets focus and updates data", true,m.idx = 0 and m.frames[0].visible and m.fills = 2)
     onKeyEvent("OK",true)
     check_value("Provider renewal retains its real existing action", "renew",m.top.action)
+    m.top.action = ""
+    onKeyEvent("down",true)
+    onKeyEvent("OK",true)
+    OnShown({value:false,GetData:EventValue})
+    check_value("Delayed hide cannot cancel the visible owner's confirmation", true,m.top.visible and m.confirmWipe and not m.wipeConfirmArmed and m.note.text <> "" and m.top.action = "")
+    check_value("Delayed hide preserves only the selected rectangular focus", true,m.idx = 1 and not m.frames[0].visible and m.frames[1].visible and not m.frames[2].visible and m.fills = 2)
+    m.top.visible = false
+    OnShown({value:false,GetData:EventValue})
+    check_value("Actual hide still retires confirmation and rectangular focus", true,not m.confirmWipe and m.note.text = "" and not m.frames[0].visible and not m.frames[1].visible and not m.frames[2].visible)
+    m.top.visible = true
+    OnShown({value:true,GetData:EventValue})
     if CheckResetFailureNotice()
         m.top.action=""
         onKeyEvent("down",true)

@@ -10,6 +10,8 @@ sub init()
     m.top.ObserveField("visible", "OnShown")
 end sub
 sub OnShown(event as Object)
+    ' Un aviso de ocultación anterior no retira el dueño visible actual.
+    if m.top.visible = true and event.GetData() <> true then return
     if event.GetData() <> true or not m.top.visible
         CancelDebugReset()
         Highlight()
