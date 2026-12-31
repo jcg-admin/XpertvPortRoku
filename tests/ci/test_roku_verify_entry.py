@@ -295,6 +295,7 @@ RUNNERS = (
     ("run_player_menu_rows.mjs", "direct-live-green"),
     ("run_player_menu_rows.mjs", "effective-summary-green"),
     ("run_player_menu_rows.mjs", "episode-navigation"),
+    ("run_player_menu_owner.mjs", "green"),
     ("run_player_menu_focus.mjs", "green"),
     ("run_player_options.mjs", "panel-green"),
     ("run_player_options.mjs", "badge-green"),
