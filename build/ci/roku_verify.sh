@@ -179,6 +179,7 @@ run_directed run_vod_favorites home-green
 run_directed run_vod_favorites recent-live-green
 run_directed run_vod_favorites direct-key-green
 run_directed run_vod_favorites storage-green
+run_directed run_vod_favorites storage-owner-green
 run_directed run_vod_favorites overview-green
 run_directed run_vod_favorites overview-focus-green
 run_directed run_vod_favorites overview-read-green

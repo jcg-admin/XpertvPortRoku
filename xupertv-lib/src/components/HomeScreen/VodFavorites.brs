@@ -72,7 +72,8 @@ function ToggleVodFavorite(item as Object) as String
     if key = "" then return "error"
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if not RecoverFavoriteStorage(reg,scope) then return "error"
-    groups = ReadFavoriteGroups(reg)
+    snapshot = {}
+    groups = ReadFavoriteGroups(reg,snapshot)
     if groups = invalid then return "error"
     rows = []
     live = []
@@ -110,7 +111,7 @@ function ToggleVodFavorite(item as Object) as String
     end for
     encoded = FormatJson(out)
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return "error"
-    if not PersistFavoriteStorage(reg,scope,encoded) then return "error"
+    if not PersistFavoriteStorage(reg,scope,encoded,snapshot) then return "error"
     m.vodFavList = []
     m.vodFavs = {}
     m.vodFavs.SetModeCaseSensitive()

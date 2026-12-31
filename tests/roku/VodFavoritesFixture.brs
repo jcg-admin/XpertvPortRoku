@@ -13,7 +13,12 @@ function RegistryExists(key as String) as Boolean
     return m.data.DoesExist(key)
 end function
 function RegistryRead(key as String) as String
-    return m.data[key]
+    value = m.data[key]
+    if m.replaceAfterRead <> invalid
+        m.data[key] = m.replaceAfterRead
+        m.replaceAfterRead = invalid
+    end if
+    return value
 end function
 function RegistryWrite(key as String,value as String) as Boolean
     if m.reject then return false
@@ -37,6 +42,10 @@ end function
 function RegistryFlush() as Boolean
     if m.flushes = invalid then m.flushes = 0
     m.flushes++
+    if m.replaceOnFlush <> invalid
+        m.data["favoritesScopedV1"] = m.replaceOnFlush
+        m.replaceOnFlush = invalid
+    end if
     return m.rejectFlush <> true
 end function
 function FixtureRegistry() as Object
@@ -134,6 +143,11 @@ sub CycleVodFilter()
 end sub
 sub Main()
     m.failures = 0
+    if CheckFavoriteStorageOwnership()
+        ExerciseFavoriteStorageOwnership()
+        print "FAILURES="; m.failures
+        return
+    end if
     if CheckFavoriteStorage()
         ExerciseFavoriteStorage()
         print "FAILURES="; m.failures
@@ -647,7 +661,13 @@ sub ExerciseFavoriteStorage()
     m.reg.corruptWrite=true
     m.reg.flushes=0
     vod=ToggleVodFavorite({contentId:"candidate",name:"Candidate"})
-    check_value("Inconsistent successful write is rejected and restored",true,vod="error" and m.reg.data.favoritesScopedV1=prior and m.reg.flushes=1)
+    if CheckFavoriteStorageLegacyBaseline()
+        check_value("Inconsistent successful write is rejected and restored",true,vod="error" and m.reg.data.favoritesScopedV1=prior and m.reg.flushes=1)
+    else
+        check_value("Inconsistent write is rejected and unknown bytes are not overwritten",true,vod="error" and m.reg.data.favoritesScopedV1="[]" and m.reg.flushes=0 and m.favoritesPersistenceSuspended=true)
+        ' Simular recuperación en frío con el original restituido fuera de este runtime.
+        m.favoriteStorageRecovery=invalid
+    end if
     m.reg.data={}
     FavLoad(true)
     m.reg.mutatingRejects=1
@@ -665,6 +685,54 @@ sub ExerciseFavoriteStorage()
     m.reg.rejectFlush=false
     outcome=ToggleFavItem({channelCode:"new",name:"New"})
     check_value("Verified same-scope restoration permits explicitly retried favorite",true,outcome=true and m.favs.new<>invalid and m.vodFavList.Count()=1)
+end sub
+
+sub ExerciseFavoriteStorageOwnership()
+    a = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    prior = FormatJson([{scope:a,items:[{channelCode:"a",name:"A"}]},{scope:b,items:[{channelCode:"old",name:"Old B"}]}])
+    concurrent = FormatJson([{scope:a,items:[{channelCode:"a",name:"A"}]},{scope:b,items:[{channelCode:"current",name:"New B"}]}])
+    for each kind in ["live","vod"]
+        m.scope = a
+        m.favoriteStorageRecovery = invalid
+        m.reg = {data:{favoritesScopedV1:prior},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush,reject:false,writes:0,flushes:0}
+        m.categories = [{id:10,name:"Canales"}]
+        m.catIdx = 0
+        FavLoad(true)
+        m.reg.replaceAfterRead = concurrent
+        if kind = "live"
+            rejected = ToggleFavItem({channelCode:"new",name:"New"}) = invalid
+        else
+            rejected = ToggleVodFavorite({contentId:"new",name:"New"}) = "error"
+        end if
+        check_value("Stale read rejects "+kind,true,rejected)
+        check_value("Stale read preserves concurrent bytes "+kind,true,m.reg.data.favoritesScopedV1=concurrent and m.reg.writes=0 and m.reg.flushes=0)
+
+        m.reg.data.favoritesScopedV1=prior
+        FavLoad(true)
+        m.reg.writes=0
+        m.reg.flushes=0
+        m.reg.replaceOnFlush=concurrent
+        if kind = "live"
+            rejected=ToggleFavItem({channelCode:"new",name:"New"})=invalid
+        else
+            rejected=ToggleVodFavorite({contentId:"new",name:"New"})="error"
+        end if
+        check_value("Post-flush replacement rejects "+kind,true,rejected)
+        check_value("Post-flush replacement preserves owner bytes "+kind,true,m.reg.data.favoritesScopedV1=concurrent and m.reg.writes=1 and m.reg.flushes=1)
+        FavLoad(true)
+        check_value("Reload cannot recover over foreign bytes "+kind,true,m.favoritesPersistenceSuspended=true and m.reg.data.favoritesScopedV1=concurrent)
+        m.scope=b
+        FavLoad(true)
+        check_value("Other owner does not consume pending snapshot "+kind,true,m.favoritesPersistenceSuspended=true and m.favList.Count()=0)
+        m.scope=a
+        FavLoad(true)
+        check_value("Original owner cannot overwrite conflict on retry "+kind,true,m.favoritesPersistenceSuspended=true and m.reg.data.favoritesScopedV1=concurrent)
+        m.favoriteStorageRecovery=invalid
+        m.scope=b
+        FavLoad(true)
+        check_value("Fresh runtime reads only replacement owner's favorite "+kind,true,m.favoritesPersistenceSuspended=false and m.favList.Count()=1 and m.favList[0].channelCode="current")
+    end for
 end sub
 
 function OverviewVisual(kind as String) as Object
