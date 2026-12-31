@@ -3147,3 +3147,27 @@ consideran pruebas físicas ni sustituyen el control integral
 de cada revisión. Versión 2.0.74 en preparación; construcción
 y verificación exactas pendientes. RTM VISTA PREVIA y alcance
 27 etiquetas/19 claves/H01–H38 intacto.
+
+Recepción local LAB-0030 y corte LAB-0031
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, 2.0.73, revisión 5ed8e075, pública
+y Roku integral local independiente PASS, Git Gate 117/117,
+dos construcciones byte-idénticas. Roku: 221 fases dirigidas
+y 5337 marcadores crudos; replay histórico 362/362 separado.
+No sumar poblaciones ni trasladar resultados a otro OID.
+
+H21, SER-01/02, UX-04 y SEC-01: 50ce851f asocia la transferencia
+entre temporadas al contexto técnico vigente; rechaza
+respuesta, error o cancelación retirados antes de afectar
+el intento sucesor. RED 85 PASS/5 FAIL y GREEN 90/90.
+No acredita navegación episódica ni reproducción física.
+
+LAB-0031, 2.0.74, fuente
+``29356a0c37ae383d9b278d6e2438766ac890af0d``: construcción
+técnica privada PASS, CI local pública/Roku en ejecución.
+a3796da0 documenta el diagnóstico de transporte y alcance
+para el carril de revisión existente; no se acredita
+publicación o CI hospedada. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. RTM VISTA PREVIA,
+sin modificar criterios o entregas históricas.
