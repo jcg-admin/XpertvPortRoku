@@ -7,13 +7,13 @@ import {fileURLToPath} from "node:url";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "restore-red", "restore-green", "override-red", "override-green", "roster-confirmation-red", "roster-confirmation-green","same-language-red"].includes(phase));
+assert.ok(source && brs && ["red", "green", "restore-red", "restore-green", "override-red", "override-green", "roster-confirmation-red", "roster-confirmation-green","same-language-red", "regional-red", "regional-green"].includes(phase));
 const tests = fileURLToPath(new URL("../../../tests/roku/", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "xpr-caption-roster-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Caption Selection Fixture\nmajor_version=1\n");
   const phaseFile = join(work, "CaptionRestorePhase.brs");
-  writeFileSync(phaseFile, `function CheckCaptionRestore() as Boolean\nreturn ${phase.startsWith("restore-")}\nend function\nfunction CheckCaptionRemember() as Boolean\nreturn ${phase === "restore-green"}\nend function\nfunction CheckCaptionOverride() as Boolean\nreturn ${phase.startsWith("override-")}\nend function\nfunction CheckCaptionRosterConfirmation() as Boolean\nreturn ${phase.startsWith("roster-confirmation-")}\nend function\nfunction CheckSameLanguageCaptions() as Boolean\nreturn ${phase === "green" || phase === "same-language-red"}\nend function\n`);
+  writeFileSync(phaseFile, `function CheckCaptionRegionalRestore() as Boolean\nreturn ${phase.startsWith("regional-")}\nend function\nfunction CheckCaptionRestore() as Boolean\nreturn ${phase.startsWith("restore-")}\nend function\nfunction CheckCaptionRemember() as Boolean\nreturn ${phase === "restore-green"}\nend function\nfunction CheckCaptionOverride() as Boolean\nreturn ${phase.startsWith("override-")}\nend function\nfunction CheckCaptionRosterConfirmation() as Boolean\nreturn ${phase.startsWith("roster-confirmation-")}\nend function\nfunction CheckSameLanguageCaptions() as Boolean\nreturn ${phase === "green" || phase === "same-language-red"}\nend function\n`);
   const files = [
     phaseFile, join(tests, "check_value.brs"),
     resolve(source, "source/ChannelUtilities.brs"),
@@ -27,8 +27,8 @@ try {
   process.stdout.write(run.stdout);
   const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, status, row]) => [status, JSON.parse(row).label]);
-  assert.equal(outcomes.length, phase === "green" || phase === "same-language-red" ? 30 : phase === "restore-green" ? 38 : phase === "restore-red" ? 31 : phase.startsWith("override-") ? 33 : phase.startsWith("roster-confirmation-") ? 40 : 28);
-  const expected = phase === "same-language-red" ? ["Equal native caption labels are visually distinguishable"] : phase === "red" ? [
+  assert.equal(outcomes.length, phase === "green" || phase === "same-language-red" ? 30 : phase === "restore-green" ? 38 : phase === "restore-red" ? 31 : phase.startsWith("override-") ? 33 : phase.startsWith("roster-confirmation-") ? 40 : phase.startsWith("regional-") ? 32 : 28);
+  const expected = phase === "regional-red" ? ["Equivalent regional caption aliases restore only the requested track","Equivalent caption language candidates are ambiguous"] : phase === "same-language-red" ? ["Equal native caption labels are visually distinguishable"] : phase === "red" ? [
     "System selected native track is active without local request",
     "System caption mode On does not report Off",
     "System Off overrides a previous native selection",

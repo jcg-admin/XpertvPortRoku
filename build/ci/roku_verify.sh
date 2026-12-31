@@ -355,6 +355,7 @@ run_directed run_vod_format_help four-k-help
 run_directed run_vod_format_help denial-green
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
+run_directed run_caption_roster regional-green
 run_directed run_caption_roster roster-confirmation-green
 run_directed run_caption_roster override-green
 run_directed run_codec_identity green

@@ -98,6 +98,7 @@ sub Main()
     CheckCaptionProjectionNotices()
     if CheckCaptionRestore() then CheckCaptionLanguageRestore()
     if CheckCaptionRemember() then CheckCaptionRememberedRequest()
+    if CheckCaptionRegionalRestore() then CheckRegionalCaptionPreference()
     if CheckCaptionOverride() then CheckNativeCaptionOverride()
     if CheckCaptionRosterConfirmation() then CheckNativeCaptionRosterConfirmation()
     if CheckSameLanguageCaptions() then CheckEqualLanguageCaptions()
@@ -335,4 +336,36 @@ sub CheckEqualLanguageCaptions()
     picks = GetSubChoices()
     check_value("Same language caption identities stay independent", true, picks.Count() = 3 and picks[1].trackId = "cc-a" and picks[2].trackId = "cc-b" and not picks[1].active and picks[2].active)
     check_value("Equal native caption labels are visually distinguishable", true, picks[1].label = "es (CC) · Pista 1" and picks[2].label = "es (CC) · Pista 2")
+end sub
+
+
+sub CheckRegionalCaptionPreference()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING" : m.vodSourceInstalled = true
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 30
+    m.subLangIdx = -1 : m.menuOpen = false
+    m.currentSubtitleTrackHasNoticeEpoch = true : m.availableSubtitleTracksHasNoticeEpoch = true
+    m.video = {identity:"current",IsSameNode:SameCaptionVideo,HasField:CaptionFixtureHasField,
+        content:{},playbackNoticeEpoch:30,globalCaptionMode:"When mute",subtitleTrack:"old",currentSubtitleTrack:"old",
+        availableSubtitleTracks:[{Track:"old",Language:"es-MX"}]}
+    RememberNativeCaptionRequest("old")
+    m.audioMenuPlaybackSerial = 31
+    m.video.playbackNoticeEpoch = 31
+    m.video.subtitleTrack = "default"
+    m.video.currentSubtitleTrack = "default"
+    m.video.availableSubtitleTracks = [{Track:"regional",Language:"spa-MX"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",31))
+    check_value("Equivalent regional caption aliases restore only the requested track", "regional", m.video.subtitleTrack)
+    check_value("Restoration preserves effective track and conditional mode", true, m.video.currentSubtitleTrack = "default" and m.video.globalCaptionMode = "When mute")
+    m.audioMenuPlaybackSerial = 32
+    m.video.playbackNoticeEpoch = 32
+    m.video.subtitleTrack = "default"
+    m.video.availableSubtitleTracks = [{Track:"other",Language:"spa-ES"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",32))
+    check_value("Caption restoration preserves regional identity", "default", m.video.subtitleTrack)
+    m.audioMenuPlaybackSerial = 33
+    m.video.playbackNoticeEpoch = 33
+    m.video.availableSubtitleTracks = [{Track:"first",Language:"es-MX"},{Track:"second",Language:"spa-MX"}]
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",33))
+    check_value("Equivalent caption language candidates are ambiguous", "default", m.video.subtitleTrack)
 end sub
