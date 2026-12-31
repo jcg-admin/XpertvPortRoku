@@ -26,6 +26,7 @@ const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...names.map(n=>routine(home,n).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureDialog()").replaceAll("InStr(name,", "InStr(1, name,")),
    routine(watch,"IsWatchProgressId"),routine(watch,"IsWatchProgressRecord"),routine(scope,"IsWatchScope"),
    ...["HistoryDescriptorText","HistoryDescriptorId","ProjectHistoryDescriptor"].map(n=>routine(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),n)),
+   routine(readFileSync(join(source,"components/HomeScreen/CatalogPosterArtwork.brs"),"utf8"),"ImageUrlsForItem"),
    routine(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"),
    ...(existsSync(projection)?[readFileSync(projection,"utf8")]:[]),
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),

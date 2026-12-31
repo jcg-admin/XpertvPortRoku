@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,7 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeArtworkRestart() as Boolean\nreturn ${phase.startsWith("artwork-restart-")}\nend function`,
   `function IncludeLegacyHistoryStorage() as Boolean\nreturn ${phase==="confirmed-storage-red"}\nend function`,
   `function IncludeHistoryOwnerCase() as Boolean\nreturn ${phase.startsWith("owner-")}\nend function`,
   `function IncludeConfirmedHistoryStorageCase() as Boolean\nreturn ${phase.startsWith("confirmed-storage-")}\nend function`,
@@ -48,12 +49,17 @@ const code = [
   ...extract("components/HomeScreen/HomeScreen.brs",["HomeContinueWatchingRows","IsAvailableVodSeasonRow"]),
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
   ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
+  ...extract("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem"]),
+  ...(phase.startsWith("artwork-restart-") ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
   ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
   ...extract(home,["HasPlayableEpisodeId"]),
   readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
   readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
-  ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
-    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8")),
+  ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name => {
+    let fixture=readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8");
+    if(phase.startsWith("artwork-restart-") && name==="HistoryListIdentityFixture.brs") fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m, "");
+    return fixture;
+  }),
 ];
 const dir = mkdtempSync(join(tmpdir(),"xpr-history-identity-"));
 try {
@@ -66,7 +72,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if(phase.startsWith("owner-")) {
+  if(phase.startsWith("artwork-restart-")) {
+    assert.equal(marks.length, 14);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    assert.deepEqual(failed, phase.endsWith("-red") ? ["Nested public cover persists after reopen","Safe alternate cover survives a signed first candidate","Continuation after reopen retains nested cover"] : []);
+  } else if(phase.startsWith("owner-")) {
     assert.equal(marks.length,18);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     if(phase==="owner-red") assert.deepEqual(failed,["live","vod"].flatMap(kind=>["Stale history read cannot write ","History replacement preserves owner bytes ","History conflict denies consumption ","Successor cannot write through unsettled history ","Predecessor cannot overwrite foreign replacement ","Fresh runtime reads only actual successor history "].filter(label=>kind!=="vod"||label!=="History replacement preserves owner bytes ").map(label=>label+kind))); else assert.deepEqual(failed,[]);

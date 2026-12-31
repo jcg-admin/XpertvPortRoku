@@ -5026,7 +5026,34 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     m.player.vodContentId = SafeStr(it.contentId)
     it["_historySeriesMode"] = seriesMode
     it["_historySeriesContentId"] = seriesId
-    HistoryAdd(it, "vod")
+    historyItem = {}
+    historyItem.Append(it)
+    ' No reasignar una fila a un contexto que cambió durante el arranque.
+    if historyItem._historyScope = invalid then historyItem._historyScope = m.vodPlaybackScope
+    if m.vodDetailMode <> "" and Type(m.vodDetailItem) = "roAssociativeArray" and Type(m.vodDetailData) = "roAssociativeArray"
+        if HasPlayableEpisodeId(m.vodDetailItem.contentId) and SafeStr(m.vodDetailItem.contentId) = SafeStr(it.contentId)
+            detail = m.vodDetailData
+            exactDetail = detail.contentId = invalid
+            if not exactDetail and HasPlayableEpisodeId(detail.contentId) then exactDetail = SafeStr(detail.contentId) = SafeStr(it.contentId)
+            if detail._historyScope <> invalid and detail._historyScope <> m.vodPlaybackScope then exactDetail = false
+            if detail._homeContinueScope <> invalid and detail._homeContinueScope <> m.vodPlaybackScope then exactDetail = false
+            if exactDetail and HasVodSeasonRestrictionShape(detail) and not IsLocked(detail)
+                ' Conservar alternativas sólo del título de la ficha vigente.
+                ' HistoryAdd valida y proyecta una imagen pública, sin guardar
+                ' la lista de candidatos ni rutas firmadas.
+                candidates = ImageUrlsForItem(it)
+                for each candidate in ImageUrlsForItem(detail)
+                    if candidates.Count() >= 32 then exit for
+                    candidates.Push(candidate)
+                end for
+                historyItem.posterList = []
+                for each candidate in candidates
+                    historyItem.posterList.Push({fileUrl:candidate})
+                end for
+            end if
+        end if
+    end if
+    HistoryAdd(historyItem, "vod")
 end sub
 sub ShowCodecWarning(idx as Integer, codec as String, codecKey as String)
     dlg = CreateObject("roSGNode", "StandardMessageDialog")

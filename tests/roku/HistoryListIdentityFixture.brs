@@ -168,6 +168,7 @@ sub Main()
     end if
     if IncludeHistoryOwnerCase() then CheckHistoryOwner()
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
+    if IncludeArtworkRestart() then CheckHistoryArtworkRestart()
     if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
     if IncludeRestrictionShapeCase() then CheckRestrictionShapeContract()
     if IncludeHistoryScopeCase()
@@ -366,4 +367,37 @@ sub CheckHistoryOwner()
         rows=HistoryItems()
         check_value("Fresh runtime reads only actual successor history "+kind,true,rows.Count()=1 and rows[0].contentId="other")
     end for
+end sub
+
+
+sub ReserveWatchStorageGuard()
+    m.watchGuardReserved=true
+end sub
+
+sub CheckHistoryArtworkRestart()
+    scope=m.historyScope
+    foreignScope="v1:"+String(64,"b")
+    art="https://fixture.invalid/cover.jpg"
+    nested={contentId:"episode",name:"Chapter",_historySeriesMode:true,_historySeriesContentId:"season",posterList:[{fileType:"icon",fileUrl:art}],license:{private:"opaque"}}
+    other={contentId:"movie",name:"Movie",posterUrl:"https://fixture.invalid/cover.jpg?token=private",picture:"https://fixture.invalid/alternate.webp"}
+    m.registry.data={}
+    HistoryAdd(nested,"vod")
+    check_value("Confirmed watch sample can be durably stored",true,WriteVodWatchRecord({scope:scope,contentId:"episode",seriesId:"season",position:42}))
+    HistoryAdd(other,"vod")
+    durable=m.registry.data.historyScopedV1
+    durableProgress=m.registry.data.watchProgress
+    ' Recrear el runtime desde bytes confirmados del mismo contexto.
+    m.registry={data:{historyScopedV1:durable,watchProgress:durableProgress},Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,Delete:RegistryDelete}
+    m.historyStorageRecovery=invalid
+    rows=HistoryItems()
+    check_value("History returns newest first after reopen",true,rows.Count()=2 and rows[0].contentId="movie" and rows[1].contentId="episode")
+    check_value("Nested public cover persists after reopen",art,rows[1].posterUrl)
+    check_value("Safe alternate cover survives a signed first candidate","https://fixture.invalid/alternate.webp",rows[0].posterUrl)
+    check_value("Raw nested metadata and signed art never persist",true,rows[1].posterList=invalid and rows[1].license=invalid and Instr(1,durable,"token=private")=0)
+    continued=HomeContinueWatchingRows()
+    check_value("Continuation after reopen retains nested cover",true,continued.Count()=1 and continued[0].posterUrl=art and continued[0]._homeWatchPosition=42)
+    m.historyScope=foreignScope
+    check_value("Reopen under another provider cannot see history or progress",true,HistoryItems().Count()=0 and ReadVodWatchSnapshot().Count()=0)
+    m.historyScope=scope
+    check_value("Returning verified scope recovers same history and progress",true,HistoryItems().Count()=2 and ReadVodWatchSnapshot().Count()=1)
 end sub
