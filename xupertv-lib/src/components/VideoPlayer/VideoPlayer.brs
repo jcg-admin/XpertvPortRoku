@@ -1664,6 +1664,22 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.notificationInterval = 0.1
         if m.vodDuration > 0 then content.length = m.vodDuration
     end if
+    ' Una recuperación nativa con el mismo título conserva el recurso SRT
+    ' vigente; otro título o un índice sin recurso no hereda la selección.
+    if identifiableVod and m.preserveSubsOnPlay <> true and m.vodRetrySeek <> invalid
+        if m.vodRetrySeek.generation = m.vodGen and (m.vodRetrySeek.attempt = invalid or m.vodRetrySeek.attempt = m.audioMenuPlaybackSerial) and m.rendererVodTitle = currentTitle and m.rendererVodSeries = currentSeries
+            if Type(m.vodSubs) = "roArray" and m.subLangIdx <> invalid
+                if m.subLangIdx >= 0 and m.subLangIdx < m.vodSubs.Count()
+                    selectedSub = m.vodSubs[m.subLangIdx]
+                    if Type(selectedSub) = "roAssociativeArray"
+                        urlKind = Type(selectedSub.url)
+                        if (urlKind = "String" or urlKind = "roString") and selectedSub.url <> "" then m.preserveSubsOnPlay = true
+                    end if
+                end if
+            end if
+        end if
+    end if
+    if not isLive and m.preserveSubsOnPlay = true and m.subLabel <> invalid and m.subShadow <> invalid then RenderSubAt(invalid)
     if not isLive and not m.preserveSubsOnPlay
         SubOff()
         m.subLangIdx = -1      ' -1 = subtítulos apagados

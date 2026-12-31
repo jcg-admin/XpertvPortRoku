@@ -143,6 +143,7 @@ sub Init()
     if CheckMatureRecovery() then CheckMatureBufferingRecovery()
     if CheckBufferedPosition() then CheckBufferedRecoveryPosition()
     if CheckMissingRebufferClock() then CheckMissingRebufferPosition()
+    if CheckRecoveryCaptions() then CheckRecoveryCaptionHandoff()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
@@ -676,4 +677,31 @@ sub CheckMissingRebufferPosition()
     check_value("Subsequent playing advance resolves unknown buffering clock", true,m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31)
     Fire(timer)
     check_value("Resolved recovery cannot redirect the renderer", 0,m.routeOrders.Count())
+end sub
+
+sub CheckRecoveryCaptionHandoff()
+    timer = BeginBufferedRecoveryPosition()
+    m.vodVariants = [{codec:"H.264/AVC"}]
+    m.vodSubs = [{url:"https://synthetic.invalid/caption.srt",lang:"spa"}]
+    m.subLangIdx = 0
+    m.preserveSubsOnPlay = false
+    Fire(timer)
+    check_value("Mature recovery chooses one alternate route",1,m.routeOrders.Count())
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Same title automatic route retains selected SRT",0,m.subLangIdx)
+    m.vodRetrySeek = {generation:m.vodGen,position:29}
+    m.subLangIdx = 0
+    m.vodSubs = [{url:{malformed:true}}]
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Invalid subtitle resource cannot survive a route handoff",-1,m.subLangIdx)
+    m.vodSubs = [{url:"https://synthetic.invalid/caption.srt",lang:"spa"}]
+    m.vodRetrySeek = {generation:m.vodGen - 1,position:29}
+    m.subLangIdx = 0
+    PlayUrl("https://synthetic.invalid/next.mp4",invalid,false,"mp4")
+    check_value("Retired retry ticket cannot preserve captions",-1,m.subLangIdx)
+    m.top.vodContentId = "other"
+    m.vodRetrySeek = {generation:m.vodGen,position:29}
+    m.subLangIdx = 0
+    PlayUrl("https://synthetic.invalid/other.mp4",invalid,false,"mp4")
+    check_value("Another title cannot inherit prior SRT selection",-1,m.subLangIdx)
 end sub
