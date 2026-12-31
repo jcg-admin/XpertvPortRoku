@@ -51,6 +51,7 @@ RUNNERS = (
     ("run_live_overlay_focus.mjs", "green"),
     ("run_live_screen_owner.mjs", "green"),
     ("run_vod_detail_screen_owner.mjs", "green"),
+    ("run_catalog_screen_owner.mjs", "green"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_live_preview_owner.mjs", "dialog-owner-green"),
     ("run_live_preview_owner.mjs", "design-focus-green"),

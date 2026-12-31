@@ -1,3 +1,4 @@
+import {addVodPageOwnerFixture} from "./vod_page_owner_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -56,6 +57,7 @@ try {
  const script=join(work,"Probe.brs");
  const blocks=[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
  writeFileSync(script,[...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
+ addVodPageOwnerFixture(script,home);
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
