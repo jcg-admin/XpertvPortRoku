@@ -107,6 +107,7 @@ sub Main()
         if IncludeExplicitKeyboard()
             CheckExplicitKeyboard()
             if IncludeTechnicalDialogBinding() then CheckSearchDialogProviderBinding()
+            if IncludeDirectSearchContract() then CheckDirectSearchPresentation()
         end if
         return
     end if
@@ -378,7 +379,11 @@ sub CheckInflightSearch()
     check_value("An unverified context never reuses another scope's request", true, not unknownScope.IsSameNode(partial) and partial.control = "STOP" and m.requests.Count() = count + 1)
     count = m.requests.Count()
     RunSearch(m.searchQuery)
-    check_value("No verified context never claims an identical pending owner", true, m.requests.Count() = count + 1 and unknownScope.control = "STOP")
+    if DirectSearchOwnershipEnabled()
+        check_value("Same direct technical context retains its own identical request",true,m.requests.Count()=count and unknownScope.control="RUN" and m.searchTask.IsSameNode(unknownScope))
+    else
+        check_value("No verified context never claims an identical pending owner", true, m.requests.Count() = count + 1 and unknownScope.control = "STOP")
+    end if
     CheckHistorySearchSuggestions()
 end sub
 
@@ -600,4 +605,39 @@ sub CheckSearchDialogProviderBinding()
     before=m.requests.Count() : m.top.focused=false
     OnHistorySearchSuggestionEvent({node:owner.dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:0,GetField:SuggestionField,field:"buttonSelected"})
     check_value("Technical provider change cannot send a local history title to successor",true,m.requests.Count()=before and m.historySearchDialog=invalid and m.top.focused and m.searchNotice="La conexión cambió. Vuelve a buscar.")
+end sub
+
+sub CheckDirectSearchPresentation()
+    PrepareSearch()
+    m.scope=invalid
+    m.searchViewScope=invalid
+    m.searchViewCatalogContext=CurrentPortalCatalogContext()
+    m.searchViewScopeBound=true
+    m.region="grid" : m.gridIdx=0 : m.rowOffset=0
+    m.searchTypeFilter="all" : m.searchTypeCursor=0
+    handled=HandleSearchTypeKey("up")
+    check_value("Direct search with technical provider can enter type filter without watch scope",true,handled and m.region="search_filters")
+    m.allocateSearchTasks=true
+    m.searchQuery="same pending"
+    m.searchPage=0 : m.searchPendingPage=1
+    previous=m.searchTask
+    before=m.requests.Count()
+    RunSearch("same pending")
+    check_value("Direct search with identical pending query retains one request",true,m.searchTask.IsSameNode(previous) and previous.control="RUN" and m.requests.Count()=before)
+    RememberSearchNavigation()
+    check_value("Direct search does not broaden retained snapshot authority",invalid,m.searchSnapshot)
+    m.catalogVersion="replacement"
+    RunSearch("same pending")
+    check_value("Changed technical provider cannot reuse direct pending request",true,m.searchTask<>invalid and not m.searchTask.IsSameNode(previous) and previous.control="STOP" and m.requests.Count()=before+1)
+    nextOwner=m.searchTask
+    m.catalogVersion="third"
+    m.region="grid" : m.gridIdx=0 : m.rowOffset=0
+    handled=HandleSearchTypeKey("up")
+    check_value("Direct filter rejects stale provider before opening controls",true,handled and m.searchTask=invalid and nextOwner.control="STOP" and m.items.Count()=0 and m.region="grid")
+    m.catalogVersion=""
+    m.searchViewCatalogContext=invalid : m.searchViewScope=invalid : m.searchViewScopeBound=true
+    check_value("Unavailable technical context cannot authorize direct filter",false,HandleSearchTypeKey("up"))
+    before=m.requests.Count()
+    RunSearch("no provider")
+    check_value("Unavailable technical context cannot dispatch direct search",true,m.searchTask=invalid and m.requests.Count()=before and m.gridState="error")
 end sub
