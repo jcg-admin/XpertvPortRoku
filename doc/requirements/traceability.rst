@@ -2741,3 +2741,14 @@ corrige transferencia de foco desde OSD al minirreproductor
 7/7 y 16/16 no se suman. No acredita apariencia ni mando físico.
 El registro de entrada CI de SUB-01/02 fue corregido por
 8ac8a48e (7/7), sin atribuir CI del corte completo.
+
+UX-01, RES-02 y SET-02: 00dedbc845e3e5b788c2865f1e5785134c8d7645
+permite renovación técnica manual explícita del propietario
+Debug vigente tras fallo terminal, sin reactivar stale
+automático, duplicar solicitudes o confundir autorización
+del proveedor con autenticación de usuarios. RED 15 PASS/3
+FAIL y GREEN 18/18; cuatro oráculos vecinos independientes
+21/21, 26/26, 20/20 y 14/14. La prueba usa dobles y no
+demuestra disponibilidad ni respuesta del proveedor real,
+recuperación en Roku físico o aceptación. Mantener CI exacta
+y admisión del laboratorio independientes.

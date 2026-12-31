@@ -580,3 +580,16 @@ El caso discriminante pasó de 9 PASS/1 FAIL a 10/10;
 controles vecinos de viewport retenido 16/16, spinner 7/7
 y controles VOD 16/16, separados. Integración conjunta,
 regresión y verificación física pendientes.
+
+Portal y SceneGraph: 00dedbc845e3e5b788c2865f1e5785134c8d7645
+sobre 8cd85011 restablece la renovación manual desde el Debug
+vigente después de un fallo terminal. No reactiva señales
+automáticas obsoletas, conserva propiedad de solicitudes en
+curso y suprime duplicados. RED 15 PASS/3 FAIL; GREEN 18/18.
+Fases vecinas de overlay, reset, ciclo backoff y denegación
+terminal: 21/21, 26/26, 20/20 y 14/14, por separado. El
+oráculo utiliza manejadores productivos con dobles; la
+corrección amplía la regresión existente sin cambiar la
+entrada CI. Portal/QA mantienen verificación combinada del
+corte y recuperación real del proveedor pendientes; no
+modifica autorización, aceptación ni LAB-0014.
