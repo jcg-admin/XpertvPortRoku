@@ -7,13 +7,13 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from bind_source_proof import source_node_environment
-from embedded_archive_guard import HOST_MEMBERS, NESTED_BLOCKED, NESTED_REQUIRED, NESTED_ROOT
+from embedded_archive_guard import HOST_MEMBERS, NESTED_BLOCKED, NESTED_REQUIRED, NESTED_ROOT, require_nested_members
 from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
 from library_provider import MANIFEST_PATH, ROOT_PATH
 from embedded_source_preflight import prove_embedded_sources, require_host_entry_mode
 from prepare_sources import (
     APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, bridge_factory_member, compose_owned_profile,
-    remember_portable_member, runtime_entries, sha,
+    remember_portable_member, runtime_entries, sha, scene_member, SCENE_SCRIPT_ALIASES,
 )
 from build_candidate import roku_version_text
 
@@ -58,9 +58,11 @@ def project_library_sources(revision, entries):
     """Proyecta sólo las fuentes de la biblioteca bajo la política propia."""
     members, portable = {}, {}
     names = []
-    wrapper = "components/MainScene.xml"
+    entries = tuple(entries)
+    wrapper = scene_member({path.removeprefix(LIB_ROOT + "/") for path, _, _ in entries
+                            if path.startswith(LIB_ROOT + "/")})
     wrapper_bytes = None
-    reserved = {name.casefold(): name for name in NESTED_REQUIRED | NESTED_BLOCKED | {wrapper}}
+    reserved = {name.casefold(): name for name in NESTED_REQUIRED | NESTED_BLOCKED | set(SCENE_SCRIPT_ALIASES)}
     app_only = {name.casefold() for name in APP_MEMBERS - {"manifest"}}
     for path, mode, kind in entries:
         if not path.startswith(LIB_ROOT + "/"):
@@ -82,7 +84,8 @@ def project_library_sources(revision, entries):
             wrapper_bytes = data
         else:
             members[name] = data
-    if not NESTED_REQUIRED <= members.keys() or wrapper_bytes is None:
+    require_nested_members(members)
+    if wrapper_bytes is None or scene_member(members, SCENE_SCRIPT_ALIASES) != wrapper.removesuffix(".xml") + ".brs":
         raise ValueError("Missing required embedded library source inputs")
 
     # Reutiliza exactamente el filtro owned de XML y el factory sin Bridge.

@@ -168,7 +168,8 @@ def validate(stage, inventory, *, owned=False):
     entrypoint = OWNED_ENTRYPOINT if owned else LEGACY_ENTRYPOINT
     if {OWNED_ENTRYPOINT, LEGACY_ENTRYPOINT} <= inventory:
         raise ValueError("Ambiguous sideload entrypoint")
-    if not {entrypoint, "components/MainScene.xml", "manifest"} <= inventory:
+    if (not {entrypoint, "manifest"} <= inventory
+            or len({"components/MainScene.xml", "components/MainScene/MainScene.xml"} & inventory) != 1):
         raise ValueError("Missing sideload entrypoint")
 
 

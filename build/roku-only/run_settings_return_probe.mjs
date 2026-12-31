@@ -1,3 +1,4 @@
+import {sceneMember, sceneSourceRoot} from "./node/scene_source_locator.mjs";
 import {liveCatalogCacheFunctions} from "./node/live_catalog_cache_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
@@ -40,7 +41,7 @@ const close = scene.match(/^sub OnSettingsAction\([^\n]*\)[\s\S]*?^end sub/im);
 assert.ok(close);
 code.push(close[0]);
 if (close[0].includes("ReturnFromOverlay(")) {
-  code.push(readFileSync(join(dirname(sceneSource), "../source/SceneOverlayNavigation.brs"), "utf8"));
+  code.push(readFileSync(sceneMember(sceneSourceRoot(sceneSource),"SceneOverlayNavigation.brs"), "utf8"));
 }
 const base = new URL("../../tests/roku/", import.meta.url);
 const work = mkdtempSync(join(tmpdir(), "xpr-settings-return-"));

@@ -14,10 +14,10 @@
   <script type="text/brightscript" uri="pkg:/source/PortalService/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalService/PortalIdentityHelpers.brs" />
-  <script type="text/brightscript" uri="pkg:/source/SceneOverlayNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene/SceneOverlayNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PortalRetrySchedule.brs" />
-  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene/PortalRetrySchedule.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene/MainScene.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x081321FF" />
     <SetupScreen    id="setupScreen"    visible="true" />

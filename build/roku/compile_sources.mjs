@@ -306,9 +306,10 @@ function compileIndependent(revision, compiler, common, { bootstrapParser, libra
       }
       const names = new Set(members.map(([name]) => name));
       const ownsApp = project === "xupertv-app";
+      const sceneCount = ["src/components/MainScene.xml","src/components/MainScene/MainScene.xml"].filter(name=>names.has(name)).length;
       if (!configDigest || !names.has("src/manifest")
           || names.has("src/source/Main.brs") !== ownsApp
-          || names.has("src/components/MainScene.xml") === ownsApp
+          || sceneCount !== (ownsApp ? 0 : 1)
           || (libraryOnly && !names.has("src/components/LibraryRoot.xml"))) {
         throw new Error("Missing or misplaced independent project inputs");
       }

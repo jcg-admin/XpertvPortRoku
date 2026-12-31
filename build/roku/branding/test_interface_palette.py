@@ -55,7 +55,9 @@ class InterfacePaletteTest(unittest.TestCase):
     def test_bootstrap_and_status_overlay_follow_the_brand(self):
         manifest = ((HOST if CHANNEL == LIBRARY else CHANNEL) / "manifest").read_text(encoding="utf-8")
         self.assertIn("splash_color=#081321", manifest.splitlines())
-        scene = ET.parse(CHANNEL / "components/MainScene.xml")
+        scenes = [CHANNEL / name for name in ("components/MainScene.xml", "components/MainScene/MainScene.xml") if (CHANNEL / name).is_file()]
+        self.assertEqual(len(scenes), 1)
+        scene = ET.parse(scenes[0])
         self.assertEqual(scene.find(".//Rectangle[@id='background']").get("color"), "0x081321FF")
         status = ET.parse(CHANNEL / OVERLAY)
         border = status.find(".//Rectangle[@height='3']").get("color")

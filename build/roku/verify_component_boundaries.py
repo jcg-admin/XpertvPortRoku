@@ -30,6 +30,13 @@ BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
 FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
 BRIDGE_FILES = {BRIDGE_TASK + ".brs", BRIDGE_TASK + ".xml", FACTORY}
 OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_FILES
+SCENE_ROOT = "components/MainScene/"
+SCENE_XML = SCENE_ROOT + "MainScene.xml"
+LIBRARY_ROOT_XML = "components/LibraryRoot.xml"
+SCENE_PRIVATE = {SCENE_ROOT + name + ".brs" for name in (
+    "MainScene", "PortalRetrySchedule", "SceneOverlayNavigation",
+)}
+SCENE_FILES = SCENE_PRIVATE | {SCENE_XML}
 SETTINGS_ROOT = "components/SettingsScreen/"
 SETTINGS_XML = SETTINGS_ROOT + "SettingsScreen.xml"
 SETTINGS_PRIVATE = {SETTINGS_ROOT + name + ".brs" for name in (
@@ -107,6 +114,15 @@ def verify_component_boundaries(revision):
     if any(not regular(tables[LIB_ROOT], name) for name in PORTAL_FILES):
         raise ValueError("Missing regular PortalService member")
 
+    scene_names = {name.rsplit("/", 1)[-1].casefold() for name in SCENE_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in scene_names
+                    and (owner != LIB_ROOT or name not in SCENE_FILES)):
+                raise ValueError(f"Misplaced or duplicate MainScene member: {name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in SCENE_FILES | {LIBRARY_ROOT_XML}):
+        raise ValueError("Missing co-located MainScene member")
+
     settings_names = {name.rsplit("/", 1)[-1].casefold() for name in SETTINGS_FILES}
     for owner, table in tables.items():
         for name in table:
@@ -129,7 +145,7 @@ def verify_component_boundaries(revision):
 
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
                  **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
-                 **{name: [] for name in SETTINGS_PRIVATE}}
+                 **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE}}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -194,6 +210,14 @@ def verify_component_boundaries(revision):
             raise ValueError(f"Invalid {name} component declaration")
         if consumers[script] != [(LIB_ROOT, declaration)]:
             raise ValueError(f"Invalid {name} script consumer")
+    for declaration, name, base in ((SCENE_XML, "MainScene", "Scene"),
+                                    (LIBRARY_ROOT_XML, "LibraryRoot", "Group")):
+        scene_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + declaration))
+        if scene_node.get("name") != name or scene_node.get("extends") != base:
+            raise ValueError(f"Invalid MainScene lifecycle declaration: {declaration}")
+    for member in SCENE_PRIVATE:
+        if sorted(consumers[member]) != sorted([(LIB_ROOT, SCENE_XML), (LIB_ROOT, LIBRARY_ROOT_XML)]):
+            raise ValueError(f"Invalid MainScene lifecycle script consumer: {member}")
     settings_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + SETTINGS_XML))
     if settings_node.get("name") != "SettingsScreen" or settings_node.get("extends") != "Group":
         raise ValueError("Invalid SettingsScreen component declaration")
@@ -204,6 +228,7 @@ def verify_component_boundaries(revision):
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
     return {
+        "main_scene_boundary": "PASS",
         "settings_boundary": "PASS",
         "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",

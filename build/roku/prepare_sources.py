@@ -25,6 +25,21 @@ OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
 })
 
 
+SCENE_XML_ALIASES = ("components/MainScene.xml", "components/MainScene/MainScene.xml")
+SCENE_SCRIPT_ALIASES = tuple(path.removesuffix(".xml") + ".brs" for path in SCENE_XML_ALIASES)
+
+
+def scene_member(members, aliases=SCENE_XML_ALIASES):
+    """Resuelve un dueño de escena exacto; no mezcla layouts ni elige duplicados."""
+    allowed = {path.casefold() for path in aliases}
+    if any(path.casefold() in allowed and path not in aliases for path in members):
+        raise ValueError("Incorrectly cased MainScene member")
+    present = [path for path in aliases if path in members]
+    if len(present) != 1:
+        raise ValueError("Ambiguous MainScene member" if present else "Missing MainScene member")
+    return present[0]
+
+
 APP_ROOT = "xupertv-app/src"
 LIB_ROOT = "xupertv-lib/src"
 COMPOSED_ROOTS = (APP_ROOT, LIB_ROOT)
@@ -194,7 +209,7 @@ def stage_owned_sources(revision, stage, *, development=False, flat_replay=False
     projected_entry = None
     projection = None
     if flat_replay:
-        scene_path = selected.get("components/MainScene.xml")
+        scene_path = selected.get(scene_member(selected))
         if not development or not composed or bootstrap_members != APP_BOOTSTRAP_PAIR or not scene_path:
             raise ValueError("Flat replay requires the split bootstrap pair and legacy MainScene Scene")
         scene = ET.fromstring(blob(revision, scene_path))
@@ -222,7 +237,7 @@ def stage_owned_sources(revision, stage, *, development=False, flat_replay=False
 
 def scene_ui_paths(stage, inventory):
     """Ubica sólo los dos dueños de los hijos de interfaz, si están admitidos."""
-    yield stage / "components/MainScene.xml"
+    yield stage / scene_member({name for name in SCENE_XML_ALIASES if (stage / name).is_file()})
     if "components/LibraryRoot.xml" in inventory:
         yield stage / "components/LibraryRoot.xml"
 
@@ -266,7 +281,7 @@ def prepare_owned_stage(revision, output, *, development=False, flat_replay=Fals
             revision, staged, development=development, flat_replay=flat_replay,
         )
         if development:
-            if not {"source/Main.brs", "components/MainScene.xml"} <= inventory:
+            if not {"source/Main.brs", scene_member(inventory)} <= inventory:
                 raise ValueError("Missing development entrypoint")
             roku_version(staged)
         else:

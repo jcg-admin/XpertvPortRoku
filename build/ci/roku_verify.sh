@@ -108,10 +108,10 @@ brs_cli=$tools/brs/node_modules/brs/bin/cli.js
 printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 # Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
 portal_source=$work/portal
-mkdir -p "$portal_source/components" "$portal_source/source/PortalService"
-for member in components/MainScene.brs components/PortalRetrySchedule.brs \
+mkdir -p "$portal_source/components/MainScene" "$portal_source/source/PortalService"
+for member in components/MainScene/MainScene.brs components/MainScene/PortalRetrySchedule.brs \
     source/ChannelUtilities.brs source/PortalService/PortalSessionState.brs source/AppTitleVersionLabel.brs \
-    source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
+    components/MainScene/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
@@ -124,7 +124,7 @@ printf '%s\n' 'Directed Roku library handoff checks passed (separate library coh
 for phase in boundary-green signal-owner cooldown-storage-green; do
     "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"
 done
-"$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/PortalRetrySchedule.brs" access-green
+"$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/MainScene/PortalRetrySchedule.brs" access-green
 printf '%s\n' 'Directed Roku Portal resource and access checks passed (separate library cohort)'
 # Esta cohorte dirigida se informa aparte del replay general.
 run_directed() {
@@ -266,15 +266,15 @@ run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
 printf '%s\n' 'Directed Roku registration response ownership'
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
-    "$work_native/source/components/MainScene.brs" decoded-registration
+    "$work_native/source/components/MainScene/MainScene.brs" decoded-registration
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
-    "$work_native/source/components/MainScene.brs" registration-green
+    "$work_native/source/components/MainScene/MainScene.brs" registration-green
 "$node" build/roku-only/node/run_portal_setup_ownership.mjs "$brs_cli" \
-    "$work_native/source/components/MainScene.brs" setup-keys
+    "$work_native/source/components/MainScene/MainScene.brs" setup-keys
 "$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
-    "$work_native/source/components/MainScene.brs" terminal-denial
+    "$work_native/source/components/MainScene/MainScene.brs" terminal-denial
 "$node" build/roku-only/node/run_portal_stale_recovery.mjs "$brs_cli" \
-    "$work_native/source/components/MainScene.brs" backoff-cycle-green
+    "$work_native/source/components/MainScene/MainScene.brs" backoff-cycle-green
 printf '%s\n' 'Directed Roku catalog continuation: restricted later page'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" blocked-later-page-green

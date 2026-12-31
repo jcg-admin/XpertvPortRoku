@@ -65,6 +65,16 @@ class ComponentBoundaryTest(unittest.TestCase):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         self.xml("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", "Group",
                  *("pkg:/" + member for member in self.settings_parts))
+        self.scene = "components/MainScene/"
+        self.scene_xml = self.scene + "MainScene.xml"
+        self.scene_helpers = [self.scene + name + ".brs" for name in (
+            "MainScene", "PortalRetrySchedule", "SceneOverlayNavigation")]
+        for member in self.scene_helpers:
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        for path, name, base in ((self.scene_xml, "MainScene", "Scene"),
+                                 ("components/LibraryRoot.xml", "LibraryRoot", "Group")):
+            self.xml("xupertv-lib/src/" + path, name, base,
+                     *("pkg:/" + member for member in self.scene_helpers))
         self.head = self.commit("Create fixture layout")
 
     def git(self, *args):
@@ -95,6 +105,18 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.assertEqual(proof["bridge_boundary"], "PASS")
         self.assertEqual(proof["declared_host_assets"], 0)
         self.assertEqual(proof["runtime"], "NOT_RUN")
+
+    def test_main_scene_owns_shared_lifecycle_only_with_library_root(self):
+        self.assertEqual(verify_component_boundaries(self.head)["main_scene_boundary"], "PASS")
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.scene_helpers[-1])
+        with self.assertRaisesRegex(ValueError, "MainScene.*consumer"):
+            verify_component_boundaries(self.commit("Borrow scene lifecycle script"))
+
+    def test_main_scene_rejects_flat_duplicate(self):
+        self.write("xupertv-lib/src/source/SceneOverlayNavigation.brs", b"sub Init()\nend sub")
+        with self.assertRaisesRegex(ValueError, "Misplaced or duplicate MainScene"):
+            verify_component_boundaries(self.commit("Restore obsolete scene helper"))
 
     def test_settings_requires_exclusive_component_and_helpers(self):
         self.assertEqual(verify_component_boundaries(self.head)["settings_boundary"], "PASS")

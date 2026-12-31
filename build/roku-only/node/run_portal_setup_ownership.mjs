@@ -1,3 +1,4 @@
+import {sceneSourceRoot} from "./scene_source_locator.mjs";
 /** Reproduce el relevo de setup con nodos y transporte dobles. */
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
@@ -44,7 +45,7 @@ try {
   if (phase === "setup-keys" || phase === "startup-budget-red") expected.push(...Array(17).fill("PASS"), ...Array(3).fill(phase === "startup-budget-red" ? "FAIL" : "PASS"), "PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   if (phase === "setup-keys") {
-    const setup = readFileSync(join(dirname(sceneFile), "SetupScreen.xml"), "utf8");
+    const setup = readFileSync(join(sceneSourceRoot(sceneFile), "components/SetupScreen.xml"), "utf8");
     assert.ok(setup.indexOf('</Group>') < setup.indexOf('id="setupHint"'), "Status must be outside busyGroup");
   }
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (expected.filter((result) => result === "FAIL").length) + "\\s*$", "m"));

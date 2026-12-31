@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -20,7 +21,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/MainScene.brs");
+const player = readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 const parts = [routine(player, "OnSessionStale"),
   readFileSync(new URL("session_without_ota_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];

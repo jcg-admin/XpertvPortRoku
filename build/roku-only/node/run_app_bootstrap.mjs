@@ -1,10 +1,11 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 /** Comprueba el punto de entrada y la escena embebida sin activar Portal. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, relative } from "node:path";
 import { bootstrapEntry } from "../../roku/compile_sources.mjs";
 
 const [root, proof, revision, interpreter, phase = "green"] = process.argv.slice(2);
@@ -30,7 +31,8 @@ const verified = name => {
 };
 const manifest = verified("manifest");
 const isBootstrap = phase === "bootstrap" || phase === "bootstrap-identity";
-const scene = verified(isBootstrap ? "components/BootstrapScene/BootstrapScene.xml" : "components/MainScene.xml");
+const scenePath = isBootstrap ? "components/BootstrapScene/BootstrapScene.xml" : relative(root,sceneMember(root,"MainScene.xml")).replaceAll("\\","/");
+const scene = verified(scenePath);
 const declarations = [...scene.matchAll(/<component\s+[^>]*\bname=["']([A-Za-z][A-Za-z0-9_]*)["'][^>]*>/g)];
 assert.equal(declarations.length, 1, "Expected exactly one embedded Scene declaration");
 assert.match(declarations[0][0], /\bextends=["']Scene["']/);

@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 /** Usa el arranque productivo sin ejecutar la activación ni un instalador. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -8,7 +9,7 @@ import {join} from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 const scopeRecovery = ["scope-recovery", "scope-storage-red"].includes(phase);
 const read = (name) => readFileSync(join(source, name), "utf8");
-const scene = read("components/MainScene.brs");
+const scene = readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 const matchSub = (name) => {
   const match = scene.match(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub", "m"));
   assert.ok(match, name);
@@ -34,13 +35,13 @@ const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0
   "function CheckLibraryRetirement() as Boolean\nreturn " + phase.startsWith("retirement-") + "\nend function",
   ...(scene.includes("sub RetireOwnedPlaybackContext(")?[matchSub("RetireOwnedPlaybackContext")]:[]),
   "function CheckStartupScopeRecovery() as Boolean\nreturn " + scopeRecovery + "\nend function",
-  ...(scopeRecovery ? [read("components/PortalRetrySchedule.brs").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
+  ...(scopeRecovery ? [readFileSync(sceneMember(source,"PortalRetrySchedule.brs"),"utf8").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
   "function CheckObserverRejection() as Boolean\nreturn " + (phase === "ack" || phase.startsWith("observers-")) + "\nend function",
   "function CheckLibraryAck() as Boolean\nreturn " + (["ack", "ack-red"].includes(phase)) + "\nend function",
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome", ...(scene.includes("sub RetireIntroTimer(") ? ["RetireIntroTimer"] : [])].map(matchSub),
-  ...(scene.includes("SceneHasVisibleOverlay(") ? [read("source/SceneOverlayNavigation.brs")] : []),
+  ...(scene.includes("SceneHasVisibleOverlay(") ? [readFileSync(sceneMember(source,"SceneOverlayNavigation.brs"),"utf8")] : []),
   read("source/AppTitleVersionLabel.brs"),
   "function FixtureManifest() as Object\nreturn {title:" + quote(title) +
     ",major_version:" + quote(major_version) + ",minor_version:" + quote(minor_version) +

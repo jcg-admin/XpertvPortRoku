@@ -43,6 +43,16 @@ export function rokuHarnessURL(path, repo, {optional = false, explicit} = {}) {
     const previous = name.startsWith("SettingsScreen.") ? "components/" : "source/";
     historical = ["components/SettingsScreen/" + name, previous + name].filter(candidate=>candidate!==relative);
   }
+  const sceneAliases = {
+    "MainScene.brs": "components/MainScene.brs",
+    "MainScene.xml": "components/MainScene.xml",
+    "PortalRetrySchedule.brs": "components/PortalRetrySchedule.brs",
+    "SceneOverlayNavigation.brs": "source/SceneOverlayNavigation.brs"
+  };
+  for (const [name, prior] of Object.entries(sceneAliases)) {
+    const current = "components/MainScene/" + name;
+    if (relative === prior || relative === current) historical = [prior,current].filter(path=>path!==relative);
+  }
   const candidates = relative === "manifest" && roots.length === 2 ? roots.slice(0, 1) : roots;
   const paths = candidates.flatMap(root => [relative, ...historical].map(name => join(root, name))).filter(isFile);
   if (paths.length === 1) return pathToFileURL(paths[0]);

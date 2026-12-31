@@ -54,7 +54,7 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
         self.assertEqual(owners, {"PlaybackErrorDialog": [help_uri]})
 
     def test_root_scene_does_not_load_unused_device_flags(self):
-        scene = self.source / "components/MainScene.xml"
+        scene = self.source / candidate.scene_member({name for name in candidate.SCENE_XML_ALIASES if (self.source / name).is_file()})
         uris = [script.get("uri") for script in ET.parse(scene).getroot().findall("script")]
         self.assertNotIn("pkg:/source/DeviceFeatureFlags.brs", uris)
 
