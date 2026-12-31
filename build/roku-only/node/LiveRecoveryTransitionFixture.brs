@@ -27,7 +27,8 @@ sub Main()
     m.recoveryRetryUsed = false
     m.recoveryGeneration = 7
     m.recoveryState = "RECOVERING"
-    m.player = {control: "play", statusMessage: ""}
+    m.player = {control: "play", statusMessage: "",visible:true,requestGeneration:7,channelCode:"a"}
+    m.livePreviewOwner = {item:m.items[0],scope:CurrentWatchScope(),generation:7,protected:false,directSelection:false}
     m.recoveryTimer = {identity: "owner", generation: 7, isSameNode: SameTimer}
     OnRecoveryTransition({GetRoSGNode: ReadTimer, timer: {identity: "retired", generation: 7, isSameNode: SameTimer}})
     check_value("Unowned timer cannot reopen playback", 0, m.opened.Count())
@@ -51,6 +52,7 @@ sub Main()
     if CheckRecoveryObserver() then VerifyRecoveryObserverFailure()
     if CheckDirectRecovery() then VerifyDirectRecovery()
     if CheckLiveDiagnostic() then VerifyLiveDiagnostic()
+    if CheckRecoveryOwner() then VerifyRecoveryOwner()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -65,7 +67,8 @@ function MakeRejectedRecoveryTimer() as Object
 end function
 sub VerifyRecoveryObserverFailure()
     m.liveFullscreen = true
-    m.player = {visible:true,control:"play",statusMessage:""}
+    m.player = {visible:true,control:"play",statusMessage:"",requestGeneration:m.recoveryGeneration,channelCode:"a"}
+    m.livePreviewOwner = {item:m.items[0],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false,directSelection:false}
     m.recoveryState = "LOADING"
     m.watchTimer = invalid
     m.recoveryTimer = invalid
@@ -75,6 +78,7 @@ sub VerifyRecoveryObserverFailure()
 end sub
 
 function CurrentWatchScope() as Dynamic
+    if m.scopeUnavailable = true then return invalid
     return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 end function
 sub VerifyDirectRecovery()
@@ -82,7 +86,7 @@ sub VerifyDirectRecovery()
     m.gridIdx=0
     m.items=[{id:"original",channelCode:"a"},{id:"successor",channelCode:"b"}]
     m.livePreviewOwner={directSelection:true,generation:7,scope:CurrentWatchScope(),item:m.items[0]}
-    m.player={control:"play",statusMessage:"",visible:true,channelCode:"a"}
+    m.player={control:"play",statusMessage:"",visible:true,channelCode:"a",requestGeneration:7}
     m.liveFullscreen=true
     m.recoveryGeneration=7
     m.recoveryState="RECOVERING"
@@ -126,4 +130,36 @@ sub VerifyLiveDiagnostic()
     check_value("Protected owner does not create diagnostic history", invalid, GetRecentLiveDiagnostic())
     m.recentLiveDiagnostic = {scope:"foreign",code:"LIVE-003"}
     check_value("Foreign scope cannot read previous Live error", invalid, GetRecentLiveDiagnostic())
+end sub
+
+sub VerifyRecoveryOwner()
+    for each scenario in ["reordered","removed","duplicate","foreign-scope","retired-player","locked","no-storage-scope"]
+        m.scopeUnavailable = scenario = "no-storage-scope"
+        m.opened = []
+        m.items = [{id:"other",channelCode:"b"},{id:"original",channelCode:"a"},{id:"next",channelCode:"c"}]
+        m.gridIdx = 0
+        m.player = {visible:true,requestGeneration:20,channelCode:"a",statusMessage:"",control:"play"}
+        m.livePreviewOwner = {item:m.items[1],generation:20,scope:CurrentWatchScope(),protected:false,directSelection:false}
+        m.recoveryGeneration = 20
+        m.recoveryState = "RECOVERING"
+        m.recoveryWasPlaying = true
+        m.recoveryRetryUsed = false
+        m.recoveryTried = {}
+        m.watchTimer = invalid
+        m.recoveryTimer = {identity:"owner-new",generation:20,control:"start",IsSameNode:SameTimer}
+        if scenario = "removed" then m.items.Delete(1)
+        if scenario = "duplicate" then m.items.Push({id:"original",channelCode:"a"})
+        if scenario = "foreign-scope" then m.livePreviewOwner.scope = "foreign"
+        if scenario = "retired-player" then m.player.requestGeneration = 21
+        if scenario = "locked" then m.items[1].isLock = true
+        OnRecoveryTransition({GetRoSGNode:ReadTimer,timer:m.recoveryTimer})
+        if scenario = "reordered"
+            check_value("Recovery retries playing channel after favorite order changes", true,m.opened.Count()=1 and m.opened[0].idx=1)
+        else if scenario = "no-storage-scope"
+            check_value("Native playback recovery does not depend on storage identity", true,m.opened.Count()=1 and m.opened[0].idx=1)
+        else
+            check_value("Recovery cannot tune a different channel: "+scenario, 0,m.opened.Count())
+        end if
+    end for
+    m.scopeUnavailable = false
 end sub
