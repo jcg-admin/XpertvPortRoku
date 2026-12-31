@@ -102,6 +102,7 @@ sub Main()
     if CheckCaptionOverride() then CheckNativeCaptionOverride()
     if CheckCaptionRosterConfirmation() then CheckNativeCaptionRosterConfirmation()
     if CheckSameLanguageCaptions() then CheckEqualLanguageCaptions()
+    if CheckRendererRetirement() then CheckRetiredCaptionRenderer()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -404,4 +405,54 @@ sub CheckOvertakenCaptionRequest()
     check_value("Retired effective caption cannot confirm the new request", false,m.nativeCaptionPreference.confirmed)
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","new-eng",41))
     check_value("Matching enabled current caption confirms preference", true,m.nativeCaptionPreference.confirmed)
+end sub
+
+
+sub CheckRetiredCaptionRenderer()
+    m.top = {vodContentId:"title",vodSeriesContentId:"series"}
+    m.osdMode = "vod" : m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodSourceInstalled = true : m.vodIgnoreTerminal = false
+    m.vodGen = 9 : m.audioMenuPlaybackSerial = 50
+    m.subLangIdx = -1 : m.menuOpen = true : m.menuRefreshes = 0
+    m.currentSubtitleTrackHasNoticeEpoch = true : m.availableSubtitleTracksHasNoticeEpoch = true
+    m.video = {identity:"current",IsSameNode:SameCaptionVideo,HasField:CaptionFixtureHasField,
+        content:{},playbackNoticeEpoch:50,globalCaptionMode:"On",subtitleTrack:"eng",currentSubtitleTrack:"eng",
+        state:"error",availableSubtitleTracks:[{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]}
+    m.nativeCaptionPreference = {generation:9,contentId:"title",seriesId:"series",attempt:50,trackId:"eng",language:"eng",confirmed:false}
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"currentSubtitleTrack","eng",50))
+    check_value("Renderer error before terminal notice cannot confirm captions", false, m.nativeCaptionPreference.confirmed)
+    check_value("Renderer error cannot refresh the caption menu", 0, m.menuRefreshes)
+
+    m.nativeCaptionPreference.confirmed = true
+    m.audioMenuPlaybackSerial = 51 : m.video.playbackNoticeEpoch = 51
+    m.video.subtitleTrack = "new-spa" : m.video.currentSubtitleTrack = "new-spa"
+    m.video.availableSubtitleTracks = [{Track:"new-eng",Language:"eng"},{Track:"new-spa",Language:"spa"}]
+    m.video.state = "stopped"
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",51))
+    check_value("Stopped renderer cannot restore a prior caption choice", true, m.video.subtitleTrack = "new-spa" and m.nativeCaptionPreference.attempt = 50)
+    check_value("Stopped renderer offers no native or external caption rows", 1, GetSubChoices().Count())
+
+    m.video.state = "finished"
+    m.vodPlaybackState = "PLAYBACK_STARTING"
+    m.captionOffCalls = 0
+    m.video.subtitleTrack = "new-spa"
+    ApplySubChoice({kind:"native",trackId:"new-eng",label:"Inglés"})
+    check_value("Finished renderer before controller transition rejects native choice", true, m.video.subtitleTrack = "new-spa" and m.captionOffCalls = 0)
+    ApplySubChoice({kind:"off",label:"Off"})
+    check_value("Retired renderer cannot turn off the global system caption mode", "On", m.video.globalCaptionMode)
+
+    ' Un renderer sucesor activo sí puede restaurar y aceptar preferencias.
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.state = "buffering"
+    m.audioMenuPlaybackSerial = 52 : m.video.playbackNoticeEpoch = 52
+    m.video.globalCaptionMode = "When mute"
+    m.nativeCaptionPreference = {generation:9,contentId:"title",seriesId:"series",attempt:50,trackId:"eng",language:"eng",confirmed:true}
+    OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",52))
+    check_value("Successor buffering renderer restores confirmed choice without changing mode", true, m.video.subtitleTrack = "new-eng" and m.video.globalCaptionMode = "When mute")
+    m.video.state = "paused"
+    ApplySubChoice({kind:"native",trackId:"new-spa",label:"Español"})
+    check_value("Paused renderer still accepts an explicit native choice", "new-spa", m.video.subtitleTrack)
+    m.video.state = "playing"
+    ApplySubChoice({kind:"off",label:"Off"})
+    check_value("Active renderer still accepts an explicit Off choice", true, m.video.globalCaptionMode = "Off" and m.nativeCaptionPreference = invalid)
 end sub
