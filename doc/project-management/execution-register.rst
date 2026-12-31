@@ -1064,8 +1064,10 @@ b0e625bd. PM/BA conservaron su alcance y las claves existentes:
   dueño, título y temporada: RED 50 PASS/4 FAIL y GREEN
   54/54. No acredita durabilidad de un registro Roku real.
 
-La verificación pública local de 18ce531f concluyó PASS;
-la campaña combinada del sucesor que incluye b1bdd73e y
+La verificación pública local registrada corresponde a
+``c8514a363a98d95ffd25489654333a5f7c3e8967`` y terminó PASS.
+No hay resultado público integral acreditado para 18ce531f
+en este registro. El sucesor que incluye b1bdd73e y
 23b8cf37 conserva verificación independiente. QA conserva las
 poblaciones y los fallos de arnés sin trasladar el resultado
 de un corte a otro.
