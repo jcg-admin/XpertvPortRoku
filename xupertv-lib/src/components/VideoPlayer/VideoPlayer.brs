@@ -295,6 +295,7 @@ sub OnVodContentSet(event as Object)
     ResetSubContent()
     if m.subLabel <> invalid and m.subShadow <> invalid then LoadLocalSubtitlePresentationPreferences()
     m.vodGen = m.vodGen + 1
+    m.top.menuActionGeneration = m.vodGen
     RetireVodSelection()
     m.vodVariants = []
     m.vodVariantIdx = 0
@@ -1096,6 +1097,7 @@ sub OnChannelCodeSet(event as Object)
     m.nativeSubTrack = ""
     m.liveGen = m.top.requestGeneration
     m.vodGen = m.vodGen + 1
+    m.top.menuActionGeneration = m.vodGen
     m.acceptLiveVideoEvents = false
     m.liveSourceObservedLoad = false
     RetireVodSelection()
@@ -1496,6 +1498,7 @@ sub OnVodUrlSet(event as Object)
     RetireProxyForVod()
     ClosePlayerMenu()
     m.vodGen = m.vodGen + 1
+    m.top.menuActionGeneration = m.vodGen
     RetireVodSelection()
     m.vodVariants = []
     m.vodUrls = invalid
@@ -2485,6 +2488,7 @@ sub OnControlChanged(event as Object)
         m.pendingVodSeek = 0
         m.preserveSubsOnPlay = false
         m.vodGen = m.vodGen + 1
+        m.top.menuActionGeneration = m.vodGen
         m.liveGen = m.liveGen + 1
         if m.vodPlaybackState <> "PLAYBACK_FAILED" then SetVodPlaybackState("PLAYBACK_CANCELLED")
         if m.slbTask <> invalid then m.slbTask.control = "STOP"

@@ -36,6 +36,8 @@
     <function name="GetVodNextEpisodeNotice" />
     <field id="episodeAction" type="assocarray" alwaysNotify="true" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
+    <field id="menuActionGeneration" type="integer" />
+    <field id="menuActionOwnerEpoch" type="integer" />
     <function name="GetVodRetrySnapshot" />
     <function name="CommitVodReturnProgress" />
     <function name="TakeVodCompletedEpisode" />
