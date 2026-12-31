@@ -13,6 +13,7 @@ BOOTSTRAP = "run_embedded_library_bootstrap.mjs"
 PORTAL_ACTIVATION = "run_portal_activation_owner.mjs"
 LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
 PORTAL_CATALOG_JOURNEY = "run_vod_portal_context_journey.mjs"
+VOD_DETAIL_CONTEXT = "run_vod_detail_context_journey.mjs"
 PORTAL_PREFLIGHTS = [
     "run_bundled_portal_resource.mjs green",
     "run_portal_activation_code.mjs green",
@@ -57,6 +58,7 @@ RUNNERS = (
     ("run_catalog_screen_owner.mjs", "wire"),
     ("run_catalog_page_identity.mjs", "green"),
     (PORTAL_CATALOG_JOURNEY, "journey"),
+    (VOD_DETAIL_CONTEXT, "green"),
     ("run_live_preview_owner.mjs", "green"),
     ("run_live_preview_owner.mjs", "dialog-owner-green"),
     ("run_live_preview_owner.mjs", "design-focus-green"),
@@ -508,6 +510,16 @@ exit 2
                           f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
                          PORTAL_PREFLIGHTS + [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
         self.assertNotIn("Directed Roku Portal catalog journey passed", result.stdout)
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_vod_detail_context_failure_stops_before_remaining_directed_and_replay(self):
+        stop = RUNNERS.index((VOD_DETAIL_CONTEXT, "green")) + 1
+        result = self.run_verification(fail_runner=VOD_DETAIL_CONTEXT)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
+                          f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
+                         PORTAL_PREFLIGHTS + [f"{name} {phase}" for name, phase in RUNNERS[:stop]])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
     def test_bootstrap_failure_stops_before_flat_directed_and_replay(self):
