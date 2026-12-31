@@ -121,7 +121,7 @@ sub Main()
     m.vodFilter = "all" : m.rawItems = [] : m.items = []
     m.player = {visible:false,CallFunc:JourneyPlayerCall}
     m.episodeActionObserved = true
-    m.top = {SetFocus:SetFocus}
+    m.top = {SetFocus:SetFocus,visible:true}
     m.content = {visible:true} : m.rail = {visible:true} : m.liveCatOverlay = {}
     m.vodDetailOverlay = {visible:false,GetChildren:Children,RemoveChildren:RemoveChildren}
     RunSearch("fixture query")
@@ -165,6 +165,14 @@ sub Main()
     check_value("History opens the second episode without starting it",true,m.vodDetailItem.contentId="second" and not m.player.visible)
     StartVodDetailPlayback("resume",resume)
     check_value("History resume passes the exact persisted parent and request",true,m.player.visible and m.player.vodContentId="second" and m.player.vodSeriesContentId="season" and m.player.vodRetryRequest.position=62)
+    owner=m.vodResumeSeasonRequest.owner
+    ticket=owner.CallFunc("GetDetailRequest")
+    check_value("History resume hydrates only its exact season",true,ticket.contentId="season" and ticket.itemType="0" and m.player.episodeNavigation.resumeState="loading")
+    OnVodResumeSeasonResponse(Reply(owner,{assetData:{contentId:"season",simpleProgramList:[{contentId:"first",seriesNumber:1},{contentId:"second",seriesNumber:2},{contentId:"third",seriesNumber:3}]}}))
+    check_value("Hydration retires transport and offers only admitted next without autoplay",true,m.vodResumeSeasonRequest=invalid and owner.control="STOP" and m.player.episodeNavigation.nextId="third" and m.player.vodContentId="second")
+    RetireVodResumeSeason()
+    OnVodResumeSeasonResponse(Reply(owner,{assetData:{contentId:"season",simpleProgramList:[{contentId:"second"},{contentId:"foreign"}]}}))
+    check_value("Retired hydration cannot restore navigation or alter playback",true,m.player.episodeNavigation.nextId=invalid and m.player.vodContentId="second")
     m.testScope="v1:"+String(64,"b")
     check_value("Another local context cannot read history or resume",true,HistoryItems().Count()=0 and ResolveExplicitVodResume(resume,"second","season")=0)
     print "FAILURES=";m.failures

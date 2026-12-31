@@ -1,7 +1,7 @@
 /** Recorrido de búsqueda a reproducción y relectura de registros sintéticos. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
-import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -21,7 +21,13 @@ const home=read("components/HomeScreen/HomeScreen.brs");
 const search=read("components/HomeScreen/SearchCatalog.brs");
 const extract=(body,names)=>names.map(name=>routine(body,name));
 const history=extract(home,["HistoryItems","HistoryAdd","ReadRawHistoryRows","HasValidCatalogIdentity","ConfirmedHistoryStorageMatches","RestoreConfirmedHistoryStorage"]).join("\n");
+const resumeModule="components/HomeScreen/VodResumeSeason.brs";
+const resume=existsSync(join(source,resumeModule)) ? [read(resumeModule)] :
+ extract(home,["RetireVodResumeSeasonRequest","RetireVodResumeSeason","VodResumeSeasonCurrent",
+ "StartVodResumeSeason","ResumeVodSeasonNumber","BuildVodResumeSeasonSnapshot",
+ "OnVodResumeSeasonResponse","OnVodResumeSeasonError"]);
 const parts=[
+ ...resume,
  restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),
  ...extract(home,["OpenVodDetail","IsSeries","VodContentVersion","ApplyVodDetailData","ApplyVodSeasonData","BuildVodSeasons","EpisodeSeasonKey","OnVodDetailResp","OnVodDetailError","TakeVodDetailTask","RetireVodDetailTask","StartVodDetailRequest","HasPlayableEpisodeId","HandleVodDetailKey","OpenVodEpisodeDetail","ReturnToVodSeriesDetail","StartVodDetailPlayback","CloseVodDetail","IsLocked","EnterVodSeasonEpisodes","CancelVodSeasonRequest","FinishVodSeasonResponse","IsAvailableVodSeasonRow","LogVodDetailTrace","RememberVodEpisodeFocus","RestoreVodEpisodeFocus","Select_","OpenItem","ApplyVodFilter","ItemCode","IsVodSection","IsLiveSection","BuildVodEpisodeNavigation","ResolveVodEpisodeNavigationTarget","ApplyVodEpisodeNavigation","StartResolvedVodEpisode","StartVodPlayback"]),
  ...extract(search,["RunSearch","RetireSearchTask","LoadSearchPage","TakeOwnedSearchTask","OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","FinishSearchPageFailure","SearchRowKey","MergeSearchPageRows","RequestMoreSearchResults"]),
@@ -56,5 +62,5 @@ try{
  const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
  if(mode==="red") assert.deepEqual(failed,["Previous episode return persists last confirmed position"]);
  else assert.deepEqual(failed,[]);
- assert.equal([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].length,13);
+ assert.equal([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].length,16);
 }finally{rmSync(root,{recursive:true,force:true});}
