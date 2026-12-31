@@ -49,7 +49,7 @@ const code = [
 if (composite) {
   for (const name of ["Select_","OpenItem","ApplyVodFilter","ItemCode","IsVodSection","IsLiveSection"]) code.push(helper(home,name));
   const search=read("components/HomeScreen/SearchCatalog.brs");
-  for (const name of ["RunSearch","RetireSearchTask","LoadSearchPage","TakeOwnedSearchTask","OnSearchResp","AppendSearchRows","FinishSearchPageFailure","SearchRowKey","MergeSearchPageRows","RequestMoreSearchResults"]) code.push(helper(search,name));
+  for (const name of ["RunSearch","RetireSearchTask","LoadSearchPage","TakeOwnedSearchTask","OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","FinishSearchPageFailure","SearchRowKey","MergeSearchPageRows","RequestMoreSearchResults"]) code.push(helper(search,name));
   code.push(helper(read("source/VodCatalogPageData.brs"),"IsMergeableVodRow"),helper(read("source/VodCatalogPageData.brs"),"MergeVodPageRows"),readFileSync(new URL("../../../tests/roku/SearchDetailCompositeSupport.brs",import.meta.url),"utf8"));
 }
 const work = mkdtempSync(join(tmpdir(), "xpr-season-ids-"));

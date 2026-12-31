@@ -8,7 +8,8 @@ import {tmpdir} from "node:os";
 import {basename, dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth", "blocked-later-page-red", "blocked-later-page-green", "retirement-red", "retirement-green","openable-id-red","openable-id-green"].includes(phase));
+assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth", "blocked-later-page-red", "blocked-later-page-green", "retirement-red", "retirement-green","openable-id-red","openable-id-green","admission-boundary-red","admission-boundary-green"].includes(phase));
+const admissionBoundary = phase.startsWith("admission-boundary-");
 const laterPageCase = phase.startsWith("blocked-later-page-");
 const retirementCase = phase.startsWith("retirement-");
 const observerCase = ["observer-red", "observer-green"].includes(phase);
@@ -33,17 +34,25 @@ if (phase !== "red") {
     nodes.push(matches[0]);
   }
 }
-for (const name of ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPageRows", "SearchRowKey", "RequestMoreSearchResults", "SearchPageNotice"]) {
+for (const name of ["ResolveSearchPageAdmission", "LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPageRows", "SearchRowKey", "RequestMoreSearchResults", "SearchPageNotice"]) {
   const implementation = source.match(new RegExp(
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "m"));
   if (implementation) nodes.push(implementation);
 }
 if (nodes.some(node => node[0].includes("HasPlayableEpisodeId(row.contentId)"))) {
-  for (const [name, content] of [["HasPlayableEpisodeId", source],["WatchContextId", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")]]) {
+  for (const [name, content] of [["HasPlayableEpisodeId", source],["WatchContextId", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")],["IsWatchScope", readFileSync(join(sharedSourceDirectory,"WatchPersistenceContext.brs"),"utf8")]]) {
     const match = content.match(new RegExp("^(function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match,name);
     nodes.push(match);
   }
+}
+if (phase === "admission-boundary-green") {
+  const admission=nodes.find(node=>node[0].startsWith("function ResolveSearchPageAdmission("))?.[0];
+  const callback=nodes.find(node=>node[0].startsWith("sub OnSearchResp("))?.[0];
+  assert.ok(admission && callback);
+  assert.doesNotMatch(admission,/\bm\.|RenderGrid\(|ApplyVodFilter\(|FinishSearchPageFailure\(/);
+  assert.match(callback,/ResolveSearchPageAdmission\(/);
+  assert.doesNotMatch(callback,/\.resourceResult|\.seriesResult|MergeSearchPageRows\(|AppendSearchRows\(/);
 }
 const shape = restrictionShape(readFileSync(join(sharedSourceDirectory,"ProtocolAndParentalControls.brs"),"utf8"),source,true);
 if (shape) nodes.push([shape]);
@@ -57,7 +66,7 @@ try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...searchCatalogContextFunctions(dirname(componentsDirectory),nodes.map(node=>node[0])), ...stringify, ...support, `function IncludeOpenableIdentity() as Boolean\nreturn ${phase.startsWith("openable-id-")}\nend function`, ...["SearchResultOwnerTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...nodes.map((node) => node[0]), ...searchCatalogContextFunctions(dirname(componentsDirectory),nodes.map(node=>node[0])), ...stringify, ...support, `function IncludeOpenableIdentity() as Boolean\nreturn ${phase.startsWith("openable-id-")}\nend function`, `function IncludeAdmissionBoundary() as Boolean\nreturn ${admissionBoundary}\nend function`, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
       let fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
       if (phase !== "restriction-shape-green") fixture = fixture.replace("    CheckRestrictionShapeDuringPaging()\n", "");
@@ -83,6 +92,8 @@ try {
   if (phase === "red") {
     assert.equal(rows.length, 20);
     assert.equal(rows.filter((m) => m === "FAIL").length, 2);
+  } else if (admissionBoundary) {
+    assert.deepEqual(rows,[...Array(35).fill("PASS"),...(phase.endsWith("-red")?["FAIL","FAIL","PASS","FAIL","PASS","PASS","FAIL","PASS","PASS","PASS","PASS"]:Array(11).fill("PASS"))]);
   } else if (phase.startsWith("openable-id-")) {
     assert.deepEqual(rows,[...Array(35).fill("PASS"),...Array(3).fill(phase.endsWith("-red")?"FAIL":"PASS")]);
   } else if (retirementCase) {

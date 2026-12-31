@@ -147,11 +147,36 @@ sub OnSearchResp(event as Object)
     page = m.searchPendingPage
     if page = invalid then page = 1
     m.searchPendingPage = invalid
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    if Type(data) <> "roAssociativeArray"
-        FinishSearchPageFailure(page, "invalid_response")
+    admission = ResolveSearchPageAdmission(Api_ParseOp(event.GetData()), page, m.rawItems, m.searchPartialPageAdvanced = true)
+    if admission.state = "invalid"
+        FinishSearchPageFailure(page, admission.detail)
         return
+    end if
+    if admission.replace
+        m.gridIdx = 0
+        m.rowOffset = 0
+    end if
+    if admission.changed then m.rawItems = admission.rows
+    m.searchExhausted = admission.exhausted
+    m.searchPartialPageAdvanced = admission.partialAdvanced
+    if admission.state = "partial"
+        if admission.replace then m.searchPage = 0
+        if admission.changed then ApplyVodFilter(not admission.replace)
+        FinishSearchPageFailure(page, admission.detail)
+        if admission.changed then RenderGrid()
+        return
+    end if
+    m.searchPage = admission.acceptedPage
+    m.searchPageFailed = false
+    ApplyVodFilter(not admission.replace)
+    RenderHeader() : RenderGrid()
+end sub
+
+function ResolveSearchPageAdmission(data as Dynamic, page as Integer, previousRows as Object, previousPartial as Boolean) as Object
+    ' Contrato de admisión de los dos grupos de búsqueda. El resultado describe
+    ' datos y avance; el llamador conserva tarea, selección, filtro y reintento.
+    if Type(data) <> "roAssociativeArray"
+        return {state:"invalid", detail:"invalid_response"}
     end if
     items = []
     pageEvidence = {hasRestrictedRows:false}
@@ -159,47 +184,24 @@ sub OnSearchResp(event as Object)
     seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList", pageEvidence)
     malformedGroup = (data.DoesExist("resourceResult") and not resourceValid) or (data.DoesExist("seriesResult") and not seriesValid)
     if malformedGroup and items.Count() = 0
-        FinishSearchPageFailure(page, "invalid_response")
-        return
+        return {state:"invalid", detail:"invalid_response"}
     end if
-    keepSelection = page > 1 or m.searchPartialPageAdvanced = true
-    if page = 1 and m.searchPartialPageAdvanced <> true
-        m.rawItems = items
-        m.gridIdx = 0
-        m.rowOffset = 0
-        if malformedGroup
-            m.searchPage = 0
-            m.searchExhausted = false
-            m.searchPartialPageAdvanced = true
-            ApplyVodFilter(false)
-            FinishSearchPageFailure(page, "invalid_response")
-            RenderGrid()
-            return
-        end if
-        m.searchExhausted = items.Count() = 0 and not pageEvidence.hasRestrictedRows
-        m.searchPartialPageAdvanced = false
-    else
-        previousCount = m.rawItems.Count()
-        MergeSearchPageRows(m.rawItems, items)
-        advanced = m.rawItems.Count() <> previousCount
-        if malformedGroup
-            m.searchExhausted = false
-            if advanced
-                m.searchPartialPageAdvanced = true
-                ApplyVodFilter(true)
-            end if
-            FinishSearchPageFailure(page, "invalid_response")
-            if advanced then RenderGrid()
-            return
-        end if
-        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true and not pageEvidence.hasRestrictedRows
-        m.searchPartialPageAdvanced = false
+    replace = page = 1 and not previousPartial
+    advanced = items.Count() > 0
+    rows = items
+    if not replace
+        rows = []
+        rows.Append(previousRows)
+        MergeSearchPageRows(rows, items)
+        advanced = rows.Count() <> previousRows.Count()
     end if
-    m.searchPage = page
-    m.searchPageFailed = false
-    ApplyVodFilter(keepSelection)
-    RenderHeader() : RenderGrid()
-end sub
+    changed = replace or advanced
+    if malformedGroup
+        return {state:"partial", detail:"invalid_response", rows:rows, replace:replace, changed:changed, acceptedPage:invalid, exhausted:false, partialAdvanced:previousPartial or changed}
+    end if
+    exhausted = not advanced and not previousPartial and not pageEvidence.hasRestrictedRows
+    return {state:"complete", detail:"", rows:rows, replace:replace, changed:changed, acceptedPage:page, exhausted:exhausted, partialAdvanced:false}
+end function
 function AppendSearchRows(items as Object, group as Dynamic, listField as String, evidence as Object) as Boolean
     if Type(group) <> "roAssociativeArray" then return false
     rows = group[listField]
@@ -231,8 +233,12 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     uniqueRows = []
     MergeVodPageRows(uniqueRows, allowedRows)
     for each row in uniqueRows
-        row["_searchResultKind"] = listField
-        items.Push(row)
+        ' La etiqueta del resultado pertenece a búsqueda, no al dato del
+        ' proveedor. Dos grupos pueden referir el mismo objeto de origen.
+        resultRow = {}
+        resultRow.Append(row)
+        resultRow["_searchResultKind"] = listField
+        items.Push(resultRow)
     end for
     return validGroup and not malformedMember
 end function

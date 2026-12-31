@@ -12,6 +12,7 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "admission-payload" then return m.admissionPayload
     if value = "paged_restriction_shapes"
         return {resourceResult:{resourceList:[{contentId:"bad-object", restricted:{unknown:true}}, {contentId:"bad-array",isLock:["unknown"]}, {contentId:"bad-scalar",restricted:"unknown"},{contentId:"bad-lock-scalar",isLock:"false"}, {contentId:"locked",isLock:true}, {contentId:"next-valid",title:"Next valid row"}]}}
     end if
@@ -149,6 +150,7 @@ sub Main()
     CheckBlockedLaterPageContinuation()
     CheckSearchObserverRetirement()
     if IncludeOpenableIdentity() then CheckOpenableIdentity()
+    if IncludeAdmissionBoundary() then CheckAdmissionBoundary()
     print "FAILURES=";m.failures
 end sub
 
@@ -432,4 +434,38 @@ sub CheckOpenableIdentity()
     ConfigureFixture("search")
     OnSearchResp(ResultEvent(m.searchTask, "only_unopenable"))
     check_value("Only malformed identities are invalid response, not an empty successful search",true,m.gridState = "error" and m.errorCode = "invalid_response")
+end sub
+
+sub CheckAdmissionBoundary()
+    ConfigureFixture("search")
+    shared={contentId:"shared",title:"Shared"}
+    m.admissionPayload={resourceResult:{resourceList:[shared]},seriesResult:{seriesList:[shared]}}
+    owner=m.searchTask
+    OnSearchResp(ResultEvent(owner,"admission-payload"))
+    check_value("Search decorations never mutate provider row objects",true,shared._searchResultKind=invalid)
+    check_value("Same source identity preserves independent result kinds",true,m.items.Count()=2 and m.items[0]._searchResultKind="resourceList" and m.items[1]._searchResultKind="seriesList")
+    for each disposition in ["complete","partial","invalid"]
+        ConfigureFixture("search")
+        m.searchPage=1 : m.searchPendingPage=2 : m.gridIdx=0
+        m.rawItems=[{contentId:"retained",title:"Prior",_searchResultKind:"resourceList"}]
+        m.items=m.rawItems
+        published=m.items
+        incoming={contentId:"next",title:"Next"}
+        foreign={contentId:"foreign",title:"Foreign",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+        m.admissionPayload={resourceResult:{resourceList:[incoming,foreign]}}
+        if disposition="partial" then m.admissionPayload.seriesResult={seriesList:[false]}
+        if disposition="invalid" then m.admissionPayload={resourceResult:{resourceList:[foreign]}}
+        owner=m.searchTask
+        OnSearchResp(ResultEvent({key:"retired"},"admission-payload"))
+        check_value("Stale owner cannot admit "+disposition+" page",true,m.parseCount=0 and m.searchTask.IsSameNode(owner) and published.Count()=1)
+        OnSearchResp(ResultEvent(owner,"admission-payload"))
+        check_value("Published search list remains stable: "+disposition,true,published.Count()=1 and published[0].contentId="retained")
+        if disposition="complete"
+            check_value("Complete search commits only admissible rows and cursor",true,m.items.Count()=2 and m.items[1].contentId="next" and m.searchPage=2 and not m.searchPageFailed)
+        else if disposition="partial"
+            check_value("Partial search keeps valid additions without committing cursor",true,m.items.Count()=2 and m.items[1].contentId="next" and m.searchPage=1 and m.searchPageFailed)
+        else
+            check_value("Rejected scope leaves previously admitted rows and cursor",true,m.items.Count()=1 and m.items[0].contentId="retained" and m.searchPage=1 and m.searchPageFailed)
+        end if
+    end for
 end sub
