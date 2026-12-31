@@ -56,26 +56,26 @@ function BuildPlayerMenuRows() as Object
             end for
         end if
         rows.Push({ id: "playpause", label: "Reproducción",        val: playVal,   hasSub: false })
+        episode = m.top.episodeNavigation
+        if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
+            previousSeries = SafeStr(episode.previousSeriesId)
+            if previousSeries = "" then previousSeries = episode.seriesId
+            nextSeries = SafeStr(episode.nextSeriesId)
+            if nextSeries = "" then nextSeries = episode.seriesId
+            if episode.nextPending = true and nextSeries <> episode.seriesId then rows.Push({id:"nextEpisode",label:"Temporada siguiente",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:nextSeries,pending:true,direction:"next"}})
+            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,targetSeriesId:nextSeries,direction:"next"}})
+            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,targetSeriesId:previousSeries,direction:"previous"}})
+            if episode.previousPending = true and previousSeries <> episode.seriesId then rows.Push({id:"previousEpisode",label:"Temporada anterior",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:previousSeries,pending:true,direction:"previous"}})
+            if episode.listAvailable = true and CanRequestRetainedSeasonList(episode.contentId, episode.seriesId)
+                rows.Push({id:"episodeList",label:"Episodios",val:"Temporada actual",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,direction:"list",generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,rendererEpoch:m.video.playbackNoticeEpoch}})
+            end if
+        end if
         rows.Push({ id: "quality",   label: "Calidad de video",    val: qVal,      hasSub: qItems.Count() > 1 })
         rows.Push({ id: "audio",     label: "Audio",      val: audioVal,  hasSub: true })
         rows.Push({ id: "subs",      label: "Subtítulos",          val: subVal,    hasSub: true })
         rows.Push({ id: "subcfg",    label: "Tamaño y sincronización",  val: subCfgVal, hasSub: true })
         rows.Push({ id: "screen",    label: "Formato de pantalla", val: screenVal, hasSub: true })
         rows.Push({ id: "exit",      label: "Salir de reproducción",     val: "Volver",  hasSub: false })
-        episode = m.top.episodeNavigation
-        if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
-            if episode.listAvailable = true and CanRequestRetainedSeasonList(episode.contentId, episode.seriesId)
-                rows.Push({id:"episodeList",label:"Episodios",val:"Temporada actual",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,direction:"list",generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,rendererEpoch:m.video.playbackNoticeEpoch}})
-            end if
-            previousSeries = SafeStr(episode.previousSeriesId)
-            if previousSeries = "" then previousSeries = episode.seriesId
-            nextSeries = SafeStr(episode.nextSeriesId)
-            if nextSeries = "" then nextSeries = episode.seriesId
-            if SafeStr(episode.previousId) <> "" then rows.Push({id:"previousEpisode", label:"Episodio anterior", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.previousId,targetSeriesId:previousSeries,direction:"previous"}})
-            if episode.previousPending = true and previousSeries <> episode.seriesId then rows.Push({id:"previousEpisode",label:"Temporada anterior",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:previousSeries,pending:true,direction:"previous"}})
-            if episode.nextPending = true and nextSeries <> episode.seriesId then rows.Push({id:"nextEpisode",label:"Temporada siguiente",val:"Cargar episodios",hasSub:false,episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:"",targetSeriesId:nextSeries,pending:true,direction:"next"}})
-            if SafeStr(episode.nextId) <> "" then rows.Push({id:"nextEpisode", label:"Episodio siguiente", val:"Reproducir", hasSub:false, episode:{epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:episode.nextId,targetSeriesId:nextSeries,direction:"next"}})
-        end if
     end if
     return rows
 end function

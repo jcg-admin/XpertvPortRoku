@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green", "submenu-play-red", "panel-red", "panel-green", "episode-action", "badge-red", "badge-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green", "submenu-play-red", "panel-red", "panel-green", "episode-action", "episode-insert-red", "badge-red", "badge-green"].includes(phase),
   "Usage: node run_player_options.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -26,7 +26,7 @@ const pause = player.includes("TogglePlaybackPause(") ? (() => {
   return [routine(transport, "TogglePlaybackPause"), routine(transport, "PlaybackTransportAdmitted"), "sub FlashAV(message as String)\nend sub"];
 })() : [];
 const parts = [...pause,
-  `function CheckEpisodeMenuAction() as Boolean\nreturn ${phase === "episode-action"}\nend function`,
+  `function CheckEpisodeMenuAction() as Boolean\nreturn ${(phase === "episode-action" || phase === "episode-insert-red")}\nend function`,
   (phase === "panel-green" || phase.startsWith("badge-")) ? routine(player, "RenderTrackPanel") : "sub RenderTrackPanel()\nend sub",
   `function CheckTrackPanel() as Boolean\nreturn ${phase.startsWith("panel-") || phase.startsWith("badge-")}\nend function`,
   `function CheckTrackBadges() as Boolean\nreturn ${phase.startsWith("badge-")}\nend function`,
@@ -49,7 +49,7 @@ try {
   if (phase.startsWith("panel-")) expected.push(...Array(4).fill(phase === "panel-red" ? "FAIL" : "PASS"));
   if (phase === "panel-green") expected.push(...Array(3).fill("PASS"));
   if (phase.startsWith("badge-")) expected.push(...Array(7).fill("PASS"), ...Array(6).fill(phase === "badge-red" ? "FAIL" : "PASS"));
-  if (phase === "episode-action") expected.push("PASS","PASS");
+  if ((phase === "episode-action" || phase === "episode-insert-red")) expected.push("PASS","PASS", phase === "episode-insert-red" ? "FAIL" : "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
