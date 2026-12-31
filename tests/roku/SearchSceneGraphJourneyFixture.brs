@@ -1,7 +1,7 @@
 ' Fixture de Home: los controladores y el filtro se extraen de producción.
 ' Scene, Group, CallFunc y notificación de campos son del intérprete brs.
 ' No se dispone de KeyboardDialog, GetScene, Task de red ni renderizador Roku.
-x27 Los campos de escritura exclusiva de Dialog tampoco son modelados por brs.
+' Los campos de escritura exclusiva de Dialog tampoco son modelados por brs.
 ' Las filas entregadas a RenderGrid son observadas; no se validan píxeles.
 sub init()
     m.NAV = [{id:"vod"},{id:"search"}]
