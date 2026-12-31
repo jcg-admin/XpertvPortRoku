@@ -6328,7 +6328,11 @@ sub ChooseCat(i as Integer)
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
-    return HandleRemoteKey(key)
+    historyReturn = invalid
+    if key = "back" then historyReturn = HistoryArtworkReturnContext()
+    handled = HandleRemoteKey(key)
+    if handled and historyReturn <> invalid then ResumeReturnedHistoryArtwork(historyReturn)
+    return handled
 end function
 
 function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoch as Integer) as Object

@@ -129,6 +129,21 @@ sub OnHistoryArtworkDeadline(event as Object)
     if owner.timer.IsSameNode(sender) then RetireHistoryArtwork()
 end sub
 
+function HistoryArtworkReturnContext() as Dynamic
+    if m.NAV = invalid or m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return invalid
+    if m.NAV[m.navIdx].id <> "history" or m.historyScopeNeedsReload = true then return invalid
+    if m.historyRenderScope <> CurrentWatchScope() then return invalid
+    if m.vodDetailMode = "" and m.vodRetainedDetail = invalid and (m.player = invalid or not m.player.visible) then return invalid
+    return {scope:m.historyRenderScope,context:CurrentPortalCatalogContext()}
+end function
+
+sub ResumeReturnedHistoryArtwork(origin as Object)
+    if origin.scope <> CurrentWatchScope() or origin.context <> CurrentPortalCatalogContext() then return
+    if m.content = invalid or m.content.visible <> true or m.vodRetainedDetail <> invalid then return
+    if m.vodErrorActive = true then return
+    ResumeHistoryArtwork()
+end sub
+
 sub ResumeHistoryArtwork()
     if m.top.visible <> true or m.NAV = invalid then return
     if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return
