@@ -1,3 +1,12 @@
+function v4a21() as Dynamic
+    return {}
+end function
+function v4a21_activeKv() as String
+    return m.catalogVersion
+end function
+function v4a25() as Dynamic
+    return {portalCode:"provider"}
+end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
@@ -24,6 +33,7 @@ end sub
 sub MaybeEnterPending()
 end sub
 sub ArrangeCache()
+    m.catalogVersion="config-a"
     m.scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     m.NAV=[{id:"vod",vodCol:76177},{id:"vod",vodCol:76178},{id:"vod",vodCol:76180}]
     m.navIdx=0
@@ -232,6 +242,26 @@ sub Main()
     m.rawItems=[{contentId:"foreign",name:"Foreign",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
     RememberVodPageCache(key,802)
     check_value("Contradictory scoped row cannot replace last valid page",true,RestoreVodPageCache(803) and m.rawItems[0].contentId="private-page")
+    ArrangeCache()
+    key=CurrentVodPageCacheKey()
+    RememberVodPageCache(key,900)
+    m.catalogVersion="config-b"
+    check_value("A new provider configuration cannot restore prior presentation even with stable watch scope",false,RestoreVodPageCache(901))
+    for each outcome in ["response","error"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2
+        owner={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=owner
+        m.items=m.rawItems
+        m.catalogVersion="config-b"
+        if outcome="response"
+            OnVodPageResp({node:owner,GetRoSGNode:EventNode,GetData:EventData,payload:{assetList:[{contentId:"stale"}]}})
+        else
+            OnVodPageError({node:owner,GetRoSGNode:EventNode,GetData:EventData})
+        end if
+        check_value("Changed technical configuration retires " + outcome + " before presentation",true,m.itemTask=invalid and owner.detached=2 and m.parses=0 and m.items.Count()=0 and m.vodPage=0 and m.gridState="error")
+    end for
     print "FAILURES=";m.failures
 end sub
 

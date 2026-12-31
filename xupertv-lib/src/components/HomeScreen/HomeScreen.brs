@@ -769,6 +769,9 @@ end sub
 function CurrentVodPageCacheKey() as Dynamic
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return invalid
+    ' La persistencia local no identifica la configuración técnica.
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return invalid
     if m.NAV = invalid or m.categories = invalid then return invalid
     if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
     nav = m.NAV[m.navIdx]
@@ -778,7 +781,7 @@ function CurrentVodPageCacheKey() as Dynamic
     tag = m.categories[m.catIdx].tag
     if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
     if Len(tag) > 128 or nav.vodCol = invalid then return invalid
-    return FormatJson([scope,nav.id,nav.vodCol,tag])
+    return FormatJson([scope,catalogContext,nav.id,nav.vodCol,tag])
 end function
 
 function VodCacheFocusId(row as Dynamic) as String
