@@ -3112,3 +3112,16 @@ separado. Se conservan H01–H38, las 27 etiquetas y 19 claves,
 los estados vigentes y RTM VISTA PREVIA. No se adjudica
 aceptación, cualificación física ni promoción de un
 laboratorio por estas pruebas.
+
+Recepción técnica de LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, versión 2.0.73, corte
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``.
+Construcción técnica privada Modelo B PASS, expediente y
+huella SHA-256 comprobados en custodia privada.
+CI pública y Roku integral de ese OID en ejecución al
+registrar; no se concede aceptación. Admisión NOT_GRANTED;
+instalación, cualificación física y promoción NOT_RUN.
+RTM VISTA PREVIA. Se preservan los artefactos anteriores
+y no se modifican los criterios funcionales por esta recepción.

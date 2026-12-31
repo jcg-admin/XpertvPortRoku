@@ -1076,3 +1076,18 @@ en el backlog existente. No se cierra la revisión transversal
 UX-02/CAT-02/SEC-01 ni se concede aceptación. Admisión,
 instalación, cualificación física y promoción no acreditadas;
 RTM VISTA PREVIA y LAB-0014 NO-GO histórico intacto.
+
+Construcción técnica privada LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+XPR-ROKU-LAB-0030, versión 2.0.73, corresponde a
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``.
+Construcción privada Modelo B PASS y huella SHA-256 comprobada
+en el expediente privado del artefacto. No se publica el
+artefacto ni el expediente por este registro posterior.
+
+CI pública exacta y campaña Roku local en ejecución al
+registrar; no se transfieren resultados de cortes anteriores.
+Admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. El registro posterior no cambia el
+corte congelado ni exige reconstruirlo.
