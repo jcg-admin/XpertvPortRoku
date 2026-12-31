@@ -358,6 +358,20 @@ sub CheckHistoryArtworkVod()
     end for
 end sub
 
+sub CheckHistoryArtworkTypeChange()
+    for each mode in ["changed","lost","fallback"]
+        VodHistorySetup(false)
+        if mode="fallback" then m.rawItems[0].Delete("type")
+        StartHistoryArtworkHydration()
+        if m.requests.Count()=1
+            if mode="changed" then m.rawItems[0].type="0"
+            if mode="lost" then m.rawItems[0].Delete("type")
+            OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:{contentId:"title",type:"1",posterUrl:"https://fixture.invalid/late.jpg"}}))
+            check_value("VOD item type remains owned at application "+mode,mode="fallback",m.rawItems[0].posterUrl<>invalid)
+        end if
+    end for
+end sub
+
 sub CheckHistoryIdentityAlias()
     check_value("Observed integer alias is admitted without unrelated types",true,HistoryDescriptorIdentityType("roInteger") and not HistoryDescriptorIdentityType("Float") and not HistoryDescriptorIdentityType("Boolean"))
     boxed=CreateObject("roInt") : boxed.SetInt(17)

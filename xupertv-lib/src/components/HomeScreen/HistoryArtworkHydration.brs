@@ -95,6 +95,10 @@ function HistoryVodArtworkRowMissing(row as Dynamic, scope as String) as Boolean
     if not HasVodSeasonRestrictionShape(row) or IsLocked(row) then return false
     contentId = HistoryDescriptorId(row.contentId)
     if contentId = invalid or ImageUrlsForItem(row).Count() <> 0 then return false
+    if row.type <> invalid
+        evidence = HistoryDescriptorId(row.type)
+        if evidence <> "0" and evidence <> "1" then return false
+    end if
     if row._historySeriesMode = true and HistoryDescriptorId(row._historySeriesContentId) = invalid then return false
     count = 0
     for each other in m.rawItems
@@ -109,9 +113,10 @@ function HistoryArtworkVodTargets(scope as String) as Object
     targets = []
     for each row in m.rawItems
         if HistoryVodArtworkRowMissing(row,scope)
-            itemType = HistoryDescriptorId(row.type)
-            if itemType <> "0" and itemType <> "1" then itemType = "1"
-            targets.Push({contentId:HistoryDescriptorId(row.contentId),itemType:itemType,parent:HistoryDescriptorId(row._historySeriesContentId),episode:row._historySeriesMode=true})
+            typeEvidence = HistoryDescriptorId(row.type)
+            itemType = typeEvidence
+            if itemType = invalid then itemType = "1"
+            targets.Push({contentId:HistoryDescriptorId(row.contentId),itemType:itemType,typeEvidence:typeEvidence,parent:HistoryDescriptorId(row._historySeriesContentId),episode:row._historySeriesMode=true})
             if targets.Count() >= 3 then exit for
         end if
     end for
@@ -131,6 +136,12 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
     if data.type <> invalid and HistoryDescriptorId(data.type) <> target.itemType then return invalid
     if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
     if HistoryDescriptorId(row.contentId) <> target.contentId or (row._historySeriesMode=true) <> target.episode then return invalid
+    ' La evidencia explícita no se sustituye por el tipo de respaldo.
+    typeEvidence = HistoryDescriptorId(row.type)
+    if typeEvidence <> target.typeEvidence then return invalid
+    itemType = typeEvidence
+    if itemType = invalid then itemType = "1"
+    if itemType <> target.itemType then return invalid
     if target.episode
         if HistoryDescriptorId(row._historySeriesContentId) <> target.parent then return invalid
         verified = false
