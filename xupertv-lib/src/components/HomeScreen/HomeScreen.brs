@@ -3422,12 +3422,16 @@ sub ApplyVodFilter(keepSelection as Boolean)
     if m.NAV[m.navIdx].id = "home" and IsHomeShelf("history") then isHistory = true
     filtered = []
     for each it in m.rawItems
-        c = VodCodecForItem(it)
         keep = true
-        if m.vodFilter = "hide_hevc"
-            if c = "H.265/HEVC" then keep = false
-        else if m.vodFilter = "only_h264"
-            if c <> "H.264/AVC" then keep = false
+        ' El filtro de códec es VOD; el historial también contiene TV en vivo.
+        ' No ocultar esos canales ni iniciar el sondeo de códec de un título.
+        if not (isHistory and it._historyKind = "live")
+            c = VodCodecForItem(it)
+            if m.vodFilter = "hide_hevc"
+                if c = "H.265/HEVC" then keep = false
+            else if m.vodFilter = "only_h264"
+                if c <> "H.264/AVC" then keep = false
+            end if
         end if
         if isSearch
             if m.searchTypeFilter = "movies" and it._searchResultKind <> "resourceList" then keep = false

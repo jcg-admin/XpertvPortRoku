@@ -169,6 +169,7 @@ sub Main()
     if IncludeHistoryOwnerCase() then CheckHistoryOwner()
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
     if IncludeArtworkRestart() then CheckHistoryArtworkRestart()
+    if IncludeHistoryFilter() then CheckHistoryCodecFilter()
     if IncludeLegacyRestrictionsCase() then CheckLegacyRestrictions()
     if IncludeRestrictionShapeCase() then CheckRestrictionShapeContract()
     if IncludeHistoryScopeCase()
@@ -400,4 +401,45 @@ sub CheckHistoryArtworkRestart()
     check_value("Reopen under another provider cannot see history or progress",true,HistoryItems().Count()=0 and ReadVodWatchSnapshot().Count()=0)
     m.historyScope=scope
     check_value("Returning verified scope recovers same history and progress",true,HistoryItems().Count()=2 and ReadVodWatchSnapshot().Count()=1)
+end sub
+
+
+function VodCodecForItem(item as Object) as String
+    if m.fixtureCodecs=invalid then return ""
+    code=m.fixtureCodecs[ItemCode(item)]
+    if code=invalid then return ""
+    return code
+end function
+
+function IsHomeShelf(kind = "continue" as String) as Boolean
+    return false
+end function
+
+sub EnsureRowVisible()
+end sub
+
+sub CheckHistoryCodecFilter()
+    m.registry.data={}
+    HistoryAdd({channelCode:"Live",name:"Live"},"live",true)
+    HistoryAdd({contentId:"unknown",name:"Unknown"},"vod")
+    HistoryAdd({contentId:"hevc",name:"HEVC"},"vod")
+    HistoryAdd({contentId:"avc",name:"AVC"},"vod")
+    m.fixtureCodecs={avc:"H.264/AVC",hevc:"H.265/HEVC"}
+    m.NAV=[{id:"history"}] : m.navIdx=0 : m.gridIdx=0 : m.rowOffset=0
+    m.rawItems=HistoryItems() : m.items=[]
+    m.vodFilter="only_h264"
+    ApplyVodFilter(false)
+    check_value("H264-only history retains Live beside admitted H264",true,m.items.Count()=2 and m.items[0].contentId="avc" and m.items[1].channelCode="Live")
+    check_value("Filter never changes the four persisted history rows",4,HistoryItems().Count())
+    m.vodFilter="hide_hevc"
+    ApplyVodFilter(false)
+    check_value("Hide HEVC filters only known HEVC and keeps others",true,m.items.Count()=3 and m.items[0].contentId="avc" and m.items[1].contentId="unknown" and m.items[2].channelCode="Live")
+    m.vodFilter="all"
+    ApplyVodFilter(false)
+    check_value("All filter restores the exact saved rows",4,m.items.Count())
+    m.registry.data={}
+    HistoryAdd({channelCode:"Live",name:"Live"},"live",true)
+    m.rawItems=HistoryItems() : m.items=[] : m.vodFilter="only_h264"
+    ApplyVodFilter(false)
+    check_value("A Live-only saved history remains visible under H264-only",true,m.gridState="ready" and m.items.Count()=1 and m.items[0].channelCode="Live")
 end sub
