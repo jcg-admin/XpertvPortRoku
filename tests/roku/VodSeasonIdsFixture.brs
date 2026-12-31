@@ -96,24 +96,25 @@ sub Main()
     m.vodErrorActive = false
     m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
     m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
-    StartVodDetailRequest("series-root","0")
+    m.vodDetailReqType = "0"
+    StartVodDetailRequest("series-root", "0")
     listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"embedded-locked",seasonNumber:1,isLock:true},{contentId:"embedded-restricted",seasonNumber:1,restricted:"1"},{contentId:"chapter-one",seasonNumber:1,posterUrl:"episode-art"},{contentId:"embedded-malformed",seasonNumber:1,restricted:{bad:true}}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
-    OnVodDetailResp(Reply(m.detailTask, listing))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, listing))
     check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
     check_value("Only the eligible embedded chapter stays available without a request", true, m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]" and m.vodDetailSeasons[0].episodes[0].posterUrl = "episode-art")
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    retired = m.detailTask
+    retired = m.vodDetailRequestOwner
     check_value("Selecting a season requests its ID, not a chapter ID", true, retired <> invalid and m.requests.Peek() = "season-two")
     HandleVodDetailKey("up")
     if retired <> invalid then OnVodDetailResp(Reply(retired,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"stale"}]}}))
-    check_value("Cancel releases the transfer and its late response cannot publish", true, retired <> invalid and retired.control = "STOP" and m.detailTask = invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
+    check_value("Cancel releases the transfer and its late response cannot publish", true, retired <> invalid and retired.control = "STOP" and m.vodDetailRequestOwner = invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
     HandleVodDetailKey("OK")
-    retry = m.detailTask
+    retry = m.vodDetailRequestOwner
     if retry <> invalid then OnVodDetailResp(Reply(retry,{assetData:{contentId:"other-season",simpleProgramList:[{contentId:"wrong"}]}}))
     check_value("A mismatched response leaves the selected season retryable", true, retry <> invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
     HandleVodDetailKey("OK")
-    current = m.detailTask
+    current = m.vodDetailRequestOwner
     if current <> invalid then OnVodDetailResp(Reply(current,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"chapter-two"},{contentId:"blocked-chapter",restricted:"1"}]}}))
     check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two" and m.vodDetailSeasons[1].episodes[0].posterUrl = "https://fixture.invalid/image")
     if current <> invalid
@@ -131,7 +132,7 @@ sub Main()
         HandleVodDetailKey("up")
         HandleVodDetailKey("right")
         HandleVodDetailKey("OK")
-        closing = m.detailTask
+        closing = m.vodDetailRequestOwner
         HandleVodDetailKey("back")
         if closing <> invalid then OnVodDetailResp(Reply(closing,{assetData:{contentId:"season-three",simpleProgramList:[{contentId:"late-on-close"}]}}))
         check_value("Closing a series retires its pending season without reopening detail", true, closing <> invalid and closing.control = "STOP" and m.vodDetailMode = "" and m.vodSeasonRequest = invalid and m.vodDetailSeasons[2].episodes.Count() = 0)
@@ -141,8 +142,9 @@ sub Main()
     end if
     m.vodDetailMode = "movie"
     m.vodDetailItem = {contentId:"synthetic-private", synopsis:"synthetic-private fallback"}
+    m.vodDetailReqType = "1"
     StartVodDetailRequest("synthetic-private", "1")
-    OnVodDetailResp(Reply(m.detailTask, {assetData:{description:"  "}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, {assetData:{description:"  "}}))
     CheckSeasonEpisodeFocus()
     if IncludeDuplicateSeasonDirectory() then CheckDuplicateSeasonDirectory()
     if IncludeEmptySeasonFocus() then CheckEmptySeasonFocus()
@@ -193,8 +195,9 @@ sub CheckDuplicateSeasonDirectory()
     m.vodDetailSeasonIdx = 0
     m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = []
+    m.vodDetailReqType = "0"
     StartVodDetailRequest("selected-season", "0")
-    firstOwner = m.detailTask
+    firstOwner = m.vodDetailRequestOwner
     listing = {assetData:{simpleProgramList:[{contentId:"loaded-chapter",seasonNumber:2}],sameSeasonSeriesList:[{contentId:"selected-season",seasonNumber:2},{contentId:"selected-season",seasonNumber:2},{contentId:"other-season",seasonNumber:3}]}}
     OnVodDetailResp(Reply(firstOwner, listing))
     for each season in m.vodDetailSeasons
@@ -219,7 +222,7 @@ sub CheckEmptySeasonFocus()
         {seasonId:"available-season",loaded:true,episodes:[{contentId:"chapter-available"}]}
     ]
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask, {assetData:{contentId:"empty-season",simpleProgramList:[]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, {assetData:{contentId:"empty-season",simpleProgramList:[]}}))
     check_value("An empty season response leaves focus on the season row", "seasons", m.vodDetailRegion)
     count = m.requests.Count()
     HandleVodDetailKey("down")
@@ -236,12 +239,12 @@ sub CheckMalformedSeasonCanRetry()
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = [{seasonId:"season-malformed-case",loaded:false,episodes:[]},{seasonId:"season-restricted-case",loaded:false,episodes:[]}]
     HandleVodDetailKey("OK")
-    first = m.detailTask
+    first = m.vodDetailRequestOwner
     bad = [17,{contentId:{nested:"bad"}},{contentId:"ambiguous",restricted:{nested:"bad"}}]
     OnVodDetailResp(Reply(first, {assetData:{contentId:"season-malformed-case",simpleProgramList:bad}}))
     check_value("A nonempty malformed episode list stays retryable and keeps season focus", true, m.vodDetailSeasons[0].failed and not m.vodDetailSeasons[0].loaded and m.vodDetailSeasons[0].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
     HandleVodDetailKey("OK")
-    retry = m.detailTask
+    retry = m.vodDetailRequestOwner
     check_value("OK starts a fresh task for the same selected season", true, retry <> invalid and not retry.IsSameNode(first) and m.requests.Peek() = "season-malformed-case")
     if retry <> invalid
         OnVodDetailResp(Reply(first, {assetData:{simpleProgramList:[{contentId:"retired"}]}}))
@@ -251,7 +254,7 @@ sub CheckMalformedSeasonCanRetry()
     m.vodDetailRegion = "seasons"
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"blocked",isLock:true}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, {assetData:{simpleProgramList:[{contentId:"blocked",isLock:true}]}}))
     check_value("A correctly restricted episode stays hidden and does not force retry", true, m.vodDetailSeasons[1].loaded and not m.vodDetailSeasons[1].failed and m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailRegion = "seasons")
 end sub
 
@@ -264,18 +267,19 @@ sub CheckEpisodeArtworkFallback()
     m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = []
     m.vodDetailLoading = false
+    m.vodDetailReqType = "0"
     StartVodDetailRequest("art-title", "0")
-    OnVodDetailResp(Reply(m.detailTask, {assetData:{posterUrl:"title-art",simpleProgramList:[{contentId:"artless",seasonNumber:1},{contentId:"specific",seasonNumber:1,posterUrl:"chapter-art"},{contentId:"blocked",seasonNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"art-title",seasonNumber:1},{contentId:"art-season",seasonNumber:2},{contentId:"no-art-season",seasonNumber:3}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, {assetData:{posterUrl:"title-art",simpleProgramList:[{contentId:"artless",seasonNumber:1},{contentId:"specific",seasonNumber:1,posterUrl:"chapter-art"},{contentId:"blocked",seasonNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"art-title",seasonNumber:1},{contentId:"art-season",seasonNumber:2},{contentId:"no-art-season",seasonNumber:3}]}}))
     check_value("Missing chapter artwork inherits owned title detail artwork", "title-art", m.vodDetailSeasons[0].episodes[0].posterUrl)
     check_value("Chapter own artwork and restrictions remain authoritative", true, m.vodDetailSeasons[0].episodes.Count() = 2 and m.vodDetailSeasons[0].episodes[1].posterUrl = "chapter-art")
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"art-season",posterUrl:"season-art",simpleProgramList:[{contentId:"season-chapter"}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"art-season",posterUrl:"season-art",simpleProgramList:[{contentId:"season-chapter"}]}}))
     check_value("Remote season art precedes title fallback", "season-art", m.vodDetailSeasons[1].episodes[0].posterUrl)
     HandleVodDetailKey("up")
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"no-art-season",simpleProgramList:[{contentId:"another-chapter"}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"no-art-season",simpleProgramList:[{contentId:"another-chapter"}]}}))
     check_value("Remote season without artwork inherits retained title detail", "title-art", m.vodDetailSeasons[2].episodes[0].posterUrl)
 end sub
 
@@ -288,8 +292,9 @@ sub CheckSeasonOrder()
     m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = []
     m.vodDetailLoading = false
+    m.vodDetailReqType = "0"
     StartVodDetailRequest("season-ten", "0")
-    OnVodDetailResp(Reply(m.detailTask, {assetData:{simpleProgramList:[{contentId:"chapter-ten",seasonNumber:10}],sameSeasonSeriesList:[{contentId:"season-ten",seasonNumber:10},{contentId:"season-two",seasonNumber:2},{contentId:"season-unknown"},{contentId:"season-one",seasonNumber:1},{contentId:"season-three",seasonNumber:"03"},{contentId:"season-special",seasonNumber:"Especial"},{contentId:"season-restricted",seasonNumber:4,isLock:true}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, {assetData:{simpleProgramList:[{contentId:"chapter-ten",seasonNumber:10}],sameSeasonSeriesList:[{contentId:"season-ten",seasonNumber:10},{contentId:"season-two",seasonNumber:2},{contentId:"season-unknown"},{contentId:"season-one",seasonNumber:1},{contentId:"season-three",seasonNumber:"03"},{contentId:"season-special",seasonNumber:"Especial"},{contentId:"season-restricted",seasonNumber:4,isLock:true}]}}))
     ids = []
     for each season in m.vodDetailSeasons
         ids.Push(season.seasonId)
@@ -301,7 +306,7 @@ sub CheckSeasonOrder()
     end for
     check_value("Reordering does not detach cached chapters or admit locked seasons", true, found and ids.Count() = 6)
     HandleVodDetailKey("OK")
-    check_value("Opening the first visible season resolves its actual ID", true, m.detailTask <> invalid and m.requests.Peek() = "season-one")
+    check_value("Opening the first visible season resolves its actual ID", true, m.vodDetailRequestOwner <> invalid and m.requests.Peek() = "season-one")
 end sub
 
 sub CheckEpisodeOrder()
@@ -312,9 +317,10 @@ sub CheckEpisodeOrder()
     m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = [] : m.vodSeasonRequest = invalid
+    m.vodDetailReqType = "0"
     StartVodDetailRequest("series-root", "0")
     data = {assetData:{simpleProgramList:[{contentId:"ten",seasonNumber:1,seriesNumber:10},{contentId:"unknown",seasonNumber:1},{contentId:"two",seasonNumber:1,seriesNumber:"02"},{contentId:"same-number",seasonNumber:1,episodeNumber:2},{contentId:"locked",seasonNumber:1,episodeNumber:1,isLock:true}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"second-season",seasonNumber:2}]}}
-    OnVodDetailResp(Reply(m.detailTask, data))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner, data))
     ids = []
     for each ep in m.vodDetailSeasons[0].episodes
         ids.Push(ep.contentId)
@@ -322,7 +328,7 @@ sub CheckEpisodeOrder()
     check_value("Embedded chapters sort by numeric number with stable equal and unknown order", "two,same-number,ten,unknown", ids.Join(","))
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second-season",simpleProgramList:[{contentId:"later",seriesNumber:10},{contentId:"earlier",episodeNumber:3}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"second-season",simpleProgramList:[{contentId:"later",seriesNumber:10},{contentId:"earlier",episodeNumber:3}]}}))
     ids = []
     for each ep in m.vodDetailSeasons[1].episodes
         ids.Push(ep.contentId)
@@ -345,12 +351,12 @@ sub CheckHorizontalRail()
     HandleVodDetailKey("right")
     check_value("Right changes selected season without loading it", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "seasons" and m.requests.Count() = 0)
     HandleVodDetailKey("down")
-    request = m.detailTask
+    request = m.vodDetailRequestOwner
     correct = false
     if request <> invalid then correct = m.requests.Peek() = "second"
     check_value("Down loads the selected season ID", true, correct)
     HandleVodDetailKey("right")
-    check_value("Moving right cancels the old request", true, m.detailTask = invalid and m.vodDetailSeasonIdx = 2)
+    check_value("Moving right cancels the old request", true, m.vodDetailRequestOwner = invalid and m.vodDetailSeasonIdx = 2)
     if request <> invalid then OnVodDetailResp(Reply(request,{assetData:{simpleProgramList:[{contentId:"late"}]}}))
     check_value("The retired response cannot populate a different season", true, m.vodDetailSeasons[1].episodes.Count() = 0 and m.vodDetailSeasons[2].episodes.Count() = 1)
     HandleVodDetailKey("OK")
@@ -376,44 +382,44 @@ sub CheckMetadataCache()
     m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
     title = {contentId:"title",programType:"teleplay"}
     OpenVodDetail(title)
-    stale = m.detailTask
+    stale = m.vodDetailRequestOwner
     data = {assetData:{title:"Series title",simpleProgramList:[{contentId:"first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"title",seasonNumber:1},{contentId:"second",seasonNumber:2}]}}
     OnVodDetailResp(Reply(stale,data))
     check_value("First series metadata uses the service", 1, m.requests.Count())
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
     check_value("First season request admits its exact child", "second-episode", m.vodDetailSeasons[1].episodes[0].contentId)
     m.vodDetailSeasons[1].episodes[0].name = "mutated"
     CloseVodDetail()
     OpenVodDetail(title)
-    check_value("Reopen same scoped title uses retained metadata with no request", true, m.requests.Count() = 2 and m.detailTask = invalid and m.vodDetailData <> invalid)
-    if m.detailTask <> invalid then OnVodDetailResp(Reply(m.detailTask,data))
+    check_value("Reopen same scoped title uses retained metadata with no request", true, m.requests.Count() = 2 and m.vodDetailRequestOwner = invalid and m.vodDetailData <> invalid)
+    if m.vodDetailRequestOwner <> invalid then OnVodDetailResp(Reply(m.vodDetailRequestOwner,data))
     check_value("Reopened series still identifies its two seasons", 2, m.vodDetailSeasons.Count())
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    check_value("Reopen same season takes no additional request", true, m.requests.Count() = 2 and m.detailTask = invalid)
-    if m.detailTask <> invalid then OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
+    check_value("Reopen same season takes no additional request", true, m.requests.Count() = 2 and m.vodDetailRequestOwner = invalid)
+    if m.vodDetailRequestOwner <> invalid then OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"second",simpleProgramList:[{contentId:"second-episode",name:"Second episode"}]}}))
     check_value("Cached episode is isolated from later row mutation", "Second episode", m.vodDetailSeasons[1].episodes[0].name)
     CloseVodDetail()
     m.testScope = "v1:" + String(64, "b")
     OpenVodDetail(title)
-    check_value("Changed scope requests its own metadata", true, m.detailTask <> invalid)
-    old = m.detailTask
+    check_value("Changed scope requests its own metadata", true, m.vodDetailRequestOwner <> invalid)
+    old = m.vodDetailRequestOwner
     m.testScope = "v1:" + String(64, "c")
     OnVodDetailResp(Reply(old,data))
     check_value("Metadata response after scope change cannot publish", true, m.vodDetailData = invalid and m.vodDetailSeasons.Count() = 0)
     CloseVodDetail()
     m.testScope = "v1:" + String(64, "a")
     OpenVodDetail(title)
-    check_value("Returning to retired scope cannot reuse old entries", true, m.detailTask <> invalid)
+    check_value("Returning to retired scope cannot reuse old entries", true, m.vodDetailRequestOwner <> invalid)
     OnVodDetailResp(Reply(stale,data))
-    check_value("Late old task cannot consume the replacement task", true, m.detailTask <> invalid and m.vodDetailData = invalid)
+    check_value("Late old task cannot consume the replacement task", true, m.vodDetailRequestOwner <> invalid and m.vodDetailData = invalid)
     CloseVodDetail()
     m.NAV = [{id:"movies"}]
     movie = {contentId:"movie",programType:"movie"}
     OpenVodDetail(movie)
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie",name:"A movie",description:"A synopsis",url:"https://fixture.invalid/video.m3u8",license:{token:"private-marker"},posterUrl:"https://fixture.invalid/image.jpg"}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"movie",name:"A movie",description:"A synopsis",url:"https://fixture.invalid/video.m3u8",license:{token:"private-marker"},posterUrl:"https://fixture.invalid/image.jpg"}}))
     serialized = FormatJson(m.vodMetadataCache)
     check_value("Only approved display metadata survives in retained cache", true, Instr(1,serialized,"private-marker") = 0 and Instr(1,serialized,"video.m3u8") = 0 and Instr(1,serialized,"A synopsis") > 0)
     CloseVodDetail()
@@ -425,34 +431,34 @@ sub CheckMetadataCache()
         entry.at = entry.at - 121
     end for
     OpenVodDetail(movie)
-    check_value("Expired metadata starts a fresh request", true, m.detailTask <> invalid and m.requests.Count() = count + 1)
-    OnVodDetailError(Reply(m.detailTask,invalid))
-    check_value("Error retry goes directly to the service", true, m.detailTask <> invalid and m.requests.Count() = count + 2)
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie",description:"New synopsis"}}))
+    check_value("Expired metadata starts a fresh request", true, m.vodDetailRequestOwner <> invalid and m.requests.Count() = count + 1)
+    OnVodDetailError(Reply(m.vodDetailRequestOwner,invalid))
+    check_value("Error retry goes directly to the service", true, m.vodDetailRequestOwner <> invalid and m.requests.Count() = count + 2)
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"movie",description:"New synopsis"}}))
     CloseVodDetail()
     OpenVodDetail(movie)
-    check_value("A fresh admitted response replaces the expired snapshot", true, m.detailTask = invalid and m.vodDetailData.description = "New synopsis")
+    check_value("A fresh admitted response replaces the expired snapshot", true, m.vodDetailRequestOwner = invalid and m.vodDetailData.description = "New synopsis")
     CloseVodDetail()
     for i = 1 to 5
         id = "movie-" + i.ToStr()
         OpenVodDetail({contentId:id})
-        OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:id,description:"Another synopsis"}}))
+        OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:id,description:"Another synopsis"}}))
         CloseVodDetail()
     end for
     check_value("Cache never retains more than four entries", 4, m.vodMetadataCache.Count())
     OpenVodDetail({contentId:"movie-1"})
-    check_value("Least recently written entry was evicted", true, m.detailTask <> invalid)
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"movie-1",description:String(8193,"x")}}))
+    check_value("Least recently written entry was evicted", true, m.vodDetailRequestOwner <> invalid)
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"movie-1",description:String(8193,"x")}}))
     CloseVodDetail()
     OpenVodDetail({contentId:"movie-1"})
-    check_value("Oversized field is not retained", true, m.detailTask <> invalid)
+    check_value("Oversized field is not retained", true, m.vodDetailRequestOwner <> invalid)
     CloseVodDetail()
     m.NAV = [{id:"series"}]
     OpenVodDetail({contentId:"other-series",programType:"teleplay"})
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{simpleProgramList:[{contentId:"other-first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"other-series",seasonNumber:1},{contentId:"other-second",seasonNumber:2}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{simpleProgramList:[{contentId:"other-first",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"other-series",seasonNumber:1},{contentId:"other-second",seasonNumber:2}]}}))
     HandleVodDetailKey("right")
     HandleVodDetailKey("OK")
-    OnVodDetailResp(Reply(m.detailTask,{assetData:{contentId:"other-second",_homeContinueScope:"v1:"+String(64,"b"),simpleProgramList:[{contentId:"foreign-episode"}]}}))
+    OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"other-second",_homeContinueScope:"v1:"+String(64,"b"),simpleProgramList:[{contentId:"foreign-episode"}]}}))
     season = m.vodDetailSeasons[1]
     check_value("Season with contradictory ownership marker cannot publish",true,season.failed=true and season.episodes.Count()=0)
     check_value("Foreign season metadata cannot enter cache",true,Instr(1,FormatJson(m.vodMetadataCache),"foreign-episode")=0)
@@ -461,7 +467,7 @@ sub CheckMetadataCache()
     projected = VodCacheMetadataRow({contentId:"restored-page",programType:"movie",type:"1",contentVersion:"version-2",url:"https://fixture.invalid/stream.m3u8",license:{token:"private"}},false)
     restored = ParseJson(FormatJson(projected))
     OpenVodDetail(restored)
-    check_value("Projected restored page opens fresh detail by exact identity", true,m.detailTask <> invalid and m.requests[m.requests.Count()-1]="restored-page" and m.vodDetailReqType="1" and restored.url=invalid and restored.license=invalid)
+    check_value("Projected restored page opens fresh detail by exact identity", true,m.vodDetailRequestOwner <> invalid and m.requests[m.requests.Count()-1]="restored-page" and m.vodDetailReqType="1" and restored.url=invalid and restored.license=invalid)
 
 
 end sub
@@ -473,43 +479,43 @@ sub CheckDetailCoalescing()
     m.vodDetailOverlay={GetChildren:Children,RemoveChildren:RemoveChildren}
     movie={contentId:"same",programType:"movie",contentVersion:"v1"}
     OpenVodDetail(movie)
-    first=m.detailTask
+    first=m.vodDetailRequestOwner
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"movie",contentVersion:"v1"})
-    check_value("Duplicate opening retains the exact existing request",true,m.requests.Count()=count and first.IsSameNode(m.detailTask) and first.control="RUN")
-    old=m.detailTask
+    check_value("Duplicate opening retains the exact existing request",true,m.requests.Count()=count and first.IsSameNode(m.vodDetailRequestOwner) and first.control="RUN")
+    old=m.vodDetailRequestOwner
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"movie",contentVersion:"v2"})
-    check_value("Changed version retires and opens a fresh request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
-    latest=m.detailTask
+    check_value("Changed version retires and opens a fresh request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.vodDetailRequestOwner))
+    latest=m.vodDetailRequestOwner
     OnVodDetailResp(Reply(old,{assetData:{description:"Stale"}}))
-    check_value("Retired version cannot consume its successor",true,m.detailTask.IsSameNode(latest) and m.vodDetailData=invalid)
+    check_value("Retired version cannot consume its successor",true,m.vodDetailRequestOwner.IsSameNode(latest) and m.vodDetailData=invalid)
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
     check_value("Same title ID with a distinct detail kind is not coalesced",true,m.requests.Count()=count+1 and m.vodDetailReqType="0")
-    old=m.detailTask
+    old=m.vodDetailRequestOwner
     m.testScope="v1:"+String(64,"b")
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
-    check_value("Changed technical context cannot reuse prior request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
-    old=m.detailTask
+    check_value("Changed technical context cannot reuse prior request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.vodDetailRequestOwner))
+    old=m.vodDetailRequestOwner
     CloseVodDetail()
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
-    check_value("Closing and reopening explicitly starts a new request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
-    old=m.detailTask
+    check_value("Closing and reopening explicitly starts a new request",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.vodDetailRequestOwner))
+    old=m.vodDetailRequestOwner
     count=m.requests.Count()
     OnVodDetailError(Reply(old,invalid))
-    check_value("Owned error still admits the existing explicit retry",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.detailTask))
-    retry=m.detailTask
+    check_value("Owned error still admits the existing explicit retry",true,m.requests.Count()=count+1 and old.control="STOP" and not old.IsSameNode(m.vodDetailRequestOwner))
+    retry=m.vodDetailRequestOwner
     count=m.requests.Count()
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
-    check_value("Duplicate opening cannot displace the active error retry",true,m.requests.Count()=count and retry.IsSameNode(m.detailTask))
-    old=m.detailTask
+    check_value("Duplicate opening cannot displace the active error retry",true,m.requests.Count()=count and retry.IsSameNode(m.vodDetailRequestOwner))
+    old=m.vodDetailRequestOwner
     OnVodDetailResp(Reply(old,{assetData:{contentId:"same",sameSeasonSeriesList:[{contentId:"same",seasonNumber:1},{contentId:"second",seasonNumber:2}]}}))
     m.vodDetailSeasonIdx=1
     EnterVodSeasonEpisodes()
-    season=m.detailTask
+    season=m.vodDetailRequestOwner
     check_value("Season owns a different request from primary detail",true,season<>invalid and m.vodSeasonRequest<>invalid)
     OpenVodDetail({contentId:"same",programType:"teleplay",contentVersion:"v2"})
     check_value("Primary detail opening retires rather than coalesces season task",true,season.control="STOP" and m.vodSeasonRequest=invalid)
@@ -575,7 +581,7 @@ sub CheckMetadataProviderCache()
     check_value("B misses its new season without deleting A",true,ReadVodMetadataCache(bSeason)=invalid and m.vodMetadataCache.Count()=2)
     m.NAV=[{id:"series"}]
     OpenVodDetail(title)
-    check_value("Opening same series on B goes to provider, not A detail",true,m.detailTask<>invalid and m.vodDetailData=invalid)
+    check_value("Opening same series on B goes to provider, not A detail",true,m.vodDetailRequestOwner<>invalid and m.vodDetailData=invalid)
     CloseVodDetail()
     RememberVodMetadataCache(season,{contentId:"season-a",simpleProgramList:[{contentId:"retired-write"}]})
     m.fixtureProviderConfig.kv = "A"
@@ -594,53 +600,53 @@ sub CheckDetailProvider()
     m.vodMetadataCache=invalid
     title={contentId:"same-provider-title",programType:"teleplay"}
     OpenVodDetail(title)
-    first=m.detailTask
+    first=m.vodDetailRequestOwner
     m.fixtureProviderSession.token="renewed"
     OpenVodDetail(title)
-    check_value("Token renewal coalesces same provider detail",true,first.IsSameNode(m.detailTask))
+    check_value("Token renewal coalesces same provider detail",true,first.IsSameNode(m.vodDetailRequestOwner))
     m.fixtureProviderConfig.kv="B"
     OpenVodDetail(title)
-    nextTask=m.detailTask
+    nextTask=m.vodDetailRequestOwner
     check_value("Same scope and title but different config starts successor",true,first.control="STOP" and not first.IsSameNode(nextTask))
     data={assetData:{contentId:"same-provider-title",sameSeasonSeriesList:[{contentId:"same-provider-title",seasonNumber:1},{contentId:"second-provider-season",seasonNumber:2}]}}
     OnVodDetailResp(Reply(first,data))
-    check_value("First provider terminal cannot consume replacement",true,m.detailTask<>invalid and m.vodDetailData=invalid)
+    check_value("First provider terminal cannot consume replacement",true,m.vodDetailRequestOwner<>invalid and m.vodDetailData=invalid)
     CloseVodDetail()
     m.vodMetadataCache=invalid
     OpenVodDetail(title)
-    owner=m.detailTask
+    owner=m.vodDetailRequestOwner
     m.fixtureProviderConfig.kv="C"
     OnVodDetailResp(Reply(owner,data))
-    check_value("Owned response after provider changes is not published",true,owner.control="STOP" and m.detailTask=invalid and m.vodDetailData=invalid and not m.vodDetailLoading)
+    check_value("Owned response after provider changes is not published",true,owner.control="STOP" and m.vodDetailRequestOwner=invalid and m.vodDetailData=invalid and not m.vodDetailLoading)
     CloseVodDetail()
     m.vodMetadataCache=invalid
     OpenVodDetail(title)
-    owner=m.detailTask
+    owner=m.vodDetailRequestOwner
     count=m.requests.Count()
     m.fixtureProviderConfig.kv="D"
     OnVodDetailError(Reply(owner,invalid))
-    check_value("Retired provider error cannot trigger a retry",true,owner.control="STOP" and m.detailTask=invalid and m.requests.Count()=count)
+    check_value("Retired provider error cannot trigger a retry",true,owner.control="STOP" and m.vodDetailRequestOwner=invalid and m.requests.Count()=count)
     CloseVodDetail()
     OpenVodDetail(title)
-    if m.detailTask<>invalid then OnVodDetailResp(Reply(m.detailTask,data))
+    if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(Reply(m.vodDetailRequestOwner,data))
     m.vodDetailSeasonIdx=1
     EnterVodSeasonEpisodes()
-    seasonTask=m.detailTask
+    seasonTask=m.vodDetailRequestOwner
     m.fixtureProviderConfig.kv="E"
     OnVodDetailResp(Reply(seasonTask,{assetData:{contentId:"second-provider-season",simpleProgramList:[{contentId:"retired-episode"}]}}))
     admitted=false
     if m.vodDetailSeasons.Count()>1 then admitted=m.vodDetailSeasons[1].loaded=true
-    check_value("Retired provider season cannot publish episodes",true,not admitted and m.vodSeasonRequest=invalid and m.detailTask=invalid and seasonTask.control="STOP")
+    check_value("Retired provider season cannot publish episodes",true,not admitted and m.vodSeasonRequest=invalid and m.vodDetailRequestOwner=invalid and seasonTask.control="STOP")
     CloseVodDetail()
     m.fixtureProviderConfig=invalid
     count=m.requests.Count()
     OpenVodDetail(title)
-    check_value("Unavailable provider cannot start detail request",true,m.detailTask=invalid and m.requests.Count()=count and not m.vodDetailLoading)
+    check_value("Unavailable provider cannot start detail request",true,m.vodDetailRequestOwner=invalid and m.requests.Count()=count and not m.vodDetailLoading)
     CloseVodDetail()
     m.fixtureProviderConfig={kv:"F"}
     OpenVodDetail(title)
-    retained=m.detailTask
+    retained=m.vodDetailRequestOwner
     CloseVodDetail()
     OnVodDetailError(Reply(retained,invalid))
-    check_value("Explicit cancellation leaves late error inert",true,retained.control="STOP" and m.detailTask=invalid and m.vodDetailMode="")
+    check_value("Explicit cancellation leaves late error inert",true,retained.control="STOP" and m.vodDetailRequestOwner=invalid and m.vodDetailMode="")
 end sub

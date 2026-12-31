@@ -31,7 +31,7 @@ sub StartVodDetailPlayback(choice = "start" as String)
 end sub
 sub ResetWarning()
     m.starts = 0
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
     m.detailProbeTask = invalid
     m.vodDetailMode = "movie"
     m.vodDetailOverlay = {visible:true, GetChildren:FixtureChildren, RemoveChildren:RemoveChildren}

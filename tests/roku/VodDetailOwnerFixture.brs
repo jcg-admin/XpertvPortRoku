@@ -52,8 +52,9 @@ function Tern(c as Boolean, yes as String, no as String) as String
 end function
 sub ResetDetail()
     m.NAV = [{id:"movies"}] : m.navIdx = 0
-    m.detailTask = FixtureTask("current")
-    m.vodDetailTaskCatalogContext = CurrentPortalCatalogContext()
+    m.vodDetailRequestOwner = FixtureTask("current")
+    m.vodDetailRequestOwner.CallFunc = FixtureDetailRequestCall
+    m.vodDetailRequestOwner.ticket={contentId:"current",itemType:"1",scope:CurrentWatchScope(),catalogContext:CurrentPortalCatalogContext()}
     m.vodDetailData = {title:"current"}
     m.vodDetailItem = {contentId:"current"}
     m.vodDetailMode = "movie"
@@ -71,7 +72,7 @@ sub Main()
     m.failures = 0
     ResetDetail()
     retired = FixtureTask("prior")
-    current = m.detailTask
+    current = m.vodDetailRequestOwner
     OnVodDetailResp(DetailEvent(retired, {title:"prior"}))
     check_value("Retired result is not parsed", 0, m.parses)
     check_value("Retired result cannot repaint current title", "current", m.vodDetailData.title)
@@ -79,14 +80,14 @@ sub Main()
     OnVodDetailError(DetailEvent(retired, invalid))
     check_value("Retired error cannot retry or stop current task", true, m.retries = 0 and current.control = "RUN")
     ResetDetail()
-    current = m.detailTask
+    current = m.vodDetailRequestOwner
     OnVodDetailResp(DetailEvent(current, {title:"fresh"}))
     check_value("Current result renders the new title", "fresh", m.vodDetailData.title)
-    check_value("Current result consumes the owner", true, m.detailTask = invalid)
+    check_value("Current result consumes the owner", true, m.vodDetailRequestOwner = invalid)
     OnVodDetailResp(DetailEvent(current, {title:"duplicate"}))
     check_value("Duplicate result cannot repaint title", "fresh", m.vodDetailData.title)
     ResetDetail()
-    OnVodDetailError(DetailEvent(m.detailTask, invalid))
+    OnVodDetailError(DetailEvent(m.vodDetailRequestOwner, invalid))
     check_value("Current error preserves the existing retry", 1, m.retries)
     CheckSeriesResponseShape()
     if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
@@ -109,15 +110,15 @@ end sub
 sub CheckSeriesResponseShape()
     ResetSeries()
     mixed = {assetData:{title:"Series",simpleProgramList:[{contentId:"A"},17,{contentId:"B"}]}}
-    OnVodDetailResp(DetailEvent(m.detailTask, mixed))
-    check_value("A mixed episode list settles loading and consumes its task", true, not m.vodDetailLoading and m.detailTask = invalid and m.renders = 1)
+    OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner, mixed))
+    check_value("A mixed episode list settles loading and consumes its task", true, not m.vodDetailLoading and m.vodDetailRequestOwner = invalid and m.renders = 1)
     check_value("Valid episodes retain order despite a malformed sibling", true, m.capturedEpisodes.Count() = 2 and m.capturedEpisodes[0].contentId = "A" and m.capturedEpisodes[1].contentId = "B")
     ResetSeries()
     broken = {assetData:{title:"Series",simpleProgramList:{unexpected:"not an array"}}}
-    OnVodDetailResp(DetailEvent(m.detailTask, broken))
-    check_value("Malformed episode container keeps series data but no episode rows", true, not m.vodDetailLoading and m.detailTask = invalid and m.vodDetailData.title = "Series" and m.capturedEpisodes.Count() = 0)
+    OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner, broken))
+    check_value("Malformed episode container keeps series data but no episode rows", true, not m.vodDetailLoading and m.vodDetailRequestOwner = invalid and m.vodDetailData.title = "Series" and m.capturedEpisodes.Count() = 0)
     ResetSeries()
-    OnVodDetailResp(DetailEvent(m.detailTask, {assetData:4}))
+    OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner, {assetData:4}))
     check_value("Malformed nested series cannot replace the current detail with a scalar", true, not m.vodDetailLoading and m.vodDetailData.title = "current")
 end sub
 
@@ -125,7 +126,7 @@ sub ProbeDetailItemCodec(item as Object, seriesMode as Boolean, seriesId as Stri
 end sub
 
 sub VerifyNewDetailDoesNotInheritError()
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
     m.vodErrorActive = true
     m.lastVodPlaybackItem = {contentId:"old"}
     m.content = {visible:true}
@@ -156,9 +157,9 @@ end sub
 sub CheckEpisodeAdmission()
     ResetSeries()
     mixed = {assetData:{title:"Synthetic series",simpleProgramList:[{name:"Missing"}, {contentId:"  "}, {contentId:{value:"nested"}}, {contentId:"first-ok"}, {contentId:false}, {contentId:37}]}}
-    OnVodDetailResp(DetailEvent(m.detailTask, mixed))
+    OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner, mixed))
     check_value("Only episodes with playable identity are shown in the season", true, m.capturedEpisodes.Count() = 2 and m.capturedEpisodes[0].contentId = "first-ok" and m.capturedEpisodes[1].contentId = 37)
-    check_value("Dropping unusable rows does not leave the detail loading", true, m.detailTask = invalid and not m.vodDetailLoading and m.renders = 1)
+    check_value("Dropping unusable rows does not leave the detail loading", true, m.vodDetailRequestOwner = invalid and not m.vodDetailLoading and m.renders = 1)
 end sub
 
 sub CheckObserverFailureSettlesDetail()
@@ -173,14 +174,14 @@ sub CheckObserverFailureSettlesDetail()
                 OpenVodDetail({contentId:"synthetic", programType:"movie"})
                 expectedRenders = 2
             else if entry = "error_retry"
-                OnVodDetailError(DetailEvent(m.detailTask, invalid))
+                OnVodDetailError(DetailEvent(m.vodDetailRequestOwner, invalid))
                 expectedRenders = 1
             else
-                OnVodDetailResp(DetailEvent(m.detailTask, invalid))
+                OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner, invalid))
                 expectedRenders = 1
             end if
             check_value(entry + " settles after " + deniedField + " registration fails", true, not m.vodDetailLoading and m.renders = expectedRenders)
-            check_value(entry + " retires task after " + deniedField + " registration fails", true, m.detailTask = invalid and m.startedTask.control = "STOP")
+            check_value(entry + " retires task after " + deniedField + " registration fails", true, m.vodDetailRequestOwner = invalid and m.startedTask.control = "STOP")
             removed = m.startedTask.removed
             check_value(entry + " detaches callbacks after " + deniedField + " registration fails", true, removed <> invalid and removed.Count() = 2)
         end for
@@ -229,7 +230,7 @@ end sub
 
 sub ResetAdmission()
     ResetDetail()
-    m.detailTask=invalid : m.vodDetailMode="" : m.vodDetailLoading=false
+    m.vodDetailRequestOwner=invalid : m.vodDetailMode="" : m.vodDetailLoading=false
     m.vodDetailItem=invalid : m.vodDetailData=invalid
     m.content={visible:true} : m.rail={visible:true} : m.vodDetailOverlay={visible:false,RemoveChildren:FixtureRemoveChildren,GetChildren:FixtureGetChildren}
     m.top={SetFocus:FixtureFocus} : m.seriesMode=false
@@ -243,23 +244,23 @@ sub CheckDirectAdmission()
     ResetAdmission()
     m.items=[{contentId:"unknown",name:"Unknown",restricted:"unknown"}]
     OpenItem(0)
-    check_value("Malformed catalog selection never starts a detail task",true,m.retries=0 and m.detailTask=invalid and not m.vodDetailOverlay.visible and m.pinRequests=0)
+    check_value("Malformed catalog selection never starts a detail task",true,m.retries=0 and m.vodDetailRequestOwner=invalid and not m.vodDetailOverlay.visible and m.pinRequests=0)
     ResetAdmission()
     OpenVodDetail({contentId:"unknown",name:"Unknown",isLock:"false"})
-    check_value("Direct malformed detail entry does not bypass catalog guard",true,m.retries=0 and m.detailTask=invalid and not m.vodDetailOverlay.visible)
+    check_value("Direct malformed detail entry does not bypass catalog guard",true,m.retries=0 and m.vodDetailRequestOwner=invalid and not m.vodDetailOverlay.visible)
     ResetAdmission()
     OpenVodDetail({contentId:"https://fixture.invalid/resource",name:"URL"})
-    check_value("Malformed direct detail identity is rejected before transport",true,m.retries=0 and m.detailTask=invalid)
+    check_value("Malformed direct detail identity is rejected before transport",true,m.retries=0 and m.vodDetailRequestOwner=invalid)
     ResetAdmission()
     OpenVodDetail({contentId:"foreign",_homeContinueScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})
-    check_value("Foreign explicit continuation context cannot dispatch a detail",true,m.retries=0 and m.detailTask=invalid)
+    check_value("Foreign explicit continuation context cannot dispatch a detail",true,m.retries=0 and m.vodDetailRequestOwner=invalid)
     ResetAdmission()
     m.items=[{contentId:"locked",name:"Locked",restricted:"1"}]
     OpenItem(0)
     check_value("Known locked catalog row requires PIN before detail task",true,m.pinRequests=1 and m.retries=0 and m.adultPendingIdx=0)
     if m.adultPendingIdx=0 then UnlockAndOpenPending()
     check_value("Accepted PIN opens detail without starting playback",true,not m.adultUnlocked and m.vodDetailPinGrant<>invalid and m.retries=1 and m.vodDetailItem.contentId="locked" and m.played=invalid)
-    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"locked",restricted:"1",title:"Allowed"}}))
+    if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner,{assetData:{contentId:"locked",restricted:"1",title:"Allowed"}}))
     check_value("Authorized known locked response retains normal detail",true,m.vodDetailData<>invalid and m.vodDetailData.title="Allowed")
     HandleVodDetailKey("back")
     check_value("Back retires title A authorization and returns to catalog",true,not m.adultUnlocked and not m.vodDetailOverlay.visible)
@@ -270,7 +271,7 @@ sub CheckDirectAdmission()
     m.adultUnlocked=true
     m.items=[{contentId:"category-A",name:"Category A",restricted:"1"}]
     OpenItem(0)
-    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{title:"Category A",restricted:"1"}}))
+    if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner,{assetData:{title:"Category A",restricted:"1"}}))
     HandleVodDetailKey("back")
     m.items=[{contentId:"category-B",name:"Category B",restricted:"1"}]
     OpenItem(0)
@@ -278,7 +279,7 @@ sub CheckDirectAdmission()
     for each response in [{contentId:"unrelated",title:"Wrong identity"},{contentId:["bad"],title:"Malformed identity"},{contentId:"public",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{contentId:"public",_homeContinueScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
         ResetAdmission()
         OpenVodDetail({contentId:"public",name:"Public"})
-        if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:response}))
+        if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner,{assetData:response}))
         check_value("Explicit foreign or malformed response cannot remain playable",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="")
     end for
     ResetAdmission()
@@ -289,14 +290,14 @@ sub CheckDirectAdmission()
     check_value("PIN acceptance cannot unlock replacement title",true,m.retries=0 and not m.adultUnlocked and m.played=invalid)
     ResetAdmission()
     OpenVodDetail({contentId:"public",name:"Public"})
-    check_value("Ordinary missing restriction fields still dispatch",true,m.retries=1 and m.detailTask<>invalid)
+    check_value("Ordinary missing restriction fields still dispatch",true,m.retries=1 and m.vodDetailRequestOwner<>invalid)
     PlayVodDetail()
     check_value("Play before owned detail response cannot start playback",0,m.playRequests)
-    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",restricted:"unknown",title:"Rejected"}}))
+    if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner,{assetData:{contentId:"public",restricted:"unknown",title:"Rejected"}}))
     check_value("Malformed owned response cannot render or stay playable",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="" and not m.vodDetailLoading)
     ResetAdmission()
     OpenVodDetail({contentId:"public",name:"Public"})
-    if m.detailTask<>invalid then OnVodDetailResp(DetailEvent(m.detailTask,{assetData:{contentId:"public",isLock:true,title:"Unapproved"}}))
+    if m.vodDetailRequestOwner<>invalid then OnVodDetailResp(DetailEvent(m.vodDetailRequestOwner,{assetData:{contentId:"public",isLock:true,title:"Unapproved"}}))
     check_value("Newly revealed restriction cannot bypass existing PIN",true,m.vodDetailData=invalid and not m.vodDetailOverlay.visible and m.vodDetailMode="")
 end sub
 

@@ -66,7 +66,7 @@ sub RetirePinContext()
     m.adultUnlocked = false
 end sub
 sub RetireVodDetailTask()
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
 end sub
 sub RetireVodDetailProbe()
     m.detailProbeTask = invalid
@@ -98,7 +98,7 @@ sub ArrangeSearchReturn()
     m.vodDetailData = {contentId:"movie"} : m.vodDetailSeries = {contentId:"legacy"}
     m.vodDetailSeriesData = {} : m.vodDetailSeasons = [{}]
     m.vodDetailLoading = true : m.vodRetrySnapshot = {position:15} : m.vodErrorActive = true
-    m.detailTask = {} : m.detailProbeTask = {} : m.vodDetailPinGrant = {}
+    m.vodDetailRequestOwner = {} : m.detailProbeTask = {} : m.vodDetailPinGrant = {}
     m.vodRetainedDetail = invalid : m.vodRetainedPauseTimer = invalid : m.vodRetainedEpisodeList = invalid
     m.vodDetailOverlay = {visible:false,GetChildren:ChildrenStub,RemoveChildren:RemoveChildrenStub}
     m.content = {visible:false} : m.rail = {visible:false} : m.liveCatOverlay = {}
@@ -119,7 +119,7 @@ sub Main()
     check_value("Search return closes retired detail and restores empty focused grid", true, m.vodDetailMode = "" and not m.vodDetailOverlay.visible and m.top.focus = true and m.content.visible and m.rail.visible and m.items.Count()=0)
     check_value("Search retires prior detail and pending retry instead of retaining private metadata", true, m.vodDetailItem = invalid and m.vodDetailData = invalid and m.vodDetailSeries = invalid and m.vodRetrySnapshot = invalid and m.vodErrorActive=false)
     check_value("Search disables old playback ownership and navigation", true, m.vodPlaybackScope = invalid and m.lastVodPlaybackItem = invalid and m.player.episodeNavigation.Count() = 0)
-    check_value("Search retires provider detail/probe and title permission", true, m.detailTask = invalid and m.detailProbeTask = invalid and m.vodDetailPinGrant = invalid)
+    check_value("Search retires provider detail/probe and title permission", true, m.vodDetailRequestOwner = invalid and m.detailProbeTask = invalid and m.vodDetailPinGrant = invalid)
     check_value("No progress can be written to replacement namespace", 0,m.player.commitCount)
     ArrangeSearchReturn()
     m.player.visible = false : m.player.control = "pause"

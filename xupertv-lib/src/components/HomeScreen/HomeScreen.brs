@@ -156,7 +156,7 @@ sub init()
     m.vodDetailEpisodeIdx = 0
     m.vodDetailRegion = "play"
     m.vodDetailLoading = false
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
     m.vodErrorActive = false
     m.vodErrorFormat = false
     m.vodErrorChoice = 0
@@ -3690,15 +3690,23 @@ sub BuildVodSeasons(episodes as Object)
     m.vodDetailEpisodeIdx = 0
 end sub
 function TakeVodDetailTask(event as Object) as Boolean
-    task = m.detailTask
+    owner = m.vodDetailRequestOwner
     source = event.GetRoSGNode()
-    if task = invalid or source = invalid then return false
-    if not source.IsSameNode(task) then return false
-    requestScope = m.vodDetailTaskScope
-    requestContext = m.vodDetailTaskCatalogContext
+    if owner = invalid or source = invalid or not source.IsSameNode(owner) then return false
+    ticket = CurrentVodDetailTicket()
     RetireVodDetailTask()
-    if requestScope <> CurrentWatchScope() or requestContext = invalid or requestContext <> CurrentPortalCatalogContext()
-        ' El terminal retirado no debe publicar ni reintentar la consulta.
+    if ticket = invalid or ticket.scope <> CurrentWatchScope() or ticket.catalogContext = invalid or ticket.catalogContext <> CurrentPortalCatalogContext()
+        m.vodSeasonRequest = invalid
+        m.vodDetailLoading = false
+        return false
+    end if
+    if m.vodSeasonRequest <> invalid
+        matches = ticket.contentId = m.vodSeasonRequest.seasonId and ticket.itemType = "0"
+    else
+        matches = m.vodDetailItem <> invalid
+        if matches then matches = ticket.contentId = SafeStr(m.vodDetailItem.contentId) and ticket.itemType = SafeStr(m.vodDetailReqType)
+    end if
+    if not matches
         m.vodSeasonRequest = invalid
         m.vodDetailLoading = false
         return false
@@ -3706,15 +3714,12 @@ function TakeVodDetailTask(event as Object) as Boolean
     return true
 end function
 sub RetireVodDetailTask()
-    task = m.detailTask
-    m.detailTask = invalid
-    m.vodDetailTaskScope = invalid
-    m.vodDetailTaskCatalogContext = invalid
-    m.vodDetailTaskKey = invalid
-    if task = invalid then return
-    task.UnobserveField("rawResp")
-    task.UnobserveField("error")
-    task.control = "STOP"
+    owner = m.vodDetailRequestOwner
+    m.vodDetailRequestOwner = invalid
+    if owner = invalid then return
+    owner.UnobserveField("rawResp")
+    owner.UnobserveField("error")
+    ReleaseVodDetailRequestOwner(owner)
 end sub
 sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     if not HasVodSeasonRestrictionShape(item) then return
@@ -3739,8 +3744,9 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
         if selectedMode = "series" then selectedType = "0" else selectedType = SafeStr(item.type)
     end if
     requestKey = VodDetailOpenRequestKey(item,selectedMode,selectedType)
-    if requestKey <> invalid and requestKey = m.vodDetailTaskKey and m.vodDetailTaskScope = CurrentWatchScope()
-        if m.detailTask <> invalid and m.vodDetailLoading = true and m.vodSeasonRequest = invalid and m.vodEpisodeSeasonRequest = invalid and m.vodRetainedDetail = invalid and m.vodErrorActive <> true
+    activeTicket = CurrentVodDetailTicket()
+    if activeTicket <> invalid and requestKey <> invalid and requestKey = activeTicket.requestKey and activeTicket.scope = CurrentWatchScope() and activeTicket.catalogContext = CurrentPortalCatalogContext()
+        if m.vodDetailRequestOwner <> invalid and m.vodDetailLoading = true and m.vodSeasonRequest = invalid and m.vodEpisodeSeasonRequest = invalid and m.vodRetainedDetail = invalid and m.vodErrorActive <> true
             if m.vodDetailOverlay <> invalid and m.vodDetailOverlay.visible = true then return
         end if
     end if
@@ -3786,22 +3792,16 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
 end sub
 function StartVodDetailRequest(contentId as String, itemType as String, requestKey = invalid as Dynamic) as Boolean
     catalogContext = CurrentPortalCatalogContext()
-    if catalogContext = invalid then return false
-    m.vodDetailTaskScope = CurrentWatchScope()
-    m.vodDetailTaskCatalogContext = catalogContext
-    m.vodDetailTaskKey = requestKey
-    m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
-    if m.detailTask = invalid
+    if catalogContext = invalid or m.vodDetailRequestOwner <> invalid then return false
+    owner = CreateVodDetailRequestOwner(contentId,itemType,requestKey,CurrentWatchScope(),catalogContext)
+    if owner = invalid then return false
+    m.vodDetailRequestOwner = owner
+    responseObserved = owner.ObserveField("rawResp","OnVodDetailResp")
+    errorObserved = owner.ObserveField("error","OnVodDetailError")
+    if responseObserved <> true or errorObserved <> true or owner.CallFunc("StartDetailRequest") <> true
         RetireVodDetailTask()
         return false
     end if
-    responseObserved = m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
-    errorObserved = m.detailTask.ObserveField("error", "OnVodDetailError")
-    if responseObserved <> true or errorObserved <> true
-        RetireVodDetailTask()
-        return false
-    end if
-    m.detailTask.control = "RUN"
     return true
 end function
 function HasPlayableEpisodeId(contentId as Dynamic) as Boolean
@@ -4525,7 +4525,7 @@ sub EnterVodSeasonEpisodes()
         m.vodDetailRegion = "episodes"
         return
     end if
-    if m.detailTask <> invalid or m.vodDetailSeries = invalid then return
+    if m.vodDetailRequestOwner <> invalid or m.vodDetailSeries = invalid then return
     titleId = SafeStr(m.vodDetailSeries.contentId)
     if titleId = "" then return
     key = VodMetadataCacheKey("season", m.vodDetailSeries, season.seasonId, "0")
@@ -4537,11 +4537,12 @@ sub EnterVodSeasonEpisodes()
         end if
     end if
     season.failed = false
+    m.vodSeasonRequest = {titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
     if not StartVodDetailRequest(season.seasonId, "0")
+        m.vodSeasonRequest = invalid
         season.failed = true
         return
     end if
-    m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
 end sub
 
 function IsAvailableVodSeasonRow(row as Object) as Boolean
@@ -4551,9 +4552,10 @@ end function
 sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
     request = m.vodSeasonRequest
     m.vodSeasonRequest = invalid
-    if request = invalid or not request.task.IsSameNode(event.GetRoSGNode()) then return
+    if request = invalid then return
     if m.vodDetailMode <> "series" or m.vodDetailSeries = invalid then return
     if SafeStr(m.vodDetailSeries.contentId) <> request.titleId or m.vodDetailSeasonIdx <> request.index then return
+    if request.index < 0 or request.index >= m.vodDetailSeasons.Count() then return
     season = m.vodDetailSeasons[request.index]
     if season = invalid or season.seasonId <> request.seasonId then return
     data = invalid

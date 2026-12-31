@@ -74,7 +74,7 @@ sub ResetScope()
     m.vodDetailOverlay = {visible: true, GetChildren: fake_children, RemoveChildren: fake_remove}
     m.content = {visible: false}
     m.rail = {visible: false}
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
     m.detailProbeTask = invalid
     m.lastVodPlaybackItem = {key: "incompatible"}
     m.items = [{key: "compatible"}]

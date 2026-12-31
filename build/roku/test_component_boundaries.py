@@ -94,6 +94,15 @@ class ComponentBoundaryTest(unittest.TestCase):
         home_path = "xupertv-lib/src/components/HomeScreen/HomeScreen.xml"
         home_raw = (self.root / home_path).read_text()
         self.write(home_path, home_raw.replace("</component>", f'<script uri="pkg:/{self.live_adapter}"/><children><LiveScreen id="liveScreen" /></children></component>').encode())
+        self.detail_xml = "components/VodDetailScreen/VodDetailScreen.xml"
+        self.detail_script = "components/VodDetailScreen/VodDetailScreen.brs"
+        self.detail_adapter = "components/HomeScreen/VodDetailRequestOwnerAdapter.brs"
+        for member in (self.detail_script, self.detail_adapter):
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        self.xml("xupertv-lib/src/" + self.detail_xml, "VodDetailScreen", "Group",
+                 "pkg:/" + self.detail_script)
+        home_raw = (self.root / home_path).read_text()
+        self.write(home_path, home_raw.replace("</component>", f'<script uri="pkg:/{self.detail_adapter}"/></component>').encode())
         self.install_watch_fixture()
         self.head = self.commit("Create fixture layout")
 
@@ -104,6 +113,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         components = [
             (self.player, "VideoPlayer", True),
+            ("xupertv-lib/src/" + self.detail_xml, "VodDetailScreen", False),
             ("xupertv-lib/src/" + self.live_xml, "LiveScreen", False),
             ("xupertv-lib/src/" + self.search_xml, "SearchScreen", False),
             ("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", False),
@@ -120,6 +130,19 @@ class ComponentBoundaryTest(unittest.TestCase):
             if progress:
                 additions += f'<script uri="pkg:/{self.watch_store}"/>'
             self.write(path, raw.replace("</component>", additions + "</component>").encode())
+
+    def test_detail_owner_is_exclusive(self):
+        self.assertEqual(verify_component_boundaries(self.head)["vod_detail_screen_boundary"], "PASS")
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.detail_script)
+        with self.assertRaisesRegex(ValueError, "VodDetailScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow detail owner script"))
+
+    def test_detail_adapter_is_private_to_home(self):
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.detail_adapter)
+        with self.assertRaisesRegex(ValueError, "VodDetailScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow detail owner adapter"))
 
     def test_live_owner_is_exclusive(self):
         self.assertEqual(verify_component_boundaries(self.head)["live_screen_boundary"], "PASS")

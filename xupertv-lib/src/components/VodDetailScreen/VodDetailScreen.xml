@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="VodDetailScreen" extends="Group">
+  <interface>
+    <field id="rawResp" type="string" alwaysNotify="true" />
+    <field id="error" type="string" alwaysNotify="true" />
+    <function name="ConfigureDetailRequest" />
+    <function name="GetDetailRequest" />
+    <function name="RetireDetailRequest" />
+    <function name="StartDetailRequest" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
+  <script type="text/brightscript" uri="pkg:/source/WatchPersistence/WatchPersistenceContext.brs" />
+  <script type="text/brightscript" uri="pkg:/components/PortalService/PortalRouting.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalValueFormatting.brs" />
+  <script type="text/brightscript" uri="pkg:/components/PortalService/PortalApi.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalService/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalService/PortalIdentityHelpers.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VodDetailScreen/VodDetailScreen.brs" />
+</component>
