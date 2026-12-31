@@ -320,6 +320,7 @@ run_directed run_history_list_identity restriction-contract
 run_directed run_history_list_identity confirmed-live
 run_directed run_history_list_identity confirmed-storage-green
 run_directed run_history_list_identity owner-green
+run_directed run_history_list_identity artwork-restart-green
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green
@@ -390,6 +391,7 @@ run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
 run_directed run_terminal_video_renewal state-rejection-green
 run_directed run_vod_terminal_error home-retry
+run_directed run_vod_terminal_error history-art-green
 run_directed run_vod_format_help focus-green
 run_directed run_vod_format_help four-k-help
 run_directed run_vod_format_help denial-green
