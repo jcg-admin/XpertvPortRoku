@@ -4211,3 +4211,19 @@ Preservar FAIL original y bytes del corte retenido.
 b0827358, 2.0.98 sucesor: campaña pública/Roku integral
 exacta pendiente. Sin aceptación física ni cierre
 P0, RTM VISTA PREVIA; no modificar históricos.
+
+Retención LAB-0055 y extracción de búsqueda
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01 y CAT-03: 2.0.98 e6f4650f, construcción
+privada, HOLD/no entregado; Roku integral FAIL
+catalog-state-view por extracción incompleta de
+HandleSearchTypeKey. 37530b60 usa manejador real y
+consulta emitida en fixture, sin debilitar aserciones.
+Control31/31 PASS, sufijo88/88 y prefijo previo PASS,
+poblaciones separadas; no reemplazan FAIL original.
+
+2.0.99 f7a90621 reserva sucesor; campañas completas
+y cualificación física pendientes. P0 abierto,
+RTM VISTA PREVIA, aceptación no otorgada. No se
+modifican artefactos ni disposiciones históricas.

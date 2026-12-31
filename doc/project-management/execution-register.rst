@@ -2635,3 +2635,30 @@ P0 disponibilidad y recorridos físicos pendientes,
 RTM VISTA PREVIA y aceptación no otorgada. No
 entregar LAB-0054, modificar sus artefactos ni
 atribuir resultados de otra revisión.
+
+LAB-0055: retención por extracción de arnés Roku
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: candidato 2.0.98, fuente e6f4650f, construcción
+técnica privada, HOLD/no entregado. La campaña Roku
+integral registró FAIL en el arnés catalog-state-view:
+HandleSearchTypeKey no se incluyó en la extracción
+de fuente. El fallo se conserva con su procedencia;
+no se acredita defecto funcional a partir de la
+omisión de un colaborador del arnés.
+
+37530b60 corrige sólo el arnés: extrae el manejador
+real y representa una consulta emitida al verificar
+el mensaje de resultado vacío, sin cambiar las
+aserciones ni selección histórica de fuentes.
+Control dirigido 31/31 PASS, sufijo de campaña
+88/88 PASS y prefijo anterior PASS; las poblaciones
+se conservan separadas y no sustituyen el FAIL
+de la campaña original.
+
+f7a90621 reserva el siguiente candidato 2.0.99,
+campañas completas y comprobación física pendientes.
+No declarar PASS integral, modificar los artefactos
+retenidos ni transferir resultados de otra revisión.
+P0 físico abierto; RTM VISTA PREVIA, aceptación y
+admisión no otorgadas.
