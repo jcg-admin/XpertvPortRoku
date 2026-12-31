@@ -135,6 +135,7 @@ RUNNERS = (
     ("run_home_progress_readback.mjs", "green"),
     ("run_home_continue_watching.mjs", "overview-options-green"),
     ("run_search_navigation_restore.mjs", "green"),
+    ("run_search_navigation_restore.mjs", "provider-context-green"),
     ("run_search_navigation_restore.mjs", "inflight"),
     ("run_search_navigation_restore.mjs", "keyboard-confirmation-green"),
     ("run_search_scope_return.mjs", "green"),

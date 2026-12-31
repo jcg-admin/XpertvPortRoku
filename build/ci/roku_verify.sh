@@ -246,6 +246,7 @@ run_directed run_home_continue_watching remove-progress
 run_directed run_home_progress_readback green
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
+run_directed run_search_navigation_restore provider-context-green
 run_directed run_search_navigation_restore inflight
 run_directed run_search_navigation_restore keyboard-confirmation-green
 run_directed run_search_scope_return green

@@ -370,10 +370,11 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     if nav.id = "search"
         m.categories = []
         if not RestoreSearchNavigation()
-            if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+            if m.searchViewScopeBound = true and SearchViewContextChanged()
                 m.searchQuery = ""
                 m.lastSearch = invalid
                 m.searchViewScopeBound = false
+                m.searchViewCatalogContext = invalid
             end if
             m.rawItems = [] : m.items = []
             m.gridIdx = 0 : m.rowOffset = 0
@@ -2248,7 +2249,7 @@ sub RenderCategories()
         return
     end if
     if nav.id = "search"
-        if m.searchViewScopeBound = true and m.searchViewScope = CurrentWatchScope() and SafeStr(m.searchQuery).Trim() <> ""
+        if m.searchViewScopeBound = true and not SearchViewContextChanged() and SafeStr(m.searchQuery).Trim() <> ""
             RenderSearchTypeTabs()
         else
             m.catRow.visible = false
@@ -4687,7 +4688,7 @@ sub OpenItem(idx as Integer)
         OpenHomeContinueItem(it)
         return
     end if
-    if nav.id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if nav.id = "search" and m.searchViewScopeBound = true and SearchViewContextChanged()
         ClearRetiredSearchView()
         return
     end if
@@ -5772,7 +5773,7 @@ sub MaybeEnterPending()
 end sub
 sub ShowSearchDialog()
     if m.searchDlg <> invalid then return
-    if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if m.searchViewScopeBound = true and SearchViewContextChanged()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
@@ -6302,7 +6303,7 @@ function HandleRemoteKey(key as String) as Boolean
     if IsHomeShelf("overview")
         if m.homeOverview = invalid or m.homeOverview.scope <> CurrentWatchScope() then LoadHomeOverviewShelf() : return true
     end if
-    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
+    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true and SearchViewContextChanged()
         ClearRetiredSearchView()
         return true
     end if
@@ -7048,6 +7049,7 @@ sub RetireCatalogContext()
     m.pendingVodPage = invalid
     m.searchSnapshot = invalid
     m.searchViewScope = invalid
+    m.searchViewCatalogContext = invalid
     m.searchViewScopeBound = false
     m.searchDialogScopeBound = false
     m.searchQuery = ""

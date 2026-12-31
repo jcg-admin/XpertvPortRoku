@@ -1,3 +1,4 @@
+import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -16,11 +17,12 @@ function routine(s,name) {
 const temp=mkdtempSync(join(tmpdir(),"xpr-search-scope-return-"));
 try {
   const script=join(temp,"Probe.brs");
-  writeFileSync(script,[
+  const blocks=[
     ...["HandleRemoteKey","IsHomeShelf","CloseVodDetail","ClosePlayer"].map(n=>routine(home,n)),
     ...["RetireSearchTask","TakeOwnedSearchTask","ClearRetiredSearchView"].map(n=>routine(search,n)),
     ...["SearchScopeReturnFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))
-  ].join("\n"));
+  ];
+  writeFileSync(script,[...blocks,...searchCatalogContextFunctions(source,blocks)].join("\n"));
   const result=runDirectedBrs(brs,["-r",temp,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);
