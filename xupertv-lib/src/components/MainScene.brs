@@ -39,7 +39,7 @@ sub RetireOwnedPlaybackContext()
     if m.settingsScreen.visible = true then m.settingsScreen.CallFunc("SetRuntimeDiagnostic", invalid)
 end sub
 sub ActivateMainUi()
-    if m.mainUiActivated = true or m.uiObserversReady <> true then return
+    if m.libraryActivationRetired = true or m.mainUiActivated = true or m.uiObserversReady <> true then return
     if m.top.deferLibraryActivation = true
         if m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid then return
     end if
@@ -69,7 +69,11 @@ sub ActivateMainUi()
 end sub
 sub OnLibraryStartRequested()
     if m.top.deferLibraryActivation <> true or m.libraryUiInitialized <> true then return
-    if m.top.libraryStartRequested <> true or m.libraryActivationStarted = true then return
+    if m.top.libraryStartRequested <> true
+        if m.libraryActivationStarted = true then RetireLibraryActivation()
+        return
+    end if
+    if m.libraryActivationRetired = true or m.libraryActivationStarted = true then return
     m.libraryActivationStarted = true
     if m.top.GetParent() = invalid or m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid
         m.top.libraryActivationStatus = "failed"
@@ -81,6 +85,34 @@ sub OnLibraryStartRequested()
     else
         m.top.libraryActivationStatus = "failed"
     end if
+end sub
+
+
+sub RetireLibraryActivation()
+    if m.libraryActivationRetired = true then return
+    m.libraryActivationRetired = true
+    m.mainUiActivated = false
+    m.renewing = false
+    m.homeResumePending = false
+    m.startupScopeRecoveryPending = false
+    m.introDone = true
+    RetirePortalSetupWork()
+    RetireIntroTimer()
+    if m.introAudio <> invalid
+        m.introAudio.UnobserveField("state")
+        m.introAudio.control = "stop"
+        m.introAudio.content = invalid
+    end if
+    RetireOwnedPlaybackContext()
+    if m.uiObserversReady = true
+        m.uiObserversReady = false
+        if m.debugScreen <> invalid then m.debugScreen.UnobserveField("action")
+        if m.settingsScreen <> invalid then m.settingsScreen.UnobserveField("action")
+        m.top.UnobserveField("showDebug")
+        m.top.UnobserveField("showSettings")
+        m.top.UnobserveField("sessionStale")
+    end if
+    m.top.libraryActivationStatus = "retired"
 end sub
 
 sub PlayStartupIntro()

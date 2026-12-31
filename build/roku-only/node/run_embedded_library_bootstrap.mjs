@@ -35,6 +35,7 @@ try {
   if (phase === "green") {
     assert.match(xml, /<field id="bootstrapCode" type="string"\s*\/>/);
     assert.match(xml, /<Label id="bootstrapError" visible="false"/);
+    assert.match(xml, /<Timer id="retirementDeadline" duration="2" repeat="false"/);
     assert.doesNotMatch(script, /\bSetFocus\s*\(/i);
   }
   if (phase === "handoff-red") {
@@ -54,6 +55,9 @@ try {
     script = script.replace(start, '$1\n    FixtureAfterActivationStart()');
   }
   const exerciseRetirement = ["green", "retirement-red"].includes(phase);
+  const hasRetirementCallbacks = /^sub OnLibraryRetirementStatus\(/m.test(script);
+  if (!hasRetirementCallbacks) script += "\nsub OnLibraryRetirementStatus(event as Object)\nend sub\nsub OnLibraryRetirementTimeout(event as Object)\nend sub\n";
+  script += "\nfunction IncludeRetirementCallbacks() as Boolean\nreturn " + hasRetirementCallbacks + "\nend function\n";
   script += "\nfunction IncludeActivationDeadlineRace() as Boolean\nreturn " +
     exerciseDeadlineRace + "\nend function\n" +
     "function IncludeRetirementCases() as Boolean\nreturn " + exerciseRetirement + "\nend function\n";
@@ -87,6 +91,9 @@ try {
         ...(owns ? [name + "-owner"] : []), name, ...normal.map(s => name + "-" + s),
         ...(exerciseRetirement && ["ready", "missing-ack", "wrong-type", "activation-expiry-before-request"].includes(name) ? [name + "-revocation"] : [])];
     });
+    const retirementLabels = ["retire-async-waiting", "retire-async-foreign", "retire-async-confirmed", "retire-async-duplicate",
+      "retire-timeout-waiting", "retire-timeout-foreign", "retire-timeout-foreign-timer", "retire-timeout-unconfirmed", "retire-timeout-late"];
+    if (exerciseRetirement) expected.push(...retirementLabels);
     assert.deepEqual(marks.map(line => line.replace(/^(PASS|FAIL) /, "")), expected);
     if (phase === "handoff-red") {
       for (const name of ["ready", "async-ack-waiting", "foreign-root-owner", "wrong-type-waiting", "ack-observer-code"]) {
@@ -96,11 +103,12 @@ try {
       const expectedFailure = "activation-expiry-before-request-activation";
       assert.deepEqual(marks, expected.map(label =>
         ((phase === "activation-timeout-red" && label === expectedFailure) ||
-          (phase === "retirement-red" && ["missing-ack-revocation", "wrong-type-revocation"].includes(label)) ? "FAIL " : "PASS ") + label));
+          (phase === "retirement-red" && ["missing-ack-revocation", "wrong-type-revocation", ...retirementLabels.filter(name => name !== "retire-async-duplicate")].includes(label)) ? "FAIL " : "PASS ") + label));
       const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
       const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
         "000", "000", "000", "000", "008", "008", "008", "000", "009"];
       if (exerciseDeadlineRace) codes.push("007");
+      if (exerciseRetirement) codes.push("007", "007");
       assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
       diagnostics.forEach((line, index) => {
         assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]

@@ -59,7 +59,7 @@ try {
   process.stdout.write(result.stdout);
   if (phase.startsWith("retirement-")) {
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
-    assert.deepEqual(outcomes, [...Array(6).fill("PASS"), ...Array(2).fill(phase === "retirement-red" ? "FAIL" : "PASS"), "PASS"]);
+    assert.deepEqual(outcomes, [...Array(7).fill("PASS"), phase === "retirement-red" ? "FAIL" : "PASS", "PASS", phase === "retirement-red" ? "FAIL" : "PASS", "PASS"]);
     assert.match(result.stdout, new RegExp("FAILURES= " + (phase === "retirement-red" ? 2 : 0) + "\\s*$"));
   } else if (phase.startsWith("observers-")) {
     const failures = phase === "observers-red" ? 12 : 0;

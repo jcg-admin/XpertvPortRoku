@@ -62,6 +62,7 @@ sub ResetStartup(cached as Boolean)
     m.mainUiActivated = false
     m.libraryUiInitialized = false
     m.libraryActivationStarted = false
+    m.libraryActivationRetired = false
     GetGlobalAA().startupObservations = []
     GetGlobalAA().startupRetirements = []
     GetGlobalAA().rejectedStartupObserver = ""
@@ -221,6 +222,8 @@ sub VerifyLibraryRetirement()
     ResetStartup(false)
     m.top.deferLibraryActivation = true
     InitScene()
+    OnLibraryStartRequested()
+    check_value("Default false request leaves dormant library available", true, m.top.libraryActivationStatus="idle" and m.libraryActivationRetired<>true and m.activationEntries=0)
     m.top.libraryStartRequested = true
     OnLibraryStartRequested()
     check_value("Embedded activation owns registration before retirement", true, m.renewing and m.mainUiActivated and m.top.libraryActivationStatus = "ready")
@@ -232,7 +235,10 @@ sub VerifyLibraryRetirement()
     intro = m.introTimer
     m.top.libraryStartRequested = false
     OnLibraryStartRequested()
-    check_value("Host revocation retires embedded activation and owned work", true, not m.mainUiActivated and not m.renewing and m.regTask = invalid and m.retryTimer = invalid and m.introTimer = invalid and task.control = "STOP" and timer.control = "stop" and intro.control = "stop")
+    check_value("Host revocation retires embedded activation and owned work", true, not m.mainUiActivated and not m.renewing and m.regTask = invalid and m.retryTimer = invalid and m.introTimer = invalid and task.control = "STOP" and timer.control = "stop" and intro.control = "stop" and m.top.libraryActivationStatus = "retired")
+    retiredObservers = GetGlobalAA().startupRetirements.Count()
+    OnLibraryStartRequested()
+    check_value("Duplicate revocation does not retire resources twice", true, GetGlobalAA().startupRetirements.Count()=retiredObservers)
     m.top.libraryStartRequested = true
     OnLibraryStartRequested()
     ActivateMainUi()

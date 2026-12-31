@@ -13,5 +13,6 @@
                color="0xA4DEFFFF" font="font:MediumSystemFont" />
         <Timer id="libraryDeadline" duration="6" repeat="false" />
         <Timer id="activationDeadline" duration="6" repeat="false" />
+        <Timer id="retirementDeadline" duration="2" repeat="false" />
     </children>
 </component>
