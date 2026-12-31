@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green","storage-artwork-red","storage-artwork-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,7 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeStorageArtworkCase() as Boolean\nreturn ${phase.startsWith("storage-artwork-")}\nend function`,
   `function IncludeHistoryReadRecoveryCase() as Boolean\nreturn ${phase.startsWith("read-recovery-")}\nend function`,
   `function IncludeHistoryFilter() as Boolean\nreturn ${phase.startsWith("history-filter-")}\nend function`,
   `function IncludeArtworkRestart() as Boolean\nreturn ${phase.startsWith("artwork-restart-")}\nend function`,
@@ -53,14 +54,20 @@ const code = [
   ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem"]),
   ...(phase.startsWith("history-filter-") ? [...extract(home,["ApplyVodFilter","IsVodFilterContext","IsVodSection"]),...extract("source/VisualTheme.brs",["Tern"])] : []),
-  ...(phase.startsWith("artwork-restart-") ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
+  ...((phase.startsWith("artwork-restart-") || phase.startsWith("storage-artwork-")) ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
+  ...(phase.startsWith("storage-artwork-") ? [
+    ...extract(home,["ReadFavoriteGroups","FavSave","FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")),
+    ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId"]),
+    readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),
+    readFileSync(join(source,"components/SettingsScreen/SettingsStoragePresentation.brs"),"utf8")
+  ] : []),
   ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
   ...extract(home,["HasPlayableEpisodeId"]),
   readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),
   readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name => {
     let fixture=readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8");
-    if(phase.startsWith("artwork-restart-") && name==="HistoryListIdentityFixture.brs") fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m, "");
+    if((phase.startsWith("artwork-restart-") || phase.startsWith("storage-artwork-")) && name==="HistoryListIdentityFixture.brs") fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m, "");
     return fixture;
   }),
 ];
@@ -75,7 +82,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if(phase.startsWith("read-recovery-")) {
+  if(phase.startsWith("storage-artwork-")) {
+    assert.equal(marks.length,21);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    assert.deepEqual(failed,phase.endsWith("-red") ? ["Movie revisit retains the previous public cover","Confirmed Live revisit retains the previous public logo"] : []);
+  } else if(phase.startsWith("read-recovery-")) {
     assert.equal(marks.length,17);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     assert.deepEqual(failed,phase.endsWith("-red") ? ["Reading after storage recovery restores previously saved history","Reading never recommits failed attempt or modifies foreign records","Repeated successful reads do not repeat recovery flush","Read recovery may roll back only its exact attempted bytes","Replacement during recovery flush remains inaccessible and guarded","Reading confirms original absence without writing a false history row"] : []);

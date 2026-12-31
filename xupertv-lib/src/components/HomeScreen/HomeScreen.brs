@@ -1984,6 +1984,8 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
     if history = invalid then return
     out = [copy]
     ownCount = 1
+    matchingRecords = 0
+    priorArtwork = invalid
     for each old in history
         eligible = false
         if Type(old) = "roAssociativeArray" and old._historyScope = scope
@@ -1997,6 +1999,19 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
             sameEntry = key <> "" and oldKey = key and SafeStr(old._historyKind) = kind
             if sameEntry and kind = "vod" then sameEntry = HistoryVodParentsMatch(copy, old)
             if sameEntry and kind = "live" and not confirmed and old._historyLiveConfirmed = true then return
+            if sameEntry
+                matchingRecords++
+                sameArtworkOwner = true
+                if kind = "live"
+                    sameArtworkOwner = copy.channelCode <> invalid and HistoryDescriptorId(old.channelCode) = copy.channelCode
+                    for each field in ["id","contentId"]
+                        if old[field] <> invalid and copy[field] <> invalid
+                            if HistoryDescriptorId(old[field]) <> copy[field] then sameArtworkOwner = false
+                        end if
+                    end for
+                end if
+                if sameArtworkOwner and VodCacheArtwork(old.posterUrl) and old.posterUrl <> "" then priorArtwork = old.posterUrl
+            end if
             if not sameEntry and ownCount < 10
                 out.Push(old)
                 ownCount++
@@ -2006,6 +2021,9 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
             out.Push(old)
         end if
     end for
+    ' Una respuesta parcial no elimina la portada pública del mismo
+    ' registro inequívoco. Nunca heredar rutas de otro propietario.
+    if copy.posterUrl = invalid and matchingRecords = 1 and priorArtwork <> invalid then copy.posterUrl = priorArtwork
     encoded = FormatJson(out)
     ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
