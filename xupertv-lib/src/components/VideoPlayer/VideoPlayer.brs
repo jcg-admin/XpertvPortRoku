@@ -3491,6 +3491,12 @@ sub RenderPlayerMenu()
     hdrTitle.translation = [PANEL_X + 36, PANEL_Y + 26]
     hdrTitle.width = MAIN_W - 72 : hdrTitle.height = 38
     hdrTitle.text = "MENÚ DE REPRODUCCIÓN"
+    episode = m.top.episodeNavigation
+    if m.osdMode = "vod" and Type(episode) = "roAssociativeArray" and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
+        if episode.resumeState = "loading" then hdrTitle.text = "MENÚ · Buscando episodios"
+        if episode.resumeState = "unavailable" then hdrTitle.text = "MENÚ · Episodios no disponibles"
+        if episode.resumeState = "no-next" then hdrTitle.text = "MENÚ · Sin episodio siguiente"
+    end if
     hdrTitle.font = FormatMenuText("", 26, true)
     hdrTitle.color = THEME_ACCENT_LT()
 

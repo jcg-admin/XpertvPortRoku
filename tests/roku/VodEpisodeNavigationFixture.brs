@@ -143,6 +143,7 @@ sub PrepareAutoFixture()
     m.fixtureProviderConfig={kv:"A"}
     m.fixtureProviderSession={portalCode:"provider",token:"A-token"}
     m.seasonParses=0
+    m.vodResumeSeasonRequest=invalid : m.vodResumeSeasonSnapshot=invalid
     m.vodNearEndCancelled=invalid
     m.vodNearEndPanel=invalid
     m.vodNearEndScene=invalid
@@ -482,6 +483,8 @@ sub Main()
     if CheckNearEndHome() then CheckHomeNoticeActions()
     if IncludeEpisodeModalCases() then CheckEpisodeModalCases()
     if IncludeProviderSeasonCases() then CheckProviderSeasonCases()
+    if IncludeResumeSeasonCases() then CheckResumeSeasonLegacy()
+    if IncludeResumeSeasonHydration() then CheckResumeSeasonHydration()
 end sub
 
 sub PrepareNearEndHome()
@@ -622,4 +625,117 @@ sub CheckProviderSeasonCases()
     request={epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
     OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
     check_value("Unavailable provider cannot start a season transfer",true,m.lastTask=invalid and m.vodEpisodeSeasonRequest=invalid)
+end sub
+
+function ResumeFixtureOwnerCall(method as String) as Dynamic
+    if method = "StartDetailRequest"
+        m.startedRequest = true
+        return true
+    end if
+    return invalid
+end function
+
+function CreateVodDetailRequestOwner(contentId as String,itemType as String,requestKey as Dynamic,scope as Dynamic,catalogContext as Dynamic) as Dynamic
+    if m.taskSerial = invalid then m.taskSerial = 80
+    m.taskSerial++
+    owner = {serial:m.taskSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,CallFunc:ResumeFixtureOwnerCall,contentId:contentId,itemType:itemType}
+    m.resumeOwner=owner
+    return owner
+end function
+
+sub ReleaseVodDetailRequestOwner(owner as Object)
+    owner.retired=true
+end sub
+
+function VodCatalogRowContextAllowed(row as Dynamic) as Boolean
+    if Type(row) <> "roAssociativeArray" then return false
+    if row._historyScope <> invalid and row._historyScope <> CurrentWatchScope() then return false
+    if row._homeContinueScope <> invalid and row._homeContinueScope <> CurrentWatchScope() then return false
+    if row.isLock <> invalid and Type(row.isLock) <> "Boolean" then return false
+    return true
+end function
+
+function EpisodeSeasonKey(row as Object) as String
+    return SafeStr(row.seasonNumber)
+end function
+
+sub PrepareResumeSeasonFixture()
+    PrepareAutoFixture()
+    m.vodResumeSeasonRequest=invalid : m.vodResumeSeasonSnapshot=invalid : m.resumeOwner=invalid
+    m.vodDetailMode="movie"
+    m.vodDetailSeries=invalid : m.vodDetailSeasons=[] : m.vodEpisodeParentId=""
+    m.vodDetailItem={contentId:"b",_historySeriesMode:true,_historySeriesContentId:"season",_historyScope:m.fixtureScope}
+    m.lastVodPlaybackItem=m.vodDetailItem
+    m.player.state="playing"
+    m.player.episodeNavigation={}
+    m.player.position=42
+end sub
+
+function ResumeSeasonPayload() as Object
+    return {assetData:{contentId:"season",seasonNumber:"1",simpleProgramList:[{contentId:"c",seriesContentId:"season",episodeNumber:"3"},{contentId:"a",seriesContentId:"season",episodeNumber:"1"},{contentId:"b",seriesContentId:"season",episodeNumber:"2"}]}}
+end function
+
+sub CheckResumeSeasonLegacy()
+    PrepareResumeSeasonFixture()
+    payload=ResumeSeasonPayload()
+    rows=payload.assetData.simpleProgramList
+    OrderVisibleVodEpisodes(rows)
+    m.vodResumeSeasonSnapshot={child:"b",parent:"season",epoch:7,scope:m.fixtureScope,catalogContext:CurrentPortalCatalogContext(),detail:payload.assetData,season:{seasonId:"season",key:"1",loaded:true,episodes:rows},index:1}
+    navigation=BuildVodEpisodeNavigation("b","season",7)
+    check_value("Resume context exposes the admitted same-season successor",true,navigation.nextId="c" and navigation.nextSeriesId="season" and navigation.previousId="a")
+end sub
+
+sub CheckResumeSeasonHydration()
+    PrepareResumeSeasonFixture()
+    StartVodResumeSeason(m.vodDetailItem,"season")
+    owner=m.resumeOwner
+    check_value("Resume requests only its verified parent as itemData type zero",true,owner<>invalid and owner.contentId="season" and owner.itemType="0" and owner.startedRequest=true and m.player.episodeNavigation.resumeState="loading")
+    OnVodResumeSeasonResponse({owner:owner,payload:ResumeSeasonPayload(),GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Response retires owner and exposes next without starting or seeking",true,owner.retired=true and m.vodResumeSeasonRequest=invalid and m.player.episodeNavigation.nextId="c" and m.player.position=42 and m.started=invalid and m.vodDetailMode="movie")
+    action={epoch:7,contentId:"b",seriesId:"season",targetId:"c",targetSeriesId:"season",direction:"next"}
+    m.player.state="loading"
+    check_value("Hydrated history never implicitly starts successor",false,ApplyVodEpisodeNavigation(action,true))
+    m.player.state="playing"
+    OnVodEpisodeAction({owner:m.player,payload:action,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Explicit next commits current progress and starts exact admitted child",true,m.started<>invalid and m.started.id="c" and m.started.parent="season" and m.player.saved[0]="b" and m.vodDetailMode="episode")
+    for each cause in ["foreign-parent","missing-child","duplicate-child","foreign-row-parent","foreign-row-scope","foreign-season","malformed-season","malformed-parent-season","mixed-order","duplicate-order","locked-current","locked-next","provider-changed","scope-changed","epoch-changed","cancelled"]
+        PrepareResumeSeasonFixture()
+        StartVodResumeSeason(m.vodDetailItem,"season")
+        owner=m.resumeOwner
+        data=ResumeSeasonPayload()
+        rows=data.assetData.simpleProgramList
+        if cause="foreign-parent" then data.assetData.contentId="foreign"
+        if cause="missing-child" then rows.Delete(2)
+        if cause="duplicate-child" then rows.Push(rows[2])
+        if cause="foreign-row-parent" then rows[0].seriesContentId="foreign"
+        if cause="foreign-row-scope" then rows[0]._historyScope="foreign"
+        if cause="foreign-season" then rows[0].seasonNumber="2"
+        if cause="malformed-season" then rows[0].seasonNumber={}
+        if cause="malformed-parent-season" then data.assetData.seasonNumber={}
+        if cause="mixed-order" then rows[0].Delete("episodeNumber")
+        if cause="duplicate-order" then rows[0].episodeNumber="2"
+        if cause="locked-current" then rows[2].isLock=true
+        if cause="locked-next" then rows[0].isLock=true
+        if cause="provider-changed" then m.fixtureProviderConfig.kv="B"
+        if cause="scope-changed" then m.fixtureScope="other"
+        if cause="epoch-changed" then m.vodEpisodeNavigationEpoch=8
+        if cause="cancelled" then RetireVodResumeSeason()
+        OnVodResumeSeasonResponse({owner:owner,payload:data,GetRoSGNode:EventOwner,GetData:EventPayload})
+        noNext=m.player.episodeNavigation.nextId=invalid or m.player.episodeNavigation.nextId=""
+        check_value("Unsafe resume response never supplies a next action: "+cause,true,noNext and m.started=invalid and owner.retired=true and m.player.position=42)
+    end for
+    PrepareResumeSeasonFixture()
+    m.vodDetailItem._historyScope=invalid
+    StartVodResumeSeason(m.vodDetailItem,"season")
+    check_value("Unowned history cannot dispatch parent request",true,m.resumeOwner=invalid and m.player.position=42)
+    PrepareResumeSeasonFixture()
+    StartVodResumeSeason(m.vodDetailItem,"season")
+    retired=m.resumeOwner
+    RetireVodResumeSeason()
+    StartVodResumeSeason(m.vodDetailItem,"season")
+    owned=m.resumeOwner
+    OnVodResumeSeasonResponse({owner:retired,payload:ResumeSeasonPayload(),GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Late retired response cannot consume replacement",true,m.vodResumeSeasonRequest.owner.IsSameNode(owned) and m.player.episodeNavigation.resumeState="loading")
+    OnVodResumeSeasonError({owner:owned,GetRoSGNode:EventOwner})
+    check_value("Current error retires only its request; playback remains",true,owned.retired and m.vodResumeSeasonRequest=invalid and m.player.visible and m.player.position=42 and m.player.episodeNavigation.resumeState="unavailable")
 end sub
