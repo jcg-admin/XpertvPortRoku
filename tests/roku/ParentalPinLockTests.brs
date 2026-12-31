@@ -18,7 +18,8 @@ function RegRead(key as String) as String
     return m.data[key]
 end function
 function RegWrite(key as String, value as String) as Boolean
-    if m.fail then return false
+    if m.fail or m.writeFailKey = key then return false
+    if m.silentWriteKey = key then return true
     m.data[key] = value
     return true
 end function
@@ -31,11 +32,16 @@ end function
 function RegFlush() as Boolean
     if m.flushRejectOnce = true
         m.flushRejectOnce = false
+        if m.failRollback then m.fail = true
         return false
     end if
     if m.restoreOnFlushKey <> invalid
         m.data[m.restoreOnFlushKey] = m.restoreOnFlushValue
         m.restoreOnFlushKey = invalid
+    end if
+    if m.removeOnFlushKey <> invalid
+        m.data.Delete(m.removeOnFlushKey)
+        m.removeOnFlushKey=invalid
     end if
     return not m.fail
 end function
@@ -135,6 +141,7 @@ sub Main()
     m.registry.data={pin_version:"2"}
     check_value("Orphaned version marker cannot authorize first PIN setup",true,v4a10())
     if IncludeAttemptResetCases() then CheckAttemptReset()
+    if IncludeAttemptWriteCases() then CheckAttemptWrite()
     print "FAILURES="; m.failures
 end sub
 
@@ -260,4 +267,58 @@ sub CheckAttemptReset()
     m.migrationAllowed=true
     OnSettingsPinButton(AcceptCounterDialog())
     check_value("Settings cannot report full PIN success when reset was not verified",true,m.status.color="0xFF5A6EFF" and ParentalStorageUnavailable())
+end sub
+
+sub CheckAttemptWrite()
+    ArrangeCounterDialog()
+    m.pinDlg.pin="1357"
+    OnPinVerifyButton(AcceptCounterDialog())
+    check_value("Wrong PIN records exactly one verified attempt without unlocking",true,m.unlocks=0 and m.resetNotices=1 and m.registry.data.failed_count="3" and not ParentalStorageUnavailable())
+    Fixture()
+    m.registry.silentWriteKey="failed_count"
+    check_value("Silent first-attempt write is a conservative lock, not no wait",30,v4a14())
+    check_value("Silent first attempt preserves absent counter and blocks further PIN",true,not m.registry.Exists("failed_count") and ParentalStorageUnavailable() and not v4a12("2468"))
+    ArrangeCounterDialog()
+    m.pinDlg.pin="1357"
+    m.registry.silentWriteKey="failed_count"
+    OnPinVerifyButton(AcceptCounterDialog())
+    check_value("Home wrong PIN with silent write permits no subsequent access",true,m.unlocks=0 and m.resetNotices=1 and ParentalStorageUnavailable() and not v4a12("2468"))
+    ArrangeCounterDialog()
+    m.pinDlg.pin="1357"
+    m.registry.silentWriteKey="failed_count"
+    OnSettingsPinButton(AcceptCounterDialog())
+    check_value("Settings wrong PIN with silent write permits no subsequent replacement",true,m.opens=0 and m.resetNotices=1 and ParentalStorageUnavailable() and not v4a12("2468"))
+    for each failure in ["silent-count","silent-lock","failed-count","flush","readback-count","readback-lock"]
+        Fixture()
+        m.registry.data.failed_count="4"
+        m.registry.data.adult_pin="private-legacy"
+        m.registry.data.other_setting="keep"
+        if failure="silent-count" then m.registry.silentWriteKey="failed_count"
+        if failure="silent-lock" then m.registry.silentWriteKey="lock_until"
+        if failure="failed-count" then m.registry.writeFailKey="failed_count"
+        if failure="flush" then m.registry.flushRejectOnce=true
+        if failure="readback-count"
+            m.registry.restoreOnFlushKey="failed_count"
+            m.registry.restoreOnFlushValue="4"
+        end if
+        if failure="readback-lock" then m.registry.removeOnFlushKey="lock_until"
+        check_value("Unverified fifth attempt reports conservative wait: "+failure,30,v4a14())
+        check_value("Unverified attempt restores original counters and credential: "+failure,true,m.registry.data.failed_count="4" and not m.registry.Exists("lock_until") and m.registry.data.pin_hash="digest:jglcustoms|pin|v2|salt|2468" and m.registry.data.adult_pin="private-legacy" and m.registry.data.other_setting="keep")
+        m.parentalStorageUnavailable=false
+        check_value("Unverified attempt blocks another component: "+failure,true,ParentalStorageUnavailable() and not v4a12("2468"))
+    end for
+    Fixture()
+    m.registry.data.failed_count="4"
+    m.registry.flushRejectOnce=true
+    m.registry.failRollback=true
+    check_value("Rollback storage failure does not unblock PIN",true,v4a14()=30 and ParentalStorageUnavailable() and not v4a12("2468") and m.registry.data.pin_hash="digest:jglcustoms|pin|v2|salt|2468")
+    Fixture()
+    m.registry.data.failed_count="2"
+    m.registry.restoreOnFlushKey="lock_until"
+    m.registry.restoreOnFlushValue="125"
+    check_value("Unexpected lock readback is preserved rather than deleted as our write",true,v4a14()=30 and m.registry.data.failed_count="2" and m.registry.data.lock_until="125" and ParentalStorageUnavailable())
+    Fixture()
+    m.registry.data.failed_count="4"
+    check_value("Verified fifth attempt records both lock and reset count",true,v4a14()=30 and m.registry.data.failed_count="0" and m.registry.data.lock_until="130" and not ParentalStorageUnavailable())
+    check_value("Active lock cannot be extended or reset by another wrong attempt",true,v4a14()=30 and m.registry.data.failed_count="0" and m.registry.data.lock_until="130")
 end sub
