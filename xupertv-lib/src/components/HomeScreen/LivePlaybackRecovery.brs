@@ -80,7 +80,10 @@ function RecoveryOwnerRow() as Integer
     if m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then locked = true
     end if
-    if locked and m.adultUnlocked <> true then return -1
+    if locked and m.adultUnlocked <> true
+        if m.liveChannelPinGrant = invalid then return -1
+        if not LiveChannelPinGrantMatches(m.items[selected]) then return -1
+    end if
     return selected
 end function
 

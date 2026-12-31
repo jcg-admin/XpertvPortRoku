@@ -2774,7 +2774,11 @@ function CanExpandLivePreview(playingIdx as Integer) as Boolean
     if owner = invalid or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
     rowLocked = IsLocked(m.items[playingIdx])
     if rowLocked and not owner.protected then return false
-    if owner.protected or rowLocked or IsLivePreviewCategoryProtected() then return m.adultUnlocked = true
+    if owner.protected or rowLocked or IsLivePreviewCategoryProtected()
+        if m.adultUnlocked = true then return true
+        if m.liveChannelPinGrant = invalid then return false
+        return LiveChannelPinGrantMatches(owner.item) and LiveChannelPinGrantMatches(m.items[playingIdx])
+    end if
     return true
 end function
 function CanFavoriteLivePreview() as Boolean
@@ -4772,6 +4776,12 @@ sub OpenItem(idx as Integer)
         end if
     end if
     if IsLocked(it) and not m.adultUnlocked
+        if not vodContext
+            pending = CaptureLivePinOwner(idx, false)
+            if pending = invalid then return
+            m.liveChannelPinOwner = pending
+            m.pinContext = "channel"
+        end if
         m.adultPendingIdx = idx
         if not v4a10()
             PinShowCreate()   ' primera vez: crear PIN
@@ -4941,6 +4951,9 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         m.recoveryRetryUsed = false
     end if
     it = m.items[idx]
+    if m.liveChannelPinGrant <> invalid
+        if not LiveChannelPinGrantMatches(it) then m.liveChannelPinGrant = invalid
+    end if
     m.gridIdx = idx
     m.player.displayMode = Tern(fullscreen, "fullscreen", "embedded")
     m.liveFullscreen = fullscreen
@@ -5167,6 +5180,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     end if
     RecoveryCancel()
     m.livePreviewOwner = invalid
+    m.liveChannelPinGrant = invalid
     m.switchingLive = false
     m.pendingLiveSave = invalid
     m.startupPlayback = false
@@ -5383,13 +5397,29 @@ sub UnlockAndOpenPending()
     idx = m.adultPendingIdx
     cat = m.adultPendingCat
     context = m.pinContext
-    if context <> "voddetail" then m.adultUnlocked = true
+    liveOwner = m.liveChannelPinOwner
+    m.liveChannelPinOwner = invalid
     owner = m.pinVodDetailOwner
     m.pinVodDetailOwner = invalid
     m.pinContext = ""
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinMode = ""
+    if context = "channel" or context = "fullchannel"
+        row = ResolveLivePinOwner(liveOwner)
+        if row < 0 then return
+        m.liveChannelPinGrant = liveOwner
+        m.top.SetFocus(true)
+        if context = "fullchannel" or not IsLiveSection(m.NAV[m.navIdx].id)
+            PlayLiveItem(row,true)
+        else
+            PlayLiveItem(row,false)
+            RenderGrid()
+        end if
+        return
+    end if
+    if context = "" and idx < 0 and cat < 0 then return
+    if context <> "voddetail" then m.adultUnlocked = true
     m.top.SetFocus(true)
     if context = "voddetail"
         if owner = invalid or owner.scope <> CurrentWatchScope() or owner.navIdx <> m.navIdx or owner.catIdx <> m.catIdx then return
@@ -5407,10 +5437,7 @@ sub UnlockAndOpenPending()
         OpenVodDetail(item,owner)
         return
     end if
-    if context = "fullchannel"
-        PlayLiveItem(idx, true)
-        return
-    else if context = "fullcategory"
+    if context = "fullcategory"
         if cat >= 0 and cat < m.categories.Count()
             m.catIdx = cat
             m.savedLiveCatIdx = cat
@@ -5448,6 +5475,7 @@ sub PinCancel()
     m.adultPendingCat = -1
     m.pinMode         = ""
     m.pinVodDetailOwner = invalid
+    m.liveChannelPinOwner = invalid
     m.vodDetailPinGrant = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
@@ -7174,6 +7202,8 @@ sub RetirePinContext()
     m.pinMode = ""
     m.pinContext = ""
     m.pinVodDetailOwner = invalid
+    m.liveChannelPinOwner = invalid
+    m.liveChannelPinGrant = invalid
     m.vodDetailPinGrant = invalid
     m.adultPendingIdx = -1
     m.adultPendingCat = -1

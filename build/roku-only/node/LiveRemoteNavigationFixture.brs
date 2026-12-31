@@ -9,12 +9,13 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.requested = idx
     m.player.channelCode = m.items[idx].channelCode
     m.player.requestGeneration = m.recoveryGeneration
-    m.livePreviewOwner = {item:m.items[idx],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false}
+    m.livePreviewOwner = {item:m.items[idx],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:IsLocked(m.items[idx])}
 end sub
 sub LoadItemsForCurrentCategory()
     m.categoryLoads += 1
 end sub
 sub PinDispatch()
+    m.pinRequests++
 end sub
 sub CloseFullLivePanel()
     m.fullPanelMode = ""
@@ -51,10 +52,10 @@ function IsFavCat(cat as Object) as Boolean
     return false
 end function
 function IsLocked(item as Object) as Boolean
-    return false
+    return item.isLock=true
 end function
 function IsCatAdult(item as Object) as Boolean
-    return false
+    return item.adult=true
 end function
 function Tern(flag as Boolean, yes as String, no as String) as String
     if flag then return yes
@@ -65,7 +66,7 @@ function SafeStr(value as Dynamic) as String
     return value.ToStr()
 end function
 function GetCatId(category as Object) as String
-    return category.id
+    return category.id.ToStr()
 end function
 sub Main()
     m.failures = 0
@@ -162,6 +163,7 @@ sub Main()
     if IncludeGuideFocusCases() then CheckGuideFocusCases()
     if IncludeGuideFocusCases() then CheckGuideOpeningOwnership()
     if IncludeGuideFocusCases() then CheckPlaybackIdentityNavigation()
+    if IncludeGuideFocusCases() then CheckLivePinOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -209,6 +211,7 @@ sub CheckGuideOpeningOwnership()
 end sub
 
 function CurrentWatchScope() as Dynamic
+    if m.pinTestScope <> invalid then return m.pinTestScope
     return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 end function
 sub SeedFullscreenOwner()
@@ -243,4 +246,106 @@ sub CheckPlaybackIdentityNavigation()
     check_value("Absent playing row cannot change unrelated favorites", invalid,m.toggled)
     HandleFullLiveKey("right")
     check_value("Absent playing row opens list without favorite focus", true,m.fullPanelMode="channels" and not m.fullPanelFavFocus)
+end sub
+
+sub SeedLivePinSelection()
+    m.top.visible=true
+    m.categories=[{id:10}]
+    m.items=[{id:"playing",channelCode:"playing"},{id:"locked",channelCode:"locked",isLock:true},{id:"other",channelCode:"other",isLock:true}]
+    m.navIdx=0 : m.catIdx=0 : m.adultUnlocked=false
+    m.pinContext="" : m.adultPendingIdx=-1 : m.adultPendingCat=-1
+    m.liveChannelPinOwner=invalid : m.liveChannelPinGrant=invalid
+    m.pinRequests=0 : m.pinTestScope=invalid
+    m.player.visible=true : m.player.channelCode="playing"
+    m.player.requestGeneration=m.recoveryGeneration
+    m.livePreviewOwner={item:m.items[0],generation:m.recoveryGeneration,scope:CurrentWatchScope(),protected:false}
+    m.liveFullscreen=true : m.gridState="ready" : m.requested=invalid
+end sub
+sub CheckLivePinOwnership()
+    SeedLivePinSelection()
+    before=m.cancelCount
+    RequestFullLiveChannel(1)
+    check_value("PIN request does not retire the current Live renderer",true,m.pinRequests=1 and m.requested=invalid and m.cancelCount=before)
+    row=m.items[1] : m.items[1]=m.items[2] : m.items[2]=row
+    UnlockAndOpenPending()
+    check_value("PIN confirms exact protected channel after reorder",true,m.requested=2 and m.player.channelCode="locked")
+    check_value("Individual PIN must not grant unrestricted access",true,m.adultUnlocked<>true)
+    check_value("Current protected playback retains its exact recovery and preview rights",true,RecoveryOwnerRow()=2 and CanExpandLivePreview(2) and not LiveChannelPinGrantMatches(m.items[1]))
+    m.requested=invalid : m.pinRequests=0
+    RequestFullLiveChannel(1)
+    check_value("Next unrelated protected channel still requires its own PIN",true,m.requested=invalid and m.pinRequests=1)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.items.Delete(1)
+    UnlockAndOpenPending()
+    check_value("Disappeared target cannot authorize replacement",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.items[2]={id:"duplicate",channelCode:"locked",isLock:true}
+    UnlockAndOpenPending()
+    check_value("Duplicated channel code cannot authorize either row",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.pinTestScope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    UnlockAndOpenPending()
+    check_value("Retired provider context cannot authorize playback",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.categories[0]={id:11}
+    UnlockAndOpenPending()
+    check_value("Replaced category identity cannot authorize playback",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.player.requestGeneration++
+    UnlockAndOpenPending()
+    check_value("PIN from retired fullscreen generation cannot tune successor",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.recoveryGeneration++
+    UnlockAndOpenPending()
+    check_value("Retired recovery owner cannot confirm an old generation",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    m.top.visible=false
+    UnlockAndOpenPending()
+    check_value("Hidden Home cannot confirm pending Live PIN",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    RequestFullLiveChannel(1)
+    PinCancel()
+    UnlockAndOpenPending()
+    check_value("Canceled Live PIN cannot revive authorization",true,m.requested=invalid and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    m.liveFullscreen=false
+    OpenItem(1)
+    check_value("Embedded locked channel requests the existing PIN",true,m.pinRequests=1 and m.requested=invalid)
+    row=m.items[1] : m.items[1]=m.items[2] : m.items[2]=row
+    UnlockAndOpenPending()
+    check_value("Embedded confirmation tunes exact reordered channel only",true,m.requested=2 and m.player.channelCode="locked" and m.adultUnlocked<>true)
+    SeedLivePinSelection()
+    m.liveFullscreen=false
+    OpenItem(1)
+    m.items[1]._historyScope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    UnlockAndOpenPending()
+    check_value("Contradictory local row ownership rejects embedded confirmation",true,m.requested=invalid and m.adultUnlocked<>true)
+end sub
+sub DoOpenItem(idx as Integer)
+    PlayLiveItem(idx,false)
+end sub
+sub RenderCategories()
+end sub
+function IsLiveSection(id as String) as Boolean
+    return id="vivo" or id="favs"
+end function
+
+function IsVodSection(id as String) as Boolean
+    return false
+end function
+function v4a10() as Boolean
+    return true
+end function
+sub PinShowVerify()
+    m.pinRequests++
+end sub
+sub PinShowCreate()
+    m.pinRequests++
 end sub
