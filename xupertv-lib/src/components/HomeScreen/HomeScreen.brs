@@ -6703,7 +6703,10 @@ sub Move(d as String)
             else if m.gridState = "ready"
                 m.region = "grid"
                 retainedPartial = IsVodSection(m.NAV[m.navIdx].id) and m.vodFailedPage <> invalid
-                if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+                if IsHomeShelf("overview") and m.homeOverview <> invalid
+                    ' El índice lógico debe coincidir con la tarjeta del renglón enfocado.
+                    SetHomeOverviewFocus(m.homeOverview.rowIndex,m.homeOverview.cardIndex)
+                else if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
                     m.gridIdx = 0
                     m.rowOffset = 0
                 end if
