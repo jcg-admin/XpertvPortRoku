@@ -54,7 +54,7 @@ try {
     if(screen.includes("sub OpenSettingsConfirmation(")) ownerNames.push("OpenSettingsConfirmation");
     const ownerParts=ownerNames.map(name=>routine(screen,name).replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureMessageDialog()").replaceAll('CreateObject("roSGNode", "PinDialog")',"FixtureMessageDialog()"));
     const marks=runFixture([...base,...ownerParts,legacy.replace("sub Main()", "sub LegacyMain()").replace("sub OpenPin(", "sub LegacyOpenPin("),fixture("SettingsDialogOwnershipTests.brs")]);
-    assert.equal(marks.length,23);
+    assert.equal(marks.length,26);
     assert.equal(marks.filter(([state])=>state==="FAIL").length,phase==="owner-red"?11:0);
   }
 } finally {
