@@ -107,28 +107,34 @@ sub Main()
     m.remotePages = 0 : m.player = {visible:false}
     m.vodDetailOverlay = {visible:true}
     LoadCategoriesForSection()
-    check_value("Home exposes overview plus existing real continue and exploration choices", true, m.categories.Count() = 4 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore" and m.categories[2].homeShelf = "recent" and m.categories[3].homeShelf = "overview")
-    m.catIdx=0
-    LoadItemsForCurrentCategory()
-    check_value("Continue uses exact scoped incomplete unique history and progress", true, m.items.Count() = 2 and m.items[0].name = "Episode" and m.items[1].name = "Movie")
-    check_value("Local shelf does not request catalog pages", 0,m.remotePages)
-    check_value("Continuation progress is not fabricated", true, m.items.Count() = 2 and m.items[0]._homeWatchPosition = 42 and m.items[1]._homeWatchPosition = 15)
-    OpenItem(0)
-    check_value("Explicit selection enters actual detail for exact episode", true,m.opened <> invalid and m.opened._historySeriesContentId = "season")
-    if m.opened <> invalid then StartVodDetailPlayback("choose")
-    check_value("Detail offers resume for actual episode parent", true,m.offered <> invalid and m.offered[0] = "same" and m.offered[1] = "season")
-    check_value("No playback starts before explicit resume", invalid,m.started)
-    if m.opened <> invalid then StartVodDetailPlayback("resume",{mode:"resume",scope:m.scope,contentId:"same",seriesId:"season",position:42})
-    check_value("Accepted resume hands off exact scoped episode and position", true,m.started <> invalid and m.started.contentId = "same" and m.started.seriesId = "season" and m.started.retry.position = 42)
-    m.opened = invalid
-    m.scope = other
-    OpenItem(0)
-    check_value("Account context change rejects previously visible row", invalid,m.opened)
-    check_value("Namespace change exposes only the new scoped row", true,m.items.Count() = 1 and m.items[0].name = "Foreign")
-    m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    if IncludeContinueJourney()
+        check_value("Home exposes overview plus existing real continue and exploration choices", true, m.categories.Count() = 4 and m.categories[0].homeShelf = "continue" and m.categories[1].homeShelf = "explore" and m.categories[2].homeShelf = "recent" and m.categories[3].homeShelf = "overview")
+        m.catIdx=0
+        LoadItemsForCurrentCategory()
+        check_value("Continue uses exact scoped incomplete unique history and progress", true, m.items.Count() = 2 and m.items[0].name = "Episode" and m.items[1].name = "Movie")
+        check_value("Local shelf does not request catalog pages", 0,m.remotePages)
+        check_value("Continuation progress is not fabricated", true, m.items.Count() = 2 and m.items[0]._homeWatchPosition = 42 and m.items[1]._homeWatchPosition = 15)
+        OpenItem(0)
+        check_value("Explicit selection enters actual detail for exact episode", true,m.opened <> invalid and m.opened._historySeriesContentId = "season")
+        if m.opened <> invalid then StartVodDetailPlayback("choose")
+        check_value("Detail offers resume for actual episode parent", true,m.offered <> invalid and m.offered[0] = "same" and m.offered[1] = "season")
+        check_value("No playback starts before explicit resume", invalid,m.started)
+        if m.opened <> invalid then StartVodDetailPlayback("resume",{mode:"resume",scope:m.scope,contentId:"same",seriesId:"season",position:42})
+        check_value("Accepted resume hands off exact scoped episode and position", true,m.started <> invalid and m.started.contentId = "same" and m.started.seriesId = "season" and m.started.retry.position = 42)
+        m.opened = invalid
+        m.scope = other
+        OpenItem(0)
+        check_value("Account context change rejects previously visible row", invalid,m.opened)
+        check_value("Namespace change exposes only the new scoped row", true,m.items.Count() = 1 and m.items[0].name = "Foreign")
+        m.scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        m.catIdx = 1
+        if m.categories.Count() > 1 then LoadItemsForCurrentCategory()
+        check_value("Exploration still requests genuine catalog", 1,m.remotePages)
+        return
+    end if
+    ' La ruta de recientes parte de una exploración real, sin depender del ejercicio de reanudación.
     m.catIdx = 1
     if m.categories.Count() > 1 then LoadItemsForCurrentCategory()
-    check_value("Exploration still requests genuine catalog", 1,m.remotePages)
     LoadCategoriesForSection()
     m.opened = invalid : m.started = invalid : m.offered = invalid
     if m.categories.Count() >= 3
@@ -184,53 +190,58 @@ sub CheckRemoveProgress()
     m.vodDetailMode = "" : m.filterCycles = 0
     m.scene = {}
     m.top = {visible:true,GetScene:RemoveFixtureScene,scene:m.scene}
-    HandleRemoteKey("options")
-    dlg = m.scene.dialog
-    check_value("Options on a real Continue episode offers cancel-first removal", true, dlg <> invalid and dlg.buttons[0] = "Cancelar" and dlg.buttons[1] = "Quitar progreso")
+    if IncludeRemovalRejections()
+        HandleRemoteKey("options")
+        dlg = m.scene.dialog
+        check_value("Options on a real Continue episode offers cancel-first removal", true, dlg <> invalid and dlg.buttons[0] = "Cancelar" and dlg.buttons[1] = "Quitar progreso")
+        original = m.reg.data.watchProgress
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",0))
+        check_value("Cancel closes the prompt without editing progress", true, dlg.close and m.homeContinueDialog = invalid and m.reg.data.watchProgress = original)
+        dlg = OpenRemoveFixture()
+        OnHomeContinueOptions(RemoveEvent(dlg,"wasClosed",invalid))
+        check_value("Closing dialog without choosing cannot remove progress", original, m.reg.data.watchProgress)
+        dlg = OpenRemoveFixture()
+        m.gridIdx = 1
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("Changing selected row rejects earlier confirmation", original, m.reg.data.watchProgress)
+        m.gridIdx = 0
+        dlg = OpenRemoveFixture()
+        m.scope = other
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("Scope change rejects earlier confirmation", original, m.reg.data.watchProgress)
+        m.scope = m.homeContinueScope
+        dlg = OpenRemoveFixture()
+        m.reg.rejectWrite = true
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("Write failure keeps progress and visible card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
+        m.reg.rejectWrite = false
+        dlg = OpenRemoveFixture()
+        m.reg.rejectWriteAfterMutation = true
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("An unconfirmed write mutation is rolled back to owned prior bytes", true, m.reg.data.watchProgress = original and m.items.Count() = 3)
+        dlg = OpenRemoveFixture()
+        m.reg.rejectFlush = true
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("Flush failure restores previous bytes and keeps the card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
+        m.reg.rejectFlush = false
+        dlg = OpenRemoveFixture()
+        newer = ParseJson(original)
+        newer[0].position = 43
+        m.reg.data.watchProgress = FormatJson(newer)
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("A changed position is not removed by an old prompt", FormatJson(newer), m.reg.data.watchProgress)
+        m.reg.data.watchProgress = original
+        dlg = OpenRemoveFixture()
+        duplicate = ParseJson(original)
+        duplicate.Push(ParseJson(FormatJson(duplicate[0])))
+        m.reg.data.watchProgress = FormatJson(duplicate)
+        OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
+        check_value("Ambiguous records cannot be removed by a stale prompt", FormatJson(duplicate), m.reg.data.watchProgress)
+        m.reg.data.watchProgress = original
+        return
+    end if
+    ' Los rechazos y la eliminación son escenarios independientes; la cadena destructiva permanece unida.
     original = m.reg.data.watchProgress
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",0))
-    check_value("Cancel closes the prompt without editing progress", true, dlg.close and m.homeContinueDialog = invalid and m.reg.data.watchProgress = original)
-    dlg = OpenRemoveFixture()
-    OnHomeContinueOptions(RemoveEvent(dlg,"wasClosed",invalid))
-    check_value("Closing dialog without choosing cannot remove progress", original, m.reg.data.watchProgress)
-    dlg = OpenRemoveFixture()
-    m.gridIdx = 1
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("Changing selected row rejects earlier confirmation", original, m.reg.data.watchProgress)
-    m.gridIdx = 0
-    dlg = OpenRemoveFixture()
-    m.scope = other
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("Scope change rejects earlier confirmation", original, m.reg.data.watchProgress)
-    m.scope = m.homeContinueScope
-    dlg = OpenRemoveFixture()
-    m.reg.rejectWrite = true
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("Write failure keeps progress and visible card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
-    m.reg.rejectWrite = false
-    dlg = OpenRemoveFixture()
-    m.reg.rejectWriteAfterMutation = true
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("An unconfirmed write mutation is rolled back to owned prior bytes", true, m.reg.data.watchProgress = original and m.items.Count() = 3)
-    dlg = OpenRemoveFixture()
-    m.reg.rejectFlush = true
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("Flush failure restores previous bytes and keeps the card", true, m.reg.data.watchProgress = original and m.items.Count() = 3 and m.notice = "No se pudo quitar el progreso")
-    m.reg.rejectFlush = false
-    dlg = OpenRemoveFixture()
-    newer = ParseJson(original)
-    newer[0].position = 43
-    m.reg.data.watchProgress = FormatJson(newer)
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("A changed position is not removed by an old prompt", FormatJson(newer), m.reg.data.watchProgress)
-    m.reg.data.watchProgress = original
-    dlg = OpenRemoveFixture()
-    duplicate = ParseJson(original)
-    duplicate.Push(ParseJson(FormatJson(duplicate[0])))
-    m.reg.data.watchProgress = FormatJson(duplicate)
-    OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
-    check_value("Ambiguous records cannot be removed by a stale prompt", FormatJson(duplicate), m.reg.data.watchProgress)
-    m.reg.data.watchProgress = original
     dlg = OpenRemoveFixture()
     OnHomeContinueOptions(RemoveEvent(dlg,"buttonSelected",1))
     expected = ParseJson(original)
