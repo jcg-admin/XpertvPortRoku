@@ -4180,3 +4180,19 @@ Campaña integral del sucesor pendiente; P0 físico
 abierto, aceptación no otorgada, RTM VISTA PREVIA.
 No atribuir cambios a bytes previos ni declarar
 causa física única. Sin capturas o datos privados.
+
+Buffering y cola de recuperación de arte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H15/H18: 11b8d763 permite Opciones durante buffering
+con renderer instalado y foco dueño, sin seek/pausa
+ni Back indebido; RED24 PASS/4 FAIL, GREEN29/29,
+vecinos7/14/16 separados. Interacción física pendiente.
+
+H23/H30/H33: 12db8307 drena ventana acotada de diez
+filas, tarea única/plazo, revalidación por identidad
+y sin repetir fallo en misma vista. RED0 PASS/3 FAIL,
+GREEN3/3, envelope40/VOD51/cold41/return38 separados.
+cbcfebb8 rechaza cinco contradicciones de sobre/URI;
+18be1986 integra cola al carril CI Roku. No acredita
+arte físico ni cierre de P0; RTM VISTA PREVIA.
