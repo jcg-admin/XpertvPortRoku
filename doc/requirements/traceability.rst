@@ -3811,3 +3811,24 @@ y campaña integral exacta no acreditadas. P0 disponibilidad
 VOD físico abierto; LAB-0046 inmutable. RTM VISTA PREVIA,
 admisión y aceptación no otorgadas. No publicar
 localizadores ni material privado.
+
+H30: hidratación acotada después de Back explícito
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+abcca466 (H30, CAT-01/02, SEC-01 y UX-05) rehidrata
+arte temporal al consumir Back de ficha o Live hacia
+el mismo Historial dueño; identidad/contexto/caché
+pública vigentes, sin persistir firma ni sustituir
+snapshot. No cubre cierre por menú, terminación
+automática ni caché fría. Límite 512 por respuesta,
+más de 512 no se hidrata; el listado físico de 1034
+canales no demuestra tamaño de una columna/respuesta.
+
+QA dirigida independiente 38/38 PASS; 06fe42b4/d0aa7fcf
+incorporan recuperación de overlay y return-green al
+carril Roku existente. No acredita retorno visual físico
+ni arranque frío. H30 permanece abierto; LAB-0047 2.0.90
+sin construcción aún. LAB-0046 2.0.89 c83e5558 inmutable,
+FAIL 2.0.88 0b4cfb18 preservado. RTM VISTA PREVIA;
+P0 disponibilidad VOD físico LAB-0043 abierto,
+admisión/aceptación no otorgadas.
