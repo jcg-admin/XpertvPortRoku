@@ -89,6 +89,8 @@ RUNNERS = (
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
     ("run_video_format_owner.mjs", "finished-green"),
+    ("run_scoped_codec_cache.mjs", "green"),
+    ("run_grid_probe_result.mjs", "scope"),
     ("run_vod_watchdog.mjs", "mature-recovery-green"),
     ("run_vod_watchdog.mjs", "first-advance-green"),
     ("run_vod_resume_osd.mjs", "green"),
