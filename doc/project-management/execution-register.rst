@@ -1716,3 +1716,89 @@ con identidad verificable, restauración de foco en Ajustes y
 contratos de subtítulos conciliados. Los ensayos dirigidos conservan
 sus negativos y límites; la campaña integral del nuevo corte y la
 cualificación física siguen siendo verificaciones independientes.
+
+Nuevo P0 de disponibilidad VOD en LAB-0043
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección, registro acumulativo de seguimiento v1.0.1
+del 31 de diciembre, confirma evidencia física de LAB-0043
+2.0.86, corte de1457dc: Películas, Series, Infantil y Anime
+presentan error de carga de catálogo; Live conserva lista
+de 1034 canales. No se observó ejecución del reintento ni
+se acreditó sintonía audiovisual. LAB-0040 2.0.83 había
+mostrado 96 títulos en Series y acceso a ficha/episodio;
+posible regresión, no causa demostrada ni reproducción
+controlada del mismo entorno. No atribuir el fallo anterior
+a reproducción a HEVC, red, proveedor, autorización o
+migración de componentes sin evidencia.
+
+El FAIL físico de disponibilidad CAT-01/CAT-03/UX-01
+(H04/H05/H09/H26/H34, QUAL-01) queda como prioridad P0.
+Se conserva el PASS de QA local LAB-0043: 247 fases,
+6224 marcadores no únicos, replay 362/362 separado,
+verificación pública y doble construcción PASS. Los
+recorridos de búsqueda y reproducción VOD no recibieron
+nueva revalidación física por el impedimento; no asignarles
+otro FAIL específico sin ejecutarlos ni invalidar evidencias
+locales. La instalación física por Dirección es posterior
+al recibo técnico que conserva NOT_RUN.
+
+Catalog/Search, Portal/Network, Roku Library y Architecture
+deben comparar 0040/0043 y candidato vigente: ciclo de carga,
+parámetros de solicitud, contexto técnico, admisión de
+respuesta, propiedad del transporte, filtro, paginación,
+reintento y salida de UI. QA independiente reproduce con
+fuentes reales y respuestas saneadas, control Live diferencial,
+éxito, vacío legítimo, HTTP/timeout observado, esquema
+inesperado, parcial, retiro, cambios de ámbito y cancelación.
+Diagnóstico por etapa y correlación no sensible; declarar
+causa desconocida cuando corresponda. No capturar credenciales,
+tokens, cabeceras, URLs privadas ni datos del proveedor.
+DoD: las cuatro categorías y Inicio utilizables con contenido
+válido, retorno desde ficha, filtros, páginas y reintento
+coherentes, error y vacío diferenciados, Live sin regresión
+y restricciones parentales preservadas. RED/GREEN con
+revisión independiente y campaña exacta; repetir recorrido
+físico del corte corregido antes de aceptación. No reinstalar
+ni borrar datos como solución inicial.
+
+Trabajos independientes asociados:
+
+* H23/H30/H33: Historial muestra una entrada sin arte;
+  Ajustes declara cero registros. P0 de diagnóstico de
+  persistencia, P1 de presentación: Persistence/Catalog/
+  Settings y QA contrastan tipo Live/VOD, alcance, fuente
+  de conteos, proyección, caché y registro duradero.
+  No se acredita pérdida de datos por esa discrepancia.
+  DoD: conteo de semántica explícita, lectura/escritura
+  coherentes tras cierre/reinicio, arte autorizado por
+  identidad y negativos de concurrencia/aislamiento.
+* H08/H02: texto de ayuda se solapa con pestañas de
+  Favoritos. UX/UI/SceneGraph y Catalog, prioridad P1
+  canónica; corregir geometría, foco D-pad, estado por
+  tipo y verificar alta/baja duradera. Una lista vacía
+  no prueba pérdida ni FAIL de H06.
+* H35/H38 y H21: Settings/Media/Video y QA distinguen
+  preferencia automática de episodio de acción manual,
+  capacidad general AVC/HEVC frente al perfil/nivel
+  específico. Dirección informa consulta general HEVC
+  positiva y específicas Main/Main10 negativas; no
+  inferir incapacidad HEVC ni compatibilidad 4K efectiva
+  desde UI/salida 1080p. DoD: parámetros y resultados
+  exactos/observables, desconocido explícito si procede,
+  variantes y reproducción por perfil, transición manual
+  y automática según preferencia persistida. P1 salvo
+  bloqueo compatible demostrado.
+* H34: Portal/Network/Settings distinguen enlace local,
+  estado de Internet guardado, acceso técnico guardado
+  no verificado y pruebas directas no ejecutadas. No
+  presentar diagnóstico de red/proveedor como observado
+  sin probe; error por etapa y recuperación acotada.
+
+No se incorporan imágenes ni localizadores privados.
+PM/BA actualizan los trabajos existentes, sin nuevos IDs,
+RTM VISTA PREVIA, denominadores y ancestro conservados.
+La disponibilidad física de LAB-0043 permanece FAIL
+reportado; aceptación integral no otorgada, sin promoción.
+La construcción técnica de incrementos independientes
+no queda bloqueada por la revalidación física.

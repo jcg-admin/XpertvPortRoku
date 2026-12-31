@@ -3632,3 +3632,52 @@ vigentes y no atribuye audibilidad ni visibilidad físicas.
 
 LAB-0043 permanece inmutable. La cualificación del siguiente corte
 se registra por separado; RTM VISTA PREVIA y aceptación NOT_GRANTED.
+
+Disponibilidad física VOD y discrepancias LAB-0043
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Registro acumulativo de Dirección v1.0.1: LAB-0043,
+2.0.86, de1457dc, FAIL físico observado/reportado
+H04/H05/H09/H26/H34; CAT-01/CAT-03, UX-01, QUAL-01.
+Películas, Series, Infantil y Anime no cargan; Live lista
+1034 canales, no prueba sintonía audiovisual. LAB-0040
+mostraba 96 títulos de Series y ficha/episodio: posible
+regresión no demostrada en condiciones equivalentes.
+PASS local de LAB-0043 intacto (247 fases, 6224 marcadores,
+replay 362/362 separado, pública y doble build PASS).
+Búsqueda y VOD reproducción no revalidados físicamente
+por impedimento; no asignar FAIL específico nuevo.
+
+P0 disponibilidad: Catalog/Portal/Network/Library y
+Architecture con QA independiente contrastan solicitud,
+contexto, propietario, respuesta, paginación, vista y
+reintento entre ambos cortes. DoD: éxito representativo,
+vacío, error observado/desconocido, parcial, retiro,
+cancelación, cambio de ámbito, retorno/foco, cuatro
+categorías e Inicio funcionales, restricciones aplicadas
+y Live intacto. Caracterización RED/GREEN, diagnóstico
+saneado por etapa y repetición física del corte corregido.
+H34: distinguir enlace, estado guardado y pruebas directas
+no realizadas; no inferir causa a partir de mensajes.
+
+H23/H30/H33 (HOME-01, RES-01, SER-01, SEC-01, SET-02):
+una entrada sin arte frente a conteos cero. P0 diagnóstico
+de persistencia, P1 arte; verificar fuente, alcance,
+proyección y registro duradero, reinicio, conteos,
+identidad Live/VOD y fallos de escritura, no afirmar
+pérdida sin evidencia.
+H08/H02 (UX-02, LIVE-01, SEC-01): solape texto/pestañas
+Favoritos, P1; estados por tipo, foco, alta/baja y
+reinicio separados. No adjudicar H06 por lista vacía.
+H35/H38 (SET-01/02, SER-02, VID-05, QUAL-01) y H21:
+distinguir acción manual de preferencia automática,
+consulta HEVC general frente a Main/Main10 y perfiles
+específicos, salida física y capacidad. P1 salvo bloqueo
+material demostrado. QA verifica parámetros y variante
+sin inventar compatibilidad ni inferir reproducción 4K.
+
+Mantener las prioridades canónicas restantes, RTM VISTA
+PREVIA, 27 etiquetas/19 claves/H01–H38 y ancestro
+histórico. No publicar capturas ni localizadores privados.
+Aceptación integral no otorgada; no bloquear trabajos
+independientes ni modificar el laboratorio probado.
