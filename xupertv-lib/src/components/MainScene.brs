@@ -190,7 +190,8 @@ sub OnSettingsAction(event as Object)
     else if action = "runtimeDiagnosticRefresh"
         player = m.homeScreen.FindNode("player")
         recentVod = m.homeScreen.CallFunc("GetRecentVodDiagnostic")
-        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod)
+        recentLive = m.homeScreen.CallFunc("GetRecentLiveDiagnostic")
+        observation = BuildSettingsRuntimeSnapshot(m.renewing, m.portalRenewalRequired, m.portalRenewalBlocked, m.authDone, player, recentVod, recentLive)
         m.settingsScreen.CallFunc("SetRuntimeDiagnostic", observation)
     else if action = "temporaryCacheClear"
         scope = m.settingsScreen.CallFunc("TakeTemporaryCacheRequest")
