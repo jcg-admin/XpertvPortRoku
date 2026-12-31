@@ -419,6 +419,23 @@ sub CheckHorizontalSeasonGeometry()
         if child.text = "Capítulo" then episodeBelow = child.translation[1] >= 676
     end for
     check_value("Selected season chapters appear below the rail", true, episodeBelow)
+    m.vodDetailSeasonIdx = 8
+    RenderVodDetail()
+    rail = []
+    for each child in m.vodDetailOverlay.children
+        if Type(child.text) = "String" or Type(child.text) = "roString"
+            if Left(child.text,10) = "Temporada " then rail.Push(child.text)
+        end if
+    end for
+    check_value("The last season retains five visible consecutive choices", "Temporada 5,Temporada 6,Temporada 7,Temporada 8,Temporada 9", rail.Join(","))
+    activeFrame = false
+    for each child in m.vodDetailOverlay.children
+        if child.kind = "FocusFrame" and child.translation[1] = 570
+            activeFrame = child.translation[0] = 1392 and child.frameWidth = 310
+        end if
+    end for
+    check_value("The final season focus stays on the fifth card", true, activeFrame)
+
 end sub
 
 sub CheckCinematicDetail()
