@@ -74,6 +74,9 @@ function ApplyVodMiniViewport() as Object
     m.video.height = rect[3]
     m.osd.visible = false
     m.liveOsd.visible = false
+    ' El foco pertenece al OSD de pantalla completa, no a la ficha retenida.
+    m.vodControlIndex = invalid
+    if m.vodControlHighlight <> invalid then m.vodControlHighlight.visible = false
     if m.spinner <> invalid
         m.spinner.visible = false
         m.spinner.control = "stop"

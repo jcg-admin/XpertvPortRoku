@@ -30,5 +30,5 @@ try {
  writeFileSync(file,[code,formats,preference,adapter,backdrop,...["VodMiniViewportFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
  const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
- console.log(result.stdout); assert.equal(result.stdout.match(/^PASS \{/gm)?.length,9); assert.match(result.stdout,/FAILURES= 0/);
+ console.log(result.stdout); assert.equal(result.stdout.match(/^PASS \{/gm)?.length,10); assert.match(result.stdout,/FAILURES= 0/);
 }finally{rmSync(temp,{recursive:true,force:true});}

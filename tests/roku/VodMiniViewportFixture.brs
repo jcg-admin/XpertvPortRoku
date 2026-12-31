@@ -26,6 +26,8 @@ sub Main()
     m.video = {state:"paused",content:{identity:"current"},control:"pause",position:81}
     m.videoFrame = {}
     m.osd = {visible:true}
+    m.vodControlIndex = 2
+    m.vodControlHighlight = {visible:true}
     m.liveOsd = {visible:true}
     m.spinner = {visible:true,control:"start",spinnerSize:80}
     m.playbackStatus = {visible:true}
@@ -36,6 +38,7 @@ sub Main()
     check_value("Confirmed same Video receives a native 16:9 mini viewport", true,rect <> invalid and m.top.displayMode = "vod-mini" and m.video.width = 400 and m.video.height = 225 and m.video.translation[0] = 104 and m.video.translation[1] = 92 and m.videoFrame.clippingRect[2] = 400)
     check_value("Presenting mini does not touch source, position, or transport", true,m.video.content.identity = "current" and m.video.position = 81 and m.video.control = "pause")
     check_value("Mini retains no fullscreen OSD or spinner", true, not m.osd.visible and not m.liveOsd.visible and not m.spinner.visible and not m.playbackStatus.visible)
+    check_value("Mini retires fullscreen focus ownership", true, m.vodControlIndex = invalid and not m.vodControlHighlight.visible)
     OnDisplayMode({mode:"fullscreen",GetData:ModeData})
     check_value("Late fullscreen notice cannot move mini", 400,m.video.width)
     check_value("Restore recovers configured fullscreen zoom before resume", true,RestoreVodRetainedViewport("movie","") and m.top.displayMode = "fullscreen" and m.video.width = 1766 and m.video.height = 994 and m.videoFrame.clippingRect[2] = 1920 and m.video.control = "pause")
