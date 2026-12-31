@@ -27,19 +27,27 @@ end function
 sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as String, validId as Dynamic, admitRow as Dynamic)
     seen = {}
     seen.SetModeCaseSensitive()
-    keyCounts = {}
-    keyCounts.SetModeCaseSensitive()
     directoryIds = {}
     directoryIds.SetModeCaseSensitive()
+    directoryNumbers = {}
+    directoryNumbers.SetModeCaseSensitive()
+    numberConflicts = {}
+    numberConflicts.SetModeCaseSensitive()
+    directoryPairs = {}
+    directoryPairs.SetModeCaseSensitive()
     directoryKeyCounts = {}
     directoryKeyCounts.SetModeCaseSensitive()
     for each descriptor in directory
         if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId)
             directoryId = SafeStr(descriptor.contentId)
-            if not directoryIds.DoesExist(directoryId)
-                directoryIds[directoryId] = true
-                if validId(descriptor.seasonNumber)
-                    directoryKey = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
+            directoryIds[directoryId] = true
+            if validId(descriptor.seasonNumber)
+                directoryKey = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
+                if directoryNumbers[directoryId] <> invalid and directoryNumbers[directoryId] <> directoryKey then numberConflicts[directoryId] = true
+                directoryNumbers[directoryId] = directoryKey
+                pairKey = FormatJson([directoryId,directoryKey])
+                if not directoryPairs.DoesExist(pairKey)
+                    directoryPairs[pairKey] = true
                     if directoryKeyCounts[directoryKey] = invalid then directoryKeyCounts[directoryKey] = 0
                     directoryKeyCounts[directoryKey] += 1
                 end if
@@ -56,9 +64,8 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
                 key = ""
                 if validId(descriptor.seasonNumber)
                     key = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
-                    if keyCounts[key] = invalid then keyCounts[key] = 0
-                    keyCounts[key] += 1
                 end if
+                if numberConflicts[seasonId] = true then key = ""
                 accepted.Push({seasonId:seasonId, key:key})
             end if
         end if
@@ -69,6 +76,7 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
         matched = invalid
         ownerMatches = 0
         for each group in groups
+            if numberConflicts[seasonId] = true then exit for
             if group.seasonId = invalid and group.declaredSeasonId = seasonId
                 ' El identificador declarado podría ser de la serie completa.
                 ' No atribuir un número contradictorio a este directorio.
@@ -92,9 +100,9 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             end for
         end if
         for each group in groups
-            if matched <> invalid then exit for
+            if matched <> invalid or numberConflicts[seasonId] = true then exit for
             if group.seasonId = invalid and group.declaredSeasonId = invalid
-                if (key <> "" and keyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
+                if (key <> "" and directoryKeyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
                     matched = group
                     exit for
                 end if
@@ -105,7 +113,7 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             if key <> "" then label = "Temporada " + key
             groups.Push({key:key, name:label, seasonId:seasonId, episodes:[], loaded:false})
         else
-            if (matched.declaredSeasonId = seasonId or rootMatch) and key <> "" and keyCounts[key] = 1 and matched.key = key
+            if (matched.declaredSeasonId = seasonId or rootMatch) and key <> "" and directoryKeyCounts[key] = 1 and matched.key = key
                 ' Sólo el número inequívoco del directorio puede completar
                 ' la fila que ya tiene el propietario explícito.
                 for idx = groups.Count() - 1 to 0 step -1
@@ -125,6 +133,13 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             end if
         end if
     end for
+    if directoryIds.Count() > 0
+        ' El directorio aporta propietarios concretos. No usar un padre
+        ' alternativo para capítulos que no pudieron vincularse.
+        for each group in groups
+            if group.seasonId = invalid then group.ownerUnresolved = true
+        end for
+    end if
 end sub
 
 function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic, detail = invalid as Dynamic, parentDetail = invalid as Dynamic) as Object

@@ -4658,6 +4658,8 @@ sub RenderVodSeriesDetail(g as Object)
     if m.episodeArtworkOwners <> invalid then FinishEpisodeArtworkBatch()
 end sub
 sub OpenVodEpisodeDetail(ep as Object)
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    if season.ownerUnresolved = true then return
     m.vodSynopsisExpanded = false
     m.vodSynopsisReader = invalid
     m.vodSynopsisText = ""
@@ -4669,7 +4671,6 @@ sub OpenVodEpisodeDetail(ep as Object)
     RenderVodDetail()
     seriesId = ""
     if m.vodDetailSeries <> invalid then seriesId = SafeStr(m.vodDetailSeries.contentId)
-    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
     if HasPlayableEpisodeId(season.seasonId) then seriesId = SafeStr(season.seasonId)
     m.vodEpisodeParentId = seriesId
     ProbeDetailItemCodec(ep, true, seriesId)
@@ -4887,6 +4888,7 @@ end sub
 sub EnterVodSeasonEpisodes()
     if m.vodSeasonRequest <> invalid or m.vodDetailLoading = true then return
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    if season.ownerUnresolved = true then return
     if season.seasonId = invalid or season.loaded = true
         if season.episodes.Count() = 0 then return
         if m.vodDetailRegion <> "episodes" then RestoreVodEpisodeFocus(season)
