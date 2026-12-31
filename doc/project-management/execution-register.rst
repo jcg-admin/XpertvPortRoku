@@ -1396,3 +1396,39 @@ RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. CI hospedada
 de estos cortes no acreditada; preservar todos los
 laboratorios anteriores y la genealogía.
+
+Verificación LAB-0038 y LAB-0039; despacho LAB-0040
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0038, versión 2.0.81, fuente
+``bb06801c4fa7e3929ecc4bce7dd70902af3ac99f``: pública
+local PASS 542 pruebas/14 suites, contrato histórico
+121/121 separado; doble construcción byte-idéntica PASS.
+Roku integral PASS 234 fases/5877 marcadores, replay
+histórico 362/362 separado. Se conserva expediente privado.
+
+LAB-0039, versión 2.0.82, fuente
+``2fc89b8977178760b70ae0f6c0756583f675df11``: pública
+local PASS 544 pruebas/14 suites, contrato histórico
+121/121 separado; doble construcción byte-idéntica PASS.
+Roku integral PASS 235 fases/5921 marcadores, replay
+histórico 362/362 separado. El corte incorpora propiedad
+de navegación y retorno de LiveScreen, con rechazo de
+identidad ambigua y conservación del fallback vacío.
+Recibos y huellas comprobados en custodia privada.
+
+LAB-0040, versión 2.0.83, fuente
+``0940a60df5924fe8a624525259fbf6d5fb37ed31``: propiedad
+del transporte de detalle VOD y temporadas en
+VodDetailScreen; retiro definitivo de un propietario
+rechazado. Se ajustaron dobles de navegación de arneses
+históricos a la nueva organización, sin cambiar
+expectativas. Pública local PASS 546 pruebas/14 suites,
+contrato histórico 121/121 separado. Construcción y QA
+Roku integral exactas en ejecución al registrar; no
+transferir evidencia de LAB-0039.
+
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. CI hospedada
+exacta de estos cortes no acreditada. Se conservan
+los fallos históricos y los laboratorios anteriores.
