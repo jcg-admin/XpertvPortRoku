@@ -104,7 +104,10 @@ sub Main()
     m.failures = 0
     if IncludeInflightSearch()
         CheckInflightSearch()
-        if IncludeExplicitKeyboard() then CheckExplicitKeyboard()
+        if IncludeExplicitKeyboard()
+            CheckExplicitKeyboard()
+            if IncludeTechnicalDialogBinding() then CheckSearchDialogProviderBinding()
+        end if
         return
     end if
     PrepareSearch()
@@ -281,6 +284,9 @@ function InflightScene() as Object
 end function
 sub InflightFocus(value as Boolean)
     m.focused = value
+end sub
+sub ShowUiNotice(message as String)
+    m.searchNotice=message
 end sub
 function HasRetainedLiveCategoryStatus() as Boolean
     return false
@@ -564,4 +570,34 @@ sub CheckSearchProviderContext()
     m.allocateSearchTasks=true
     RunSearch("unknown config")
     check_value("Unavailable provider context cannot allocate a search owner",true,m.searchTask=invalid and m.requests.Count()=0 and m.gridState="error")
+end sub
+
+sub CheckSearchDialogProviderBinding()
+    PrepareSearch()
+    m.allocateSearchTasks=true
+    m.scope=invalid
+    m.searchViewScope=invalid
+    m.searchViewCatalogContext=CurrentPortalCatalogContext()
+    m.scene={} : m.top={visible:true,scene:m.scene,GetScene:InflightScene,SetFocus:InflightFocus}
+    m.searchDlg=invalid
+    ShowSearchDialog()
+    old=m.searchDlg
+    old.text="private direct title"
+    OnSearchButton({node:old,GetRoSGNode:EventNode,GetData:InflightButton})
+    m.catalogVersion="replacement"
+    before=m.requests.Count() : m.top.focused=false
+    OnSearchClosed({node:old,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
+    check_value("Technical provider change with no watch scope retires keyboard without submitting",true,m.requests.Count()=before and m.searchDlg=invalid and m.top.focused and m.searchNotice="La conexión cambió. Vuelve a buscar.")
+
+    PrepareSearch()
+    m.allocateSearchTasks=true
+    m.scene={} : m.top={visible:true,scene:m.scene,GetScene:InflightScene,SetFocus:InflightFocus}
+    m.historySearchDialog=invalid
+    m.suggestionHistory=[{_historyScope:m.scope,_historyKind:"vod",contentId:"m4",name:"Local title"}]
+    ShowHistorySearchSuggestions(invalid)
+    owner=m.historySearchDialog
+    m.catalogVersion="replacement"
+    before=m.requests.Count() : m.top.focused=false
+    OnHistorySearchSuggestionEvent({node:owner.dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:0,GetField:SuggestionField,field:"buttonSelected"})
+    check_value("Technical provider change cannot send a local history title to successor",true,m.requests.Count()=before and m.historySearchDialog=invalid and m.top.focused and m.searchNotice="La conexión cambió. Vuelve a buscar.")
 end sub

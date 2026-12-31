@@ -5981,6 +5981,10 @@ sub ShowSearchDialog()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
     dlg = CreateObject("roSGNode", "KeyboardDialog")
     if dlg = invalid then return
     dlg.title = "Buscar películas o series"
@@ -6007,12 +6011,21 @@ sub ShowSearchDialog()
         ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
         return
     end if
+    if scope <> CurrentWatchScope() or catalogContext <> CurrentPortalCatalogContext()
+        dlg.UnobserveField("text")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        m.searchTargetIdx = invalid
+        ShowUiNotice("La conexión cambió. Vuelve a buscar.")
+        return
+    end if
     m.searchDlg = dlg
     ' Dialog.buttons es WRITE_ONLY; la decisión pertenece a este dueño.
     m.searchHasHistoryButton = hasHistoryButton
-    m.searchDialogScope = CurrentWatchScope()
+    m.searchDialogScope = scope
+    m.searchDialogCatalogContext = catalogContext
     m.searchDialogScopeBound = true
-    m.top.GetScene().dialog = dlg
+    scene.dialog = dlg
 end sub
 sub OnSearchText(event as Object)
     dlg = event.GetRoSGNode()
@@ -6060,15 +6073,18 @@ sub OnSearchClosed(event as Object)
     dlg.UnobserveField("wasClosed")
     target = m.searchTargetIdx
     m.searchTargetIdx = invalid
-    if m.searchDialogScopeBound = true and m.searchDialogScope <> CurrentWatchScope()
-        m.searchDialogScopeBound = false
-        return
-    end if
+    contextChanged = m.searchDialogScopeBound = true and (m.searchDialogScope <> CurrentWatchScope() or m.searchDialogCatalogContext <> CurrentPortalCatalogContext())
     m.searchDialogScopeBound = false
+    m.searchDialogCatalogContext = invalid
     scene = m.top.GetScene()
     if scene = invalid then return
     if scene.dialog <> invalid and not dlg.IsSameNode(scene.dialog) then return
+    if m.top.visible <> true then return
     m.top.SetFocus(true)
+    if contextChanged
+        ShowUiNotice("La conexión cambió. Vuelve a buscar.")
+        return
+    end if
     if decision = "history" and fromHistory and not cancel
         ShowHistorySearchSuggestions(target)
         return
@@ -7276,6 +7292,7 @@ sub RetireCatalogContext()
     m.searchViewCatalogContext = invalid
     m.searchViewScopeBound = false
     m.searchDialogScopeBound = false
+    m.searchDialogCatalogContext = invalid
     m.searchQuery = ""
     m.searchText = ""
     m.searchTargetIdx = invalid
