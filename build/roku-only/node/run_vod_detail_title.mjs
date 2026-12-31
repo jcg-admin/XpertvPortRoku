@@ -7,6 +7,7 @@ import {join, resolve} from "node:path";
 const [source, brs, mode] = process.argv.slice(2);
 const cards = mode === "episode-cards";
 const red = mode === "episode-number-red";
+const seasonRed = mode === "season-viewport-red";
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
@@ -24,6 +25,8 @@ try {
   const fixtures = ["VodDetailTitleFixture.brs", "check_value.brs"].map(name => {
     let fixture=readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
     if(cards) for(const symbol of ["RememberVodEpisodeFocus","EnterVodSeasonEpisodes","ReturnToVodSeriesDetail"]) fixture=fixture.replace(new RegExp("^sub "+symbol+"\\([^\\n]*\\)[\\s\\S]*?^end sub","m"),"");
+    if(red && name === "VodDetailTitleFixture.brs")
+      fixture=fixture.replace(/    m\.vodDetailSeasonIdx = 8\n    RenderVodDetail\(\)[\s\S]*?(?=end sub\n\nsub CheckCinematicDetail)/,"");
     return fixture;
   });
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
@@ -38,7 +41,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
-  else assert.deepEqual(outcomes, Array(cards ? 16 : 46).fill("PASS"));
+  else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
+  else assert.deepEqual(outcomes, Array(cards ? 16 : 48).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

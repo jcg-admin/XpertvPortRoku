@@ -55,9 +55,9 @@ sub RenderVodDetailArtwork(g as Object, layout as Object)
     if m.vodDetailPoster <> invalid then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
 end sub
 
-function ResolveVodEpisodeCardViewport(count as Integer,selected as Integer) as Object
+function ResolveVodEpisodeCardViewport(count as Integer,selected as Integer,lead = 3 as Integer) as Object
     if count <= 0 then return {first:0,last:-1}
-    first = selected - 3
+    first = selected - lead
     if first < 0 then first = 0
     maxFirst = count - 5
     if maxFirst < 0 then maxFirst = 0

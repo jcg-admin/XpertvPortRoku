@@ -4240,10 +4240,8 @@ sub RenderVodSeriesDetail(g as Object)
         empty.text = "No se recibieron episodios para esta serie." : empty.font = ThemeFont(20, false) : empty.color = THEME_MUTED()
         return
     end if
-    firstSeason = m.vodDetailSeasonIdx - 2
-    if firstSeason < 0 then firstSeason = 0
-    lastSeason = firstSeason + 4
-    if lastSeason >= m.vodDetailSeasons.Count() then lastSeason = m.vodDetailSeasons.Count() - 1
+    seasonViewport = ResolveVodEpisodeCardViewport(m.vodDetailSeasons.Count(),m.vodDetailSeasonIdx,2)
+    firstSeason = seasonViewport.first : lastSeason = seasonViewport.last
     for i = firstSeason to lastSeason
         x = 104 + (i - firstSeason) * 322
         focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
