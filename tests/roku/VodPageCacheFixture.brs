@@ -157,11 +157,27 @@ sub Main()
     check_value("Oversized page snapshot is not cached", false, RestoreVodPageCache(301))
     m.vodPageRequestKey=currentKey
     m.vodLoadingMore=true
-    m.itemTask={id:"owned",IsSameNode:SamePageOwner}
+    m.itemTask={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
     m.parses=0
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-    OnVodPageResp({node:m.itemTask,GetRoSGNode:EventNode,GetData:EventData})
+    OnVodPageResp({node:{id:"retired"},GetRoSGNode:EventNode,GetData:EventData})
     check_value("Old scope response cannot parse or consume a current pointer", true, m.parses=0 and m.itemTask.id="owned")
+    for each outcome in ["response","error"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2 : m.vodPage=1
+        old={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=old
+        m.items=m.rawItems
+        m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        if outcome="response"
+            OnVodPageResp({node:old,GetRoSGNode:EventNode,GetData:EventData,payload:{assetList:[{contentId:"stale"}]}})
+        else
+            OnVodPageError({node:old,GetRoSGNode:EventNode,GetData:EventData})
+        end if
+        check_value("Terminal stale " + outcome + " releases exact owner and observers",true,m.itemTask=invalid and old.detached=2 and not m.vodLoadingMore and m.parses=0)
+        check_value("Terminal stale " + outcome + " discards old view and exposes explicit retry",true,m.items.Count()=0 and m.rawItems.Count()=0 and m.vodPage=0 and m.pendingVodPage=invalid and m.gridState="error")
+    end for
     ArrangeCache()
     m.rawItems=[]
     for i=1 to 8
@@ -253,6 +269,7 @@ sub MaybeLoadMoreVod()
 end sub
 
 sub UnobservePage(field as String)
+    if m.detached <> invalid then m.detached++
 end sub
 function Api_LicenseGone(detail as Dynamic) as Boolean
     return false
