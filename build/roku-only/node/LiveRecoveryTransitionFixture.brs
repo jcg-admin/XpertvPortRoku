@@ -50,6 +50,7 @@ sub Main()
     check_value("Timer cannot reopen after failure", 2, m.opened.Count())
     if CheckRecoveryObserver() then VerifyRecoveryObserverFailure()
     if CheckDirectRecovery() then VerifyDirectRecovery()
+    if CheckLiveDiagnostic() then VerifyLiveDiagnostic()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -101,4 +102,28 @@ sub VerifyDirectRecovery()
     m.recoveryRetryUsed=false
     OnRecoveryTransition(event)
     check_value("Retired scope cannot start any new direct playback",0,m.opened.Count())
+end sub
+
+sub VerifyLiveDiagnostic()
+    m.recoveryState = "RECOVERING"
+    m.recoveryGeneration = 11
+    m.player = {visible:true,requestGeneration:11,channelCode:"a",control:"play",statusMessage:""}
+    m.livePreviewOwner = {scope:CurrentWatchScope(),generation:11,item:{channelCode:"a"},protected:false}
+    CompleteLiveRecoveryFailure("LIVE-003 · Canal no disponible")
+    check_value("Owned terminal Live failure is available to Settings", "LIVE-003", GetRecentLiveDiagnostic())
+    m.player.visible = false
+    check_value("Closing player preserves prior observation", "LIVE-003", GetRecentLiveDiagnostic())
+    m.recentLiveDiagnostic = invalid
+    m.player.visible = true
+    m.livePreviewOwner.generation = 10
+    m.recoveryState = "RECOVERING"
+    CompleteLiveRecoveryFailure("LIVE-003")
+    check_value("Retired Live owner cannot produce observation", invalid, GetRecentLiveDiagnostic())
+    m.livePreviewOwner.generation = 11
+    m.livePreviewOwner.protected = true
+    m.recoveryState = "RECOVERING"
+    CompleteLiveRecoveryFailure("LIVE-003")
+    check_value("Protected owner does not create diagnostic history", invalid, GetRecentLiveDiagnostic())
+    m.recentLiveDiagnostic = {scope:"foreign",code:"LIVE-003"}
+    check_value("Foreign scope cannot read previous Live error", invalid, GetRecentLiveDiagnostic())
 end sub

@@ -132,9 +132,31 @@ sub OnRecoveryTransition(event as Object)
 end sub
 
 sub CompleteLiveRecoveryFailure(message as String)
+    ' Registrar sólo el resultado terminal de la reproducción vigente.
+    owner = m.livePreviewOwner
+    scope = CurrentWatchScope()
+    if m.recoveryState = "RECOVERING" and owner <> invalid and scope <> invalid and m.player.visible = true
+        if owner.scope = scope and owner.protected = false and owner.generation = m.recoveryGeneration and m.player.requestGeneration = owner.generation
+            if owner.item <> invalid and SafeStr(owner.item.channelCode) <> "" and SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
+                m.recentLiveDiagnostic = {scope:scope,code:"LIVE-003"}
+            end if
+        end if
+    end if
     m.recoveryState = "FAILED"
     StopRecoveryTimers()
     m.switchingLive = false
     m.player.control = "stop"
     m.player.statusMessage = message
 end sub
+
+function GetRecentLiveDiagnostic() as Dynamic
+    observation = m.recentLiveDiagnostic
+    scope = CurrentWatchScope()
+    if observation = invalid then return invalid
+    if scope = invalid or observation.scope <> scope
+        m.recentLiveDiagnostic = invalid
+        return invalid
+    end if
+    if observation.code = "LIVE-003" then return observation.code
+    return invalid
+end function

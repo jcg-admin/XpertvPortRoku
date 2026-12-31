@@ -26,12 +26,13 @@ const parts = [
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 parts.push("function CheckDirectRecovery() as Boolean\nreturn "+mode.startsWith("direct-")+"\nend function");
+parts.push("function CheckLiveDiagnostic() as Boolean\nreturn " + (mode === "direct-green") + "\nend function");
 parts.push("function CheckRecoveryObserver() as Boolean\nreturn " + (mode === "observer") + "\nend function");
 if (mode === "observer") {
   parts.push(routine(recovery, "RecoveryQueue").replace('CreateObject("roSGNode", "Timer")', "MakeRejectedRecoveryTimer()"));
 }
 if (recovery.includes("sub CompleteLiveRecoveryFailure(")) {
-  for (const name of ["StopRecoveryTimers", "CompleteLiveRecoveryFailure"]) parts.push(routine(recovery, name));
+  for (const name of ["StopRecoveryTimers", "CompleteLiveRecoveryFailure", "GetRecentLiveDiagnostic"].filter(n=>recovery.includes(n+"("))) parts.push(routine(recovery, name));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-recovery-transition-"));
 try {
@@ -43,7 +44,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes,mode==="direct-red"?[...Array(8).fill("PASS"),"FAIL","FAIL","FAIL"]:Array(mode === "observer" ? 10 : mode==="direct-green"?11:8).fill("PASS"));
+  assert.deepEqual(outcomes,mode==="direct-red"?[...Array(8).fill("PASS"),"FAIL","FAIL","FAIL"]:Array(mode === "observer" ? 10 : mode==="direct-green"?16:8).fill("PASS"));
   assert.match(result.stdout, mode==="direct-red"?/FAILURES= 3\s*$/:/FAILURES= 0\s*$/);
   console.log("SUMMARY " + outcomes.filter(row=>row==="PASS").length + " PASS " + outcomes.filter(row=>row==="FAIL").length + " FAIL");
 } finally {

@@ -19,9 +19,9 @@ const ownership=readFileSync(join(source,"source/SceneOverlayNavigation.brs"),"u
 const lab=mkdtempSync(join(tmpdir(),"xpr-runtime-observation-"));
 try{
  const entry=join(lab,"Probe.brs");
- writeFileSync(entry,[code,extract(scene,"OnSettingsAction"),extract(settings,"SetRuntimeDiagnostic"),extract(ownership,"SceneOverlayOwnsAction"),...["SettingsRuntimeObservationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ writeFileSync(entry,["function CheckRecentLiveDiagnostic() as Boolean\nreturn "+(phase==="green")+"\nend function",code,extract(scene,"OnSettingsAction"),extract(settings,"SetRuntimeDiagnostic"),extract(ownership,"SceneOverlayOwnsAction"),...["SettingsRuntimeObservationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
  const result=runDirectedBrs(brs,["-r",lab,entry],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "recent-red" ? [...Array(18).fill("PASS"),...Array(5).fill("FAIL")] : Array(23).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "recent-red" ? [...Array(18).fill("PASS"),...Array(5).fill("FAIL")] : Array(26).fill("PASS"));
 }finally{rmSync(lab,{recursive:true,force:true});}
