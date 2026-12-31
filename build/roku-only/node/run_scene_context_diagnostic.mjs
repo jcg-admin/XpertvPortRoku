@@ -1,3 +1,4 @@
+import {verifySceneRetirementOwnership} from "./scene_context_ownership.mjs";
 import {sceneMember} from "./scene_source_locator.mjs";
 import {settingsMember} from "./settings_source_locator.mjs";
 /** Reproduce la renovación de contexto con Ajustes abierto usando fuentes productivas. */
@@ -17,10 +18,7 @@ const routine=(code,name)=>{
 const scene=readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 const components=["OnRenewActive","ShowHome"];
 if(scene.includes("sub RetireOwnedPlaybackContext(")) components.push("RetireOwnedPlaybackContext");
-if(phase==="green") {
-  assert.equal((scene.match(/m\.homeScreen\.CallFunc\("RetirePlaybackContext"\)/g)??[]).length,1);
-  assert.equal((scene.match(/^\s+RetireOwnedPlaybackContext\(\)/gm)??[]).length,4);
-}
+if(phase==="green") verifySceneRetirementOwnership(scene);
 const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
 const sandbox=mkdtempSync(join(tmpdir(),"xpr-scene-context-diagnostic-"));
 try {
