@@ -359,7 +359,7 @@ sub OnConfirmChoice(event as Object)
     scope = m.confirmScope
     scene = m.top.GetScene()
     accepted = false
-    if scene <> invalid and scene.dialog <> invalid then accepted = scene.dialog.IsSameNode(dlg) and event.GetData() = 1
+    if scene <> invalid and scene.dialog <> invalid then accepted = scene.dialog.IsSameNode(dlg) and dlg.wasClosed <> true and event.GetData() = 1
     CloseConfirm(dlg)
     if m.top.visible <> true or not accepted then return
     if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return
@@ -374,6 +374,7 @@ sub OnConfirmChoice(event as Object)
     end if
 end sub
 sub OnConfirmClosed(event as Object)
+    if event.GetData() <> true then return
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.confirmDlg = invalid or not dlg.isSameNode(m.confirmDlg) then return
     CloseConfirm(dlg)
@@ -576,7 +577,7 @@ sub OnSettingsPinButton(event as Object)
     scene = m.top.GetScene()
     ownsScene = false
     if scene <> invalid and scene.dialog <> invalid then ownsScene = scene.dialog.IsSameNode(dlg)
-    if event.GetData() <> 0 or m.top.visible <> true or not ownsScene
+    if event.GetData() <> 0 or m.top.visible <> true or not ownsScene or dlg.wasClosed = true
         m.firstPin = ""
         CloseSettingsPin(dlg)
         return
@@ -638,6 +639,7 @@ sub RefreshParentalOptions()
     HighlightSettings()
 end sub
 sub OnSettingsPinClosed(event as Object)
+    if event.GetData() <> true then return
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
     m.firstPin = ""
@@ -696,7 +698,7 @@ sub OnSettingsPinResetFire(event as Object)
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog = invalid then return
-    if not scene.dialog.IsSameNode(dlg) then return
+    if not scene.dialog.IsSameNode(dlg) or dlg.wasClosed = true then return
     dlg.message = message
     dlg.messageColor = "0xFF5A6EFF"
     dlg.pin = ""

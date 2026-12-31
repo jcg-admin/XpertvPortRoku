@@ -58,6 +58,7 @@ RUNNERS = (
     ("run_category_rail_layout.mjs", "rectangular-green"),
     ("run_settings_connection.mjs", "refresh"),
     ("run_settings_preference_lifecycle.mjs", "green"),
+    ("run_settings_preference_lifecycle.mjs", "terminal-green"),
     ("run_settings_storage.mjs", "green"),
     ("run_favorite_scope.mjs", "green"),
     ("run_favorite_storage.mjs", "green"),
