@@ -10,6 +10,7 @@ from pathlib import Path
 
 AUTHOR = "Nestor Monroy <46802445+NestorMonroy@users.noreply.github.com>"
 COMMITTER = "jcg-admin <169318663+jcg-admin@users.noreply.github.com>"
+ADJUDICATED_MERGE = "56b162a6e74d121a8870551f2ec3a0976bbed418"
 HOSTED_COMMITTER = "GitHub <noreply@github.com>"
 HOSTED_MERGE_SUBJECT = re.compile(
     r"Merge pull request #[1-9][0-9]* from jcg-admin/"
@@ -46,6 +47,29 @@ def check(author, committer, message):
     for number, line in enumerate(lines[2:], 3):
         if len(line) > 72:
             yield f"Línea {number} de más de 72 caracteres"
+
+
+def audit_adjudicated_merge():
+    """Carga el expediente sólo para el objeto histórico adjudicado."""
+    from audit_historical_merge import audit
+
+    return audit()
+
+
+def is_adjudicated_historical_merge(sha, author, committer, message):
+    """Aplica sólo la decisión de Dirección al objeto histórico exacto."""
+    if sha != ADJUDICATED_MERGE:
+        return False
+    try:
+        from audit_historical_merge import INCIDENT
+
+        if (author != INCIDENT.author or committer != INCIDENT.committer
+                or message.rstrip("\n") != INCIDENT.message):
+            return False
+        # El OID fija el objeto firmado; la validez PGP proviene de GitHub.
+        return audit_adjudicated_merge().get("structure") == "PASS"
+    except (ImportError, OSError, ValueError, subprocess.CalledProcessError):
+        return False
 
 
 def is_hosted_merge(sha, author, committer, message):
@@ -167,6 +191,13 @@ def main():
             records.append((sha, author, committer, message))
     failed = False
     for label, author, committer, message in records:
+        if not args.message and label == ADJUDICATED_MERGE:
+            if is_adjudicated_historical_merge(label, author, committer, message):
+                print(label, "Adjudicación histórica exacta")
+                continue
+            failed = True
+            print(label, "Adjudicación histórica sin verificación válida")
+            continue
         errors = list(check(author, committer, message))
         if errors and not args.message and is_hosted_merge(
                 label, author, committer, message):

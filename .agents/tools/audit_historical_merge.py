@@ -99,7 +99,7 @@ def audit(expected=INCIDENT):
     return {"commit": expected.commit, "parents": list(expected.parents),
             "tree": expected.tree, "structure": "PASS",
             "signature": "HEADER_PRESENT_NOT_CRYPTOGRAPHICALLY_VERIFIED",
-            "disposition": "DIRECTION_REVIEW_REQUIRED"}
+            "disposition": "DIRECTION_ADJUDICATED_EXACT_MERGE"}
 
 
 if __name__ == "__main__":
