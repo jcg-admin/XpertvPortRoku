@@ -133,6 +133,7 @@
       </Group>
 
       <Group id="catRow" translation="[40,160]" />
+      <SearchScreen id="searchScreen" translation="[40,160]" visible="false" />
       <Group id="gridArea" translation="[40,128]" />
       <Group id="hintBar" visible="false" />
     </Group>

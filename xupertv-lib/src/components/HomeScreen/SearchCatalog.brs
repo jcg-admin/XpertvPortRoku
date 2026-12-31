@@ -288,7 +288,7 @@ function SearchSnapshotAvailable() as Boolean
     if entry = invalid then return false
     scope = CurrentWatchScope()
     context = CurrentPortalCatalogContext()
-    if not IsWatchScope(scope) or entry.scope <> scope or context = invalid or entry.catalogContext <> context
+    if (scope <> invalid and not IsWatchScope(scope)) or entry.scope <> scope or context = invalid or entry.catalogContext <> context
         m.searchSnapshot = invalid
         m.lastSearch = invalid
         return false
@@ -313,7 +313,9 @@ sub RememberSearchNavigation()
     m.searchSnapshot = invalid
     scope = CurrentWatchScope()
     context = CurrentPortalCatalogContext()
-    if not IsWatchScope(scope) or m.searchViewScope <> scope or context = invalid or m.searchViewCatalogContext <> context then return
+    ' La vista transitoria no requiere identidad personal: el contexto técnico
+    ' vigente es obligatorio; nunca reutilizar entre ámbitos distintos.
+    if (scope <> invalid and not IsWatchScope(scope)) or m.searchViewScope <> scope or context = invalid or m.searchViewCatalogContext <> context then return
     term = SafeStr(m.searchQuery)
     if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
     now = CreateObject("roDateTime").AsSeconds()
@@ -479,7 +481,7 @@ sub ClearRetiredSearchView()
     m.items = []
     m.gridIdx = 0 : m.rowOffset = 0
     m.gridState = "empty"
-    m.region = "grid"
+    m.region = "search_entry"
     m.tileGridSignature = ""
     RenderHeader() : RenderCategories() : RenderGrid()
     if restoreFocus and m.top <> invalid
@@ -501,32 +503,32 @@ function SearchTypeFilterIndex() as Integer
 end function
 
 sub RenderSearchTypeTabs()
+    if m.searchScreen = invalid then return
+    hasQuery = m.searchViewScopeBound = true and not SearchViewContextChanged() and SafeStr(m.searchQuery).Trim() <> ""
     selected = SearchTypeFilterIndex()
     cursor = m.searchTypeCursor
     if cursor = invalid then cursor = selected
-    labels = ["Todos", "Películas", "Series"]
-    for i = 0 to labels.Count() - 1
-        chip = m.catRow.CreateChild("Group")
-        chip.translation = [i * 238, 4]
-        surface = chip.CreateChild("Rectangle")
-        surface.width = 222 : surface.height = 56
-        surface.color = Tern(i = selected, THEME_ACCENT(), THEME_SURFACE())
-        if m.region = "search_filters" and cursor = i
-            frame = chip.CreateChild("FocusFrame")
-            frame.frameWidth = 222 : frame.frameHeight = 56
-        end if
-        caption = chip.CreateChild("Label")
-        caption.translation = [22, 0] : caption.width = 178 : caption.height = 56
-        caption.text = labels[i] : caption.font = ThemeFont(22, true)
-        caption.color = THEME_TEXT() : caption.vertAlign = "center" : caption.horizAlign = "center"
-    end for
-    hint = m.catRow.CreateChild("Label")
-    hint.translation = [738, 4] : hint.width = 760 : hint.height = 56
-    hint.text = "↑ Tipo de resultado · OK Aplicar · ↓ Resultados"
-    hint.font = ThemeFont(18, false) : hint.color = THEME_MUTED() : hint.vertAlign = "center"
+    m.searchScreen.CallFunc("PresentSearchControls", {hasQuery:hasQuery,selected:selected,cursor:cursor,region:m.region})
 end sub
 
 function HandleSearchTypeKey(key as String) as Boolean
+    if m.region = "search_entry"
+        if key = "OK"
+            ShowSearchDialog()
+        else if key = "left" or key = "back"
+            m.region = "nav"
+            RenderRail() : RenderCategories() : RenderGrid()
+        else if key = "right" or key = "down"
+            if m.searchViewScopeBound = true and not SearchViewContextChanged() and SafeStr(m.searchQuery).Trim() <> ""
+                m.region = Tern(key = "right", "search_filters", "grid")
+                m.searchTypeCursor = SearchTypeFilterIndex()
+                RenderCategories() : RenderGrid()
+            end if
+        else
+            return false
+        end if
+        return true
+    end if
     if m.searchViewScopeBound <> true then return false
     if SearchViewContextChanged()
         ClearRetiredSearchView()
@@ -547,6 +549,11 @@ function HandleSearchTypeKey(key as String) as Boolean
     if key = "left" or key = "right"
         cursor = m.searchTypeCursor
         if cursor = invalid then cursor = SearchTypeFilterIndex()
+        if key = "left" and cursor = 0
+            m.region = "search_entry"
+            RenderCategories() : RenderGrid()
+            return true
+        end if
         if key = "left" and cursor > 0 then cursor--
         if key = "right" and cursor < 2 then cursor++
         m.searchTypeCursor = cursor

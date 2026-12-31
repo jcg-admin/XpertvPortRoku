@@ -78,12 +78,18 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.search_script = "components/SearchScreen/SearchScreen.brs"
         self.search_xml = "components/SearchScreen/SearchScreen.xml"
         self.search_adapter = "components/HomeScreen/SearchRequestOwnerAdapter.brs"
-        for member in (self.search_script, self.search_adapter):
+        self.search_request_script = "components/SearchScreen/SearchRequestOwner.brs"
+        self.search_request_xml = "components/SearchScreen/SearchRequestOwner.xml"
+        for member in (self.search_script, self.search_request_script, self.search_adapter):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         self.xml("xupertv-lib/src/" + self.search_xml, "SearchScreen", "Group",
                  "pkg:/" + self.search_script)
+        self.xml("xupertv-lib/src/" + self.search_request_xml, "SearchRequestOwner", "Group",
+                 "pkg:/" + self.search_request_script)
         self.xml("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", "Group",
                  "pkg:/" + self.search_adapter)
+        search_home = "xupertv-lib/src/components/HomeScreen/HomeScreen.xml"
+        self.write(search_home, (self.root / search_home).read_text().replace("</component>", '<children><SearchScreen id="searchScreen"/></children></component>').encode())
         self.live_script = "components/LiveScreen/LiveScreen.brs"
         self.live_xml = "components/LiveScreen/LiveScreen.xml"
         self.live_adapter = "components/HomeScreen/LivePreviewOwnerAdapter.brs"
@@ -125,7 +131,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             ("xupertv-lib/src/" + self.catalog_page_xml, "CatalogScreen", False),
             ("xupertv-lib/src/" + self.detail_xml, "VodDetailScreen", False),
             ("xupertv-lib/src/" + self.live_xml, "LiveScreen", False),
-            ("xupertv-lib/src/" + self.search_xml, "SearchScreen", False),
+            ("xupertv-lib/src/" + self.search_request_xml, "SearchRequestOwner", False),
             ("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", False),
             ("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", True),
             ("xupertv-lib/src/" + self.scene_xml, "MainScene", False),
@@ -183,9 +189,22 @@ class ComponentBoundaryTest(unittest.TestCase):
     def test_search_transport_owner_is_exclusive(self):
         self.assertEqual(verify_component_boundaries(self.head)["search_screen_boundary"], "PASS")
         self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
-                 "pkg:/" + self.search_script)
+                 "pkg:/" + self.search_request_script)
         with self.assertRaisesRegex(ValueError, "SearchScreen.*consumer"):
             verify_component_boundaries(self.commit("Borrow search transport script"))
+
+    def test_search_visual_owner_is_exclusive(self):
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.search_script)
+        with self.assertRaisesRegex(ValueError, "SearchScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow search view script"))
+
+    def test_search_visual_owner_is_declared_once(self):
+        home = "xupertv-lib/src/components/HomeScreen/HomeScreen.xml"
+        raw = (self.root / home).read_text()
+        self.write(home, raw.replace('<SearchScreen id="searchScreen"/>', '').encode())
+        with self.assertRaisesRegex(ValueError, "SearchScreen.*declaration"):
+            verify_component_boundaries(self.commit("Remove search visual owner"))
 
     def test_search_adapter_is_private_to_home(self):
         self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",

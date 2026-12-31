@@ -1,116 +1,40 @@
-sub init()
-    m.request = invalid
-    m.requestState = "idle"
-    m.transportTask = invalid
-end sub
-
-function ConfigureSearchRequest(ticket as Dynamic) as Boolean
-    ' Un nodo corresponde a una página y generación, nunca a un trabajo sucesor.
-    if m.requestState <> "idle" or m.request <> invalid then return false
-    if Type(ticket) <> "roAssociativeArray" then return false
-    if Type(ticket.query) <> "String" and Type(ticket.query) <> "roString" then return false
-    page% = PositiveVodCatalogInteger(ticket.page)
-    generation% = PositiveVodCatalogInteger(ticket.generation)
-    if page% < 1 or generation% < 1 or ticket.catalogContext = invalid then return false
-    m.request = {query:ticket.query,page:page%,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:generation%}
-    return true
-end function
-
-function GetSearchRequest() as Dynamic
-    if m.request = invalid then return invalid
-    ' No entregar el objeto mutable que conserva el dueño de transporte.
-    return {query:m.request.query,page:m.request.page,scope:m.request.scope,catalogContext:m.request.catalogContext,generation:m.request.generation}
-end function
-
-sub OnSearchControl()
-    if m.top.control = "STOP"
-        RetireSearchTransport()
-    else if m.top.control = "RUN"
-        StartSearchTransport()
+sub PresentSearchControls(model as Object)
+    ' Vista visual independiente; Home conserva la navegación y resultados.
+    m.top.RemoveChildren(m.top.GetChildren(-1, 0))
+    hasQuery = model.hasQuery = true
+    action = "Buscar títulos"
+    if hasQuery then action = "Editar búsqueda"
+    DrawSearchControl(0, 260, action, false, model.region = "search_entry")
+    if hasQuery
+        labels = ["Todos", "Películas", "Series"]
+        for i = 0 to labels.Count() - 1
+            DrawSearchControl(276 + i * 206, 190, labels[i], model.selected = i, model.region = "search_filters" and model.cursor = i)
+        end for
     end if
-end sub
-
-function SearchTransportContextCurrent() as Boolean
-    if m.request = invalid then return false
-    return m.request.catalogContext = CurrentPortalCatalogContext() and m.request.scope = CurrentWatchScope()
-end function
-
-sub StartSearchTransport()
-    if m.requestState <> "idle" or m.request = invalid then return
-    m.requestState = "running"
-    if not SearchTransportContextCurrent()
-        m.requestState = "finished"
-        m.top.error = "operation_unavailable"
-        return
-    end if
-    task = Api_OpTask("search", {value:m.request.query,page:m.request.page})
-    if task = invalid
-        m.requestState = "finished"
-        m.top.error = "operation_unavailable"
-        return
-    end if
-    m.transportTask = task
-    responseObserved = task.ObserveField("rawResp","OnSearchTransportResponse")
-    errorObserved = task.ObserveField("error","OnSearchTransportError")
-    if responseObserved <> true or errorObserved <> true
-        RetireSearchTransport()
-        m.top.error = "operation_unavailable"
-        return
-    end if
-    if not SearchTransportContextCurrent()
-        RetireSearchTransport()
-        m.top.error = "operation_unavailable"
-        return
-    end if
-    task.control = "RUN"
-end sub
-
-function RetireSearchRequest(completed = false as Boolean) as Boolean
-    ' CallFunc sincrónico: STOP y revocación preceden al retiro del componente.
-    if completed and m.requestState = "finished" and m.transportTask = invalid
-        m.requestState = "retired"
-        return true
-    end if
-    RetireSearchTransport()
-    return m.transportTask = invalid and m.requestState = "retired"
-end function
-
-sub RetireSearchTransport()
-    task = m.transportTask
-    m.transportTask = invalid
-    m.requestState = "retired"
-    if task = invalid then return
-    task.UnobserveField("rawResp")
-    task.UnobserveField("error")
-    task.control = "STOP"
-end sub
-
-function TakeSearchTransport(event as Object) as Boolean
-    if m.requestState <> "running" or m.transportTask = invalid then return false
-    sender = event.GetRoSGNode()
-    if sender = invalid or not m.transportTask.IsSameNode(sender) then return false
-    ' Retirar la identidad antes de publicar. El Home ya no posee ese Task.
-    m.transportTask = invalid
-    m.requestState = "finished"
-    sender.UnobserveField("rawResp")
-    sender.UnobserveField("error")
-    return true
-end function
-
-sub OnSearchTransportResponse(event as Object)
-    if not TakeSearchTransport(event) then return
-    if SearchTransportContextCurrent()
-        m.top.rawResp = event.GetData()
+    hint = m.top.CreateChild("Label")
+    if hasQuery
+        hint.translation = [902, 4] : hint.width = 598
+        hint.text = "OK Aplicar · ↓ Resultados"
     else
-        m.top.error = "operation_unavailable"
+        hint.translation = [276, 4] : hint.width = 1180
+        hint.text = "Escribe el nombre de una película o serie."
     end if
+    hint.height = 56 : hint.font = ThemeFont(18, false)
+    hint.color = THEME_MUTED() : hint.vertAlign = "center"
 end sub
 
-sub OnSearchTransportError(event as Object)
-    if not TakeSearchTransport(event) then return
-    if SearchTransportContextCurrent()
-        m.top.error = event.GetData()
-    else
-        m.top.error = "operation_unavailable"
+sub DrawSearchControl(x as Integer, width as Integer, text as String, selected as Boolean, focused as Boolean)
+    chip = m.top.CreateChild("Group")
+    chip.translation = [x, 4]
+    surface = chip.CreateChild("Rectangle")
+    surface.width = width : surface.height = 56
+    surface.color = Tern(selected, THEME_ACCENT(), THEME_SURFACE())
+    if focused
+        frame = chip.CreateChild("FocusFrame")
+        frame.frameWidth = width : frame.frameHeight = 56
     end if
+    caption = chip.CreateChild("Label")
+    caption.translation = [10, 0] : caption.width = width - 20 : caption.height = 56
+    caption.text = text : caption.font = ThemeFont(22, true)
+    caption.color = THEME_TEXT() : caption.vertAlign = "center" : caption.horizAlign = "center"
 end sub

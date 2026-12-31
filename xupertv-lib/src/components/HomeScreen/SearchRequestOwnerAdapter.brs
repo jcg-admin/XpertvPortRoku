@@ -5,7 +5,7 @@ function CreateSearchRequestOwner(query as String, page as Integer, scope as Dyn
     end if
     if m.searchGeneration = invalid then m.searchGeneration = 0
     m.searchGeneration++
-    owner = m.top.CreateChild("SearchScreen")
+    owner = m.top.CreateChild("SearchRequestOwner")
     if owner = invalid then return invalid
     owner.visible = false
     ticket = {query:query,page:page,scope:scope,catalogContext:catalogContext,generation:m.searchGeneration}
