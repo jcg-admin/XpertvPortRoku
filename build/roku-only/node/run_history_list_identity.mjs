@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,7 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeHistoryFilter() as Boolean\nreturn ${phase.startsWith("history-filter-")}\nend function`,
   `function IncludeArtworkRestart() as Boolean\nreturn ${phase.startsWith("artwork-restart-")}\nend function`,
   `function IncludeLegacyHistoryStorage() as Boolean\nreturn ${phase==="confirmed-storage-red"}\nend function`,
   `function IncludeHistoryOwnerCase() as Boolean\nreturn ${phase.startsWith("owner-")}\nend function`,
@@ -50,6 +51,7 @@ const code = [
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
   ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem"]),
+  ...(phase.startsWith("history-filter-") ? [...extract(home,["ApplyVodFilter","IsVodFilterContext","IsVodSection"]),...extract("source/VisualTheme.brs",["Tern"])] : []),
   ...(phase.startsWith("artwork-restart-") ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
   ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
   ...extract(home,["HasPlayableEpisodeId"]),
@@ -72,7 +74,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if(phase.startsWith("artwork-restart-")) {
+  if(phase.startsWith("history-filter-")) {
+    assert.equal(marks.length,11);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    assert.deepEqual(failed,phase.endsWith("-red") ? ["H264-only history retains Live beside admitted H264","A Live-only saved history remains visible under H264-only"] : []);
+  } else if(phase.startsWith("artwork-restart-")) {
     assert.equal(marks.length, 14);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     assert.deepEqual(failed, phase.endsWith("-red") ? ["Nested public cover persists after reopen","Safe alternate cover survives a signed first candidate","Continuation after reopen retains nested cover"] : []);
