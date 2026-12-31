@@ -5409,7 +5409,9 @@ sub UnlockAndOpenPending()
     cat = m.adultPendingCat
     context = m.pinContext
     liveOwner = m.liveChannelPinOwner
+    categoryOwner = m.liveCategoryPinOwner
     m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
     owner = m.pinVodDetailOwner
     m.pinVodDetailOwner = invalid
     m.pinContext = ""
@@ -5429,6 +5431,20 @@ sub UnlockAndOpenPending()
         end if
         return
     end if
+    if context = "fullcategory"
+        target = ResolveFullLiveCategoryPin(categoryOwner)
+        if target < 0 then return
+        m.adultUnlocked = true
+        m.top.SetFocus(true)
+        RecoveryCancel()
+        m.catIdx = target
+        m.savedLiveCatIdx = target
+        m.fullPanelMode = "loading"
+        m.fullPanelWaiting = true
+        RenderFullLivePanel()
+        LoadItemsForCurrentCategory()
+        return
+    end if
     if context = "" and idx < 0 and cat < 0 then return
     if context <> "voddetail" then m.adultUnlocked = true
     m.top.SetFocus(true)
@@ -5446,17 +5462,6 @@ sub UnlockAndOpenPending()
             end if
         end for
         OpenVodDetail(item,owner)
-        return
-    end if
-    if context = "fullcategory"
-        if cat >= 0 and cat < m.categories.Count()
-            m.catIdx = cat
-            m.savedLiveCatIdx = cat
-            m.fullPanelMode = "loading"
-            m.fullPanelWaiting = true
-            RenderFullLivePanel()
-            LoadItemsForCurrentCategory()
-        end if
         return
     end if
     if idx >= 0
@@ -5487,6 +5492,7 @@ sub PinCancel()
     m.pinMode         = ""
     m.pinVodDetailOwner = invalid
     m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
     m.vodDetailPinGrant = invalid
     pinWasFullscreen = (m.pinContext = "fullchannel" or m.pinContext = "fullcategory")
     m.pinContext = ""
@@ -7216,6 +7222,7 @@ sub RetirePinContext()
     m.pinContext = ""
     m.pinVodDetailOwner = invalid
     m.liveChannelPinOwner = invalid
+    m.liveCategoryPinOwner = invalid
     m.liveChannelPinGrant = invalid
     m.vodDetailPinGrant = invalid
     m.adultPendingIdx = -1

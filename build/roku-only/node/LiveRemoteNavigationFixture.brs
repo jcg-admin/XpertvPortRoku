@@ -164,6 +164,7 @@ sub Main()
     if IncludeGuideFocusCases() then CheckGuideOpeningOwnership()
     if IncludeGuideFocusCases() then CheckPlaybackIdentityNavigation()
     if IncludeGuideFocusCases() then CheckLivePinOwnership()
+    if IncludeGuideFocusCases() then CheckCategoryPinOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -372,3 +373,51 @@ end sub
 function CurrentPortalCatalogContext() as Dynamic
     return m.pinCatalogContext
 end function
+
+sub SeedCategoryPinSelection()
+    SeedLivePinSelection()
+    m.categories=[{id:10},{id:20,adult:true},{id:30,adult:true}]
+    m.fullPanelMode="categories" : m.fullPanelCursor=1
+    m.categoryLoads=0 : m.fullPanelWaiting=false
+    m.liveCategoryPinOwner=invalid
+end sub
+sub CheckCategoryPinOwnership()
+    SeedCategoryPinSelection()
+    before=m.cancelCount
+    SelectFullLiveCategory()
+    check_value("Category PIN does not cancel the playing renderer before confirmation",true,m.pinRequests=1 and m.cancelCount=before and m.categoryLoads=0)
+    row=m.categories[1] : m.categories[1]=m.categories[2] : m.categories[2]=row
+    UnlockAndOpenPending()
+    check_value("Category PIN opens exactly its reordered target",true,m.adultUnlocked and m.catIdx=2 and m.savedLiveCatIdx=2 and m.categoryLoads=1 and m.fullPanelMode="loading")
+    SeedCategoryPinSelection()
+    SelectFullLiveCategory()
+    m.categories.Delete(1)
+    UnlockAndOpenPending()
+    check_value("Removed category cannot authorize a replacement",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked)
+    SeedCategoryPinSelection()
+    SelectFullLiveCategory()
+    m.categories[2]={id:20,adult:true}
+    UnlockAndOpenPending()
+    check_value("Duplicate category identity cannot authorize access",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked)
+    SeedCategoryPinSelection()
+    SelectFullLiveCategory()
+    m.pinCatalogContext="provider-config-B"
+    UnlockAndOpenPending()
+    check_value("Category PIN cannot cross same-scope technical replacement",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked)
+    SeedCategoryPinSelection()
+    SelectFullLiveCategory()
+    m.recoveryGeneration++
+    UnlockAndOpenPending()
+    check_value("Retired fullscreen renderer cannot authorize a category",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked)
+    SeedCategoryPinSelection()
+    before=m.cancelCount
+    SelectFullLiveCategory()
+    PinCancel()
+    UnlockAndOpenPending()
+    check_value("Cancel keeps the prior playback and denies category grant",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked and m.cancelCount=before)
+    SeedCategoryPinSelection()
+    SelectFullLiveCategory()
+    m.top.visible=false
+    UnlockAndOpenPending()
+    check_value("Hidden Home cannot authorize a category",true,m.catIdx=0 and m.categoryLoads=0 and not m.adultUnlocked)
+end sub
