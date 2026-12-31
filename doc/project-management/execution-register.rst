@@ -1432,3 +1432,44 @@ RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. CI hospedada
 exacta de estos cortes no acreditada. Se conservan
 los fallos históricos y los laboratorios anteriores.
+
+Incidencia P0: búsqueda en cualificación física
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta que la búsqueda no funciona en la última
+entrega probada físicamente (FAIL reportado, clase R del
+registro acumulativo v0.7.0). La última entrega comunicada
+de ZIP fue LAB-0040, versión 2.0.83, fuente
+``0940a60df5924fe8a624525259fbf6d5fb37ed31``.
+Su atribución a ese artefacto es provisional hasta confirmar
+versión instalada y huella. No se informó dispositivo,
+recorrido específico, consulta ni síntoma adicional.
+El resultado local PASS no invalida el reporte físico ni
+prueba la causa; el ZIP y sus evidencias permanecen inmutables.
+
+PM prioriza P0 en el trabajo existente catalog-pagination-owner
+(XPR-TSK-ASIS-C06-01). BA vincula H22/H29 y CAT-03 como
+criterio directo del registro v0.7.0, secciones 5.9 y 5.9.1;
+CAT-02 como criterio transversal de solicitudes/caché,
+UX-03/05 y SEC-01 por selección, retorno y ámbito.
+No crear identificadores ni alterar los 38 localizadores.
+
+Catalog/Search Engineering y Library Engineering reproducirán
+el recorrido real del teclado, envío, solicitud, admisión
+de resultado y selección/retorno con la propiedad de
+SearchScreen y sus colaboradores de HomeScreen. Dependencias:
+contrato técnico del proveedor vigente y datos sanitizados;
+no exigir autenticación interactiva ni divulgar contenido.
+Quality Engineering verifica independientemente RED/GREEN,
+negativos de cancelación, consulta reemplazada, error parcial,
+duplicados, foco y contexto retirado, fuentes y CI del corte.
+DoD técnico: corrección reproducida y controles locales
+exactos sin debilitarlos; registrar causa o hipótesis
+no confirmada. Cierre funcional: recorrido físico de búsqueda
+repetido en el corte corregido, sin confundir CI con aceptación.
+La falta de evidencia física adicional no bloquea la
+caracterización ni los demás frentes.
+
+RTM VISTA PREVIA, ancestro histórico pendiente; no regenerar
+ni adjudicar el libro por esta incidencia. La aceptación
+integral permanece no otorgada.
