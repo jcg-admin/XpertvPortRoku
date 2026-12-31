@@ -73,5 +73,29 @@ sub Main()
     check_value("Back from actions returns sidebar without closing", true, not m.settingsInActions and m.top.action = "")
     onKeyEvent("back",true)
     check_value("Back from sidebar closes Settings", "close", m.top.action)
+    ' Las teclas pertenecen al diálogo mientras éste conserve su propiedad.
+    m.top.action = ""
+    m.categoryIdx = 0
+    m.settingsInActions = false
+    m.confirmDlg = {owner:"confirmation"}
+    check_value("Confirmation receives sidebar down", false, onKeyEvent("down",true))
+    check_value("Confirmation keeps sidebar category", 0, m.categoryIdx)
+    check_value("Confirmation receives sidebar OK", false, onKeyEvent("OK",true))
+    check_value("Confirmation cannot enter actions", false, m.settingsInActions)
+    check_value("Confirmation receives sidebar Back", false, onKeyEvent("back",true))
+    check_value("Confirmation cannot close settings", "", m.top.action)
+    m.confirmDlg = invalid
+    m.pinDlg = {owner:"pin"}
+    m.settingsInActions = true
+    m.idx = 4
+    check_value("PIN receives action down", false, onKeyEvent("down",true))
+    check_value("PIN preserves action index", 4, m.idx)
+    check_value("PIN receives action OK", false, onKeyEvent("OK",true))
+    check_value("PIN cannot activate settings", 1, m.activations)
+    check_value("PIN receives action Back", false, onKeyEvent("back",true))
+    check_value("PIN preserves action focus", true, m.settingsInActions)
+    m.pinDlg = invalid
+    check_value("Navigation resumes after modal closes", true, onKeyEvent("back",true))
+    check_value("Back restores category after modal closes", false, m.settingsInActions)
     print "FAILURES=";m.failures
 end sub
