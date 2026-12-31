@@ -88,6 +88,7 @@
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackTransportControls.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VodControlFocus.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/source/WatchPersistence/WatchProgressStore.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodWatchProgress.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodNearEndNotice.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRetainedPause.brs" />

@@ -4,7 +4,19 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs] = process.argv.slice(2);
-const body = readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")
+const storePath = "source/WatchPersistence/WatchProgressStore.brs";
+const storeSource = readFileSync(join(source,storePath),"utf8");
+const playerPath = "components/VideoPlayer/vod/VodWatchProgress.brs";
+const homeXml = readFileSync(join(source,"components/HomeScreen/HomeScreen.xml"),"utf8");
+const playerXml = readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml"),"utf8");
+assert.ok(homeXml.includes("pkg:/"+storePath));
+assert.ok(!homeXml.includes("pkg:/"+playerPath));
+assert.ok(playerXml.includes("pkg:/"+storePath) && playerXml.includes("pkg:/"+playerPath));
+assert.ok(storeSource.includes("function IsWatchProgressRecord("));
+assert.ok(storeSource.includes("function WriteVodWatchRecord("));
+assert.ok(!/\bm\./i.test(storeSource), "El almacén no posee el estado del reproductor");
+
+const body = (readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"))
   .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()")
   .replace('CreateObject("roDateTime").AsSeconds()',"FixtureReturnNow()");
 const terminal = body.includes("sub FinalizeVodWatchProgress(");
