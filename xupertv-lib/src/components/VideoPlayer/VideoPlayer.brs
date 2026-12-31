@@ -1918,6 +1918,13 @@ sub OnVideoState(event as Object)
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
     end if
+    ' No esperar otro aviso de posición cuando Video deja de proyectar.
+    ' La pausa confirmada conserva el cuadro y sus subtítulos asociados.
+    if m.osdMode = "vod" and m.subLabel <> invalid and m.subShadow <> invalid
+        if state = "buffering" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
+            RenderSubAt(invalid)
+        end if
+    end if
     if m.vodNextEpisodeProjectionEnabled = true and state <> "playing" then ClearVodNearEndNotice()
     if m.vodDeferredSourceChoice <> invalid and state <> "paused" then m.vodDeferredSourceChoice = invalid
     if m.vodRetainedPause <> invalid and m.videoStateHasNoticeEpoch = true
