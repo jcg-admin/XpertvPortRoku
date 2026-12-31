@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "terminal-red", "terminal-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "terminal-red", "terminal-green", "renderer-red", "renderer-green"].includes(phase));
 const tests = fileURLToPath(new URL("../../../tests/roku/", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "xpr-subtitle-selection-"));
 try {
@@ -19,7 +19,7 @@ try {
   const harness = join(work, "ApplicationSubtitles.brs");
   writeFileSync(harness, application.replace(constructor, "FixtureTask()"));
   const phaseFixture = join(work, "Phase.brs");
-  writeFileSync(phaseFixture, `function CheckTerminalCaptionOwnership() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function\n`);
+  writeFileSync(phaseFixture, `function CheckTerminalCaptionOwnership() as Boolean\nreturn ${phase.startsWith("terminal-") || phase.startsWith("renderer-")}\nend function\nfunction CheckRendererCaptionRace() as Boolean\nreturn ${phase.startsWith("renderer-") || phase === "terminal-green"}\nend function\n`);
   const files = [harness, phaseFixture, join(owner, "CaptionTrackSelection.brs"),
     resolve(source, "source/ChannelUtilities.brs"), join(tests, "SubtitleSelectionTests.brs"),
     join(tests, "check_value.brs")];
@@ -44,7 +44,12 @@ try {
       expected.push(state + " rejects completion", state + " rejects track request", state + " rejects native track", state + " ignores cycle shortcut", state + " hides stale roster");
     }
   }
-  assert.equal(outcomes.length, phase.startsWith("terminal-") ? 25 : 9);
+  if (phase === "renderer-red") {
+    for (const state of ["error", "finished"]) {
+      expected.push(state + " queued completion is rejected", state + " queued request is rejected", state + " queued native request is rejected", state + " queued cycle is rejected", state + " queued roster is hidden");
+    }
+  }
+  assert.equal(outcomes.length, phase.startsWith("renderer-") || phase === "terminal-green" ? 36 : phase === "terminal-red" ? 25 : 9);
   assert.deepEqual(outcomes.filter(([status]) => status === "FAIL").map(([, label]) => label), expected);
   assert.match(run.stdout, new RegExp("FAILURES= *" + expected.length + "\\s*$"));
 } finally {
