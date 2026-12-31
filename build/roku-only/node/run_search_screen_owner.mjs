@@ -23,11 +23,11 @@ const root=mkdtempSync(join(tmpdir(),"xpr-search-screen-owner-"));
 try {
  const script=join(root,"probe.brs");
  const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
- writeFileSync(script,[read("components/SearchScreen/SearchScreen.brs"),fixture("SearchScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
+ writeFileSync(script,[read("source/VodCatalogPageNumber.brs"),read("components/SearchScreen/SearchScreen.brs"),fixture("SearchScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
  const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  process.stdout.write(result.stdout);
- assert.equal(result.stdout.match(/^PASS /gm)?.length,21);
+ assert.equal(result.stdout.match(/^PASS /gm)?.length,39);
  assert.doesNotMatch(result.stdout,/^FAIL /m);
  const routine = name => {
    const match=catalog.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -42,7 +42,7 @@ try {
    .replace(/(task = )Api_OpTask\(/g,"$1m.Api_OpTask(")
    .replace(/(if (?:not )?)SearchTransportContextCurrent\(/g,"$1m.SearchTransportContextCurrent(")
    .replace(/= (CurrentPortalCatalogContext|CurrentWatchScope)\(/g,"= m.$1(");
- writeFileSync(script,[bound,adapter,
+ writeFileSync(script,[read("source/VodCatalogPageNumber.brs"),bound,adapter,
    ...["LoadSearchPage","TakeOwnedSearchTask","RetireSearchTask"].map(routine),
    common,fixture("SearchScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
  const bridge=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});

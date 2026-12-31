@@ -9,10 +9,10 @@ function ConfigureSearchRequest(ticket as Dynamic) as Boolean
     if m.requestState <> "idle" or m.request <> invalid then return false
     if Type(ticket) <> "roAssociativeArray" then return false
     if Type(ticket.query) <> "String" and Type(ticket.query) <> "roString" then return false
-    if Type(ticket.page) <> "Integer" and Type(ticket.page) <> "roInt" then return false
-    if Type(ticket.generation) <> "Integer" and Type(ticket.generation) <> "roInt" then return false
-    if ticket.page < 1 or ticket.generation < 1 or ticket.catalogContext = invalid then return false
-    m.request = {query:ticket.query,page:ticket.page,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation}
+    page% = PositiveVodCatalogInteger(ticket.page)
+    generation% = PositiveVodCatalogInteger(ticket.generation)
+    if page% < 1 or generation% < 1 or ticket.catalogContext = invalid then return false
+    m.request = {query:ticket.query,page:page%,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:generation%}
     return true
 end function
 

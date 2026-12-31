@@ -130,5 +130,24 @@ sub Main()
     m.top.control="RUN"
     OnSearchControl()
     check_value("Provider change during observer setup stops before RUN",true,m.top.error="operation_unavailable" and m.fixtureTask.control="STOP" and m.transportTask=invalid)
+    PrepareOwner()
+    boxedPage = CreateObject("roInt") : boxedPage.SetInt(3)
+    boxedGeneration = CreateObject("roInt") : boxedGeneration.SetInt(7)
+    ticket = FixtureTicket("query",3,7)
+    ticket.page = boxedPage : ticket.generation = boxedGeneration
+    check_value("Boxed search page and generation configure",true,ConfigureSearchRequest(ticket))
+    m.top.control = "RUN"
+    OnSearchControl()
+    check_value("Owned boxed search page reaches transport",true,m.requests.Count()=1 and m.requests[0].args.page=3)
+    for each value in [0,-1,1&,1!,1#,"1",true,invalid]
+        PrepareOwner()
+        ticket=FixtureTicket()
+        ticket.page=value
+        check_value("Unrelated or nonpositive search page rejected "+Type(value),false,ConfigureSearchRequest(ticket))
+        PrepareOwner()
+        ticket=FixtureTicket()
+        ticket.generation=value
+        check_value("Unrelated or nonpositive search generation rejected "+Type(value),false,ConfigureSearchRequest(ticket))
+    end for
     print "FAILURES=";m.failures
 end sub

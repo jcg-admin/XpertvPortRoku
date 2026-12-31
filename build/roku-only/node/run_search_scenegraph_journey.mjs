@@ -61,7 +61,7 @@ end function
  write("components/HomeProbe.brs",[...home,...catalog,...helpers,...api,read("components/HomeScreen/SearchRequestOwnerAdapter.brs"),fixture].join("\n"));
  const xml=read("components/SearchScreen/SearchScreen.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/SearchScreen.brs"/></component>');
  write("components/SearchScreen.xml",xml);
- write("components/SearchScreen.brs",read("components/SearchScreen/SearchScreen.brs"));
+ write("components/SearchScreen.brs",read("source/VodCatalogPageNumber.brs")+"\n"+read("components/SearchScreen/SearchScreen.brs"));
  write("components/FixtureKeyboard.xml",'<component name="FixtureKeyboard" extends="Group"><interface><field id="title" type="string"/><field id="buttons" type="array"/><field id="text" type="string"/><field id="buttonSelected" type="integer" alwaysNotify="true"/><field id="close" type="boolean" onChange="CloseKeyboard"/><field id="wasClosed" type="boolean" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureKeyboard.brs"/></component>');
  write("components/FixtureKeyboard.brs",'sub CloseKeyboard()\n if m.top.close then m.top.wasClosed=true\nend sub\n');
  write("components/FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
