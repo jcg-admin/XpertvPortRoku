@@ -417,6 +417,12 @@ sub CheckHistorySearchSuggestions()
     HandleRemoteKey("OK")
     check_value("Empty history offers keyboard only", 2,m.searchDlg.buttons.Count())
     keyboard = m.searchDlg
+    if IncludeWriteOnlyKeyboard()
+        keyboard.buttons = invalid
+        OnSearchButton({node:keyboard,GetRoSGNode:EventNode,GetData:SuggestionButton,button:2})
+        check_value("Unadvertised history action cannot close the keyboard",true,keyboard.close<>true and m.searchDecision="")
+    end if
+
     OnSearchButton({node:keyboard,GetRoSGNode:EventNode,GetData:SuggestionButton,button:1})
     OnSearchClosed({node:keyboard,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
     oldScope = m.scope
@@ -432,6 +438,8 @@ sub CheckHistorySearchSuggestions()
 end sub
 sub OpenFixtureHistorySuggestions()
     dialog = m.searchDlg
+    ' KeyboardDialog.buttons es WRITE_ONLY en Roku: el doble no lo expone.
+    if IncludeWriteOnlyKeyboard() then dialog.buttons = invalid
     OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:SuggestionButton,button:2})
     OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})
 end sub
@@ -484,6 +492,7 @@ sub CheckExplicitKeyboard()
     HandleRemoteKey("OK")
     dialog = m.searchDlg
     dialog.text = "explicit selection"
+    if IncludeWriteOnlyKeyboard() then dialog.buttons = invalid
     OnSearchButton({node:dialog,GetRoSGNode:EventNode,GetData:InflightButton})
     before = m.requests.Count()
     OnSearchClosed({node:dialog,GetRoSGNode:EventNode,GetData:KeyboardClosedValue,closed:true})

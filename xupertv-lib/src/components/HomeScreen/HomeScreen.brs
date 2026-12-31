@@ -5985,7 +5985,8 @@ sub ShowSearchDialog()
     if dlg = invalid then return
     dlg.title = "Buscar películas o series"
     dlg.buttons = ["Buscar", "Cancelar"]
-    if HistorySearchSuggestions().Count() > 0 then dlg.buttons = ["Buscar", "Cancelar", "Desde tu historial"]
+    hasHistoryButton = HistorySearchSuggestions().Count() > 0
+    if hasHistoryButton then dlg.buttons = ["Buscar", "Cancelar", "Desde tu historial"]
     m.searchHistoryRequested = false
     m.searchText = ""
     if m.lastSearch <> invalid
@@ -6007,6 +6008,8 @@ sub ShowSearchDialog()
         return
     end if
     m.searchDlg = dlg
+    ' Dialog.buttons es WRITE_ONLY; la decisión pertenece a este dueño.
+    m.searchHasHistoryButton = hasHistoryButton
     m.searchDialogScope = CurrentWatchScope()
     m.searchDialogScopeBound = true
     m.top.GetScene().dialog = dlg
@@ -6023,7 +6026,8 @@ sub OnSearchButton(event as Object)
     if not dlg.isSameNode(m.searchDlg) then return
     if m.searchDecision <> invalid and m.searchDecision <> "" then return
     idx = event.GetData()
-    if idx = 2 and dlg.buttons.Count() > 2
+    if idx = 2
+        if m.searchHasHistoryButton <> true then return
         m.searchHistoryRequested = true
         m.searchDecision = "history"
         m.searchCancel = false
@@ -6050,6 +6054,7 @@ sub OnSearchClosed(event as Object)
     fromHistory = m.searchHistoryRequested = true
     m.searchHistoryRequested = false
     m.searchDlg = invalid
+    m.searchHasHistoryButton = false
     dlg.UnobserveField("text")
     dlg.UnobserveField("buttonSelected")
     dlg.UnobserveField("wasClosed")
@@ -7213,6 +7218,7 @@ sub RetireCatalogContext()
     RetireSearchTask()
     dlg = m.searchDlg
     m.searchDlg = invalid
+    m.searchHasHistoryButton = false
     if dlg <> invalid
         dlg.UnobserveField("text")
         dlg.UnobserveField("buttonSelected")

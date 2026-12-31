@@ -12,6 +12,7 @@ const providerContext=mode?.startsWith("provider-context-") ?? false;
 const explicitKeyboard=mode?.startsWith("keyboard-confirmation-") ?? false;
 const inflight=mode==="inflight" || explicitKeyboard;
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
+const writesOnly=home.includes("m.searchHasHistoryButton");
 const search=readFileSync(join(source,"components/HomeScreen/SearchCatalog.brs"),"utf8");
 const names=["HandleRemoteKey","IsHomeShelf","SetSection","EnterContent","LoadCategoriesForSection","IsVodSection","IsLiveSection","IsCatAdult","ApplyVodFilter","ItemCode","IsLocked","HasPlayableEpisodeId"];
 if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed","CommitSearchDialogTerm");
@@ -29,6 +30,7 @@ parts.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?
 parts.push(`function IncludeProviderContext() as Boolean
 return ${providerContext}
 end function`);
+parts.push(`function IncludeWriteOnlyKeyboard() as Boolean\nreturn ${writesOnly}\nend function`);
 parts.push(`function IncludeExplicitKeyboard() as Boolean\nreturn ${explicitKeyboard}\nend function`);
 parts.push(`function IncludeInflightSearch() as Boolean\nreturn ${inflight}\nend function`);
 if(inflight) parts.push(readFileSync(join(source,"source/CatalogViewport.brs"),"utf8").match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
@@ -71,6 +73,6 @@ try{
     ]);
     assert.equal(r.stdout.match(/^PASS /gm)?.length,27);
   } else {
-    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?30:inflight?25:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
+    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?(writesOnly?31:30):inflight?(writesOnly?26:25):31);assert.doesNotMatch(r.stdout,/^FAIL /m);
   }
 } finally{rmSync(dir,{recursive:true,force:true});}
