@@ -5047,6 +5047,20 @@ function HandleVodErrorKey(key as String) as Boolean
         RenderVodDetail()
     else if key = "OK" or key = "play"
         if m.vodErrorChoice = 0
+            ' El error no concede una nueva procedencia al título anterior.
+            origin = m.vodDetailViewContext
+            valid = m.vodDetailContextRetired <> true and Type(origin) = "roAssociativeArray"
+            if valid
+                valid = origin.DoesExist("scope") and origin.catalogContext <> invalid and origin.scope = CurrentWatchScope() and origin.catalogContext = CurrentPortalCatalogContext()
+            end if
+            if not valid or m.lastVodPlaybackItem = invalid
+                m.vodErrorActive = false
+                m.vodRetrySnapshot = invalid
+                m.lastVodPlaybackItem = invalid
+                m.vodDetailContextRetired = true
+                CloseVodDetail()
+                return true
+            end if
             m.vodErrorActive = false
             retry = m.vodRetrySnapshot
             m.vodRetrySnapshot = invalid
