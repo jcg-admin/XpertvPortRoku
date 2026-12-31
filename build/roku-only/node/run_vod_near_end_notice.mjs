@@ -11,7 +11,7 @@ function routine(body,name) {
   assert.ok(match,name);return match[0];
 }
 const player=read("components/VideoPlayer/VideoPlayer.brs"), transport=read("components/VideoPlayer/PlaybackTransportControls.brs");
-const watch=read("components/VideoPlayer/vod/VodWatchProgress.brs");
+const watch=(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs"));
 const parts=[...["OnPosition","OnVideoState"].map(name=>routine(player,name)),
   routine(transport,"SeekBy"), ...["IsWatchProgressId","IsWatchProgressRecord","WatchNativeDuration","SameWatchAttempt","ObserveVodWatchProgress"].map(name=>routine(watch,name)),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),

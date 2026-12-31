@@ -1,0 +1,132 @@
+function IsWatchProgressId(value as Dynamic, allowEmpty as Boolean) as Boolean
+    if Type(value) <> "String" and Type(value) <> "roString" then return false
+    if Len(value) = 0 then return allowEmpty
+    if Len(value) > 128 then return false
+    allowed = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-"
+    for i = 1 to Len(value)
+        if Instr(1, allowed, Mid(value, i, 1)) = 0 then return false
+    end for
+    return true
+end function
+
+function IsWatchProgressRecord(record as Dynamic) as Boolean
+    if Type(record) <> "roAssociativeArray" then return false
+    if not IsWatchProgressId(record.contentId, false) or not IsWatchProgressId(record.seriesId, true) then return false
+    if Type(record.position) <> "Integer" and Type(record.position) <> "roInt" then return false
+    if record.position <= 0 or record.position > 86400 then return false
+    if record.scope <> invalid and not IsWatchScope(record.scope) then return false
+    if record.duration <> invalid
+        if Type(record.duration) <> "Integer" and Type(record.duration) <> "roInt" then return false
+        if record.duration < record.position or record.duration > 86400 then return false
+    end if
+    if record.completed <> invalid
+        if Type(record.completed) <> "Boolean" and Type(record.completed) <> "roBoolean" then return false
+        if record.completed = true
+            if record.duration = invalid then return false
+            if record.duration - record.position > 2 then return false
+        end if
+    end if
+    return true
+end function
+
+function ProjectWatchRecord(record as Object) as Object
+    result = {contentId:record.contentId, seriesId:record.seriesId, position:record.position}
+    if IsWatchScope(record.scope) then result.scope = record.scope
+    if record.duration <> invalid then result.duration = record.duration
+    if record.completed = true then result.completed = true
+    return result
+end function
+
+function WriteVodWatchRecord(progress as Object) as Boolean
+    if not IsWatchProgressRecord(progress) or not IsWatchScope(progress.scope) then return false
+    if progress.scope <> CurrentWatchScope() then return false
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return false
+    records = []
+    if reg.Exists("watchProgress")
+        raw = reg.Read("watchProgress")
+        if Len(raw) > 8192 then return false
+        records = ParseJSON(raw)
+        if Type(records) <> "roArray" then return false
+    end if
+    current = ProjectWatchRecord(progress)
+    ' Sólo identidad, segundos y evidencia explícita de término. No URL ni respuesta.
+    if records.Count() > 0 and IsWatchProgressRecord(records[0])
+        prior = ProjectWatchRecord(records[0])
+        if prior.scope = current.scope and prior.contentId = current.contentId and prior.seriesId = current.seriesId and prior.position = current.position and prior.duration = current.duration and prior.completed = current.completed then return false
+    end if
+    out = [current]
+    ownCount = 1
+    for each record in records
+        if Type(record) = "roAssociativeArray" and record.scope = progress.scope and IsWatchProgressRecord(record)
+            if record.contentId <> progress.contentId or record.seriesId <> progress.seriesId
+                if ownCount < 10
+                    out.Push(ProjectWatchRecord(record))
+                    ownCount++
+                end if
+            end if
+        else
+            ' Conservar otros contextos y registros sin procedencia comprobada.
+            out.Push(record)
+        end if
+    end for
+    encoded = FormatJson(out)
+    if Len(encoded) > 8192 or CurrentWatchScope() <> progress.scope then return false
+    if not reg.Write("watchProgress", encoded) then return false
+    return reg.Flush()
+end function
+
+function ReadVodWatchRecords(reg as Object) as Object
+    if not reg.Exists("watchProgress") then return []
+    raw = reg.Read("watchProgress")
+    if Len(raw) > 8192 then return []
+    decoded = ParseJson(raw)
+    if Type(decoded) <> "roArray" then return []
+    return decoded
+end function
+
+function ReadVodWatchSnapshot() as Object
+    reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return []
+    scope = CurrentWatchScope()
+    if scope = invalid then return []
+    out = []
+    for each record in ReadVodWatchRecords(reg)
+        if IsWatchProgressRecord(record) and record.scope = scope then out.Push(record)
+    end for
+    return out
+end function
+
+function FindVodWatchPosition(records as Object, contentId as Dynamic, seriesId as Dynamic) as Dynamic
+    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+    scope = CurrentWatchScope()
+    if scope = invalid then return invalid
+    position = invalid
+    found = false
+    for each record in records
+        if IsWatchProgressRecord(record)
+            if record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
+                if found then return invalid
+                found = true
+                if record.completed <> true then position = record.position
+            end if
+        end if
+    end for
+    return position
+end function
+
+function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic
+    ' Consulta local sin activar un salto ni inferir duración o caducidad.
+    if not IsWatchProgressId(contentId, false) or not IsWatchProgressId(seriesId, true) then return invalid
+    return FindVodWatchPosition(ReadVodWatchSnapshot(), contentId, seriesId)
+end function
+
+function ResolveExplicitVodResume(request as Dynamic, contentId as String, seriesId as String) as Integer
+    if Type(request) <> "roAssociativeArray" then return 0
+    if Type(request.position) <> "Integer" and Type(request.position) <> "roInt" then return 0
+    if request.mode <> "resume" or request.contentId <> contentId or request.seriesId <> seriesId then return 0
+    if request.scope = invalid or request.scope <> CurrentWatchScope() then return 0
+    position = ReadVodWatchPosition(contentId, seriesId)
+    if position = invalid or position <> request.position then return 0
+    return position
+end function

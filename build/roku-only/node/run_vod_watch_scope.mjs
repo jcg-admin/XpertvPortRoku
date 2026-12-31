@@ -18,7 +18,7 @@ const fakeDigest=`function WatchScopeDigest(pair as String) as Dynamic
 ${pairs.join("\n")}
 return invalid
 end function`;
-const body=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
+const body=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
 if (existsSync(path)) {
   const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
   const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");

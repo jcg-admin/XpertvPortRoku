@@ -21,7 +21,7 @@ const extract=(text,name)=>{
   assert.ok(match,name);
   return match[0];
 };
-const watch=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
+const watch=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"));
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const projection=join(source,"components/HomeScreen/HomeContinueWatching.brs");
 if(storageFixture) routines.push("HandleRemoteKey","IsSeries");

@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-const module=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8");
+const module=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"));
 const routine=module.match(/^function ResolveExplicitVodResume\([^\n]*\n[\s\S]*?^end function/m)?.[0];
 assert.ok(routine,"Missing explicit resume contract");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
