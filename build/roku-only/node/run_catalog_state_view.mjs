@@ -41,7 +41,7 @@ const routines = names.map(name => {
 });
 // Home ahora consulta la navegación de búsqueda incluso antes de una consulta.
 // Extraer su implementación, no sustituirla por un resultado constante.
-if (available && home.includes("HandleSearchTypeKey(")) {
+if (available && /if m\.NAV\[m\.navIdx\]\.id = "search"\s*\n\s*if HandleSearchTypeKey\(key\)/.test(home)) {
   const search = read("components/HomeScreen/SearchCatalog.brs");
   for (const symbol of ["HandleSearchTypeKey", "SearchViewContextChanged", "SearchTypeFilterValue", "SearchTypeFilterIndex"]) {
     const match = search.match(new RegExp("^(sub|function) " + symbol +
