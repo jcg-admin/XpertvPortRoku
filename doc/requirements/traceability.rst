@@ -3550,3 +3550,19 @@ reintentos ni pérdida de aserciones. La campaña completa del
 sucesor debe verificarse sobre su propio corte exacto.
 
 RTM VISTA PREVIA; P0 físico abierto, aceptación NOT_GRANTED.
+
+La portada de la ficha conserva el panorama como primera opción
+y las portadas del mismo título como alternativas limitadas.
+No se incorporan rutas privadas al historial. El fallo de una
+imagen no debe sustituirla por la de otro título.
+
+b14fb2c3 bloquea selección y avisos de subtítulos cuando el
+renderer termina antes que el controlador. b4567c36 recupera la
+extracción del contrato histórico de preparación de menús,
+14/14 controles. Los arneses históricos run_caption_switch
+(owner-green) y run_caption_dedup (green) ya fallaban en
+134062b0: faltan colaboradores de extracción; al incorporarlos
+sólo para diagnóstico, el primero solicita pistas nativas que
+su fixture no ofrece y el segundo espera aceptar un ID ambiguo.
+No se cambiaron sus aserciones ni se consideran PASS. El carril
+canónico usa run_caption_roster y la prueba de preparación.

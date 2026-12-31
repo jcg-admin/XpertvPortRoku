@@ -416,7 +416,9 @@
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/VideoPlayer/subtitles/CaptionTrackSelection.brs",
         "build/roku-only/node/run_vod_pause_ownership.mjs",
-        "build/roku-only/node/run_vod_control_focus.mjs"
+        "build/roku-only/node/run_vod_control_focus.mjs",
+        "build/roku-only/node/run_vod_menu_readiness.mjs",
+        "build/roku-only/node/run_caption_roster.mjs"
       ],
       "kind": "workstream",
       "group": "tracks",
@@ -1169,7 +1171,9 @@
         "build/roku-only/node/run_episode_artwork_state.mjs",
         "xupertv-lib/src/components/HomeScreen/VodDetailLayout.brs",
         "build/roku-only/node/run_retained_episode_list.mjs",
-        "xupertv-lib/src/components/HomeScreen/HomeRetainedEpisodeList.brs"
+        "xupertv-lib/src/components/HomeScreen/HomeRetainedEpisodeList.brs",
+        "build/roku-only/node/run_vod_detail_poster.mjs",
+        "tests/roku/VodDetailPosterFixture.brs"
       ],
       "context": "xupertv-lib/src/components/HomeScreen/HomeScreen.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Catalog / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Transformaciones puras de presentación y arte, orden y etiquetas; datos sintéticos. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P1; decisión Dirección 29 dic, no crea requisito independiente."

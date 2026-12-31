@@ -1647,3 +1647,10 @@ sucesor y su huella deberán registrarse con su recibo propio.
 
 No se publica material de las siete capturas. La RTM continúa
 como vista previa y el Sprint Goal no se considera cerrado.
+
+El incremento posterior incluye recuperación ordenada de portada
+de la ficha y rechazo de avisos de subtítulos del renderer retirado.
+La revisión visual de 17 SVG confirma igualdad RGBA local, no
+aceptación del dispositivo. Los dos arneses históricos de subtítulos
+fuera del carril activo conservan su falla de base documentada en
+traceability.rst; no se eliminan ni se contabilizan como aprobados.
