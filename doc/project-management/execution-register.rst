@@ -559,3 +559,12 @@ contra evidencia anterior y nuevo HEAD rechazó (rc 2,
 revision_not_adjudicated y delta no cualificado, entre otras).
 Se conserva LAB-0014 NO-GO; editar una política no adjudica el
 incidente ni produce evidencia nueva. RTM VISTA PREVIA.
+
+Audio/Subtitle entrega 3b1951c3, hijo de 70d558b0: selección
+regional de subtítulos tras recuperar fuente, conserva modo de
+sistema y no restaura coincidencias ambiguas. RED 30 PASS y 2
+FAIL; GREEN 32/32, con las fases normales, override, restore
+y roster-confirmation de 30/30, 33/33, 38/38 y 40/40 por
+separado. La fase regional está incorporada a la entrada CI.
+QA conserva revisión del corte combinado y cualificación
+física; no atribuir a estas pruebas visión ni sincronización real.

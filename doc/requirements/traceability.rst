@@ -2725,3 +2725,12 @@ independiente. No se alteran los 38 localizadores, 27
 etiquetas, 19 claves, denominadores ni estados históricos.
 RTM VISTA PREVIA; LAB-0014 NO-GO por adjudicación del Gate
 histórico y admisión exacta aún pendientes.
+
+SUB-01/02: 3b1951c3 incorpora equivalencia regional en
+selección de subtítulos para recuperar fuentes sin confundir
+las regiones ni elegir duplicados indistinguibles; mantiene
+el modo del sistema. RED 30 PASS/2 FAIL, GREEN 32/32, con
+las cuatro fases vecinas separadas (30, 33, 38 y 40 controles).
+No constituye acreditación de subtítulos visibles ni
+sincronización audiovisual física. Continúan el Quality
+Gate exacto, la CI hospedada y las disposiciones de aceptación.
