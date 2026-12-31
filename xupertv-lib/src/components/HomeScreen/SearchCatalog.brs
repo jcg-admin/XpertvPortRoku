@@ -11,7 +11,7 @@ sub RetireSearchTask()
         if m.searchPartialPageAdvanced = true or (m.searchPendingPage <> invalid and m.searchPendingPage > 1) then m.searchPageFailed = true
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")
-        previousTask.control = "STOP"
+        ReleaseSearchRequestOwner(previousTask)
     end if
 end sub
 function TakeOwnedSearchTask(event as Object) as Boolean
@@ -26,6 +26,7 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     m.searchTask = invalid
     sender.UnobserveField("rawResp")
     sender.UnobserveField("error")
+    ReleaseSearchRequestOwner(sender)
     return true
 end function
 sub RunSearch(term as String, preserveType = false as Boolean)
@@ -124,7 +125,7 @@ sub LoadSearchPage(page as Integer)
     end if
     m.searchPendingPage = page
     m.searchPageFailed = false
-    m.searchTask = Api_OpTask("search", { value: m.searchQuery, page: page })
+    m.searchTask = CreateSearchRequestOwner(m.searchQuery, page, m.searchViewScope, m.searchViewCatalogContext)
     if m.searchTask = invalid
         FinishSearchPageFailure(page, "operation_unavailable") : return
     end if
@@ -135,7 +136,7 @@ sub LoadSearchPage(page as Integer)
         m.searchTask = invalid
         searchTask.UnobserveField("rawResp")
         searchTask.UnobserveField("error")
-        searchTask.control = "STOP"
+        ReleaseSearchRequestOwner(searchTask)
         FinishSearchPageFailure(page, "operation_unavailable")
         return
     end if

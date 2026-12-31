@@ -41,6 +41,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LivePlaybackRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveRemoteNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveCategorySearch.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchRequestOwnerAdapter.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchCatalog.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeContinueWatching.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeOverview.brs" />
