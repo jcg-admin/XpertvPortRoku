@@ -37,7 +37,7 @@ SETTINGS_PRIVATE = {SETTINGS_ROOT + name + ".brs" for name in (
     "SettingsStoragePresentation",
 )}
 SETTINGS_FILES = SETTINGS_PRIVATE | {SETTINGS_XML}
-VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator")
+VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator", "DebugScreen")
 VISUAL_OWNERS = {
     f"components/{name}/{name}.brs": f"components/{name}/{name}.xml"
     for name in VISUAL_COMPONENTS

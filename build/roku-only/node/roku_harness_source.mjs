@@ -35,6 +35,8 @@ export function rokuHarnessURL(path, repo, {optional = false, explicit} = {}) {
   const roots = sourceRoots(repo, explicit);
   let historical = /^components\/HomeScreen\/HomeScreen\.(brs|xml)$/.test(relative)
     ? [relative.replace("/HomeScreen/HomeScreen.", "/HomeScreen.")] : [];
+  const debug = /^components\/DebugScreen\/DebugScreen\.(brs|xml)$/.exec(relative);
+  if (debug) historical = [relative.replace("/DebugScreen/DebugScreen.", "/DebugScreen.")];
   const settings = /^(?:components\/SettingsScreen\/|components\/|source\/)(SettingsScreen\.(?:brs|xml)|Settings(?:CodecPresentation|OptionNavigation|StoragePresentation)\.brs)$/.exec(relative);
   if (settings) {
     const name = settings[1];

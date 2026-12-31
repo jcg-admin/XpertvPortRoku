@@ -133,6 +133,20 @@ class SourceLocatorTests(unittest.TestCase):
                 stale.unlink()
                 path.unlink()
 
+    def test_debug_screen_resolves_grouped_and_historical_without_ambiguity(self):
+        self.put("xupertv-app/src/manifest")
+        for extension in ("brs", "xml"):
+            prior = f"components/DebugScreen.{extension}"
+            grouped = f"components/DebugScreen/DebugScreen.{extension}"
+            path = self.put("xupertv-lib/src/" + grouped)
+            self.assertEqual(current_product(self.repo, prior), path)
+            stale = self.put("xupertv-lib/src/" + prior)
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                current_product(self.repo, grouped)
+            path.unlink()
+            self.assertEqual(current_product(self.repo, grouped), stale)
+            stale.unlink()
+
     def test_layout_refuses_partial_and_mixed_sources(self):
         self.put("xupertv-app/src/manifest")
         with self.assertRaisesRegex(ValueError, "Incomplete"):

@@ -1,14 +1,20 @@
 /** Comprueba el ciclo de foco y el contrato existente de recuperación técnica. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 
 const [source,brs,phase]=process.argv.slice(2);
 assert.ok(["red","green","reset-green"].includes(phase));
-const product=readFileSync(join(source,"components/DebugScreen.brs"),"utf8");
-const xml=readFileSync(join(source,"components/DebugScreen.xml"),"utf8");
+function readDebug(extension) {
+    const paths = ["components/DebugScreen/DebugScreen.", "components/DebugScreen."].map(
+        stem => join(source, stem + extension)).filter(existsSync);
+    assert.equal(paths.length, 1, "Missing or ambiguous DebugScreen member");
+    return readFileSync(paths[0], "utf8");
+}
+const product=readDebug("brs");
+const xml=readDebug("xml");
 if (phase !== "red") {
     for (let i=0;i<3;i++) {
         const y=678+i*72;
