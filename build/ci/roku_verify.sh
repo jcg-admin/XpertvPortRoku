@@ -334,6 +334,7 @@ run_directed run_subtitle_lifecycle caption-roster-green
 run_directed run_subtitle_overlap green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
+run_directed run_caption_seek_clock green
 run_directed run_subtitle_selection green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green

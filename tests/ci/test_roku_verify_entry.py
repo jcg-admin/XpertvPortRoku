@@ -202,6 +202,7 @@ RUNNERS = (
     ("run_subtitle_overlap.mjs", "green"),
     ("run_subtitle_payload.mjs", "green"),
     ("run_caption_clock.mjs", "green"),
+    ("run_caption_seek_clock.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
     ("run_subtitle_status.mjs", "encoding-green"),
