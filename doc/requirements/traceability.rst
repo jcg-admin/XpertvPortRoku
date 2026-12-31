@@ -3018,3 +3018,59 @@ POST LAB-0029: la verificación pública local y la campaña integral de
 fuentes/replay Roku terminaron PASS para el corte 093a7f70.
 Los resultados físicos, admisión y promoción continúan independientes;
 no se ha ejecutado CI hospedada para este corte.
+
+Conciliación de alcance sobre LAB-0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El cotejo PM/BA de la directiva acumulativa v0.7.0 comprende
+H01–H38 y sus relaciones con las 27 etiquetas y 19 claves de
+la tabla sucesora. Se mantienen 23 P0 y cuatro P1, sin
+reclasificar estados por cantidad de commits ni crear nuevas
+identidades. LAB-0029, fuente 093a7f70, verificó CI pública local
+y campaña Roku integral PASS; b0e625bd es registro posterior.
+No constituye revisión visual integral, aceptación física ni
+CI hospedada. Se conserva el expediente privado de Dirección.
+
+Los residuales P0 ejecutables de mayor valor son:
+
+* UX-02 / scenegraph-navigation-controls (H01–H04, H05,
+  H07, H25, H32): verificar con medidas y recorridos el foco
+  único, geometría del rail, estado vacío y carga en todas las
+  superficies pertinentes. 128a8dc9/01567a9e corrigen retorno
+  vacío y zona segura de guía; no acreditan todos los layouts.
+  CatalogStateView está en su módulo propio y acepta viewport;
+  la carga Live usa geometría fija. Comparar con su preview
+  efectivo, caracterizar y corregir sólo una discrepancia
+  reproducida.
+* CAT-02/CAT-03 / catalog-pagination-owner y SEC-01 /
+  parental-policy-boundary (H06, H09, H22–H23, H28–H31,
+  H33, H36–H37): contrastar todos los consumidores de admisión,
+  PIN y persistencia con el contexto técnico estable o cambiado.
+  88feae30/200ee03f/209722d1 separan ámbitos, ae684392/a6c71533
+  separan admisión y vista, y 0635d9bf/85f477bd limitan grant
+  Live y protegen intentos. Queda la matriz transversal con
+  retiro, respuesta parcial/ambigua, origen/foco, datos legados,
+  fallo de actualización y autorización. No inferir una
+  vulneración sin caso RED; no introducir login ni perfil propio.
+* UX-01, UX-04/05, VID-01–04, RES-01/02, AUD-01/02,
+  SUB-01/02, SER-01/02 y CAT-01, en sus claves existentes:
+  conservar implementación y oráculos y ampliar recorridos
+  compuestos sólo en brechas comprobables. Las rutas de datos
+  reales UX-03 y VID-05 (I-D) no se completan con datos
+  inventados ni con evidencia Linux/Bridge; la audibilidad,
+  sincronía, estabilidad y reanudación físicas se prueban
+  separadamente. HOME-01, LIVE-01 y SET-01/02 conservan alcance
+  P1 y sus relaciones con defectos de seguridad y foco P0.
+* QUAL-01 / architecture-rtm-boundary: controles del corte,
+  trazabilidad y revisión independiente de construcción,
+  admisión y liberación. No confundir con lógica productiva.
+
+La refactorización funcional de 6.6 conserva las relaciones
+anteriores y las actividades de organización modular existentes.
+No equivale a un cierre por número de carpetas. Se preservan
+los estados de aceptación vigentes (20 I-F, tres I-D y cuatro
+P-R como último censo documentado), hasta nueva conciliación
+verificada; ningún H recibe aceptación automática. RTM VISTA
+PREVIA. Admisión NOT_GRANTED; físico/instalación/promoción
+NOT_RUN. No se sustituye el FAIL histórico ni la disposición
+de LAB-0014.
