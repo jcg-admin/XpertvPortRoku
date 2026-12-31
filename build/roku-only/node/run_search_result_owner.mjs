@@ -91,7 +91,7 @@ try {
   } else {
     assert.deepEqual(rows, observerCase ? [...Array(35).fill("PASS"), ...Array(8).fill(phase === "observer-red" ? "FAIL" : "PASS")] : phase === "retry-red" ?
       [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : phase === "dedup-red" ? [...Array(33).fill("PASS"), "FAIL", "FAIL"] : phase === "nested-id-red" ? [...Array(35).fill("PASS"), "FAIL", "FAIL", "PASS"] :
-        Array(phase === "partial-growth" ? 41 : phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 50 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
+        Array(phase === "partial-growth" ? 41 : phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 55 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});

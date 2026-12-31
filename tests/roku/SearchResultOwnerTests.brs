@@ -244,6 +244,25 @@ sub CheckPartialSearchGroups()
     retried = RequestMoreSearchResults()
     if retried then OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
     check_value("A repeated well-formed page still ends continuation", true, retried and m.searchPage = 3 and m.searchExhausted)
+
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    first = m.searchTask
+    OnSearchResp(ResultEvent(first, "mixed_fixture"))
+    check_value("Malformed member leaves valid first page rows and an exact retry", true, m.searchPage = 0 and m.searchPageFailed and m.searchPartialPageAdvanced and m.items.Count() = 2)
+    requested = RequestMoreSearchResults()
+    check_value("First page member recovery requests the same page", true, requested and m.searchRequests.Peek().page = 1)
+    if requested then OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    check_value("Recovered first page retains valid rows and settles cursor", true, m.searchPage = 1 and m.items.Count() = 5 and not m.searchPageFailed)
+
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    OnSearchResp(ResultEvent(m.searchTask, "first page"))
+    RequestMoreSearchResults()
+    OnSearchResp(ResultEvent(m.searchTask, "mixed_id_groups"))
+    check_value("Malformed identities in a mixed later page preserve results and retry cursor", true, m.searchPage = 1 and m.searchPageFailed and m.items.Count() = 3)
+    requested = RequestMoreSearchResults()
+    check_value("Later page member recovery retries the same page", true, requested and m.searchRequests.Peek().page = 2)
 end sub
 
 sub CheckSearchObserverFailure()
