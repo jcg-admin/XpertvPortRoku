@@ -53,6 +53,7 @@ end sub
 sub RenderGrid()
 end sub
 sub SetGridError(scope as String, detail as Dynamic)
+    m.gridErrorScope=scope
     m.gridState = "error"
 end sub
 sub MaybeEnterPending()
@@ -673,4 +674,17 @@ sub CheckMixedFirstPageRecovery()
     if retried then OnVodPageResp(EventFor(m.vodPageRequestOwner, {assetList:[{name:"legacy"},{contentId:"A"},{contentId:"B"}],totalSize:3}))
     check_value("Legacy rows do not multiply when a repaired page is merged", true, m.vodPage = 1 and m.vodFailedPage = invalid and m.rawItems.Count() = 3)
     check_value("Retries never advance automatically", "[1,1,1]", FormatJson(m.requests))
+end sub
+
+sub CheckSelectedNavFirstPageRetry()
+    PreparePage(1)
+    m.region="nav" : m.navCursor=m.navIdx : m.railToggleFocused=false
+    m.rawItems=[] : m.items=[] : m.vodPage=0 : m.vodTotal=0
+    m.retryCalls=0
+    OnVodPageError(EventFor(m.vodPageRequestOwner,"context_changed"))
+    check_value("Initial error remains visible with selected rail focus",true,m.gridState="error" and m.region="nav" and m.vodPageRequestOwner=invalid)
+    Select_()
+    check_value("Single advertised OK immediately retries from selected rail",true,m.retryCalls=1 and FormatJson(m.requests)="[1,1]" and m.vodLoadingMore)
+    Select_()
+    check_value("Repeated OK does not duplicate the active retry",true,m.retryCalls=1 and FormatJson(m.requests)="[1,1]")
 end sub
