@@ -53,7 +53,7 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="overview-options-red"?1:overviewOptions?7:mode==="legacy-descriptor-red"?1:legacy?7:removal?20:overviewReturn?3:21);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="overview-options-red"?1:overviewOptions?8:mode==="legacy-descriptor-red"?1:legacy?7:removal?20:overviewReturn?3:21);
   if(mode==="overview-options-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,3);
   else if(mode==="legacy-descriptor-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
   else assert.doesNotMatch(result.stdout,/^FAIL /m);

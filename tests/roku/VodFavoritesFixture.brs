@@ -907,6 +907,7 @@ sub ExerciseOverviewFavoriteOptions()
     m.scope="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     if fresh<>invalid then SelectFavoriteAction(fresh,1)
     check_value("Changed scope rejects old favorite action and abandons return",true,m.vodFavoriteDialog=invalid and m.homeOverviewReturn=invalid and IsHomeShelf("overview") and m.items.Count()=0 and m.reg.data.favoritesScopedV1=original)
+    check_value("Empty favorite overview returns category focus without tuning or requesting data",true,m.region="cats" and m.gridState="empty" and m.remotePages=0 and m.tunes=0)
 end sub
 
 function OverviewDialogClosed() as String
