@@ -44,6 +44,7 @@ function GetSubChoices() as Object
     items.Push({ kind: "off", label: offLabel, active: offActive,
         offConfirmed: offConfirmed, offRequested: offRequested })
     if m.osdMode = "vod"
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return items
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
     end if
@@ -123,6 +124,7 @@ end function
 sub ApplySubChoice(it as Object)
     if it = invalid or m.video = invalid then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if

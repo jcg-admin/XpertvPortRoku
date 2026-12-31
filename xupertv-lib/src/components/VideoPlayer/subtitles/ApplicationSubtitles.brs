@@ -1,5 +1,6 @@
 sub CycleSub()
     if m.osdMode = "vod"
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
@@ -152,6 +153,14 @@ sub OnSrtParsed(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.isSameNode(m.srtTask) then return
+    if m.osdMode = "vod"
+        ' El resultado de una descarga propia deja de ser admisible al terminar el Video.
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED"
+            m.subLangIdx = -1
+            SubOff()
+            return
+        end if
+    end if
     m.srtTask = invalid
     src.UnobserveField("cues")
     cues = event.GetData()

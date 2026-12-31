@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "terminal-red", "terminal-green"].includes(phase));
 const tests = fileURLToPath(new URL("../../../tests/roku/", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "xpr-subtitle-selection-"));
 try {
@@ -18,7 +18,9 @@ try {
   assert.equal(application.split(constructor).length, 2);
   const harness = join(work, "ApplicationSubtitles.brs");
   writeFileSync(harness, application.replace(constructor, "FixtureTask()"));
-  const files = [harness, join(owner, "CaptionTrackSelection.brs"),
+  const phaseFixture = join(work, "Phase.brs");
+  writeFileSync(phaseFixture, `function CheckTerminalCaptionOwnership() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function\n`);
+  const files = [harness, phaseFixture, join(owner, "CaptionTrackSelection.brs"),
     resolve(source, "source/ChannelUtilities.brs"), join(tests, "SubtitleSelectionTests.brs"),
     join(tests, "check_value.brs")];
   const run = runDirectedBrs(brs, ["-r", work, ...files], {encoding:"utf8", timeout:15000});
@@ -37,7 +39,12 @@ try {
     "Owned successful completion becomes ready with actual overlay text",
     "Refresh reflects ready selection without changing playback position",
   ] : [];
-  assert.equal(outcomes.length, 9);
+  if (phase === "terminal-red") {
+    for (const state of ["PLAYBACK_FAILED", "PLAYBACK_FINISHED", "PLAYBACK_CANCELLED"]) {
+      expected.push(state + " rejects completion", state + " rejects track request", state + " rejects native track", state + " ignores cycle shortcut", state + " hides stale roster");
+    }
+  }
+  assert.equal(outcomes.length, phase.startsWith("terminal-") ? 25 : 9);
   assert.deepEqual(outcomes.filter(([status]) => status === "FAIL").map(([, label]) => label), expected);
   assert.match(run.stdout, new RegExp("FAILURES= *" + expected.length + "\\s*$"));
 } finally {
