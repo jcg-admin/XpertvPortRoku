@@ -1,6 +1,7 @@
 sub Main()
     m.failures = 0
     m.osdMode = "vod"
+    m.vodSourceInstalled = true
     m.video = {state:"paused", duration:40}
     m.vodDuration = 200
     m.progressFill = {}
@@ -31,6 +32,31 @@ sub Main()
     m.video.state = "buffering"
     UpdateVodProgress(invalid)
     check_value("Unknown duration hides handles and renders placeholder", true, m.progressFill.width = 0 and not m.progressKnob.visible and not m.progressKnobHalo.visible and m.vodTotalLbl.text = "--:--")
+    ' El renderer previo puede seguir publicando valores al seleccionar otra fuente.
+    m.vodSourceInstalled = false
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.state = "playing"
+    m.video.duration = 90
+    m.vodDuration = 200
+    m.vodNativeDurationConfirmed = false
+    UpdateVodProgress(42)
+    check_value("Uninstalled source cannot adopt retained native duration", true, m.vodDuration = 200 and m.vodNativeDurationConfirmed = false)
+    check_value("Uninstalled source cannot project retained playhead", true, m.progressFill.width = 0 and not m.progressKnob.visible and m.vodElapsedLbl.text = "--:--" and m.vodTotalLbl.text = "--:--")
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    UpdateVodProgress(43)
+    check_value("Cancelled owner cannot project retained playing renderer", true, m.vodDuration = 200 and m.vodNativeDurationConfirmed = false and not m.progressKnob.visible and m.vodElapsedLbl.text = "--:--")
+    for each terminal in ["PLAYBACK_FAILED","PLAYBACK_FINISHED"]
+        m.vodPlaybackState = terminal
+        m.vodDuration = 200
+        m.vodNativeDurationConfirmed = false
+        UpdateVodProgress(44)
+        check_value("Terminal owner rejects retained renderer " + terminal, true, m.vodDuration = 200 and m.vodNativeDurationConfirmed = false and not m.progressKnob.visible and m.vodElapsedLbl.text = "--:--")
+    end for
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.video.duration = 120
+    UpdateVodProgress(10)
+    check_value("Installed successor restores truthful native duration and bar", true, m.vodDuration = 120 and m.vodNativeDurationConfirmed = true and m.progressFill.width = 92 and m.vodElapsedLbl.text = "0:10" and m.vodTotalLbl.text = "-1:50")
     m.osdMode = "live"
     m.progressFill.width = 123
     UpdateVodProgress(12)

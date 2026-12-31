@@ -11,7 +11,8 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(["green", "owner-red"].includes(phase));
 assert.ok(source && brs, "Usage: node run_vod_progress_projection.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
@@ -33,9 +34,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(12).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 12 PASS 0 FAIL");
+  const expected = phase === "owner-red" ? [...Array(11).fill("PASS"), ...Array(5).fill("FAIL"), "PASS", "PASS"] : Array(18).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, new RegExp("FAILURES= " + (phase === "owner-red" ? 5 : 0) + "\\s*$"));
+  console.log("SUMMARY " + outcomes.filter(x=>x==="PASS").length + " PASS " + outcomes.filter(x=>x==="FAIL").length + " FAIL");
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
