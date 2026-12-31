@@ -3895,3 +3895,34 @@ integral exacta pendientes. P0 disponibilidad física
 continúa abierto; H23/H30 y menú independientes sin
 nueva adjudicación. RTM VISTA PREVIA y aceptación no
 otorgada; preservar LAB-0046 y fallas históricas.
+
+Recepción local LAB-0047
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0047, 2.0.90, corte
+``c31db86e7c2d9353804c2957927662a89e783290``, doble
+construcción privada PASS, SHA-256 ZIP
+``fc3eb9099ed5afa2e47bc76a6d65100f2511f6cf364b6389b3e73b74fafbba0d``;
+pública local PASS y 257 fases Roku dirigidas PASS;
+replay histórico 362/362 separado. CI hospedada
+NOT_RUN, transporte Git UNVERIFIED, físico NOT_RUN.
+Admisión NOT_GRANTED, sin promoción.
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01: corrección
+coherencia identidad y diagnóstico mitigadores, causa
+física no acreditada. P0 disponibilidad VOD sigue
+abierto; LAB-0046 2.0.89 FAIL físico y candidato
+2.0.88 FAIL integral preservados. Cierre requiere
+repetición física del corte corregido.
+
+H23/H30/H33: conservar límites de Historial/arte
+Live transitorio: contexto y caché pública vigentes,
+Back dueño, máximo512 por respuesta; no acreditar
+arranque frío ni conteos/persistencia/arte físico.
+H15/H18 menú: candidatos independientes 15bd/468,
+QA parcial, sin integración ni aceptación verificadas.
+
+RTM VISTA PREVIA; 27 etiquetas, 19 claves y H01–H38
+intactos, sin nuevo libro ni cambio de evidencias
+históricas. Ninguna aceptación física se deriva
+de la verificación local.

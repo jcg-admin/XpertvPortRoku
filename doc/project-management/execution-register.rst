@@ -2122,3 +2122,42 @@ preparación, sin construcción acreditada al registrar.
 Menú sigue independiente pendiente de QA; H23/H30 y
 conteos de Historial no reciben nueva adjudicación.
 RTM VISTA PREVIA, admisión/aceptación no otorgadas.
+
+Recepción técnica local LAB-0047
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0047, XuperTV Roku 2.0.90, fuente exacta
+``c31db86e7c2d9353804c2957927662a89e783290``.
+Construcción privada y repetición byte-idéntica PASS;
+SHA-256 ZIP
+``fc3eb9099ed5afa2e47bc76a6d65100f2511f6cf364b6389b3e73b74fafbba0d``.
+Verificación pública local PASS, campaña Roku integral
+PASS 257 fases dirigidas; replay histórico 362/362
+separado. No sumar poblaciones. CI hospedada NOT_RUN,
+transporte Git UNVERIFIED, físico NOT_RUN, sin
+admisión ni promoción. Se conserva el corte construido.
+
+La corrección de frontera de catálogo y los diagnósticos
+del corte mitigan identidad incoherente y proporcionan
+evidencia observable, sin demostrar causa física del
+context_changed observado en LAB-0046 2.0.89.
+P0 disponibilidad VOD permanece abierto hasta repetir
+en Roku las cuatro categorías, retorno/filtros y Live
+como control. Preservar FAIL físico LAB-0046 y FAIL
+integral 2.0.88, así como los resultados locales y
+recibos de cada revisión.
+
+H23/H30: recuperación de Historial y arte Live transitorio
+sigue limitada al contexto y caché pública vigentes,
+retorno explícito del dueño y respuesta de hasta 512.
+No se acredita arranque frío, cierre por menú,
+terminación automática ni conteos, persistencia o
+arte visibles físicamente. Menú: candidatos locales
+independientes 15bd/468 en QA parcial, todavía no
+integrados ni aceptados; mantener su verificación
+dirigida con evidencia exacta antes de despachar
+integración y campaña sucesora.
+
+RTM VISTA PREVIA, sin regenerar libro ni sustituir
+ancestro; prioridades, criterios y evidencias históricas
+intactos. Aceptación no otorgada.
