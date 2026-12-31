@@ -24,6 +24,7 @@ sub SetGridError(context as String, code as String)
 end sub
 sub SetErrorTestState()
     m.itemTask = {key:"current",IsSameNode:SameTask}
+    m.activeItemCatalogContext = "fixture"
     m.startupActive = true
     m.fullPanelWaiting = true
     m.fullPanelMode = "items"

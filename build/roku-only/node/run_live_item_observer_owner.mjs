@@ -1,3 +1,4 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -19,6 +20,7 @@ for (const relative of ["./LiveItemObserverOwnerFixture.brs", "../../../tests/ro
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-item-observers-"));
 try {
   parts.push(...liveCatalogCacheFunctions(source,parts));
+    parts.push(...liveCatalogContextFunctions(source,parts));
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
