@@ -223,7 +223,13 @@ sub OnCaptionProjectionChanged(event as Object)
                     end if
                 end if
             end if
-            if m.nativeCaptionPreference <> invalid then ConfirmNativeCaptionPreference()
+            ' El aviso efectivo no confirma una solicitud sustituida, ni
+            ' una selección nativa apagada o reemplazada por el overlay.
+            if m.nativeCaptionPreference <> invalid and m.subLangIdx < 0
+                mode = CaptionFieldText(m.video.globalCaptionMode)
+                nativeEnabled = mode = "On" or mode = "Instant replay" or mode = "When mute"
+                if nativeEnabled and CaptionFieldText(m.video.subtitleTrack) = m.nativeCaptionPreference.trackId then ConfirmNativeCaptionPreference()
+            end if
         end if
         if field = "globalcaptionmode" and m.video.globalCaptionMode = "Off" then m.nativeCaptionPreference = invalid
         if field = "availablesubtitletracks" and hasEpoch and m.nativeCaptionPreference <> invalid
