@@ -59,14 +59,45 @@ function RecoveryEligible(idx as Integer) as Boolean
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then locked = true
     return not locked or m.adultUnlocked
 end function
+function RecoveryOwnerRow() as Integer
+    ' -2: aviso sin dueño vigente; -1: dueño vigente sin fila inequívoca.
+    owner = m.livePreviewOwner
+    if owner = invalid or m.player = invalid or m.player.visible <> true then return -2
+    if owner.generation <> m.recoveryGeneration or m.player.requestGeneration <> owner.generation or owner.scope <> CurrentWatchScope() then return -2
+    if owner.item = invalid then return -1
+    code = SafeStr(owner.item.channelCode)
+    identity = LiveStableId(owner.item)
+    if code = "" or identity = "" or code <> SafeStr(m.player.channelCode) then return -2
+    selected = -1
+    for idx = 0 to m.items.Count()-1
+        if SafeStr(m.items[idx].channelCode) = code
+            if selected >= 0 or LiveStableId(m.items[idx]) <> identity then return -1
+            selected = idx
+        end if
+    end for
+    if selected < 0 then return -1
+    locked = IsLocked(m.items[selected]) or owner.protected = true
+    if m.catIdx >= 0 and m.catIdx < m.categories.Count()
+        if IsCatAdult(m.categories[m.catIdx]) then locked = true
+    end if
+    if locked and m.adultUnlocked <> true then return -1
+    return selected
+end function
+
 sub RecoveryQueue(reason as String)
     if not m.liveFullscreen or not m.player.visible then return
     if m.recoveryState = "RECOVERING" or m.recoveryState = "FAILED" then return
+    current = RecoveryOwnerRow()
+    if current = -2 then return
     if m.watchTimer <> invalid then m.watchTimer.control = "stop"
     m.watchTimer = invalid
     m.pendingLiveSave = invalid
-    m.recoveryTried[RecoveryKey(m.gridIdx)] = true
+    if current >= 0 then m.recoveryTried[RecoveryKey(current)] = true
     m.recoveryState = "RECOVERING"
+    if current < 0
+        CompleteLiveRecoveryFailure("LIVE-003 · Canal no disponible · Atrás Regresar")
+        return
+    end if
     m.player.statusMessage = "Canal no disponible · Probando siguiente"
     if m.livePreviewOwner <> invalid and m.livePreviewOwner.directSelection = true
         m.player.statusMessage = "Canal no disponible"
@@ -94,13 +125,15 @@ sub OnRecoveryTransition(event as Object)
     if m.recoveryTimer = invalid then return
     if not t.isSameNode(m.recoveryTimer) then return
     if t.generation <> m.recoveryGeneration or m.recoveryState <> "RECOVERING" then return
-    current = m.gridIdx
+    current = RecoveryOwnerRow()
+    if current = -2 then return
+    if current < 0
+        CompleteLiveRecoveryFailure("LIVE-003 · Canal no disponible · Atrás Regresar")
+        return
+    end if
     owner = m.livePreviewOwner
-    if owner <> invalid and owner.directSelection = true
-        if owner.generation <> m.recoveryGeneration or owner.scope <> CurrentWatchScope() then return
-        if current < 0 or current >= m.items.Count() or owner.item = invalid then return
-        if SafeStr(owner.item.channelCode) = "" or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) or SafeStr(owner.item.channelCode) <> SafeStr(m.items[current].channelCode) then return
-        if LiveStableId(owner.item) <> LiveStableId(m.items[current]) or IsLocked(m.items[current]) then return
+    if owner.directSelection = true
+        if IsLocked(m.items[current]) then return
         if not m.recoveryRetryUsed
             m.recoveryRetryUsed = true
             m.recoveryInternal = true
