@@ -105,3 +105,41 @@ sub MergeVodPageRows(currentRows as Object, pageRows as Object)
         end if
     end for
 end sub
+
+function HasMalformedVodPageRows(rows as Object) as Boolean
+    ' Una fila inválida no invalida sus hermanas, pero requiere reintentar la página.
+    for each row in rows
+        if Type(row) <> "roAssociativeArray" then return true
+        if not HasVodSeasonRestrictionShape(row) then return true
+        identityType = Type(row.contentId)
+        if identityType = "roAssociativeArray" or identityType = "roArray" then return true
+    end for
+    return false
+end function
+
+sub MergeRetriedVodPageRows(currentRows as Object, pageRows as Object)
+    ' Las filas legadas sin ID no tienen clave de deduplicación estable.
+    ' En un reintento sólo evitar su repetición idéntica, sin fusionar títulos.
+    accepted = []
+    anonymous = {}
+    anonymous.SetModeCaseSensitive()
+    for each row in currentRows
+        if IsMergeableVodRow(row)
+            if SafeStr(row.contentId) = "" then anonymous[FormatJson(row)] = true
+        end if
+    end for
+    for each row in pageRows
+        if IsMergeableVodRow(row)
+            if SafeStr(row.contentId) = ""
+                key = FormatJson(row)
+                if not anonymous.DoesExist(key)
+                    accepted.Push(row)
+                    anonymous[key] = true
+                end if
+            else
+                accepted.Push(row)
+            end if
+        end if
+    end for
+    MergeVodPageRows(currentRows, accepted)
+end sub

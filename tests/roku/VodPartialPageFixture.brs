@@ -25,7 +25,7 @@ function Api_LicenseGone(data as Dynamic) as Boolean
     return false
 end function
 function ItemCode(item as Object) as String
-    return item.contentId
+    return SafeStr(item.contentId)
 end function
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
@@ -371,7 +371,7 @@ sub CheckNestedVodIdentities()
     PreparePage()
     rows = [{contentId:{id:"bad"}}, {contentId:["bad"]}, {contentId:"A"}, {contentId:"a"}, {name:"anonymous"}, {contentId:7}, {contentId:"unknown",restricted:"unknown"}, {contentId:"bad-lock",isLock:"false"}, {contentId:"locked",restricted:"1"}]
     OnVodPageResp(EventFor(m.itemTask, {assetList:rows,totalSize:10}))
-    check_value("Nested IDs cannot discard valid siblings", true, m.vodPage = 2 and m.rawItems.Count() = 6 and m.items[m.gridIdx].contentId = "B")
+    check_value("Nested IDs cannot discard valid siblings", true, m.vodPage = 1 and m.vodFailedPage = 2 and m.rawItems.Count() = 6 and m.items[m.gridIdx].contentId = "B")
     check_value("Keep case-distinct anonymous and numeric IDs", true, m.rawItems[2].contentId = "a" and m.rawItems[3].name = "anonymous" and m.rawItems[4].contentId = 7 and m.rawItems[5].contentId = "locked")
     PreparePage()
     invalidGroup = [{contentId:{id:"bad"}}, {contentId:["bad"]},{contentId:"bad-flag",restricted:"unknown"}]
@@ -630,4 +630,40 @@ sub CheckPageLifecycle()
     check_value("Replaced page detaches and stops only old owner", true, replaced.detached.Count() = 2 and replaced.detached[0] = "rawResp" and replaced.detached[1] = "error" and replaced.control = "STOP" and current.detached.Count() = 0 and current.control = "RUN" and m.itemTask.IsSameNode(current))
     RetireCatalogItemTask()
     check_value("Catalog retirement detaches and stops active task", true, current.detached.Count() = 2 and current.detached[0] = "rawResp" and current.detached[1] = "error" and current.control = "STOP" and m.itemTask = invalid)
+end sub
+
+sub CheckMixedPageRecovery()
+    PreparePage()
+    previous = m.itemTask
+    OnVodPageResp(EventFor(previous, {assetList:[{contentId:"C"}, 17, {contentId:"bad",restricted:"unknown"}],totalSize:10}))
+    check_value("Mixed response preserves valid siblings and focused tile", true, m.rawItems.Count() = 3 and m.items[m.gridIdx].contentId = "B")
+    check_value("Mixed response exposes retry for the incomplete page", true, m.vodFailedPage = 2 and Instr(1,VodPartialPageNotice(),"Reintentar") > 0)
+    EnsureRowVisible()
+    check_value("Incomplete page cannot start an automatic request", 1, m.requests.Count())
+    retried = RetryFailedVodPage()
+    check_value("Retry requests the same page once", true, retried and FormatJson(m.requests) = "[2,2]")
+    if retried then OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C"},{contentId:"D"}],totalSize:10}))
+    check_value("Recovered page deduplicates retained rows", true, m.vodFailedPage = invalid and m.vodPage = 2 and m.rawItems.Count() = 4 and m.rawItems[3].contentId = "D")
+end sub
+
+sub CheckMixedFirstPageRecovery()
+    PreparePage()
+    m.vodPage = 0
+    m.pendingVodPage = 1
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.requests = [1]
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{name:"legacy"},{contentId:"A"},false],totalSize:3}))
+    check_value("Partial first page retains valid rows without confirming the cursor", true, m.vodPage = 0 and m.vodFailedPage = 1 and m.rawItems.Count() = 2)
+    retried = RetryFailedVodPage()
+    check_value("First-page retry uses the same owner once", true, retried and FormatJson(m.requests) = "[1,1]")
+    if not retried then return
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{name:"legacy"},{contentId:"A"},false],totalSize:3}))
+    check_value("Repeated incomplete response stays explicitly retryable", true, m.vodPage = 0 and m.vodFailedPage = 1 and m.rawItems.Count() = 2)
+    retried = RetryFailedVodPage()
+    if retried then OnVodPageResp(EventFor(m.itemTask, {assetList:[{name:"legacy"},{contentId:"A"},{contentId:"B"}],totalSize:3}))
+    check_value("Legacy rows do not multiply when a repaired page is merged", true, m.vodPage = 1 and m.vodFailedPage = invalid and m.rawItems.Count() = 3)
+    check_value("Retries never advance automatically", "[1,1,1]", FormatJson(m.requests))
 end sub

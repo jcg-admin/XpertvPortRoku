@@ -979,7 +979,18 @@ sub OnVodPageResp(event as Object)
     end if
     newItems = data.assetList
     previousCount = m.rawItems.Count()
-    MergeVodPageRows(m.rawItems, newItems)
+    if m.vodRetryInFlight = true
+        MergeRetriedVodPageRows(m.rawItems, newItems)
+    else
+        MergeVodPageRows(m.rawItems, newItems)
+    end if
+    if HasMalformedVodPageRows(newItems)
+        ' Conservar las filas válidas, pero no avanzar ni almacenar una página incompleta.
+        ApplyVodFilter(true)
+        FinishVodPageFailure("invalid_list")
+        RenderHeader() : RenderGrid()
+        return
+    end if
     m.vodPage = m.pendingVodPage
     progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
     m.vodTotal = progress.total
