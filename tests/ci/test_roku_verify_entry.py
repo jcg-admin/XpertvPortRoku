@@ -184,6 +184,7 @@ RUNNERS = (
     ("run_live_catalog_scope.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_row_scope.mjs", "green"),
+    ("run_live_category_owner.mjs", "empty-cache-green"),
     ("run_live_catalog_row_scope.mjs", "green"),
     ("run_live_catalog_row_scope.mjs", "mixed-admission-green"),
     ("run_season_row_scope.mjs", "green"),
@@ -344,7 +345,7 @@ case "$1" in
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\n' "${1##*/}" green >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
-  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
+  build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs|build/roku-only/run_live_category_owner.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
