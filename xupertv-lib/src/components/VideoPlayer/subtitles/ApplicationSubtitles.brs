@@ -201,6 +201,21 @@ sub RenderSubAt(posn as Dynamic)
         ' Mantener los cues seleccionados, pero no proyectar el reloj anterior.
         if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0 then validPosition = false
         if m.vodStartupSeekAnchor <> invalid then validPosition = false
+        ' El reloj durante carga/búfer o tras aterrizar un seek aún no acredita avance.
+        if m.video <> invalid
+            state = m.video.state
+            if state = "buffering" or state = "stopped" or state = "stopping" or state = "closed" or state = "error" or state = "finished" then validPosition = false
+        end if
+        if m.vodWatchTimer <> invalid
+            watch = m.vodWatchTimer
+            if watch.vodGeneration = m.vodGen and watch.playbackAttempt = m.audioMenuPlaybackSerial
+                if watch.watchKind = "startup" or watch.watchKind = "buffering" then validPosition = false
+            end if
+        end if
+        if m.vodPostSeekSample <> invalid
+            sample = m.vodPostSeekSample
+            if sample.generation = m.vodGen and sample.attempt = m.audioMenuPlaybackSerial then validPosition = false
+        end if
         if m.vodRetrySeek <> invalid
             retry = m.vodRetrySeek
             if retry.generation = m.vodGen and (retry.attempt = invalid or retry.attempt = m.audioMenuPlaybackSerial) then validPosition = false
