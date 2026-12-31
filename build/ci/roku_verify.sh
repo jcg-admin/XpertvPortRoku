@@ -241,6 +241,8 @@ run_directed run_vod_watch_scope green
 run_directed run_portal_session_storage green
 run_directed run_portal_session_storage reset-green
 run_directed run_provider_local_context green
+run_directed run_provider_local_context readback-green
+run_directed run_provider_local_context snapshot-green
 run_directed run_watch_retention green
 run_directed run_portal_stored_session shape
 run_directed run_portal_stored_session allocation

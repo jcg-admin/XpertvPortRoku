@@ -130,6 +130,8 @@ RUNNERS = (
     ("run_portal_session_storage.mjs", "green"),
     ("run_portal_session_storage.mjs", "reset-green"),
     ("run_provider_local_context.mjs", "green"),
+    ("run_provider_local_context.mjs", "readback-green"),
+    ("run_provider_local_context.mjs", "snapshot-green"),
     ("run_watch_retention.mjs", "green"),
     ("run_portal_stored_session.mjs", "shape"),
     ("run_portal_stored_session.mjs", "allocation"),
