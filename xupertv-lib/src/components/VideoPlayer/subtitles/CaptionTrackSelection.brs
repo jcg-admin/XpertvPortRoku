@@ -247,7 +247,10 @@ function NativeCaptionLanguageIdentity(value as Dynamic) as String
     tag = CreateObject("roRegex", "^[a-z]{2,3}(-[a-z0-9]{2,8})*$", "")
     if not tag.IsMatch(language) then return ""
     aliases = {"es":"spa","esp":"spa","en":"eng","fr":"fra","fre":"fra","de":"deu","ger":"deu","pt":"por","ja":"jpn"}
-    if aliases.DoesExist(language) then language = aliases[language]
+    ' Normalizar sólo el idioma primario conserva la región del proveedor.
+    primary = language.Split("-")[0]
+    if primary = "und" then return ""
+    if aliases.DoesExist(primary) then language = aliases[primary] + Mid(language, Len(primary) + 1)
     return language
 end function
 

@@ -13,7 +13,7 @@ function routine(data,name) {
 }
 const home=read("components/HomeScreen/HomeScreen.brs");
 const player=read("components/VideoPlayer/VideoPlayer.brs");
-const progress=read("components/VideoPlayer/vod/VodWatchProgress.brs")
+const progress=(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs"))
     .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()")
     .replace('CreateObject("roDateTime").AsSeconds()', "FixtureReturnNow()");
 const parts=[

@@ -1,3 +1,4 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, writeFileSync, rmSync, statSync } from "node:fs";
@@ -17,6 +18,7 @@ for (const path of ["./CatalogCacheFixture.brs", "../../../tests/roku/check_valu
 const dir = mkdtempSync(join(tmpdir(), "xpr-catalog-cache-"));
 try {
     parts.push(...liveCatalogCacheFunctions(source,parts));
+    parts.push(...liveCatalogContextFunctions(source,parts));
     const program = join(dir, "probe.brs");
     writeFileSync(program, parts.join("\n"));
     const result = runDirectedBrs(interpreter, ["-r",dir,program], { encoding:"utf8", timeout:15000 });

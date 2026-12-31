@@ -17,6 +17,13 @@ sub FixtureHomeAction(action as String)
 end sub
 sub ShowSetup()
 end sub
+function v4a26() as Boolean
+    return true
+end function
+sub RegisterAccount()
+    m.renewRequests++
+    m.renewing = true
+end sub
 function v4a24() as Boolean
     return true
 end function
@@ -59,6 +66,31 @@ sub Main()
     OnDebugAction(FixtureOverlayEvent(m.debugScreen,"renew"))
     check_value("Explicit Debug renew restores Home focus before network response", true, not m.debugScreen.visible and m.homeScreen.focusCount = 1 and m.top.sessionStale)
     check_value("Explicit Debug renew does not request Home start before response", false, m.homeScreen.start)
+
+    ' El bloqueo terminal evita señales automáticas repetidas, pero no
+    ' debe anular el comando explícito del dueño de Diagnóstico.
+    if m.testExplicitRearm = true
+        ResetScene("debug")
+        m.renewRequests = 0
+        m.renewing = false
+        m.portalRenewalRequired = true
+        m.portalRenewalBlocked = true
+        OnSessionStale(FixtureOverlayEvent(m.top,true))
+        check_value("Automatic stale signal cannot rearm blocked renewal", true, m.renewRequests = 0 and m.portalRenewalBlocked)
+        OnDebugAction(FixtureOverlayEvent(m.settingsScreen,"renew"))
+        check_value("Foreign overlay cannot rearm blocked renewal", true, m.portalRenewalBlocked and not m.top.sessionStale)
+        OnDebugAction(FixtureOverlayEvent(m.debugScreen,"renew"))
+        check_value("Explicit Debug renewal rearms one blocked request", true, m.portalRenewalBlocked = false and m.top.sessionStale)
+        OnSessionStale(FixtureOverlayEvent(m.top,m.top.sessionStale))
+        check_value("Explicit signal starts only one registration", true, m.renewRequests = 1 and m.renewing)
+        OnSessionStale(FixtureOverlayEvent(m.top,true))
+        check_value("Duplicate stale signal cannot start another registration", 1, m.renewRequests)
+        m.portalRenewalBlocked = true
+        m.renewing = false
+        m.top.sessionStale = false
+        OnDebugAction(FixtureOverlayEvent(m.debugScreen,"renew"))
+        check_value("Retired Debug owner cannot rearm renewal again", true, m.portalRenewalBlocked and not m.top.sessionStale)
+    end if
 
     ResetScene("none")
     ShowHome()

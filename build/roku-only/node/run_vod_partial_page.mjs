@@ -17,11 +17,12 @@ const partialBack = requestedPhase === "partial-back-green";
 const emptyRetry = requestedPhase === "empty-retry-green";
 const completedOwner = requestedPhase === "completed-owner-green";
 const firstEmpty = requestedPhase === "inconsistent-first-page";
+const mixedRecovery = ["mixed-recovery-red", "mixed-recovery-green"].includes(requestedPhase);
 const totalContract = requestedPhase === "total-contract-green";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
 const envelope = requestedPhase === "page-envelope";
 const recommend = requestedPhase.startsWith("recommend-");
-const phase = lifecycle || recommend || envelope || totalContract || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = lifecycle || recommend || envelope || totalContract || mixedRecovery || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -108,6 +109,7 @@ try {
       .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
   }
   if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
+  if (mixedRecovery) fixtureCode = fixtureCode.replace("    CheckSettingsPagination()", "    CheckSettingsPagination()\n    CheckMixedPageRecovery()\n    CheckMixedFirstPageRecovery()");
   const allBlocks = [...blocks, fixtureCode, check];
   writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
@@ -123,7 +125,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, lifecycle ? [...Array(52).fill("PASS"), ...Array(5).fill(requestedPhase === "lifecycle-red" ? "FAIL" : "PASS")] : recommend ? [...Array(52).fill("PASS"), ...(requestedPhase === "recommend-red" ? ["FAIL","FAIL","FAIL","FAIL","FAIL","PASS"] : Array(6).fill("PASS"))] : envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(59).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  if (mixedRecovery) {
+    const expected = requestedPhase === "mixed-recovery-green"
+      ? Array(62).fill("PASS")
+      : [...Array(53).fill("PASS"), ...Array(6).fill("FAIL")];
+    assert.deepEqual(outcomes, expected);
+  } else assert.deepEqual(outcomes, lifecycle ? [...Array(52).fill("PASS"), ...Array(5).fill(requestedPhase === "lifecycle-red" ? "FAIL" : "PASS")] : recommend ? [...Array(52).fill("PASS"), ...(requestedPhase === "recommend-red" ? ["FAIL","FAIL","FAIL","FAIL","FAIL","PASS"] : Array(6).fill("PASS"))] : envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(59).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :

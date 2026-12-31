@@ -274,6 +274,9 @@ sub OnDebugAction(event as Object)
     if action = "renew"
         ReturnFromOverlay(m.debugScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
+        ' Sólo esta orden explícita del overlay vigente rearma una
+        ' renovación terminal. Las señales automáticas siguen bloqueadas.
+        m.portalRenewalBlocked = false
         m.top.sessionStale = true      ' re-registra y recarga el Home
     else if action = "wipe"
         RetireOwnedPlaybackContext()

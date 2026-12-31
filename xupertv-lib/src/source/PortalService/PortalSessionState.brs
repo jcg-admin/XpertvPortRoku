@@ -328,3 +328,21 @@ function v4a37(rc as String) as Boolean
     if not reg.Exists(key) then return false
     return reg.Read(key) = timestamp
 end function
+
+' Identidad efímera de la configuración, no de una cuenta de usuario.
+function CurrentPortalCatalogContext() as Dynamic
+    config = v4a21()
+    if Type(config) <> "roAssociativeArray" then return invalid
+    version = v4a21_activeKv()
+    if version = "" or Len(version) > 128 then return invalid
+    provider = ""
+    ' La sesión es opcional: Api_OpTask también opera con la configuración
+    ' directa. Si existe, su código delimita respuestas, nunca sus credenciales.
+    session = v4a25()
+    if Type(session) = "roAssociativeArray" and session.portalCode <> invalid
+        if Type(session.portalCode) <> "String" and Type(session.portalCode) <> "roString" then return invalid
+        provider = session.portalCode
+        if Len(provider) > 128 then return invalid
+    end if
+    return FormatJson([provider, version])
+end function

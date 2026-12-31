@@ -54,5 +54,38 @@ sub Main()
     m.top.vodContentId = "other"
     OnAvailableAudioTracks(MakePreferenceNotice(m.video,9,""))
     check_value("Actual another-title roster cannot restore prior selection", "new-spa", m.video.audioTrack)
+    CheckRegionalNativeAudioRestoration()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckRegionalNativeAudioRestoration()
+    m.top.vodContentId = "title"
+    m.audioMenuPlaybackSerial = 10
+    m.video.playbackNoticeEpoch = 10
+    m.video.audioTrack = "old-english"
+    m.video.currentAudioTrack = "old-english"
+    m.video.availableAudioTracks = [{Track:"old-english",Language:"en-US"}]
+    m.manualAudioSet = true
+    RememberNativeAudioRequest("old-english")
+    m.audioMenuPlaybackSerial = 11
+    m.video.playbackNoticeEpoch = 11
+    m.video.audioTrack = "default"
+    m.video.currentAudioTrack = "default"
+    m.video.availableAudioTracks = [{Track:"new-english",Language:"eng-US"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,11,""))
+    check_value("Equivalent regional language aliases restore the selected track", "new-english", m.video.audioTrack)
+    check_value("Restoration does not claim the renderer switched", "default", m.video.currentAudioTrack)
+
+    m.audioMenuPlaybackSerial = 12
+    m.video.playbackNoticeEpoch = 12
+    m.video.audioTrack = "default"
+    m.video.availableAudioTracks = [{Track:"british",Language:"eng-GB"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,12,""))
+    check_value("A different region cannot inherit the selected track", "default", m.video.audioTrack)
+
+    m.audioMenuPlaybackSerial = 13
+    m.video.playbackNoticeEpoch = 13
+    m.video.availableAudioTracks = [{Track:"first",Language:"en-US"},{Track:"second",Language:"eng-US"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,13,""))
+    check_value("Equivalent duplicate language tracks remain ambiguous", "default", m.video.audioTrack)
 end sub

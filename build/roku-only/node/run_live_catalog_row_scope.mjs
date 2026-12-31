@@ -1,3 +1,4 @@
+import {liveCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 /** Comprueba callbacks productivos de categorías y canales ante alcance contradictorio. */
 import assert from "node:assert/strict";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -14,6 +15,7 @@ const routine=name=>{
 };
 const parts=[...["OnCategoriesResp","OnItemsResp","LiveCategoryArray"].map(routine),...["LiveCatalogRowScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
 parts.push(...liveCatalogCacheFunctions(source,parts));
+    parts.push(...liveCatalogContextFunctions(source,parts));
 const dir=mkdtempSync(join(tmpdir(),"xpr-live-catalog-scope-"));
 try{
     const entry=join(dir,"Probe.brs");writeFileSync(entry,parts.join("\n"));

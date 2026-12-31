@@ -1,0 +1,8 @@
+{
+  "schema": "xpr_laboratory_candidate_v1",
+  "status": "PROPOSED",
+  "source_revision": "3e1abdc1208702243550ef11ce0f1c3e3f7f3554",
+  "comparison_revision": "27f945e5a0079c95dc5e2e776267335639bbee19",
+  "qualification_scope": "integral-redesign-v1",
+  "baseline_sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95"
+}

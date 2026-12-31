@@ -979,7 +979,18 @@ sub OnVodPageResp(event as Object)
     end if
     newItems = data.assetList
     previousCount = m.rawItems.Count()
-    MergeVodPageRows(m.rawItems, newItems)
+    if m.vodRetryInFlight = true
+        MergeRetriedVodPageRows(m.rawItems, newItems)
+    else
+        MergeVodPageRows(m.rawItems, newItems)
+    end if
+    if HasMalformedVodPageRows(newItems)
+        ' Conservar las filas válidas, pero no avanzar ni almacenar una página incompleta.
+        ApplyVodFilter(true)
+        FinishVodPageFailure("invalid_list")
+        RenderHeader() : RenderGrid()
+        return
+    end if
     m.vodPage = m.pendingVodPage
     progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
     m.vodTotal = progress.total
@@ -1174,9 +1185,11 @@ sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     if candidate <> invalid
         responseObserved = candidate.ObserveField("rawResp", "OnItemsResp")
         errorObserved = candidate.ObserveField("error", "OnItemsError")
-        if responseObserved = true and errorObserved = true
+        catalogContext = CurrentPortalCatalogContext()
+        if responseObserved = true and errorObserved = true and catalogContext <> invalid
             m.activeItemCacheKey = cacheKey
             m.activeItemCacheContext = cacheKey
+            m.activeItemCatalogContext = catalogContext
             m.itemTask = candidate
             candidate.control = "RUN"
             return
@@ -1264,10 +1277,19 @@ function StoreCatalogCacheEntry(cache as Object, previousOrder as Dynamic, key a
     end while
     return order
 end function
+function LiveCatalogRequestContextCurrent() as Boolean
+    ' La respuesta pertenece al ámbito de inicio, no al ámbito al recibirla.
+    return m.activeItemCatalogContext <> invalid and m.activeItemCatalogContext = CurrentPortalCatalogContext()
+end function
+
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    if not LiveCatalogRequestContextCurrent()
+        RetireCatalogItemTask()
+        return
+    end if
     cacheKey = m.activeItemCacheKey
     if m.activeItemCacheContext <> invalid
         if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
@@ -1277,6 +1299,7 @@ sub OnItemsResp(event as Object)
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     items = []
@@ -1358,10 +1381,27 @@ sub OnItemsError(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    episodeRequest = m.seriesMode = true
+    if episodeRequest
+        if m.episodeErrorSeriesId = invalid or m.episodeErrorSeriesId = "" or m.episodeErrorSeriesId <> m.seriesContentId
+            m.episodeErrorSeriesId = ""
+            RetireCatalogItemTask()
+            return
+        end if
+    else if not LiveCatalogRequestContextCurrent()
+        RetireCatalogItemTask()
+        return
+    end if
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
+    if episodeRequest then m.episodeErrorSeriesId = ""
     if Api_LicenseGone(event.GetData()) then return
+    if episodeRequest
+        SetGridError("itemData", event.GetData())
+        return
+    end if
     if m.startupActive
         if TryNextStartupCategory() then return
         m.startupActive = false
@@ -4528,6 +4568,7 @@ sub OpenSeries(it as Object)
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
     candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
@@ -5555,6 +5596,7 @@ sub RetireCatalogItemTask()
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
+    m.activeItemCatalogContext = invalid
     if previousTask <> invalid
         previousTask.UnobserveField("rawResp")
         previousTask.UnobserveField("error")

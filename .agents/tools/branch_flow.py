@@ -14,11 +14,15 @@ from github_rest import DEVELOP_RULESET, REPO, github_api, require_hosted_merge_
 # Corte de admisión registrado; los nombres históricos no son autoridad.
 BOOTSTRAP_BASE = "98a92972d45d6b61147c30afd58fcdc67669dd9d"
 DEVELOP = "refs/heads/develop"
+EXPERIMENTAL = "refs/heads/feature/experimental-media-engine"
 TEST = "refs/heads/test"
 WORKFLOW_CONTROLLER = "refs/heads/ci/workflow-publication"
 ZERO = "0" * 40
 WORK_REF = re.compile(
     r"refs/heads/(?:feature|fix|refactor|docs|qa|release)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
+)
+EXPERIMENTAL_WORK_REF = re.compile(
+    r"refs/heads/(?:feature|fix|refactor|docs|qa)/experimental-[a-z0-9]+(?:[._-][a-z0-9]+)*"
 )
 ORDINARY_WORK_REF = re.compile(
     r"refs/heads/(?:feature|fix|refactor|docs|qa)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
@@ -105,6 +109,13 @@ def verify_anchor(git, head):
     git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, head)
 
 
+def work_target(ref):
+    """Selecciona explícitamente la línea de integración del encargo."""
+    if ref != EXPERIMENTAL and EXPERIMENTAL_WORK_REF.fullmatch(ref):
+        return EXPERIMENTAL
+    return DEVELOP
+
+
 def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
     """Valida el destino y el origen exactos, sin actualizar referencias."""
     require(allowed_ref(destination), "Destination is not an admitted flow branch")
@@ -116,25 +127,48 @@ def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
             "Trusted workflow controller permits initial publication only")
     require(destination != DEVELOP or upstream == ZERO,
             "Update develop through an approved pull request")
+    require(destination != EXPERIMENTAL,
+            "Update the experimental line through an approved pull request")
     if upstream != ZERO:
         local_commit(git, upstream)
         git("merge-base", "--is-ancestor", upstream, head)
     if destination == DEVELOP:
         base = BOOTSTRAP_BASE
     else:
-        develop = remote_tip(git, DEVELOP)
-        local_commit(git, develop)
-        git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, develop)
+        target = DEVELOP if destination == TEST else work_target(destination)
+        target_tip = remote_tip(git, target)
+        local_commit(git, target_tip)
+        git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, target_tip)
         if destination == TEST:
-            require(head == develop, "Test must receive the exact published develop tip")
+            require(head == target_tip, "Test must receive the exact published develop tip")
             hosted(head)
         elif upstream == ZERO:
-            # Un encargo nuevo empieza en la punta pública actual de develop.
-            git("merge-base", "--is-ancestor", develop, head)
-        base = (develop if WORK_REF.fullmatch(destination) or destination == WORKFLOW_CONTROLLER else BOOTSTRAP_BASE
-                ) if upstream == ZERO else upstream
+            # Cada encargo nuevo parte de la línea pública que le corresponde.
+            git("merge-base", "--is-ancestor", target_tip, head)
+        if upstream != ZERO:
+            base = upstream
+        else:
+            base = BOOTSTRAP_BASE if destination == TEST else target_tip
     require(base != head, "No new commit to publish")
     return base
+
+
+
+def open_work_pr(git, ref, branch, head, title, api=github_api):
+    """Abre un PR únicamente contra la línea asignada al encargo."""
+    require(WORK_REF.fullmatch(ref), "Only work branches may open PRs")
+    require(ref != EXPERIMENTAL, "The experimental line is a PR target")
+    require(remote_tip(git, ref) == head, "Publish the exact work branch first")
+    target = work_target(ref)
+    target_tip = remote_tip(git, target)
+    local_commit(git, target_tip)
+    git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, target_tip)
+    git("merge-base", "--is-ancestor", target_tip, head)
+    require(target_tip != head, "No change to review")
+    return api("/pulls", {
+        "base": target.removeprefix("refs/heads/"), "head": branch, "title": title,
+        "body": f"Review exact commit {head}. No release authorization.",
+    })
 
 
 def verify_flow_range(git, options, base, head, *, ordinary=False):
@@ -393,18 +427,7 @@ def main():
         print(args.head)
         return
     if args.action == "pr":
-        require(WORK_REF.fullmatch(ref), "Only work branches may open PRs to develop")
-        require(remote_tip(git, ref) == args.head, "Publish the exact work branch first")
-        develop = remote_tip(git, DEVELOP)
-        local_commit(git, develop)
-        git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, develop)
-        git("merge-base", "--is-ancestor", BOOTSTRAP_BASE, args.head)
-        require(develop != args.head, "No change to review")
-        pull_request = github_api("/pulls", {
-            "base": "develop", "head": args.branch, "title": args.title,
-            "body": f"Review exact commit {args.head}. No release authorization.",
-        })
-        print(json.dumps(pull_request))
+        print(json.dumps(open_work_pr(git, ref, args.branch, args.head, args.title)))
         return
     previous = remote_tip(git, ref)
     base = flow_base(git, ref, args.head, previous)

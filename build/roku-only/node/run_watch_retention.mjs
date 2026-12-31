@@ -5,7 +5,7 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-const body=readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")
+const body=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"))
   .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RetentionRegistry()");
 const scope=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8")
   .match(/^function IsWatchScope\([^\n]*\n[\s\S]*?^end function/m)?.[0];

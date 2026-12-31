@@ -300,6 +300,7 @@ run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green
 run_directed run_catalog_cache green
+run_directed run_live_catalog_scope green
 run_directed run_vod_page_cache green
 run_directed run_catalog_row_scope green
 run_directed run_live_catalog_row_scope green
@@ -320,11 +321,17 @@ printf '%s\n' 'Directed Roku catalog observer retirement'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" lifecycle-green
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" identity-green
+"$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" mixed-recovery-green
 run_directed run_subtitle_lifecycle cache-green
 run_directed run_subtitle_lifecycle bounded-cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
 run_directed run_subtitle_lifecycle seek-clock-green
+run_directed run_subtitle_lifecycle native-reset-green
+run_directed run_subtitle_lifecycle cycle-owner-green
+run_directed run_subtitle_lifecycle caption-roster-green
+run_directed run_subtitle_overlap green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_subtitle_selection green
@@ -354,6 +361,7 @@ run_directed run_vod_format_help four-k-help
 run_directed run_vod_format_help denial-green
 run_directed run_caption_roster green
 run_directed run_caption_roster restore-green
+run_directed run_caption_roster regional-green
 run_directed run_caption_roster roster-confirmation-green
 run_directed run_caption_roster override-green
 run_directed run_codec_identity green

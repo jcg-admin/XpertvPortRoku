@@ -45,7 +45,7 @@ const code = [
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
   ...extract("components/HomeScreen/HomeScreen.brs",["HomeContinueWatchingRows","IsAvailableVodSeasonRow"]),
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
-  ...extract("components/VideoPlayer/vod/VodWatchProgress.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
+  ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
   ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
   ...extract(home,["HasPlayableEpisodeId"]),
   readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8"),

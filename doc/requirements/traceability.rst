@@ -2666,3 +2666,109 @@ los recorridos de reproducción efectiva, datos del proveedor,
 regresión integral de la revisión y CI hospedada mantienen sus
 comprobaciones independientes. No reemplaza evidencia física
 ni modifica LAB-0013 o el NO-GO de LAB-0014.
+
+Recepción integrada del candidato de rediseño
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #66 incorporó 867c1576c475944f9993331d59e05bc7febfb8c5
+en 27f945e5a0079c95dc5e2e776267335639bbee19, preservando
+los 112 commits sobre 00d89a1e y el árbol del candidato.
+La CI hospedada del head exacto (52893817264) fue PASS.
+El merge alojado suma un commit de integración, no una
+funcionalidad. La verificación local del candidato registró
+206 ejecuciones dirigidas y replay histórico 362/362;
+no se suman ni se atribuyen al merge sin su propia verificación.
+
+Conservar todos los estados de aceptación de H01–H38 y los
+27 criterios de alcance: la recepción acredita integración,
+no aceptación física. Continúan pendientes las pruebas compuestas
+de navegación, continuidad de minirreproductor, pistas audibles y
+subtítulos visibles, respuesta de proveedor, geometría efectiva y
+aislamiento transversal. Los siguientes despachos y responsables
+constan en :doc:`../project-management/execution-register`.
+
+Mantener RTM VISTA PREVIA, sin nueva declaración de autoridad ni
+recuento de unidades a partir de commits. Se conserva la disposición
+de 135 unidades pendientes declaradas (99 semánticas, 36 de
+conciliación), 493 unidades y cohorte 436 del corte documentado.
+LAB-0014 sigue NO-GO; el incidente histórico 56b162a6 no se
+adjudica por este registro, y la cualificación física seguirá
+siendo distinta de compilación, pruebas locales y CI hospedada.
+
+Continuidad local de separación y propiedad de respuestas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En 4cd43fab se combinan los incrementos locales fc386f4c,
+c4e1169d, e227c904, 43e89774 y 560a2804. Sus oráculos
+dirigidos no equivalen a una nueva adjudicación.
+
+* RES-01, UX-05 y HOME-01: c4e1169d desvincula el almacenamiento
+  del ciclo de reproducción, preserva el consumidor Home y la
+  frontera de persistencia; 35 fases dirigidas. No acredita
+  escritura física, retorno de sesión ni audibilidad.
+* AUD-01/02: e227c904 conserva equivalencia regional sin traducir
+  regiones distintas ni elegir duplicados ambiguos; 8/8 locales,
+  con 2 casos RED. Confirmación audible y continuidad física
+  permanecen pendientes.
+* LIVE-01, CAT-01/02, SER-01/02 y SEC-01: 43e89774 y 560a2804
+  identifican el dueño técnico de respuestas Live y preservan
+  la admisión directa y el error episódico de dueño propio.
+  10/10 y 13/13 controles separados; no acredita datos reales
+  del proveedor ni navegación física.
+* QUAL-01: fc386f4c verifica el carril experimental separado
+  (20 controles de flujo, 6 de merge alojado, 4 POSIX), sin
+  modificar la genealogía ni la autorización de integración.
+
+La recepción del PR #66 mantiene su propia CI del head;
+el merge y este corte local conservan una verificación
+independiente. No se alteran los 38 localizadores, 27
+etiquetas, 19 claves, denominadores ni estados históricos.
+RTM VISTA PREVIA; LAB-0014 NO-GO por adjudicación del Gate
+histórico y admisión exacta aún pendientes.
+
+SUB-01/02: 3b1951c3 incorpora equivalencia regional en
+selección de subtítulos para recuperar fuentes sin confundir
+las regiones ni elegir duplicados indistinguibles; mantiene
+el modo del sistema. RED 30 PASS/2 FAIL, GREEN 32/32, con
+las cuatro fases vecinas separadas (30, 33, 38 y 40 controles).
+No constituye acreditación de subtítulos visibles ni
+sincronización audiovisual física. Continúan el Quality
+Gate exacto, la CI hospedada y las disposiciones de aceptación.
+
+UX-02/04: fe2838216c814c18d11923cf960438155b7446c7
+corrige transferencia de foco desde OSD al minirreproductor
+(RED 9 PASS/1 FAIL, GREEN 10/10); las fases vecinas 16/16,
+7/7 y 16/16 no se suman. No acredita apariencia ni mando físico.
+El registro de entrada CI de SUB-01/02 fue corregido por
+8ac8a48e (7/7), sin atribuir CI del corte completo.
+
+UX-01, RES-02 y SET-02: 00dedbc845e3e5b788c2865f1e5785134c8d7645
+permite renovación técnica manual explícita del propietario
+Debug vigente tras fallo terminal, sin reactivar stale
+automático, duplicar solicitudes o confundir autorización
+del proveedor con autenticación de usuarios. RED 15 PASS/3
+FAIL y GREEN 18/18; cuatro oráculos vecinos independientes
+21/21, 26/26, 20/20 y 14/14. La prueba usa dobles y no
+demuestra disponibilidad ni respuesta del proveedor real,
+recuperación en Roku físico o aceptación. Mantener CI exacta
+y admisión del laboratorio independientes.
+
+Recepción y controles posteriores al PR 66
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El merge ``27f945e5a0079c95dc5e2e776267335639bbee19`` conserva
+el árbol del candidato del PR #66; su CI posterior 52894227879
+terminó PASS, distinta de la CI del candidato 52893817264.
+La recepción de 112 commits originales no adjudica H01–H38 ni
+completa los 27 criterios de alcance. La RTM permanece VISTA PREVIA.
+
+QUAL-01: el corte local 3e1abdc1 contiene 23 commits desde el merge.
+La incidencia del merge 56b162a6 del PR #58 conserva CI del
+candidato 52801249455 PASS y CI posterior 52801953267 FAIL.
+El fallo de identidad corresponde al merge histórico alojado, no al
+trabajo nuevo; exige revisión individual de Dirección, no una
+excepción general de Git Gate. Ver :doc:`../engineering/ci-cd`.
+
+LAB-0014 sigue NO-GO. La construcción de otro corte exige su propia
+admisión, pruebas, procedencia y huellas; ni la CI ni el análisis
+local acreditan instalación, reproducción o aceptación física.

@@ -47,7 +47,7 @@ if (available && existsSync(join(source, favoritePath))) {
     [read("source/WatchPersistenceContext.brs"), ["IsWatchScope"]],
     [read("components/HomeScreen/HistoryDescriptor.brs"), ["HistoryDescriptorText"]],
     [read("components/HomeScreen/HomeContinueWatching.brs"), ["HomeHistoryVodContentId"]],
-    [read("components/VideoPlayer/vod/VodWatchProgress.brs"), ["IsWatchProgressId"]]
+    [(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")), ["IsWatchProgressId"]]
   ];
   for (const [body, symbols] of sources) for (const symbol of symbols) {
     const match = body.match(new RegExp("^(sub|function) " + symbol + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));

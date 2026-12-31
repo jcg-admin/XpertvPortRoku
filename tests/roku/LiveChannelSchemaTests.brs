@@ -42,6 +42,7 @@ sub ArmCategory(preserveCache = false as Boolean)
     end if
     m.activeItemCacheKey = "test:1"
     m.itemTask = {id:"owned", IsSameNode:SameNode}
+    m.activeItemCatalogContext = "fixture"
     m.items = [{id:"previous"}]
 end sub
 sub Deliver(data as Object, id = "owned" as String)

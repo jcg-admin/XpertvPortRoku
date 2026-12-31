@@ -487,3 +487,143 @@ del modal verificadas en controles dirigidos del corte (31/31,
 las fases incorporadas al carril Roku. Regresión integral de
 candidato, CI hospedada y cualificación física se verifican
 por separado. No altera la custodia o la disposición LAB-0014.
+
+Recepción del rediseño en develop
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la recepción de 867c1576c475944f9993331d59e05bc7febfb8c5
+en refactor/qualified-redesign. El PR #66 se integró con el
+OID 27f945e5a0079c95dc5e2e776267335639bbee19. Se verificaron
+112 commits del candidato sobre 00d89a1e y 113 al incluir el merge
+alojado, con ambos padres originales en su orden y el árbol exacto
+5223b0d595ca66f6d44378b4a20045a1313ee56b. La CI hospedada del head
+exacto completó el run 52893817264 con éxito. En la consulta de
+recepción aún no había un run registrado del merge: se verifica
+por separado, sin trasladar el resultado del head al merge.
+
+Despacho siguiente sin duplicar los controles ya registrados:
+
+* DevOps y QA: verificar CI del merge, preservación de referencias y
+  revisar el ajuste local fc386f4c16fd87f785da9d26ac118ef9d98cc4f0
+  de ascendencia del carril experimental. Pendiente de recepción
+  independiente; no forma parte del PR #66. Mantener c9eb9f4f
+  preservado localmente y la línea experimental independiente.
+* Architecture, Library y SceneGraph: continuar fronteras
+  cohesionadas, contratos de foco y recursos; revisar consumo
+  y composición Modelo B sobre cada corte nuevo.
+* Video, Audio, Catalog, Portal y Network: verificar recorridos
+  compuestos, continuidad de reproducción y estados observables;
+  preservar autonomía Roku y contexto local sin login.
+* Security y Quality: verificar aislamiento, errores de persistencia,
+  cierre de propietarios y regresión, sin sustituir evidencia física.
+* PM/BA y Documentation: conservar los 38 hallazgos, las 27 etiquetas
+  y 19 claves canónicas; mantener sus oráculos y estados según
+  :doc:`../requirements/traceability`. No regenerar RTM sin cambio
+  material de su base documental.
+
+LAB-0014 permanece NO-GO por la adjudicación pendiente de 56b162a6.
+No se transfiere a test ni se genera el ZIP del nuevo laboratorio
+hasta superar el Quality Gate de admisión. Esta recepción no
+constituye aceptación física o definitiva.
+
+Incremento combinado posterior al PR 66
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte local 4cd43fab combina los trabajos siguientes sin
+publicación ni aceptación implícitas:
+
+* DevOps: fc386f4c, ascendencia y PR de encargos experimentales
+  por carril explícito. 20 pruebas de flujo, 6 de merges alojados
+  y 4 de entrada POSIX. Conserva Git Gate y controles de carrera.
+* Architecture y Library: c4e1169d, almacén compartido de
+  progreso separado del ciclo de reproducción y sin dependencia
+  de su estado en Home. 35 fases dirigidas PASS.
+* Audio: e227c904, equivalencia regional y rechazo de pistas
+  ambiguas. RED 6 PASS y 2 FAIL; GREEN 8/8.
+* Catalog, Network y Quality: 43e89774/560a2804, respuesta Live
+  ligada al contexto técnico, sin dependencia de persistencia
+  local; error de episodio atendido por dueño propio. 10/10 y
+  13/13 dirigidos en sus cortes, poblaciones independientes.
+
+Los siguientes responsables conservan sus criterios vigentes:
+QA, regresión combinada y CI del head exacto; DevOps, recepción
+y preservación de los OID; Architecture, contratos y composición
+Modelo B; Media, piel visual y recorridos físicos con Audio,
+Catalog, Network y SceneGraph. No usar la suma de las pruebas
+como una medida única de cobertura. CI combinada hospedada
+pendiente; no se construye ni instala por este registro.
+
+Git Gate histórico reprodujo rechazo del OID 56b162a6 (rc 1,
+autor y committer incorrectos). La comprobación de admisión
+contra evidencia anterior y nuevo HEAD rechazó (rc 2,
+revision_not_adjudicated y delta no cualificado, entre otras).
+Se conserva LAB-0014 NO-GO; editar una política no adjudica el
+incidente ni produce evidencia nueva. RTM VISTA PREVIA.
+
+Audio/Subtitle entrega 3b1951c3, hijo de 70d558b0: selección
+regional de subtítulos tras recuperar fuente, conserva modo de
+sistema y no restaura coincidencias ambiguas. RED 30 PASS y 2
+FAIL; GREEN 32/32, con las fases normales, override, restore
+y roster-confirmation de 30/30, 33/33, 38/38 y 40/40 por
+separado. La fase regional está incorporada a la receta Roku, pero QA
+identificó dos fallos del contrato de entrada CI por falta de
+registro en su prueba; corrección y revalidación pendientes.
+QA conserva revisión del corte combinado y cualificación
+física; no atribuir a estas pruebas visión ni sincronización real.
+
+Seguimiento independiente: 8ac8a48e corrige el registro
+regional-green en el contrato de entrada CI, 7/7 tras
+los dos fallos observados; no es una nueva función ni
+acredita CI global. SceneGraph entregó fe2838216c814c18d11923cf960438155b7446c7
+para retorno de foco desde OSD al minirreproductor.
+El caso discriminante pasó de 9 PASS/1 FAIL a 10/10;
+controles vecinos de viewport retenido 16/16, spinner 7/7
+y controles VOD 16/16, separados. Integración conjunta,
+regresión y verificación física pendientes.
+
+Portal y SceneGraph: 00dedbc845e3e5b788c2865f1e5785134c8d7645
+sobre 8cd85011 restablece la renovación manual desde el Debug
+vigente después de un fallo terminal. No reactiva señales
+automáticas obsoletas, conserva propiedad de solicitudes en
+curso y suprime duplicados. RED 15 PASS/3 FAIL; GREEN 18/18.
+Fases vecinas de overlay, reset, ciclo backoff y denegación
+terminal: 21/21, 26/26, 20/20 y 14/14, por separado. El
+oráculo utiliza manejadores productivos con dobles; la
+corrección amplía la regresión existente sin cambiar la
+entrada CI. Portal/QA mantienen verificación combinada del
+corte y recuperación real del proveedor pendientes; no
+modifica autorización, aceptación ni LAB-0014.
+
+Adjudicación de recepción del PR 66 y despacho
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la integración del PR #66 en
+``27f945e5a0079c95dc5e2e776267335639bbee19``. La CI del
+candidato 52893817264 y la posterior al merge 52894227879
+terminaron PASS. El árbol del merge coincide con el candidato;
+se preservaron los 112 commits de trabajo. La recepción no
+constituye aceptación funcional ni física.
+
+El candidato local ``3e1abdc1208702243550ef11ce0f1c3e3f7f3554``
+contiene 23 commits sobre ese merge. Se conserva su expediente de
+contingencia y se verifica su ascendencia en un clon independiente.
+La publicación requiere Git autenticado; el diagnóstico de
+`push --dry-run` sin interacción terminó con código 128 al no
+disponer de credencial HTTPS. No se alteraron ramas permanentes.
+
+Despacho vigente:
+
+* DevOps y Quality: presentar la adjudicación individual del merge
+  histórico 56b162a6 del PR #58. Preservar el FAIL posterior y
+  verificar OID, padres, árbol y procedencia antes de cualquier decisión.
+* Build y Quality: preparar el corte exacto siguiente mediante el
+  Quality Gate; mantener LAB-0014 NO-GO hasta resolver la decisión
+  histórica y reunir evidencia propia. No reutilizar admisiones de
+  cortes anteriores ni generar instalables por este registro.
+* Roku, Media y SceneGraph: continuar recorridos de reproducción,
+  propiedad de pistas, foco y recuperación; probar código productivo
+  con negativos y revisión independiente. La prueba física continúa
+  separada de los dobles y de la CI.
+* PM/BA: conservar las 27 etiquetas y 19 claves canónicas, los
+  denominadores de sus cohortes y la RTM en vista previa. Actualizar
+  estados sólo con evidencia del corte correspondiente.
