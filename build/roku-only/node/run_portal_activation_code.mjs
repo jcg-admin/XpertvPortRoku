@@ -62,7 +62,7 @@ try {
       "Unavailable technical identity prevents activation transport",
     ]);
   } else {
-    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?17:scopeEnabled?11:8).fill("PASS");
+    const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL"] : Array(bindingEnabled?21:scopeEnabled?15:8).fill("PASS");
     assert.deepEqual(outcomes, expected);
     assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "4" : "0") + "\\s*$", "m"));
   }
