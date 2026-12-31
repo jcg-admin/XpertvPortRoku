@@ -145,6 +145,14 @@ sub Main()
     MigrateLegacyWatchContext("provider",first)
     check_value("Existing local destination never merges legacy rows",before,m.registry.data.historyScopedV1)
     check_value("Mixed source and destination requires conservative recovery",invalid,PlanLocalWatchMigration(before,"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+    if CheckHistoryMigrationBoundary()
+        migrated = PlanLocalWatchMigration(FormatJson([{_historyScope:oldScope,_homeContinueScope:oldScope,contentId:"same"}]),"_historyScope",oldScope,first,"provider","historyScopedV1",32768)
+        check_value("Matching history continuation marker migrates with its owner",true,migrated <> invalid and ParseJson(migrated.encoded)[0]._homeContinueScope=first)
+        check_value("Destination continuation marker cannot grant visibility",invalid,PlanLocalWatchMigration(FormatJson([{_historyScope:oldScope,_homeContinueScope:first,contentId:"conflicting"}]),"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+        check_value("Foreign continuation marker cannot be reassigned",invalid,PlanLocalWatchMigration(FormatJson([{_historyScope:oldScope,_homeContinueScope:otherScope,contentId:"foreign"}]),"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+        check_value("Unbound history with predecessor continuation marker is not migrated",invalid,PlanLocalWatchMigration(FormatJson([{_homeContinueScope:oldScope,contentId:"unbound"}]),"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+        check_value("Foreign contradictory history stays intact and cannot grant local visibility",invalid,PlanLocalWatchMigration(FormatJson([{_historyScope:otherScope,_homeContinueScope:first,contentId:"foreign"}]),"_historyScope",oldScope,first,"provider","historyScopedV1",32768))
+    end if
     ' Una segunda falla al restaurar no debe consolidar la migración parcial.
     m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
     m.registry.data = {historyScopedV1:FormatJson(history),favoritesScopedV1:FormatJson(favorites),lastLiveScopedV1:FormatJson(live),watchProgress:FormatJson(progress)}
