@@ -3,9 +3,12 @@
 function LiveCategorySearchOwner() as Dynamic
     if m.NAV[m.navIdx].id <> "vivo" or m.gridState <> "ready" then return invalid
     if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
+    provider = CurrentPortalCatalogContext()
+    if provider = invalid then return invalid
+    ' La búsqueda es local y efímera; no exige identidad de persistencia.
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then return invalid
-    return FormatJson([scope,GetCatId(m.categories[m.catIdx])])
+    if not IsWatchScope(scope) then scope = invalid
+    return FormatJson([provider,scope,GetCatId(m.categories[m.catIdx])])
 end function
 
 function LiveCategorySearchActive() as Boolean
