@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","credential-route-red","attempt-reset-red"].includes(phase));
+assert.ok(source && brs && ["red","green","credential-route-red","attempt-reset-red","attempt-write-red"].includes(phase));
 const code = readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8");
 function routine(name) {
   const match = code.match(new RegExp("^(sub|function) " + name +
@@ -14,7 +14,8 @@ function routine(name) {
   assert.ok(match,name);
   return match[0].replaceAll('CreateObject("roDateTime")',"FixtureClock()");
 }
-const resetCases = ["green","attempt-reset-red"].includes(phase);
+const resetCases = ["green","attempt-reset-red","attempt-write-red"].includes(phase);
+const writeCases = ["green","attempt-write-red"].includes(phase);
 const names = ["v4a10","v4a12","v4a13","v4a14"];
 if (resetCases) names.push("v4a15","ParentalPinFieldsMatch","RestoreParentalPinFields");
 if (code.includes("function ValidParentalCounter(")) names.push("ValidParentalCounter");
@@ -39,6 +40,7 @@ try {
   }
   writeFileSync(program,[...names.map(routine),...callbacks,
     `function IncludeAttemptResetCases() as Boolean\nreturn ${resetCases}\nend function`,
+    `function IncludeAttemptWriteCases() as Boolean\nreturn ${writeCases}\nend function`,
     fixture("ParentalPinLockTests.brs"),fixture("check_value.brs")].join("\n"));
   const run = runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});
   assert.ifError(run.error);
@@ -47,9 +49,28 @@ try {
   process.stdout.write(run.stdout);
   const marks = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([,status,data]) => [status,JSON.parse(data).label]);
-  assert.equal(marks.length,resetCases?50:29);
+  assert.equal(marks.length,writeCases?77:resetCases?50:29);
   const missed = marks.filter(([kind]) => kind === "FAIL").map(([,label])=>label);
   if (phase === "green") assert.deepEqual(missed,[]);
+  else if (phase === "attempt-write-red") assert.deepEqual(missed,[
+    "Silent first-attempt write is a conservative lock, not no wait",
+    "Silent first attempt preserves absent counter and blocks further PIN",
+    "Home wrong PIN with silent write permits no subsequent access",
+    "Settings wrong PIN with silent write permits no subsequent replacement",
+    "Unverified attempt restores original counters and credential: silent-count",
+    "Unverified attempt blocks another component: silent-count",
+    "Unverified fifth attempt reports conservative wait: silent-lock",
+    "Unverified attempt restores original counters and credential: silent-lock",
+    "Unverified attempt blocks another component: silent-lock",
+    "Unverified attempt restores original counters and credential: failed-count",
+    "Unverified attempt restores original counters and credential: flush",
+    "Unverified attempt restores original counters and credential: readback-count",
+    "Unverified attempt blocks another component: readback-count",
+    "Unverified fifth attempt reports conservative wait: readback-lock",
+    "Unverified attempt restores original counters and credential: readback-lock",
+    "Unverified attempt blocks another component: readback-lock",
+    "Unexpected lock readback is preserved rather than deleted as our write"
+  ]);
   else if (phase === "attempt-reset-red") assert.deepEqual(missed,[
     "Reset failure denies protected playback: delete",
     "Shared storage failure denies subsequent component: delete",

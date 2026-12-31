@@ -211,18 +211,43 @@ function v4a14() as Integer
     existingLock = v4a13()
     if existingLock > 0 then return existingLock
     reg = v4a09()
-    if reg = invalid then return 30
+    if reg = invalid or ParentalStorageUnavailable()
+        MarkParentalStorageUnavailable()
+        return 30
+    end if
+    fields = ["failed_count", "lock_until"]
+    previous = {}
     count = 0
-    if reg.Exists("failed_count") then count = Val(reg.Read("failed_count"))
+    if reg.Exists("failed_count")
+        value = reg.Read("failed_count")
+        if not ValidParentalCounter(value) or Val(value) > 4
+            MarkParentalStorageUnavailable()
+            return 30
+        end if
+        previous.failed_count = value
+        count = Val(value)
+    end if
+    ' Otro intento pudo bloquear el registro después de consultar su estado.
+    ' No reemplazar ese bloqueo ni asumir que el contador anterior sigue vigente.
+    if reg.Exists("lock_until") then return 30
     count = count + 1
-    saved = true
+    expected = {}
     if count >= 5
-        saved = reg.Write("lock_until", (CreateObject("roDateTime").AsSeconds() + 30).ToStr())
+        expected.lock_until = (CreateObject("roDateTime").AsSeconds() + 30).ToStr()
         count = 0
     end if
-    if saved then saved = reg.Write("failed_count", count.ToStr())
+    expected.failed_count = count.ToStr()
+    saved = true
+    if expected.DoesExist("lock_until") then saved = reg.Write("lock_until", expected.lock_until)
+    if saved then saved = reg.Write("failed_count", expected.failed_count)
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
     if saved then saved = reg.Flush()
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
     if not saved
+        ' Una escritura aparente no autoriza perder intentos. Restaurar sólo
+        ' los marcadores de intentos y retirar el permiso en todo componente.
+        ' Si apareció un bloqueo que no escribimos, conservarlo.
+        RestoreParentalPinFields(reg, expected.Keys(), previous)
         MarkParentalStorageUnavailable()
         return 30
     end if
