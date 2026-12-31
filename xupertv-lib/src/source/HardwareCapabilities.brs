@@ -173,7 +173,13 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
         if family = false then return invalid
         return true
     end if
-    if mainProfile = false and mainTenProfile = false then return false
+    if mainProfile = false and mainTenProfile = false
+        ' Los sondeos corresponden a niveles concretos (4.1 y 5.1).
+        ' Sin nivel efectivo de la fuente, no descartar toda la resolución
+        ' por una consulta específica ni sustituir una respuesta general.
+        if family = false then return false
+        return invalid
+    end if
     return invalid
 end function
 function Hardware_DescribeDeclaredMedia(data as Dynamic, info as Object) as Object
@@ -283,9 +289,11 @@ function Hardware_DetailText(info as Object, currentFormat as String) as String
     t = "Modelo:             " + SafeStr(info.modelName) + " [" + SafeStr(info.model) + "]" + Chr(10)
     t = t + "Modelo específico:  " + SafeStr(info.modelNumber) + "   Tipo: " + SafeStr(info.modelType) + Chr(10)
     t = t + "Roku OS:            " + SafeStr(info.os) + "   Salida: " + SafeStr(info.videoMode) + Chr(10)
-    t = t + "H.264: 720p " + HardwareSupportStatusText(info.avc720) + " · 1080p " + HardwareSupportStatusText(info.avc1080) + Chr(10)
-    t = t + "HEVC Main: 1080p " + HardwareSupportStatusText(info.hevcMain1080) + " · 4K " + HardwareSupportStatusText(info.hevcMain4k) + Chr(10)
-    t = t + "HEVC Main 10: " + HardwareSupportStatusText(info.hevcMain10) + "   MPEG-2: " + HardwareSupportStatusText(info.mpeg2) + "   AV1: " + HardwareSupportStatusText(info.av1) + Chr(10)
+    t = t + "Consulta general (no prueba una fuente): H.264 " + HardwareSupportStatusText(info.avc) + " · HEVC " + HardwareSupportStatusText(info.hevc) + Chr(10)
+    t = t + "H.264 High 4.1: 720p " + HardwareSupportStatusText(info.avc720) + " · 1080p " + HardwareSupportStatusText(info.avc1080) + Chr(10)
+    t = t + "HEVC Main: 1080p (4.1) " + HardwareSupportStatusText(info.hevcMain1080) + " · 4K (5.1) " + HardwareSupportStatusText(info.hevcMain4k) + Chr(10)
+    t = t + "HEVC Main 10: 1080p (4.1) " + HardwareSupportStatusText(info.hevcMain10At1080) + " · 4K (5.1) " + HardwareSupportStatusText(info.hevcMain10) + Chr(10)
+    t = t + "MPEG-2 1080p: " + HardwareSupportStatusText(info.mpeg2) + " · AV1 Main 4K (5.1): " + HardwareSupportStatusText(info.av1) + Chr(10)
     t = t + "HDR10: " + HardwareSupportStatusText(info.hdr10) + " · HDR10+: " + HardwareSupportStatusText(info.hdr10Plus) + " · HLG: " + HardwareSupportStatusText(info.hlg) + " · Dolby Vision: " + HardwareSupportStatusText(info.dolbyVision) + Chr(10)
     if currentFormat = "" then currentFormat = "No determinado (sin reproducción activa)"
     return t + "Formato detectado del video actual: " + currentFormat

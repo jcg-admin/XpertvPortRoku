@@ -4,7 +4,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
 assert.ok(source && brs, "Usage: node run_hardware_support_text.mjs SOURCE BRS");
 
 function routine(contents, name) {
@@ -32,9 +33,9 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]), Array(4).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 4 PASS 0 FAIL");
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]), phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL", "FAIL"] : Array(7).fill("PASS"));
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 5\s*$/ : /FAILURES= 0\s*$/);
+  console.log(phase === "red" ? "SUMMARY 2 PASS 5 FAIL" : "SUMMARY 7 PASS 0 FAIL");
 } finally {
   rmSync(stage, {recursive: true, force: true});
 }
