@@ -288,7 +288,7 @@ function SearchSnapshotAvailable() as Boolean
     if entry = invalid then return false
     scope = CurrentWatchScope()
     context = CurrentPortalCatalogContext()
-    if (scope <> invalid and not IsWatchScope(scope)) or entry.scope <> scope or context = invalid or entry.catalogContext <> context
+    if not IsWatchScope(scope) or entry.scope <> scope or context = invalid or entry.catalogContext <> context
         m.searchSnapshot = invalid
         m.lastSearch = invalid
         return false
@@ -313,9 +313,7 @@ sub RememberSearchNavigation()
     m.searchSnapshot = invalid
     scope = CurrentWatchScope()
     context = CurrentPortalCatalogContext()
-    ' La vista transitoria no requiere identidad personal: el contexto técnico
-    ' vigente es obligatorio; nunca reutilizar entre ámbitos distintos.
-    if (scope <> invalid and not IsWatchScope(scope)) or m.searchViewScope <> scope or context = invalid or m.searchViewCatalogContext <> context then return
+    if not IsWatchScope(scope) or m.searchViewScope <> scope or context = invalid or m.searchViewCatalogContext <> context then return
     term = SafeStr(m.searchQuery)
     if term.Trim() = "" or Len(term) > 128 or m.rawItems = invalid then return
     now = CreateObject("roDateTime").AsSeconds()

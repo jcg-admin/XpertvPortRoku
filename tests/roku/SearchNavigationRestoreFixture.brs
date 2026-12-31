@@ -197,10 +197,10 @@ sub CheckDirectSearchReturn()
     PrepareSearch()
     m.scope=invalid : m.searchViewScope=invalid
     SetSection(1)
-    check_value("Direct access retains only a technically scoped transient search",true,m.searchSnapshot<>invalid)
+    check_value("Direct search does not retain an unscoped snapshot",true,m.searchSnapshot=invalid)
     m.navCursor=0
     EnterContent()
-    check_value("Same direct provider restores results and exact focus without login",true,m.navIdx=0 and m.items.Count()=3 and m.gridIdx=2 and m.searchQuery="owned query" and m.keyboards=0)
+    check_value("Direct search returns to a fresh visible entry without login",true,m.navIdx=0 and m.items.Count()=0 and m.region="search_entry" and m.searchQuery="" and m.keyboards=1)
     PrepareSearch()
     m.scope=invalid : m.searchViewScope=invalid
     SetSection(1)
