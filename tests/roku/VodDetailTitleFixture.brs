@@ -543,6 +543,22 @@ sub CheckHorizontalEpisodeCards()
         if child.kind = "FocusFrame" and child.translation[1] = 676 then frame = child
     end for
     check_value("Selected episode focus is a single rectangular card frame", true, frame <> invalid and frame.frameWidth = 308 and frame.frameHeight = 270 and frame.translation[0] = 104)
+    m.vodDetailSeasons[0].ownerUnresolved=true
+    m.vodDetailRegion="seasons"
+    RenderVodDetail()
+    warning=invalid : alternate=invalid
+    for each child in m.vodDetailOverlay.children
+        if child.text="No se pudo verificar esta temporada. Selecciona otra." then warning=child
+        if child.text="Temporada 2" then alternate=child
+    end for
+    check_value("Unverified season shows a warning instead of actionable episode cards",true,warning<>invalid and EpisodeCardThumbs().Count()=0)
+    check_value("Unverified season retains other season choices and their original rows",true,alternate<>invalid and m.vodDetailSeasons[0].episodes.Count()=7 and m.vodDetailSeasons[1].episodes.Count()=1)
+    m.vodDetailSeasonIdx=1
+    RenderVodDetail()
+    check_value("Another verified season still renders its episode card",true,EpisodeCardThumbs().Count()=1)
+    m.vodDetailSeasons[0].ownerUnresolved=false
+    m.vodDetailSeasonIdx=0 : m.vodDetailRegion="episodes"
+    RenderVodDetail()
     HandleVodDetailKey("right")
     check_value("Right browses the next episode without changing season or playing", true, m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasonIdx = 0 and m.vodDetailRegion = "episodes" and m.playRequests = 0)
     m.vodDetailEpisodeIdx = 1

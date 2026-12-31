@@ -4575,6 +4575,13 @@ sub RenderVodSeriesDetail(g as Object)
         label.vertAlign = "center" : label.ellipsisText = "..."
     end for
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    if season.ownerUnresolved = true
+        status = g.CreateChild("Label")
+        status.translation = [104, 676] : status.width = 1100 : status.height = 48
+        status.font = ThemeFont(20, false) : status.color = THEME_MUTED()
+        status.text = "No se pudo verificar esta temporada. Selecciona otra."
+        return
+    end if
     eps = season.episodes
     if eps.Count() = 0 and season.seasonId <> invalid
         status = g.CreateChild("Label")
