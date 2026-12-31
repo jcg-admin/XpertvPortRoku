@@ -43,7 +43,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
-  else assert.deepEqual(outcomes, Array(cards ? 19 : 48).fill("PASS"));
+  else assert.deepEqual(outcomes, Array(cards ? 22 : 48).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
