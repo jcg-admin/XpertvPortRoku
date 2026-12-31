@@ -5,7 +5,7 @@
     <field id="frameHeight" type="float" value="0" onChange="UpdateFocusFrame" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
-  <script type="text/brightscript" uri="pkg:/components/FocusFrame.brs" />
+  <script type="text/brightscript" uri="pkg:/components/FocusFrame/FocusFrame.brs" />
   <children>
     <Rectangle id="frameTop" color="0x80B6EAFF" />
     <Rectangle id="frameBottom" color="0x80B6EAFF" />

@@ -40,6 +40,10 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.catalog_xml = "xupertv-lib/src/" + self.catalog + ".xml"
         self.write("xupertv-lib/src/" + self.catalog + ".brs", b"sub PresentCatalogState(model as Object)\nend sub")
         self.xml(self.catalog_xml, "CatalogStateView", "Group", "pkg:/" + self.catalog + ".brs")
+        for name in ("FocusFrame", "LoadingIndicator"):
+            path = f"components/{name}/{name}"
+            self.write("xupertv-lib/src/" + path + ".brs", b"sub Init()\nend sub")
+            self.xml("xupertv-lib/src/" + path + ".xml", name, "Group", "pkg:/" + path + ".brs")
         self.portal = "components/PortalService/"
         self.portal_private = ["PortalRequestTask", "PortalResponsePolicy",
                                "PortalAttemptBudget", "PortalRequestCandidates"]
@@ -186,3 +190,26 @@ class ComponentBoundaryTest(unittest.TestCase):
         path.rename(self.root / ("xupertv-lib/src/" + self.portal + path.name))
         with self.assertRaisesRegex(ValueError, "PortalService"):
             verify_component_boundaries(self.commit("Hide shared session from source scope"))
+
+    def test_visual_components_keep_their_scripts_with_their_owner(self):
+        for name in ("FocusFrame", "LoadingIndicator"):
+            with self.subTest(component=name):
+                root = self.root / "xupertv-lib/src/components"
+                directory = root / name
+                for extension in ("xml", "brs"):
+                    (directory / f"{name}.{extension}").rename(root / f"{name}.{extension}")
+                self.xml(f"xupertv-lib/src/components/{name}.xml", name, "Group",
+                         f"pkg:/components/{name}.brs")
+                with self.assertRaisesRegex(ValueError, name):
+                    verify_component_boundaries(self.commit("Move visual component to root"))
+                for extension in ("xml", "brs"):
+                    (root / f"{name}.{extension}").rename(directory / f"{name}.{extension}")
+                self.xml(f"xupertv-lib/src/components/{name}/{name}.xml", name, "Group",
+                         f"pkg:/components/{name}/{name}.brs")
+                self.commit("Restore the component owner")
+
+    def test_visual_component_script_cannot_be_imported_by_another_node(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/components/FocusFrame/FocusFrame.brs")
+        with self.assertRaisesRegex(ValueError, "FocusFrame"):
+            verify_component_boundaries(self.commit("Bypass the focus node contract"))
