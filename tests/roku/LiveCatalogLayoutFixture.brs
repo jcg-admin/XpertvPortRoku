@@ -137,6 +137,8 @@ sub CheckFavoriteTabBands()
     m.catIdx=0 : m.region="cats" : m.items=[] : m.rawItems=[]
     m.gridState="empty" : m.uiNotice=""
     m.liveCatOverlay=NewVisual("fixture")
+    m.hardwareCompat1=NewVisual("Label") : m.hardwareCompat1.visible=true
+    m.hardwareCompat2=NewVisual("Label") : m.hardwareCompat2.visible=true
     RenderHeader() : RenderCategories()
     chipNode=m.catRow.children[0]
     focus=chipNode.children[0]
@@ -145,6 +147,7 @@ sub CheckFavoriteTabBands()
     summaryBottom=26+m.sectionSub.translation[1]+m.sectionSub.height
     check_value("Favorite channel summary ends before the focused tab in FHD",true,summaryBottom < top and summaryBottom*2/3 < top*2/3)
     check_value("Favorite tabs end before the preview border in HD and FHD",true,bottom < 142 and bottom*2/3 < 142*2/3)
+    check_value("Favorite channel keeps the compact hardware indicators but not overlapping advisory bands",true,m.hardwareSummary.visible and m.hardwareCompat1.visible=false and m.hardwareCompat2.visible=false)
     check_value("Favorite channel has all three tabs with one focused category",true,m.catRow.children.Count()=3 and focus.kind="FocusFrame" and m.catRow.children[1].children[0].kind="Poster")
     m.gridState="ready"
     m.items=[{channelCode:"fixture"}]
@@ -158,4 +161,10 @@ sub CheckFavoriteTabBands()
     m.catIdx=2
     RenderHeader() : RenderCategories()
     check_value("Series favorites retain a distinct selected tab without the live geometry",true,m.sectionTitle.visible and m.gridArea.translation[1]=250 and m.catRow.children[2].children[0].kind="FocusFrame")
+    check_value("VOD favorites do not show the live hardware summary",false,m.hardwareSummary.visible)
+    m.NAV=[{id:"vivo",label:"TV en vivo"}]
+    m.categories=[] : m.catIdx=0
+    RenderHeader() : RenderCategories()
+    check_value("Returning to Live restores both hardware advisory bands and hides the favorites rail",true,m.hardwareSummary.visible and m.hardwareCompat1.visible and m.hardwareCompat2.visible and not m.catRow.visible)
+
 end sub

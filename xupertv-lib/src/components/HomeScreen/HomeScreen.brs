@@ -2186,6 +2186,9 @@ sub RenderHeader()
     nav = m.NAV[m.navIdx]
     m.hardwareLabel.visible = false
     m.hardwareSummary.visible = IsLiveSection(nav.id)
+    ' Las dos líneas extensas sólo caben en Vivo, que no tiene pestañas.
+    if m.hardwareCompat1 <> invalid then m.hardwareCompat1.visible = nav.id = "vivo"
+    if m.hardwareCompat2 <> invalid then m.hardwareCompat2.visible = nav.id = "vivo"
     m.eyebrow.visible = true
     m.eyebrow.text = UCase(nav.label)
     m.eyebrow.color = Tern(nav.id = "favs", THEME_GOLD(), THEME_ACCENT_LT())
