@@ -29,10 +29,10 @@ if (available) {
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
 if (available) names.push("HandleRemoteKey", "IsHomeShelf", "CycleVodFilter", "ApplyVodFilter", "IsVodFilterContext", "ItemCode");
+else names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
 // Los consumidores extraídos comparten la recuperación real de búsqueda.
 const searchCodecRecovery=home.includes("function CanRecoverFilteredSearch(");
 if (searchCodecRecovery) names.push("CanRecoverFilteredSearch", "RecoverFilteredSearch");
-else names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
 const routines = names.map(name => {
   const match = home.match(new RegExp(
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
