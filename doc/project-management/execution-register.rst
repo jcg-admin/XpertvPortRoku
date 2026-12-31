@@ -2226,3 +2226,57 @@ no otorgada. Se conservan las limitaciones de H23/H30
 y de menú registradas en el despacho previo.
 RTM VISTA PREVIA, sin regenerar libro ni alterar
 ancestro, denominadores o claves. LAB-0048 inmutable.
+
+LAB-0047: confirmación física del rechazo de vista
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección reporta FAIL físico en cinco vistas VOD
+de LAB-0047, versión 2.0.90, corte asociado
+``c31db86e7c2d9353804c2957927662a89e783290``,
+con diagnóstico de contexto que incluye «(vista)».
+La genealogía del corte verifica en HomeScreen que
+la etapa vista corresponde a reason = identity:
+CurrentVodPageIdentity devuelve invalid antes de comparar
+sección, columna, categoría, página, scope, proveedor
+o caché. Se acota el punto de rechazo, no la causa
+de esa invalidez. No se deduce que el proveedor, el
+firmware, la identidad persistida o una comparación
+específica sean culpables.
+
+Dirección confirma asimismo funcionamiento físico anterior
+de Series, fichas y episodios en LAB-0040; no se ha
+probado físicamente LAB-0048 2.0.91 al registrar.
+La comparación permite priorizar regresión entre
+cortes sin declarar reproducción controlada equivalente.
+Los PASS de construcción, pública local y 257 fases
+Roku/replay 362/362 de LAB-0047 se conservan; el recibo
+NOT_RUN anterior precede a esta prueba de Dirección.
+
+Brecha concreta de QA: los escenarios dirigidos anteriores
+ejercitan transferencia/propiedad, fuentes representativas
+y cambios de identidad mediante simulador, pero la
+identidad sintética válida no reproduce la condición
+física de identidad actual inválida de la vista.
+QA independiente y Catalog/Library/Portal deben
+caracterizar la formación de identidad real en Home,
+no sólo su comparación con un ticket ya formado.
+Contrastar cada guardia de página, NAV/categoría/índice,
+sección y modo, shelf local, contexto técnico y tipo
+de tag; reproducir y localizar la primera condición
+inválida con diagnóstico acotado y saneado. No inventar
+datos privados ni relajar una guardia legítima para
+obtener resultados. Probar llegada de respuesta
+vigente y tardía, renovación/retiro, recuperación y
+retorno, preservando control diferencial Live.
+
+P0 H04/H05/H09/H26/H34, CAT-01/03, UX-01 y QUAL-01
+permanece abierto; el nuevo resultado confirma que
+2.0.90 tampoco cerró disponibilidad. DoD técnico
+RED/GREEN de la condición concreta, revisión independiente
+y campaña exacta; cierre funcional cinco vistas afectadas
+en Roku y ausencia de regresión Live. LAB-0046 conserva
+FAIL físico, 2.0.88 FAIL integral, LAB-0048 sin
+prueba física. H23/H30 y reproducción/menú conservan
+su disposición, sin adjudicación adicional.
+RTM VISTA PREVIA, sin generar libro, admisión/aceptación
+no otorgadas ni publicación.

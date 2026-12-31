@@ -3978,3 +3978,37 @@ NOT_GRANTED, instalación, cualificación física y
 promoción NOT_RUN. RTM VISTA PREVIA, 27 etiquetas,
 19 claves, H01–H38 y ancestro histórico conservados.
 Aceptación no otorgada, sin modificar artefactos.
+
+LAB-0047: FAIL físico y brecha de identidad de vista
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta FAIL físico de disponibilidad en
+cinco vistas VOD de LAB-0047 2.0.90, c31db86e,
+con sufijo diagnóstico «(vista)». En la fuente
+del corte corresponde a reason identity:
+CurrentVodPageIdentity devuelve invalid antes
+de comparar campos del ticket. Esto localiza la
+frontera, no la guardia causal. LAB-0040 había
+funcionado físicamente en Series/fichas/episodios;
+LAB-0048 no probado físicamente al registrar.
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01 y QUAL-01:
+P0 sigue abierto. La QA local previa con identidad
+sintética y fuentes representativas simuladas no
+modeló esa condición física de identidad actual
+inválida. Catalog/Library/Portal y QA deben ejercitar
+la formación de identidad, cada guardia (página,
+NAV/categoría/índices, modo, shelf, contexto/tag),
+respuesta y retiro; identificar condición concreta
+por RED/GREEN y diagnósticos saneados sin relajar
+aislamiento. Cierre técnico por campaña exacta;
+funcional por repetición física de vistas y control
+Live. No afirmar causa raíz ni invalidar PASS
+locales anteriores.
+
+LAB-0047 PASS público/build/257 fases y replay362
+separados se conservan junto con el nuevo FAIL
+físico. LAB-0046 FAIL y 2.0.88 FAIL integral intactos.
+LAB-0048 2.0.91 físico NOT_RUN al registrar.
+RTM VISTA PREVIA; sin alterar ancestro, H01–H38,
+27 etiquetas, 19 claves o aceptación no otorgada.
