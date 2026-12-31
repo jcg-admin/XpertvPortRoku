@@ -18,7 +18,9 @@ assert.match(homeSource,/m\.rawItems\s*=\s*HistoryItems\(\)[\s\S]{0,400}StartHis
 assert.match(homeSource,/sub RetireCatalogItemTask\(\)[\s\S]{0,130}RetireHistoryArtwork\(\)/);
 assert.doesNotMatch(read(owner),/CreateObject\("roRegistrySection"|\.Write\(/);
 const ownerSource=phase==="mutation-red" ? read(owner).replace("row.posterUrl = url","' Mutation: drop visual application") : read(owner);
+const returnCase=phase.startsWith("return-");
 const parts=[
+ ...(returnCase?routines(home,["onKeyEvent","HandleRemoteKey","HandleVodDetailKey","CloseVodDetail","ClosePlayer","IsHomeShelf","IsLiveSection","IsVodSection"]):[]),
  ...(read(owner).includes("sub ResumeHistoryArtwork(")?[]:["sub ResumeHistoryArtwork()\nend sub"]),
  ownerSource.replace('return CreateObject("roDateTime").AsSeconds()',"return FixtureHistoryNow()").replace('CreateObject("roSGNode","Timer")',"FixtureArtworkTimer()"),
  ...routines(home,["RefreshHistoryScope","OnHalt"]),
@@ -34,7 +36,15 @@ const parts=[
  ...routines("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem","UrlHost","IsSafeArtworkHost"]),
  ...routines("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]),
  read("components/HomeScreen/HistoryDescriptor.brs"),
- ...["HistoryArtworkHydrationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))
+ ...["HistoryArtworkHydrationFixture.brs","check_value.brs"].map(name=>{
+ let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
+ if(returnCase && name==="HistoryArtworkHydrationFixture.brs"){
+  fixture=fixture.replace(/^sub ClosePlayer\([^\n]*\)[\s\S]*?^end sub/m,"").replace(/^sub CloseVodDetail\([^\n]*\)[\s\S]*?^end sub/m,"");
+  fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkReturn()");
+ }
+ return fixture;
+ }),
+ ...(returnCase?[readFileSync(new URL("../../../tests/roku/HistoryArtworkReturnFixture.brs",import.meta.url),"utf8")]:[])
 ];
 const dir=mkdtempSync(join(tmpdir(),"xpr-history-artwork-hydration-"));
 try {
@@ -43,6 +53,7 @@ try {
  assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");
  process.stdout.write(r.stdout);
  if (phase==="mutation-red") { assert.match(r.stdout,/^FAIL .*One response hydrates both exact rows/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
+ else if(returnCase) { const failures=[...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label); assert.deepEqual(failures,phase==="return-red"?["Movie Back restores History artwork","Direct Live Back restores History artwork","A second Back after retained detail returns to History"]:[]); assert.equal([...r.stdout.matchAll(/^(PASS|FAIL) /gm)].length,38); }
  else if(phase==="overlay-red") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,31); assert.deepEqual([...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label),["Owned return restarts artwork after focus","Duplicate return does not duplicate a current request","Changed persisted rows reject predecessor response"]); }
  else { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,34); assert.doesNotMatch(r.stdout,/^FAIL /m); }
 } finally {rmSync(dir,{recursive:true,force:true});}
