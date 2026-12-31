@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase="green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: run_live_catalog_layout.mjs SOURCE BRS");
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
@@ -32,8 +32,8 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(9).fill("PASS"));
-  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), phase==="partial-red"?[...Array(3).fill("PASS"),"FAIL","FAIL","PASS","PASS",...Array(6).fill("PASS")]:Array(13).fill("PASS"));
+  assert.match(result.stdout, phase==="partial-red"?/^FAILURES= 2\s*$/m:/^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive: true, force: true});
 }

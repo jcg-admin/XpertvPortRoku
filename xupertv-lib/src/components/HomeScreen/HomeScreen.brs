@@ -340,6 +340,8 @@ sub SetGridError(context as String, detail as Dynamic)
     RenderGrid()
 end sub
 sub LoadCategoriesForSection(retrying = false as Boolean)
+    m.liveColumnsPartial = false
+    m.liveItemsPartial = false
     m.retryColumns = false
     m.columnsRetried = retrying
     if m.catTask <> invalid then m.catTask.control = "STOP"
@@ -471,15 +473,40 @@ function LiveCategoryArray(value as Dynamic) as Boolean
     end for
     return true
 end function
-function AdmitLiveCatalogRows(value as Dynamic) as Dynamic
-    if not LiveCategoryArray(value) then return invalid
-    rows = []
-    for each row in value
-        if CatalogRowLocalScopeAllowed(row) then rows.Push(row)
+function ResolveLiveCatalogAdmission(data as Dynamic, listFields as Object) as Object
+    ' Categorías y canales comparten la admisión de sus aliases. El resultado
+    ' no decide foco, inicio, caché, mensajes ni estado del renderer.
+    if Type(data) <> "roAssociativeArray" then return {state:"invalid", detail:"invalid_response"}
+    explicitEmpty = false
+    partial = invalid
+    for each key in listFields
+        candidate = data[key]
+        if Type(candidate) = "roArray"
+            if candidate.Count() = 0
+                explicitEmpty = true
+            else
+                rows = []
+                for each row in candidate
+                    if Type(row) = "roAssociativeArray"
+                        if CatalogRowLocalScopeAllowed(row) then rows.Push(row)
+                    end if
+                end for
+                ' Filtrar ámbitos ajenos no es un error de transporte. Una
+                ' lista sólo contradictoria/malformada nunca prueba vacío.
+                if rows.Count() > 0
+                    if LiveCategoryArray(candidate)
+                        return {state:"complete", detail:"", rows:rows}
+                    else if partial = invalid
+                        partial = {state:"partial", detail:"invalid_list", rows:rows}
+                    end if
+                end if
+            end if
+        end if
     end for
-    ' Una lista con sólo propietarios contradictorios no es una respuesta vacía.
-    if value.Count() > 0 and rows.Count() = 0 then return invalid
-    return rows
+    ' Conservar la prioridad histórica de cualquier alias completo no vacío.
+    if partial <> invalid then return partial
+    if explicitEmpty then return {state:"complete", detail:"", rows:[]}
+    return {state:"invalid", detail:"invalid_list"}
 end function
 sub OnCategoriesResp(event as Object)
     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
@@ -493,24 +520,18 @@ sub OnCategoriesResp(event as Object)
         SetGridError("columns", "invalid_response")
         return
     end if
-    cats = []
-    if Type(data) <> "roAssociativeArray"
-        SetGridError("columns", "invalid_response")
+    admission = ResolveLiveCatalogAdmission(data, ["childColumnList", "list"])
+    if admission.state = "invalid"
+        SetGridError("columns", admission.detail)
         return
     end if
-    childRows = AdmitLiveCatalogRows(data.childColumnList)
-    listRows = AdmitLiveCatalogRows(data.list)
-    hasChildren = childRows <> invalid
-    hasList = listRows <> invalid
-    if hasChildren then cats = childRows
-    if hasList and cats.Count() = 0 then cats = listRows
-    if not hasChildren and not hasList
-        SetGridError("columns", "invalid_list")
-        return
-    end if
+    cats = admission.rows
+    m.liveColumnsPartial = admission.state = "partial"
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)
-    m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
+    if not m.liveColumnsPartial
+        m.catCacheOrder = RememberLiveCatalogCacheEntry(m.catCache, m.catCacheOrder, nav.id, cats, 4, "categories", CreateObject("roDateTime").AsSeconds())
+    end if
     m.categories = cats
     RefreshFavCategoryLabel()
     if nav.id = "vivo" and m.startupActive
@@ -1108,6 +1129,7 @@ sub MaybeLoadMoreVod()
     end if
 end sub
 sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
+    m.liveItemsPartial = false
     if allowReuse and m.itemTask <> invalid and m.vodPageRequestKey <> invalid
         if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
     end if
@@ -1315,29 +1337,8 @@ sub OnItemsResp(event as Object)
     m.activeItemCacheKey = invalid
     m.activeItemCacheContext = invalid
     m.activeItemCatalogContext = invalid
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    items = []
-    failure = ""
-    if Type(data) <> "roAssociativeArray"
-        failure = "invalid_response"
-    else
-        foundList = false
-        for each key in ["channelList", "liveList", "list"]
-            candidate = data[key]
-            if candidate <> invalid
-                ' Categorías y canales usan registros de catálogo con la misma forma.
-                admitted = AdmitLiveCatalogRows(candidate)
-                if admitted <> invalid
-                    foundList = true
-                    items = admitted
-                    if items.Count() > 0 then exit for
-                end if
-            end if
-        end for
-        if not foundList then failure = "invalid_list"
-    end if
-    if failure <> ""
+    admission = ResolveLiveCatalogAdmission(Api_ParseOp(event.GetData()), ["channelList", "liveList", "list"])
+    if admission.state = "invalid"
         if m.startupActive = true
             if TryNextStartupCategory() then return
             m.startupActive = false
@@ -1347,11 +1348,13 @@ sub OnItemsResp(event as Object)
             m.fullPanelMode = "categories"
             RenderFullLivePanel()
         end if
-        SetGridError("channelList", failure)
+        SetGridError("channelList", admission.detail)
         return
     end if
-    m.items     = items
-    if cacheKey <> invalid and cacheKey <> ""
+    items = admission.rows
+    m.liveItemsPartial = admission.state = "partial"
+    m.items = items
+    if not m.liveItemsPartial and cacheKey <> invalid and cacheKey <> ""
         m.itemCacheOrder = RememberLiveCatalogCacheEntry(m.itemCache, m.itemCacheOrder, cacheKey, items, 12, "items", CreateObject("roDateTime").AsSeconds())
     end if
     m.gridIdx   = 0
@@ -2159,6 +2162,14 @@ sub RenderHeader()
         m.sectionSub.color = THEME_GOLD()
         m.sectionSub.text = m.uiNotice
         return
+    end if
+    if nav.id = "vivo" and m.gridState <> "loading" and m.gridState <> "error"
+        if m.liveColumnsPartial = true or m.liveItemsPartial = true
+            m.sectionSub.color = THEME_GOLD()
+            m.sectionSub.text = "Canales parciales · vuelve a elegir la categoría"
+            if m.liveColumnsPartial = true then m.sectionSub.text = "Categorías parciales · vuelve a abrir TV en vivo"
+            return
+        end if
     end if
     m.sectionSub.color = THEME_MUTED()
     count = m.items.Count()
@@ -7056,6 +7067,8 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    m.liveColumnsPartial = false
+    m.liveItemsPartial = false
     if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
     if m.historySearchDialog <> invalid then RetireHistorySearchSuggestions()
     m.searchHistoryRequested = false

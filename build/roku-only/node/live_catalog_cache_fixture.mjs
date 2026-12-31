@@ -10,6 +10,10 @@ export function liveCatalogCacheFunctions(source, blocks) {
         ["source/WatchPersistenceContext.brs", ["IsWatchScope"]],
         ["source/ChannelUtilities.brs", ["SafeStr"]]
     ];
+    if (blocks.join("\n").includes("ResolveLiveCatalogAdmission(")) {
+        tables.push(["components/HomeScreen/HomeScreen.brs",["ResolveLiveCatalogAdmission","LiveCategoryArray"]]);
+        tables.push(["source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed"]]);
+    }
     if (blocks.join("\n").includes("AdmitLiveCatalogRows(")) {
         tables.push(["components/HomeScreen/HomeScreen.brs",["AdmitLiveCatalogRows","LiveCategoryArray"]]);
         tables.push(["source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed"]]);
