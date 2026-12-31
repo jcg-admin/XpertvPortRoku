@@ -74,12 +74,29 @@ sub Main()
     check_value("An open options menu owns remote keys",false,HandleVodControlKey("down"))
     ClosePlayerMenu()
     HandleVodControlKey("up")
-    timer = {id:1,IsSameNode:TimerSame}
+    timer = {id:1,IsSameNode:TimerSame,UnobserveField:RetireTestObserver}
     m.osdTimer = timer
     HideOSD({node:timer,GetRoSGNode:TimerEventNode})
     check_value("Inactivity retires rail focus", true, not m.top.nodes.vodControlHighlight.visible and not m.osd.visible)
     check_value("OK after inactivity reveals rail again without action", true, HandleVodControlKey("OK") and m.top.nodes.vodControlHighlight.visible and m.top.transport = "seekfwd" and m.menus = 1)
     m.video.state = "finished"
     check_value("Finished title cannot expose active rail", false, HandleVodControlKey("up"))
+    m.video.state = "buffering"
+    prior = m.top.transport
+    m.osd.visible = false
+    m.vodControlHighlight.visible = false
+    check_value("Owned buffering Down reveals option-only focus",true,HandleVodControlKey("down") and m.vodControlIndex=3 and m.osd.visible and m.top.transport=prior)
+    check_value("Buffering Options OK opens menu without transport",true,HandleVodControlKey("OK") and m.menuOpen and m.top.transport=prior)
+    ClosePlayerMenu()
+    m.video.state="playing"
+    HandleVodControlKey("up")
+    m.video.state="buffering"
+    check_value("A stale transport focus on buffering never issues pause or seek",true,HandleVodControlKey("OK") and m.vodControlIndex=3 and not m.menuOpen and m.top.transport=prior)
+    check_value("Buffering OSD Back hides only rail for owned Video",true,HandleVodControlKey("back") and not m.osd.visible and m.top.transport=prior)
+    check_value("Buffering physical play key retains its dedicated route",false,HandleVodControlKey("play"))
+    m.vodSourceInstalled=false
+    check_value("Uninstalled source never exposes options rail",false,HandleVodControlKey("down"))
+    m.vodSourceInstalled=true : m.vodPlaybackState="PLAYBACK_CANCELLED"
+    check_value("Terminal logical owner cannot resurrect stale buffering controls",false,HandleVodControlKey("down"))
     print "FAILURES=";m.failures
 end sub

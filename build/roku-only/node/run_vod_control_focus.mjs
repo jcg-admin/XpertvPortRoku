@@ -35,5 +35,5 @@ try {
       }
     }
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(22).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(29).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}
