@@ -2010,7 +2010,17 @@ sub OnVideoState(event as Object)
             RetireVodWatchdog()
         end if
     end if
-    if state = "error" and m.osdMode = "vod" and m.playingVod = true and IsFormatError()
+    accessError = false
+    if state = "error" and m.osdMode = "vod"
+        info = m.video.errorInfo
+        if Type(info) = "roAssociativeArray"
+            category = LCase(SafeStr(info.category).Trim())
+            ' HTTP no acredita su estado de respuesta: errcode es interno.
+            ' No buscar otra ruta ante acceso denegado o diagnóstico ambiguo.
+            accessError = category = "drm" or category = "http"
+        end if
+    end if
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and not accessError and IsFormatError()
         CapturePlaybackError()
         m.playingVod = false
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and Type(m.vodUrls) = "roArray"
@@ -2028,7 +2038,7 @@ sub OnVideoState(event as Object)
         m.top.state = "nocodec"
         return
     end if
-    if state = "error" and m.osdMode = "vod" and m.playingVod = true and m.vodUrls <> invalid
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and m.vodUrls <> invalid and not accessError
         m.vodUrlIdx = m.vodUrlIdx + 1
         if m.vodUrlIdx < m.vodUrls.Count()
             SetPlaybackUiState("loading")
