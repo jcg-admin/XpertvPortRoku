@@ -3567,3 +3567,11 @@ sólo para diagnóstico, el primero solicita pistas nativas que
 su fixture no ofrece y el segundo espera aceptar un ID ambiguo.
 No se cambiaron sus aserciones ni se consideran PASS. El carril
 canónico usa run_caption_roster y la prueba de preparación.
+
+H23/H33: 2b5ae936 reproduce una vista vacía después de un
+Write/Flush y su restauración fallidos. Al volver a leer, se
+recuperan sólo los bytes previos que todavía pertenecen al
+contexto; un reemplazo ajeno no se sobrescribe. RED 11 PASS/6 FAIL
+y GREEN 17/17, con vecinos independientes. El almacenamiento y
+reinicio físicos siguen sin cualificar; no se demuestra que ésta
+haya sido la causa del informe de LAB-0040.
