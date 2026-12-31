@@ -3409,3 +3409,31 @@ XPR-TSK-ASIS-C06-01, P0 en curso. RTM VISTA PREVIA:
 no generar otro libro, cambiar claves o suplir ancestro.
 Los denominadores históricos y el artefacto reportado
 se conservan. Admisión y aceptación permanecen separadas.
+
+Diagnóstico dirigido de búsqueda
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H22/H29, CAT-03 y CAT-02 transversal: 6ba8840f conserva la
+acción Historial anunciada sin leer KeyboardDialog.buttons
+(WRITE_ONLY). RED: error Count al activar esa acción,
+GREEN keyboard-confirmation 31/31 y provider-context
+41/41 separados. 34194ddb descarta diálogo o selección
+de historial del proveedor anterior: RED 31 PASS/2 FAIL,
+GREEN keyboard-confirmation 33/33 y provider-context
+41/41 separados. Conserva acceso directo sin login.
+Ambos cambios integrados localmente en f6158f82.
+
+56d68ea4 (candidato local independiente) propone acción
+explícita ante filtro de códec que oculta resultados
+admitidos, sin nueva solicitud ni pérdida del filtro de
+tipo; verificación combinada pendiente. La falta de
+watch scope local puede impedir acceso a controles aun
+con resultados de contexto técnico válido; corrección
+en implementación. SEC-01 exige preservar ámbito sin
+inventar cuenta ni usar tokens como identidad persistente.
+
+No atribuir estos defectos exclusivamente a la ejecución
+física reportada: identidad instalada no confirmada. P0
+catalog-pagination-owner permanece en curso, QA independiente
+y repetición física pendientes; ningún PASS físico nuevo.
+RTM VISTA PREVIA, aceptación no otorgada.
