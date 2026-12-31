@@ -7,7 +7,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs"
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green","overview-options-red","overview-options-green"].includes(phase));
+assert.ok(["green","live-descriptor-red","live-descriptor-green","preservation-red","preservation-green","home-red","home-green","recent-live-red","recent-live-green","direct-key-red","direct-key-green","storage-red","storage-green","overview-red","overview-green","overview-read-red","overview-read-green","overview-filter-red","overview-filter-green","overview-single-red","overview-single-green","overview-options-red","overview-options-green","overview-focus-red","overview-focus-green"].includes(phase));
 const homeShelf=phase.startsWith("home-");
 const recentLive=phase.startsWith("recent-live-");
 const overview=phase.startsWith("overview-");
@@ -42,6 +42,7 @@ code.push(`function CheckFavoriteStorage() as Boolean\nreturn ${phase.startsWith
  `function CheckOverviewSingle() as Boolean\nreturn ${phase.startsWith("overview-single-")}\nend function`,
  `function CheckOverviewFilter() as Boolean\nreturn ${phase.startsWith("overview-filter-")}\nend function`,
  `function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
+ `function CheckOverviewFocus() as Boolean\nreturn ${phase.startsWith("overview-focus-")}\nend function`,
  `function CheckHomeOverview() as Boolean\nreturn ${phase==="overview-green"||phase==="overview-red"}\nend function`,
  `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,
@@ -68,6 +69,9 @@ if(phase.startsWith("storage-")) {
 } else if(phase.startsWith("overview-read-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(2).fill(phase.endsWith("-red")?"FAIL":"PASS"));
+} else if(phase.startsWith("overview-focus-")) {
+   const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
+   assert.deepEqual(marks,phase.endsWith("-red")?["PASS","FAIL","PASS","FAIL","FAIL"]:Array(5).fill("PASS"));
 } else if(overview) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(20).fill("PASS"));

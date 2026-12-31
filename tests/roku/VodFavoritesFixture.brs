@@ -159,6 +159,11 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if CheckOverviewFocus()
+        ExerciseOverviewFocusOwnership()
+        print "FAILURES=";m.failures
+        return
+    end if
     if CheckHomeOverview()
         ExerciseHomeOverview()
         print "FAILURES=";m.failures
@@ -913,3 +918,30 @@ end sub
 function OverviewDialogClosed() as String
     return "wasClosed"
 end function
+
+sub ExerciseOverviewFocusOwnership()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope
+    first={contentId:"first",name:"Uno"}
+    second={contentId:"second",name:"Dos"}
+    row={scope:scope,kind:"recent",cards:[{key:"first",item:first},{key:"second",item:second}]}
+    prior={scope:scope,rows:[row],rowIndex:0,cardIndex:0,topRow:0,selections:{recent:"first"}}
+    m.homeOverview=prior
+    m.items=[first] : m.rawItems=m.items : m.gridIdx=0 : m.rowOffset=0
+    SetHomeOverviewFocus(0,1)
+    check_value("Owned overview card commits exact grid projection",true,m.homeOverview.cardIndex=1 and m.gridIdx=1 and m.items.Count()=2 and m.items[1].contentId="second")
+    check_value("Prior overview value is unchanged when successor selection commits",true,prior.cardIndex=0 and prior.selections.recent="first")
+    SetHomeOverviewFocus(0,5)
+    check_value("Invalid card index preserves current projection",true,m.homeOverview.cardIndex=1 and m.gridIdx=1 and m.items[1].contentId="second")
+    m.scope=other
+    replacement={contentId:"replacement"}
+    m.items=[replacement] : m.rawItems=m.items : m.gridIdx=0 : m.rowOffset=3
+    SetHomeOverviewFocus(0,0)
+    check_value("Retired scope cannot overwrite replacement grid or selection",true,m.homeOverview.cardIndex=1 and m.homeOverview.selections.recent="second" and m.items.Count()=1 and m.items[0].contentId="replacement" and m.gridIdx=0 and m.rowOffset=3)
+    m.scope=scope
+    m.homeOverview={scope:scope,rows:[{scope:other,kind:"recent",cards:row.cards}],rowIndex:0,cardIndex:0,topRow:0,selections:{recent:"first"}}
+    m.items=[replacement] : m.rawItems=m.items : m.gridIdx=0 : m.rowOffset=3
+    SetHomeOverviewFocus(0,1)
+    check_value("Foreign row within current owner cannot project cards",true,m.homeOverview.cardIndex=0 and m.items.Count()=1 and m.items[0].contentId="replacement" and m.rowOffset=3)
+end sub

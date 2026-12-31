@@ -77,22 +77,42 @@ function HomeOverviewCardIndex(row as Object, key as Dynamic) as Integer
     return 0
 end function
 
-sub SetHomeOverviewFocus(rowIndex as Integer, cardIndex as Integer)
-    owner = m.homeOverview
-    if owner = invalid or rowIndex < 0 or rowIndex >= owner.rows.Count() then return
-    row = owner.rows[rowIndex]
-    if cardIndex < 0 or cardIndex >= row.cards.Count() then return
-    owner.rowIndex = rowIndex
-    owner.cardIndex = cardIndex
-    owner.selections[row.kind] = row.cards[cardIndex].key
-    if rowIndex < owner.topRow then owner.topRow = rowIndex
-    if rowIndex > owner.topRow + 1 then owner.topRow = rowIndex - 1
-    m.items = []
-    for each card in row.cards
-        m.items.Push(card.item)
+function CopyHomeOverviewSelections(previous as Object) as Object
+    selections = {}
+    for each kind in previous
+        selections[kind] = previous[kind]
     end for
+    return selections
+end function
+
+function ProjectHomeOverviewFocus(owner as Dynamic, scope as Dynamic, rowIndex as Integer, cardIndex as Integer) as Dynamic
+    if owner = invalid or not IsWatchScope(scope) or owner.scope <> scope then return invalid
+    if rowIndex < 0 or rowIndex >= owner.rows.Count() then return invalid
+    row = owner.rows[rowIndex]
+    if row.scope <> scope or cardIndex < 0 or cardIndex >= row.cards.Count() then return invalid
+    ' La transición devuelve un valor nuevo; la selección anterior no se
+    ' modifica por alias ni se puede proyectar desde un contexto retirado.
+    selections = CopyHomeOverviewSelections(owner.selections)
+    selections[row.kind] = row.cards[cardIndex].key
+    topRow = owner.topRow
+    if rowIndex < topRow then topRow = rowIndex
+    if rowIndex > topRow + 1 then topRow = rowIndex - 1
+    nextOwner = {scope:scope,rows:owner.rows,rowIndex:rowIndex,cardIndex:cardIndex,topRow:topRow,selections:selections}
+    items = []
+    for each card in row.cards
+        items.Push(card.item)
+    end for
+    return {owner:nextOwner,items:items,gridIndex:cardIndex}
+end function
+
+sub SetHomeOverviewFocus(rowIndex as Integer, cardIndex as Integer)
+    transition = ProjectHomeOverviewFocus(m.homeOverview, CurrentWatchScope(), rowIndex, cardIndex)
+    if transition = invalid then return
+    m.homeOverview = transition.owner
+    ' Adaptador único al contrato existente de navegación del catálogo.
+    m.items = transition.items
     m.rawItems = m.items
-    m.gridIdx = cardIndex
+    m.gridIdx = transition.gridIndex
     m.rowOffset = 0
 end sub
 
@@ -117,7 +137,7 @@ sub LoadHomeOverviewShelf(rows = invalid as Dynamic, preferred = invalid as Dyna
     selectedKind = ""
     previousRow = 0
     if previous <> invalid and previous.scope = scope
-        selections = previous.selections
+        selections = CopyHomeOverviewSelections(previous.selections)
         previousRow = previous.rowIndex
         if previousRow >= 0 and previousRow < previous.rows.Count() then selectedKind = previous.rows[previousRow].kind
     end if
