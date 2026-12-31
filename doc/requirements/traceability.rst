@@ -3753,3 +3753,34 @@ LAB-0046 2.0.89 en preparación, sin resultado integral,
 construcción ni admisión acreditadas. RTM VISTA PREVIA,
 aceptación no otorgada; físico y promoción del sucesor
 NOT_RUN. Evidencia y criterios históricos preservados.
+
+Recepción local LAB-0046 y residual de arte autorizado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01, VID-01/05 y RES-02: LAB-0046, 2.0.89, corte
+``c83e5558b17f9753ff43041894907a71bf39fd97``, construcción
+privada y repetición byte-idéntica PASS, ZIP SHA-256
+``8719bfb5f9265dd852e37fd4c9a9e984961ed95b785b571b55c657678ef07a32``.
+Pública local PASS, 252 fases Roku dirigidas PASS,
+replay histórico 362/362 separado. El FAIL de 2.0.88
+0b4cfb18 sigue preservado; no recomendado para prueba
+física. No transferir evidencias entre revisiones.
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01: disponibilidad
+VOD física LAB-0043 sigue FAIL reportado, P0 abierto.
+La campaña local no acredita recuperación en proveedor
+real. CI hospedada de LAB-0046 NOT_RUN; escritura Git
+autenticada no verificada. Instalación y cualificación
+física NOT_RUN, admisión NOT_GRANTED, sin promoción.
+
+H30, CAT-01/02, UX-03 y SEC-01: referencias de arte
+firmadas pendientes de verificación por Catalog/Library/
+Security con QA independiente; identidad y vigencia,
+fallback seguro, privacidad de persistencia y salida
+pública, sin trasladar referencias retiradas o ajenas.
+No declarar implementación nueva ni resultado PASS
+hasta recibir evidencia del corte siguiente.
+
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
+conservadas. No generar nuevo libro ni modificar
+artefactos históricos.

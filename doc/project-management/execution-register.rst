@@ -1905,3 +1905,45 @@ admisión, CI hospedada y cualificación física deben
 registrarse por separado. Los resultados dirigidos no
 se transfieren al corte 2.0.88 ni se reescribe su FAIL.
 RTM VISTA PREVIA y aceptación no otorgada.
+
+Verificación local LAB-0046 y continuidad H30
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0046, XuperTV Roku 2.0.89, corte
+``c83e5558b17f9753ff43041894907a71bf39fd97``.
+Construcción privada Modelo B y repetición independiente
+byte-idéntica PASS; SHA-256 ZIP
+``8719bfb5f9265dd852e37fd4c9a9e984961ed95b785b571b55c657678ef07a32``.
+Verificación pública local PASS y campaña Roku integral
+PASS, 252 fases dirigidas y replay histórico 362/362
+separado. No sumar poblaciones como cobertura única.
+
+Se conserva el FAIL Roku integral de 2.0.88, fuente
+0b4cfb18, candidato no recomendado, junto con sus
+evidencias y artefactos. No trasladar la corrección
+de selector ni el resultado de LAB-0046 al corte
+fallido anterior.
+
+El entorno no dispone de escritura Git autenticada
+verificada; CI hospedada de LAB-0046 NOT_RUN. Se
+conserva el carril autorizado de transporte. Admisión
+NOT_GRANTED; instalación y cualificación física
+NOT_RUN. La disponibilidad VOD física de LAB-0043
+permanece FAIL reportado y P0 abierto. Las verificaciones
+locales no acreditan que se haya restablecido en el
+proveedor real. No se concede aceptación ni promoción.
+
+H30: Catalog, Library y Security Engineering mantienen
+en curso la verificación de arte con referencias firmadas,
+identidad, vigencia y privacidad. QA independiente
+contrastará conservación de arte autorizado del mismo
+título, ausencia de referencias retiradas/privadas en
+persistencia o salida pública, fallback seguro y efectos
+en Historial, ficha y episodios. No registrar ni publicar
+los localizadores privados. Resultados dirigidos de
+este frente se incorporarán por su propio corte, no
+como parte del ZIP LAB-0046.
+
+RTM VISTA PREVIA, sin suplir ancestro ni cambiar
+denominadores y criterios. El corte de laboratorio y
+sus evidencias permanecen inmutables.
