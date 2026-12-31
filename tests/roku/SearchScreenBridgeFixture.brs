@@ -1,5 +1,5 @@
 function MakeSearchOwner(component as String) as Dynamic
-    if component <> "SearchScreen" then return invalid
+    if component <> "SearchRequestOwner" then return invalid
     m.serial++
     owner = {id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:invalid,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",control:"",rawResp:"",error:"",CallFunc:OwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureSearchRequest:ConfigureSearchRequest,GetSearchRequest:GetSearchRequest,OnSearchControl:OnSearchControl,StartSearchTransport:StartSearchTransport,RetireSearchTransport:RetireSearchTransport,RetireSearchRequest:RetireSearchRequest,TakeSearchTransport:TakeSearchTransport,SearchTransportContextCurrent:SearchTransportContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnSearchTransportResponse:OnSearchTransportResponse,OnSearchTransportError:OnSearchTransportError}
     owner.top = owner

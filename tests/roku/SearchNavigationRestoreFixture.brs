@@ -132,7 +132,7 @@ sub Main()
     m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     m.navCursor = 0
     EnterContent()
-    check_value("Changed technical namespace does not restore prior query/results", true,m.navIdx = 1 and m.keyboards = 1)
+    check_value("Changed technical namespace does not restore prior query/results", true,m.navIdx = 0 and m.keyboards = 1)
     PrepareSearch()
     SetSection(1)
     m.navCursor = 0
@@ -188,8 +188,33 @@ sub Main()
     RunSearch(m.searchQuery,true)
     check_value("Explicit refresh of stale results restarts at first page", true,m.searchSnapshot = invalid and m.requests.Count() = 1 and m.requests[0].args.value = "owned query" and m.requests[0].args.page = 1)
     CheckSearchTypeNavigation()
+    if IncludeDirectSearchReturn() then CheckDirectSearchReturn()
     if IncludeProviderContext() then CheckSearchProviderContext()
 
+end sub
+
+sub CheckDirectSearchReturn()
+    PrepareSearch()
+    m.scope=invalid : m.searchViewScope=invalid
+    SetSection(1)
+    check_value("Direct search does not retain an unscoped snapshot",true,m.searchSnapshot=invalid)
+    m.navCursor=0
+    EnterContent()
+    check_value("Direct search returns to a fresh visible entry without login",true,m.navIdx=0 and m.items.Count()=0 and m.region="search_entry" and m.searchQuery="" and m.keyboards=1)
+    PrepareSearch()
+    m.scope=invalid : m.searchViewScope=invalid
+    SetSection(1)
+    m.catalogVersion="config-other"
+    m.navCursor=0
+    EnterContent()
+    check_value("Changed direct provider rejects retained results",true,m.items.Count()=0 and m.searchQuery="" and m.region="search_entry")
+    PrepareSearch()
+    m.scope=invalid : m.searchViewScope=invalid
+    SetSection(1)
+    m.scope="v1:"+String(64,"b")
+    m.navCursor=0
+    EnterContent()
+    check_value("Verified scope cannot adopt a previous direct search",true,m.items.Count()=0 and m.searchQuery="" and m.region="search_entry")
 end sub
 
 sub Move(direction as String)
@@ -234,7 +259,7 @@ sub CheckSearchTypeNavigation()
     HandleRemoteKey("up")
     m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     HandleRemoteKey("right")
-    check_value("Scope change clears filter and results before another action", true, m.searchTypeFilter = "all" and m.items.Count() = 0 and m.searchQuery = "" and m.region = "grid" and m.requests.Count() = 0)
+    check_value("Scope change clears filter and results before another action", true, m.searchTypeFilter = "all" and m.items.Count() = 0 and m.searchQuery = "" and m.region = "search_entry" and m.requests.Count() = 0)
     PrepareSearch()
     m.searchTypeFilter = "series"
     RunSearch(m.searchQuery, true)
@@ -264,13 +289,17 @@ end function
 function ThemeFont(size as Integer, bold as Boolean) as String
     return ""
 end function
+function FixtureSearchPresentation(name as String, model as Object) as Dynamic
+    m.model = model
+    return invalid
+end function
 sub CheckSearchTypeTabProjection()
-    m.catRow = {children:[],CreateChild:NewSearchNode}
+    m.searchScreen = {CallFunc:FixtureSearchPresentation}
     m.region = "search_filters" : m.searchTypeFilter = "movies" : m.searchTypeCursor = 2
     RenderSearchTypeTabs()
-    tabs = m.catRow.children
-    check_value("All three actual search type controls are visible", true, tabs.Count() = 4 and tabs[0].children[1].text = "Todos" and tabs[1].children[1].text = "Películas" and tabs[2].children[2].text = "Series")
-    check_value("Selected movie surface and focused series frame remain distinct", true, tabs[1].children[0].color = "selected" and tabs[2].children[0].color = "surface" and tabs[2].children[1].kind = "FocusFrame" and tabs[2].children[1].frameWidth = 222)
+    model = m.searchScreen.model
+    check_value("Actual search view receives visibility and control state", true, model.hasQuery=true and model.region="search_filters" and model.cursor=2)
+    check_value("Selected movie and focused series remain distinct", true,model.selected=1 and model.cursor=2)
 end sub
 
 function ObserveInflightTask(field as String,callback as String) as Boolean
@@ -533,7 +562,7 @@ sub CheckSearchProviderContext()
     m.catalogVersion="config-b"
     m.navCursor=0
     EnterContent()
-    check_value("Same local watch scope cannot restore another technical snapshot",true,m.navIdx=1 and m.keyboards=1 and m.searchSnapshot=invalid)
+    check_value("Same local watch scope cannot restore another technical snapshot",true,m.navIdx=0 and m.keyboards=1 and m.searchSnapshot=invalid)
     PrepareSearch()
     m.searchTask=invalid
     m.searchPendingPage=invalid
@@ -633,7 +662,7 @@ sub CheckDirectSearchPresentation()
     m.catalogVersion="third"
     m.region="grid" : m.gridIdx=0 : m.rowOffset=0
     handled=HandleSearchTypeKey("up")
-    check_value("Direct filter rejects stale provider before opening controls",true,handled and m.searchTask=invalid and nextOwner.control="STOP" and m.items.Count()=0 and m.region="grid")
+    check_value("Direct filter rejects stale provider before opening controls",true,handled and m.searchTask=invalid and nextOwner.control="STOP" and m.items.Count()=0 and m.region="search_entry")
     m.catalogVersion=""
     m.searchViewCatalogContext=invalid : m.searchViewScope=invalid : m.searchViewScopeBound=true
     check_value("Unavailable technical context cannot authorize direct filter",false,HandleSearchTypeKey("up"))

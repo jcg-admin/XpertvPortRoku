@@ -27,6 +27,7 @@ parts.push(restrictionShape(readFileSync(join(source,"source/ProtocolAndParental
 parts.push(readFileSync(join(source,"components/HomeScreen/HistoryDescriptor.brs"),"utf8").match(/^function HistoryDescriptorText\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const portal=readFileSync(join(source,"source/PortalService/PortalSessionState.brs"),"utf8");
 parts.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?^end function/m)[0]);
+parts.push(`function IncludeDirectSearchReturn() as Boolean\nreturn ${mode === "green"}\nend function`);
 parts.push(`function IncludeProviderContext() as Boolean
 return ${providerContext}
 end function`);
@@ -76,6 +77,6 @@ try{
     ]);
     assert.equal(r.stdout.match(/^PASS /gm)?.length,27);
   } else {
-    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?(writesOnly?40:39):inflight?(writesOnly?26:25):31);assert.doesNotMatch(r.stdout,/^FAIL /m);
+    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?(writesOnly?40:39):inflight?(writesOnly?26:25):mode==="green"?35:31);assert.doesNotMatch(r.stdout,/^FAIL /m);
   }
 } finally{rmSync(dir,{recursive:true,force:true});}

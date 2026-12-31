@@ -53,7 +53,9 @@ VISUAL_OWNERS = {
 SEARCH_XML = "components/SearchScreen/SearchScreen.xml"
 SEARCH_SCRIPT = "components/SearchScreen/SearchScreen.brs"
 SEARCH_ADAPTER = "components/HomeScreen/SearchRequestOwnerAdapter.brs"
-SEARCH_FILES = {SEARCH_XML, SEARCH_SCRIPT, SEARCH_ADAPTER}
+SEARCH_REQUEST_XML = "components/SearchScreen/SearchRequestOwner.xml"
+SEARCH_REQUEST_SCRIPT = "components/SearchScreen/SearchRequestOwner.brs"
+SEARCH_FILES = {SEARCH_XML, SEARCH_SCRIPT, SEARCH_REQUEST_XML, SEARCH_REQUEST_SCRIPT, SEARCH_ADAPTER}
 LIVE_XML = "components/LiveScreen/LiveScreen.xml"
 LIVE_SCRIPT = "components/LiveScreen/LiveScreen.brs"
 LIVE_ADAPTER = "components/HomeScreen/LivePreviewOwnerAdapter.brs"
@@ -71,7 +73,7 @@ HOME_XML = "components/HomeScreen/HomeScreen.xml"
 WATCH_CONTEXT = "source/WatchPersistence/WatchPersistenceContext.brs"
 WATCH_STORE = "source/WatchPersistence/WatchProgressStore.brs"
 WATCH_CONSUMERS = {
-    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen", "LiveScreen", "VodDetailScreen", "CatalogScreen"},
+    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchRequestOwner", "LiveScreen", "VodDetailScreen", "CatalogScreen"},
     WATCH_STORE: {"HomeScreen", "VideoPlayer"},
 }
 
@@ -217,7 +219,7 @@ def verify_component_boundaries(revision):
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
                  **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
                  **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE},
-                 SEARCH_SCRIPT: [], SEARCH_ADAPTER: [], LIVE_SCRIPT: [], LIVE_ADAPTER: [], DETAIL_SCRIPT: [], DETAIL_ADAPTER: [], CATALOG_PAGE_SCRIPT: [], CATALOG_PAGE_ADAPTER: []}
+                 SEARCH_SCRIPT: [], SEARCH_REQUEST_SCRIPT: [], SEARCH_ADAPTER: [], LIVE_SCRIPT: [], LIVE_ADAPTER: [], DETAIL_SCRIPT: [], DETAIL_ADAPTER: [], CATALOG_PAGE_SCRIPT: [], CATALOG_PAGE_ADAPTER: []}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -302,9 +304,16 @@ def verify_component_boundaries(revision):
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
     search_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + SEARCH_XML))
-    if search_node.get("name") != "SearchScreen" or search_node.get("extends") != "Group":
+    search_request = ET.fromstring(blob(revision, LIB_ROOT + "/" + SEARCH_REQUEST_XML))
+    search_home = ET.fromstring(blob(revision, LIB_ROOT + "/" + HOME_XML))
+    search_children = search_home.findall(".//SearchScreen")
+    if (search_node.get("name") != "SearchScreen" or search_node.get("extends") != "Group"
+            or search_request.get("name") != "SearchRequestOwner" or search_request.get("extends") != "Group"
+            or len(search_children) != 1 or search_children[0].get("id") != "searchScreen"):
         raise ValueError("Invalid SearchScreen owner declaration")
-    if consumers[SEARCH_SCRIPT] != [(LIB_ROOT, SEARCH_XML)] or consumers[SEARCH_ADAPTER] != [(LIB_ROOT, HOME_XML)]:
+    if (consumers[SEARCH_SCRIPT] != [(LIB_ROOT, SEARCH_XML)]
+            or consumers[SEARCH_REQUEST_SCRIPT] != [(LIB_ROOT, SEARCH_REQUEST_XML)]
+            or consumers[SEARCH_ADAPTER] != [(LIB_ROOT, HOME_XML)]):
         raise ValueError("Invalid SearchScreen script consumer")
     live_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + LIVE_XML))
     home_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + HOME_XML))

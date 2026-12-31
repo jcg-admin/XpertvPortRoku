@@ -13,7 +13,7 @@ const routine=(body,name)=>{
 };
 const collect=(path,names)=>names.map(name=>routine(read(path),name));
 const home=collect("components/HomeScreen/HomeScreen.brs",[
- "EnterContent","ShowSearchDialog","OnSearchText","OnSearchButton","OnSearchClosed",
+ "SetSection","LoadCategoriesForSection","RenderCategories","EnterContent","ShowSearchDialog","OnSearchText","OnSearchButton","OnSearchClosed",
  "CommitSearchDialogTerm","ApplyVodFilter","IsLocked","HasPlayableEpisodeId",
  "IsVodFilterContext","IsVodSection","IsHomeShelf","ItemCode"
 ]).map(src=>src.replace(/CreateObject\("roSGNode",\s*"KeyboardDialog"\)/g,'CreateObject("roSGNode","FixtureKeyboard")')
@@ -21,7 +21,7 @@ const home=collect("components/HomeScreen/HomeScreen.brs",[
 const catalog=collect("components/HomeScreen/SearchCatalog.brs",[
  "SearchViewContextChanged","RetireSearchTask","TakeOwnedSearchTask","RunSearch","LoadSearchPage",
  "OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","OnSearchErr","FinishSearchPageFailure",
- "SearchRowKey","MergeSearchPageRows"
+ "SearchRowKey","MergeSearchPageRows","SearchTypeFilterValue","SearchTypeFilterIndex","RenderSearchTypeTabs","HandleSearchTypeKey"
 ]);
 const helpers=[
  ...collect("source/ChannelUtilities.brs",["SafeStr"]),
@@ -57,11 +57,17 @@ function FixtureResponse(mode as String) as String
 end function
 `;
  write("source/ProviderFixture.brs",provider);
- write("components/HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="ExecuteSearch"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/></component>');
+ write("components/HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="ExecuteSearch"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/><children><Group id="catRow"/><Group id="liveCatOverlay"/><SearchScreen id="searchScreen" visible="false"/></children></component>');
  write("components/HomeProbe.brs",[...home,...catalog,...helpers,...api,read("components/HomeScreen/SearchRequestOwnerAdapter.brs"),fixture].join("\n"));
- const xml=read("components/SearchScreen/SearchScreen.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/SearchScreen.brs"/></component>');
- write("components/SearchScreen.xml",xml);
- write("components/SearchScreen.brs",read("components/SearchScreen/SearchScreen.brs"));
+ const xml=read("components/SearchScreen/SearchRequestOwner.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/SearchRequestOwner.brs"/></component>');
+ write("components/SearchRequestOwner.xml",xml);
+ write("components/SearchRequestOwner.brs",read("source/VodCatalogPageNumber.brs")+"\n"+read("components/SearchScreen/SearchRequestOwner.brs"));
+ const visualXml=read("components/SearchScreen/SearchScreen.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/components/SearchScreen.brs"/></component>');
+ write("components/SearchScreen.xml",visualXml);
+ write("components/SearchScreen.brs",read("source/VisualTheme.brs")+"\n"+read("components/SearchScreen/SearchScreen.brs"));
+ const frameXml=read("components/FocusFrame/FocusFrame.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/components/FocusFrame.brs"/></component>');
+ write("components/FocusFrame.xml",frameXml);
+ write("components/FocusFrame.brs",read("source/VisualTheme.brs")+"\n"+read("components/FocusFrame/FocusFrame.brs"));
  write("components/FixtureKeyboard.xml",'<component name="FixtureKeyboard" extends="Group"><interface><field id="title" type="string"/><field id="buttons" type="array"/><field id="text" type="string"/><field id="buttonSelected" type="integer" alwaysNotify="true"/><field id="close" type="boolean" onChange="CloseKeyboard"/><field id="wasClosed" type="boolean" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureKeyboard.brs"/></component>');
  write("components/FixtureKeyboard.brs",'sub CloseKeyboard()\n if m.top.close then m.top.wasClosed=true\nend sub\n');
  write("components/FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
@@ -93,7 +99,11 @@ end sub
    assert.equal(row.failed,undefined);
    assert.equal(row.dialogRetired,true,row.mode);
    assert.equal(row.taskRetired,true,row.mode);
-   assert.equal(row.children,0,row.mode);
+   assert.equal(row.children,3,row.mode);
+   assert.equal(row.screenVisible,true,row.mode);
+   assert.equal(row.initialAction,true,row.mode);
+   assert.equal(row.editAccessible,true,row.mode);
+   assert.equal(row.controlGeometry,true,row.mode);
    if(row.mode==="valid"){
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
@@ -103,7 +113,7 @@ end sub
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
    }else{
      assert.deepEqual(row.renderedIds,[]);
-     assert.equal(row.state,row.mode==="error"?"error":row.mode==="retired"?"loading":"ready");
+     assert.equal(row.state,row.mode==="error"?"error":row.mode==="retired"?"loading":"empty");
    }
    assert.equal(row.allocated,!["cancel","stale-dialog"].includes(row.mode));
    if(row.mode==="retired") assert.equal(row.stopped,true);

@@ -19,6 +19,7 @@ sub init()
     m.hardwareCompat1 = m.top.FindNode("hardwareCompat1")
     m.hardwareCompat2 = m.top.FindNode("hardwareCompat2")
     m.catRow    = m.top.FindNode("catRow")
+    m.searchScreen = m.top.FindNode("searchScreen")
     m.liveCatOverlay = m.top.FindNode("liveCatOverlay")
     m.fullPanelSlide = m.top.FindNode("fullPanelSlide")
     m.vodDetailOverlay = m.top.FindNode("vodDetailOverlay")
@@ -489,6 +490,9 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
             m.rawItems = [] : m.items = []
             m.gridIdx = 0 : m.rowOffset = 0
             m.gridState = "empty"
+            m.searchQuery = ""
+            m.region = "search_entry"
+            m.pendingEnter = false
         end if
         RenderHeader() : RenderCategories() : RenderGrid()
         return
@@ -2618,17 +2622,15 @@ sub RenderCategories()
     m.liveCatOverlay.visible = false
     nav = m.NAV[m.navIdx]
     m.catRow.visible = true
+    if m.searchScreen <> invalid then m.searchScreen.visible = nav.id = "search"
     if nav.id = "vivo"
         m.catRow.visible = false
         if m.region = "cats" then RenderLiveCategories()
         return
     end if
     if nav.id = "search"
-        if m.searchViewScopeBound = true and not SearchViewContextChanged() and SafeStr(m.searchQuery).Trim() <> ""
-            RenderSearchTypeTabs()
-        else
-            m.catRow.visible = false
-        end if
+        m.catRow.visible = false
+        RenderSearchTypeTabs()
         return
     end if
     if nav.id = "history" or nav.id = "settings"
@@ -3082,6 +3084,7 @@ sub RenderGrid()
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
             isHistory: nav.id = "history"
             isSearch: nav.id = "search"
+            searchPrompt: nav.id = "search" and SafeStr(m.searchQuery).Trim() = ""
             searchTypeFiltered: typeFilteredEmpty
             searchCodecFiltered: nav.id = "search" and CanRecoverFilteredSearch()
             isFilteredEmpty: m.gridState = "empty" and IsVodFilterContext() and m.vodFilter <> "all" and m.rawItems <> invalid and m.rawItems.Count() > 0
@@ -6358,12 +6361,8 @@ sub EnterContent()
     if m.region = "nav" and m.navCursor <> m.navIdx
         target = m.NAV[m.navCursor]
         if target.id = "search"
-            if m.searchSnapshot <> invalid and SearchSnapshotAvailable()
-                SetSection(m.navCursor)
-                return
-            end if
-            m.searchTargetIdx = m.navCursor
-            ShowSearchDialog()
+            SetSection(m.navCursor)
+            if m.region = "search_entry" then ShowSearchDialog()
             return
         else if target.id = "settings"
             settingsOwner = ResolveHomeSignalOwner("showSettings")
@@ -6387,6 +6386,8 @@ sub EnterContent()
     end if
     id = m.NAV[m.navIdx].id
     if id = "search"
+        m.region = "search_entry"
+        RenderRail() : RenderCategories() : RenderGrid()
         ShowSearchDialog()
         return
     else if id = "settings"
@@ -7243,7 +7244,7 @@ function HandleRemoteKey(key as String) as Boolean
     if m.NAV[m.navIdx].id = "vivo" and m.gridState = "ready" and not m.liveFullscreen
         if HandleLiveCategorySearchKey(key) then return true
     end if
-    if m.NAV[m.navIdx].id = "search" and m.searchViewScopeBound = true
+    if m.NAV[m.navIdx].id = "search"
         if HandleSearchTypeKey(key) then return true
     end if
     if key = "play" and (m.region = "grid" or m.region = "cats")

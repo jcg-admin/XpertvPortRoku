@@ -126,6 +126,8 @@ sub MakeCatalogEmptyState(model as Object)
         title.text = "Sin coincidencias con el filtro de códec"
     else if model.isFilteredEmpty = true
         title.text = "Sin coincidencias con el filtro actual"
+    else if model.searchPrompt = true
+        title.text = "Busca tus películas y series"
     else if model.isSearch = true
         title.text = "Sin resultados de búsqueda"
     else
@@ -146,6 +148,8 @@ sub MakeCatalogEmptyState(model as Object)
         sub_.text = "Presiona OK para cambiar el filtro global de códec a Todas."
     else if model.isFilteredEmpty = true
         sub_.text = "Cambia el filtro de códec para ver los títulos disponibles."
+    else if model.searchPrompt = true
+        sub_.text = "Selecciona Buscar títulos y escribe tu consulta."
     else if model.isSearch = true
         sub_.text = "Edita la consulta desde Buscar cuando no haya más resultados."
     else

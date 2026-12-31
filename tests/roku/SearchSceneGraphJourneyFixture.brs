@@ -4,6 +4,9 @@
 ' Los campos de escritura exclusiva de Dialog tampoco son modelados por brs.
 ' Las filas entregadas a RenderGrid son observadas; no se validan píxeles.
 sub init()
+    m.catRow = m.top.FindNode("catRow") : m.liveCatOverlay = m.top.FindNode("liveCatOverlay")
+    m.searchScreen = m.top.FindNode("searchScreen")
+    m.savedLiveCatIdx = 0
     m.NAV = [{id:"vod"},{id:"search"}]
     m.navIdx = 0 : m.navCursor = 1 : m.region = "nav"
     m.searchViewScopeBound = false
@@ -21,6 +24,8 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     m.global.fixtureMode = mode
     m.global.fixtureTask = invalid
     EnterContent()
+    initialAction = m.searchScreen.visible and m.navIdx=1 and m.region="search_entry" and m.searchScreen.GetChildCount()=2
+    if initialAction then initialAction = m.searchScreen.GetChild(0).GetChild(2).text="Buscar títulos"
     dlg = m.searchDlg
     if dlg = invalid then return {failed:"keyboard not created"}
     dlg.text = "movie"
@@ -41,13 +46,43 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         old.rawResp = FixtureResponse("valid")
         old.error = "late error"
     end if
-    return {mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
+    ' Geometría de controles reales, sin captura de píxeles del Roku físico.
+    controlGeometry = m.searchScreen.visible and not m.catRow.visible
+    count = m.searchScreen.GetChildCount()
+    if m.searchQuery <> invalid and m.searchQuery <> ""
+        controlGeometry = controlGeometry and count=5
+        if count=5
+            priorEnd=0
+            for index=0 to 3
+                control=m.searchScreen.GetChild(index)
+                area=control.GetChild(0)
+                if control.translation[0]<priorEnd or area.height<>56 then controlGeometry=false
+                priorEnd=control.translation[0]+area.width
+            end for
+            hint=m.searchScreen.GetChild(4)
+            controlGeometry=controlGeometry and hint.translation[0]>=priorEnd and hint.translation[0]+hint.width<=1500
+        end if
+    else
+        controlGeometry=controlGeometry and count=2
+    end if
+    editAccessible = true
+    if mode="cancel" or mode="stale-dialog"
+        editAccessible = m.region = "search_entry" and HandleSearchTypeKey("OK") and m.searchDlg<>invalid
+        if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
+    else if mode="valid"
+        editAccessible = HandleSearchTypeKey("up") and m.region="search_filters"
+        editAccessible = HandleSearchTypeKey("left") and m.region="search_entry" and editAccessible
+        editAccessible = HandleSearchTypeKey("OK") and m.searchDlg<>invalid and editAccessible
+        if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
+        editAccessible = editAccessible and m.items.Count()=2 and m.searchQuery="movie"
+    end if
+    return {editAccessible:editAccessible,initialAction:initialAction,screenVisible:m.searchScreen.visible,controlGeometry:controlGeometry,mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
 end function
 
 function HistorySearchSuggestions() as Object
     return []
 end function
-function SearchSnapshotAvailable() as Boolean
+function RestoreSearchNavigation() as Boolean
     return false
 end function
 sub RetireCatalogItemTask()
@@ -58,8 +93,6 @@ end function
 sub RenderHeader()
 end sub
 sub RenderRail()
-end sub
-sub RenderCategories()
 end sub
 sub RenderGrid()
     m.renderedIds = []
@@ -84,4 +117,7 @@ sub ShowUiNotice(message as String)
 end sub
 function Api_LicenseGone(detail as Dynamic) as Boolean
     return false
+end function
+function GRID_COLS() as Integer
+    return 5
 end function
