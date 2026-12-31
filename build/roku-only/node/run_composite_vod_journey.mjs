@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 /** Verifica juntos el cierre Home, persistencia y retiro de transporte VOD. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -28,7 +29,7 @@ const parts=[
 const temp=mkdtempSync(join(tmpdir(),"xpr-composite-vod-"));
 try {
     const script=join(temp,"Probe.brs");
-    writeFileSync(script,parts.join("\n"));
+    writeFileSync(script,parts.join("\n"));addLivePreviewOwnerFixture(script);
     const result=runDirectedBrs(brs,["-r",temp,script],{encoding:"utf8",timeout:15000});
     assert.ifError(result.error);
     assert.equal(result.status,0,result.stderr);

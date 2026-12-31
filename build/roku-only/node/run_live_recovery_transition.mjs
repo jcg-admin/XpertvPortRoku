@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -38,7 +39,7 @@ if (recovery.includes("sub CompleteLiveRecoveryFailure(")) {
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-recovery-transition-"));
 try {
   const program = join(dir, "probe.brs");
-  writeFileSync(program, parts.join("\n"));
+  writeFileSync(program, parts.join("\n"));addLivePreviewOwnerFixture(program);
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

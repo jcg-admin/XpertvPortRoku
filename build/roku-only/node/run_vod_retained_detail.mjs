@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
@@ -23,7 +24,7 @@ try {
  const script=join(work,"Probe.brs");
  const body=[...required.map(routine),...optional.map(([n,f])=>routine(n)??f)].join("\n")
    .replaceAll('CreateObject("roSGNode", "Timer")',"FixtureTimer()");
- writeFileSync(script,[body,...["VodRetainedDetailFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
+ writeFileSync(script,[body,...["VodRetainedDetailFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));addLivePreviewOwnerFixture(script);
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
  console.log(result.stdout);

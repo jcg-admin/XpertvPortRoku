@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -53,7 +54,7 @@ code.push(`function CheckFavoriteStorageLegacyBaseline() as Boolean\nreturn ${ph
  `function CheckLiveDescriptorMalformed() as Boolean\nreturn ${phase==="live-descriptor-green"}\nend function`,
  `function CheckVodPreservation() as Boolean\nreturn ${phase.startsWith("preservation-")}\nend function`);
 const dir=mkdtempSync(join(tmpdir(),"xpr-vod-fav-"));
-try{code.push(...catalogRowContextSupport(source,code));code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));
+try{code.push(...catalogRowContextSupport(source,code));code.push(...liveCatalogCacheFunctions(source,code));const f=join(dir,"probe.brs");writeFileSync(f,code.join("\n"));addLivePreviewOwnerFixture(f);
 const r=runDirectedBrs(brs,["-r",dir,f],{encoding:"utf8",timeout:15000});
 assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
 if(phase.startsWith("storage-owner-")) {

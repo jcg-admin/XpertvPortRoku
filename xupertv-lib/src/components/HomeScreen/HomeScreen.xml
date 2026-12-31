@@ -40,6 +40,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalService/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LivePlaybackRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveRemoteNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/LivePreviewOwnerAdapter.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveCategorySearch.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchRequestOwnerAdapter.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchCatalog.brs" />
@@ -252,6 +253,7 @@
       </AppIdentityLabel>
     </Group>
 
+    <LiveScreen id="liveScreen" visible="false" />
     <Group id="liveCatOverlay" visible="false" />
     <Animation id="fullPanelSlide" duration="0.18" easeFunction="outQuad">
       <Vector2DFieldInterpolator key="[0.0,1.0]" keyValue="[[-52.0,0.0],[0.0,0.0]]"

@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
@@ -58,7 +59,7 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Catalog grid direction\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [...program, read("tests/roku/GridDirectionTests.brs"),
-    read("tests/roku/check_value.brs")].join("\n"));
+    read("tests/roku/check_value.brs")].join("\n"));addLivePreviewOwnerFixture(entry);
   const result = runDirectedBrs(interpreter, ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

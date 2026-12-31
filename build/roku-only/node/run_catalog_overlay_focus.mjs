@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {sceneMember} from "./scene_source_locator.mjs";
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
@@ -21,7 +22,7 @@ try {
     readFileSync(sceneMember(source,"SceneOverlayNavigation.brs"), "utf8"),
     ...["CatalogOverlayFocusFixture.brs", "check_value.brs"].map(
       name => readFileSync(new URL(name, fixtures), "utf8"))
-  ].join("\n"));
+  ].join("\n"));addLivePreviewOwnerFixture(entry);
   const result = runDirectedBrs(brs, ["-r", root, entry], {encoding: "utf8", timeout: 15000});
   console.log(result.stdout);
   assert.equal(result.status, 0, result.stderr);

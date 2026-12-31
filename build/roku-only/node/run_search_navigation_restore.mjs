@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {searchRequestOwnerFixture} from "./live_catalog_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -40,7 +41,7 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-search-restore-"));
 try{
   parts.push(...liveCatalogCacheFunctions(source,parts));
   parts.push(...searchRequestOwnerFixture(parts));
-  const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
+  const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));addLivePreviewOwnerFixture(script);
   const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");process.stdout.write(r.stdout);
   if (providerContext) {

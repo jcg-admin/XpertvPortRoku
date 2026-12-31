@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -19,10 +20,10 @@ code.push(routine(scope,"IsWatchScope"),routine(scope,"WatchContextId"));
 const work=mkdtempSync(join(tmpdir(),"xpr-live-last-owner-"));
 try {
  const script=join(work,"Probe.brs");
- writeFileSync(script,[...code,`function IncludeDirectLiveOwner() as Boolean\nreturn ${phase.startsWith("direct-")}\nend function`,`function IncludeConfirmedHistory() as Boolean\nreturn ${phase.startsWith("history-")}\nend function`,...["LiveLastChannelOwnerFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+ writeFileSync(script,[...code,`function IncludeDirectLiveOwner() as Boolean\nreturn ${phase.startsWith("direct-")}\nend function`,`function IncludeConfirmedHistory() as Boolean\nreturn ${phase.startsWith("history-")}\nend function`,...["LiveLastChannelOwnerFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));addLivePreviewOwnerFixture(script);
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase==="direct-red"?[...Array(10).fill("PASS"),...Array(5).fill("FAIL")]:phase==="history-red"?[...Array(11).fill("PASS"),"FAIL","FAIL"]:Array(phase==="direct-green"?15:phase==="history-green"?13:10).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase==="direct-red"?[...Array(10).fill("PASS"),...Array(5).fill("FAIL")]:phase==="history-red"?[...Array(11).fill("PASS"),"FAIL","FAIL"]:Array(phase==="direct-green"?17:phase==="history-green"?13:10).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
