@@ -11,7 +11,7 @@ sub Main()
     check_value("Explicit rejected family and HD probe preserve rejection", false, Hardware_VariantSupported({avc:false,avc1080:false}, avc, 1080))
     check_value("Positive AVC family and probe preserve HD eligibility", true, Hardware_VariantSupported({avc:true,avc1080:true}, avc, 1080))
     variants = [{codec:avc,height:2160},{codec:avc,height:1080}]
-    check_value("Unconfirmed UHD remains eligible for a real native attempt", 0, FindNextDirectVodVariant(variants,-1,{avc:true}))
+    check_value("Unconfirmed UHD remains eligible for a real native attempt", 0, FindNextDirectVodVariant([variants[0]],-1,{avc:true}))
     check_value("Verified model ceiling falls back to delivered HD", 1, FindNextDirectVodVariant(variants,-1,{model:"3900X",avc:true}))
     print "FAILURES=";m.failures
 end sub

@@ -1,9 +1,12 @@
 function FindNextDirectVodVariant(variants as Object, currentIndex as Integer, hardware as Object) as Integer
-    ' Sólo descartar alternativas con incompatibilidad comprobada.
+    ' Mantener el orden dentro de cada clase y no repetir índices retirados.
+    firstUnknown = -1
     for nextIndex = currentIndex + 1 to variants.Count() - 1
         candidate = variants[nextIndex]
         codec = SafeStr(candidate.codec)
-        if Hardware_VariantSupported(hardware, codec, candidate.height) <> false then return nextIndex
+        support = Hardware_VariantSupported(hardware, codec, candidate.height)
+        if support = true then return nextIndex
+        if support = invalid and firstUnknown < 0 then firstUnknown = nextIndex
     end for
-    return -1
+    return firstUnknown
 end function
