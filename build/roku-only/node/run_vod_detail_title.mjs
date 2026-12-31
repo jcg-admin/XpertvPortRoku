@@ -33,7 +33,7 @@ try {
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
   const artworkUrls = read("components/HomeScreen/CatalogPosterArtwork.brs").match(/^function ImageUrlsForItem\([^\n]*\)[\s\S]*?^end function/m)[0];
   const scopeCheck = read("source/WatchPersistence/WatchPersistenceContext.brs").match(/^function IsWatchScope\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function THEME_/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -43,7 +43,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
-  else assert.deepEqual(outcomes, Array(cards ? 22 : 48).fill("PASS"));
+  else assert.deepEqual(outcomes, Array(cards ? 22 : 51).fill("PASS"));
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

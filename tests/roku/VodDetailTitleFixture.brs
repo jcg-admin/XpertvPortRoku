@@ -16,6 +16,7 @@ sub Main()
     CheckTechnicalEpisodePattern()
     CheckEpisodeProgressMarker()
     CheckHorizontalSeasonGeometry()
+    if IncludeSeasonOptionLabels() then CheckSeasonOptionLabels()
     CheckDetailPosterBorder()
     CheckCinematicDetail()
     CheckCatalogCodecBadge()
@@ -615,4 +616,42 @@ sub CheckHorizontalEpisodeCards()
     check_value("Back from episode ficha restores the same horizontal row and card without playback", true, m.vodDetailMode = "series" and m.vodDetailRegion = "episodes" and m.vodDetailSeasonIdx = 0 and m.vodDetailEpisodeIdx = 5 and m.playRequests = 0 and EpisodeCardThumbs().Count() = 5)
     HandleVodDetailKey("back")
     check_value("Back from series retains the existing close action without playback", true, m.closeRequests = 1 and m.playRequests = 0)
+end sub
+
+sub CheckSeasonOptionLabels()
+    series = {name:"Serie sintética",contentId:"root"}
+    m.vodDetailSeries=series : m.vodDetailItem=series : m.vodDetailData=invalid
+    m.vodDetailMode="series" : m.vodDetailRegion="seasons"
+    m.vodDetailLoading=false : m.vodDetailSeasonIdx=0 : m.vodDetailEpisodeIdx=0
+    m.vodDetailSeasons=[{key:"1",seasonId:"season-a",episodes:[]},{key:"01",seasonId:"season-b",episodes:[]},{key:"2",seasonId:"season-c",episodes:[]},{key:"3",seasonId:"season-d",episodes:[]},{key:"4",seasonId:"season-e",episodes:[]},{key:"1",seasonId:"season-f",episodes:[]}]
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    labels=[]
+    for each child in m.vodDetailOverlay.children
+        if Type(child.text)="String" or Type(child.text)="roString"
+            if Left(child.text,10)="Temporada " then labels.Push(child.text)
+        end if
+    end for
+    check_value("Distinct normalized season numbers receive stable option positions", "Temporada 1 · opción 1 de 3,Temporada 1 · opción 2 de 3,Temporada 2,Temporada 3,Temporada 4",labels.Join(","))
+    m.vodDetailSeasonIdx=5
+    RenderVodDetail()
+    labels=[] : focused=false
+    for each child in m.vodDetailOverlay.children
+        if Type(child.text)="String" or Type(child.text)="roString"
+            if Left(child.text,10)="Temporada " then labels.Push(child.text)
+        end if
+        if child.kind="FocusFrame" and child.translation[1]=570 then focused=child.translation[0]=1392
+    end for
+    check_value("Option numbering spans the entire rail without changing focus or identity",true,labels.Join(",")="Temporada 1 · opción 2 de 3,Temporada 2,Temporada 3,Temporada 4,Temporada 1 · opción 3 de 3" and focused and m.vodDetailSeasons[m.vodDetailSeasonIdx].seasonId="season-f")
+    m.vodDetailSeasons=[{key:"1",seasonId:"same",episodes:[]},{key:"01",seasonId:"same",episodes:[]},{key:"2",seasonId:"another",episodes:[]}]
+    m.vodDetailSeasonIdx=0
+    RenderVodDetail()
+    labels=[]
+    for each child in m.vodDetailOverlay.children
+        if Type(child.text)="String" or Type(child.text)="roString"
+            if Left(child.text,10)="Temporada " then labels.Push(child.text)
+        end if
+    end for
+    check_value("Repeated ID alone does not invent another option","Temporada 1,Temporada 1,Temporada 2",labels.Join(","))
+
 end sub

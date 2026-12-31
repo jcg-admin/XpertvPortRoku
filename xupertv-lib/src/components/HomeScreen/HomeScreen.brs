@@ -4554,6 +4554,22 @@ sub RenderVodSeriesDetail(g as Object)
     end if
     seasonViewport = ResolveVodEpisodeCardViewport(m.vodDetailSeasons.Count(),m.vodDetailSeasonIdx,2)
     firstSeason = seasonViewport.first : lastSeason = seasonViewport.last
+    ' Numerar opciones por identidad dentro de la lista completa, no sólo
+    ' las filas visibles. Dos IDs distintos pueden declarar el mismo número.
+    seasonOptions = {}
+    for each candidate in m.vodDetailSeasons
+        candidateNumber = CanonicalVodNumber(VodVisibleNumber(SafeStr(candidate.key),candidate.seasonId))
+        if candidateNumber <> "" and HasPlayableEpisodeId(candidate.seasonId)
+            if seasonOptions[candidateNumber] = invalid
+                choices = {}
+                choices.SetModeCaseSensitive()
+                seasonOptions[candidateNumber] = choices
+            end if
+            choices = seasonOptions[candidateNumber]
+            candidateId = SafeStr(candidate.seasonId)
+            if not choices.DoesExist(candidateId) then choices[candidateId] = choices.Count()+1
+        end if
+    end for
     for i = firstSeason to lastSeason
         x = 104 + (i - firstSeason) * 322
         focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
@@ -4569,8 +4585,18 @@ sub RenderVodSeriesDetail(g as Object)
         seasonLabel = "Temporada sin número"
         group = m.vodDetailSeasons[i]
         if group.key = "" and group.seasonId = invalid then seasonLabel = "Episodios"
-        number = VodVisibleNumber(SafeStr(group.key), group.seasonId)
-        if number <> "" then seasonLabel = "Temporada " + number
+        number = CanonicalVodNumber(VodVisibleNumber(SafeStr(group.key), group.seasonId))
+        if number <> ""
+            seasonLabel = "Temporada " + number
+            choices = seasonOptions[number]
+            if choices <> invalid and HasPlayableEpisodeId(group.seasonId)
+                optionNumber = choices[SafeStr(group.seasonId)]
+                if choices.Count() > 1 and optionNumber <> invalid
+                    seasonLabel += " · opción " + optionNumber.ToStr() + " de " + choices.Count().ToStr()
+                    label.wrap = true : label.maxLines = 2
+                end if
+            end if
+        end if
         label.text = seasonLabel : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
     end for
