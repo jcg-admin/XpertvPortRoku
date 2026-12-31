@@ -1135,3 +1135,38 @@ aún un artefacto ni una CI integral nueva. QA conserva la
 revisión independiente por OID, Build los controles técnicos
 y PM/BA los criterios existentes. RTM VISTA PREVIA, admisión y
 cualificación independientes. No se reconstruye LAB-0030.
+
+Recepción integral local LAB-0030 y construcción LAB-0031
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: en LAB-0030, versión 2.0.73, corte
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``, la campaña
+Roku local independiente concluyó PASS. Se registraron 221
+fases dirigidas, 5337 marcadores crudos y replay histórico
+362/362 en su población separada. No sumar marcadores y
+replay como cobertura única. Verificación pública local PASS,
+Git Gate 117/117 y dos construcciones byte-idénticas PASS.
+No se acredita comportamiento físico ni CI hospedada.
+
+LAB-0031, versión 2.0.74, corte
+``29356a0c37ae383d9b278d6e2438766ac890af0d``: construcción
+técnica privada PASS. CI pública exacta y campaña Roku local
+seguían en ejecución al registrar. En esa fuente, 50ce851f
+corrige la propiedad de la transferencia entre temporadas
+ante cambio de proveedor (H21, RED 85 PASS/5 FAIL, GREEN
+90/90). Los terminales obsoletos no pueden cerrar reproducción
+de un contexto sucesor. No acredita un cambio de episodio
+físico.
+
+a3796da0 documenta la diferencia entre indisponibilidad de
+credenciales Git y filtro de alcance de integración ordinaria:
+:doc:`../engineering/ci-cd`. El carril requiere credencial
+administrada, publicación de referencia temporal exacta,
+revisión especializada del rango y CI hospedada; no se
+cambian permisos ni se omite G01/G02. La publicación
+y CI hospedada de los cortes de laboratorio siguen pendientes.
+
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. PM/BA conservan RTM VISTA PREVIA,
+H01–H38, las 27 etiquetas y 19 claves y los artefactos
+anteriores. Este registro posterior no cambia ningún ZIP.
