@@ -2079,3 +2079,46 @@ LAB-0047 2.0.90 permanece en preparación, aún sin
 construcción acreditada al registrar. RTM VISTA PREVIA,
 admisión y aceptación no otorgadas; no promover.
 No se publican capturas ni localizadores privados.
+
+Corrección de frontera de identidad de catálogo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: sobre el reporte físico LAB-0046, el incremento
+local 19944c17/4888c263 conserva en Home el ticket de
+página admitido, enlazado a nodo y generación, y
+elimina la dependencia de lectura terminal del ticket
+desde el componente retirado. Captura una sola vez
+scope, contexto técnico y clave de caché coherentes
+con la fórmula persistida vigente; rechaza divergencia
+posterior. El retiro y una reentrada de Load no
+sobrescriben un sucesor. Diagnóstico categórico de la
+frontera, sin introducir reintento automático ni
+relajar aislamiento.
+
+Se reprodujo localmente que la transición scope/clave
+de caché inválidos a válidos diferencia el comportamiento
+de 0040 frente a 0043/0046 en el escenario caracterizado.
+En la renovación normal, sin embargo, se retira el
+propietario anterior. Por tanto, no se acredita que
+la transición sea la causa física del context_changed
+reportado. Mantener hipótesis e instrumentación
+sanitizadas separadas de los resultados demostrados.
+
+c9e82f47 caracteriza transferencia del ticket mediante
+llamadas SceneGraph reales del simulador y callbacks
+diferidos. QA dirigida wire 115/115, identidad 36/36
+y vecinos 95/95, 47/47 y 57/57 PASS en poblaciones
+distintas; f5a25c51 incorpora ambos controles de
+frontera al carril Roku existente. No equivale a
+evaluación de firmware ni del proveedor real.
+
+Catalog/Library, Portal/Network y QA conservan el
+P0 físico de disponibilidad. DoD técnico del sucesor:
+campaña exacta, negativos de identidad/contexto/cache,
+propiedad/retirement, reentrada y control diferencial
+Live; cierre funcional por repetición física de las
+cuatro categorías. LAB-0047 2.0.90 continúa en
+preparación, sin construcción acreditada al registrar.
+Menú sigue independiente pendiente de QA; H23/H30 y
+conteos de Historial no reciben nueva adjudicación.
+RTM VISTA PREVIA, admisión/aceptación no otorgadas.
