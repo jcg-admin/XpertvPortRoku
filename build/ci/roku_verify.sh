@@ -265,6 +265,7 @@ run_directed run_search_screen_owner green
 run_directed run_search_codec_recovery green
 run_directed run_search_scenegraph_journey green
 run_directed run_episodic_persistence_journey green
+run_directed run_episodic_persistence_journey boundary-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore provider-context-green
 run_directed run_search_navigation_restore inflight
