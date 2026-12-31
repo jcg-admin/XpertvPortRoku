@@ -22,10 +22,13 @@ function CatalogPageProbeCode(page as Dynamic, present = true as Boolean) as Int
 end function
 
 function CatalogPageProbeText(code as Dynamic) as String
-    if Type(code) <> "Integer" and Type(code) <> "roInt" then return "-"
-    raw% = code
+    kind = LCase(Type(code))
+    if kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" and kind <> "float" and kind <> "rofloat" and kind <> "double" and kind <> "rodouble" and kind <> "rointrinsicdouble" then return "-"
+    numeric# = code
+    if not (numeric# >= 10000# and numeric# <= 170000#) then return "-"
+    raw% = numeric#
+    if raw% <> numeric# then return "-"
     if raw% = 170000 then return "_"
-    if raw% < 10000 or raw% > 169999 then return "-"
     names = ["I","i","j","L","l","F","f","D","d","x","S","s","N","B","b","O"]
     index = Int(raw% / 10000)
     value = raw% - index * 10000
@@ -42,7 +45,7 @@ function CatalogPageProbeSummary(trace as Dynamic, compact = false as Boolean) a
     if compact
         identityStage = "identityOut"
         if trace.identityOut = invalid then identityStage = "identity"
-        stages = ["load",identityStage,"wire","configure","stored","homeAppend","getIn","getOut","childTerminal","take","match"]
+        stages = ["load",identityStage,"create","wire","configure","stored","homeAppend","getIn","getOut","childTerminal","take","match"]
     end if
     for each stage in stages
         if trace[stage] <> invalid
@@ -53,10 +56,13 @@ function CatalogPageProbeSummary(trace as Dynamic, compact = false as Boolean) a
     end for
     for each flag in ["owner","bindingOwner","generation","context"]
         labels = {owner:"O",bindingOwner:"V",generation:"G",context:"K"}
-        if Type(trace[flag]) = "Boolean"
+        value = trace[flag]
+        flagKind = LCase(Type(value))
+        if flagKind = "roboolean" then value = value.GetBoolean()
+        if Type(value) = "Boolean"
             suffix = "-"
-            if trace[flag] then suffix = "+"
-            if not compact or not trace[flag]
+            if value then suffix = "+"
+            if not compact or not value
                 if summary <> "" then summary += " "
                 summary += labels[flag]+suffix
             end if

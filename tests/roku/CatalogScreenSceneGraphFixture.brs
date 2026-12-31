@@ -149,7 +149,7 @@ sub CheckCatalogPageProbe()
         trace=m.vodPageProbeFailure
         argument=sample.kind
         if sample.argument<>invalid then argument=sample.argument
-        check_value("Probe identifies first divergent boundary without admitting malformed page",true,m.fixtureErrorDetail="context_changed" and m.vodPageIdentityMismatch="identity_page-type" and m.items.Count()=0 and trace="L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:"+sample.kind+" g:"+sample.kind+" E:I1 T:"+sample.kind+" M:"+argument)
+        check_value("Probe identifies first divergent boundary without admitting malformed page",true,m.fixtureErrorDetail="context_changed" and m.vodPageIdentityMismatch="identity_page-type" and m.items.Count()=0 and trace="L:I1 i:I1 C:I1 W:I1 F:I1 B:I1 A:I1 G:"+sample.kind+" g:"+sample.kind+" E:I1 T:"+sample.kind+" M:"+argument)
         check_value("Probe strips payload and private values",true,Instr(1,trace,"SECRET")=0 and Instr(1,trace,"123456")=0 and Len(trace)<100)
     end for
     PrepareSceneCatalog(1,"deferred")
