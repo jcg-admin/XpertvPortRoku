@@ -2694,31 +2694,25 @@ function VodMenuSourcePending() as Boolean
 end function
 
 function GetAudioChoices() as Object
+    if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return [{kind:"pending",label:"Actualizando pistas…",active:false}]
     if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando pistas…", active:false}]
     items = []
     at = invalid
     if m.video <> invalid then at = m.video.availableAudioTracks
-    curTrack = ""
-    if m.osdMode = "vod"
-        curTrack = ResolveEffectiveNativeAudioTrack(m.video, false)
-    else
-        curTrack = GetActiveAudioTrackId()
-    end if
+    ' La solicitud de pista no acredita la pista efectiva en ningún medio.
+    curTrack = ResolveEffectiveNativeAudioTrack(m.video, false)
     if Type(at) = "roArray"
         identityCounts = CreateObject("roAssociativeArray")
         identityCounts.SetModeCaseSensitive()
-        if m.osdMode = "vod"
-            for each track in at
-                trackId = NativeAudioTrackId(track)
-                if trackId <> ""
-                    if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
-                    identityCounts[trackId] += 1
-                end if
-            end for
-        end if
+        for each track in at
+            trackId = NativeAudioTrackId(track)
+            if trackId <> ""
+                if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
+                identityCounts[trackId] += 1
+            end if
+        end for
         varTokens = invalid
         useOrdinalMetadata = false
-        matchedAny = false
         idx = 0
         for each t in at
             tid = NativeAudioTrackId(t)
@@ -2745,12 +2739,10 @@ function GetAudioChoices() as Object
                 end if
                 if lbl = "" then lbl = "Audio " + (idx + 1).ToStr()
                 isAct = (tid <> "" and tid = curTrack)
-                if isAct then matchedAny = true
                 items.Push({ kind: "native", trackId: tid, label: lbl, active: isAct })
             end if
             idx = idx + 1
         end for
-        if m.osdMode <> "vod" and curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
     ' Dos pistas del mismo idioma pueden ser independientes. Mostrar un
     ' ordinal de presentación sin cambiar la identidad de selección.
@@ -3080,30 +3072,28 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
     end if
     if it.kind = "native" and SafeStr(it.trackId) <> ""
         requested = SafeStr(it.trackId)
+        ' El inventario vigente es la autoridad también al cambiar de canal.
+        if m.video = invalid then return
+        if m.osdMode = "live" and (m.video.content = invalid or m.acceptLiveVideoEvents = false) then return
+        tracks = m.video.availableAudioTracks
+        if Type(tracks) <> "roArray" then return
+        matches = 0
+        for each track in tracks
+            if NativeAudioTrackId(track) = requested then matches += 1
+        end for
+        if matches <> 1 then return
         if m.osdMode = "vod"
-            ' El menú puede haber quedado abierto mientras cambió el inventario.
-            if m.video = invalid then return
-            tracks = m.video.availableAudioTracks
-            if Type(tracks) <> "roArray" then return
-            matches = 0
-            for each track in tracks
-                if NativeAudioTrackId(track) = requested then matches += 1
-            end for
-            if matches <> 1 then return
             m.vodDeferredSourceChoice = invalid
             RememberNativeAudioRequest(requested)
         end if
         m.manualAudioSet = true
         m.video.audioTrack = requested
         prefix = "Audio: "
-        if m.osdMode = "vod"
-            ' audioTrack es la solicitud; sólo currentAudioTrack acredita la pista efectiva.
-            effective = m.video.currentAudioTrack
-            fieldType = Type(effective)
-            if (fieldType <> "String" and fieldType <> "roString") or effective <> requested
-                prefix = "Audio solicitado: "
-            end if
-        end if
+        ' El campo de solicitud no demuestra una salida efectiva.
+        effective = m.video.currentAudioTrack
+        effectiveId = NativeAudioFieldText(effective)
+        if Type(effective) = "roAssociativeArray" then effectiveId = NativeAudioTrackId(effective)
+        if effectiveId <> requested then prefix = "Audio solicitado: "
         FlashAV(prefix + SafeStr(it.label))
     else if it.kind = "tsidx" and it.idx <> invalid and m.tsSelectable = true
         if m.osdMode = "vod"

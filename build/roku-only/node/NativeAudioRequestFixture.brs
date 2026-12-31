@@ -28,9 +28,11 @@ sub Main()
     ApplyAudioChoice(english)
     check_value("A pending source accepts no stale request or notice", true, m.video.audioTrack = "original" and m.notice = "")
     m.osdMode = "live"
+    m.video.content = {}
+    m.acceptLiveVideoEvents = true
     m.video.currentAudioTrack = "original"
     ApplyAudioChoice(english)
-    check_value("Live retains existing manual feedback", true, m.video.audioTrack = "eng" and m.notice = "Audio: Inglés")
+    check_value("Live clearly separates manual request from effective report", true, m.video.audioTrack = "eng" and m.notice = "Audio solicitado: Inglés")
     if CheckNativeAudioOwnership()
         m.osdMode = "vod"
         m.probeTask = invalid

@@ -15,7 +15,7 @@ sub Main()
     check_value("Matching native ID selects exactly its own row", true, rows[1].active and not rows[0].active)
     m.video.currentAudioTrack = ""
     rows = GetAudioChoices()
-    check_value("Missing effective identity retains existing default", true, rows[0].active and not rows[1].active)
+    check_value("Missing effective identity confirms neither Live track", true, not rows[0].active and not rows[1].active)
     if CheckAudioMenuRoster() then CheckReusedAudioRosterLabels()
     print "FAILURES="; m.failures.ToStr()
 end sub

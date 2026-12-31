@@ -1,8 +1,11 @@
 sub OnCurrentAudioTrack(event as Object)
-    if m.osdMode <> "vod" then return
-    state = m.vodPlaybackState
-    if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
-    if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    if m.osdMode <> "vod" and m.osdMode <> "live" then return
+    if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return
+    if m.osdMode = "vod"
+        state = m.vodPlaybackState
+        if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    end if
     if m.video = invalid or m.video.content = invalid then return
     src = event.GetRoSGNode()
     if src = invalid then return
@@ -14,6 +17,10 @@ sub OnCurrentAudioTrack(event as Object)
     end if
     ' Un aviso antiguo no confirma la selección vigente; sólo proyectar el Video.
     if event.GetData() <> m.video.currentAudioTrack then return
+    if m.osdMode = "live"
+        if m.menuOpen = true then RenderPlayerMenu()
+        return
+    end if
     preference = m.nativeAudioPreference
     if preference <> invalid
         if preference.confirmed = true and OwnsNativeAudioPreference(preference) and preference.attempt = m.audioMenuPlaybackSerial
@@ -45,6 +52,7 @@ sub OnCurrentAudioTrack(event as Object)
 end sub
 
 sub OnAvailableAudioTracks(event as Object)
+    if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return
     if m.osdMode = "vod"
         state = m.vodPlaybackState
         if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return

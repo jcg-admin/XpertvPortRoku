@@ -142,7 +142,7 @@ sub CheckEffectiveAudioSummary()
     m.menuMode = "live"
     m.audio = [{kind:"native",label:"Inglés"}]
     rows = BuildPlayerMenuRows()
-    check_value("Live preserves legacy default summary", "Por defecto", rows[1].val)
+    check_value("Live native inventory without an effective report is unconfirmed", "Idioma no confirmado", rows[1].val)
 end sub
 
 sub CheckDirectLiveMenu()
