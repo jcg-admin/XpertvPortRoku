@@ -222,5 +222,38 @@ sub Main()
     ClosePlayer()
     OnControlChanged({data:m.player.control,GetData:ReadControl})
     check_value("Pending seek cannot manufacture return progress",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
+    if CheckTerminalReturn() then CheckTerminalReturnJourney()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckTerminalReturnJourney()
+    ArrangeJourney()
+    m.video.state = "error"
+    m.video.position = 99
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    ClosePlayer()
+    check_value("Return from mature error preserves only confirmed progress",true,m.registry.writes=2 and ParseJson(m.registry.raw)[0].position=82)
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Failed renderer return consumes the existing sample once",true,m.registry.writes=2 and m.vodWatchProgressConfirmed=invalid and m.video.content=invalid)
+    ArrangeJourney()
+    m.video.state = "error"
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.audioMenuPlaybackSerial += 1
+    ClosePlayer()
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Retired error owner cannot save prior attempt",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
+    ArrangeJourney()
+    m.video.state = "error"
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.fixtureScope = "v1:" + String(64,"b")
+    ClosePlayer()
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Retired context cannot save a terminal sample",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
+    ArrangeJourney()
+    m.video.state = "error"
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.vodWatchProgressConfirmed = invalid
+    ClosePlayer()
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Unconfirmed failed renderer cannot manufacture return progress",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
 end sub

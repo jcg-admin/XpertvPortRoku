@@ -17,6 +17,7 @@ const progress=(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+rea
     .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()")
     .replace('CreateObject("roDateTime").AsSeconds()', "FixtureReturnNow()");
 const parts=[
+    `function CheckTerminalReturn() as Boolean\nreturn ${phase !== "red"}\nend function`,
     routine(home,"ClosePlayer"),
     routine(home,"RetireVodRetainedPauseTimer"),
     ...["OnControlChanged","QueueVodPausedSourceChoice","ResumeDeferredVodSourceChoice","SetVodPlaybackState"].map(name=>routine(player,name)),
@@ -33,6 +34,6 @@ try {
     assert.equal(result.status,0,result.stderr);
     assert.equal(result.stderr,"");
     process.stdout.write(result.stdout);
-    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "red" ? [...Array(16).fill("PASS"),"FAIL","FAIL","PASS","PASS"] : Array(20).fill("PASS"));
-    assert.match(result.stdout, phase === "red" ? /FAILURES= 2/ : /FAILURES= 0/);
+    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "terminal-red" ? [...Array(20).fill("PASS"),"FAIL","FAIL","PASS","PASS","PASS"] : phase === "red" ? [...Array(16).fill("PASS"),"FAIL","FAIL","PASS","PASS"] : Array(25).fill("PASS"));
+    assert.match(result.stdout, phase === "terminal-red" ? /FAILURES= 2/ : phase === "red" ? /FAILURES= 2/ : /FAILURES= 0/);
 } finally {rmSync(temp,{recursive:true,force:true});}
