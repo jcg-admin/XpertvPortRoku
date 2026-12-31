@@ -4597,6 +4597,11 @@ sub RenderVodSeriesDetail(g as Object)
         watchSeasonId = SafeStr(season.seasonId)
         watchRecords = ReadVodWatchSnapshot()
     end if
+    seriesArtwork = {}
+    seriesArtwork.SetModeCaseSensitive()
+    for each url in ImageUrlsForItem(item)
+        seriesArtwork[url] = true
+    end for
     for i = firstEp to lastEp
         ep = eps[i]
         card = VodEpisodeCardGeometry(i-firstEp)
@@ -4612,10 +4617,28 @@ sub RenderVodSeriesDetail(g as Object)
         thumb = g.CreateChild("Poster")
         thumb.translation = [x+10,y+10]
         panorama = VodPanoramicSources(ep)
+        ' La misma cadena puede pasar de una panorámica a una portada vertical.
+        ' Ajustar al rectángulo 16:9 conserva ambas proporciones sin recortes.
         if panorama.Count() > 0
-            SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToZoom",ep)
+            SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToFit",ep)
         else
-            SetupEpisodePoster(thumb,ep,card.artWidth,card.artHeight,"scaleToZoom")
+            SetupEpisodePoster(thumb,ep,card.artWidth,card.artHeight,"scaleToFit")
+        end if
+        episodeArtwork = ImageUrlsForItem(ep)
+        sharedArtwork = episodeArtwork.Count() > 0
+        for each url in episodeArtwork
+            if seriesArtwork[url] <> true then sharedArtwork = false : exit for
+        end for
+        if sharedArtwork
+            ' Sólo indicar procedencia compartida cuando todas las URLs
+            ' coinciden con las de la serie seleccionada.
+            badgeBg = g.CreateChild("Rectangle")
+            badgeBg.translation = [x+12,y+146] : badgeBg.width = 112 : badgeBg.height = 24
+            badgeBg.color = "0x081321E8"
+            badge = g.CreateChild("Label")
+            badge.translation = [x+16,y+146] : badge.width = 104 : badge.height = 24
+            badge.text = "Arte de serie" : badge.font = ThemeFont(13,false) : badge.color = "0xFFFFFFFF"
+            badge.vertAlign = "center"
         end if
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)

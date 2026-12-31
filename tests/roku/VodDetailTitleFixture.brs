@@ -501,7 +501,7 @@ function EpisodeCardThumbs() as Object
     return thumbs
 end function
 sub CheckHorizontalEpisodeCards()
-    m.vodDetailSeries = {contentId:"series",name:"Synthetic series"} : m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailSeries = {contentId:"series",name:"Synthetic series",posterUrl:"https://fixture.invalid/series-cover.jpg"} : m.vodDetailItem = m.vodDetailSeries
     m.vodDetailData = invalid
     m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
@@ -511,6 +511,10 @@ sub CheckHorizontalEpisodeCards()
     for i = 1 to 7
         episodes.Push({contentId:"chapter-"+i.ToStr(),name:"Chapter "+i.ToStr(),episodeNumber:i})
     end for
+    episodes[0].posterUrl=m.vodDetailSeries.posterUrl
+    episodes[1].posterUrl="https://fixture.invalid/episode-cover.jpg"
+    episodes[2].posterUrl=m.vodDetailSeries.posterUrl
+    episodes[2].backdropUrl="https://fixture.invalid/episode-three.jpg"
     m.vodDetailSeasons = [{key:"1",seasonId:"season-a",loaded:true,episodes:episodes},{key:"2",seasonId:"season-b",loaded:true,episodes:[{contentId:"other",name:"Other"}]}]
     m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     HandleVodDetailKey("OK")
@@ -522,6 +526,18 @@ sub CheckHorizontalEpisodeCards()
         previousRight = thumb.translation[0] + thumb.width
     end for
     check_value("Actual series renderer draws five horizontal 16:9 episode images in safe bounds", true, sameRow)
+    check_value("Unspecified or portrait artwork fits the card rather than cropping",true,thumbs[0].loadDisplayMode="scaleToFit" and thumbs[1].loadDisplayMode="scaleToFit" and thumbs[2].loadDisplayMode="scaleToFit")
+    sharedBadges=[]
+    for each child in m.vodDetailOverlay.children
+        if child.text="Arte de serie" then sharedBadges.Push(child)
+    end for
+    check_value("Only exact exclusively shared series artwork receives a provenance badge",true,sharedBadges.Count()=1)
+    if sharedBadges.Count()=1
+        badge=sharedBadges[0]
+        check_value("Shared artwork badge remains inside its card without covering title",true,badge.translation[0]>=104 and badge.translation[0]+badge.width<=412 and badge.translation[1]>=686 and badge.translation[1]+badge.height<=848)
+    else
+        check_value("Shared artwork badge remains inside its card without covering title",true,false)
+    end if
     frame = invalid
     for each child in m.vodDetailOverlay.children
         if child.kind = "FocusFrame" and child.translation[1] = 676 then frame = child
@@ -576,7 +592,7 @@ sub CheckHorizontalEpisodeCards()
         end if
     end for
     check_value("Card title, progress and codec occupy distinct in-card geometry with one watch snapshot", true, title <> invalid and title.maxLines = 2 and title.translation[1] + title.height <= marker.translation[1] and marker.translation[0] + marker.width <= codec.translation[0] and codec.translation[1] + codec.height <= 946 and m.watchRegistry.reads = 1)
-    check_value("Explicit panorama takes precedence with portrait fallback and aspect-preserving scale", true, image <> invalid and image.loadDisplayMode = "scaleToZoom" and image.episodeArtworkFallback.posterUrl = "https://fixture.invalid/portrait.jpg")
+    check_value("Explicit panorama takes precedence with portrait fallback and aspect-preserving scale", true, image <> invalid and image.loadDisplayMode = "scaleToFit" and image.episodeArtworkFallback.posterUrl = "https://fixture.invalid/portrait.jpg")
     HandleVodDetailKey("OK")
     check_value("Explicit OK opens the exact episode ficha, not playback", true, m.vodDetailMode = "episode" and m.vodDetailItem.contentId = "chapter-6" and m.vodEpisodeParentId = "season-a" and m.playRequests = 0)
     HandleVodDetailKey("back")
