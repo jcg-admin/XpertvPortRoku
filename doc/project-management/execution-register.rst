@@ -565,6 +565,8 @@ regional de subtítulos tras recuperar fuente, conserva modo de
 sistema y no restaura coincidencias ambiguas. RED 30 PASS y 2
 FAIL; GREEN 32/32, con las fases normales, override, restore
 y roster-confirmation de 30/30, 33/33, 38/38 y 40/40 por
-separado. La fase regional está incorporada a la entrada CI.
+separado. La fase regional está incorporada a la receta Roku, pero QA
+identificó dos fallos del contrato de entrada CI por falta de
+registro en su prueba; corrección y revalidación pendientes.
 QA conserva revisión del corte combinado y cualificación
 física; no atribuir a estas pruebas visión ni sincronización real.
