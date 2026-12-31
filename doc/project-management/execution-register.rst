@@ -1863,3 +1863,45 @@ de revalidación y el P0 sigue abierto.
 
 RTM VISTA PREVIA, aceptación no otorgada, sin datos ni
 localizadores privados. Se conservan todos los artefactos.
+
+Regresión dirigida del selector nativo y corte sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: candidato 2.0.88, fuente exacta
+``0b4cfb18b0a5d9aac5df9d003d359195532ae3dd``.
+Verificación pública local PASS y dos construcciones
+byte-idénticas PASS; campaña Roku integral FAIL en
+run_vod_variant_height (other-codec-green). La selección
+de recuperación elegía una variante UHD HEVC indeterminada
+antes de una HD confirmada. No recomendar ese candidato
+para prueba física. Conservar el FAIL, recibos, bytes y
+genealogía; el resultado técnico de construcción no
+equivale a admisión. No atribuir este defecto al fallo
+de disponibilidad de catálogo LAB-0043, que antecede
+a reproducción y continúa P0 abierto.
+
+17493f3f agrega diagnóstico local por etapa de solicitud:
+contexto, preparación de propietario, observación e inicio,
+sin modificar contrato de red ni política de reintento.
+QA independiente 95/95 PASS; mensajes acotados y
+saneados. No acredita disponibilidad del proveedor real.
+
+Media/Video y QA independiente corrigieron en el candidato
+local separado cb0fbe42/7563c028 el orden defensivo de
+recuperación nativa. Se prioriza variante confirmada
+compatible por delante de indeterminada; si no existe
+confirmada en el sufijo, la primera indeterminada sigue
+elegible. Se preservan el orden por clase, cursor monótono,
+negativos y caso mixto completo original, sin volver a
+una variante retirada ni exigir Bridge. RED 28 PASS/
+6 FAIL, GREEN 34/34; revisión independiente 33/33,
+29/29 y 17/17, poblaciones separadas, e invariantes del
+orden productivo verificados. No acredita decodificación
+efectiva, reproducción HEVC física ni cierre del P0.
+
+LAB-0046 2.0.89 permanece candidato en preparación:
+integración de fuentes, campaña exacta, construcción,
+admisión, CI hospedada y cualificación física deben
+registrarse por separado. Los resultados dirigidos no
+se transfieren al corte 2.0.88 ni se reescribe su FAIL.
+RTM VISTA PREVIA y aceptación no otorgada.
