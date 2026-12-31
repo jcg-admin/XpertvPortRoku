@@ -487,3 +487,41 @@ del modal verificadas en controles dirigidos del corte (31/31,
 las fases incorporadas al carril Roku. Regresión integral de
 candidato, CI hospedada y cualificación física se verifican
 por separado. No altera la custodia o la disposición LAB-0014.
+
+Recepción del rediseño en develop
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la recepción de 867c1576c475944f9993331d59e05bc7febfb8c5
+en refactor/qualified-redesign. El PR #66 se integró con el
+OID 27f945e5a0079c95dc5e2e776267335639bbee19. Se verificaron
+112 commits del candidato sobre 00d89a1e y 113 al incluir el merge
+alojado, con ambos padres originales en su orden y el árbol exacto
+5223b0d595ca66f6d44378b4a20045a1313ee56b. La CI hospedada del head
+exacto completó el run 52893817264 con éxito. En la consulta de
+recepción aún no había un run registrado del merge: se verifica
+por separado, sin trasladar el resultado del head al merge.
+
+Despacho siguiente sin duplicar los controles ya registrados:
+
+* DevOps y QA: verificar CI del merge, preservación de referencias y
+  revisar el ajuste local fc386f4c16fd87f785da9d26ac118ef9d98cc4f0
+  de ascendencia del carril experimental. Pendiente de recepción
+  independiente; no forma parte del PR #66. Mantener c9eb9f4f
+  preservado localmente y la línea experimental independiente.
+* Architecture, Library y SceneGraph: continuar fronteras
+  cohesionadas, contratos de foco y recursos; revisar consumo
+  y composición Modelo B sobre cada corte nuevo.
+* Video, Audio, Catalog, Portal y Network: verificar recorridos
+  compuestos, continuidad de reproducción y estados observables;
+  preservar autonomía Roku y contexto local sin login.
+* Security y Quality: verificar aislamiento, errores de persistencia,
+  cierre de propietarios y regresión, sin sustituir evidencia física.
+* PM/BA y Documentation: conservar los 38 hallazgos, las 27 etiquetas
+  y 19 claves canónicas; mantener sus oráculos y estados según
+  :doc:`../requirements/traceability`. No regenerar RTM sin cambio
+  material de su base documental.
+
+LAB-0014 permanece NO-GO por la adjudicación pendiente de 56b162a6.
+No se transfiere a test ni se genera el ZIP del nuevo laboratorio
+hasta superar el Quality Gate de admisión. Esta recepción no
+constituye aceptación física o definitiva.
