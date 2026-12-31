@@ -113,15 +113,26 @@ function HistoryVodArtworkRowMissing(row as Dynamic, scope as String) as Boolean
     return count = 1
 end function
 
+function HistoryArtworkRows() as Object
+    ' Coincide con la ventana de diez filas entregada por HistoryItems.
+    ' El propietario visita cada destino una vez y nunca amplía esta ventana.
+    rows = []
+    if Type(m.rawItems) <> "roArray" then return rows
+    for each row in m.rawItems
+        rows.Push(row)
+        if rows.Count() >= 10 then exit for
+    end for
+    return rows
+end function
+
 function HistoryArtworkVodTargets(scope as String) as Object
     targets = []
-    for each row in m.rawItems
+    for each row in HistoryArtworkRows()
         if HistoryVodArtworkRowMissing(row,scope)
             typeEvidence = HistoryDescriptorId(row.type)
             itemType = typeEvidence
             if itemType = invalid then itemType = "1"
             targets.Push({contentId:HistoryDescriptorId(row.contentId),itemType:itemType,typeEvidence:typeEvidence,parent:HistoryDescriptorId(row._historySeriesContentId),episode:row._historySeriesMode=true})
-            if targets.Count() >= 3 then exit for
         end if
     end for
     return targets
@@ -272,7 +283,7 @@ sub StartHistoryArtworkHydration()
             if nav.id = "vivo" then rootColumn = LiveFavoriteColumn(nav.rootCol)
         end for
         needed = false
-        for each row in m.rawItems
+        for each row in HistoryArtworkRows()
             if HistoryArtworkRowMissing(row,scope) then needed = true : exit for
         end for
         loadCategories = needed and rootColumn <> invalid
@@ -322,7 +333,7 @@ end sub
 
 function HistoryArtworkEligibleColumns(scope as String, now as Integer) as Object
     columns = []
-    for each row in m.rawItems
+    for each row in HistoryArtworkRows()
         if HistoryArtworkRowMissing(row,scope)
             column = LiveFavoriteColumn(row._historyColumnId)
             if HistoryArtworkColumnAllowed(column,now)
@@ -331,11 +342,28 @@ function HistoryArtworkEligibleColumns(scope as String, now as Integer) as Objec
                     if known = column then duplicate = true
                 end for
                 if not duplicate then columns.Push(column)
-                if columns.Count() >= 3 then exit for
             end if
         end if
     end for
     return columns
+end function
+
+function HistoryArtworkColumnNeeded(column as Integer, scope as String) as Boolean
+    for each row in HistoryArtworkRows()
+        if HistoryArtworkRowMissing(row,scope) and LiveFavoriteColumn(row._historyColumnId) = column then return true
+    end for
+    return false
+end function
+
+function HistoryArtworkVodTargetCurrent(target as Object, scope as String) as Boolean
+    for each row in HistoryArtworkRows()
+        if HistoryVodArtworkRowMissing(row,scope)
+            if HistoryDescriptorId(row.contentId) = target.contentId and HistoryDescriptorId(row.type) = target.typeEvidence and (row._historySeriesMode=true) = target.episode
+                if not target.episode or HistoryDescriptorId(row._historySeriesContentId) = target.parent then return true
+            end if
+        end if
+    end for
+    return false
 end function
 
 sub AdvanceHistoryArtwork()
@@ -346,8 +374,12 @@ sub AdvanceHistoryArtwork()
         return
     end if
     while owner.columns.Count() > 0
+        if not HistoryArtworkViewCurrent(owner)
+            if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+            return
+        end if
         column = owner.columns.Shift()
-        if HistoryArtworkColumnAllowed(column,HistoryArtworkNow())
+        if HistoryArtworkColumnAllowed(column,HistoryArtworkNow()) and HistoryArtworkColumnNeeded(column,owner.scope)
             task = Api_OpTask("channels",{columnId:column})
             if task <> invalid
                 responseObserved = task.ObserveField("rawResp","OnHistoryArtworkResponse")
@@ -371,7 +403,8 @@ sub AdvanceHistoryArtwork()
             return
         end if
         target = owner.vodTargets.Shift()
-        task = Api_OpTask("itemData",{contentId:target.contentId,itemType:target.itemType})
+        task = invalid
+        if HistoryArtworkVodTargetCurrent(target,owner.scope) then task = Api_OpTask("itemData",{contentId:target.contentId,itemType:target.itemType})
         if task <> invalid
             responseObserved = task.ObserveField("rawResp","OnHistoryArtworkResponse")
             errorObserved = task.ObserveField("error","OnHistoryArtworkError")
@@ -436,7 +469,7 @@ sub OnHistoryArtworkResponse(event as Object)
             if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
             return
         end if
-        for each row in m.rawItems
+        for each row in HistoryArtworkRows()
             if HistoryVodArtworkRowMissing(row,owner.scope)
                 url = HistoryVodArtworkCandidate(row,data,target,owner.scope)
                 if url <> invalid
@@ -464,7 +497,7 @@ sub OnHistoryArtworkResponse(event as Object)
         rows = HistoryArtworkResponseRows(data)
         if rows <> invalid and HistoryArtworkColumnAllowed(owner.column,HistoryArtworkNow())
             changed = false
-            for each row in m.rawItems
+            for each row in HistoryArtworkRows()
                 if HistoryArtworkRowMissing(row,owner.scope) and LiveFavoriteColumn(row._historyColumnId) = owner.column
                     url = HistoryArtworkCandidate(row,rows,owner.scope)
                     if url <> invalid
