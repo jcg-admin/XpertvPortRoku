@@ -388,11 +388,11 @@ sub OnRenewActive(event as Object)
         return
     end if
     portalCode = "masnew"
-    if IsValidStr(data.portalCode) then portalCode = data.portalCode
+    if IsValidStr(data.portalCode) and data.portalCode.Trim() <> "" then portalCode = data.portalCode
     entries = data.portalCodeList
     if Type(entries) = "roArray" and entries.Count() > 0
         firstEntry = entries[0]
-        if Type(firstEntry) = "roAssociativeArray" and IsValidStr(firstEntry.portalCode)
+        if Type(firstEntry) = "roAssociativeArray" and IsValidStr(firstEntry.portalCode) and firstEntry.portalCode.Trim() <> ""
             portalCode = firstEntry.portalCode
         end if
     end if
