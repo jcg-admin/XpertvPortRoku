@@ -63,7 +63,12 @@ end sub
 sub FinalizeVodWatchProgress(state as String, now as Integer)
     confirmed = m.vodWatchProgressConfirmed
     if confirmed = invalid then return
-    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.vodPlaybackState <> "PLAYBACK_PLAYING" then return
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true then return
+    ' Un fallo terminal no borra el avance ya confirmado del mismo intento.
+    ' Sólo la salida explícita puede consumirlo; no reabrir ni marcar fin.
+    errorReturn = state = "return" and m.vodPlaybackState = "PLAYBACK_FAILED" and m.video <> invalid
+    if errorReturn then errorReturn = m.video.state = "error"
+    if m.vodPlaybackState <> "PLAYBACK_PLAYING" and not errorReturn then return
     if m.video = invalid or m.video.content = invalid or m.bridgeTask <> invalid or m.playingBridge = true or m.bridgeUsed = true then return
     if m.rendererVodTitle <> confirmed.contentId or m.rendererVodSeries <> confirmed.seriesId then return
     if m.top.vodContentId <> confirmed.contentId or m.top.vodSeriesContentId <> confirmed.seriesId then return
@@ -97,7 +102,7 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
         if m.positionHasNoticeEpoch <> true or m.videoStateHasNoticeEpoch <> true then return
         ' El buffer puede suspender la reproducción después de un avance ya
         ' acreditado; guardar esa evidencia, nunca la posición del buffer.
-        if m.video.state <> "paused" and m.video.state <> "playing" and m.video.state <> "buffering" then return
+        if m.video.state <> "paused" and m.video.state <> "playing" and m.video.state <> "buffering" and not errorReturn then return
         ' La salida explícita consume una única muestra confirmada antes del STOP.
         m.vodWatchReturned = confirmed
         m.vodWatchProgressConfirmed = invalid
