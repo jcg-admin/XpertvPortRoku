@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 
 const [interpreter, phase = "green", ...gitTarget] = process.argv.slice(2);
-assert.ok(interpreter && ["green", "handoff-red", "timing-red", "activation-timeout-red"].includes(phase), "Pass the pinned brs interpreter");
+assert.ok(interpreter && ["green", "handoff-red", "timing-red", "activation-timeout-red", "retirement-red"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
 const revision = gitTarget[1];
@@ -46,15 +46,17 @@ try {
   const uriAssignment = /^([ \t]*m\.libraryLoader\.uri = "pkg:\/lib\/xupertv-lib\.zip")$/m;
   assert.match(script, uriAssignment);
   script = script.replace(uriAssignment, '$1\n    FixtureAfterLibraryUri()');
-  const exerciseDeadlineRace = ["green", "activation-timeout-red"].includes(phase);
+  const exerciseDeadlineRace = ["green", "activation-timeout-red", "retirement-red"].includes(phase);
   if (exerciseDeadlineRace) {
     // La expiración durante start no debe activar un hijo ya desprendido.
     const start = /^([ \t]*m\.activationDeadline\.control = "start")$/m;
     assert.match(script, start);
     script = script.replace(start, '$1\n    FixtureAfterActivationStart()');
   }
+  const exerciseRetirement = ["green", "retirement-red"].includes(phase);
   script += "\nfunction IncludeActivationDeadlineRace() as Boolean\nreturn " +
-    exerciseDeadlineRace + "\nend function\n";
+    exerciseDeadlineRace + "\nend function\n" +
+    "function IncludeRetirementCases() as Boolean\nreturn " + exerciseRetirement + "\nend function\n";
   const program = join(work, "bootstrap.brs");
   const fixture = readFileSync(new URL("tests/roku/EmbeddedLibraryBootstrapFixture.brs", root), "utf8");
   writeFileSync(program, [script, fixture].join("\n"));
@@ -82,7 +84,8 @@ try {
       const waits = ["async-ack", "foreign-root", "sync-ready", "wrong-type", "missing-ack"].includes(name);
       const owns = ["foreign-loader", "foreign-timer", "async-ack", "foreign-root", "sync-ready"].includes(name);
       return [name + "-local", ...(waits ? [name + "-waiting"] : []),
-        ...(owns ? [name + "-owner"] : []), name, ...normal.map(s => name + "-" + s)];
+        ...(owns ? [name + "-owner"] : []), name, ...normal.map(s => name + "-" + s),
+        ...(exerciseRetirement && ["ready", "missing-ack", "wrong-type", "activation-expiry-before-request"].includes(name) ? [name + "-revocation"] : [])];
     });
     assert.deepEqual(marks.map(line => line.replace(/^(PASS|FAIL) /, "")), expected);
     if (phase === "handoff-red") {
@@ -92,7 +95,8 @@ try {
     } else {
       const expectedFailure = "activation-expiry-before-request-activation";
       assert.deepEqual(marks, expected.map(label =>
-        ((phase === "activation-timeout-red" && label === expectedFailure) ? "FAIL " : "PASS ") + label));
+        ((phase === "activation-timeout-red" && label === expectedFailure) ||
+          (phase === "retirement-red" && ["missing-ack-revocation", "wrong-type-revocation"].includes(label)) ? "FAIL " : "PASS ") + label));
       const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
       const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
         "000", "000", "000", "000", "008", "008", "008", "000", "009"];

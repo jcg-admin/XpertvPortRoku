@@ -136,6 +136,7 @@ sub Main()
         OnLibraryStartRequested()
         check_value("Detached library refuses without authentication", true, m.top.libraryActivationStatus = "failed" and m.authReads = 0)
     end if
+    if CheckLibraryRetirement() then VerifyLibraryRetirement()
     if CheckObserverRejection()
         for each field in ["action","showSettings","sessionStale","showDebug"]
             ResetStartup(true)
@@ -214,4 +215,31 @@ sub VerifyStartupScopeRecovery()
     check_value("Uncertain watch storage must not force technical renewal", 0, m.activationEntries)
     TryEnterHome()
     check_value("Uncertain storage consumes startup repair without registration", true, not m.startupScopeRecoveryPending and m.activationEntries=0)
+end sub
+
+sub VerifyLibraryRetirement()
+    ResetStartup(false)
+    m.top.deferLibraryActivation = true
+    InitScene()
+    m.top.libraryStartRequested = true
+    OnLibraryStartRequested()
+    check_value("Embedded activation owns registration before retirement", true, m.renewing and m.mainUiActivated and m.top.libraryActivationStatus = "ready")
+    task = {control:"RUN",UnobserveField:UnobserveFixture}
+    timer = {control:"start",UnobserveField:UnobserveFixture}
+    m.regTask = task
+    m.retryTimer = timer
+    m.introTimer = {control:"start",UnobserveField:UnobserveFixture}
+    intro = m.introTimer
+    m.top.libraryStartRequested = false
+    OnLibraryStartRequested()
+    check_value("Host revocation retires embedded activation and owned work", true, not m.mainUiActivated and not m.renewing and m.regTask = invalid and m.retryTimer = invalid and m.introTimer = invalid and task.control = "STOP" and timer.control = "stop" and intro.control = "stop")
+    m.top.libraryStartRequested = true
+    OnLibraryStartRequested()
+    ActivateMainUi()
+    check_value("Retired root cannot activate again or claim keys", true, not m.mainUiActivated and m.activationEntries = 1 and not onKeyEvent("OK",true))
+    ResetStartup(false)
+    InitScene()
+    m.top.libraryStartRequested = false
+    OnLibraryStartRequested()
+    check_value("Legacy Scene retirement signal does not stop its own startup", true, m.mainUiActivated and m.renewing and m.activationEntries = 1)
 end sub

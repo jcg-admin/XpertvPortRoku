@@ -26,6 +26,8 @@ sub TestBootstrap(scenario as String)
     m.global = {fixtureUnavailable:scenario = "global-unavailable", HasField:FixtureGlobalHasField, AddFields:FixtureGlobalAddFields, SetField:FixtureGlobalSetField}
     m.creates = 0
     m.calls = 0
+    m.revocations = 0
+    m.revokedBeforeDetach = false
     m.removes = 0
     m.loaderRemoves = 0
     m.loaderRetiredBeforeDetach = false
@@ -115,6 +117,11 @@ sub TestBootstrap(scenario as String)
     end if
     VerifyBootstrapError(scenario)
     VerifyBootstrapCode(scenario)
+    if IncludeRetirementCases() and (scenario = "missing-ack" or scenario = "wrong-type")
+        VerifyBootstrap(m.revocations = 1 and m.revokedBeforeDetach and m.sentinel.libraryStartRequested = false, scenario + "-revocation")
+    else if IncludeRetirementCases() and (scenario = "ready" or scenario = "activation-expiry-before-request")
+        VerifyBootstrap(m.revocations = 0, scenario + "-revocation")
+    end if
 end sub
 
 function BootstrapShouldSucceed(scenario as String) as Boolean
@@ -218,6 +225,11 @@ function FixtureCall(name as String) as Dynamic
 end function
 
 function FixtureRequest(field as String, requested as Boolean) as Boolean
+    if field = "libraryStartRequested" and not requested
+        m.scene.revocations++
+        m.libraryStartRequested = false
+        return true
+    end if
     m.scene.calls++
     owner = m.scene.top.librarySignalOwner
     if owner = invalid then return false
@@ -232,7 +244,10 @@ function FixtureRequest(field as String, requested as Boolean) as Boolean
 end function
 
 sub FixtureRemove(child as Object)
-    if child.role = "exact-root" then m.scene.removes++
+    if child.role = "exact-root"
+        m.scene.removes++
+        m.scene.revokedBeforeDetach = child.libraryStartRequested = false and not m.scene.libraryPending
+    end if
     if child.role = "loader"
         m.scene.loaderRemoves++
         m.scene.loaderRetiredBeforeDetach = not child.observed and m.scene.deadline.control = "stop" and not m.scene.libraryPending
