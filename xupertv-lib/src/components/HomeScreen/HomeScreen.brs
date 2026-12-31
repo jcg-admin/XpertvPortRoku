@@ -2448,11 +2448,12 @@ sub RenderFullLivePanel()
         return
     end if
     m.liveCatOverlay.visible = true
-    PANEL_X = 24
+    ' Reservar margen seguro de 96 px aun durante la entrada de 52 px.
+    PANEL_X = 148
     PANEL_Y = 74
     PANEL_W = m.fullPanelWidth
     PANEL_H = 932
-    ROW_X = 44
+    ROW_X = PANEL_X + 20
     ROW_W = PANEL_W - 40
     shade = m.liveCatOverlay.CreateChild("Rectangle")
     shade.width = 1920 : shade.height = 1080 : shade.color = "0x00000070"

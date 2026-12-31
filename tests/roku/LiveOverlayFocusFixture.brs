@@ -1,5 +1,11 @@
 function MakeNode() as Object
-    return {children:[], CreateChild:CreateFixtureNode}
+    return {children:[], CreateChild:CreateFixtureNode, RemoveChildren:RemoveFixtureChildren, GetChildren:GetFixtureChildren}
+end function
+sub RemoveFixtureChildren(children as Object)
+    m.children=[]
+end sub
+function GetFixtureChildren(count as Integer, index as Integer) as Object
+    return m.children
 end function
 function CreateFixtureNode(kind as String) as Object
     child=MakeNode()
@@ -110,5 +116,76 @@ sub Main()
     rows=OverlayRows()
     check_value("Viewport keeps twelve rows and original absolute cursor",true,rows.Count()=12 and CaptionColor(rows[8],"Category 12")="0xFFFFFFFF" and rows[8].translation[1]=716)
     check_value("Clipped viewport still has one focus frame at exact cursor",true,HasFrame(rows[8]) and Frames(rows[7]).Count()=0 and Frames(rows[9]).Count()=0)
+    if IncludeFullGuide() then CheckFullGuide()
     print "FAILURES=";m.failures
+end sub
+
+sub RetireGridPosterArtwork()
+end sub
+sub SetupGridPoster(logo as Object, entry as Object, width as Integer, height as Integer, mode as String, owner as Object, owned as Boolean)
+    logo.width=width : logo.height=height
+end sub
+function IsChannelFav(entry as Object) as Boolean
+    return entry.isFavCat=true
+end function
+function SafeStr(value as Dynamic) as String
+    return value
+end function
+function TextW(value as String, size as Integer) as Integer
+    return Len(value)*11
+end function
+function GuideBounds(node as Object, parentX as Integer, parentY as Integer) as Boolean
+    x=parentX : y=parentY
+    if node.translation<>invalid
+        x+=node.translation[0] : y+=node.translation[1]
+    end if
+    w=node.width : h=node.height
+    if node.kind="FocusFrame"
+        w=node.frameWidth : h=node.frameHeight
+    else if node.kind="ScrollingLabel"
+        w=node.maxWidth
+    end if
+    if w=invalid or h=invalid then return false
+    ' Cinco por ciento de margen en coordenadas FHD y su escala HD 2/3.
+    return x>=96 and y>=54 and x+w<=1824 and y+h<=1026 and x*2/3>=64 and y*2/3>=36 and (x+w)*2/3<=1216 and (y+h)*2/3<=684
+end function
+function GuideGeometryValid(offset as Integer) as Boolean
+    for each node in m.liveCatOverlay.children
+        if node.kind="Label"
+            if not GuideBounds(node,offset,0) then return false
+        else if node.kind="Group"
+            for each child in node.children
+                if child.kind="Label" or child.kind="ScrollingLabel" or child.kind="FocusFrame" or child.kind="Poster"
+                    if not GuideBounds(child,node.translation[0]+offset,node.translation[1]) then return false
+                end if
+            end for
+        end if
+    end for
+    return true
+end function
+sub CheckFullGuide()
+    m.NAV=[{id:"vivo"}] : m.navIdx=0
+    m.fullPanelWidth=540 : m.fullPanelMode="categories" : m.fullPanelCursor=8
+    m.fullPanelFavFocus=false
+    RenderFullLivePanel()
+    rows=OverlayRows()
+    check_value("Fullscreen category title, rows, focus and footer fit settled safe area", true,GuideGeometryValid(0))
+    check_value("Fullscreen category controls fit safe area at slide entry", true,GuideGeometryValid(GuideSlideOffset()))
+    check_value("Category viewport keeps nine rows and one rectangular owner",true,rows.Count()=9 and Frames(rows[4]).Count()=1 and Frames(rows[3]).Count()=0 and Frames(rows[5]).Count()=0)
+    m.items=[]
+    for i=0 to 15
+        m.items.Push({name:"Long channel name for testing scrolling "+i.ToStr()})
+    end for
+    m.gridIdx=2 : m.fullPanelCursor=8 : m.fullPanelMode="channels" : m.fullPanelWidth=650
+    RenderFullLivePanel()
+    rows=OverlayRows()
+    check_value("Fullscreen scrolling channel label and row controls fit safe area",true,GuideGeometryValid(0) and GuideGeometryValid(GuideSlideOffset()))
+    check_value("Channel focus excludes favorite control",true,Frames(rows[4]).Count()=1 and Frames(rows[4])[0].translation[0]=0 and Frames(rows[4])[0].frameWidth=546)
+    m.fullPanelFavFocus=true
+    RenderFullLivePanel()
+    rows=OverlayRows()
+    check_value("Favorite-only focus fits safe area and keeps its own rectangle",true,GuideGeometryValid(0) and GuideGeometryValid(GuideSlideOffset()) and Frames(rows[4]).Count()=1 and Frames(rows[4])[0].translation[0]=552 and Frames(rows[4])[0].frameWidth=58)
+    m.fullPanelWidth=460
+    RenderFullLivePanel()
+    check_value("Minimum channel width preserves safe selected favorite",true,GuideGeometryValid(0) and GuideGeometryValid(GuideSlideOffset()))
 end sub
