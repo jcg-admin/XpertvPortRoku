@@ -202,7 +202,10 @@
         "build/roku-only/node/run_vod_unknown.mjs",
         "xupertv-lib/src/source/SeekIntervalPreference.brs",
         "build/roku-only/node/run_vod_seek_burst.mjs",
-        "tests/roku/VodSeekBurstFixture.brs"
+        "tests/roku/VodSeekBurstFixture.brs",
+        "xupertv-lib/src/components/HomeScreen/VodResumeSeason.brs",
+        "build/roku-only/node/run_episodic_persistence_journey.mjs",
+        "build/roku-only/node/run_vod_progress_projection.mjs"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -412,7 +415,8 @@
         "tests/roku/CaptionRosterShapeTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/VideoPlayer/subtitles/CaptionTrackSelection.brs",
-        "build/roku-only/node/run_vod_pause_ownership.mjs"
+        "build/roku-only/node/run_vod_pause_ownership.mjs",
+        "build/roku-only/node/run_vod_control_focus.mjs"
       ],
       "kind": "workstream",
       "group": "tracks",
@@ -1119,7 +1123,9 @@
         "tests/roku/VodSeasonIdsFixture.brs",
         "build/roku-only/run_vod_detail_owner_probe.mjs",
         "tests/roku/SearchNavigationRestoreFixture.brs",
-        "build/roku-only/node/run_catalog_state_view.mjs"
+        "build/roku-only/node/run_catalog_state_view.mjs",
+        "build/roku-only/node/run_search_scenegraph_journey.mjs",
+        "build/roku-only/node/run_search_codec_recovery.mjs"
       ],
       "context": "xupertv-lib/src/components/HomeScreen/HomeScreen.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Catalog Engineering; revisión: Quality Engineering independiente. Reserva: Recomendados, caché o nueva frontera específica, no repetir corrección de SearchCatalog. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1202,7 +1208,9 @@
         "build/roku-only/node/run_vod_favorites.mjs",
         "xupertv-lib/src/components/HomeScreen/HistoryDescriptor.brs",
         "build/roku-only/node/run_history_list_identity.mjs",
-        "tests/roku/HistoryListIdentityFixture.brs"
+        "tests/roku/HistoryListIdentityFixture.brs",
+        "build/roku-only/node/run_episodic_persistence_journey.mjs",
+        "build/roku-only/node/run_home_continue_watching.mjs"
       ],
       "context": "xupertv-lib/src/source/SceneOverlayNavigation.brs",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress. Responsable: XPR-COORD-01; ejecutor operativo: Roku App / SceneGraph Engineering; revisión: Quality Engineering independiente. Reserva: Ciclo de vida de preferencias y foco. PR18 ya protege callbacks tardíos de overlays. Aceptación no otorgada; ejecución física sucesora NOT_RUN."
@@ -1237,7 +1245,9 @@
         "build/roku-only/node/run_home_continue_watching.mjs",
         "tests/roku/HomeContinueWatchingFixture.brs",
         "build/roku-only/node/run_settings_subtitle_presentation.mjs",
-        "build/roku-only/node/run_shared_visual_widgets.mjs"
+        "build/roku-only/node/run_shared_visual_widgets.mjs",
+        "xupertv-lib/src/components/HomeScreen/HistoryDescriptor.brs",
+        "build/roku-only/node/run_history_list_identity.mjs"
       ],
       "context": "doc/architecture/current-flows-persistence-and-operations.rst",
       "disposition": "Retorno físico LAB-0010 PARTIAL, corte 828ee746; frente LAB-0011 in_progress (avance local parcial). Responsable: XPR-COORD-01; ejecutor operativo: Roku App / Architecture Engineering; revisión: Quality Engineering independiente. Reserva: Separar estado propio e historial/favoritos; sólo opciones funcionales, sin pérdida del estado anterior. Aceptación no otorgada; ejecución física sucesora NOT_RUN. Prioridad vigente P1; decisión Dirección 29 dic, no crea requisito independiente."

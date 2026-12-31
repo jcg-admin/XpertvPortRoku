@@ -1628,3 +1628,22 @@ sus bytes. El candidato LAB-0042 y sus controles continúan
 por separado, sin modificar su fuente congelada.
 RTM VISTA PREVIA, ancestro y denominadores históricos
 conservados; sin generar libro, aceptación no otorgada.
+
+Seguimiento de correcciones físicas LAB-0040
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se conserva el despacho por H y claves canónicas del registro
+anterior. El sucesor integra correcciones verificables para
+búsqueda, navegación episódica, controles, reloj, historial y
+temporadas; QA compuesto verifica el recorrido con dobles, no
+el dispositivo. Los responsables y criterios vigentes permanecen
+activos hasta la repetición física de las incidencias.
+
+LAB-0042 conserva su construcción reproducible y el FAIL original
+de la campaña Roku. No se admite ni se promueve. El siguiente corte
+usa pruebas dirigidas de escenarios independientes, sin ampliar el
+plazo de 15 s ni eliminar aserciones. La revisión completa del
+sucesor y su huella deberán registrarse con su recibo propio.
+
+No se publica material de las siete capturas. La RTM continúa
+como vista previa y el Sprint Goal no se considera cerrado.

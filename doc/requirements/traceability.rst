@@ -3507,3 +3507,46 @@ criterio sin su evidencia ni PASS físico del sucesor.
 La RTM sigue VISTA PREVIA, sin suplir el ancestro ni
 cambiar las 27 etiquetas/19 claves/H01–H38. El corte
 LAB-0040 y los controles de LAB-0042 permanecen inmutables.
+
+Correcciones locales posteriores a la prueba física de LAB-0040
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La evidencia física de LAB-0040 no se modifica. H22/H29 conservan
+P0 y requieren repetir la búsqueda en Roku; el recorrido con nodos
+SceneGraph y proveedor sintético no reproduce por sí solo el fallo
+de firmware. Se corrigieron por separado los controles sin ámbito
+local, el contexto del teclado y los resultados ocultos por el filtro
+global. La causa física única no está acreditada.
+
+H21: los cambios 662fb3a5, fb2df69b, bccd07b6 y c1be2415
+conservan la posición, ofrecen la acción explícita de siguiente
+episodio y recuperan la temporada admitida al reanudar desde
+Historial o Continuar. No hay reproducción automática inferida;
+se rechazan identidad, contexto y respuestas retiradas. El módulo
+VodResumeSeason es colaborador de HomeScreen, no un servicio nuevo.
+
+H15/H18: el primer OK revela los controles enfocados; Play/Pausa
+mantiene su función dentro de submenús. H12-H14: 9ff93dec evita
+publicar reloj y posición de una fuente no instalada o retirada.
+Estas pruebas no acreditan audio audible ni subtítulos visibles.
+
+H23/H33/H30: bc05854e y c31dae90 conservan canales Live al filtrar
+VOD, evitan sondearlos como películas y proyectan únicamente arte
+admisible para Historial. El reinicio simulado verifica bytes y
+ámbito, no la persistencia física ni la causa reportada. 45f61dea
+conserva el foco y hasta cinco temporadas visibles al final del rail.
+
+QA 04602aa4 y c447fa5d caracterizan el recorrido compuesto hasta
+la relectura de progreso; se mantiene la sensibilidad a pérdida de
+posición. Los 17 maestros SVG se reconstruyeron con igualdad RGBA
+respecto a los PNG existentes; cuatro controles del sistema visual
+pasaron localmente. No equivale a inspección visual en Roku.
+
+LAB-0042 2.0.85, corte 134062b0: construcción doble y verificación
+pública PASS; campaña Roku FAIL por ETIMEDOUT de Continuar viendo.
+La evidencia original queda preservada. 676b25ea aísla escenarios
+independientes con el plazo original de 15 s por intérprete, sin
+reintentos ni pérdida de aserciones. La campaña completa del
+sucesor debe verificarse sobre su propio corte exacto.
+
+RTM VISTA PREVIA; P0 físico abierto, aceptación NOT_GRANTED.
