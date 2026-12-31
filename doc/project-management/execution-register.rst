@@ -1986,3 +1986,32 @@ verificación visual y persistencia/reinicio físicos no
 acreditados. P0 disponibilidad VOD físico LAB-0043
 sigue abierto. Admisión y aceptación no otorgadas,
 RTM VISTA PREVIA. LAB-0046 permanece inmutable.
+
+H30: recuperación en retorno explícito a Historial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: abcca466b0c7a1baac3be7a4e7f1021d046d9418 observa
+Back consumido al volver de ficha o Live al mismo
+Historial dueño, con identidad, contexto y caché Live
+pública vigentes. Restaura únicamente arte temporal
+admisible; no cambia snapshot durable ni persiste firma.
+El alcance no comprende cierre por menú, terminación
+automática de reproducción ni recuperación con caché fría.
+
+Se mantiene un límite de 512 filas por respuesta; una
+respuesta de más de 512 no se hidrata. No inferir de
+los 1034 canales mostrados físicamente que correspondan
+a una única columna ni a una única respuesta de catálogo.
+QA independiente dirigida 38/38 PASS. 06fe42b4 y
+d0aa7fcf mantienen el contrato de revalidación y retorno
+(return-green) en el carril CI Roku existente. No se
+acredita ejecución física ni se declara H30 cerrado.
+
+LAB-0047, 2.0.90, permanece en preparación, sin
+construcción acreditada al registrar. LAB-0046, 2.0.89,
+c83e5558, conserva su identificación, artefactos y
+verificación local; no transferir esta corrección
+posterior a ese corte. El FAIL integral 2.0.88
+0b4cfb18 permanece intacto. P0 físico de disponibilidad
+LAB-0043 abierto, RTM VISTA PREVIA, admisión y
+aceptación no otorgadas.
