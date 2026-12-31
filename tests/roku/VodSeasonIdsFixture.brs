@@ -69,6 +69,11 @@ sub Main()
     m.fixtureProviderConfig = {kv:"base"}
     m.failures = 0
     m.requests = []
+    if IncludeSeasonIdentity()
+        CheckSeasonIdentity()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeSearchComposite()
         CheckSearchDetailComposite()
         print "FAILURES=";m.failures
@@ -664,4 +669,19 @@ sub CheckDetailProvider()
     CloseVodDetail()
     OnVodDetailError(Reply(retained,invalid))
     check_value("Explicit cancellation leaves late error inert",true,retained.control="STOP" and m.vodDetailRequestOwner=invalid and m.vodDetailMode="")
+end sub
+
+
+sub CheckSeasonIdentity()
+    rows = [{contentId:"one",seasonNumber:"01"},{contentId:"two",seasonNumber:1},{contentId:"three",seasonNumber:"002"}]
+    groups = BuildVodSeasonGroups(rows, EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:2}],"season-a",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Numeric aliases do not split embedded and remote seasons", true, groups.Count() = 2 and groups[0].seasonId = "season-a" and groups[0].episodes.Count() = 2 and groups[1].seasonId = "season-b" and groups[1].episodes.Count() = 1)
+    rows = [{contentId:"first",seasonNumber:1,seriesContentId:"season-A"},{contentId:"second",seasonNumber:"01",seriesContentId:"season-a"}]
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:"01"},{contentId:"season-a",seasonNumber:1}],"season-A",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Distinct explicit season identities sharing a number stay separate", true, groups.Count() = 2 and groups[0].seasonId = "season-A" and groups[0].episodes[0].contentId = "first" and groups[1].seasonId = "season-a" and groups[1].episodes[0].contentId = "second")
+    groups = BuildVodSeasonGroups([{contentId:"anonymous",seasonNumber:"1"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:"01"},{contentId:"season-a",seasonNumber:1}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Ambiguous label cannot attribute anonymous episode to either provider ID", true, groups[0].seasonId = invalid and groups.Count() = 3)
 end sub
