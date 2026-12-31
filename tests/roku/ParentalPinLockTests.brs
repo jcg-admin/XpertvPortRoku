@@ -23,16 +23,28 @@ function RegWrite(key as String, value as String) as Boolean
     return true
 end function
 function RegDelete(key as String) as Boolean
-    if m.fail then return false
+    if m.fail or m.deleteFailKey = key then return false
+    if m.silentDeleteKey = key then return true
     m.data.Delete(key)
     return true
 end function
 function RegFlush() as Boolean
+    if m.flushRejectOnce = true
+        m.flushRejectOnce = false
+        return false
+    end if
+    if m.restoreOnFlushKey <> invalid
+        m.data[m.restoreOnFlushKey] = m.restoreOnFlushValue
+        m.restoreOnFlushKey = invalid
+    end if
     return not m.fail
 end function
 function v4a11(pin as String) as Boolean
     if m.migrationAllowed = true
-        m.registry.data={pin_salt:"salt",pin_hash:v4a08("jglcustoms|pin|v2|salt|" + pin),pin_version:"2"}
+        m.registry.data.pin_salt="salt"
+        m.registry.data.pin_hash=v4a08("jglcustoms|pin|v2|salt|" + pin)
+        m.registry.data.pin_version="2"
+        m.registry.data.Delete("adult_pin")
         return true
     end if
     return false
@@ -122,5 +134,130 @@ sub Main()
     Fixture()
     m.registry.data={pin_version:"2"}
     check_value("Orphaned version marker cannot authorize first PIN setup",true,v4a10())
+    if IncludeAttemptResetCases() then CheckAttemptReset()
     print "FAILURES="; m.failures
+end sub
+
+function SafeStr(x as Dynamic) as String
+    if x=invalid then return ""
+    return x.ToStr()
+end function
+function Tern(value as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
+    if value then return yes
+    return no
+end function
+function PinSame(other as Object) as Boolean
+    return m.id=other.id
+end function
+sub PinUnobserve(field as String)
+    m.detached++
+end sub
+function ResetEventNode() as Object
+    return m.dialog
+end function
+function ResetEventButton() as Integer
+    return 0
+end function
+function ResetScene() as Object
+    return m.scene
+end function
+sub PinScheduleReset(dlg as Object, message as String)
+    m.resetNotices++
+end sub
+sub SettingsPinScheduleReset(dlg as Object, message as String)
+    m.resetNotices++
+end sub
+sub UnlockAndOpenPending()
+    m.unlocks++
+end sub
+sub PinCancel()
+    m.cancels++
+end sub
+sub PinShowCreate()
+end sub
+sub ShowUiNotice(message as String)
+    m.resetNotices++
+end sub
+sub CloseSettingsPin(dlg as Object)
+    m.pinDlg=invalid
+end sub
+sub OpenPin(stage as String,title as String,message as String)
+    m.opens++
+end sub
+sub RefreshParentalOptions()
+end sub
+sub ArrangeCounterDialog()
+    Fixture()
+    m.registry.data.failed_count="2"
+    m.pinDlg={id:"active",pin:"2468",detached:0,IsSameNode:PinSame,UnobserveField:PinUnobserve,close:false}
+    m.top={visible:true,scene:{dialog:m.pinDlg},GetScene:ResetScene}
+    m.pinMode="verify"
+    m.pinEntry1=""
+    m.firstPin=""
+    m.pinStage="current"
+    m.unlocks=0 : m.opens=0 : m.cancels=0 : m.resetNotices=0
+    m.status={}
+end sub
+function AcceptCounterDialog() as Object
+    return {dialog:m.pinDlg,GetRoSGNode:ResetEventNode,GetData:ResetEventButton}
+end function
+sub CheckAttemptReset()
+    ArrangeCounterDialog()
+    OnPinVerifyButton(AcceptCounterDialog())
+    check_value("Correct PIN with durable counter reset authorizes one playback request",true,m.unlocks=1 and m.pinDlg=invalid and not m.registry.Exists("failed_count"))
+    ArrangeCounterDialog()
+    m.registry.data.adult_pin="legacy-marker"
+    m.registry.data.other_setting="keep"
+    v4a15()
+    check_value("Reset touches only attempt fields, preserving unrelated and legacy bytes",true,not m.registry.Exists("failed_count") and m.registry.data.adult_pin="legacy-marker" and m.registry.data.other_setting="keep" and m.registry.data.pin_salt="salt")
+    for each failure in ["delete","silent-delete","flush","readback"]
+        ArrangeCounterDialog()
+        if failure="delete" then m.registry.deleteFailKey="failed_count"
+        if failure="silent-delete" then m.registry.silentDeleteKey="failed_count"
+        if failure="flush" then m.registry.flushRejectOnce=true
+        if failure="readback"
+            m.registry.restoreOnFlushKey="failed_count"
+            m.registry.restoreOnFlushValue="2"
+        end if
+        OnPinVerifyButton(AcceptCounterDialog())
+        check_value("Reset failure denies protected playback: "+failure,true,m.unlocks=0 and m.resetNotices=1 and ParentalStorageUnavailable())
+        check_value("Reset failure retains attempts and credential: "+failure,true,m.registry.data.failed_count="2" and m.registry.data.pin_hash="digest:jglcustoms|pin|v2|salt|2468")
+        m.parentalStorageUnavailable=false
+        check_value("Shared storage failure denies subsequent component: "+failure,false,v4a12("2468"))
+    end for
+    ArrangeCounterDialog()
+    m.registry.data.lock_until="95"
+    m.registry.deleteFailKey="failed_count"
+    check_value("Partial expired-lock retirement preserves both markers",true,v4a13()>0 and m.registry.data.failed_count="2" and m.registry.data.lock_until="95")
+    ArrangeCounterDialog()
+    m.registry.data.lock_until="95"
+    m.registry.deleteFailKey="lock_until"
+    check_value("Failure after deleting the first marker restores both expired-lock fields",true,v4a13()>0 and m.registry.data.failed_count="2" and m.registry.data.lock_until="95" and ParentalStorageUnavailable())
+    ArrangeCounterDialog()
+    m.registry.data.lock_until="125"
+    v4a15()
+    check_value("Reset alone cannot clear an active lock or attempt counter",true,m.registry.data.failed_count="2" and m.registry.data.lock_until="125" and v4a13()=25)
+    ArrangeCounterDialog()
+    m.registry.data.lock_until="95"
+    m.registry.restoreOnFlushKey="lock_until"
+    m.registry.restoreOnFlushValue="95"
+    check_value("Expired lock readback failure never authorizes PIN",false,v4a12("2468"))
+    ArrangeCounterDialog()
+    m.registry.flushRejectOnce=true
+    OnSettingsPinButton(AcceptCounterDialog())
+    check_value("Settings cannot enter PIN replacement after reset failure",true,m.opens=0 and m.resetNotices=1 and ParentalStorageUnavailable())
+    ArrangeCounterDialog()
+    m.registry.flushRejectOnce=true
+    m.pinMode="create_confirm"
+    m.pinEntry1="2468"
+    m.migrationAllowed=true
+    OnPinCreateButton(AcceptCounterDialog())
+    check_value("PIN persisted but failed reset cannot open protected content",true,m.unlocks=0 and m.pinDlg=invalid and m.cancels=1 and m.resetNotices=1 and ParentalStorageUnavailable())
+    ArrangeCounterDialog()
+    m.registry.flushRejectOnce=true
+    m.pinStage="new2"
+    m.firstPin="2468"
+    m.migrationAllowed=true
+    OnSettingsPinButton(AcceptCounterDialog())
+    check_value("Settings cannot report full PIN success when reset was not verified",true,m.status.color="0xFF5A6EFF" and ParentalStorageUnavailable())
 end sub

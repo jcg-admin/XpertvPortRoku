@@ -582,7 +582,12 @@ sub OnSettingsPinButton(event as Object)
     stage = m.pinStage
     if stage = "current"
         if v4a12(pin)
-            v4a15()
+            if not v4a15()
+                msg = "No se pudo verificar el control de intentos."
+                m.status.color = "0xFF5A6EFF" : m.status.text = msg
+                SettingsPinScheduleReset(dlg, msg)
+                return
+            end if
             CloseSettingsPin(dlg)
             OpenPin("new1", "PIN nuevo", "Escribe el PIN nuevo de 4 dígitos.")
         else
@@ -608,8 +613,12 @@ sub OnSettingsPinButton(event as Object)
             m.firstPin = "" : m.status.color = "0xFF5A6EFF" : m.status.text = "Los PIN no coinciden. Inténtalo nuevamente."
             OpenPin(Tern(stage = "create2", "create1", "new1"), "PIN +18", "Escribe nuevamente el PIN nuevo.")
         else if v4a11(pin)
-            m.firstPin = "" : v4a15()
-            m.status.color = "0x34D399FF" : m.status.text = "PIN +18 guardado correctamente."
+            m.firstPin = ""
+            if v4a15()
+                m.status.color = "0x34D399FF" : m.status.text = "PIN +18 guardado correctamente."
+            else
+                m.status.color = "0xFF5A6EFF" : m.status.text = "PIN guardado; no se pudo verificar el control de intentos."
+            end if
             RefreshParentalOptions()
         else
             m.firstPin = ""

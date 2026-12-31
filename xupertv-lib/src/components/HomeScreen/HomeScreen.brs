@@ -5219,8 +5219,12 @@ sub OnPinCreateButton(event as Object)
                 m.pinDlg = invalid
                 m.adultPin = "configured"
                 m.pinEntry1 = ""
-                v4a15()
-                UnlockAndOpenPending()
+                if v4a15()
+                    UnlockAndOpenPending()
+                else
+                    PinCancel()
+                    ShowUiNotice("PIN guardado; no se pudo verificar el control de intentos.")
+                end if
             else
                 PinScheduleReset(dlg, "Los PIN no coinciden. Repite el PIN de confirmación.")
             end if
@@ -5277,11 +5281,14 @@ sub OnPinVerifyButton(event as Object)
             if remain > 0
                 PinScheduleReset(dlg, "Demasiados intentos. Espera " + remain.ToStr() + " segundos.")
             else if v4a12(pin)
+                if not v4a15()
+                    PinScheduleReset(dlg, "No se pudo verificar el control de intentos.")
+                    return
+                end if
                 dlg.UnobserveField("buttonSelected")
                 dlg.UnobserveField("wasClosed")
                 dlg.close = true
                 m.pinDlg = invalid
-                v4a15()
                 UnlockAndOpenPending()
             else
                 remain = v4a14()
