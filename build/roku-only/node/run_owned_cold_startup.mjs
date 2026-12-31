@@ -30,6 +30,8 @@ const libraryRequest = /^sub OnLibraryStartRequested\(/mi.test(scene)
   : "sub OnLibraryStartRequested()\nend sub";
 const wiring = scene.match(/^function WireMainUiObservers\([^\n]*\n[\s\S]*?^end function/m);
 const files = [activation, keyHandler[0], libraryRequest, ...(wiring ? [wiring[0]] : []),
+  ...(scene.includes("sub RetireLibraryActivation(") ? [matchSub("RetireLibraryActivation"),matchSub("RetirePortalSetupWork")] : []),
+  "function CheckLibraryRetirement() as Boolean\nreturn " + phase.startsWith("retirement-") + "\nend function",
   ...(scene.includes("sub RetireOwnedPlaybackContext(")?[matchSub("RetireOwnedPlaybackContext")]:[]),
   "function CheckStartupScopeRecovery() as Boolean\nreturn " + scopeRecovery + "\nend function",
   ...(scopeRecovery ? [read("components/PortalRetrySchedule.brs").match(/^sub RenewFailed\([^\n]*\)[\s\S]*?^end sub/m)[0].replaceAll('CreateObject("roSGNode", "Timer")', "FixtureUnexpectedRetryTimer()")] : []),
@@ -55,7 +57,11 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  if (phase.startsWith("observers-")) {
+  if (phase.startsWith("retirement-")) {
+    const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
+    assert.deepEqual(outcomes, [...Array(7).fill("PASS"), phase === "retirement-red" ? "FAIL" : "PASS", "PASS", phase === "retirement-red" ? "FAIL" : "PASS", "PASS"]);
+    assert.match(result.stdout, new RegExp("FAILURES= " + (phase === "retirement-red" ? 2 : 0) + "\\s*$"));
+  } else if (phase.startsWith("observers-")) {
     const failures = phase === "observers-red" ? 12 : 0;
     const passes = 17 - failures;
     assert.equal(result.stdout.match(/^FAIL \{/gm)?.length ?? 0, failures);

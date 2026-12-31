@@ -19,13 +19,19 @@ sub Main()
     TestBootstrap("sync-ready")
     TestBootstrap("global-unavailable")
     if IncludeActivationDeadlineRace() then TestBootstrap("activation-expiry-before-request")
+    if IncludeRetirementCases()
+        TestRetirementOrder("retire-async")
+        TestRetirementOrder("retire-timeout")
+    end if
 end sub
 
-sub TestBootstrap(scenario as String)
+sub PrepareBootstrap(scenario as String)
     m.mode = scenario
     m.global = {fixtureUnavailable:scenario = "global-unavailable", HasField:FixtureGlobalHasField, AddFields:FixtureGlobalAddFields, SetField:FixtureGlobalSetField}
     m.creates = 0
     m.calls = 0
+    m.revocations = 0
+    m.revokedBeforeDetach = false
     m.removes = 0
     m.loaderRemoves = 0
     m.loaderRetiredBeforeDetach = false
@@ -35,7 +41,8 @@ sub TestBootstrap(scenario as String)
     m.deadline = { role: "deadline", IsSameNode: FixtureSameNode, control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.activation = { role: "activation", IsSameNode: FixtureSameNode, control: "",
         ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
-    m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m, observed: false,
+    m.retirement = { role: "retirement", IsSameNode: FixtureSameNode, control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.sentinel = { visible:true, role: "exact-root", CallFunc: FixtureCall, scene: m, observed: false,
         libraryStartRequested: false, libraryActivationStatus: "idle", IsSameNode: FixtureSameNode,
         ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve, SetField: FixtureRequest }
     m.top = { librarySignalOwner: invalid, libraryStatus: "", bootstrapCode: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
@@ -44,6 +51,11 @@ sub TestBootstrap(scenario as String)
     m.loader.scene = scene
     m.deadline.scene = scene
     m.activation.scene = scene
+    m.retirement.scene = scene
+end sub
+
+sub TestBootstrap(scenario as String)
+    PrepareBootstrap(scenario)
     Init()
     if scenario = "observer" or scenario = "timer" or scenario = "no-loader" or scenario = "global-unavailable"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
@@ -115,6 +127,11 @@ sub TestBootstrap(scenario as String)
     end if
     VerifyBootstrapError(scenario)
     VerifyBootstrapCode(scenario)
+    if IncludeRetirementCases() and (scenario = "missing-ack" or scenario = "wrong-type")
+        VerifyBootstrap(m.revocations = 1 and m.revokedBeforeDetach and m.sentinel.libraryStartRequested = false, scenario + "-revocation")
+    else if IncludeRetirementCases() and (scenario = "ready" or scenario = "activation-expiry-before-request")
+        VerifyBootstrap(m.revocations = 0, scenario + "-revocation")
+    end if
 end sub
 
 function BootstrapShouldSucceed(scenario as String) as Boolean
@@ -179,8 +196,10 @@ function FixtureObserve(field as String, callback as String) as Boolean
         if m.scene.mode = "observer" or m.scene.loader.uri <> "" or callback <> "OnLibraryLoadStatus" then return false
         m.scene.loader.observed = true
     else if field = "libraryActivationStatus"
-        if m.scene.mode = "ack-observer" or callback <> "OnLibraryActivationStatus" then return false
+        if callback <> "OnLibraryRetirementStatus" and (m.scene.mode = "ack-observer" or callback <> "OnLibraryActivationStatus") then return false
         m.observed = true
+    else if callback = "OnLibraryRetirementTimeout"
+        return field = "fire"
     else if callback = "OnLibraryActivationTimeout"
         return m.scene.mode <> "activation-timer" and field = "fire"
     else if m.scene.mode = "timer" or field <> "fire" or callback <> "OnLibraryTimeout"
@@ -197,6 +216,7 @@ end sub
 function FixtureFindNode(id as String) as Dynamic
     if id = "bootstrapError" then return m.scene.errorLabel
     if id = "activationDeadline" then return m.scene.activation
+    if id = "retirementDeadline" then return m.scene.retirement
     if id <> "libraryDeadline" then return invalid
     return m.scene.deadline
 end function
@@ -218,13 +238,22 @@ function FixtureCall(name as String) as Dynamic
 end function
 
 function FixtureRequest(field as String, requested as Boolean) as Boolean
+    if field = "libraryStartRequested" and not requested
+        m.scene.revocations++
+        m.libraryStartRequested = false
+        if m.scene.mode <> "retire-async" and m.scene.mode <> "retire-timeout"
+            m.libraryActivationStatus = "retired"
+            if IncludeRetirementCallbacks() then OnLibraryRetirementStatus(MakeFixtureEvent(m.scene.sentinel))
+        end if
+        return true
+    end if
     m.scene.calls++
     owner = m.scene.top.librarySignalOwner
     if owner = invalid then return false
     m.scene.ownerFirst = owner.role = "exact-root" and m.scene.top.libraryStatus = "activating" and m.observed and m.scene.activation.control = "start"
     if field <> "libraryStartRequested" or not requested or m.scene.mode = "request-rejected" then return false
     m.libraryStartRequested = true
-    if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "sync-ready" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" then return true
+    if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "sync-ready" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" or m.scene.mode = "retire-async" or m.scene.mode = "retire-timeout" then return true
     m.libraryActivationStatus = "ready"
     if m.scene.mode = "refused" then m.libraryActivationStatus = "failed"
     OnLibraryActivationStatus(MakeFixtureEvent(m.scene.sentinel))
@@ -232,7 +261,10 @@ function FixtureRequest(field as String, requested as Boolean) as Boolean
 end function
 
 sub FixtureRemove(child as Object)
-    if child.role = "exact-root" then m.scene.removes++
+    if child.role = "exact-root"
+        m.scene.removes++
+        m.scene.revokedBeforeDetach = child.libraryStartRequested = false and not m.scene.libraryPending
+    end if
     if child.role = "loader"
         m.scene.loaderRemoves++
         m.scene.loaderRetiredBeforeDetach = not child.observed and m.scene.deadline.control = "stop" and not m.scene.libraryPending
@@ -274,5 +306,35 @@ end function
 sub FixtureAfterActivationStart()
     if m.mode = "activation-expiry-before-request" then
         OnLibraryActivationTimeout(MakeFixtureEvent(m.activation))
+    end if
+end sub
+
+sub TestRetirementOrder(scenario as String)
+    PrepareBootstrap(scenario)
+    Init()
+    m.loader.loadStatus = "ready"
+    OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
+    OnLibraryActivationTimeout(MakeFixtureEvent(m.activation))
+    waiting = m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.libraryRetirementPending = true and m.sentinel.visible = false and m.removes = 0 and m.loaderRemoves = 0 and m.revocations = 1 and m.retirement.control = "start"
+    VerifyBootstrap(waiting, scenario + "-waiting")
+    foreign = {role:"foreign-root",libraryActivationStatus:"retired"}
+    OnLibraryRetirementStatus(MakeFixtureEvent(foreign))
+    VerifyBootstrap(m.removes = 0 and m.loaderRemoves = 0, scenario + "-foreign")
+    if scenario = "retire-timeout"
+        OnLibraryRetirementTimeout(MakeFixtureEvent({role:"foreign-timer"}))
+        VerifyBootstrap(m.libraryRetirementPending = true and m.removes = 0, scenario + "-foreign-timer")
+        OnLibraryRetirementTimeout(MakeFixtureEvent(m.retirement))
+        VerifyBootstrap(m.libraryRetirementPending = false and m.sentinel.visible = false and m.removes = 0 and m.loaderRemoves = 0 and m.retirement.control = "stop", scenario + "-unconfirmed")
+        m.sentinel.libraryActivationStatus = "retired"
+        OnLibraryRetirementStatus(MakeFixtureEvent(m.sentinel))
+        VerifyBootstrap(m.removes = 0 and m.top.libraryStatus = "failed", scenario + "-late")
+    else
+        m.sentinel.libraryActivationStatus = "retired"
+        OnLibraryRetirementStatus(MakeFixtureEvent(m.sentinel))
+        VerifyBootstrap(m.libraryRetirementPending = false and m.removes = 1 and m.loaderRemoves = 1 and m.retirement.control = "stop", scenario + "-confirmed")
+        OnLibraryRetirementStatus(MakeFixtureEvent(m.sentinel))
+        OnLibraryRetirementTimeout(MakeFixtureEvent(m.retirement))
+        OnLibraryActivationStatus(MakeFixtureEvent(m.sentinel))
+        VerifyBootstrap(m.removes = 1 and m.loaderRemoves = 1 and m.top.libraryStatus = "failed", scenario + "-duplicate")
     end if
 end sub
