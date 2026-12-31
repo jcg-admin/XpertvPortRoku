@@ -3662,8 +3662,10 @@ function TakeVodDetailTask(event as Object) as Boolean
     if task = invalid or source = invalid then return false
     if not source.IsSameNode(task) then return false
     requestScope = m.vodDetailTaskScope
+    requestContext = m.vodDetailTaskCatalogContext
     RetireVodDetailTask()
-    if requestScope <> CurrentWatchScope()
+    if requestScope <> CurrentWatchScope() or requestContext = invalid or requestContext <> CurrentPortalCatalogContext()
+        ' El terminal retirado no debe publicar ni reintentar la consulta.
         m.vodSeasonRequest = invalid
         m.vodDetailLoading = false
         return false
@@ -3674,6 +3676,7 @@ sub RetireVodDetailTask()
     task = m.detailTask
     m.detailTask = invalid
     m.vodDetailTaskScope = invalid
+    m.vodDetailTaskCatalogContext = invalid
     m.vodDetailTaskKey = invalid
     if task = invalid then return
     task.UnobserveField("rawResp")
@@ -3749,7 +3752,10 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     RenderVodDetail()
 end sub
 function StartVodDetailRequest(contentId as String, itemType as String, requestKey = invalid as Dynamic) as Boolean
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return false
     m.vodDetailTaskScope = CurrentWatchScope()
+    m.vodDetailTaskCatalogContext = catalogContext
     m.vodDetailTaskKey = requestKey
     m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
     if m.detailTask = invalid
