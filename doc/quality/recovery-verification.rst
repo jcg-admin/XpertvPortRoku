@@ -1707,3 +1707,17 @@ Instalación, cualificación física y promoción NOT_RUN.
 La comparación de bytes no acredita aceptación funcional ni
 reemplaza la revisión independiente de admisión. Se conserva
 LAB-0015 inmutable y el NO-GO histórico de LAB-0014.
+
+Resultado técnico LAB-0017, versión 2.0.60
+-----------------------------------------
+
+El corte ``95e8d8ec5a827d5f972ac2ef63cf67dfdf407e3d`` se
+construyó privadamente bajo la identidad XPR-ROKU-LAB-0017;
+dos construcciones independientes produjeron bytes iguales.
+Construcción técnica PASS, artefacto en custodia privada.
+La anotación es posterior al corte construido y no lo modifica.
+
+Publicación y CI hospedada del corte exacto pendientes; admisión
+NOT_GRANTED. Instalación, pruebas físicas y promoción NOT_RUN.
+La CI aprobada del PR #68 no se transfiere a esta revisión.
+No se alteran los artefactos previos ni se concede aceptación.

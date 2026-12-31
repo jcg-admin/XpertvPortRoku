@@ -2853,3 +2853,18 @@ RTM VISTA PREVIA. No se alteran LAB-0014 ni LAB-0015.
 
 POST: CI posterior del PR #68, 52920218793 PASS. No se atribuye
 el resultado a ``dfd83922``, ni a la admisión de LAB-0016.
+
+Recepción técnica privada de LAB-0017
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0017, versión 2.0.60, revisión
+``95e8d8ec5a827d5f972ac2ef63cf67dfdf407e3d``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas; artefacto conservado bajo su identidad privada.
+
+CI posterior del PR #68 52920218793 PASS, atribuida únicamente
+a su merge. Publicación y CI del corte nuevo pendientes.
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. Se preservan los 27 criterios, 19 claves,
+38 hallazgos y RTM VISTA PREVIA. No se concede aceptación
+funcional por la construcción ni se alteran laboratorios previos.

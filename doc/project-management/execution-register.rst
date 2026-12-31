@@ -742,3 +742,24 @@ sus tareas de producto. No cambiar el NO-GO histórico de LAB-0014.
 POST: la CI posterior al merge del PR #68, ejecución 52920218793,
 terminó PASS. Esta comprobación corresponde a ``959b0d51``;
 la CI del corte construido de LAB-0016 sigue siendo independiente.
+
+Construcción técnica privada LAB-0017
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+XPR-ROKU-LAB-0017, versión 2.0.60, corresponde a la revisión
+``95e8d8ec5a827d5f972ac2ef63cf67dfdf407e3d``.
+Build verificó dos construcciones técnicas independientes
+byte-idénticas; resultado PASS, artefacto conservado en custodia
+privada bajo esa identidad lógica. La revisión incluye correcciones
+de propiedad del retiro de historial, recuperación de páginas de
+búsqueda y limpieza terminal de subtítulos. Este registro posterior
+no cambia ni reconstruye el ZIP.
+
+La CI posterior al PR #68 (52920218793) fue PASS sobre su merge,
+no sobre el nuevo corte. Publicación de este candidato y CI
+hospedada exacta pendientes; admisión NOT_GRANTED. Instalación,
+cualificación física y promoción NOT_RUN. Build y Quality revisan
+el expediente, DevOps sigue el carril de integración, PM/BA conservan
+las obligaciones de alcance y RTM VISTA PREVIA. Las especialidades
+continúan el siguiente incremento sin repetir construcciones.
+LAB-0014, LAB-0015 y LAB-0016 conservan sus disposiciones e identidad.
