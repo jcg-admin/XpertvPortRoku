@@ -6,6 +6,7 @@
     <field id="error" type="string" alwaysNotify="true" />
     <function name="ConfigureSearchRequest" />
     <function name="GetSearchRequest" />
+    <function name="RetireSearchRequest" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />

@@ -1,13 +1,17 @@
 function MakeSearchOwner(component as String) as Dynamic
     if component <> "SearchScreen" then return invalid
     m.serial++
-    owner = {id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:invalid,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",control:"",rawResp:"",error:"",CallFunc:OwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureSearchRequest:ConfigureSearchRequest,GetSearchRequest:GetSearchRequest,OnSearchControl:OnSearchControl,StartSearchTransport:StartSearchTransport,RetireSearchTransport:RetireSearchTransport,TakeSearchTransport:TakeSearchTransport,SearchTransportContextCurrent:SearchTransportContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnSearchTransportResponse:OnSearchTransportResponse,OnSearchTransportError:OnSearchTransportError}
+    owner = {id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:invalid,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",control:"",rawResp:"",error:"",CallFunc:OwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureSearchRequest:ConfigureSearchRequest,GetSearchRequest:GetSearchRequest,OnSearchControl:OnSearchControl,StartSearchTransport:StartSearchTransport,RetireSearchTransport:RetireSearchTransport,RetireSearchRequest:RetireSearchRequest,TakeSearchTransport:TakeSearchTransport,SearchTransportContextCurrent:SearchTransportContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnSearchTransportResponse:OnSearchTransportResponse,OnSearchTransportError:OnSearchTransportError}
     owner.top = owner
     m.children.Push(owner)
     return owner
 end function
-function OwnerCall(name as String, ticket as Object) as Dynamic
+function OwnerCall(name as String, ticket = invalid as Dynamic) as Dynamic
     if name = "ConfigureSearchRequest" then return m.ConfigureSearchRequest(ticket)
+    if name = "RetireSearchRequest"
+        if m.rejectRetirement = true then return false
+        return m.RetireSearchRequest(ticket)
+    end if
     return invalid
 end function
 function OwnerParent() as Object
@@ -32,6 +36,7 @@ end sub
 sub PrepareHome()
     m.top = {id:"home",serial:0,children:[],removed:0,CreateChild:MakeSearchOwner,RemoveChild:RemoveOwner,IsSameNode:FixtureSameTask}
     m.searchGeneration = 0
+    m.searchRetirementPending = invalid
     m.searchViewScopeBound = true
     m.searchViewScope = invalid
     m.searchViewCatalogContext = "provider"
@@ -65,7 +70,7 @@ sub Main()
     old.OnSearchControl()
     previous=old.transportTask
     RetireSearchTask()
-    old.OnSearchControl()
+    check_value("Home retirement stops transport before detaching child",true,old.transportTask=invalid and previous.control="STOP" and m.top.removed=1)
     LoadSearchPage(2)
     successor=m.searchTask
     successor.OnSearchControl()
@@ -74,7 +79,18 @@ sub Main()
     check_value("Retired owner and stale event cannot consume successor",true,old.rawResp="" and not TakeOwnedSearchTask(Reply(old,"late")) and m.searchTask.IsSameNode(successor))
     m.changed=true
     check_value("Provider transition revokes current outer owner before parsing",true,not TakeOwnedSearchTask(Reply(successor,"stale context")) and m.searchTask=invalid and m.clearCount=1 and m.top.removed=2)
-    successor.OnSearchControl()
     check_value("Provider transition stops only its owned transport",true,successor.fixtureTask.control="STOP" and successor.transportTask=invalid)
+    PrepareHome()
+    LoadSearchPage(1)
+    pending=m.searchTask
+    pending.OnSearchControl()
+    pending.rejectRetirement=true
+    RetireSearchTask()
+    check_value("Unconfirmed retirement preserves one hidden child",true,m.searchTask=invalid and m.searchRetirementPending.IsSameNode(pending) and m.top.removed=0)
+    LoadSearchPage(2)
+    check_value("Unconfirmed child blocks allocation of another owner",true,m.searchTask=invalid and m.top.children.Count()=1 and m.failure="operation_unavailable")
+    pending.rejectRetirement=false
+    LoadSearchPage(2)
+    check_value("Confirmed retry removes prior owner before allocating next",true,m.searchRetirementPending=invalid and m.top.removed=1 and m.searchTask<>invalid and m.searchTask.request.page=2 and pending.fixtureTask.control="STOP")
     print "FAILURES=";m.failures
 end sub

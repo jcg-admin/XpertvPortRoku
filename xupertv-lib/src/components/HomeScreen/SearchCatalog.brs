@@ -26,7 +26,7 @@ function TakeOwnedSearchTask(event as Object) as Boolean
     m.searchTask = invalid
     sender.UnobserveField("rawResp")
     sender.UnobserveField("error")
-    ReleaseSearchRequestOwner(sender)
+    ReleaseSearchRequestOwner(sender, true)
     return true
 end function
 sub RunSearch(term as String, preserveType = false as Boolean)

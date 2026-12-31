@@ -27,7 +27,7 @@ try {
  const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  process.stdout.write(result.stdout);
- assert.equal(result.stdout.match(/^PASS /gm)?.length,20);
+ assert.equal(result.stdout.match(/^PASS /gm)?.length,21);
  assert.doesNotMatch(result.stdout,/^FAIL /m);
  const routine = name => {
    const match=catalog.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -48,7 +48,7 @@ try {
  const bridge=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(bridge.error);assert.equal(bridge.status,0,bridge.stderr);assert.equal(bridge.stderr,"");
  process.stdout.write(bridge.stdout);
- assert.equal(bridge.stdout.match(/^PASS /gm)?.length,10);
+ assert.equal(bridge.stdout.match(/^PASS /gm)?.length,14);
  assert.doesNotMatch(bridge.stdout,/^FAIL /m);
 
 } finally {rmSync(root,{recursive:true,force:true});}

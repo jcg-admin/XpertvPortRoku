@@ -57,8 +57,23 @@ sub StartSearchTransport()
         m.top.error = "operation_unavailable"
         return
     end if
+    if not SearchTransportContextCurrent()
+        RetireSearchTransport()
+        m.top.error = "operation_unavailable"
+        return
+    end if
     task.control = "RUN"
 end sub
+
+function RetireSearchRequest(completed = false as Boolean) as Boolean
+    ' CallFunc sincrónico: STOP y revocación preceden al retiro del componente.
+    if completed and m.requestState = "finished" and m.transportTask = invalid
+        m.requestState = "retired"
+        return true
+    end if
+    RetireSearchTransport()
+    return m.transportTask = invalid and m.requestState = "retired"
+end function
 
 sub RetireSearchTransport()
     task = m.transportTask

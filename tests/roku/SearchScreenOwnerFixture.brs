@@ -25,6 +25,10 @@ function Api_OpTask(op as String, args as Object) as Dynamic
     return m.fixtureTask
 end function
 function CurrentPortalCatalogContext() as Dynamic
+    if m.changeAfterContextCheck = true
+        m.contextChecks++
+        if m.contextChecks > 1 then return "changed during allocation"
+    end if
     return m.providerContext
 end function
 function CurrentWatchScope() as Dynamic
@@ -37,6 +41,8 @@ sub PrepareOwner(denied = "" as String)
     m.top = {control:"",rawResp:"",error:""}
     m.requests = []
     m.providerContext = "provider"
+    m.changeAfterContextCheck = false
+    m.contextChecks = 0
     m.watchScope = invalid
     m.fixtureTask = FixtureTask("current",denied)
     init()
@@ -118,5 +124,11 @@ sub Main()
     m.providerContext="different"
     OnSearchTransportResponse(Reply(m.fixtureTask,"foreign data"))
     check_value("Changed provider never publishes old raw data",true,m.top.rawResp="" and m.top.error="operation_unavailable" and m.transportTask=invalid)
+    PrepareOwner()
+    ConfigureSearchRequest(FixtureTicket())
+    m.changeAfterContextCheck = true
+    m.top.control="RUN"
+    OnSearchControl()
+    check_value("Provider change during observer setup stops before RUN",true,m.top.error="operation_unavailable" and m.fixtureTask.control="STOP" and m.transportTask=invalid)
     print "FAILURES=";m.failures
 end sub

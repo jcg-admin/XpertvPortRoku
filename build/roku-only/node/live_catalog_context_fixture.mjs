@@ -49,6 +49,6 @@ export function searchRequestOwnerFixture(blocks) {
     if (body.includes("CreateSearchRequestOwner(") && !/^function CreateSearchRequestOwner\(/m.test(body))
         parts.push('function CreateSearchRequestOwner(query as String, page as Integer, scope as Dynamic, context as Dynamic) as Dynamic\n    return Api_OpTask("search",{value:query,page:page})\nend function');
     if (body.includes("ReleaseSearchRequestOwner(") && !/^sub ReleaseSearchRequestOwner\(/m.test(body))
-        parts.push('sub ReleaseSearchRequestOwner(owner as Object)\n    owner.control="STOP"\nend sub');
+        parts.push('sub ReleaseSearchRequestOwner(owner as Object, completed = false as Boolean)\n    if not completed then owner.control="STOP"\nend sub');
     return parts;
 }
