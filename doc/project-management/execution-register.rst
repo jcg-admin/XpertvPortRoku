@@ -1473,3 +1473,97 @@ caracterización ni los demás frentes.
 RTM VISTA PREVIA, ancestro histórico pendiente; no regenerar
 ni adjudicar el libro por esta incidencia. La aceptación
 integral permanece no otorgada.
+
+Diagnóstico local y disposición de búsqueda P0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: se conservan el FAIL físico informado por Dirección
+y la atribución provisional a LAB-0040. Sin confirmar
+versión instalada, recorrido o telemetría no se adjudica
+una causa física. Catalog/Search y QA separaron estos
+escenarios reproducibles:
+
+* 6ba8840f: KeyboardDialog.buttons es WRITE_ONLY. El
+  acceso al getter para determinar la acción Historial
+  reprodujo error Count con doble fiel al campo. Se conserva
+  localmente la acción anunciada por el dueño del diálogo.
+  Control keyboard-confirmation 31/31 y provider-context
+  41/41 PASS, poblaciones separadas. No se afirma que todo
+  envío ordinario utilizara ese getter.
+* 34194ddb: cambiar configuración técnica mientras el
+  teclado o historial conserva un dueño permite intentar
+  usar una selección anterior sobre el proveedor sucesor.
+  RED 31 PASS/2 FAIL, GREEN keyboard-confirmation 33/33;
+  provider-context 41/41 PASS por separado. Se preserva
+  acceso directo sin watch scope y retorno sólo del dueño
+  actual. No confundir contexto técnico con login propio.
+* 56d68ea4: candidato UX local independiente para resultados
+  admitidos ocultos exclusivamente por preferencia de códec.
+  Una acción explícita permite recuperar visibles sin
+  descartar filtro de tipo ni duplicar petición. No se
+  equipara el filtro de presentación con incompatibilidad
+  nativa ni fallo de red. Verificación e integración del
+  candidato pendientes al registrar.
+* La caracterización compuesta mostró que la ausencia de
+  scope local puede impedir controles de resultados aunque
+  se admitan respuestas con contexto técnico válido.
+  La corrección de esa frontera sigue en implementación;
+  no introducir identificadores de usuario ficticios.
+
+Los dos primeros cambios están integrados localmente en
+f6158f82; los demás trabajos siguen independientes. No se
+declara CI hospedada ni PASS físico. P0 continúa abierto
+hasta prueba del recorrido real; los criterios y evidencias
+precisos de cada corrección se conservan por revisión.
+RTM VISTA PREVIA, sin regenerar libro ni alterar ancestro.
+
+Integración local de la corrección de búsqueda
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: corte combinado local
+``939eb59edc858d59c09480f447a4e2e34f7fde7b`` conserva
+6ba8840f y 34194ddb e incorpora 56d68ea4, d0d076f3,
+3a170b6f y 779a7eff. La acción explícita de recuperación
+de resultados ocultos por códec aclara que modifica
+preferencia persistida global; no vuelve a consultar ni
+retira el filtro de tipo. Los controles de otras pantallas
+y de tipos sin coincidencias no la pueden activar.
+
+779a7eff habilita controles de tipo y reúso de una consulta
+pendiente idéntica con proveedor técnico estable aunque
+no haya watch scope. RED 33 PASS/2 FAIL, GREEN
+keyboard-confirmation 40/40, inflight 26/26,
+provider-context 41/41 y general 31/31, poblaciones
+separadas. Rechaza contextos no disponibles o reemplazados
+y conserva política de historial/snapshot por scope.
+
+3a170b6f ejecuta callbacks reales, nodo dueño y admisión de
+respuesta conjuntamente mediante intérprete fijado y
+fixture aislado de proveedor; caracteriza ejecución,
+respuesta parcial, error, cancelación y retiro.
+Esta prueba compuesta es simulada: no acredita SDK real,
+proveedor privado ni mando/teclado físico. Los resultados
+locales no prueban que una sola causa haya originado
+el reporte de Dirección. La nueva campaña integral de
+este corte se registra por separado; P0 físico sigue
+abierto, sin aceptación.
+
+LAB-0040, versión 2.0.83, fuente 0940a60d, pública local
+546/14 suites y contrato 121/121 separado, doble construcción
+PASS, Roku integral PASS 236 fases/5950 marcadores,
+replay histórico 362/362 separado.
+
+LAB-0041, versión 2.0.84, fuente
+``b1a47ac083204feae0b18649ff5680133ff8ef3c``: pública
+local PASS, construcción doble byte-idéntica PASS,
+integridad e inventarios independientes comprobados.
+La primera campaña Roku integral tuvo timeout con RC1;
+su repetición integral serial RC0 PASS, 237 fases y
+6002 marcadores, replay histórico 362/362 separado.
+Se conserva el timeout original sin adjudicar causa
+puntual no demostrada. No transferir estas evidencias al
+sucesor ni alterar LAB-0040/0041.
+
+RTM VISTA PREVIA; sin adjudicar ancestro ni generar libro.
+Admisión NOT_GRANTED; instalación y cualificación física
+del nuevo corte, promoción y CI hospedada NOT_RUN.
