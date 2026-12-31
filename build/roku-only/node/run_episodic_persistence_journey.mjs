@@ -10,13 +10,14 @@ import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs"
 import {addVodDetailOwnerFixture} from "./vod_detail_owner_fixture.mjs";
 
 const [source,brs,mode="green"]=process.argv.slice(2);
-assert.ok(["green","red"].includes(mode));
+assert.ok(["green","red","boundary-green","boundary-red"].includes(mode));
 const read=path=>readFileSync(join(source,path),"utf8");
 const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
 function routine(body,name) {
   const matches=[...body.matchAll(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b","gm"))];
   assert.equal(matches.length,1,name);return matches[0][0];
 }
+const boundary=mode.startsWith("boundary-");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const search=read("components/HomeScreen/SearchCatalog.brs");
 const extract=(body,names)=>names.map(name=>routine(body,name));
@@ -44,23 +45,37 @@ const parts=[
  ...extract(fixture("VodSeasonIdsFixture.brs"),["SameTask","ObserveTask","UnobserveTask","Api_OpTask","Sender","ReadPayload","Reply","Api_ParseOp","Tern","FirstImageUrl","RenderVodDetail","RetireVodDetailWarning","RetireVodDetailProbe","ProbeDetailItemCodec","SetFocus","Children","RemoveChildren","v4a21","v4a21_activeKv","v4a25","CurrentWatchScope","IsHomeShelf","RetireVodDetailPoster"]),
  fixture("SearchDetailCompositeSupport.brs").split("sub CheckSearchDetailComposite()")[0],
  fixture("EpisodicPersistenceJourneyFixture.brs"),fixture("check_value.brs"),
+ `function IncludeBoundaryJourney() as Boolean\nreturn ${boundary}\nend function`,
 ];
+if(boundary){
+ const fixtureIndex=parts.findIndex(p=>p.includes("sub ArrangeRenderer()"));
+ assert.ok(fixtureIndex>=0);
+ for(const name of ["StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest"]){
+   parts[fixtureIndex]=parts[fixtureIndex].replace(routine(parts[fixtureIndex],name),"");
+ }
+ const owners=extract(home,["StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest","OnVodEpisodeSeasonResponse","FinishVodEpisodeSeasonRequest"])
+   .map(body=>body.replace('CreateObject("roSGNode", "StandardMessageDialog")',"JourneySeasonDialog()"));
+ parts.push(...owners);
+}
 parts.push(...catalogRowContextSupport(source,parts),...searchCatalogContextFunctions(source,parts));
-if(mode==="red"){
+if(mode==="red" || mode==="boundary-red"){
  const idx=parts.findIndex(p=>p.startsWith("sub StartResolvedVodEpisode("));
  assert.ok(idx>=0);
  const original=parts[idx];
- parts[idx]=original.replace('if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)',"' Mutación privada: omitir confirmación anterior.");
+ parts[idx]=original.replace('if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)',
+   mode==="boundary-red" ? 'if not automatic and request.pending <> true then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)' :
+   "' Mutación privada: omitir confirmación anterior.");
  assert.notEqual(parts[idx],original);
 }
 const root=mkdtempSync(join(tmpdir(),"xpr-episodic-journey-"));
 try{
  const script=join(root,"Probe.brs");
  writeFileSync(script,parts.join("\n"));addVodDetailOwnerFixture(script);
- const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:20000});
+ const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:boundary ? 15000 : 20000});
  process.stdout.write(result.stdout);assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
  if(mode==="red") assert.deepEqual(failed,["Previous episode return persists last confirmed position"]);
+ else if(mode==="boundary-red") assert.deepEqual(failed,["Boundary transition persists confirmed predecessor progress"]);
  else assert.deepEqual(failed,[]);
- assert.equal([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].length,16);
+ assert.equal([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].length,boundary ? 24 : 16);
 }finally{rmSync(root,{recursive:true,force:true});}
