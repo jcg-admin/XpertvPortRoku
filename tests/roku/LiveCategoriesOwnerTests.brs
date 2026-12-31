@@ -61,9 +61,10 @@ sub Main()
     m.savedLiveCatIdx = 0
     m.startupActive = false
     m.favList = []
-    task = {fixtureId:1, IsSameNode:IsSameTask}
+    task = {fixtureId:1, IsSameNode:IsSameTask, UnobserveField:UnobserveColumn, detached:[]}
     current = {sender:task, GetRoSGNode:FixtureNode, GetData:FixtureData}
     m.catTask = task
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     OnCategoriesResp(current)
     check_value("Current category success renders and retires", true, m.gridState = "ready" and m.catTask = invalid)
     OnCategoriesError(current)
@@ -71,6 +72,7 @@ sub Main()
     OnCategoriesResp(current)
     check_value("Duplicate success cannot parse again", 1, m.parsed)
     m.catTask = task
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     m.licenseChecks = 0
     OnCategoriesError(current)
     OnCategoriesError(current)
@@ -114,15 +116,17 @@ sub CheckColumnFailureAndRetry()
     m.catCache = {vivo:old}
     m.categories = old
     m.response = {}
-    currentTask = {fixtureId:2, IsSameNode:IsSameTask}
+    currentTask = {fixtureId:2, IsSameNode:IsSameTask, UnobserveField:UnobserveColumn, detached:[]}
     current = {sender:currentTask,GetRoSGNode:FixtureNode,GetData:FixtureData}
     m.catTask = currentTask
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     OnCategoriesResp(current)
     check_value("Missing category lists are not a successful empty catalogue", "error", m.gridState)
     check_value("Invalid envelope keeps last valid categories and cache", true, m.categories.Count() = 1 and m.categories[0].id = 7 and m.catCache.vivo.Count() = 1)
     check_value("Category callback releases its completed task", true, m.catTask = invalid)
 
     m.catTask = currentTask
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     itemReloadsBeforeRetry = m.itemReloads
     OnCategoriesError(current)
     Select_()
@@ -132,11 +136,13 @@ sub CheckColumnFailureAndRetry()
     m.region = "nav"
     m.navCursor = 1
     m.catTask = currentTask
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     OnCategoriesError(current)
     Select_()
     check_value("An inactive rail item is not intercepted by category retry", 1, m.railActivations)
 
     m.catTask = currentTask
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     m.response = {childColumnList:[], list:[]}
     OnCategoriesResp(current)
     check_value("Explicit empty category list is still accepted", true, m.categories.Count() = 0 and m.catCache.vivo.Count() = 0 and m.gridState = "ready")
@@ -154,8 +160,9 @@ sub CheckPendingColumnsKeepRail()
     m.gridState = "loading"
     m.categories = [{id:700}]
     m.response = {childColumnList:[{id:800}]}
-    task = {fixtureId:8, IsSameNode:IsSameTask}
+    task = {fixtureId:8, IsSameNode:IsSameTask, UnobserveField:UnobserveColumn, detached:[]}
     m.catTask = task
+    m.activeColumnCatalogContext = CurrentPortalCatalogContext()
     Select_()
     check_value("OK cannot enter foreign categories while Live columns are pending", true, m.region = "nav" and m.catTask.IsSameNode(task))
     m.region = "nav"

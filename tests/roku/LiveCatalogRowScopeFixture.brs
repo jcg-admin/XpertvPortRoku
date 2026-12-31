@@ -1,3 +1,19 @@
+function v4a21() as Dynamic
+    return {}
+end function
+function v4a21_activeKv() as String
+    return m.catalogVersion
+end function
+function v4a25() as Dynamic
+    return {portalCode:"provider"}
+end function
+function Api_LicenseGone(value as Dynamic) as Boolean
+    m.licenseChecks++
+    return false
+end function
+sub DetachColumn(field as String)
+    m.detached++
+end sub
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
@@ -59,14 +75,15 @@ end function
 sub RenderFullLivePanel()
 end sub
 sub ArmColumns()
-    m.catTask={id:"owned",IsSameNode:SameNode}
+    m.catTask={id:"owned",IsSameNode:SameNode,UnobserveField:DetachColumn,detached:0,control:"RUN"}
+    m.activeColumnCatalogContext=CurrentPortalCatalogContext()
     m.error=""
     m.reloads=0
     m.gridState="loading"
 end sub
 sub ArmItems()
     m.itemTask={id:"owned",IsSameNode:SameNode}
-    m.activeItemCatalogContext = "fixture"
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     m.error=""
     m.ownedFocus=0
     m.activeItemCacheKey="vivo:1"
@@ -78,6 +95,8 @@ function FixtureEvent(payload as Object,id="owned" as String) as Object
 end function
 sub Main()
     m.failures=0
+    m.catalogVersion="config-a"
+    m.licenseChecks=0
     a="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     b="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     m.scope=a
@@ -161,6 +180,29 @@ sub Main()
         m.itemCache={}
         OnItemsResp(FixtureEvent({channelList:[markerless,17],liveList:[]}))
         check_value("Empty alternative cannot erase admitted partial channels",true,m.items.Count()=1 and m.items[0].id="plain" and m.liveItemsPartial=true and m.itemCache["vivo:1"]=invalid)
+    end if
+    if IncludeColumnProvider()
+        for each outcome in ["response","error"]
+            m.catalogVersion="config-a"
+            ArmColumns()
+            owner=m.catTask
+            m.catalogVersion="config-b"
+            m.categories=[plain] : m.items=[markerless]
+            before=m.parses : checks=m.licenseChecks
+            if outcome="response"
+                OnCategoriesResp(FixtureEvent({childColumnList:[own]}))
+            else
+                OnCategoriesError({sender:owner,data:"http_503",GetRoSGNode:EventNode,GetData:EventData})
+            end if
+            check_value("Retired technical columns "+outcome+" never parses or renews",true,m.parses=before and m.licenseChecks=checks and m.reloads=0)
+            check_value("Retired technical columns "+outcome+" releases owner into retryable view",true,m.catTask=invalid and owner.detached=2 and m.categories.Count()=0 and m.items.Count()=0 and m.gridState="error")
+        end for
+        ArmColumns()
+        owner=m.catTask
+        OnCategoriesResp(FixtureEvent({childColumnList:[plain]},"stale"))
+        check_value("Retired node does not consume new provider owner",true,m.catTask.IsSameNode(owner))
+        OnCategoriesResp(FixtureEvent({childColumnList:[plain]}))
+        check_value("Current provider terminal installs categories once",true,m.catTask=invalid and owner.detached=2 and m.categories.Count()=1 and m.reloads=1)
     end if
     print "FAILURES=";m.failures
 end sub

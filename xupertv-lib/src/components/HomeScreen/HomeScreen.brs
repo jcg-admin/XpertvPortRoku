@@ -346,6 +346,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     m.columnsRetried = retrying
     if m.catTask <> invalid then m.catTask.control = "STOP"
     m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
     m.seriesMode      = false
     m.seriesContentId = ""
     m.savedGrid       = invalid
@@ -456,7 +457,9 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     columnsTask = m.catTask
     responseObserved = columnsTask.ObserveField("rawResp", "OnCategoriesResp")
     errorObserved = columnsTask.ObserveField("error", "OnCategoriesError")
-    if nav.id = "vivo" and (responseObserved <> true or errorObserved <> true)
+    catalogContext = invalid
+    if nav.id = "vivo" then catalogContext = CurrentPortalCatalogContext()
+    if nav.id = "vivo" and (responseObserved <> true or errorObserved <> true or catalogContext = invalid)
         m.catTask = invalid
         columnsTask.UnobserveField("rawResp")
         columnsTask.UnobserveField("error")
@@ -464,6 +467,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         SetGridError("columns", "operation_unavailable")
         return
     end if
+    m.activeColumnCatalogContext = catalogContext
     columnsTask.control = "RUN"
 end sub
 function LiveCategoryArray(value as Dynamic) as Boolean
@@ -508,10 +512,30 @@ function ResolveLiveCatalogAdmission(data as Dynamic, listFields as Object) as O
     if explicitEmpty then return {state:"complete", detail:"", rows:[]}
     return {state:"invalid", detail:"invalid_list"}
 end function
-sub OnCategoriesResp(event as Object)
-    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
-    if m.NAV[m.navIdx].id <> "vivo" then return
+function TakeLiveColumnsTask(event as Object) as Boolean
+    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return false
+    if m.NAV[m.navIdx].id <> "vivo" then return false
+    owner = m.catTask
+    context = m.activeColumnCatalogContext
     m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
+    owner.UnobserveField("rawResp")
+    owner.UnobserveField("error")
+    if context = invalid or context <> CurrentPortalCatalogContext()
+        ' El proveedor retirado no puede publicar categorías ni renovar sesión.
+        m.categories = [] : m.items = []
+        m.catCache = {} : m.itemCache = {}
+        m.catCacheOrder = [] : m.itemCacheOrder = []
+        m.liveCatalogCacheStamps = invalid
+        m.gridIdx = 0 : m.rowOffset = 0 : m.catIdx = 0
+        m.liveColumnsPartial = false : m.liveItemsPartial = false
+        SetGridError("columns", "context_changed")
+        return false
+    end if
+    return true
+end function
+sub OnCategoriesResp(event as Object)
+    if not TakeLiveColumnsTask(event) then return
     raw = event.GetData()
     status = {renewing: false}
     data = Api_ParseOp(raw, status)
@@ -546,9 +570,7 @@ sub OnCategoriesResp(event as Object)
     LoadItemsForCurrentCategory()
 end sub
 sub OnCategoriesError(event as Object)
-    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
-    if m.NAV[m.navIdx].id <> "vivo" then return
-    m.catTask = invalid
+    if not TakeLiveColumnsTask(event) then return
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
@@ -5962,6 +5984,7 @@ sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = fal
             RetireCatalogItemTask()
             outgoingColumns = m.catTask
             m.catTask = invalid
+            m.activeColumnCatalogContext = invalid
             if outgoingColumns <> invalid then outgoingColumns.control = "STOP"
             if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
         end if
@@ -7077,6 +7100,7 @@ sub RetireCatalogContext()
     ' Desvincular primero; los callbacks en cola no pueden consumir un propietario nuevo.
     columns = m.catTask
     m.catTask = invalid
+    m.activeColumnCatalogContext = invalid
     if columns <> invalid
         columns.UnobserveField("rawResp")
         columns.UnobserveField("error")

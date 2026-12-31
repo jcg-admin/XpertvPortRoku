@@ -8,7 +8,9 @@ export function liveCatalogContextFunctions(source, blocks) {
     const contains = name => new RegExp("^\\s*(?:sub|function) " + name + "\\(", "im")
         .test([...blocks, ...result].join("\n"));
     if (!/^function LiveCatalogRequestContextCurrent\(/m.test(home)) return [];
-    for (const name of ["LiveCatalogRequestContextCurrent", "RetireCatalogItemTask"]) {
+    const names = ["LiveCatalogRequestContextCurrent", "RetireCatalogItemTask"];
+    if ([...blocks].join("\n").includes("TakeLiveColumnsTask(")) names.push("TakeLiveColumnsTask");
+    for (const name of names) {
         if (contains(name)) continue;
         const routine = home.match(new RegExp("^(sub|function) " + name +
             "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "im"));
