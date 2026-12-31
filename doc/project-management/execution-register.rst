@@ -525,3 +525,37 @@ LAB-0014 permanece NO-GO por la adjudicación pendiente de 56b162a6.
 No se transfiere a test ni se genera el ZIP del nuevo laboratorio
 hasta superar el Quality Gate de admisión. Esta recepción no
 constituye aceptación física o definitiva.
+
+Incremento combinado posterior al PR 66
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte local 4cd43fab combina los trabajos siguientes sin
+publicación ni aceptación implícitas:
+
+* DevOps: fc386f4c, ascendencia y PR de encargos experimentales
+  por carril explícito. 20 pruebas de flujo, 6 de merges alojados
+  y 4 de entrada POSIX. Conserva Git Gate y controles de carrera.
+* Architecture y Library: c4e1169d, almacén compartido de
+  progreso separado del ciclo de reproducción y sin dependencia
+  de su estado en Home. 35 fases dirigidas PASS.
+* Audio: e227c904, equivalencia regional y rechazo de pistas
+  ambiguas. RED 6 PASS y 2 FAIL; GREEN 8/8.
+* Catalog, Network y Quality: 43e89774/560a2804, respuesta Live
+  ligada al contexto técnico, sin dependencia de persistencia
+  local; error de episodio atendido por dueño propio. 10/10 y
+  13/13 dirigidos en sus cortes, poblaciones independientes.
+
+Los siguientes responsables conservan sus criterios vigentes:
+QA, regresión combinada y CI del head exacto; DevOps, recepción
+y preservación de los OID; Architecture, contratos y composición
+Modelo B; Media, piel visual y recorridos físicos con Audio,
+Catalog, Network y SceneGraph. No usar la suma de las pruebas
+como una medida única de cobertura. CI combinada hospedada
+pendiente; no se construye ni instala por este registro.
+
+Git Gate histórico reprodujo rechazo del OID 56b162a6 (rc 1,
+autor y committer incorrectos). La comprobación de admisión
+contra evidencia anterior y nuevo HEAD rechazó (rc 2,
+revision_not_adjudicated y delta no cualificado, entre otras).
+Se conserva LAB-0014 NO-GO; editar una política no adjudica el
+incidente ni produce evidencia nueva. RTM VISTA PREVIA.

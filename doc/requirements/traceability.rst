@@ -2694,3 +2694,34 @@ conciliación), 493 unidades y cohorte 436 del corte documentado.
 LAB-0014 sigue NO-GO; el incidente histórico 56b162a6 no se
 adjudica por este registro, y la cualificación física seguirá
 siendo distinta de compilación, pruebas locales y CI hospedada.
+
+Continuidad local de separación y propiedad de respuestas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En 4cd43fab se combinan los incrementos locales fc386f4c,
+c4e1169d, e227c904, 43e89774 y 560a2804. Sus oráculos
+dirigidos no equivalen a una nueva adjudicación.
+
+* RES-01, UX-05 y HOME-01: c4e1169d desvincula el almacenamiento
+  del ciclo de reproducción, preserva el consumidor Home y la
+  frontera de persistencia; 35 fases dirigidas. No acredita
+  escritura física, retorno de sesión ni audibilidad.
+* AUD-01/02: e227c904 conserva equivalencia regional sin traducir
+  regiones distintas ni elegir duplicados ambiguos; 8/8 locales,
+  con 2 casos RED. Confirmación audible y continuidad física
+  permanecen pendientes.
+* LIVE-01, CAT-01/02, SER-01/02 y SEC-01: 43e89774 y 560a2804
+  identifican el dueño técnico de respuestas Live y preservan
+  la admisión directa y el error episódico de dueño propio.
+  10/10 y 13/13 controles separados; no acredita datos reales
+  del proveedor ni navegación física.
+* QUAL-01: fc386f4c verifica el carril experimental separado
+  (20 controles de flujo, 6 de merge alojado, 4 POSIX), sin
+  modificar la genealogía ni la autorización de integración.
+
+La recepción del PR #66 mantiene su propia CI del head;
+el merge y este corte local conservan una verificación
+independiente. No se alteran los 38 localizadores, 27
+etiquetas, 19 claves, denominadores ni estados históricos.
+RTM VISTA PREVIA; LAB-0014 NO-GO por adjudicación del Gate
+histórico y admisión exacta aún pendientes.
