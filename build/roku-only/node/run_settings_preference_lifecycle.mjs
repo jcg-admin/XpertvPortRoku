@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "owner-red"].includes(phase));
+assert.ok(source && brs && ["red", "green", "owner-red", "terminal-red", "terminal-green"].includes(phase));
 const read = file => readFileSync(join(source, file), "utf8");
 function routine(code, name) {
   const match = code.match(new RegExp("^(sub|function) " + name +
@@ -44,12 +44,12 @@ try {
     "Hidden PIN confirmation does not restore hidden focus",
     "Canceled PIN clears provisional PIN",
   ];
-  if (phase !== "owner-red") {
+  if (!phase.startsWith("terminal-") && phase !== "owner-red") {
     const marks=runFixture([...base,legacy]);
     assert.equal(marks.length,18);
     assert.deepEqual(marks.filter(([status])=>status==="FAIL").map(([,label])=>label),phase==="red"?red:[]);
   }
-  if (phase !== "red") {
+  if (!phase.startsWith("terminal-") && phase !== "red") {
     const ownerNames=["OnSettingsShown","ActivateSetting","OpenPin"];
     if(screen.includes("sub OpenSettingsConfirmation(")) ownerNames.push("OpenSettingsConfirmation");
     const ownerParts=ownerNames.map(name=>routine(screen,name).replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"FixtureMessageDialog()").replaceAll('CreateObject("roSGNode", "PinDialog")',"FixtureMessageDialog()"));
@@ -57,6 +57,24 @@ try {
     assert.equal(marks.length,26);
     assert.equal(marks.filter(([state])=>state==="FAIL").length,phase==="owner-red"?11:0);
   }
+  if (phase.startsWith("terminal-")) {
+    const extra = ["OnConfirmClosed","OnSettingsPinClosed"].map(name=>routine(screen,name));
+    const marks = runFixture([...base,...extra,legacy.replace("sub Main()", "sub LegacyMain()"),
+      fixture("SettingsDialogTerminalTests.brs")]);
+    assert.equal(marks.length,12);
+    assert.deepEqual(marks.filter(([state])=>state==="FAIL").map(([,label])=>label),
+      phase==="terminal-red"?[
+        "Nonterminal confirmation notice preserves dialog",
+        "Nonterminal confirmation notice preserves focus",
+        "Already closed confirmation cannot delete history",
+        "Nonterminal PIN notice preserves dialog",
+        "Nonterminal PIN notice preserves pending digits",
+        "Already closed PIN cannot persist",
+        "Closed PIN timer cannot clear input",
+        "Closed PIN timer cannot restore input focus"
+      ]:[]);
+  }
+
 } finally {
   rmSync(work,{recursive:true,force:true});
 }
