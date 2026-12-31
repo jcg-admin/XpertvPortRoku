@@ -2431,3 +2431,63 @@ P0 disponibilidad física sigue abierto. LAB-0049
 FAIL físico, LAB-0050/0051 HOLD/no entregar y
 FAIL históricos preservados. RTM VISTA PREVIA,
 sin libro nuevo. Aceptación y admisión no otorgadas.
+
+Hallazgo físico de la representación roInteger
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección confirmó capturas de LAB-0052, versión
+2.0.95, corte diagnóstico 51a3e640. El registro
+adjunto mencionaba 2.0.92 sin Diag, pero la revisión
+del artefacto SHA-256 1a89d69a… y la versión visible
+2.0.95 con línea Diag concilian la evidencia con
+LAB-0052. No se publica el material privado ni
+se modifica su procedencia original.
+
+La traza física muestra j?, que en la sonda exacta
+significa Type roInteger y valor no medido.
+Se localiza rechazo en Home al materializar el
+asociativo: el contrato anterior admitía Integer
+y roInt pero no roInteger. La genealogía (git log
+-S) verifica que 0446e786 introdujo la guardia y
+CurrentVodPageIdentity sobre 0940a60d; d05ff67c
+añadió diagnóstico de motivo/propiedad, no introdujo
+la guardia. LAB-0040 no tenía esa condición.
+Esta evidencia identifica una representación
+rechazada; no demuestra valor efectivo de página,
+ni por sí sola todos los fallos funcionales.
+
+83b21400 centraliza contrato de entero32 positivo
+(página, columna, generación) y entero32 no negativo
+(total). Acepta Integer/roInt/roInteger, desencapsula
+y comprueba rango e integralidad antes de comparar.
+Mantiene propietario, generación, scope, contexto,
+totales legacy y rechazo de representaciones ajenas;
+no admite String, Float, Double o LongInteger sólo
+por ser convertibles. Home y CatalogScreen usan el
+mismo contrato, sin dependencias externas.
+
+La verificación local dirigida reproduce fallo de
+comparación Object/Integer al modelar wrapper en
+base. En el sucesor, QA independiente sobre fuente
+83b21400 registra controles SceneGraph 175 PASS,
+identidad 103 PASS, caché 50 PASS, totales 68 PASS,
+retiro13, detalle15 y Portal50 PASS, poblaciones
+separadas; no sumarlas como cobertura única. No
+declarar identidad del valor físico desconocido a
+partir de los dobles. Verificación integral y
+disposición de construcción se informarán sólo
+cuando estén comprobadas para el corte exacto.
+
+P0 disponibilidad: Dirección reporta arranque
+correcto, pero no acredita carga Películas, Series,
+Infantil y Anime, búsqueda, reproducción de película
+y episodio con audio/video, avance, retroceso o
+reanudación. Conservar cada criterio; QA independiente
+debe verificar recorrido real, aislamiento y propiedad
+sin mezclar ausencia de acceso con resultado positivo
+de un recorrido no ejecutado. Comparar Diag del
+sucesor y estado de vistas, Live/control diferencial,
+negativos de respuestas retiradas. Cierre funcional
+sólo con evidencia física suficiente. RTM VISTA
+PREVIA; no modificar versiones ni artefactos
+anteriores, admisión/aceptación no otorgadas.

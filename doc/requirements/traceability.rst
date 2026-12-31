@@ -4084,3 +4084,38 @@ debilitamiento; resultado integral por separado.
 P0 físico abierto; LAB-0049 FAIL y LAB-0050/0051
 HOLD/no entregar intactos. RTM VISTA PREVIA,
 aceptación/admisión no otorgadas.
+
+Representación roInteger observada en LAB-0052
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01, QUAL-01 y
+SEC-01: Dirección confirma LAB-0052 2.0.95,
+51a3e640, ZIP SHA 1a89d69a…; registro adjunto
+incongruente 2.0.92/sin Diag conservado como tal,
+versión visible y verificación ZIP confirman
+el corte diagnóstico. Diag j? = roInteger, valor
+no medido. Rechazo Home tras materializar AA.
+0446e786 introdujo guardia y CurrentVodPageIdentity
+(padre0940a60d), no d05ff67c; éste agregó razón/
+propiedad. No adjudicar el valor físico ni todas
+las causas funcionales.
+
+83b21400 admite Integer/roInt/roInteger con
+desencapsulado y rango entero32 positivo para
+página/columna/generación y no negativo para total;
+propietario/generación/ámbito/contexto, totales
+legacy y rechazo de otros tipos intactos. QA local
+dirigida SceneGraph175, identidad103, caché50,
+totales68, retiro13, ficha15, Portal50 PASS
+separados; base reprodujo comparación Object/Integer
+en doble wrapper. No acreditar reproducción física
+ni resultado integral del sucesor antes de concluir.
+
+P0 físico abierto: verificar arranque, cuatro
+categorías, búsqueda, reproducción de película/
+episodio con audio y video, avance/retroceso/
+reanudación y controles de aislamiento/propiedad.
+El arranque fue reportado OK; los demás recorridos
+no están acreditados físicamente. RTM VISTA PREVIA,
+sin aceptación, versión nueva ni modificación de
+artefactos históricos.
