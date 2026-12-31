@@ -16,8 +16,13 @@ const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_live_remote_navigation.mjs SOURCE BRS");
 const navigation = readFileSync(join(source, "components/HomeScreen/LiveRemoteNavigation.brs"), "utf8");
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
+const recovery = readFileSync(join(source,"components/HomeScreen/LivePlaybackRecovery.brs"),"utf8");
+const utilities = readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
 const parts = [
   routine(home, "OpenFullLivePanel"),
+  routine(home, "LiveStableId"),
+  routine(utilities, "IsValidStr"),
+  routine(recovery, "RecoveryOwnerRow"),
   routine(navigation, "RequestFullLiveChannel"),
   routine(readFileSync(join(source, "components/HomeScreen/LivePlaybackRecovery.brs"), "utf8"), "StopRecoveryTimers"),
   `function IncludeClosedGuideCases() as Boolean\nreturn ${!["red", "guide-red"].includes(phase)}\nend function`,
@@ -42,7 +47,7 @@ try {
   const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
   if (!["red", "guide-red"].includes(phase)) expected.push(phase === "channel-red" ? "FAIL" : "PASS", "PASS");
-  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(8).fill("PASS")));
+  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(14).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));

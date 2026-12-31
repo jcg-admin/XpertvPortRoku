@@ -7,6 +7,9 @@ function PlayerCall(name as String, value as String) as Boolean
 end function
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.requested = idx
+    m.player.channelCode = m.items[idx].channelCode
+    m.player.requestGeneration = m.recoveryGeneration
+    m.livePreviewOwner = {item:m.items[idx],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false}
 end sub
 sub LoadItemsForCurrentCategory()
     m.categoryLoads += 1
@@ -38,6 +41,7 @@ end sub
 sub ShowFavToast(text as String)
 end sub
 function ToggleFavItem(item as Object) as Boolean
+    m.toggled = item.channelCode
     return true
 end function
 function FavItems() as Object
@@ -57,6 +61,7 @@ function Tern(flag as Boolean, yes as String, no as String) as String
     return no
 end function
 function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
     return value.ToStr()
 end function
 function GetCatId(category as Object) as String
@@ -79,7 +84,11 @@ sub Main()
     m.renderCount = 0
     m.gridIdx = 0
     m.catIdx = 0
-    m.items = [{channelCode: "one"}, {channelCode: "two"}]
+    m.items = [{id:"one",channelCode: "one"}, {id:"two",channelCode: "two"}]
+    m.player.visible = true
+    m.player.channelCode = "one"
+    m.player.requestGeneration = m.recoveryGeneration
+    m.livePreviewOwner = {item:m.items[0],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false}
     m.categories = [{id: "synthetic"}]
     m.fullPanelMode = "channels"
     m.fullPanelCursor = 1
@@ -123,6 +132,9 @@ sub Main()
     m.categoryLoads = 0
     HandleFullLiveKey("OK")
     check_value("A current ready category opens its channels without a reload", true, m.categoryLoads = 0 and m.fullPanelMode = "channels" and not m.fullPanelWaiting)
+    m.player.channelCode = "one"
+    m.player.requestGeneration = m.recoveryGeneration
+    m.livePreviewOwner = {item:m.items[0],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false}
     if IncludeOpenGuideCases()
         m.fullPanelMode = ""
         m.gridState = "error"
@@ -149,6 +161,7 @@ sub Main()
     end if
     if IncludeGuideFocusCases() then CheckGuideFocusCases()
     if IncludeGuideFocusCases() then CheckGuideOpeningOwnership()
+    if IncludeGuideFocusCases() then CheckPlaybackIdentityNavigation()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -193,4 +206,41 @@ sub CheckGuideOpeningOwnership()
     HandleFullLiveKey("back")
     check_value("Return to preview stops recovery timer without retiring playback", true,m.watchTimer=invalid and m.recoveryTimer=invalid and watch.control="stop" and transition.control="stop" and m.recoveryGeneration=20 and m.cancelCount=before)
     check_value("Return to preview preserves active renderer and clears recovery state", true,not m.liveFullscreen and m.player.displayMode="embedded" and m.recoveryState="IDLE" and m.player.statusMessage="")
+end sub
+
+function CurrentWatchScope() as Dynamic
+    return "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+end function
+sub SeedFullscreenOwner()
+    m.player.visible = true
+    m.player.channelCode = m.items[1].channelCode
+    m.player.requestGeneration = m.recoveryGeneration
+    m.livePreviewOwner = {item:m.items[1],scope:CurrentWatchScope(),generation:m.recoveryGeneration,protected:false}
+    m.gridIdx = 0
+    m.fullPanelMode = ""
+    m.gridState = "ready"
+    m.liveFullscreen = true
+    m.requested = invalid
+    m.toggled = invalid
+end sub
+sub CheckPlaybackIdentityNavigation()
+    m.navIdx = 0 : m.catIdx = 0
+    m.items = [{id:"other",channelCode:"other",name:"Otro"},{id:"playing",channelCode:"playing",name:"Actual"},{id:"next",channelCode:"next",name:"Siguiente"}]
+    SeedFullscreenOwner()
+    HandleFullLiveKey("down")
+    check_value("Next channel follows playing identity instead of stale grid cursor", 2,m.requested)
+    SeedFullscreenOwner()
+    HandleFullLiveKey("options")
+    check_value("Fullscreen favorite action targets the playing channel", "playing",m.toggled)
+    SeedFullscreenOwner()
+    HandleFullLiveKey("right")
+    check_value("Guide focuses playing channel after row reorder", true,m.fullPanelCursor=1 and m.fullPanelFavFocus)
+    SeedFullscreenOwner()
+    m.items.Delete(1)
+    HandleFullLiveKey("down")
+    check_value("Absent playing row cannot tune an unrelated channel", invalid,m.requested)
+    HandleFullLiveKey("options")
+    check_value("Absent playing row cannot change unrelated favorites", invalid,m.toggled)
+    HandleFullLiveKey("right")
+    check_value("Absent playing row opens list without favorite focus", true,m.fullPanelMode="channels" and not m.fullPanelFavFocus)
 end sub

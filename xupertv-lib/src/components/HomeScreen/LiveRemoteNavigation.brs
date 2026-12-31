@@ -73,10 +73,13 @@ function HandleFullLiveKey(key as String) as Boolean
         return m.player.CallFunc("HandleMenuKey", key)
     end if
     if m.fullPanelMode = ""
-        if key = "up"
-            RequestFullLiveChannel(m.gridIdx - 1)
-        else if key = "down"
-            RequestFullLiveChannel(m.gridIdx + 1)
+        if key = "up" or key = "down"
+            current = RecoveryOwnerRow()
+            if current >= 0
+                offset = 1
+                if key = "up" then offset = -1
+                RequestFullLiveChannel(current + offset)
+            end if
         else if key = "OK"
             m.player.CallFunc("OpenPlayerMenu", "live")
         else if key = "left"
@@ -84,8 +87,9 @@ function HandleFullLiveKey(key as String) as Boolean
         else if key = "right"
             OpenFullLivePanel(true)
         else if key = "options"
-            if m.gridState = "ready" and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
-                cur = m.items[m.gridIdx]
+            current = RecoveryOwnerRow()
+            if m.gridState = "ready" and current >= 0
+                cur = m.items[current]
                 if LiveFavoriteRestrictionAllowed(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                     added = ToggleFavItem(cur)
                     if added = invalid
