@@ -83,12 +83,26 @@ end sub
 sub AutoSelectSpanishAudio()
     if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
     if m.video = invalid or m.video.content = invalid then return
-    if m.manualAudioSet = true or m.autoAudioPicked = true then return
+    if m.manualAudioSet = true then return
     at = m.video.availableAudioTracks
     if Type(at) <> "roArray" then return
     ' La lista puede crecer después del primer aviso.
     mode = AudioLanguagePreference()
     if at.Count() = 0 then return
+    if m.autoAudioPicked = true
+        ' Una solicitud automática no se repite mientras su pista permanezca
+        ' en el inventario; una variante puede sustituir por completo ese ID.
+        if mode <> "spanish" and mode <> "english" then return
+        previous = NativeAudioFieldText(m.autoAudioTrackId)
+        if previous = "" then return
+        requested = NativeAudioFieldText(m.video.audioTrack)
+        for each track in at
+            tid = NativeAudioTrackId(track)
+            if tid = previous then return
+            ' No reemplazar una solicitud independiente que Roku ya reconoce.
+            if requested <> "" and requested <> previous and tid = requested then return
+        end for
+    end if
     if mode = "automatic" and at.Count() <= 1 then return
     bestTid = ""
     bestRank = 999
@@ -125,6 +139,7 @@ sub AutoSelectSpanishAudio()
         ' entre pistas. Un aviso posterior puede completar el inventario.
         if matches <> 1 then return
         m.autoAudioPicked = true
+        m.autoAudioTrackId = candidate
         if ResolveEffectiveNativeAudioTrack(m.video, false) <> candidate
             m.video.audioTrack = candidate
             print "[XuperAudio] Solicitud de idioma preferido"
@@ -153,6 +168,7 @@ sub AutoSelectSpanishAudio()
     end for
     if bestTid = "" then return
     m.autoAudioPicked = true
+    m.autoAudioTrackId = ""
     if bestTid <> curTid
         m.video.audioTrack = bestTid
         print "[XuperAudio] Auto-seleccionado Español track="; bestTid
