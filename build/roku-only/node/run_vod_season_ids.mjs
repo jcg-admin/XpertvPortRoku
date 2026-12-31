@@ -40,6 +40,8 @@ const code = [
   ...helpers.filter(name => home.includes(name + "(")).map(name => helper(home, name)),
   read("source/VodSeasonPresentation.brs"),
   read("components/HomeScreen/VodMetadataCache.brs"),
+  helper(read("source/PortalService/PortalSessionState.brs"),"CurrentPortalCatalogContext"),
+  `function IncludeMetadataProvider() as Boolean\nreturn ${mode === "metadata-cache" || mode === "metadata-cache-provider-red"}\nend function`,
   ...["IsWatchScope","WatchContextId"].map(name => helper(read("source/WatchPersistenceContext.brs"),name)),
   ...["VodRawValue","VodTextValue", "ChooseVodSynopsis", "VodSynopsisText"].map(name => helper(read("source/VodMetadataPresentation.brs"),name)),
   helper(read("source/ChannelUtilities.brs"),"SafeStr"),
@@ -64,8 +66,8 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, composite ? Array(9).fill("PASS") : mode === "art-chain-red" ? [...Array(14).fill("PASS"),"FAIL","FAIL","FAIL"] : mode === "art-chain-green" ? Array(17).fill("PASS") : mode === "metadata-cache-red" ? [...Array(18).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-red" ? ["FAIL",...Array(6).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-green" ? Array(10).fill("PASS") : mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(27).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 21 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
-  assert.match(result.stdout, mode === "art-chain-red" ? /^FAILURES= 3\s*$/m : mode === "metadata-cache-red" ? /^FAILURES= 1\s*$/m : mode === "detail-inflight-red" ? /^FAILURES= 2\s*$/m : mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
+  assert.deepEqual(outcomes, composite ? Array(9).fill("PASS") : mode === "art-chain-red" ? [...Array(14).fill("PASS"),"FAIL","FAIL","FAIL"] : mode === "art-chain-green" ? Array(17).fill("PASS") : mode === "metadata-cache-provider-red" ? [...Array(23).fill("PASS"),"FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS"] : mode === "metadata-cache-red" ? [...Array(18).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-red" ? ["FAIL",...Array(6).fill("PASS"),"FAIL","PASS","PASS"] : mode === "detail-inflight-green" ? Array(10).fill("PASS") : mode === "season-order-red" ? [...Array(13).fill("PASS"), "FAIL", "PASS", "FAIL"] : mode === "season-order-green" ? Array(27).fill("PASS") : mode === "artwork-red" ? [...Array(5).fill("PASS"), "FAIL", ...Array(7).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL"] : Array(mode === "metadata-cache" ? 30 : mode === "horizontal-rail" ? 7 : mode === "episode-order" ? 17 : mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" || mode === "artwork-green" ? 17 : 13).fill("PASS"));
+  assert.match(result.stdout, mode === "art-chain-red" ? /^FAILURES= 3\s*$/m : mode === "metadata-cache-provider-red" ? /^FAILURES= 6\s*$/m : mode === "metadata-cache-red" ? /^FAILURES= 1\s*$/m : mode === "detail-inflight-red" ? /^FAILURES= 2\s*$/m : mode === "season-order-red" ? /^FAILURES= 2\s*$/m : mode === "artwork-red" ? /^FAILURES= 4\s*$/m : /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
     assert.ok(lines.every(line => !/synthetic-private|https?:|series-root|season-two|chapter-two/.test(line)),

@@ -4,7 +4,8 @@ function VodMetadataCacheKey(kind as String, title as Object, contentId as Strin
         m.vodMetadataCache = invalid
         m.vodMetadataScope = scope
     end if
-    if not IsWatchScope(scope) then return invalid
+    catalogContext = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or catalogContext = invalid then return invalid
     if itemType <> "0" and itemType <> "1" then return invalid
     if kind <> "detail" and kind <> "season" then return invalid
     if not WatchContextId(contentId) or not HasPlayableEpisodeId(title.contentId) then return invalid
@@ -12,11 +13,24 @@ function VodMetadataCacheKey(kind as String, title as Object, contentId as Strin
     if not WatchContextId(titleId) or not IsAvailableVodSeasonRow(title) then return invalid
     version = VodContentVersion(title)
     if version <> "" and not WatchContextId(version) then return invalid
-    return FormatJson([scope,kind,titleId,contentId,itemType,version])
+    return VodMetadataCacheContextPrefix(scope,catalogContext) + FormatJson([kind,titleId,contentId,itemType,version])
+end function
+
+function VodMetadataCacheContextPrefix(scope as String, catalogContext as String) as String
+    return scope + ":" + Len(catalogContext).ToStr() + ":" + catalogContext + "|"
+end function
+
+function VodMetadataCacheContextMatches(key as Dynamic) as Boolean
+    if Type(key) <> "String" and Type(key) <> "roString" then return false
+    scope = CurrentWatchScope()
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or context = invalid then return false
+    prefix = VodMetadataCacheContextPrefix(scope,context)
+    return Left(key,Len(prefix)) = prefix and Len(key) > Len(prefix)
 end function
 
 function ReadVodMetadataCache(key as Dynamic) as Dynamic
-    if key = invalid or m.vodMetadataCache = invalid then return invalid
+    if not VodMetadataCacheContextMatches(key) or m.vodMetadataCache = invalid then return invalid
     now = CreateObject("roDateTime").AsSeconds()
     for each entry in m.vodMetadataCache
         if entry.key = key and entry.scope = CurrentWatchScope()
@@ -27,7 +41,7 @@ function ReadVodMetadataCache(key as Dynamic) as Dynamic
 end function
 
 sub RememberVodMetadataCache(key as Dynamic, data as Object)
-    if key = invalid or not IsWatchScope(m.vodMetadataScope) then return
+    if not VodMetadataCacheContextMatches(key) or not IsWatchScope(m.vodMetadataScope) then return
     if m.vodMetadataScope <> CurrentWatchScope() then return
     projected = VodCacheMetadataRow(data, true)
     if projected = invalid or projected.Count() = 0 then return
