@@ -1,6 +1,6 @@
 /** Ejecuta transporte de ficha/temporada real y frontera Home sin Roku. */
 import assert from "node:assert/strict";
-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -37,4 +37,49 @@ try{
  const util=read("source/ChannelUtilities.brs");
  writeFileSync(script,[bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,fixture("CatalogScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,11);
+ // Custom roSGNode + XML interface: production owner and Home callback
+ // routines execute without rewriting calls or manually invoking observers.
+ const componentDir=join(root,"components"),sourceDir=join(root,"source");
+ mkdirSync(componentDir);mkdirSync(sourceDir);
+ const writeComponent=(name,body)=>writeFileSync(join(componentDir,name),body);
+ const catalogXml=read("components/CatalogScreen/CatalogScreen.xml");
+ const testXml=catalogXml.replace(/  <script[^\n]*\n/g,"")
+   .replace("</interface>",'<function name="GetTransportForFixture"/></interface>')
+   .replace("</component>",'<script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/CatalogScreen.brs"/></component>');
+ writeComponent("CatalogScreen.xml",testXml);
+ writeComponent("CatalogScreen.brs",transport+'\nfunction GetTransportForFixture() as Dynamic\nreturn m.transportTask\nend function');
+ const commonReal=[...checks,`function CurrentPortalCatalogContext() as Dynamic
+ return "provider"
+end function
+function CurrentWatchScope() as Dynamic
+ return invalid
+end function
+function Api_OpTask(op as String,args as Object) as Dynamic
+ task=CreateObject("roSGNode","FixturePortalTask")
+ task.columnId=args.columnId : task.page=args.page : task.tag=args.tag
+ return task
+end function
+function Api_ParseOp(value as String) as Dynamic
+ return ParseJson(value)
+end function`].join("\n");
+ writeComponent("FixtureCommon.brs",commonReal);
+ writeComponent("FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/><field id="columnId" type="integer"/><field id="page" type="integer"/><field id="tag" type="string"/></interface><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
+ writeComponent("FixturePortalTask.brs",`sub OnControl()
+    if m.top.control<>"RUN" or m.top.tag="deferred" then return
+    if m.top.tag="error"
+        m.top.error="timeout_20s"
+    else
+        m.top.rawResp=FormatJson({assetList:[{contentId:m.top.columnId.ToStr()+"-"+m.top.page.ToStr()}],totalSize:m.top.page})
+    end if
+end sub`);
+ writeComponent("HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="RunCatalogChecks"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/></component>');
+ const homeParts=["CurrentVodPageIdentity","VodPageIdentityMatches","RetireVodPageOwner","TakeVodPageOwner","LoadVodPage","OnVodPageResp","OnVodPageError","FinishVodPageFailure","MaybeLoadMoreVod","IsVodSection","IsHomeShelf","IsVodFavoriteShelf","CurrentVodPageCacheKey"].map(n=>routine(home,n));
+ writeComponent("HomeProbe.brs",[...homeParts,adapter,read("source/VodCatalogPageData.brs"),routine(read("source/ProtocolAndParentalControls.brs"),"HasVodSeasonRestrictionShape"),routine(util,"SafeStr"),fixture("CatalogScreenSceneGraphFixture.brs"),fixture("check_value.brs")].join("\n"));
+ const main=join(sourceDir,"Main.brs");
+ writeFileSync(main,`sub Main()
+ scene=CreateObject("roSGNode","Scene")
+ home=scene.CreateChild("HomeProbe")
+ home.CallFunc("RunCatalogChecks")
+end sub`);
+ verify(main,11);
 } finally {rmSync(root,{recursive:true,force:true});}
