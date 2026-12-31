@@ -2313,31 +2313,19 @@ sub SetHardwareIndicator(prefix as String, value as Dynamic)
 end sub
 sub RenderHardwareSummary()
     info = m.top.hardwareInfo
-    if info = invalid then return
+    if Type(info) <> "roAssociativeArray" then info = {}
     name = SafeStr(info.modelName)
-    if name = "" then name = "Roku " + SafeStr(info.model)
+    if name = "" then name = ("Roku " + SafeStr(info.model)).Trim()
     resolution = SafeStr(info.videoMode)
     if resolution = "" then resolution = "No determinado"
     m.hardwareModel.text = name
-    m.hardwareResolution.text = resolution
+    m.hardwareResolution.text = "Salida: " + resolution
     SetHardwareIndicator("avc", info.avc)
     SetHardwareIndicator("hevc", info.hevc)
-    m.hardwareCompat2.text = ""
-    if info.avc = true and info.hevc = true
-        m.hardwareCompat1.color = "0x5BD68AFF"
-        m.hardwareCompat1.text = "Esta TV puede reproducir películas y series H.264/H.265 compatibles."
-    else if info.avc = true and info.hevc = false
-        m.hardwareCompat1.color = "0x5BD68AFF"
-        m.hardwareCompat1.text = "Esta TV admite películas y series H.264 compatibles."
-        m.hardwareCompat2.color = "0xE96A72FF"
-        m.hardwareCompat2.text = "HEVC no compatible. Para contenido H.265, utiliza un Roku 4K compatible."
-    else if info.avc = invalid or info.hevc = invalid
-        m.hardwareCompat1.color = "0x999DA8FF"
-        m.hardwareCompat1.text = "No se pudo determinar la compatibilidad de video."
-    else
-        m.hardwareCompat1.color = "0xE96A72FF"
-        m.hardwareCompat1.text = "Los perfiles H.264 y HEVC probados no son compatibles con este Roku."
-    end if
+    m.hardwareCompat1.text = "Consulta general: H.264 " + HardwareSupportStatusText(info.avc) + " · HEVC " + HardwareSupportStatusText(info.hevc) + ". No confirma una fuente."
+    m.hardwareCompat1.color = "0xAEBBCDFF"
+    m.hardwareCompat2.text = "HEVC Main (consulta): 1080p " + HardwareSupportStatusText(info.hevcMain1080) + " · 4K " + HardwareSupportStatusText(info.hevcMain4k)
+    m.hardwareCompat2.color = "0xAEBBCDFF"
 end sub
 function CategoryDisplayName(category as Object) as String
     label = SafeStr(category.displayName)
