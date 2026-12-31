@@ -4,7 +4,8 @@ import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase="green"]=process.argv.slice(2);
+assert.ok(["green","diagnostic-red"].includes(phase));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
@@ -17,15 +18,20 @@ const scope=read("source/WatchPersistence/WatchPersistenceContext.brs");
 const checks=["WatchContextId","IsWatchScope"].map(n=>routine(scope,n));
 const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
 const root=mkdtempSync(join(tmpdir(),"xpr-detail-screen-owner-"));
-function verify(script,expected) {
+function verify(script,expected,failures=0) {
  const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  process.stdout.write(result.stdout);
- assert.doesNotMatch(result.stdout,/^FAIL /m);
+ assert.equal(result.stdout.match(/^FAIL /gm)?.length ?? 0,failures);
  assert.equal(result.stdout.match(/^PASS /gm)?.length,expected);
 }
 try{
  const script=join(root,"probe.brs");
+ writeFileSync(script,[routine(home,"SetGridError"),routine(read("source/ChannelUtilities.brs"),"SafeStr"),
+ `function IncludeMalformedDetail() as Boolean\nreturn ${phase==="green"}\nend function`,fixture("GridErrorDiagnosticFixture.brs"),fixture("check_value.brs")].join("\n"));
+ verify(script,phase==="diagnostic-red"?11:27,phase==="diagnostic-red"?12:0);
+ if(phase==="green") {
+
  writeFileSync(script,[transport,...checks,fixture("CatalogScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,19);
  const bound=transport.replace(/(not |if )CatalogPageContextCurrent\(/g,"$1m.CatalogPageContextCurrent(")
@@ -85,4 +91,5 @@ end sub`);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
  writeComponent("FixtureCommon.brs",commonReal.replace("function CurrentWatchScope() as Dynamic\n return invalid","function CurrentWatchScope() as Dynamic\n return \"v1:"+"a".repeat(64)+"\""));
  verify(main,11);
+ }
 } finally {rmSync(root,{recursive:true,force:true});}

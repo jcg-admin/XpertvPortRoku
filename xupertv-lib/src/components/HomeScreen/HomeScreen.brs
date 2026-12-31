@@ -321,7 +321,13 @@ sub SetGridError(context as String, detail as Dynamic)
     if context = "itemData" then section = "Detalles"
     if context = "search" then section = "Búsqueda"
 
-    code = SafeStr(detail)
+    code = ""
+    if Type(detail) = "String" or Type(detail) = "roString" then code = detail
+    ' Mostrar sólo códigos HTTP reconocidos, nunca texto arbitrario del proveedor.
+    serverFailure = false
+    for each known in ["http_500","http_501","http_502","http_503","http_504","http_505","http_506","http_507","http_508","http_510","http_511"]
+        if code = known then serverFailure = true : exit for
+    end for
     message = "No se pudo cargar. Vuelve a intentarlo."
     if code = "settings_interrupted"
         message = "Se canceló la carga al abrir Ajustes. Vuelve a intentarlo."
@@ -333,6 +339,10 @@ sub SetGridError(context as String, detail as Dynamic)
         message = "No se pudo iniciar la solicitud. Revisa tu conexión y vuelve a intentarlo."
     else if code = "unexpected_event" or code = "non_json_response" or code = "invalid_response" or code = "invalid_list"
         message = "El servicio devolvió datos inválidos. Vuelve a intentarlo más tarde."
+    else if code = "context_changed"
+        message = "La solicitud ya no corresponde a esta vista. Vuelve a intentarlo."
+    else if serverFailure
+        message = "El servicio devolvió un error HTTP " + Right(code,3) + ". Vuelve a intentarlo más tarde."
     else if code = "http_401" or code = "http_403"
         message = "El servicio no permitió el acceso. Verifica tu sesión."
     end if
