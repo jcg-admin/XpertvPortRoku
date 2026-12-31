@@ -30,6 +30,8 @@ parts.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?
 parts.push(`function IncludeProviderContext() as Boolean
 return ${providerContext}
 end function`);
+parts.push(`function DirectSearchOwnershipEnabled() as Boolean\nreturn ${search.includes("if not preserveType and catalogContext <> invalid")}\nend function`);
+parts.push(`function IncludeDirectSearchContract() as Boolean\nreturn ${explicitKeyboard}\nend function`);
 parts.push(`function IncludeTechnicalDialogBinding() as Boolean\nreturn ${explicitKeyboard}\nend function`);
 parts.push(`function IncludeWriteOnlyKeyboard() as Boolean\nreturn ${writesOnly}\nend function`);
 parts.push(`function IncludeExplicitKeyboard() as Boolean\nreturn ${explicitKeyboard}\nend function`);
@@ -74,6 +76,6 @@ try{
     ]);
     assert.equal(r.stdout.match(/^PASS /gm)?.length,27);
   } else {
-    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?(writesOnly?33:32):inflight?(writesOnly?26:25):31);assert.doesNotMatch(r.stdout,/^FAIL /m);
+    assert.equal(r.stdout.match(/^PASS /gm)?.length,explicitKeyboard?(writesOnly?40:39):inflight?(writesOnly?26:25):31);assert.doesNotMatch(r.stdout,/^FAIL /m);
   }
 } finally{rmSync(dir,{recursive:true,force:true});}

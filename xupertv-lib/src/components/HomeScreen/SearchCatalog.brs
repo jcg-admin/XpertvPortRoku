@@ -35,7 +35,7 @@ sub RunSearch(term as String, preserveType = false as Boolean)
     catalogContext = CurrentPortalCatalogContext()
     ' Sólo reutilizar el mismo trabajo pendiente; un reintento explícito,
     ' otra página, consulta o contexto conserva la ruta de reemplazo.
-    if not preserveType and scope <> invalid and catalogContext <> invalid and m.searchViewScopeBound = true and not SearchViewContextChanged() and m.searchTask <> invalid
+    if not preserveType and catalogContext <> invalid and m.searchViewScopeBound = true and not SearchViewContextChanged() and m.searchTask <> invalid
         if m.searchViewScope = scope and m.searchQuery = term and m.searchPage = 0 and m.searchPendingPage = 1
             m.lastSearch = term
             m.region = "grid"
@@ -527,11 +527,13 @@ sub RenderSearchTypeTabs()
 end sub
 
 function HandleSearchTypeKey(key as String) as Boolean
-    if m.searchViewScopeBound <> true or not IsWatchScope(m.searchViewScope) then return false
+    if m.searchViewScopeBound <> true then return false
     if SearchViewContextChanged()
         ClearRetiredSearchView()
         return true
     end if
+    if m.searchViewCatalogContext = invalid then return false
+    if m.searchViewScope <> invalid and not IsWatchScope(m.searchViewScope) then return false
     if m.region = "grid"
         if key = "up" and m.rowOffset = 0 and m.gridIdx < GRID_COLS()
             m.searchTypeCursor = SearchTypeFilterIndex()
