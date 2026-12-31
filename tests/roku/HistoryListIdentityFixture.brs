@@ -166,6 +166,7 @@ sub Main()
         HistoryAdd({channelCode:"sixth",name:"Sixth",_historyColumnId:7},"live",true)
         check_value("Verified retry clears uncertainty and records exact owner",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="sixth")
     end if
+    if IncludeStorageArtworkCase() then CheckStorageArtwork()
     if IncludeHistoryReadRecoveryCase() then CheckHistoryReadRecovery()
     if IncludeHistoryOwnerCase() then CheckHistoryOwner()
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
@@ -509,4 +510,52 @@ sub CheckHistoryReadRecovery()
     m.registry.rejectFlush=false
     m.registry.flushes=0 : m.registry.writes=0
     check_value("Reading confirms original absence without writing a false history row",true,HistoryItems().Count()=0 and m.historyStorageRecovery=invalid and not m.registry.Exists("historyScopedV1") and m.registry.writes=0 and m.registry.flushes=1)
+end sub
+
+
+sub CheckStorageArtwork()
+    scope=m.historyScope
+    foreign="v1:"+String(64,"b")
+    art="https://fixture.invalid/live.png"
+    m.registry.data={}
+    HistoryAdd({channelCode:"live",id:"live-api",name:"Live",showIconUrl:art},"live",true)
+    HistoryAdd({channelCode:"live",id:"live-api",name:"Live partial"},"live",true)
+    HistoryAdd({contentId:"film",name:"Movie",posterUrl:"https://fixture.invalid/movie.jpg"},"vod")
+    HistoryAdd({contentId:"film",name:"Movie partial"},"vod")
+    check_value("Movie revisit retains the previous public cover","https://fixture.invalid/movie.jpg",HistoryItems()[0].posterUrl)
+    check_value("Confirmed Live revisit retains the previous public logo",art,HistoryItems()[1].posterUrl)
+    HistoryAdd({channelCode:"live",id:"live-api",name:"Updated",posterUrl:"https://fixture.invalid/new.png"},"live",true)
+    check_value("Fresh public logo takes precedence","https://fixture.invalid/new.png",HistoryItems()[0].posterUrl)
+    HistoryAdd({channelCode:"live",id:"different-api",name:"Different identity"},"live",true)
+    check_value("Conflicting Live API identity cannot inherit earlier logo",invalid,HistoryItems()[0].posterUrl)
+    HistoryAdd({contentId:"shared",name:"Episode",_historySeriesMode:true,_historySeriesContentId:"season-a",posterUrl:art},"vod")
+    HistoryAdd({contentId:"shared",name:"Other season",_historySeriesMode:true,_historySeriesContentId:"season-b"},"vod")
+    check_value("Other season cannot inherit episode art",invalid,HistoryItems()[0].posterUrl)
+    HistoryAdd({contentId:"signed",name:"Signed",posterUrl:"https://fixture.invalid/private.jpg?token=private"},"vod")
+    HistoryAdd({contentId:"signed",name:"Signed partial"},"vod")
+    check_value("Signed art never persists or carries to a later descriptor",true,HistoryItems()[0].posterUrl=invalid and Instr(1,m.registry.data.historyScopedV1,"token=private")=0)
+    m.registry.data={}
+    HistoryAdd({channelCode:"reused",name:"Foreign",posterUrl:art},"live",true)
+    m.historyScope=foreign
+    HistoryAdd({channelCode:"reused",name:"Local"},"live",true)
+    check_value("Another provider cannot inherit a public logo by matching channel code",invalid,HistoryItems()[0].posterUrl)
+    m.historyScope=scope
+    m.registry.data.historyScopedV1=FormatJson([{_historyScope:scope,_historyKind:"live",channelCode:"duplicate",name:"A",posterUrl:art},{_historyScope:scope,_historyKind:"live",channelCode:"duplicate",name:"B",posterUrl:"https://fixture.invalid/other.png"}])
+    HistoryAdd({channelCode:"duplicate",name:"Duplicate partial"},"live",true)
+    check_value("Ambiguous historical records cannot choose an earlier logo",invalid,HistoryItems()[0].posterUrl)
+    m.registry.data={}
+    HistoryAdd({channelCode:"channel",name:"Live",posterUrl:art},"live",true)
+    HistoryAdd({contentId:"movie",name:"Movie"},"vod")
+    check_value("Progress is written by the actual storage entry",true,WriteVodWatchRecord({scope:scope,contentId:"movie",seriesId:"",position:45}))
+    m.favoritesScope=scope : m.favoritesPersistenceSuspended=false
+    check_value("Favorite is written by the actual storage entry",true,FavSave([{channelCode:"channel",name:"Live"}]))
+    data=m.registry.data
+    m.registry={data:data,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Flush:RegistryFlush,Delete:RegistryDelete}
+    check_value("Recovered history and progress reads agree with scoped storage",true,HistoryItems().Count()=2 and ReadVodWatchSnapshot().Count()=1)
+    check_value("Settings diagnostic counts those durable collections exactly","Historial: 2 · Progreso: 1 · Favoritos: 1",BuildSettingsStoragePresentation(m.registry,scope))
+    m.historyScope=foreign
+    check_value("Different provider sees zero counts, not foreign local data","Historial: 0 · Progreso: 0 · Favoritos: 0",BuildSettingsStoragePresentation(m.registry,foreign))
+    check_value("Different provider cannot read earlier history or progress",true,HistoryItems().Count()=0 and ReadVodWatchSnapshot().Count()=0)
+    m.historyScope=scope
+    check_value("Returning scope restores exact counts","Historial: 2 · Progreso: 1 · Favoritos: 1",BuildSettingsStoragePresentation(m.registry,scope))
 end sub
