@@ -1541,3 +1541,39 @@ las reglas de revisión del destino. No se publica directamente sobre
 la línea experimental. Los merges alojados deben conservar el mensaje
 estándar y el árbol reproducible de sus dos padres; no se reescribe
 la genealogía para cambiar de carril.
+
+Incidente histórico del PR 58: adjudicación pendiente
+-----------------------------------------------------
+
+El merge ``56b162a6e74d121a8870551f2ec3a0976bbed418`` ya pertenece
+a la genealogía de ``develop``. No es un commit nuevo de autoría. El
+`PR 58 <https://github.com/jcg-admin/XpertvPortRoku/pull/58>`_ tuvo
+`CI del candidato <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52801249455>`_
+aprobada y `CI posterior <https://github.com/jcg-admin/XpertvPortRoku/actions/runs/52801953267>`_
+fallida. El job 163441405950 reportó «Autor incorrecto | Committer
+incorrecto» para el merge con asunto personalizado. Se conserva ese
+FAIL; no equivale a un fallo del candidato ni a una aceptación de
+la operación histórica.
+
+La API Git de GitHub identifica el autor como ``jcg-admin`` y el
+committer como ``GitHub <noreply@github.com>``. GitHub informó firma
+PGP válida al verificar el objeto. Los padres ordenados son
+``d265d0c8a3217d7d841b363bbcd1c53f110f117e`` y
+``284b0cf4932b528e0b8a9e513adeb3afa79c9e0f``; el árbol
+``9ab202d815c239c5bc7111e8a9b22dc59280b07d`` coincide con el del
+segundo padre, que desciende del primero. El árbol de merge
+reconstruido localmente coincide. La firma informada por GitHub no
+se presenta como verificación criptográfica local.
+
+Para comprobar el objeto sin modificar Git Gate::
+
+    python3 -B .agents/tools/audit_historical_merge.py
+
+El resultado estructural PASS conserva ``DIRECTION_REVIEW_REQUIRED``.
+El verificador exige el OID exacto, padres en orden, árbol, identidades,
+mensaje y cabecera de firma. No autoriza merges ni modifica el Gate.
+Dirección debe adjudicar individualmente el incidente a partir de
+la evidencia hospedada. Los nuevos rangos se verifican contra su base
+integrada y conservan el control de autoría; los merges alojados con
+forma estándar mantienen su control específico. No se admite una
+dispensa general para mensajes personalizados.
