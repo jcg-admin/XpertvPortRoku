@@ -1,6 +1,10 @@
+function HistoryDescriptorIdentityType(kind as String) as Boolean
+    kind = LCase(kind)
+    return kind = "string" or kind = "rostring" or kind = "integer" or kind = "roint" or kind = "rointeger" or kind = "longinteger" or kind = "rolonginteger"
+end function
+
 function HistoryDescriptorId(value as Dynamic) as Dynamic
-    kind = LCase(Type(value))
-    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return invalid
+    if not HistoryDescriptorIdentityType(Type(value)) then return invalid
     id = SafeStr(value)
     if not IsWatchProgressId(id, false) then return invalid
     return id

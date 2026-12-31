@@ -20,6 +20,7 @@ assert.doesNotMatch(read(owner),/CreateObject\("roRegistrySection"|\.Write\(/);
 const ownerSource=phase==="mutation-red" ? read(owner).replace("row.posterUrl = url","' Mutation: drop visual application") : read(owner);
 const returnCase=phase.startsWith("return-");
 const parts=[
+ "function IncludeHistoryIdentityAlias() as Boolean\nreturn "+(phase==="vod-green")+"\nend function",
  ...(returnCase?routines(home,["onKeyEvent","HandleRemoteKey","HandleVodDetailKey","CloseVodDetail","ClosePlayer","IsHomeShelf","IsLiveSection","IsVodSection"]):[]),
  ...(read(owner).includes("sub ResumeHistoryArtwork(")?[]:["sub ResumeHistoryArtwork()\nend sub"]),
  ownerSource.replace('return CreateObject("roDateTime").AsSeconds()',"return FixtureHistoryNow()").replace('CreateObject("roSGNode","Timer")',"FixtureArtworkTimer()"),
@@ -43,6 +44,7 @@ const parts=[
   fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkReturn()");
  }
  if(phase.startsWith("cold-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkOverlay()\n    CheckHistoryArtworkCold()");
+ if(phase.startsWith("vod-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkOverlay()\n    CheckHistoryArtworkVod()");
  return fixture;
  }),
  ...(returnCase?[readFileSync(new URL("../../../tests/roku/HistoryArtworkReturnFixture.brs",import.meta.url),"utf8")]:[])
@@ -56,6 +58,8 @@ try {
  if (phase==="mutation-red") { assert.match(r.stdout,/^FAIL .*One response hydrates both exact rows/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
  else if(phase==="cold-red") { assert.match(r.stdout,/^FAIL .*Cold History requests provider columns first/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
  else if(phase==="cold-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,41); assert.doesNotMatch(r.stdout,/^FAIL /m); }
+ else if(phase==="vod-red") { assert.match(r.stdout,/^FAIL .*Cold VOD requests exact detail/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
+ else if(phase==="vod-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,51); assert.doesNotMatch(r.stdout,/^FAIL /m); }
  else if(returnCase) { const failures=[...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label); assert.deepEqual(failures,phase==="return-red"?["Movie Back restores History artwork","Direct Live Back restores History artwork","A second Back after retained detail returns to History"]:[]); assert.equal([...r.stdout.matchAll(/^(PASS|FAIL) /gm)].length,38); }
  else if(phase==="overlay-red") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,31); assert.deepEqual([...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label),["Owned return restarts artwork after focus","Duplicate return does not duplicate a current request","Changed persisted rows reject predecessor response"]); }
  else { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,34); assert.doesNotMatch(r.stdout,/^FAIL /m); }

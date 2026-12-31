@@ -66,6 +66,10 @@ function HistoryArtworkCandidate(row as Object, channels as Object, scope as Str
         end if
     end for
     if matches <> 1 or selected = invalid then return invalid
+    return HistoryArtworkSafeUri(selected)
+end function
+
+function HistoryArtworkSafeUri(selected as Object) as Dynamic
     for each url in ImageUrlsForItem(selected)
         if Len(url) <= 2048
             ' La query se conserva intacta en memoria; sólo validamos su ruta
@@ -83,6 +87,62 @@ function HistoryArtworkCandidate(row as Object, channels as Object, scope as Str
         end if
     end for
     return invalid
+end function
+
+function HistoryVodArtworkRowMissing(row as Dynamic, scope as String) as Boolean
+    if Type(row) <> "roAssociativeArray" then return false
+    if row._historyKind <> "vod" or row._historyScope <> scope or not CatalogRowLocalScopeAllowed(row) then return false
+    if not HasVodSeasonRestrictionShape(row) or IsLocked(row) then return false
+    contentId = HistoryDescriptorId(row.contentId)
+    if contentId = invalid or ImageUrlsForItem(row).Count() <> 0 then return false
+    if row._historySeriesMode = true and HistoryDescriptorId(row._historySeriesContentId) = invalid then return false
+    count = 0
+    for each other in m.rawItems
+        if Type(other) = "roAssociativeArray" and other._historyScope = scope and other._historyKind = "vod"
+            if HistoryDescriptorId(other.contentId) = contentId then count++
+        end if
+    end for
+    return count = 1
+end function
+
+function HistoryArtworkVodTargets(scope as String) as Object
+    targets = []
+    for each row in m.rawItems
+        if HistoryVodArtworkRowMissing(row,scope)
+            itemType = HistoryDescriptorId(row.type)
+            if itemType <> "0" and itemType <> "1" then itemType = "1"
+            targets.Push({contentId:HistoryDescriptorId(row.contentId),itemType:itemType,parent:HistoryDescriptorId(row._historySeriesContentId),episode:row._historySeriesMode=true})
+            if targets.Count() >= 3 then exit for
+        end if
+    end for
+    return targets
+end function
+
+function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Object, scope as String) as Dynamic
+    if CurrentWatchScope() <> scope or Type(data) <> "roAssociativeArray" then return invalid
+    if Type(data.assetData) = "roAssociativeArray"
+        if data.contentId <> invalid and HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+        if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
+        data = data.assetData
+    else if data.assetData <> invalid
+        return invalid
+    end if
+    if HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+    if data.type <> invalid and HistoryDescriptorId(data.type) <> target.itemType then return invalid
+    if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
+    if HistoryDescriptorId(row.contentId) <> target.contentId or (row._historySeriesMode=true) <> target.episode then return invalid
+    if target.episode
+        if HistoryDescriptorId(row._historySeriesContentId) <> target.parent then return invalid
+        verified = false
+        for each field in ["seasonId","seriesContentId"]
+            if data[field] <> invalid
+                if HistoryDescriptorId(data[field]) <> target.parent then return invalid
+                verified = true
+            end if
+        end for
+        if not verified then return invalid
+    end if
+    return HistoryArtworkSafeUri(data)
 end function
 
 function HistoryArtworkViewCurrent(owner as Object) as Boolean
@@ -168,12 +228,18 @@ sub StartHistoryArtworkHydration()
     categories = invalid
     if m.catCache <> invalid then categories = ReadLiveCatalogCacheEntry(m.catCache,"vivo","categories",now)
     columns = []
+    vodTargets = HistoryArtworkVodTargets(scope)
+    loadCategories = false
     if categories <> invalid
         columns = HistoryArtworkEligibleColumns(scope,now)
-        if columns.Count() = 0 then return
+        if columns.Count() = 0 and vodTargets.Count() = 0 then return
         stamp = m.liveCatalogCacheStamps["categories:vivo"]
-        if stamp = invalid then return
-        deadline = stamp.at + 120
+        if columns.Count() > 0 and stamp <> invalid
+            deadline = stamp.at + 120
+        else
+            columns = []
+            deadline = now + 120
+        end if
     else
         ' La columna raíz proviene de la configuración de navegación vigente.
         ' Sin una fila local válida no iniciar una solicitud de catálogo.
@@ -181,12 +247,12 @@ sub StartHistoryArtworkHydration()
         for each nav in m.NAV
             if nav.id = "vivo" then rootColumn = LiveFavoriteColumn(nav.rootCol)
         end for
-        if rootColumn = invalid then return
         needed = false
         for each row in m.rawItems
             if HistoryArtworkRowMissing(row,scope) then needed = true : exit for
         end for
-        if not needed then return
+        loadCategories = needed and rootColumn <> invalid
+        if not loadCategories and vodTargets.Count() = 0 then return
         deadline = now + 120
     end if
     remaining = deadline - now
@@ -202,9 +268,9 @@ sub StartHistoryArtworkHydration()
     end if
     if m.historyArtworkGeneration = invalid then m.historyArtworkGeneration = 0
     m.historyArtworkGeneration++
-    m.historyArtworkOwner = {scope:scope,context:context,started:now,columns:columns,task:invalid,column:invalid,generation:m.historyArtworkGeneration,timer:timer,deadline:deadline,hydrated:[],categories:invalid,loadingCategories:categories=invalid}
+    m.historyArtworkOwner = {scope:scope,context:context,started:now,columns:columns,task:invalid,column:invalid,generation:m.historyArtworkGeneration,timer:timer,deadline:deadline,hydrated:[],categories:invalid,loadingCategories:loadCategories,vodTargets:vodTargets,vodTarget:invalid}
     timer.control = "start"
-    if categories = invalid
+    if loadCategories
         owner = m.historyArtworkOwner
         task = Api_OpTask("columns",{columnId:rootColumn})
         if task <> invalid
@@ -219,7 +285,12 @@ sub StartHistoryArtworkHydration()
             task.UnobserveField("error")
             task.control = "STOP"
         end if
-        if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+        if HistoryArtworkViewCurrent(owner)
+            owner.loadingCategories = false
+            AdvanceHistoryArtwork()
+        else if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation
+            RetireHistoryArtwork()
+        end if
         return
     end if
     AdvanceHistoryArtwork()
@@ -260,6 +331,7 @@ sub AdvanceHistoryArtwork()
                 if responseObserved and errorObserved and HistoryArtworkViewCurrent(owner)
                     owner.task = task
                     owner.column = column
+                    owner.vodTarget = invalid
                     task.control = "RUN"
                     return
                 end if
@@ -267,6 +339,28 @@ sub AdvanceHistoryArtwork()
                 task.UnobserveField("error")
                 task.control = "STOP"
             end if
+        end if
+    end while
+    while owner.vodTargets.Count() > 0
+        if not HistoryArtworkViewCurrent(owner)
+            if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+            return
+        end if
+        target = owner.vodTargets.Shift()
+        task = Api_OpTask("itemData",{contentId:target.contentId,itemType:target.itemType})
+        if task <> invalid
+            responseObserved = task.ObserveField("rawResp","OnHistoryArtworkResponse")
+            errorObserved = task.ObserveField("error","OnHistoryArtworkError")
+            if responseObserved and errorObserved and HistoryArtworkViewCurrent(owner)
+                owner.task = task
+                owner.vodTarget = target
+                owner.column = invalid
+                task.control = "RUN"
+                return
+            end if
+            task.UnobserveField("rawResp")
+            task.UnobserveField("error")
+            task.control = "STOP"
         end if
     end while
     if owner.hydrated.Count() = 0 then RetireHistoryArtwork()
@@ -297,18 +391,44 @@ sub OnHistoryArtworkResponse(event as Object)
             return
         end if
         rows = HistoryArtworkStrictRows(data,["childColumnList","list"])
-        if rows = invalid
-            RetireHistoryArtwork()
-            return
+        if rows <> invalid
+            if Len(FormatJson(rows)) > 131072 then rows = invalid
         end if
-        if Len(FormatJson(rows)) > 131072
-            RetireHistoryArtwork()
+        if rows = invalid
+            owner.loadingCategories = false
+            AdvanceHistoryArtwork()
             return
         end if
         owner.loadingCategories = false
         owner.categories = rows
         owner.columns = HistoryArtworkEligibleColumns(owner.scope,HistoryArtworkNow())
         AdvanceHistoryArtwork()
+        return
+    end if
+    if owner.vodTarget <> invalid
+        target = owner.vodTarget
+        data = Api_ParseOp(event.GetData())
+        if not HistoryArtworkViewCurrent(owner)
+            if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+            return
+        end if
+        for each row in m.rawItems
+            if HistoryVodArtworkRowMissing(row,owner.scope)
+                url = HistoryVodArtworkCandidate(row,data,target,owner.scope)
+                if url <> invalid
+                    row.posterUrl = url
+                    owner.hydrated.Push({row:row,uri:url})
+                    m.tileGridSignature = ""
+                    RenderGrid()
+                    exit for
+                end if
+            end if
+        end for
+        if HistoryArtworkViewCurrent(owner)
+            AdvanceHistoryArtwork()
+        else if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation
+            RetireHistoryArtwork()
+        end if
         return
     end if
     if HistoryArtworkColumnAllowed(owner.column,HistoryArtworkNow())
@@ -346,7 +466,10 @@ end sub
 
 sub OnHistoryArtworkError(event as Object)
     owner = TakeHistoryArtworkTask(event)
-    if owner <> invalid and HistoryArtworkViewCurrent(owner) then AdvanceHistoryArtwork()
+    if owner <> invalid and HistoryArtworkViewCurrent(owner)
+        owner.loadingCategories = false
+        AdvanceHistoryArtwork()
+    end if
 end sub
 
 function HistoryArtworkResponseRows(data as Dynamic) as Dynamic
