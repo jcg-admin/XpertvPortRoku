@@ -1737,3 +1737,18 @@ promoción NOT_RUN. CI local seguía en ejecución al consultar;
 CI hospedada exacta y publicación pendientes. No se transfieren
 resultados de la CI del PR #68 al corte nuevo. LAB-0015 a
 LAB-0017 son inmutables y LAB-0014 conserva su NO-GO histórico.
+
+Resultado técnico LAB-0019, versión 2.0.62
+-----------------------------------------
+
+XPR-ROKU-LAB-0019 identifica el corte
+``46c0b86b88becf53386818c221588b19d7975d8f``. Dos construcciones
+técnicas independientes produjeron bytes iguales. Construcción
+PASS y artefacto conservado en custodia privada. Esta actualización
+es posterior a la construcción; no cambia el código ni el ZIP.
+
+CI integral local en ejecución al registrar, CI hospedada exacta
+y publicación pendientes. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. No se transfieren
+resultados hospedados del PR #68 ni se altera la identidad
+o disposición de los anteriores laboratorios.
