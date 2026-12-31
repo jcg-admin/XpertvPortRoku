@@ -10,9 +10,10 @@ function FixtureRegistry() as Object
     return m.registry
 end function
 function MapExists(key as String) as Boolean
-    return key = "map"
+    return key = "map" or (key = "scoped_map" and m.scopedRaw <> invalid)
 end function
 function ReadMap(key as String) as String
+    if key = "scoped_map" then return m.scopedRaw
     return m.raw
 end function
 function FixtureScopeHasField(key as String) as Boolean
@@ -31,5 +32,12 @@ sub Main()
     m.global = {xprEmbeddedLibrary:true, HasField:FixtureScopeHasField}
     cache = CodecCache_Load()
     check_value("Library codec seed is loaded from its own namespace", "libpkg:/rsc/vod_codecs.json", m.seedUri)
+    if CheckScopedRead()
+        m.registry.scopedRaw = "{""items"":{""scope-a|title"":""6"",""scope-b|title"":""4""}}"
+        m.seedUri = ""
+        cache = CodecCache_Load(true)
+        check_value("Scoped load retrieves only explicitly scoped map", true, cache.Count() = 2 and cache["scope-a|title"] = "H.265/HEVC" and cache["scope-b|title"] = "H.264/AVC" and cache.alpha = invalid)
+        check_value("Scoped load never consults the unattributed seed", "", m.seedUri)
+    end if
     print "FAILURES=";m.failures
 end sub

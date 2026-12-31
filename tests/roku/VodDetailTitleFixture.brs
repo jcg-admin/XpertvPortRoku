@@ -343,9 +343,10 @@ function IsVodFilterContext() as Boolean
 end function
 sub SyncGridCodecProbeScope()
 end sub
-sub SaveVodCodec(key as String, id as String, codec as String)
+function SaveVodCodec(key as String, id as String, codec as String) as Boolean
     m.codecWrites += 1
-end sub
+    return true
+end function
 function ItemCode(item as Object) as String
     return SafeStr(item.contentId)
 end function

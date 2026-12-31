@@ -6,6 +6,7 @@ function RegistryRead(key as String) as String
 end function
 sub RegistryWrite(key as String, value as String)
     m.written = value
+    m.writtenKey = key
 end sub
 sub RegistryFlush()
 end sub
@@ -27,5 +28,12 @@ sub Main()
     CodecCache_Save("fourth", "H.265/HEVC")
     result = ParseJSON(m.registry.written)
     check_value("Malformed items shape is rebuilt", "6:fourth", result.items.fourth+":"+result.order[0])
+    if CheckScopedStorage()
+        previous = m.registry.raw
+        CodecCache_Save("scope-a|title", "H.265/HEVC", true)
+        result = ParseJSON(m.registry.written)
+        check_value("Scoped save writes separate namespace without adopting old records", true,m.registry.writtenKey = "scoped_map" and result.items["scope-a|title"] = "6" and result.items.Count() = 1)
+        check_value("Scoped save preserves legacy map", previous, m.registry.raw)
+    end if
     print "FAILURES=";m.failures
 end sub

@@ -306,9 +306,10 @@ function CodecCache_LabelToCode(label as String) as String
     if label = "VP9" then return "V"
     return ""
 end function
-function CodecCache_Load() as Object
+function CodecCache_Load(scoped = false as Boolean) as Object
     out = {}
-    rawStatic = ReadAsciiFile(PackagedResourceUri("pkg:/rsc/vod_codecs.json"))
+    rawStatic = ""
+    if not scoped then rawStatic = ReadAsciiFile(PackagedResourceUri("pkg:/rsc/vod_codecs.json"))
     if rawStatic <> ""
         staticMap = ParseJSON(rawStatic)
         if staticMap <> invalid
@@ -327,8 +328,10 @@ function CodecCache_Load() as Object
         end if
     end if
     reg = CreateObject("roRegistrySection", "xuper_vod_codecs")
-    if reg = invalid or not reg.Exists("map") then return out
-    parsed = ParseJSON(reg.Read("map"))
+    mapKey = "map"
+    if scoped then mapKey = "scoped_map"
+    if reg = invalid or not reg.Exists(mapKey) then return out
+    parsed = ParseJSON(reg.Read(mapKey))
     if Type(parsed) <> "roAssociativeArray" then return out
     if Type(parsed.items) <> "roAssociativeArray" then return out
     for each k in parsed.items
@@ -337,14 +340,16 @@ function CodecCache_Load() as Object
     end for
     return out
 end function
-sub CodecCache_Save(key as String, codecLabel as String)
+sub CodecCache_Save(key as String, codecLabel as String, scoped = false as Boolean)
     if key = "" then return
     code = CodecCache_LabelToCode(codecLabel)
     if code = "" then return
     reg = CreateObject("roRegistrySection", "xuper_vod_codecs")
     if reg = invalid then return
     data = invalid
-    if reg.Exists("map") then data = ParseJSON(reg.Read("map"))
+    mapKey = "map"
+    if scoped then mapKey = "scoped_map"
+    if reg.Exists(mapKey) then data = ParseJSON(reg.Read(mapKey))
     orderRepaired = false
     if Type(data) <> "roAssociativeArray"
         data = { order: [], items: {} }
@@ -365,7 +370,7 @@ sub CodecCache_Save(key as String, codecLabel as String)
         end while
     end if
     data.items[key] = code
-    reg.Write("map", FormatJson(data))
+    reg.Write(mapKey, FormatJson(data))
     reg.Flush()
 end sub
 function VodFilterPref_Load(defaultMode = "all" as String) as String
