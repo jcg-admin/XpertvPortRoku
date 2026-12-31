@@ -29,6 +29,9 @@ if (available) {
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
 if (available) names.push("HandleRemoteKey", "IsHomeShelf", "CycleVodFilter", "ApplyVodFilter", "IsVodFilterContext", "ItemCode");
+// Los consumidores extraídos comparten la recuperación real de búsqueda.
+const searchCodecRecovery=home.includes("function CanRecoverFilteredSearch(");
+if (searchCodecRecovery) names.push("CanRecoverFilteredSearch", "RecoverFilteredSearch");
 else names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
 const routines = names.map(name => {
   const match = home.match(new RegExp(
@@ -65,13 +68,13 @@ try {
   const program = join(work, "Probe.brs");
   if (home.includes("ResolveCatalogSelection(")) routines.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   routines.push(...catalogRowContextSupport(source,routines));
-  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, `function IncludeViewportEntry() as Boolean\nreturn ${viewport}\nend function`, ...fixtures].join("\n"));addLivePreviewOwnerFixture(program);
+  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, `function IncludeViewportEntry() as Boolean\nreturn ${viewport}\nend function`, `function IncludeSearchCodecRecovery() as Boolean\nreturn ${searchCodecRecovery}\nend function`, ...fixtures].join("\n"));addLivePreviewOwnerFixture(program);
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(available ? (viewport ? 30 : 19) : 9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(available ? (viewport ? 30 : 19)+(searchCodecRecovery ? 1 : 0) : 9).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

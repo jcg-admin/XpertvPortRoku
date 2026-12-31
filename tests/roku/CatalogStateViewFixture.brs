@@ -128,7 +128,11 @@ sub CheckFilteredCatalogCopy()
     check_value("Options keeps results behind a filter that hides all rows", true, m.gridState = "empty" and m.items.Count() = 0 and m.rawItems.Count() = 1 and m.region = "grid")
     m.top = NewVisual("CatalogStateView")
     PresentCatalogState(m.gridArea.children[0].config)
-    check_value("Filtered empty search is not announced as an empty catalog", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin contenido por aquí"))
+    if IncludeSearchCodecRecovery()
+        check_value("Filtered empty search is not announced as an empty catalog", true, HasLabel(m.top, "Sin coincidencias con el filtro de códec") and HasLabel(m.top, "Presiona OK para cambiar el filtro global de códec a Todas.") and not HasLabel(m.top, "Sin contenido por aquí"))
+    else
+        check_value("Filtered empty search is not announced as an empty catalog", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin contenido por aquí"))
+    end if
     HandleRemoteKey("options")
     HandleRemoteKey("options")
     check_value("Returning to all codecs restores retained rows and grid focus", true, m.gridState = "ready" and m.region = "grid" and m.items[m.gridIdx].contentId = "retained")
@@ -171,7 +175,11 @@ sub CheckSearchTypeEmptyCopy()
     RenderGrid()
     m.top = NewVisual("CatalogStateView")
     PresentCatalogState(m.gridArea.children[0].config)
-    check_value("Codec-hidden matching type retains the codec-specific empty explanation", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
+    if IncludeSearchCodecRecovery()
+        check_value("Codec-hidden matching type retains the codec-specific empty explanation", true, HasLabel(m.top, "Sin coincidencias con el filtro de códec") and HasLabel(m.top, "Presiona OK para cambiar el filtro global de códec a Todas.") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
+    else
+        check_value("Codec-hidden matching type retains the codec-specific empty explanation", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
+    end if
     m.vodFilter = "all"
     m.rawItems = []
     RenderGrid()
@@ -179,6 +187,11 @@ sub CheckSearchTypeEmptyCopy()
     PresentCatalogState(m.gridArea.children[0].config)
     check_value("No returned search rows are not mislabeled as type-filtered", true, HasLabel(m.top, "Sin resultados de búsqueda") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
     m.searchTypeFilter = "all"
+    if IncludeSearchCodecRecovery()
+        m.top = NewVisual("CatalogStateView")
+        PresentCatalogState({state:"empty",isFilteredEmpty:true,isSearch:false})
+        check_value("Generic catalog filtering retains its distinct explanation without search action", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and HasLabel(m.top, "Cambia el filtro de códec para ver los títulos disponibles.") and not HasLabel(m.top, "Presiona OK para cambiar el filtro global de códec a Todas."))
+    end if
 end sub
 
 sub CheckEffectiveCatalogViewport()
