@@ -147,6 +147,18 @@ class SourceLocatorTests(unittest.TestCase):
             self.assertEqual(current_product(self.repo, grouped), stale)
             stale.unlink()
 
+    def test_watch_context_resolves_legacy_and_grouped_without_ambiguity(self):
+        self.put("xupertv-app/src/manifest")
+        legacy = "source/WatchPersistenceContext.brs"
+        grouped = "source/WatchPersistence/WatchPersistenceContext.brs"
+        path = self.put("xupertv-lib/src/" + grouped)
+        self.assertEqual(current_product(self.repo, legacy), path)
+        old = self.put("xupertv-lib/src/" + legacy)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            current_product(self.repo, grouped)
+        path.unlink()
+        self.assertEqual(current_product(self.repo, grouped), old)
+
     def test_layout_refuses_partial_and_mixed_sources(self):
         self.put("xupertv-app/src/manifest")
         with self.assertRaisesRegex(ValueError, "Incomplete"):

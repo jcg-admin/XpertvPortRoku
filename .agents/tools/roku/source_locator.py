@@ -41,6 +41,7 @@ COMPONENT_LOCATIONS = {
        for extension in ("brs", "xml")},
     "components/PortalRetrySchedule.brs": "components/MainScene/PortalRetrySchedule.brs",
     "source/SceneOverlayNavigation.brs": "components/MainScene/SceneOverlayNavigation.brs",
+    "source/WatchPersistenceContext.brs": "source/WatchPersistence/WatchPersistenceContext.brs",
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",
