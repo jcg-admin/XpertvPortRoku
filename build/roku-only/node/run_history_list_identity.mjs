@@ -65,7 +65,7 @@ const code = [
     readFileSync(join(source,"components/SettingsScreen/SettingsStoragePresentation.brs"),"utf8")
   ] : []),
   ...(phase.startsWith("overlay-history-") ? [
-    ...extract("components/MainScene/MainScene.brs",["OnShowSettings","OnSettingsAction"]).map(r=>r.replaceAll('m.homeScreen.CallFunc("RefreshHistoryScope", true)',"RefreshHistoryScope(true)")),
+    ...extract("components/MainScene/MainScene.brs",["OnShowSettings","OnSettingsAction"]).map(r=>r.replaceAll('m.homeScreen.CallFunc("RefreshHistoryScope", true)',"RefreshHistoryScope(true)").replaceAll('m.homeScreen.CallFunc("ResumeHistoryArtwork")',"' Artwork ownership is covered by run_history_artwork_hydration")),
     readFileSync(join(source,"components/MainScene/SceneOverlayNavigation.brs"),"utf8"),
     readFileSync(join(source,"components/SettingsScreen/SettingsStoragePresentation.brs"),"utf8")
   ] : []),

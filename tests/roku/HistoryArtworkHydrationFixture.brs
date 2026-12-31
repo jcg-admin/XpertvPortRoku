@@ -179,5 +179,81 @@ sub Main()
     m.catCache.vivo[0].columnId="malformed"
     StartHistoryArtworkHydration()
     check_value("Malformed alias cannot authorize a category",0,m.requests.Count())
+    CheckHistoryArtworkOverlay()
     print "FAILURES=";m.failures
+end sub
+
+
+function HistoryItems() as Object
+    return ParseJson(m.storage)
+end function
+sub ClosePlayer(restore as Boolean)
+end sub
+sub CloseVodDetail(restore as Boolean)
+    m.vodDetailMode=""
+end sub
+sub ApplyVodFilter(preserve as Boolean)
+    m.items=[] : m.items.Append(m.rawItems)
+end sub
+sub RenderHeader()
+end sub
+sub RenderCategories()
+end sub
+sub RenderRail()
+end sub
+sub OverlayFocus(focused as Boolean)
+    if focused then m.focusCount++
+end sub
+sub FixtureResumeArtwork()
+    if m.settingsScreen.visible or m.homeScreen.focusCount<>1 then stop
+    ResumeHistoryArtwork()
+end sub
+sub ArrangeHistoryArtworkOverlay()
+    ArrangeHistoryArtwork()
+    m.rawItems=[MakeRow("a",1),MakeRow("b",1)]
+    m.items=[] : m.items.Append(m.rawItems)
+    m.historyRenderScope=m.scope : m.historyScopeNeedsReload=false
+    m.storage=FormatJson(m.rawItems) : m.historyStorageViewSnapshot=m.storage
+    m.top.showSettings=false : m.top.deferLibraryActivation=false
+    m.homeScreen={visible:true,focusCount:0,SetFocus:OverlayFocus}
+    m.settingsScreen={requestId:-2,visible:false,focusCount:0,SetFocus:OverlayFocus,IsSameNode:SameTask}
+    m.debugScreen={visible:false}
+    m.homeResumePending=false
+end sub
+sub CheckHistoryArtworkOverlay()
+    ArrangeHistoryArtworkOverlay()
+    StartHistoryArtworkHydration()
+    first=m.requests[0]
+    channels=[{channelCode:"a",id:"a",showIconUrl:"https://fixture.invalid/a.png?sig=synthetic"}]
+    OnHistoryArtworkResponse(FixtureEvent(first,{channelList:channels}))
+    OnShowSettings(FixtureEvent(m.settingsScreen,true))
+    check_value("Opening Settings retires signed art without new request",true,m.rawItems[0].posterUrl=invalid and m.requests.Count()=1 and m.settingsScreen.visible)
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    check_value("Owned return restarts artwork after focus",true,m.requests.Count()=2 and m.homeScreen.focusCount=1 and not m.settingsScreen.visible)
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    ResumeHistoryArtwork()
+    check_value("Duplicate return does not duplicate a current request",2,m.requests.Count())
+    ArrangeHistoryArtworkOverlay()
+    StartHistoryArtworkHydration()
+    first=m.requests[0]
+    OnShowSettings(FixtureEvent(m.settingsScreen,true))
+    m.storage=FormatJson([MakeRow("new",1)])
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    OnHistoryArtworkResponse(FixtureEvent(first,{channelList:channels}))
+    check_value("Changed persisted rows reject predecessor response",true,m.requests.Count()=2 and m.rawItems[0].channelCode="new" and m.rawItems[0].posterUrl=invalid and first.control="STOP")
+    ArrangeHistoryArtworkOverlay()
+    OnShowSettings(FixtureEvent(m.settingsScreen,true))
+    m.now=1120
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    check_value("Expired category cache prevents restart",0,m.requests.Count())
+    ArrangeHistoryArtworkOverlay()
+    OnShowSettings(FixtureEvent(m.settingsScreen,true))
+    m.context="next-provider"
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    check_value("Different context prevents restart using predecessor cache",0,m.requests.Count())
+    ArrangeHistoryArtworkOverlay()
+    OnShowSettings(FixtureEvent(m.settingsScreen,true))
+    m.navIdx=1
+    OnSettingsAction(FixtureEvent(m.settingsScreen,"close"))
+    check_value("Other section does not initiate History request",0,m.requests.Count())
 end sub

@@ -129,6 +129,17 @@ sub OnHistoryArtworkDeadline(event as Object)
     if owner.timer.IsSameNode(sender) then RetireHistoryArtwork()
 end sub
 
+sub ResumeHistoryArtwork()
+    if m.top.visible <> true or m.NAV = invalid then return
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return
+    if m.NAV[m.navIdx].id <> "history" or m.historyScopeNeedsReload = true then return
+    if m.historyRenderScope <> CurrentWatchScope() or m.vodDetailMode <> "" then return
+    if m.player <> invalid and m.player.visible then return
+    if m.historyArtworkOwner <> invalid then return
+    if m.liveCatalogCacheStamps = invalid or m.catCache = invalid then return
+    StartHistoryArtworkHydration()
+end sub
+
 sub StartHistoryArtworkHydration()
     RetireHistoryArtwork()
     scope = CurrentWatchScope()
