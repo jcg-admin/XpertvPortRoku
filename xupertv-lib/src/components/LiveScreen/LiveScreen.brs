@@ -59,7 +59,7 @@ function ConfigureLivePreview(ticket as Dynamic) as Boolean
     if item = invalid then return false
     if ticket.scope <> invalid and not IsWatchScope(ticket.scope) then return false
     if not PreviewScopeAllowed(item,ticket.scope) then return false
-    m.ticket = {item:item,identity:PreviewIdentity(item),channelCode:SafeStr(item.channelCode),scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,navId:ticket.navId,categoryKey:ticket.categoryKey,originRegion:ticket.originRegion,protected:ticket.protected = true,columnId:ticket.columnId,categoryName:ticket.categoryName,directSelection:ticket.directSelection = true}
+    m.ticket = {item:item,identity:PreviewIdentity(item),channelCode:SafeStr(item.channelCode),scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,navId:ticket.navId,categoryKey:ticket.categoryKey,originRegion:ticket.originRegion,protected:ticket.protected = true,columnId:ticket.columnId,categoryName:ticket.categoryName,directSelection:ticket.directSelection = true,favoriteColumnVerified:ticket.favoriteColumnVerified = true}
     m.lastGeneration = ticket.generation
     m.retired = false
     return true

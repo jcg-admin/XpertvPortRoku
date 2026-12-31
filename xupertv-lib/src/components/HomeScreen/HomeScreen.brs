@@ -1939,7 +1939,7 @@ sub OnFavToastHide(event as Object)
         m.player.statusMessage = ""
     end if
 end sub
-function ToggleFavItem(it as Object) as Dynamic
+function ToggleFavItem(it as Object, allowCategoryFallback = true as Boolean) as Dynamic
     scope = CurrentWatchScope()
     if m.favoritesPersistenceSuspended = true or not IsWatchScope(scope) or m.favoritesScope <> scope then return invalid
     descriptor = ProjectLiveFavoriteDescriptor(it,scope)
@@ -1960,7 +1960,7 @@ function ToggleFavItem(it as Object) as Dynamic
     end for
     if not removed
         copy = descriptor
-        if copy._favColumnId = invalid or CoerceInteger(copy._favColumnId) <= 0
+        if allowCategoryFallback and (copy._favColumnId = invalid or CoerceInteger(copy._favColumnId) <= 0)
             colId = 76182
             catNm = "TV en vivo"
             if m.catIdx >= 0 and m.catIdx < m.categories.Count() and not IsFavCat(m.categories[m.catIdx])
@@ -5252,7 +5252,14 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     scope = CurrentWatchScope()
     nextGeneration = m.recoveryGeneration + 1
     if not m.recoveryInternal then nextGeneration++
-    ticket = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:nextGeneration, directSelection:not IsLiveSection(m.NAV[m.navIdx].id), navId:m.NAV[m.navIdx].id, originRegion:m.region}
+    directSelection = not IsLiveSection(m.NAV[m.navIdx].id)
+    sourceColumn = LiveFavoriteColumn(it._favColumnId)
+    if sourceColumn = invalid then sourceColumn = LiveFavoriteColumn(it._historyColumnId)
+    favoriteColumnVerified = sourceColumn <> invalid and sourceColumn = LiveFavoriteColumn(columnId)
+    if not directSelection and m.catIdx >= 0 and m.catIdx < m.categories.Count()
+        if not IsFavCat(m.categories[m.catIdx]) and LiveFavoriteColumn(columnId) <> invalid then favoriteColumnVerified = true
+    end if
+    ticket = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:nextGeneration, directSelection:directSelection, navId:m.NAV[m.navIdx].id, originRegion:m.region, favoriteColumnVerified:favoriteColumnVerified}
     ' Retirar las acciones emitidas antes de reemplazar al dueño Live.
     if m.player.menuActionOwnerEpoch = invalid then m.player.menuActionOwnerEpoch = 0
     m.player.menuActionOwnerEpoch++
@@ -5276,12 +5283,27 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.player.channelName = SafeStr(it.name)
     m.player.channelLogo = FirstImageUrl(it)
     m.player.isFavorite = IsChannelFav(it)
+    ' El destino de reproducción puede ser un fallback; no lo persistir
+    ' como columna histórica de una selección directa sin evidencia.
+    historyItem = {}
+    historyItem.Append(it)
+    historyColumn = LiveFavoriteColumn(columnId)
+    if directSelection
+        historyColumn = LiveFavoriteColumn(it._historyColumnId)
+        if historyColumn = invalid then historyColumn = LiveFavoriteColumn(it._favColumnId)
+    end if
+    if historyColumn = invalid
+        historyItem.Delete("_historyColumnId")
+    else
+        historyItem["_historyColumnId"] = historyColumn
+    end if
+    if historyItem._historyScope = invalid and IsWatchScope(scope) then historyItem._historyScope = scope
     m.pendingLiveSave = invalid
     if not protected and IsWatchScope(scope)
         saveCatId = Tern(inFavContext, "-99", columnId.ToStr())
         m.pendingLiveSave = {
             scope:scope, channelId: LiveStableId(it), channelCode: SafeStr(it.channelCode), apiId: SafeStr(it.id),
-            categoryId: saveCatId, categoryName: catName, provider: LiveProviderId(), protected: false
+            categoryId: saveCatId, categoryName: catName, provider: LiveProviderId(), protected: false, historyItem:historyItem
         }
     end if
     m.player.channelCategory = catName
@@ -5294,9 +5316,7 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.switchingLive = true
     RecoveryWatch("startup", 15)
     m.player.channelCode = it.channelCode
-    it["_historyColumnId"] = columnId
-    if m.pendingLiveSave <> invalid then m.pendingLiveSave.historyItem = it
-    HistoryAdd(it, "live")
+    HistoryAdd(historyItem, "live")
     if fullscreen then m.player.poke = true
 end sub
 sub OnPlayerState(event as Object)
@@ -6808,15 +6828,21 @@ sub OnPlayerMenuAction(event as Object)
             ' Usar únicamente el descriptor del dueño Live admitido.
             cur = {}
             cur.Append(owner.item)
-            if LiveFavoriteColumn(cur._favColumnId) = invalid
-                cur["_favColumnId"] = owner.columnId
-                cur["_favCategoryName"] = owner.categoryName
+            favoriteColumn = LiveFavoriteColumn(cur._favColumnId)
+            if favoriteColumn = invalid then favoriteColumn = LiveFavoriteColumn(cur._historyColumnId)
+            if favoriteColumn = invalid and owner.favoriteColumnVerified = true then favoriteColumn = LiveFavoriteColumn(owner.columnId)
+            if favoriteColumn <> invalid then cur["_favColumnId"] = favoriteColumn
+            if LiveFavoriteText(cur._favCategoryName,128) = invalid and owner.favoriteColumnVerified = true
+                if favoriteColumn <> invalid and favoriteColumn = LiveFavoriteColumn(owner.columnId)
+                    category = LiveFavoriteText(owner.categoryName,128)
+                    if category <> invalid then cur["_favCategoryName"] = category
+                end if
             end if
         else
             return
         end if
         if not LiveFavoriteRestrictionAllowed(cur) then return
-        added = ToggleFavItem(cur)
+        added = ToggleFavItem(cur, selection.state = "matched")
         if added = invalid
             ShowFavToast("No se pudo guardar Favoritos")
             return
