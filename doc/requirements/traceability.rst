@@ -3125,3 +3125,25 @@ registrar; no se concede aceptación. Admisión NOT_GRANTED;
 instalación, cualificación física y promoción NOT_RUN.
 RTM VISTA PREVIA. Se preservan los artefactos anteriores
 y no se modifican los criterios funcionales por esta recepción.
+
+Controles dirigidos posteriores a LAB-0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0030, fuente 5ed8e075, pública local exacta
+PASS, construcción privada repetida byte-idéntica y CRC
+10/161 miembros. Cualificación local integral Roku aún en
+ejecución al consultar; no se confunde con instalación física.
+Admisión NOT_GRANTED; físico/promoción NOT_RUN.
+
+El corte sucesor ``d47b9d06e39eda4f1af95e2429a948e997d8ffc8``
+integra 9c5f14df (AUD-01/02, recuperación de pista preferida
+sin reemplazar solicitud manual; 24/24), 194d2422 (UX-02/05
+rail compacto legible, 27/27), 1ebd52ad (CAT-02/SER-01,
+caché por configuración técnica, 30/30) y a014412d
+(CAT-02/SER-01/SEC-01, retiro de detalle y temporada por cambio
+de proveedor antes de interpretar terminal; 18/18). Cada
+control conserva su propia población y RED previo. No se
+consideran pruebas físicas ni sustituyen el control integral
+de cada revisión. Versión 2.0.74 en preparación; construcción
+y verificación exactas pendientes. RTM VISTA PREVIA y alcance
+27 etiquetas/19 claves/H01–H38 intacto.
