@@ -3409,3 +3409,66 @@ XPR-TSK-ASIS-C06-01, P0 en curso. RTM VISTA PREVIA:
 no generar otro libro, cambiar claves o suplir ancestro.
 Los denominadores históricos y el artefacto reportado
 se conservan. Admisión y aceptación permanecen separadas.
+
+Diagnóstico dirigido de búsqueda
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H22/H29, CAT-03 y CAT-02 transversal: 6ba8840f conserva la
+acción Historial anunciada sin leer KeyboardDialog.buttons
+(WRITE_ONLY). RED: error Count al activar esa acción,
+GREEN keyboard-confirmation 31/31 y provider-context
+41/41 separados. 34194ddb descarta diálogo o selección
+de historial del proveedor anterior: RED 31 PASS/2 FAIL,
+GREEN keyboard-confirmation 33/33 y provider-context
+41/41 separados. Conserva acceso directo sin login.
+Ambos cambios integrados localmente en f6158f82.
+
+56d68ea4 (candidato local independiente) propone acción
+explícita ante filtro de códec que oculta resultados
+admitidos, sin nueva solicitud ni pérdida del filtro de
+tipo; verificación combinada pendiente. La falta de
+watch scope local puede impedir acceso a controles aun
+con resultados de contexto técnico válido; corrección
+en implementación. SEC-01 exige preservar ámbito sin
+inventar cuenta ni usar tokens como identidad persistente.
+
+No atribuir estos defectos exclusivamente a la ejecución
+física reportada: identidad instalada no confirmada. P0
+catalog-pagination-owner permanece en curso, QA independiente
+y repetición física pendientes; ningún PASS físico nuevo.
+RTM VISTA PREVIA, aceptación no otorgada.
+
+Corrección combinada local de búsqueda y repetición LAB-0041
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H22/H29, CAT-03, CAT-02 transversal, UX-02/03/05 y SEC-01:
+939eb59e integra 56d68ea4/d0d076f3, acción explícita de
+recuperación por filtro códec con efecto global persistido,
+sin otra consulta ni reset del filtro de tipo. 779a7eff
+habilita controles de tipo y reúso de consulta pendiente
+idéntica con contexto técnico estable sin watch scope;
+RED 33 PASS/2 FAIL; GREEN 40/40 keyboard-confirmation,
+26/26 inflight, 41/41 provider-context y 31/31 general
+separados. Rechaza contexto no disponible o retirado.
+3a170b6f caracteriza callbacks, nodo dueño y admisión
+en viaje SceneGraph simulado: éxito, parcial, error,
+cancelación y retiro mediante fixture aislado. No acredita
+SDK/proveedor privado ni reproducción del defecto físico.
+
+El P0 búsqueda permanece abierto a recorrido físico;
+no adjudicar causa única, versión instalada no confirmada.
+Verificación integral del corte 939eb59e pendiente de
+resultado exacto al registrar.
+
+QUAL-01: LAB-0040 2.0.83 0940a60d, pública 546/14 suites,
+contrato 121/121 separado, doble construcción PASS,
+Roku PASS 236/5950, replay362 separado.
+LAB-0041 2.0.84 b1a47ac0, pública y doble construcción
+PASS, primer Roku timeout RC1 conservado; repetición
+serial RC0 PASS 237 fases/6002 marcadores, replay362/362
+separado. Causa puntual del timeout no demostrada.
+No trasladar resultados entre cortes.
+
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
+Admisión NOT_GRANTED; físico y promoción del nuevo corte
+NOT_RUN; ninguna aceptación funcional definitiva.
