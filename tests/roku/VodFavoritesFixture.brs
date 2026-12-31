@@ -713,7 +713,7 @@ sub ExerciseHomeOverview()
       {_historyScope:scope,_historyKind:"vod",contentId:"other",name:"Other"},
       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
       {_historyScope:scope,_historyKind:"live",channelCode:"attempt",name:"Attempt",_historyColumnId:7}]
-    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90}]
+    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90},{scope:scope,contentId:"other",seriesId:"",position:45}]
     LoadCategoriesForSection()
     overview=IsHomeShelf("overview")
     check_value("Home starts with actual overview when multiple real rows exist",true,overview)
@@ -781,6 +781,23 @@ sub ExerciseHomeOverview()
     check_value("Active direct Live preserves overview return owner",true,not RestoreHomeOverview() and m.homeOverviewReturn<>invalid)
     m.player.visible=false
     check_value("Direct Live exit restores its exact row focus",true,RestoreHomeOverview() and m.homeOverview.rowIndex=4 and m.homeOverview.cardIndex=0)
+    for i=1 to 4
+        HandleRemoteKey("up")
+    end for
+    HandleRemoteKey("right")
+    selectedKey=m.homeOverview.selections.continue
+    HandleRemoteKey("up")
+    check_value("Overview Up leaves the first row for its category controls",true,m.region="cats" and m.homeOverview.cardIndex=1)
+    HandleRemoteKey("down")
+    check_value("Category return restores the same selected card and logical index",true,m.region="grid" and m.homeOverview.cardIndex=1 and m.gridIdx=1 and m.homeOverview.selections.continue=selectedKey)
+    m.opened=invalid
+    HandleRemoteKey("OK")
+    check_value("OK after category return opens the visible content",true,m.opened<>invalid and m.opened.contentId="other")
+    if m.homeOverviewReturn<>invalid
+        m.vodDetailMode=""
+        m.player.visible=false
+        RestoreHomeOverview()
+    end if
     valid=false
     if overview
         m.scope=other
