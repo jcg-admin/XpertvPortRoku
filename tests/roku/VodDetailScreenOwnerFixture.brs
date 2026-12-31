@@ -89,5 +89,11 @@ sub Main()
     check_value("Malformed identity never starts transport",false,ConfigureDetailRequest(bad))
     bad=DetailTicket() : bad.itemType={}
     check_value("Malformed request type never starts transport",false,ConfigureDetailRequest(bad))
+    PrepareDetail()
+    ConfigureDetailRequest(DetailTicket())
+    m.providerContext="replacement"
+    check_value("Retired provider cannot start",false,StartDetailRequest())
+    m.providerContext="provider"
+    check_value("Restored context cannot reanimate a refused owner",true,not StartDetailRequest() and m.requests.Count()=0)
     print "FAILURES=";m.failures
 end sub

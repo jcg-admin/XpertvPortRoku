@@ -34,7 +34,11 @@ function DetailContextCurrent() as Boolean
 end function
 
 function StartDetailRequest() as Boolean
-    if m.requestState <> "idle" or m.request = invalid or not DetailContextCurrent() then return false
+    if m.requestState <> "idle" or m.request = invalid then return false
+    if not DetailContextCurrent()
+        RetireDetailRequest()
+        return false
+    end if
     m.requestState = "running"
     task = Api_OpTask("itemData",{contentId:m.request.contentId,itemType:m.request.itemType})
     if task = invalid

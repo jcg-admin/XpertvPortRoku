@@ -27,7 +27,7 @@ function verify(script,expected) {
 try{
  const script=join(root,"probe.brs");
  writeFileSync(script,[transport,...checks,fixture("VodDetailScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
- verify(script,16);
+ verify(script,18);
  const bound=transport.replace(/(not |if )DetailContextCurrent\(/g,"$1m.DetailContextCurrent(")
  .replace(/= (CurrentWatchScope|CurrentPortalCatalogContext)\(/g,"= m.$1(")
  .replace(/= Api_OpTask\(/g,"= m.Api_OpTask(")
