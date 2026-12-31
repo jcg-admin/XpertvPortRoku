@@ -69,6 +69,7 @@ RUNNERS = (
     ("run_vod_favorites.mjs", "direct-key-green"),
     ("run_vod_favorites.mjs", "storage-green"),
     ("run_vod_favorites.mjs", "overview-green"),
+    ("run_vod_favorites.mjs", "overview-focus-green"),
     ("run_vod_favorites.mjs", "overview-read-green"),
     ("run_vod_favorites.mjs", "overview-filter-green"),
     ("run_vod_favorites.mjs", "overview-single-green"),
