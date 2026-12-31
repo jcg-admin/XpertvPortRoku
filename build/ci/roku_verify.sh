@@ -329,6 +329,7 @@ run_directed run_history_list_identity read-recovery-green
 run_directed run_history_list_identity storage-artwork-green
 run_directed run_history_list_identity overlay-history-green
 run_directed run_history_artwork_hydration green
+run_directed run_history_artwork_hydration return-green
 run_directed run_catalog_state_view green
 run_directed run_grid_artwork_state green
 run_directed run_live_artwork_ownership green

@@ -203,6 +203,7 @@ RUNNERS = (
     ("run_history_list_identity.mjs", "storage-artwork-green"),
     ("run_history_list_identity.mjs", "overlay-history-green"),
     ("run_history_artwork_hydration.mjs", "green"),
+    ("run_history_artwork_hydration.mjs", "return-green"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
     ("run_live_artwork_ownership.mjs", "green"),
