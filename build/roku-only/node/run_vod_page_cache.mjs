@@ -55,7 +55,8 @@ if (process.argv[4] === "boundary-red") {
 const work=mkdtempSync(join(tmpdir(),"xpr-vod-cache-"));
 try {
  const script=join(work,"Probe.brs");
- const blocks=[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
+ const includeIntegerCases=!["boundary-red","provider-red","red"].includes(process.argv[4]);
+ const blocks=[...code,"function IncludeIntegerCacheCases() as Boolean\nreturn "+includeIntegerCases+"\nend function",...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
  writeFileSync(script,[...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
  addVodPageOwnerFixture(script,home,source);
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
