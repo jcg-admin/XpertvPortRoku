@@ -124,7 +124,7 @@ sub init()
     m.player.ObserveField("state", "OnPlayerState")
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
-    m.player.ObserveField("menuAction", "OnPlayerMenuAction", ["menuActionGeneration"])
+    m.player.ObserveField("menuAction", "OnPlayerMenuAction", ["menuActionGeneration", "menuActionOwnerEpoch"])
     m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
     m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
     m.vodNearEndPanel = m.top.FindNode("vodNearEndPanel")
@@ -5081,6 +5081,8 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.player.menuActionOwnerEpoch = invalid then m.player.menuActionOwnerEpoch = 0
+    m.player.menuActionOwnerEpoch++
     if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     m.player.liveNavigationAvailable = false
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
@@ -5251,6 +5253,9 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     nextGeneration = m.recoveryGeneration + 1
     if not m.recoveryInternal then nextGeneration++
     ticket = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:nextGeneration, directSelection:not IsLiveSection(m.NAV[m.navIdx].id), navId:m.NAV[m.navIdx].id, originRegion:m.region}
+    ' Retirar las acciones emitidas antes de reemplazar al dueño Live.
+    if m.player.menuActionOwnerEpoch = invalid then m.player.menuActionOwnerEpoch = 0
+    m.player.menuActionOwnerEpoch++
     if not PublishLivePreviewOwner(ticket) then return
     ' Sólo el catálogo Live posee los atajos de canal y guía.
     m.player.liveNavigationAvailable = IsLiveSection(m.NAV[m.navIdx].id)
@@ -5450,6 +5455,8 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    if m.player.menuActionOwnerEpoch = invalid then m.player.menuActionOwnerEpoch = 0
+    m.player.menuActionOwnerEpoch++
     m.player.liveNavigationAvailable = false
     m.vodPlaybackScope = invalid
     if m.vodRetainedDetail <> invalid
@@ -6779,15 +6786,23 @@ sub OnPlayerMenuAction(event as Object)
     generation = notice.menuActionGeneration
     if Type(generation) <> "Integer" and Type(generation) <> "roInt" then return
     if generation < 1 or generation <> m.player.menuActionGeneration then return
+    ownerEpoch = notice.menuActionOwnerEpoch
+    if Type(ownerEpoch) <> "Integer" and Type(ownerEpoch) <> "roInt" then return
+    if ownerEpoch < 1 or ownerEpoch <> m.player.menuActionOwnerEpoch then return
     act = SafeStr(event.GetData())
     if act = "openGuide"
         if IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen
             OpenFullLivePanel(false)
         end if
     else if act = "toggleFav"
-        if m.favoritesPersistenceSuspended = true then return
-        if m.gridIdx >= 0 and m.gridIdx < m.items.Count()
-            cur = m.items[m.gridIdx]
+        if m.favoritesPersistenceSuspended = true or not CanFavoriteLivePreview() then return
+        owner = LivePreviewSnapshot()
+        if owner = invalid or owner.generation <> m.recoveryGeneration or owner.generation <> m.player.requestGeneration then return
+        selection = ResolveLivePreviewSelection()
+        if selection.state <> "matched" then return
+        playingIdx = selection.index
+        if playingIdx >= 0 and playingIdx < m.items.Count()
+            cur = m.items[playingIdx]
             if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
                 added = ToggleFavItem(cur)
                 if added = invalid

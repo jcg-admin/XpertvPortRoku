@@ -13,6 +13,7 @@ end function
 function FixtureMenuEvent(sender as Dynamic, action as String, generation as Dynamic) as Object
     info = {}
     if generation <> invalid then info.menuActionGeneration = generation
+    if sender <> invalid and sender.menuActionOwnerEpoch <> invalid then info.menuActionOwnerEpoch = sender.menuActionOwnerEpoch
     return {sender:sender,action:action,info:info,GetRoSGNode:FixtureMenuSender,GetData:FixtureMenuData,GetInfo:FixtureMenuInfo}
 end function
 function SafeStr(value as Dynamic) as String
@@ -26,17 +27,12 @@ end function
 function IsLiveSection(section as String) as Boolean
     return section = "vivo"
 end function
-function IsLocked(row as Object) as Boolean
-    return false
-end function
-function IsCatAdult(row as Object) as Boolean
-    return false
-end function
 sub OpenFullLivePanel(expanded as Boolean)
     m.guides++
 end sub
 function ToggleFavItem(row as Object) as Boolean
     m.favorites++
+    m.favoriteCode = row.channelCode
     return true
 end function
 sub ShowFavToast(message as String)
@@ -56,17 +52,35 @@ end sub
 sub RenderGrid()
 end sub
 sub ArrangeMenuOwner(live as Boolean)
-    m.player = {id:"current",visible:true,menuActionGeneration:8,IsSameNode:FixtureSamePlayer}
+    m.player = {id:"current",visible:true,menuActionGeneration:8,menuActionOwnerEpoch:3,requestGeneration:10,channelCode:"channel-a",IsSameNode:FixtureSamePlayer}
     m.NAV = [{id:Tern(live,"vivo","vod")}]
     m.navIdx = 0
     m.liveFullscreen = live
     m.gridIdx = 0
-    m.items = [{name:"Fixture"}]
+    m.items = [{id:"id-a",channelCode:"channel-a",name:"Fixture A"},{id:"id-b",channelCode:"channel-b",name:"Fixture B"}]
     m.catIdx = 0
     m.categories = [{name:"Fixture"}]
     m.favoritesPersistenceSuspended = false
-    m.closes=0 : m.exits=0 : m.guides=0 : m.favorites=0
+    m.closes=0 : m.exits=0 : m.guides=0 : m.favorites=0 : m.favoriteCode=""
+    m.recoveryGeneration=10
+    m.scope="v1:"+String(64,"a")
+    m.catalogContext="fixture-provider"
+    item=m.items[0]
+    owner={item:item,identity:item.id,channelCode:item.channelCode,scope:m.scope,catalogContext:m.catalogContext,generation:10,protected:false,columnId:7,categoryName:"Fixture"}
+    m.livePreviewOwner={ticket:owner,retired:false,ReadLivePreview:ReadLivePreview,ResolvePreviewRow:ResolvePreviewRow,CallFunc:FixtureLiveOwnerCall}
+
 end sub
+function CurrentWatchScope() as Dynamic
+    return m.scope
+end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.catalogContext
+end function
+function FixtureLiveOwnerCall(method as String, rows=invalid as Dynamic, code=invalid as Dynamic, generation=invalid as Dynamic, scope=invalid as Dynamic, context=invalid as Dynamic) as Dynamic
+    if method = "ReadLivePreview" then return m.ReadLivePreview()
+    if method = "ResolvePreviewRow" then return m.ResolvePreviewRow(rows,code,generation,scope,context)
+    return invalid
+end function
 sub Main()
     m.failures=0
     ArrangeMenuOwner(false)
@@ -113,5 +127,42 @@ sub Main()
     m.favoritesPersistenceSuspended=true
     OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
     check_value("Existing persistence guard still rejects mutation",0,m.favorites)
+    if IncludeHomeOwnerCases() then CheckHomeOwnerCases()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckHomeOwnerCases()
+    ArrangeMenuOwner(true)
+    captured=FixtureMenuEvent(m.player,"toggleFav",8)
+    m.player.menuActionOwnerEpoch=4
+    m.gridIdx=1 : m.player.requestGeneration=11 : m.player.channelCode="channel-b"
+    OnPlayerMenuAction(captured)
+    check_value("Home selection retires old favorite before player generation changes",true,m.favorites=0 and m.favoriteCode="")
+    ArrangeMenuOwner(true)
+    captured=FixtureMenuEvent(m.player,"exitPlayer",8)
+    m.player.menuActionOwnerEpoch=4
+    m.gridIdx=1
+    OnPlayerMenuAction(captured)
+    check_value("Home selection retires old exit before renderer restart",0,m.exits)
+    ArrangeMenuOwner(true)
+    m.gridIdx=1
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Favorite follows the resolved playing owner rather than grid focus","channel-a",m.favoriteCode)
+    ArrangeMenuOwner(true)
+    m.player.requestGeneration=11
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Unacknowledged Live owner cannot save a favorite",0,m.favorites)
+    ArrangeMenuOwner(true)
+    m.items.Push({id:"id-a",channelCode:"channel-a",name:"Duplicate"})
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Ambiguous owner identity cannot save a favorite",0,m.favorites)
+    ArrangeMenuOwner(true)
+    m.livePreviewOwner.ticket.protected=true
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Protected playing owner cannot save a favorite",0,m.favorites)
+    ArrangeMenuOwner(true)
+    captured=FixtureMenuEvent(m.player,"exitPlayer",8)
+    captured.info.Delete("menuActionOwnerEpoch")
+    OnPlayerMenuAction(captured)
+    check_value("Missing Home owner epoch cannot exit",0,m.exits)
 end sub
