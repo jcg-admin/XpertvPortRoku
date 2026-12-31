@@ -19,7 +19,11 @@ assert.match(homeSource,/sub RetireCatalogItemTask\(\)[\s\S]{0,130}RetireHistory
 assert.doesNotMatch(read(owner),/CreateObject\("roRegistrySection"|\.Write\(/);
 const ownerSource=phase==="mutation-red" ? read(owner).replace("row.posterUrl = url","' Mutation: drop visual application") : read(owner);
 const parts=[
+ ...(read(owner).includes("sub ResumeHistoryArtwork(")?[]:["sub ResumeHistoryArtwork()\nend sub"]),
  ownerSource.replace('return CreateObject("roDateTime").AsSeconds()',"return FixtureHistoryNow()").replace('CreateObject("roSGNode","Timer")',"FixtureArtworkTimer()"),
+ ...routines(home,["RefreshHistoryScope","OnHalt"]),
+ ...routines("components/MainScene/MainScene.brs",["OnShowSettings","OnSettingsAction"]).map(code=>code.replaceAll('m.homeScreen.CallFunc("RefreshHistoryScope", true)',"RefreshHistoryScope(true)").replaceAll('m.homeScreen.CallFunc("ResumeHistoryArtwork")',"FixtureResumeArtwork()")),
+ read("components/MainScene/SceneOverlayNavigation.brs").replace("homeScreen.halt = true","homeScreen.halt = true\n    OnHalt({GetData:EventValue,payload:true})"),
  ...routines(home,["ReadLiveCatalogCacheEntry","ResolveLiveCatalogAdmission","LiveCategoryArray","IsCatAdult","IsLocked"]).map(code=>code.replaceAll("InStr(name,", "InStr(1,name,")),
  ...routines("source/ChannelUtilities.brs",["SafeStr"]),
  ...routines("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId","IsWatchScope"]),
@@ -39,5 +43,6 @@ try {
  assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");
  process.stdout.write(r.stdout);
  if (phase==="mutation-red") { assert.match(r.stdout,/^FAIL .*One response hydrates both exact rows/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
- else { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,27); assert.doesNotMatch(r.stdout,/^FAIL /m); }
+ else if(phase==="overlay-red") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,31); assert.deepEqual([...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label),["Owned return restarts artwork after focus","Duplicate return does not duplicate a current request","Changed persisted rows reject predecessor response"]); }
+ else { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,34); assert.doesNotMatch(r.stdout,/^FAIL /m); }
 } finally {rmSync(dir,{recursive:true,force:true});}

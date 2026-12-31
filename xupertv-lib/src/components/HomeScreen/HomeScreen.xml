@@ -12,6 +12,7 @@
     <function name="GetRecentLiveDiagnostic" />
     <function name="ClearHistoryMemory" />
     <function name="RefreshHistoryScope" />
+    <function name="ResumeHistoryArtwork" />
     <function name="ClearFavoritesMemory" />
     <function name="ClearTemporaryCatalogCache" />
   </interface>

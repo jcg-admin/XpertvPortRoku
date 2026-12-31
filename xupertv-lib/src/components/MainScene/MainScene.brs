@@ -235,6 +235,7 @@ sub OnSettingsAction(event as Object)
         m.homeScreen.CallFunc("RefreshHistoryScope", true)
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
+        m.homeScreen.CallFunc("ResumeHistoryArtwork")
     end if
 end sub
 sub RetirePortalSetupWork()
