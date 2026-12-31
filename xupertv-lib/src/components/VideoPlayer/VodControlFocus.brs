@@ -3,7 +3,10 @@ function HandleVodControlKey(key as String) as Boolean
     if key <> "up" and key <> "down" and key <> "left" and key <> "right" and key <> "OK" and key <> "back" then return false
     if m.osdMode <> "vod" or m.top.displayMode <> "fullscreen" or m.menuOpen = true then return false
     if m.video = invalid or m.osd = invalid then return false
-    if m.video.content = invalid or m.vodSourceInstalled <> true or (m.video.state <> "playing" and m.video.state <> "paused") then return false
+    if m.video.content = invalid or m.vodSourceInstalled <> true then return false
+    if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then return false
+    buffering = m.video.state = "buffering"
+    if not buffering and m.video.state <> "playing" and m.video.state <> "paused" then return false
     if key = "back" and m.osd.visible = true
         ' Back cierra sólo los controles visibles, no la reproducción.
         RetireOsdTimer()
@@ -15,7 +18,18 @@ function HandleVodControlKey(key as String) as Boolean
     if m.vodControlHighlight = invalid then m.vodControlHighlight = m.top.FindNode("vodControlHighlight")
     if m.vodControlHighlight = invalid then return false
     active = m.osd.visible = true and m.vodControlHighlight.visible = true and m.vodControlIndex <> invalid
-    if not active
+    if buffering
+        if not active and key <> "up" and key <> "down" and key <> "OK" then return false
+        ' La espera sólo admite navegación hacia Opciones. Si quedó enfocado
+        ' un transporte de la reproducción anterior, no ejecutarlo.
+        if active and m.vodControlIndex = 3 and key = "OK"
+            m.vodControlIndex = invalid
+            m.vodControlHighlight.visible = false
+            return OpenPlayerMenu("vod")
+        end if
+        m.vodControlIndex = 3
+        m.vodControlReturnIndex = 1
+    else if not active
         if key <> "up" and key <> "down" and key <> "OK" then return false
         m.vodControlIndex = 1
         m.vodControlReturnIndex = 1
