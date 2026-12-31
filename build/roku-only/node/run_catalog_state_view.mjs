@@ -39,6 +39,17 @@ const routines = names.map(name => {
   assert.ok(match, name);
   return match[0];
 });
+// Home ahora consulta la navegación de búsqueda incluso antes de una consulta.
+// Extraer su implementación, no sustituirla por un resultado constante.
+if (available && home.includes("HandleSearchTypeKey(")) {
+  const search = read("components/HomeScreen/SearchCatalog.brs");
+  for (const symbol of ["HandleSearchTypeKey", "SearchViewContextChanged", "SearchTypeFilterValue", "SearchTypeFilterIndex"]) {
+    const match = search.match(new RegExp("^(sub|function) " + symbol +
+      "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+    assert.ok(match, symbol);
+    routines.push(match[0]);
+  }
+}
 // Bind the actual favorite-admission policy used by the options key. No
 // favorite is synthesized: this fixture's anonymous title stays filter-only.
 const favoritePath = "components/HomeScreen/VodFavorites.brs";

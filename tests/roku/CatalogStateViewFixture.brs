@@ -163,6 +163,7 @@ end sub
 
 sub CheckSearchTypeEmptyCopy()
     m.NAV = [{id:"search"}] : m.navIdx = 0
+    m.searchQuery = "synthetic query"
     m.searchTypeFilter = "series"
     m.rawItems = [{contentId:"movie",_searchResultKind:"resourceList"}]
     m.items = [] : m.gridState = "empty"
