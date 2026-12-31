@@ -2850,3 +2850,6 @@ El PR #68 se integró mediante ``959b0d51``; CI del candidato
 la consulta. No atribuir dichos resultados al corte construido.
 Los criterios de alcance y estados funcionales se mantienen;
 RTM VISTA PREVIA. No se alteran LAB-0014 ni LAB-0015.
+
+POST: CI posterior del PR #68, 52920218793 PASS. No se atribuye
+el resultado a ``dfd83922``, ni a la admisión de LAB-0016.

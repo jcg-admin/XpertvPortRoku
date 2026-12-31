@@ -738,3 +738,7 @@ el backlog y la RTM VISTA PREVIA. DevOps verifica la CI posterior
 del PR y la del corte exacto; Quality revisa la admisión y
 custodia separadamente. Las demás especialidades mantienen
 sus tareas de producto. No cambiar el NO-GO histórico de LAB-0014.
+
+POST: la CI posterior al merge del PR #68, ejecución 52920218793,
+terminó PASS. Esta comprobación corresponde a ``959b0d51``;
+la CI del corte construido de LAB-0016 sigue siendo independiente.
