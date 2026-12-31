@@ -2194,3 +2194,35 @@ corte pendientes; no se asigna aceptación física.
 P0 disponibilidad LAB-0046 conserva FAIL reportado,
 LAB-0047 2.0.90 sigue sin cualificación física.
 RTM VISTA PREVIA; prioridades y denominadores intactos.
+
+Recepción técnica local LAB-0048
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0048, XuperTV Roku 2.0.91, corte exacto
+``7cc20866a270daa4b0a836d65f3e3b780dc11582``.
+Construcción privada Modelo B y repetición byte-idéntica
+PASS; CRC, inventario, fsck y Git Gate PASS. SHA-256 ZIP
+``23a43a7fb9d1efcfdf5ff3d794729e02a73a2024b2c14d2e043158ba534cdafb``.
+Verificación pública local PASS y campaña Roku integral
+PASS, 258 fases dirigidas; replay histórico 362/362
+separado. Control de menú 40/40 y revisión independiente
+42/42 PASS, poblaciones distintas; no sumar como
+cobertura única ni equiparar a uso físico.
+
+El P0 físico de disponibilidad VOD de LAB-0046 permanece
+abierto: ni 2.0.90 ni 2.0.91 acreditan todavía la
+repetición física de las cuatro categorías, filtro,
+paginación, reintento, ficha y retorno, con Live como
+control. Los cambios de frontera y diagnóstico mitigan
+el problema caracterizado, no prueban una causa física
+única. Conservar el FAIL reportado de LAB-0046, el
+FAIL integral 2.0.88 y los resultados locales exactos
+de cada revisión, sin modificar recibos históricos.
+
+No se acredita publicación remota ni CI hospedada
+del corte; instalación, cualificación física y
+promoción NOT_RUN. Admisión NOT_GRANTED, aceptación
+no otorgada. Se conservan las limitaciones de H23/H30
+y de menú registradas en el despacho previo.
+RTM VISTA PREVIA, sin regenerar libro ni alterar
+ancestro, denominadores o claves. LAB-0048 inmutable.

@@ -3952,3 +3952,29 @@ sin construcción ni campaña integral acreditadas.
 P0 disponibilidad LAB-0046 FAIL físico preservado;
 LAB-0047 2.0.90 cualificación física pendiente.
 RTM VISTA PREVIA; aceptación no otorgada.
+
+Recepción técnica local LAB-0048
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0048 2.0.91, fuente
+``7cc20866a270daa4b0a836d65f3e3b780dc11582``.
+Dos construcciones byte-idénticas, CRC, inventario,
+fsck y Git Gate PASS; ZIP SHA-256
+``23a43a7fb9d1efcfdf5ff3d794729e02a73a2024b2c14d2e043158ba534cdafb``.
+Pública local PASS, 258 fases Roku dirigidas PASS y
+replay histórico 362/362 separado. H15/H18: control
+menú 40/40 y revisión independiente 42/42 PASS,
+poblaciones distintas; físico no acreditado.
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01: P0 disponibilidad
+VOD de LAB-0046 abierto hasta repetir el recorrido
+físico en 2.0.90/91; los controles de identidad y
+diagnóstico no acreditan causa física única. No se
+modifica el FAIL original ni se traslada evidencia
+a otro corte. H23/H30 conservan sus limitaciones.
+
+CI hospedada/publicación no acreditadas; admisión
+NOT_GRANTED, instalación, cualificación física y
+promoción NOT_RUN. RTM VISTA PREVIA, 27 etiquetas,
+19 claves, H01–H38 y ancestro histórico conservados.
+Aceptación no otorgada, sin modificar artefactos.
