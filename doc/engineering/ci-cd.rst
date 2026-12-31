@@ -1581,3 +1581,26 @@ Los nuevos rangos se verifican contra su base
 integrada y conservan el control de autoría; los merges alojados con
 forma estándar mantienen su control específico. No se admite una
 dispensa general para mensajes personalizados.
+
+Comprobación no interactiva del transporte Git
+----------------------------------------------
+
+``branch_flow.sh check-transport BRANCH FULL_COMMIT`` reutiliza el plan,
+la comprobación de ascendencia, Git Gate y el hook G02. Ejecuta únicamente
+``git push --dry-run`` al destino de trabajo previsto. No actualiza refs,
+no abre PR y no imprime la salida del gestor de credenciales. Un resultado
+``TRANSPORT_DRY_RUN_PASS`` no acredita las reglas del servidor, revisión,
+CI ni una publicación efectiva. Si el transporte falla, devuelve
+``TRANSPORT_UNVERIFIED`` sin divulgar la salida de Git. No sustituye
+``apply`` ni habilita excepciones.
+
+El conector GitHub de la conversación no configura por sí mismo Git HTTPS.
+Para ejecución desatendida, el administrador debe habilitar en un entorno
+persistente un gestor de credenciales Git aprobado, respaldado por el
+almacén seguro del sistema, y autenticar allí el acceso al repositorio
+``jcg-admin/XpertvPortRoku`` con escritura de contenido. Los cambios de
+workflows requieren además su permiso específico y revisión separada.
+No se copian credenciales al repositorio, los argumentos ni el chat.
+En un entorno efímero, la autenticación no se presupone persistente:
+compruébese en una sesión nueva con el comando anterior. La revisión,
+la CI y la autorización del servidor siguen siendo independientes.
