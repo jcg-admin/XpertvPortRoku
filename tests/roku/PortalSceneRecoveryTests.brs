@@ -28,11 +28,20 @@ function q9(values as Object, offset as Integer) as String
 end function
 
 function FixtureExists(key as String) as Boolean
+    if m.lieExistsOnce=true and m.writes=1
+        m.lieExistsOnce=false
+        return false
+    end if
     return m.timestamp <> invalid
 end function
 
 function FixtureRead(key as String) as String
     if m.lieRead=true then return "1"
+    if m.lieReadOnce=true and m.writes=1
+        m.lieReadOnce=false
+        return "1"
+    end if
+    if m.lieRollbackRead=true and m.writes=2 then return "1"
     return m.timestamp
 end function
 
@@ -43,9 +52,18 @@ function FixtureWrite(key as String, value as String) as Boolean
     return true
 end function
 
+function FixtureDelete(key as String) as Boolean
+    m.deletes++
+    if m.rejectDelete=true then return false
+    m.timestamp=invalid
+    return true
+end function
+
 function FixtureFlush() as Boolean
     if m.flushes=invalid then m.flushes=0
     m.flushes++
+    m.flushedTimestamp=m.timestamp
+    if m.rejectFirstFlush=true and m.flushes=1 then return false
     return m.rejectFlush<>true
 end function
 
@@ -134,6 +152,8 @@ sub Main()
     end if
     if m.checkSignalOwner then CheckSignalOwner(refused)
     if m.checkCooldownStorage then CheckCooldownStorage(refused)
+    if m.checkCooldownRollback then CheckCooldownRollback(refused)
+    if m.checkCooldownInitialRollback then CheckCooldownInitialRollback(refused)
     print "FAILURES=";m.failures
 end sub
 
@@ -163,7 +183,7 @@ end sub
 
 
 sub ResetCooldownStorage()
-    m.registry = {Exists:FixtureExists, Read:FixtureRead, Write:FixtureWrite, Flush:FixtureFlush, writes:0,flushes:0}
+    m.registry = {Exists:FixtureExists, Read:FixtureRead, Write:FixtureWrite, Delete:FixtureDelete, Flush:FixtureFlush, writes:0,flushes:0,deletes:0}
     m.portalSessionStorageUnavailable=false
     m.global={HasField:FixtureHasField}
     m.top.scene={sessionStale:false,HasField:FixtureHasField}
@@ -182,14 +202,20 @@ sub CheckCooldownStorage(refused as String)
     status.renewing=false
     m.registry.rejectFlush=true
     result=Api_ParseOp(refused,status)
-    check_value("Rejected cooldown flush cannot signal generic renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1 and m.registry.flushes=1)
+    flushes=1
+    if m.checkCooldownRestore then flushes=2
+    check_value("Rejected cooldown flush cannot signal generic renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1 and m.registry.flushes=flushes)
 
     ResetCooldownStorage()
     status.renewing=false
     m.registry.lieRead=true
     result=Api_ParseOp(refused,status)
     check_value("Unconfirmed cooldown readback cannot signal renewal",true,result=invalid and not m.top.scene.sessionStale and not status.renewing and m.registry.writes=1)
-    check_value("Unobserved cooldown value is not intentionally flushed",0,m.registry.flushes)
+    if m.checkCooldownRestore
+        check_value("Unobserved cooldown value is not intentionally flushed",true,m.registry.flushes=1 and m.registry.flushedTimestamp=invalid)
+    else
+        check_value("Unobserved cooldown value is not intentionally flushed",0,m.registry.flushes)
+    end if
 
     ResetCooldownStorage()
     status.renewing=false
@@ -214,4 +240,69 @@ sub CheckCooldownStorage(refused as String)
         Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
         check_value("Explicit expiry needs no cooldown registry",true,m.top.scene.sessionStale and status.renewing)
     end if
+end sub
+
+sub CheckCooldownRollback(refused as String)
+    for each hadPrevious in [false,true]
+        ResetCooldownStorage()
+        if hadPrevious then m.registry.timestamp="1000"
+        status={renewing:false}
+        m.registry.rejectFirstFlush=true
+        result=Api_ParseOp(refused,status)
+        check_value("Rejected flush cannot publish recovery",true,result=invalid and not status.renewing and not m.top.scene.sessionStale)
+        restored=false
+        if hadPrevious
+            restored=m.registry.timestamp="1000"
+        else
+            restored=not m.registry.Exists("cooldown")
+        end if
+        check_value("Failed cooldown flush restores previous record",true,restored and m.registry.flushes=2)
+        Api_ParseOp(refused,status)
+        check_value("Recovered registry can immediately admit another refusal",true,status.renewing and m.top.scene.sessionStale and m.registry.timestamp="4000")
+        status.renewing=false : m.top.scene.sessionStale=false
+        Api_ParseOp(refused,status)
+        check_value("Confirmed cooldown still suppresses repeated refusal",true,not status.renewing and not m.top.scene.sessionStale)
+    end for
+    ResetCooldownStorage()
+    status={renewing:false}
+    m.registry.rejectFirstFlush=true
+    m.registry.rejectDelete=true
+    Api_ParseOp(refused,status)
+    check_value("Unrecoverable rollback cannot authorize generic renewal",true,not status.renewing and not m.top.scene.sessionStale)
+    Api_ParseOp(refused,status)
+    check_value("Unconfirmed new record never claims successful renewal",true,not status.renewing and not m.top.scene.sessionStale)
+    Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
+    check_value("Explicit expiry remains separate from uncertain cooldown",true,status.renewing and m.top.scene.sessionStale)
+end sub
+
+sub CheckCooldownInitialRollback(refused as String)
+    for each hadPrevious in [false,true]
+        for each fault in ["exists","read"]
+            ResetCooldownStorage()
+            if hadPrevious then m.registry.timestamp="1000"
+            if fault="exists" then m.registry.lieExistsOnce=true
+            if fault="read" then m.registry.lieReadOnce=true
+            status={renewing:false}
+            Api_ParseOp(refused,status)
+            check_value("Unconfirmed initial "+fault+" cannot signal renewal",true,not status.renewing and not m.top.scene.sessionStale)
+            restored=false
+            if hadPrevious
+                restored=m.registry.timestamp="1000" and m.registry.flushedTimestamp="1000"
+            else
+                restored=not m.registry.Exists("cooldown") and m.registry.flushedTimestamp=invalid
+            end if
+            check_value("Unconfirmed initial "+fault+" restores and flushes only prior state",true,restored and m.registry.flushes=1)
+            Api_ParseOp(refused,status)
+            check_value("Recovered initial "+fault+" admits a legitimate refusal",true,status.renewing and m.top.scene.sessionStale and m.registry.timestamp="4000")
+        end for
+    end for
+    ResetCooldownStorage()
+    m.registry.timestamp="1000"
+    m.registry.lieReadOnce=true
+    m.registry.lieRollbackRead=true
+    status={renewing:false}
+    Api_ParseOp(refused,status)
+    check_value("Unconfirmed rollback readback never signals or flushes",true,not status.renewing and not m.top.scene.sessionStale and m.registry.flushes=0)
+    Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
+    check_value("Explicit expiry remains independent of failed rollback",true,status.renewing and m.top.scene.sessionStale and m.registry.flushes=0)
 end sub
