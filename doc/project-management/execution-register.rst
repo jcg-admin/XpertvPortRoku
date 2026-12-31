@@ -2662,3 +2662,25 @@ No declarar PASS integral, modificar los artefactos
 retenidos ni transferir resultados de otra revisión.
 P0 físico abierto; RTM VISTA PREVIA, aceptación y
 admisión no otorgadas.
+
+Retención 2.0.99 y distinción de opciones de temporada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: el candidato 2.0.99 fue construido privadamente
+y permanece HOLD/no entregado por etiquetas ambiguas
+cuando identidades distintas comparten número de
+temporada. No se altera ese artefacto ni su evidencia.
+
+c706ab7c distingue únicamente IDs distintos con el
+mismo número visible mediante «Temporada 1 · opción
+1 de 2», calculado sobre el rail completo; conserva
+orden, foco, ruta y etiquetas de temporadas únicas.
+TDD RED 48 PASS/2 FAIL, GREEN51/51; tarjetas22/22
+PASS en población separada. No equiparar distinción
+visual con resolución de identidades contradictorias
+ni con reproducción de episodios.
+
+9faf53d7 reserva 2.0.100; campaña integral exacta y
+cualificación física pendientes. P0 físico abierto,
+RTM VISTA PREVIA y aceptación no otorgada; se
+conservan todos los fallos/artefactos anteriores.
