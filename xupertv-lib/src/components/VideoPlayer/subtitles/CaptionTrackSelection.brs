@@ -45,6 +45,9 @@ function GetSubChoices() as Object
         offConfirmed: offConfirmed, offRequested: offRequested })
     if m.osdMode = "vod"
         if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return items
+        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
+            if m.video.state = "error" or m.video.state = "finished" then return items
+        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
     end if
@@ -125,6 +128,9 @@ sub ApplySubChoice(it as Object)
     if it = invalid or m.video = invalid then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
         if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+        if m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video <> invalid
+            if m.video.state = "error" or m.video.state = "finished" then return
+        end if
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
