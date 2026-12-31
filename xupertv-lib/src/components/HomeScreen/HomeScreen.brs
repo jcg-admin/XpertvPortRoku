@@ -339,6 +339,14 @@ sub SetGridError(context as String, detail as Dynamic)
         message = "No se pudo iniciar la solicitud. Revisa tu conexión y vuelve a intentarlo."
     else if code = "unexpected_event" or code = "non_json_response" or code = "invalid_response" or code = "invalid_list"
         message = "El servicio devolvió datos inválidos. Vuelve a intentarlo más tarde."
+    else if context = "filter" and code = "catalog_identity_unavailable"
+        message = "No se pudo verificar el contexto del catálogo. Vuelve a intentarlo."
+    else if context = "filter" and code = "catalog_owner_unavailable"
+        message = "No se pudo preparar la consulta del catálogo. Vuelve a intentarlo."
+    else if context = "filter" and code = "catalog_observer_unavailable"
+        message = "No se pudo habilitar la respuesta del catálogo. Vuelve a intentarlo."
+    else if context = "filter" and code = "catalog_start_unavailable"
+        message = "No se pudo iniciar la consulta del catálogo. Vuelve a intentarlo."
     else if code = "context_changed"
         message = "La solicitud ya no corresponde a esta vista. Vuelve a intentarlo."
     else if serverFailure
@@ -1037,20 +1045,25 @@ sub LoadVodPage(page as Integer)
     m.vodLoadingMore = true
     ticket = CurrentVodPageIdentity(page)
     if ticket = invalid
-        FinishVodPageFailure("operation_unavailable")
+        FinishVodPageFailure("catalog_identity_unavailable")
         return
     end if
     owner = CreateVodPageRequestOwner(ticket)
     if owner = invalid
-        FinishVodPageFailure("operation_unavailable")
+        FinishVodPageFailure("catalog_owner_unavailable")
         return
     end if
     m.vodPageRequestOwner = owner
     responseObserved = owner.ObserveField("rawResp","OnVodPageResp")
     errorObserved = owner.ObserveField("error","OnVodPageError")
-    if responseObserved <> true or errorObserved <> true or owner.CallFunc("StartCatalogPageRequest") <> true
+    if responseObserved <> true or errorObserved <> true
         RetireVodPageOwner()
-        FinishVodPageFailure("operation_unavailable")
+        FinishVodPageFailure("catalog_observer_unavailable")
+        return
+    end if
+    if owner.CallFunc("StartCatalogPageRequest") <> true
+        RetireVodPageOwner()
+        FinishVodPageFailure("catalog_start_unavailable")
         return
     end if
 end sub

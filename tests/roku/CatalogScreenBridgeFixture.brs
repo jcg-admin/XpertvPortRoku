@@ -1,15 +1,24 @@
 function MakePageOwner(component as String) as Dynamic
-    if component <> "CatalogScreen" then return invalid
+    if component <> "CatalogScreen" or m.failCreate=true then return invalid
     m.serial++
     owner={id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:invalid,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",rawResp:"",error:"",CallFunc:PageOwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureCatalogPageRequest:ConfigureCatalogPageRequest,GetCatalogPageRequest:GetCatalogPageRequest,StartCatalogPageRequest:StartCatalogPageRequest,RetireCatalogPageRequest:RetireCatalogPageRequest,TakeCatalogPageTransport:TakeCatalogPageTransport,CatalogPageContextCurrent:CatalogPageContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnCatalogPageTransportResponse:OnCatalogPageTransportResponse,OnCatalogPageTransportError:OnCatalogPageTransportError}
     owner.top=owner
+    owner.failConfigure=m.failConfigure
+    owner.failStart=m.failStart
+    owner.denied=m.denyObserver
     m.children.Push(owner)
     return owner
 end function
 function PageOwnerCall(name as String,ticket=invalid as Dynamic) as Dynamic
-    if name="ConfigureCatalogPageRequest" then return m.ConfigureCatalogPageRequest(ticket)
+    if name="ConfigureCatalogPageRequest"
+        if m.failConfigure=true then return false
+        return m.ConfigureCatalogPageRequest(ticket)
+    end if
     if name="GetCatalogPageRequest" then return m.GetCatalogPageRequest()
-    if name="StartCatalogPageRequest" then return m.StartCatalogPageRequest()
+    if name="StartCatalogPageRequest"
+        if m.failStart=true then return false
+        return m.StartCatalogPageRequest()
+    end if
     if name="RetireCatalogPageRequest"
         if m.rejectRetirement=true then return false
         return m.RetireCatalogPageRequest(ticket)
@@ -43,6 +52,24 @@ sub PreparePageHome()
     m.categories=[{tag:"Drama"},{tag:"Comedia"}] : m.navIdx=0 : m.catIdx=0
     m.vodLoadingMore=false : m.failure=""
     m.itemTask=FixtureTask("live-unrelated")
+end sub
+sub CheckCatalogStageFailures()
+    for each cause in ["context","invalid-page","create","configure","raw-observer","error-observer","start"]
+        PreparePageHome()
+        page=1
+        expected="catalog_identity_unavailable"
+        if cause="context" then m.providerContext=invalid
+        if cause="invalid-page" then page=0
+        if cause="create" then m.top.failCreate=true : expected="catalog_owner_unavailable"
+        if cause="configure" then m.top.failConfigure=true : expected="catalog_owner_unavailable"
+        if cause="raw-observer" then m.top.denyObserver="rawResp" : expected="catalog_observer_unavailable"
+        if cause="error-observer" then m.top.denyObserver="error" : expected="catalog_observer_unavailable"
+        if cause="start" then m.top.failStart=true : expected="catalog_start_unavailable"
+        LoadVodPage(page)
+        noTransport=true
+        if m.top.children.Count()>0 then noTransport=m.top.children[0].requests.Count()=0 and m.top.children[0].transportTask=invalid
+        check_value("Failed stage "+cause+" renders only its reason and releases owner",true,m.failure=expected and m.vodPageRequestOwner=invalid and not m.vodLoadingMore and noTransport and m.itemTask.id="live-unrelated")
+    end for
 end sub
 sub Main()
     m.failures=0
@@ -83,5 +110,6 @@ sub Main()
     old.rejectRetirement=false
     LoadVodPage(2)
     check_value("Confirmed retry allows new independent page",true,m.vodPageRetirementPending=invalid and m.vodPageRequestOwner.request.page=2 and old.fixtureTask.control="STOP")
+    if IncludeStageCases() then CheckCatalogStageFailures()
     print "FAILURES=";m.failures
 end sub

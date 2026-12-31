@@ -24,7 +24,19 @@ sub Main()
             check_value("Malformed input is not converted to exposed text","Catálogo: No se pudo cargar. Vuelve a intentarlo.",m.errorDetail)
         end for
     end if
-    check_value("Diagnostic preserves error context and one render per call",true,m.gridState="error" and m.gridErrorScope="filter" and m.renders=22+Tern(IncludeMalformedDetail(),4,0))
+    if IncludeStageCases()
+        codes=["catalog_identity_unavailable","catalog_owner_unavailable","catalog_observer_unavailable","catalog_start_unavailable"]
+        messages=["No se pudo verificar el contexto del catálogo.","No se pudo preparar la consulta del catálogo.","No se pudo habilitar la respuesta del catálogo.","No se pudo iniciar la consulta del catálogo."]
+        for i=0 to codes.Count()-1
+            SetGridError("filter",codes[i])
+            check_value("Known local stage has fixed visible explanation", "Catálogo: "+messages[i]+" Vuelve a intentarlo.",m.errorDetail)
+            SetGridError("filter",codes[i]+" SECRET")
+            check_value("Stage lookalike remains generic","Catálogo: No se pudo cargar. Vuelve a intentarlo.",m.errorDetail)
+        end for
+        SetGridError("search","catalog_identity_unavailable")
+        check_value("Local catalog stage not reused outside filter context","Búsqueda: No se pudo cargar. Vuelve a intentarlo.",m.errorDetail)
+    end if
+    check_value("Diagnostic preserves error context and one render per call",true,m.gridState="error" and m.gridErrorScope=Tern(IncludeStageCases(),"search","filter") and m.renders=22+Tern(IncludeMalformedDetail(),4,0)+Tern(IncludeStageCases(),9,0))
     print "FAILURES=";m.failures
 end sub
 function Tern(flag as Boolean,yes as Dynamic,no as Dynamic) as Dynamic

@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","diagnostic-red"].includes(phase));
+assert.ok(["green","diagnostic-red","stage-red"].includes(phase));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
@@ -28,9 +28,10 @@ function verify(script,expected,failures=0) {
 try{
  const script=join(root,"probe.brs");
  writeFileSync(script,[routine(home,"SetGridError"),routine(read("source/ChannelUtilities.brs"),"SafeStr"),
- `function IncludeMalformedDetail() as Boolean\nreturn ${phase==="green"}\nend function`,fixture("GridErrorDiagnosticFixture.brs"),fixture("check_value.brs")].join("\n"));
- verify(script,phase==="diagnostic-red"?11:27,phase==="diagnostic-red"?12:0);
- if(phase==="green") {
+ `function IncludeMalformedDetail() as Boolean\nreturn ${phase!=="diagnostic-red"}\nend function`,
+ `function IncludeStageCases() as Boolean\nreturn ${phase!=="diagnostic-red"}\nend function`,fixture("GridErrorDiagnosticFixture.brs"),fixture("check_value.brs")].join("\n"));
+ verify(script,phase==="diagnostic-red"?11:phase==="stage-red"?32:36,phase==="diagnostic-red"?12:phase==="stage-red"?4:0);
+ if(phase!=="diagnostic-red") {
 
  writeFileSync(script,[transport,...checks,fixture("CatalogScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,19);
@@ -41,8 +42,10 @@ try{
  .replace(/not TakeCatalogPageTransport\(/g,"not m.TakeCatalogPageTransport(");
  const common=fixture("CatalogScreenOwnerFixture.brs").split("function PageTicket")[0];
  const util=read("source/ChannelUtilities.brs");
- writeFileSync(script,[bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,fixture("CatalogScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
- verify(script,11);
+ writeFileSync(script,[bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,
+ `function IncludeStageCases() as Boolean\nreturn true\nend function`,fixture("CatalogScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
+ verify(script,phase==="stage-red"?11:18,phase==="stage-red"?7:0);
+ if(phase==="green") {
  // Custom roSGNode + XML interface: production owner and Home callback
  // routines execute without rewriting calls or manually invoking observers.
  const componentDir=join(root,"components"),sourceDir=join(root,"source");
@@ -91,5 +94,6 @@ end sub`);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
  writeComponent("FixtureCommon.brs",commonReal.replace("function CurrentWatchScope() as Dynamic\n return invalid","function CurrentWatchScope() as Dynamic\n return \"v1:"+"a".repeat(64)+"\""));
  verify(main,11);
+ }
  }
 } finally {rmSync(root,{recursive:true,force:true});}
