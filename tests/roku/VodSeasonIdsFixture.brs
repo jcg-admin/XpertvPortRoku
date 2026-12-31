@@ -60,6 +60,11 @@ end function
 function v4a25() as Dynamic
     return m.fixtureProviderSession
 end function
+sub BeginFixtureDetailView()
+    ' Una vista nueva simulada conserva el mismo contrato de OpenVodDetail.
+    m.vodDetailViewContext = {scope:CurrentWatchScope(), catalogContext:CurrentPortalCatalogContext()}
+    m.vodDetailContextRetired = false
+end sub
 sub Main()
     m.fixtureProviderConfig = {kv:"base"}
     m.failures = 0
@@ -88,6 +93,7 @@ sub Main()
     end if
     m.vodDetailItem = {contentId:"series-root",posterUrl:"series-art"}
     m.vodDetailSeries = m.vodDetailItem
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0
@@ -140,6 +146,7 @@ sub Main()
         check_value("Reopening the loaded season reuses its cached chapters", true, false)
         check_value("Closing a series retires its pending season without reopening detail", true, false)
     end if
+    BeginFixtureDetailView()
     m.vodDetailMode = "movie"
     m.vodDetailItem = {contentId:"synthetic-private", synopsis:"synthetic-private fallback"}
     m.vodDetailReqType = "1"
@@ -158,6 +165,7 @@ sub Main()
 end sub
 
 sub CheckSeasonEpisodeFocus()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0
@@ -188,6 +196,7 @@ sub CheckSeasonEpisodeFocus()
 end sub
 
 sub CheckDuplicateSeasonDirectory()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"selected-season"}
     m.vodDetailItem = m.vodDetailSeries
@@ -212,6 +221,7 @@ sub CheckDuplicateSeasonDirectory()
 end sub
 
 sub CheckEmptySeasonFocus()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"series-empty-season"}
     m.vodDetailRegion = "seasons"
@@ -233,6 +243,7 @@ sub CheckEmptySeasonFocus()
 end sub
 
 sub CheckMalformedSeasonCanRetry()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"series-malformed-case"}
     m.vodDetailRegion = "seasons"
@@ -259,6 +270,7 @@ sub CheckMalformedSeasonCanRetry()
 end sub
 
 sub CheckEpisodeArtworkFallback()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"art-title"}
     m.vodDetailItem = m.vodDetailSeries
@@ -284,6 +296,7 @@ sub CheckEpisodeArtworkFallback()
 end sub
 
 sub CheckSeasonOrder()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series"
     m.vodDetailSeries = {contentId:"season-ten"}
     m.vodDetailItem = m.vodDetailSeries
@@ -314,6 +327,7 @@ sub CheckEpisodeOrder()
     check_value("Ordering chapters preserves first-seen unknown season groups", true, grouped[0].key = "special" and grouped[1].key = "bonus" and grouped[0].episodes[0].contentId = "two")
     m.requests = []
     m.vodDetailItem = {contentId:"series-root"} : m.vodDetailSeries = m.vodDetailItem
+    BeginFixtureDetailView()
     m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = [] : m.vodSeasonRequest = invalid
@@ -343,6 +357,7 @@ sub RetireVodDetailPoster()
 end sub
 
 sub CheckHorizontalRail()
+    BeginFixtureDetailView()
     m.vodDetailMode = "series" : m.vodDetailRegion = "seasons"
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
     m.vodDetailLoading = false : m.vodErrorActive = false
