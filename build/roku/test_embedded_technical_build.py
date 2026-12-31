@@ -126,6 +126,49 @@ class TechnicalBuildTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Git grafts"):
                     require_no_grafts()
 
+    def test_source_version_cannot_regress_behind_an_intermediate_commit(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            identity = dict(os.environ, GIT_AUTHOR_NAME="Fixture Author",
+                            GIT_AUTHOR_EMAIL="author@example.invalid",
+                            GIT_COMMITTER_NAME="Fixture Committer",
+                            GIT_COMMITTER_EMAIL="committer@example.invalid")
+
+            def local_git(*args):
+                return subprocess.check_output(["git", *args], cwd=repo,
+                                               env=identity, text=True).strip()
+
+            def commit_version(version):
+                for name in ("xupertv-app", "xupertv-lib"):
+                    manifest = repo / name / "src/manifest"
+                    manifest.parent.mkdir(parents=True, exist_ok=True)
+                    manifest.write_text("major_version=2\nminor_version=0\n"
+                                        f"build_version={version}\n")
+                local_git("add", "--all")
+                local_git("commit", "-qm", "Version fixture")
+                return local_git("rev-parse", "HEAD")
+
+            local_git("init", "-q")
+            registry = repo / "doc/project-management/planning/quality/roku-lab-builds.json"
+            registry.parent.mkdir(parents=True)
+            registry.write_text('{"schema":"xpr_roku_lab_builds_v1","builds":[]}')
+            gate = repo / ".agents/tools/git_gate.py"
+            gate.parent.mkdir(parents=True)
+            gate.write_text("# Synthetic fixture: no production admission.\n")
+            previous = commit_version(75)
+            advanced = commit_version(77)
+            with (patch.dict(os.environ, {"XPR_EXECUTION_LANE": "private"}),
+                  patch("embedded_technical_build.ROOT", repo),
+                  patch("embedded_technical_build.HISTORICAL_MERGE", previous),
+                  patch("embedded_technical_build.git_recipe_files", return_value={})):
+                self.assertEqual(verify_revision(advanced, previous, "2.0.77")["version"], "2.0.77")
+                local_git("commit", "--allow-empty", "-qm", "Documentation fixture")
+                unchanged = local_git("rev-parse", "HEAD")
+                self.assertEqual(verify_revision(unchanged, previous, "2.0.77")["version"], "2.0.77")
+                regressed = commit_version(76)
+                with self.assertRaisesRegex(ValueError, "previously committed source version"):
+                    verify_revision(regressed, previous, "2.0.76")
+
     def test_public_lane_and_short_revision_are_rejected_before_build(self):
         with patch.dict(os.environ, {"XPR_EXECUTION_LANE": "public"}):
             with self.assertRaisesRegex(ValueError, "private technical"):
