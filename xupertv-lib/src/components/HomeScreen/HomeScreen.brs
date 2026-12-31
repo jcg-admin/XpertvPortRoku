@@ -124,7 +124,7 @@ sub init()
     m.player.ObserveField("state", "OnPlayerState")
     m.player.ObserveField("detectedVideoCodec", "OnDetectedVideoCodec")
     m.player.ObserveField("detectedAudioFormat", "OnDetectedAudioFormat")
-    m.player.ObserveField("menuAction", "OnPlayerMenuAction")
+    m.player.ObserveField("menuAction", "OnPlayerMenuAction", ["menuActionGeneration"])
     m.vodRetainedPauseObserver = m.player.ObserveField("vodRetainedPauseStatus", "OnVodRetainedPauseStatus")
     m.episodeActionObserved = m.player.ObserveField("episodeAction", "OnVodEpisodeAction")
     m.vodNearEndPanel = m.top.FindNode("vodNearEndPanel")
@@ -6770,6 +6770,15 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
 end sub
 
 sub OnPlayerMenuAction(event as Object)
+    sender = event.GetRoSGNode()
+    if m.player = invalid or sender = invalid then return
+    if not m.player.IsSameNode(sender) or m.player.visible <> true then return
+    ' GetInfo captura la generación al emitir la acción, no al recibirla.
+    notice = event.GetInfo()
+    if Type(notice) <> "roAssociativeArray" then return
+    generation = notice.menuActionGeneration
+    if Type(generation) <> "Integer" and Type(generation) <> "roInt" then return
+    if generation < 1 or generation <> m.player.menuActionGeneration then return
     act = SafeStr(event.GetData())
     if act = "openGuide"
         if IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen
