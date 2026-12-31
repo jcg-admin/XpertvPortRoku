@@ -706,4 +706,36 @@ sub CheckSeasonIdentity()
     groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
     MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:2}],"another-root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
     check_value("Foreign parent is not treated as the current series owner", true, groups.Count() = 4 and groups[0].seasonId = invalid and groups[1].seasonId = invalid)
+    groups = BuildVodSeasonGroups([{contentId:"chapter",seasonNumber:1,seriesContentId:"root"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"ambiguous",seasonNumber:1},{contentId:"ambiguous",seasonNumber:2},{contentId:"distinct",seasonNumber:3}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Conflicting numbers for one directory identity cannot attribute chapters", true, groups.Count() = 3 and groups[0].seasonId = invalid and groups[1].seasonId = "ambiguous" and groups[1].episodes.Count() = 0 and groups[2].seasonId = "distinct")
+    m.vodDetailSeries = {contentId:"root"}
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailData = m.vodDetailSeries
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = groups
+    requestCount = m.requests.Count()
+    EnterVodSeasonEpisodes()
+    check_value("Unresolved group cannot enter episode focus or request",true,m.vodDetailRegion = "seasons" and m.requests.Count() = requestCount)
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Unresolved group cannot open detail using the root fallback",true,m.vodDetailMode = "series" and m.vodDetailItem.contentId = "root")
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    groups = BuildVodSeasonGroups([{contentId:"owned",seasonNumber:3,seriesContentId:"distinct"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"distinct",seasonNumber:3}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    m.vodDetailSeasons = groups
+    EnterVodSeasonEpisodes()
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Resolved group keeps exact season parent in episode detail",true,m.vodDetailMode = "episode" and m.vodEpisodeParentId = "distinct")
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    groups = BuildVodSeasonGroups([{contentId:"legacy",seasonNumber:1}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    m.vodDetailSeasons = groups
+    EnterVodSeasonEpisodes()
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Without directory legacy episode route remains available",true,m.vodDetailMode = "episode" and m.vodEpisodeParentId = "root")
 end sub
