@@ -314,7 +314,9 @@ function v4a37(rc as String) as Boolean
     if now <= 0 then return false
     key = q9([153,142,160,161,127,146,142,162,161,149],45)
     last = 0
-    if reg.Exists(key)
+    hadPrevious = reg.Exists(key)
+    value = ""
+    if hadPrevious
         value = reg.Read(key)
         if not ValidPortalCooldownTimestamp(value) then return false
         last = Val(value)
@@ -324,9 +326,13 @@ function v4a37(rc as String) as Boolean
     if not reg.Write(key, timestamp) then return false
     if not reg.Exists(key) then return false
     if reg.Read(key) <> timestamp then return false
-    if not reg.Flush() then return false
-    if not reg.Exists(key) then return false
-    return reg.Read(key) = timestamp
+    saved = reg.Flush()
+    if saved then saved = reg.Exists(key) and reg.Read(key) = timestamp
+    if saved then return true
+    ' No consumir el intervalo si el guardado no pudo confirmarse. La
+    ' restitución conserva el registro anterior, nunca autoriza renovación.
+    RestorePortalSessionRecord(reg,key,hadPrevious,value)
+    return false
 end function
 
 ' Identidad efímera de la configuración, no de una cuenta de usuario.
