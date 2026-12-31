@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green","storage-artwork-red","storage-artwork-green","storage-artwork-conflict-red"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green","storage-artwork-red","storage-artwork-green","storage-artwork-conflict-red","overlay-history-red","overlay-history-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -32,6 +32,8 @@ const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
   `function IncludeArtworkConflictCase() as Boolean\nreturn ${phase==="storage-artwork-green" || phase==="storage-artwork-conflict-red"}\nend function`,
+  `function IncludeOverlaySnapshotCase() as Boolean\nreturn ${phase==="overlay-history-green"}\nend function`,
+  `function IncludeHistoryOverlayCase() as Boolean\nreturn ${phase.startsWith("overlay-history-")}\nend function`,
   `function IncludeStorageArtworkCase() as Boolean\nreturn ${phase.startsWith("storage-artwork-")}\nend function`,
   `function IncludeHistoryReadRecoveryCase() as Boolean\nreturn ${phase.startsWith("read-recovery-")}\nend function`,
   `function IncludeHistoryFilter() as Boolean\nreturn ${phase.startsWith("history-filter-")}\nend function`,
@@ -54,12 +56,17 @@ const code = [
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
   ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem"]),
-  ...(phase.startsWith("history-filter-") ? [...extract(home,["ApplyVodFilter","IsVodFilterContext","IsVodSection"]),...extract("source/VisualTheme.brs",["Tern"])] : []),
+  ...((phase.startsWith("history-filter-") || phase.startsWith("overlay-history-")) ? [...extract(home,["ApplyVodFilter","IsVodFilterContext","IsVodSection"]),...extract("source/VisualTheme.brs",["Tern"])] : []),
   ...((phase.startsWith("artwork-restart-") || phase.startsWith("storage-artwork-")) ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
   ...(phase.startsWith("storage-artwork-") ? [
     ...extract(home,["ReadFavoriteGroups","FavSave","FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")),
     ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId"]),
     readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),
+    readFileSync(join(source,"components/SettingsScreen/SettingsStoragePresentation.brs"),"utf8")
+  ] : []),
+  ...(phase.startsWith("overlay-history-") ? [
+    ...extract("components/MainScene/MainScene.brs",["OnShowSettings","OnSettingsAction"]).map(r=>r.replaceAll('m.homeScreen.CallFunc("RefreshHistoryScope", true)',"RefreshHistoryScope(true)")),
+    readFileSync(join(source,"components/MainScene/SceneOverlayNavigation.brs"),"utf8"),
     readFileSync(join(source,"components/SettingsScreen/SettingsStoragePresentation.brs"),"utf8")
   ] : []),
   ...extract("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork","VodCacheMetadataRow","VodCacheMetadataScalar"]),
@@ -83,7 +90,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if(phase.startsWith("storage-artwork-")) {
+  if(phase.startsWith("overlay-history-")) {
+    assert.equal(marks.length,phase==="overlay-history-green"?17:13);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    assert.deepEqual(failed,phase.endsWith("-red") ? ["Owned Settings return retires stale History rows","Scope change under Settings retires predecessor and reads only successor"] : []);
+  } else if(phase.startsWith("storage-artwork-")) {
     assert.equal(marks.length,phase==="storage-artwork-red"?21:25);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     assert.deepEqual(failed,phase === "storage-artwork-red" ? ["Movie revisit retains the previous public cover","Confirmed Live revisit retains the previous public logo"] : phase === "storage-artwork-conflict-red" ? ["Protected matching legacy identity blocks artwork inheritance","Contradictory matching context blocks artwork inheritance"] : []);

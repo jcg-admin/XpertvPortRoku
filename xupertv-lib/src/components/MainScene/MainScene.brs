@@ -209,6 +209,7 @@ sub OnShowSettings(event as Object)
     if event.GetData() <> true then return
     m.top.showSettings = false
     if not CanOpenSceneOverlay(m.homeScreen, m.settingsScreen, m.debugScreen) then return
+    m.homeScreen.CallFunc("RefreshHistoryScope", true)
     ShowOverlayFromHome(m.homeScreen, m.settingsScreen)
 end sub
 sub OnSettingsAction(event as Object)
@@ -231,6 +232,7 @@ sub OnSettingsAction(event as Object)
         result = m.homeScreen.CallFunc("ClearTemporaryCatalogCache", scope)
         m.settingsScreen.CallFunc("ShowTemporaryCacheResult", result)
     else if action = "close"
+        m.homeScreen.CallFunc("RefreshHistoryScope", true)
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
     end if

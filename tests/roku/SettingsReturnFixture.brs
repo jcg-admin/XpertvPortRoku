@@ -7,6 +7,8 @@ end function
 sub CountFocus(value as Boolean)
     m.focusCount += 1
 end sub
+sub FixtureHistoryRefresh(action as String, refresh = false as Boolean)
+end sub
 function SafeStr(value as Dynamic) as String
     return value
 end function
@@ -30,7 +32,7 @@ sub RunReturnCheck(owner as Integer, section as String)
     m.searchTask = {control:"RUN", UnobserveField:UnobserveSearchField}
     priorCatalog = m.itemTask
     priorSearch = m.searchTask
-    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus, CallFunc:FixtureHistoryRefresh}
     m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     EnterContent()
     OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
@@ -95,7 +97,7 @@ sub CheckInterruptedSearch()
     m.keyboardOpens = 0
     m.parsedSearchResponses = 0
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
-    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus, CallFunc:FixtureHistoryRefresh}
     m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     term = "Consulta sintética"
     RunSearch(term)
@@ -131,7 +133,7 @@ sub CheckInterruptedLiveList()
     m.retriedCategory = invalid
     m.parsedSearchResponses = 0
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
-    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus, CallFunc:FixtureHistoryRefresh}
     m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
     prior = m.itemTask
     EnterContent()
@@ -206,7 +208,7 @@ sub CheckVodPageSettingsHandoff()
             m.vodPageRequestOwner = MakeSettingsPageOwner(prior, CurrentVodPageIdentity(2), m.top)
             pageOwner = m.vodPageRequestOwner
         end if
-        m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+        m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus, CallFunc:FixtureHistoryRefresh}
         m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
         EnterContent()
         retained = m.gridIdx = 1 and m.rowOffset = 1 and m.items[1] = "retained" and m.vodPage = 1

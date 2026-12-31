@@ -13,7 +13,7 @@ end function
 sub FixtureFocus(active as Boolean)
     if active and m.visible then m.focusCount++
 end sub
-sub FixtureHomeAction(action as String)
+sub FixtureHomeAction(action as String, refresh = false as Boolean)
 end sub
 sub ShowSetup()
 end sub
