@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_caption_dedup.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "legacy-red", "legacy-green", "current-red", "green"].includes(phase),
+  "Usage: node run_caption_dedup.mjs SOURCE BRS green|current-red|legacy-red|legacy-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -23,11 +23,16 @@ const read = (...names) => {
 const player = read("components/VideoPlayer/VideoPlayer.brs");
 const owner = join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs");
 const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
-const parts = [routine(captions, "GetSubChoices"), routine(player, "QuickCycleRow"),
+const parts = [routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"), routine(player, "QuickCycleRow"),
   ...(captions.includes("function CaptionFieldText(") ? [routine(captions, "CaptionFieldText")] : []),
   readFileSync(new URL("caption_dedup_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (captions.includes("function CaptionRendererRetired(")) parts.push(routine(captions, "CaptionRendererRetired"));
+for (const name of ["CaptionTrackId", "CaptionIdentityCounts", "CaptionRendererRetired",
+  "NativeCaptionLanguageIdentity", "RememberNativeCaptionRequest", "OwnsNativeCaptionPreference", "ConfirmNativeCaptionPreference"]) {
+  if (captions.includes("function " + name + "(") || captions.includes("sub " + name + "(")) parts.push(routine(captions, name));
+}
+const historical = phase === "red" || phase.startsWith("legacy-");
+parts.push(`function CheckHistoricalDedup() as Boolean\nreturn ${historical}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
@@ -38,10 +43,18 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(5-fails).fill("PASS")]);
+  const fails = phase === "red" || phase === "legacy-red" ? 2 : phase === "current-red" ? 5 : 0;
+  const count = historical ? 5 : 12;
+  assert.equal(outcomes.length, count);
+  if (phase === "current-red") {
+    assert.deepEqual([...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label), [
+      "Ambiguous and missing identities cannot become selectable rows", "Direct ambiguous ID cannot discard independent SRT",
+      "Secondary identity of ambiguous track cannot be selected", "Unknown native ID cannot discard independent SRT",
+      "Quick cycle skips ambiguous English and requests valid Spanish"
+    ]);
+  } else assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(count-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${count-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

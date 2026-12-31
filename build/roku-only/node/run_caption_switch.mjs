@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "owner-red", "owner-green"].includes(phase),
-  "Usage: node run_caption_switch.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "green", "owner-red", "owner-green", "owner-admission-red"].includes(phase),
+  "Usage: node run_caption_switch.mjs SOURCE BRS green|red|owner-green|owner-red|owner-admission-red");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -25,7 +25,11 @@ const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("compone
 const parts = [routine(captions, "ApplySubChoice"),
   readFileSync(new URL("caption_switch_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (captions.includes("function CaptionRendererRetired(")) parts.push(routine(captions, "CaptionRendererRetired"));
+for (const name of ["CaptionFieldText", "CaptionTrackId", "CaptionIdentityCounts", "CaptionRendererRetired",
+  "NativeCaptionLanguageIdentity", "RememberNativeCaptionRequest", "OwnsNativeCaptionPreference", "ConfirmNativeCaptionPreference"]) {
+  if (captions.includes("function " + name + "(") || captions.includes("sub " + name + "(")) parts.push(routine(captions, name));
+}
+parts.push(`function CheckCurrentNativeAdmission() as Boolean\nreturn ${phase === "owner-green" || phase === "owner-admission-red"}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-caption-switch-"));
 try {
   const fixture = parts[1];
@@ -41,8 +45,11 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const owner = phase.startsWith("owner-");
-  const fails = phase === "red" ? 1 : phase === "owner-red" ? 2 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "PASS", "PASS", "PASS"] : [...Array(4).fill("PASS"), ...(owner ? [phase === "owner-red" ? "FAIL" : "PASS", phase === "owner-red" ? "FAIL" : "PASS", "PASS"] : [])]);
+  const fails = phase === "red" ? 1 : phase === "owner-red" || phase === "owner-admission-red" ? 2 : 0;
+  assert.deepEqual(outcomes, phase === "owner-admission-red" ? [...Array(8).fill("PASS"),"FAIL","FAIL"] : phase === "red" ? ["FAIL", "PASS", "PASS", "PASS"] : [...Array(4).fill("PASS"), ...(owner ? [phase === "owner-red" ? "FAIL" : "PASS", phase === "owner-red" ? "FAIL" : "PASS", "PASS"] : []), ...(phase === "owner-green" ? Array(3).fill("PASS") : [])]);
+  if (phase === "owner-admission-red") assert.deepEqual([...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label),[
+    "Missing native ID cannot discard the active SRT request", "Ambiguous native ID cannot discard the active SRT request"
+  ]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {
