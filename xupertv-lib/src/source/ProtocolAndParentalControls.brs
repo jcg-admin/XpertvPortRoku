@@ -207,6 +207,63 @@ function v4a13() as Integer
     if remain > 30 then return 30
     return remain
 end function
+function RestoreParentalAttemptFields(reg as Object, fields as Object, attempted as Object, previous as Object, expected as Object) as Boolean
+    restored = true
+    for each key in attempted
+        if not ParentalPinFieldsMatch(reg, [key], previous)
+            ' Una representación que no coincide con nuestra operación no
+            ' pertenece a esta restauración, aunque el campo sea el mismo.
+            if not ParentalPinFieldsMatch(reg, [key], expected)
+                restored = false
+            else
+                if previous.DoesExist(key)
+                    if not reg.Write(key, previous[key]) then restored = false
+                else
+                    if not reg.Delete(key) then restored = false
+                end if
+            end if
+        end if
+    end for
+    ' No consolidar valores ajenos, incluso en campos sin cambios propios.
+    if not restored or not ParentalPinFieldsMatch(reg, fields, previous) then return false
+    if attempted.Count() = 0 then return true
+    if not reg.Flush() then return false
+    return ParentalPinFieldsMatch(reg, fields, previous)
+end function
+
+function CommitParentalAttemptFields(reg as Object, fields as Object, changes as Object, previous as Object, expected as Object) as Boolean
+    current = {}
+    for each key in previous
+        current[key] = previous[key]
+    end for
+    attempted = []
+    saved = ParentalPinFieldsMatch(reg, fields, current)
+    for each key in changes
+        if not saved then exit for
+        if not ParentalPinFieldsMatch(reg, fields, current)
+            saved = false
+            exit for
+        end if
+        attempted.Push(key)
+        if expected.DoesExist(key)
+            saved = reg.Write(key, expected[key])
+            current[key] = expected[key]
+        else
+            saved = reg.Delete(key)
+            current.Delete(key)
+        end if
+        if saved then saved = ParentalPinFieldsMatch(reg, fields, current)
+    end for
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
+    if saved and attempted.Count() > 0 then saved = reg.Flush()
+    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
+    if saved then return true
+    ' La exclusión del runtime permanece aunque se confirme la restauración.
+    RestoreParentalAttemptFields(reg, fields, attempted, previous, expected)
+    MarkParentalStorageUnavailable()
+    return false
+end function
+
 function v4a14() as Integer
     existingLock = v4a13()
     if existingLock > 0 then return existingLock
@@ -237,20 +294,10 @@ function v4a14() as Integer
         count = 0
     end if
     expected.failed_count = count.ToStr()
-    saved = true
-    if expected.DoesExist("lock_until") then saved = reg.Write("lock_until", expected.lock_until)
-    if saved then saved = reg.Write("failed_count", expected.failed_count)
-    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
-    if saved then saved = reg.Flush()
-    if saved then saved = ParentalPinFieldsMatch(reg, fields, expected)
-    if not saved
-        ' Una escritura aparente no autoriza perder intentos. Restaurar sólo
-        ' los marcadores de intentos y retirar el permiso en todo componente.
-        ' Si apareció un bloqueo que no escribimos, conservarlo.
-        RestoreParentalPinFields(reg, expected.Keys(), previous)
-        MarkParentalStorageUnavailable()
-        return 30
-    end if
+    changes = []
+    if expected.DoesExist("lock_until") then changes.Push("lock_until")
+    changes.Push("failed_count")
+    if not CommitParentalAttemptFields(reg, fields, changes, previous, expected) then return 30
     return v4a13()
 end function
 function v4a15() as Boolean
@@ -277,20 +324,11 @@ function v4a15() as Boolean
             previous[key] = value
         end if
     end for
-    if previous.Count() = 0 then return true
-    removed = true
+    changes = []
     for each key in fields
-        if removed and previous.DoesExist(key) then removed = reg.Delete(key)
+        if previous.DoesExist(key) then changes.Push(key)
     end for
-    expected = {}
-    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
-    if removed then removed = reg.Flush()
-    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
-    if removed then return true
-    ' Restaurar sólo los contadores afectados, no la credencial ni su legado.
-    RestoreParentalPinFields(reg, fields, previous)
-    MarkParentalStorageUnavailable()
-    return false
+    return CommitParentalAttemptFields(reg, fields, changes, previous, {})
 end function
 
 function HasVodSeasonRestrictionShape(row as Object) as Boolean

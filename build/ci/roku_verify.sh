@@ -187,6 +187,7 @@ run_directed run_vod_favorites overview-single-green
 run_directed run_vod_favorites overview-options-green
 run_directed run_parental_pin_persistence green
 run_directed run_parental_pin_lock green
+run_directed run_parental_pin_lock attempt-owner-green
 run_directed run_live_item_observer_owner green
 run_directed run_live_channel_schema green
 run_directed run_live_last_channel_owner green

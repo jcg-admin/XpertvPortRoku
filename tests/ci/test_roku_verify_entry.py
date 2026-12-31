@@ -76,6 +76,7 @@ RUNNERS = (
     ("run_vod_favorites.mjs", "overview-options-green"),
     ("run_parental_pin_persistence.mjs", "green"),
     ("run_parental_pin_lock.mjs", "green"),
+    ("run_parental_pin_lock.mjs", "attempt-owner-green"),
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_live_channel_schema.mjs", "green"),
     ("run_live_last_channel_owner.mjs", "green"),

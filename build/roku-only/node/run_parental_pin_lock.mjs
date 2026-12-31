@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","credential-route-red","attempt-reset-red","attempt-write-red"].includes(phase));
+assert.ok(source && brs && ["red","green","credential-route-red","attempt-reset-red","attempt-write-red","attempt-owner-red","attempt-owner-green"].includes(phase));
 const code = readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8");
 function routine(name) {
   const match = code.match(new RegExp("^(sub|function) " + name +
@@ -14,10 +14,12 @@ function routine(name) {
   assert.ok(match,name);
   return match[0].replaceAll('CreateObject("roDateTime")',"FixtureClock()");
 }
-const resetCases = ["green","attempt-reset-red","attempt-write-red"].includes(phase);
-const writeCases = ["green","attempt-write-red"].includes(phase);
+const resetCases = ["green","attempt-reset-red","attempt-write-red","attempt-owner-red","attempt-owner-green"].includes(phase);
+const writeCases = ["green","attempt-write-red","attempt-owner-red","attempt-owner-green"].includes(phase);
+const ownerCases = ["attempt-owner-red","attempt-owner-green"].includes(phase);
 const names = ["v4a10","v4a12","v4a13","v4a14"];
 if (resetCases) names.push("v4a15","ParentalPinFieldsMatch","RestoreParentalPinFields");
+if (resetCases && code.includes("function CommitParentalAttemptFields(")) names.push("CommitParentalAttemptFields","RestoreParentalAttemptFields");
 if (code.includes("function ValidParentalCounter(")) names.push("ValidParentalCounter");
 if (code.includes("function ParentalStorageUnavailable(")) names.push("ParentalStorageUnavailable","MarkParentalStorageUnavailable");
 const fixture = name => readFileSync(new URL("../../../tests/roku/" + name,import.meta.url),"utf8");
@@ -41,6 +43,7 @@ try {
   writeFileSync(program,[...names.map(routine),...callbacks,
     `function IncludeAttemptResetCases() as Boolean\nreturn ${resetCases}\nend function`,
     `function IncludeAttemptWriteCases() as Boolean\nreturn ${writeCases}\nend function`,
+    `function IncludeAttemptOwnershipCases() as Boolean\nreturn ${ownerCases}\nend function`,
     fixture("ParentalPinLockTests.brs"),fixture("check_value.brs")].join("\n"));
   const run = runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});
   assert.ifError(run.error);
@@ -49,9 +52,25 @@ try {
   process.stdout.write(run.stdout);
   const marks = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([,status,data]) => [status,JSON.parse(data).label]);
-  assert.equal(marks.length,writeCases?77:resetCases?50:29);
+  assert.equal(marks.length,ownerCases?96:writeCases?77:resetCases?50:29);
   const missed = marks.filter(([kind]) => kind === "FAIL").map(([,label])=>label);
-  if (phase === "green") assert.deepEqual(missed,[]);
+  if (phase === "green" || phase === "attempt-owner-green") assert.deepEqual(missed,[]);
+  else if (phase === "attempt-owner-red") assert.deepEqual(missed,[
+    "Reset preserves the replacement lock: absent",
+    "Replacement lock survives fresh runtime: absent",
+    "Reset preserves the replacement lock: expired",
+    "Replacement lock survives fresh runtime: expired",
+    "Fifth write preserves the replacement lock",
+    "Fifth write replacement remains locked after restart",
+    "Reset preserves a newer counter",
+    "Newer counter remains after reloading",
+    "Attempt write preserves a newer counter",
+    "Attempt replacement remains after reloading",
+    "Reset stops before deleting a replaced lock",
+    "Reset restores its deleted counter only",
+    "Fifth write stops before changing a replaced counter",
+    "Fifth write restores only its lock",
+  ]);
   else if (phase === "attempt-write-red") assert.deepEqual(missed,[
     "Silent first-attempt write is a conservative lock, not no wait",
     "Silent first attempt preserves absent counter and blocks further PIN",

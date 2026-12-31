@@ -21,12 +21,20 @@ function RegWrite(key as String, value as String) as Boolean
     if m.fail or m.writeFailKey = key then return false
     if m.silentWriteKey = key then return true
     m.data[key] = value
+    if m.replaceAfterWriteKey <> invalid
+        m.data[m.replaceAfterWriteKey] = m.replaceAfterWriteValue
+        m.replaceAfterWriteKey = invalid
+    end if
     return true
 end function
 function RegDelete(key as String) as Boolean
     if m.fail or m.deleteFailKey = key then return false
     if m.silentDeleteKey = key then return true
     m.data.Delete(key)
+    if m.replaceAfterDeleteKey <> invalid
+        m.data[m.replaceAfterDeleteKey] = m.replaceAfterDeleteValue
+        m.replaceAfterDeleteKey = invalid
+    end if
     return true
 end function
 function RegFlush() as Boolean
@@ -43,6 +51,7 @@ function RegFlush() as Boolean
         m.data.Delete(m.removeOnFlushKey)
         m.removeOnFlushKey=invalid
     end if
+    if not m.fail then m.durable = FormatJson(m.data)
     return not m.fail
 end function
 function v4a11(pin as String) as Boolean
@@ -142,6 +151,7 @@ sub Main()
     check_value("Orphaned version marker cannot authorize first PIN setup",true,v4a10())
     if IncludeAttemptResetCases() then CheckAttemptReset()
     if IncludeAttemptWriteCases() then CheckAttemptWrite()
+    if IncludeAttemptOwnershipCases() then CheckAttemptOwnership()
     print "FAILURES="; m.failures
 end sub
 
@@ -321,4 +331,68 @@ sub CheckAttemptWrite()
     m.registry.data.failed_count="4"
     check_value("Verified fifth attempt records both lock and reset count",true,v4a14()=30 and m.registry.data.failed_count="0" and m.registry.data.lock_until="130" and not ParentalStorageUnavailable())
     check_value("Active lock cannot be extended or reset by another wrong attempt",true,v4a14()=30 and m.registry.data.failed_count="0" and m.registry.data.lock_until="130")
+end sub
+
+
+sub RestartAttemptFixture()
+    ' Releer únicamente la última representación que el doble hizo persistente.
+    m.registry.data = ParseJson(m.registry.durable)
+    m.parentalStorageUnavailable = false
+    m.global = {HasField:GlobalHasField,SetField:GlobalSetField,AddFields:GlobalAddFields}
+end sub
+
+sub CheckAttemptOwnership()
+    for each expired in [false,true]
+        ArrangeCounterDialog()
+        label = "absent"
+        if expired
+            m.registry.data.lock_until = "95"
+            label = "expired"
+        end if
+        m.registry.restoreOnFlushKey = "lock_until"
+        m.registry.restoreOnFlushValue = "125"
+        check_value("Reset rejects a new active lock: "+label,true,not v4a15() and ParentalStorageUnavailable())
+        check_value("Reset preserves the replacement lock: "+label,"125",m.registry.data.lock_until)
+        check_value("Reset denies another component: "+label,true,ParentalStorageUnavailable() and not v4a12("2468"))
+        RestartAttemptFixture()
+        check_value("Replacement lock survives fresh runtime: "+label,true,v4a13()=25 and not v4a12("2468"))
+    end for
+
+    Fixture()
+    m.registry.data.failed_count = "4"
+    m.registry.restoreOnFlushKey = "lock_until"
+    m.registry.restoreOnFlushValue = "125"
+    check_value("Fifth write rejects a replaced active lock",true,v4a14()=30 and ParentalStorageUnavailable())
+    check_value("Fifth write preserves the replacement lock","125",m.registry.data.lock_until)
+    RestartAttemptFixture()
+    check_value("Fifth write replacement remains locked after restart",true,v4a13()=25 and not v4a12("2468"))
+
+    ArrangeCounterDialog()
+    m.registry.restoreOnFlushKey = "failed_count"
+    m.registry.restoreOnFlushValue = "4"
+    check_value("Reset preserves a newer counter",true,not v4a15() and m.registry.data.failed_count="4" and ParentalStorageUnavailable())
+    RestartAttemptFixture()
+    check_value("Newer counter remains after reloading","4",m.registry.data.failed_count)
+
+    Fixture()
+    m.registry.data.failed_count = "2"
+    m.registry.restoreOnFlushKey = "failed_count"
+    m.registry.restoreOnFlushValue = "4"
+    check_value("Attempt write preserves a newer counter",true,v4a14()=30 and m.registry.data.failed_count="4" and ParentalStorageUnavailable())
+    RestartAttemptFixture()
+    check_value("Attempt replacement remains after reloading","4",m.registry.data.failed_count)
+
+    ArrangeCounterDialog()
+    m.registry.data.lock_until = "95"
+    m.registry.replaceAfterDeleteKey = "lock_until"
+    m.registry.replaceAfterDeleteValue = "125"
+    check_value("Reset stops before deleting a replaced lock",true,not v4a15() and m.registry.data.lock_until="125" and ParentalStorageUnavailable())
+    check_value("Reset restores its deleted counter only","2",m.registry.data.failed_count)
+
+    Fixture()
+    m.registry.data.failed_count = "4"
+    m.registry.replaceAfterWriteKey = "failed_count"
+    m.registry.replaceAfterWriteValue = "3"
+    check_value("Fifth write stops before changing a replaced counter",true,v4a14()=30 and m.registry.data.failed_count="3" and ParentalStorageUnavailable())
+    check_value("Fifth write restores only its lock",false,m.registry.Exists("lock_until"))
 end sub
