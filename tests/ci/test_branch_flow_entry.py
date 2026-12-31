@@ -80,6 +80,26 @@ class BranchFlowEntryTest(unittest.TestCase):
         self.assertNotIn("force", lines[2])
         self.assertEqual(lines[3:], ["confirm"])
 
+    def test_transport_probe_dry_runs_without_publishing(self):
+        result = self.run_flow("check-transport")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = self.trace.read_text().splitlines()
+        self.assertEqual(lines[0], "plan")
+        self.assertEqual(len(lines), 2)
+        self.assertIn(f"push --dry-run --porcelain origin {HEAD}:refs/heads/develop", lines[1])
+        self.assertIn(f"| apply | {PREVIOUS}", lines[1])
+        self.assertIn("TRANSPORT_DRY_RUN_PASS", result.stdout)
+        self.assertNotIn("PUBLISHED", result.stdout)
+
+    def test_transport_failure_does_not_disclose_git_output_or_confirm(self):
+        git = self.bin / "git"
+        git.write_text('#!/bin/sh\nprintf "sensitive diagnostic\\n" >&2\nexit 128\n')
+        result = self.run_flow("check-transport")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TRANSPORT_UNVERIFIED", result.stderr)
+        self.assertNotIn("sensitive diagnostic", result.stdout + result.stderr)
+        self.assertEqual(self.trace.read_text(), "plan\n")
+
     def test_failed_verification_never_pushes(self):
         result = self.run_flow("apply", VERIFY_STATUS="17")
         self.assertEqual(result.returncode, 17, result.stderr)
