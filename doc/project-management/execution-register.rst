@@ -627,3 +627,67 @@ Despacho vigente:
 * PM/BA: conservar las 27 etiquetas y 19 claves canónicas, los
   denominadores de sus cohortes y la RTM en vista previa. Actualizar
   estados sólo con evidencia del corte correspondiente.
+
+Adjudicación histórica y recepción del corte consolidado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección adjudicó exclusivamente el merge histórico
+``56b162a6e74d121a8870551f2ec3a0976bbed418`` del PR #58 como
+procedencia hospedada válida. La CI posterior 52801953267 conserva
+su FAIL; la CI del candidato 52801249455 fue PASS. Esta decisión no
+exime commits nuevos, no desactiva G01/G02 y no autoriza LAB-0014.
+DevOps y Quality deben aplicar y revisar el control limitado al OID,
+padres ordenados, árbol e identidad documentados en
+:doc:`../engineering/ci-cd`, incluyendo casos positivos y negativos.
+
+Dirección confirmó la publicación de
+``3f82702d9d2e47d29f9f33a692e773674a2cb31e`` en
+``refactor/integrated-followup``, sobre
+``27f945e5a0079c95dc5e2e776267335639bbee19``. Se conservan los
+23 commits del candidato anterior y 15 adicionales: 38 en total.
+No se requiere publicar otra rama redundante. El PR hacia
+``develop``, su CI hospedada y revisión, el merge y la CI posterior
+se verifican por separado. Retirar la rama temporal sólo después de
+comprobar la preservación de todos sus OID en el destino.
+
+PM/BA mantienen QUAL-01 y el Sprint Backlog existente: Build y
+Quality verifican el perfil, baseline y evidencia de ambas fases del
+corte exacto siguiente. La decisión histórica sólo resuelve la
+procedencia del objeto indicado: no es una admisión del paquete ni
+aceptación física. LAB-0014 permanece inmutable y NO-GO; el
+siguiente laboratorio no se construye hasta superar el Gate vigente.
+Roku, Media, Portal, Catálogo y SceneGraph continúan sus actividades
+funcionales independientes. RTM permanece VISTA PREVIA, sin sumar
+poblaciones de pruebas ni modificar los denominadores históricos.
+
+Recepción del PR 67 y separación de controles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #67 quedó integrado en ``develop`` mediante
+``ecf730ea2dedb10e3d35bf4f6c9377e77efde62a``, cuyo árbol
+coincide con el de ``3f82702d9d2e47d29f9f33a692e773674a2cb31e``.
+CI del candidato 52917199969: PASS. En esta comprobación la CI
+posterior 52917685550 seguía en ejecución. No se atribuye al
+merge el resultado de la CI del candidato.
+
+La disposición posterior de Dirección distingue la construcción
+técnica del producto de su admisión y liberación. Build puede
+preparar y ejecutar la construcción técnica privada conforme a
+sus controles específicos, sin representar ese resultado como
+admisión, liberación, instalación o aceptación de laboratorio.
+Quality verifica por separado las entradas, el corte exacto,
+la identidad y huellas del resultado y la evidencia exigida
+por cada fase. Un resultado técnico no puede adjudicarse su
+propia admisión. No se registra aquí un ZIP construido.
+
+LAB-0014 y su NO-GO histórico permanecen intactos. La adjudicación
+del PR #58 no modifica el FAIL histórico ni las exigencias de
+Git Gate, G01, G02 y cualificación. Las disposiciones anteriores
+que condicionaban la construcción del laboratorio a su admisión
+se conservan como antecedente: el alcance técnico privado y
+la liberación del laboratorio se controlan ahora por separado.
+PM/BA conservan QUAL-01, el backlog y RTM VISTA PREVIA.
+
+POST: la CI posterior al merge 52917685550 terminó PASS.
+La comprobación hospedada no constituye admisión de laboratorio
+ni acredita ejecución física; se mantiene la separación anterior.

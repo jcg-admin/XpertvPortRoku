@@ -35,7 +35,11 @@ sub OnCurrentAudioTrack(event as Object)
                 end if
             end if
         end if
-        if m.nativeAudioPreference <> invalid then ConfirmNativeAudioPreference()
+        ' Si Roku ya recibió otra solicitud no confirmar una preferencia
+        ' pendiente mediante el aviso efectivo del cambio anterior.
+        if m.nativeAudioPreference <> invalid
+            if NativeAudioFieldText(m.video.audioTrack) = m.nativeAudioPreference.trackId then ConfirmNativeAudioPreference()
+        end if
     end if
     if m.menuOpen = true then RenderPlayerMenu()
 end sub

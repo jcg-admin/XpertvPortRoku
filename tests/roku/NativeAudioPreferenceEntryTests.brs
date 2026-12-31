@@ -55,6 +55,7 @@ sub Main()
     OnAvailableAudioTracks(MakePreferenceNotice(m.video,9,""))
     check_value("Actual another-title roster cannot restore prior selection", "new-spa", m.video.audioTrack)
     CheckRegionalNativeAudioRestoration()
+    CheckOvertakenAudioRequest()
     print "FAILURES=";m.failures
 end sub
 
@@ -88,4 +89,33 @@ sub CheckRegionalNativeAudioRestoration()
     m.video.availableAudioTracks = [{Track:"first",Language:"en-US"},{Track:"second",Language:"eng-US"}]
     OnAvailableAudioTracks(MakePreferenceNotice(m.video,13,""))
     check_value("Equivalent duplicate language tracks remain ambiguous", "default", m.video.audioTrack)
+end sub
+
+sub CheckOvertakenAudioRequest()
+    m.top.vodContentId = "title"
+    m.audioMenuPlaybackSerial = 20
+    m.video.playbackNoticeEpoch = 20
+    m.video.audioTrack = "spa"
+    m.video.currentAudioTrack = "spa"
+    m.video.availableAudioTracks = [{Track:"eng",Language:"eng"},{Track:"spa",Language:"spa"}]
+    ApplyAudioChoice({kind:"native",trackId:"eng",label:"Inglés"})
+    ' Una selección del sistema puede sustituir la solicitud antes de que
+    ' el Video entregue el aviso efectivo del cambio anterior.
+    m.video.audioTrack = "spa"
+    m.video.currentAudioTrack = "eng"
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,20,"eng"))
+    check_value("Effective notice cannot confirm an overtaken request", false, m.nativeAudioPreference.confirmed)
+    m.audioMenuPlaybackSerial = 21
+    m.video.playbackNoticeEpoch = 21
+    m.video.audioTrack = "new-spa"
+    m.video.currentAudioTrack = "new-spa"
+    m.video.availableAudioTracks = [{Track:"new-spa",Language:"spa"},{Track:"new-eng",Language:"eng"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,21,""))
+    check_value("Overtaken language cannot override successor", "new-spa", m.video.audioTrack)
+    ApplyAudioChoice({kind:"native",trackId:"new-eng",label:"Inglés"})
+    m.video.currentAudioTrack = "new-eng"
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,20,"new-eng"))
+    check_value("Retired epoch cannot confirm the new request", false, m.nativeAudioPreference.confirmed)
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,21,"new-eng"))
+    check_value("Current matching request and effective notice confirm", true, m.nativeAudioPreference.confirmed)
 end sub

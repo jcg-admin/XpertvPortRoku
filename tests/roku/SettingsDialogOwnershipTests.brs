@@ -22,6 +22,7 @@ function GetFixtureScene() as Object
 end function
 sub ResetDialogOwnership()
     ResetSettings()
+    m.pinDlg = invalid
     m.top.scene = {dialog:invalid}
     m.top.GetScene = GetFixtureScene
     m.categoryIdx = 5
@@ -92,5 +93,41 @@ sub Main()
     OpenPin("create1","Crear","PIN nuevo")
     check_value("Repeated PIN open preserves single owner", true, m.dialogAllocations=1 and m.pinDlg.IsSameNode(original))
 
+    ResetDialogOwnership()
+    foreign = FixtureNode("other-modal")
+    m.top.scene.dialog = foreign
+    ActivateSetting()
+    check_value("Foreign scene modal blocks confirmation allocation", true, m.dialogAllocations=0 and m.top.scene.dialog.IsSameNode(foreign))
+    OpenPin("create1","Crear","PIN nuevo")
+    check_value("Foreign scene modal blocks PIN allocation", true, m.dialogAllocations=0 and m.top.scene.dialog.IsSameNode(foreign))
+
+    ResetDialogOwnership()
+    ActivateSetting()
+    dlg = m.confirmDlg
+    m.top.scene.dialog = foreign
+    OnConfirmChoice(FixtureEvent(dlg,1))
+    check_value("Superseded modal cannot delete history", 0, m.historyClears)
+    check_value("Superseded modal leaves foreign focus alone", 0, m.top.focusCount)
+
+    ResetDialogOwnership()
+    OpenPin("create2","Crear","PIN nuevo")
+    dlg = m.pinDlg
+    m.firstPin = dlg.pin
+    m.top.scene.dialog = foreign
+    OnSettingsPinButton(FixtureEvent(dlg,0))
+    check_value("Superseded PIN cannot write", 0, m.pinWrites)
+    check_value("Superseded PIN clears provisional digits", "", m.firstPin)
+    check_value("Superseded PIN leaves foreign focus alone", 0, m.top.focusCount)
+    ResetDialogOwnership()
+    OpenPin("create1","Crear","PIN nuevo")
+    dlg = m.pinDlg
+    m.pinResetTimer = FixtureNode("pending-reset")
+    m.pinResetDlg = dlg
+    m.pinResetMessage = "Reintentar"
+    timer = m.pinResetTimer
+    m.top.scene.dialog = foreign
+    OnSettingsPinResetFire(FixtureEvent(timer))
+    check_value("Superseded PIN timer cannot change input", "2468", dlg.pin)
+    check_value("Superseded PIN timer cannot request focus", 0, dlg.pinPad.focusCount)
     print "FAILURES=";m.failures
 end sub

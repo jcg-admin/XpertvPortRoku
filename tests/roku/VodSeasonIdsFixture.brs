@@ -137,6 +137,7 @@ sub Main()
     if IncludeEpisodeArtworkFallback() then CheckEpisodeArtworkFallback()
     if IncludeArtworkChain() then CheckArtworkChain()
     if IncludeSeasonOrder() then CheckSeasonOrder()
+    if IncludeSeasonOwnership() then CheckSeasonNumberOwnership()
     if IncludeEpisodeOrder() then CheckEpisodeOrder()
     print "FAILURES=";m.failures
 end sub
@@ -521,4 +522,21 @@ sub CheckArtworkChain()
     safe = false
     if Type(chain) = "roArray" and chain.Count() = 2 then safe = chain[0].fileUrl = "parent-art" and chain[1].fileUrl = "series-art"
     check_value("Restricted fallback metadata is not projected", true, safe)
+end sub
+
+sub CheckSeasonNumberOwnership()
+    season = {key:"02",seasonId:"season-two"}
+    check_value("Equivalent numeric aliases identify the same season", true, VodExplicitSeasonNumberMatches({seasonNumber:2,season:"02",seasonNum:2},season))
+    check_value("A later conflicting season alias is rejected", false, VodExplicitSeasonNumberMatches({seasonNumber:2,season:3},season))
+    check_value("A conflicting final alias is rejected", false, VodExplicitSeasonNumberMatches({seasonNumber:2,seasonNum:2,seriesNo:3},season))
+    check_value("A malformed later alias is rejected", false, VodExplicitSeasonNumberMatches({seasonNumber:2,seasonNo:{bad:true}},season))
+    check_value("An unknown first alias is rejected", false, VodExplicitSeasonNumberMatches({seasonNumber:"special",season:2},season))
+    check_value("Unknown labels do not prove numeric season ownership", false, VodExplicitSeasonNumberMatches({seasonNumber:"special"},{key:"unknown"}))
+    check_value("A number cannot prove an unknown season", false, VodExplicitSeasonNumberMatches({seasonNumber:2},{key:"unknown"}))
+    check_value("Missing aliases do not invent a season", true, VodExplicitSeasonNumberMatches({},season))
+    check_value("An empty alias does not override a valid number", true, VodExplicitSeasonNumberMatches({seasonNumber:"",season:2},season))
+    rows = [{contentId:"chapter",episodeNumber:1,seasonNumber:2,season:"02"}]
+    check_value("A verified season boundary retains the episode identity", "chapter", ResolveVodRawSeasonBoundary(rows,season,1,HasPlayableEpisodeId,IsAvailableVodSeasonRow))
+    rows = [{contentId:"foreign",episodeNumber:1,seasonNumber:2,season:3}]
+    check_value("Contradictory season aliases cannot choose a playback target", true, ResolveVodRawSeasonBoundary(rows,season,1,HasPlayableEpisodeId,IsAvailableVodSeasonRow)=invalid)
 end sub

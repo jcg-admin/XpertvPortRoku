@@ -1542,7 +1542,7 @@ la línea experimental. Los merges alojados deben conservar el mensaje
 estándar y el árbol reproducible de sus dos padres; no se reescribe
 la genealogía para cambiar de carril.
 
-Incidente histórico del PR 58: adjudicación pendiente
+Incidente histórico del PR 58: adjudicación individual
 -----------------------------------------------------
 
 El merge ``56b162a6e74d121a8870551f2ec3a0976bbed418`` ya pertenece
@@ -1569,11 +1569,15 @@ Para comprobar el objeto sin modificar Git Gate::
 
     python3 -B .agents/tools/audit_historical_merge.py
 
-El resultado estructural PASS conserva ``DIRECTION_REVIEW_REQUIRED``.
+El recibo anterior conservó ``DIRECTION_REVIEW_REQUIRED``.
 El verificador exige el OID exacto, padres en orden, árbol, identidades,
 mensaje y cabecera de firma. No autoriza merges ni modifica el Gate.
-Dirección debe adjudicar individualmente el incidente a partir de
-la evidencia hospedada. Los nuevos rangos se verifican contra su base
+La adjudicación individual posterior reconoce exclusivamente el OID
+indicado como merge alojado válido. El recibo actual informa
+``DIRECTION_ADJUDICATED_EXACT_MERGE``; el resultado histórico y el FAIL
+post-merge permanecen en el historial. Git Gate exige el objeto exacto,
+metadatos y estructura comprobados antes de aplicar esa decisión.
+Los nuevos rangos se verifican contra su base
 integrada y conservan el control de autoría; los merges alojados con
 forma estándar mantienen su control específico. No se admite una
 dispensa general para mensajes personalizados.
