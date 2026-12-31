@@ -25,6 +25,30 @@ function ResolveVodDetailLayout(item as Dynamic, detail as Dynamic, seriesMode a
     panoramicItem = VodPanoramicSources(item)
     panoramicDetail = VodPanoramicSources(detail)
     if panoramicItem.Count() > 0 or panoramicDetail.Count() > 0
+        ' Mantener primero todas las panorámicas del ámbito validado. Las
+        ' portadas se intentan después, sin cambiar el viewport ni estirarlas.
+        seen = {}
+        seen.SetModeCaseSensitive()
+        for each source in [panoramicItem,panoramicDetail]
+            for each url in ImageUrlsForItem(source)
+                seen[url] = true
+            end for
+        end for
+        fallback = []
+        for each source in [item,detail]
+            if source <> invalid
+                for each url in ImageUrlsForItem(source)
+                    lower = LCase(url)
+                    if (Left(lower,8) = "https://" or Left(lower,7) = "http://") and seen[url] = invalid
+                        seen[url] = true
+                        fallback.Push({fileUrl:url})
+                    end if
+                    if fallback.Count() >= 16 then exit for
+                end for
+            end if
+            if fallback.Count() >= 16 then exit for
+        end for
+        if fallback.Count() > 0 then panoramicDetail.posterList = fallback
         if panoramicDetail.Count() = 0 then panoramicDetail = invalid
         return {item:panoramicItem, detail:panoramicDetail, width:400, height:225, textX:560}
     end if

@@ -458,7 +458,7 @@ sub CheckCinematicDetail()
         if child.kind = "FocusFrame" then frame = child
     end for
     check_value("Explicit landscape uses the same 16:9 aperture as paused video", true, artwork <> invalid and artwork.width = 400 and artwork.height = 225)
-    check_value("Wide artwork excludes portrait and mismatched detail sources", true, m.artworkCalls = 1 and m.artworkItem.posterUrl = invalid and m.artworkItem.backdropUrl = "https://fixture.invalid/wide.jpg" and m.artworkDetail = invalid)
+    check_value("Wide artwork prioritizes panorama and retains only owned portrait fallback", true, m.artworkCalls = 1 and m.artworkItem.posterUrl = invalid and m.artworkItem.backdropUrl = "https://fixture.invalid/wide.jpg" and m.artworkDetail.backdropUrl = invalid and m.artworkDetail.posterList.Count() = 1 and m.artworkDetail.posterList[0].fileUrl = "https://fixture.invalid/portrait.jpg")
     valid = false
     if title <> invalid and meta <> invalid then valid = title.wrap = true and title.maxLines = 2 and title.translation[1] + title.height < meta.translation[1]
     check_value("Title reserves two lines and a separate metadata region", true, valid)
