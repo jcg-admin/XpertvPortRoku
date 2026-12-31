@@ -1,3 +1,4 @@
+import {readPortalSource} from "../../../build/roku-only/node/portal_source_locator.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -7,7 +8,7 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "scalar-red", "scalar-green", "blank-red", "blank-green"].includes(phase));
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-const task = readFileSync(join(source, "components/portal/PortalRequestTask.brs"), "utf8");
+const task = readPortalSource(source, "PortalRequestTask.brs");
 let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
 if (body.includes("RunPortalTransferAttempt(")) {
   const attempt = task.match(/^function RunPortalTransferAttempt\([^\n]*\n[\s\S]*?^end function\r?$/m);
@@ -24,13 +25,13 @@ for (const [before, after] of [
   body = body.replace(before, after);
 }
 const responsePolicy = body.includes("ClassifyPortalEnvelope(")
-  ? readFileSync(join(source, "source/PortalResponsePolicy.brs"), "utf8")
+  ? readPortalSource(source, "PortalResponsePolicy.brs")
   : "";
 const attemptBudget = body.includes("PlanPortalAttemptBudget(")
-  ? readFileSync(join(source, "source/PortalAttemptBudget.brs"), "utf8")
+  ? readPortalSource(source, "PortalAttemptBudget.brs")
   : "";
 const requestCandidates = body.includes("ReadPortalRequestCandidates(")
-  ? readFileSync(join(source, "source/PortalRequestCandidates.brs"), "utf8")
+  ? readPortalSource(source, "PortalRequestCandidates.brs")
   : "";
 const support = here("TransportFixture.brs").split("sub Main()")[0]
   .replace('response:"{}"', "response:m.responses[ix]")

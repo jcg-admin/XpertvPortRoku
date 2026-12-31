@@ -72,7 +72,7 @@
         ".agents/tools/roku/run_hls_loopback.py",
         ".agents/tools/roku/run_session_stale_probe.py",
         "xupertv-app/src/source/Main.brs",
-        "xupertv-lib/src/source/PortalApi.brs",
+        "xupertv-lib/src/components/PortalService/PortalApi.brs",
         "build/roku-only/node/run_app_bootstrap.mjs",
         "tests/roku/AppBootstrapFixture.brs",
         "build/roku-only/node/run_grid_probe_result.mjs"

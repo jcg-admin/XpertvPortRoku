@@ -2554,3 +2554,115 @@ todas las aserciones previas y mide cada nodo según su interfaz,
 incluyendo dimensiones positivas y límites FHD. No modifica
 el código productivo ni convierte este control en evidencia
 de píxeles físicos.
+
+Conciliación de hallazgos de LAB-0013, v0.7.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Base de trabajo 00d89a1ef757d3f17b8ef110283b287af847665e.
+Los H son localizadores del registro privado de Dirección; no son
+nuevas claves canónicas. El antecedente de integración en cada fila
+identifica trabajo relevante, no verificación nueva ni corrección
+confirmada del laboratorio físico. Todos permanecen sujetos a la
+revalidación del caso exacto. Las 27 etiquetas y las 19 claves
+conservan su estado técnico, sin adjudicación adicional.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 25 26 37
+
+   * - Hallazgo
+     - Etiquetas relacionadas
+     - Antecedente integrado
+     - Verificación siguiente / responsabilidad
+   * - H01–H04, H25, H32
+     - UX-02, UX-05, CAT-01/02/03, VID-05, HOME-01, SET-01
+     - PR 59, 62, 63, 65: foco, filas Inicio, admisión Live.
+     - Geometría de rail, tarjetas, Ajustes y contraste transversal;
+       UX/UI Design y SceneGraph.
+   * - H05, H07
+     - UX-01/02, LIVE-01, VID-04, CAT-01
+     - PR 59, 63, 65: propiedad y recuperación Live, foco.
+     - Viewport del spinner, canal enfocado y sintonizado,
+       OSD y recuperación; Live/SceneGraph.
+   * - H06, H08, H23, H33, H36
+     - LIVE-01, SEC-01, SET-02, UX-02, HOME-01, RES-01, SER-01
+     - PR 59, 62: favoritos, historial y progreso por ámbito.
+     - Contrastar escritura/lectura, contadores, limpieza y
+       restauración de contexto; Settings/Security.
+   * - H09–H11, H20–H21, H28, H30
+     - CAT-01/02, UX-02/03/04, VID-05, SER-01/02, RES-01, HOME-01
+     - PR 59, 62: arte, aislamiento y temporadas.
+     - Recorrido de temporadas, reintento, identidad, arte
+       coherente, selección explícita y retorno; Catalog.
+   * - H12–H14, H19, H27
+     - VID-01/02/03/04, UX-02/04/05, SUB-02, RES-01/02
+     - PR 54, 59: propiedad de intento, progreso y recuperación.
+     - Revalidar seek real, buffering, plazo, retiro de sesión
+       y reanudación; Video/Media y QA.
+   * - H15–H18
+     - UX-02, VID-01/05, SET-01, RES-02, AUD-01/02, SUB-01/02
+     - PR 54, 59, 65: inventario tardío, espera acotada, foco.
+     - Menú y pistas, calidad, OSD sin solape, audible y visible
+       según entorno; UX/UI, Audio y Video.
+   * - H22, H29, H31
+     - CAT-03, UX-02/03/05, SEC-01, SER-01
+     - PR 62, 63: admisión de catálogo y ámbito.
+     - Paginación parcial, identidades distintas, teclado,
+       selección y retorno exacto; Catalog/Search.
+   * - H24, H34–H35, H38
+     - SET-01/02, SEC-01, UX-01/02, VID-01/02/04/05,
+       AUD-02, SUB-02, SER-02, RES-01/02, QUAL-01
+     - PR 59: diagnóstico de conexión y observación acotada.
+     - Preferencias y diagnóstico verificables, distinguir
+       capacidad, salida, fuente y pista efectiva; Settings/Media.
+   * - H37
+     - SEC-01, SET-02
+     - Controles de acceso previos; matriz integral no acreditada.
+     - PIN, expiración, fallo seguro y todas las entradas;
+       Security/QA.
+   * - H26
+     - UX-01, QUAL-01
+     - PR 65 CI del merge 52811587514 PASS; no prueba física.
+     - Candidato exacto y cualificación por dispositivo; QA.
+
+Las filas cubren H01–H38. La aceptación requiere los oráculos
+canónicos completos, no sólo estos antecedentes. Conservar los
+resultados 470 Python, 192 dirigidos, replay 362 y 121 históricos
+como poblaciones distintas reportadas del último corte. La admisión
+de LAB-0014 y la promoción a test permanecen bloqueadas por la
+adjudicación no concedida del objeto inmutable 56b162a6; no es
+un impedimento para cambios ordinarios verificados en develop.
+RTM VISTA PREVIA; 135 unidades pendientes declaradas (99 semánticas,
+36 conciliación), 493 unidades y cohorte 436 sin cambios.
+
+Continuidad de episodios retenidos y propiedad del modal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Corte local 28b84f7a1bcb99b0a2ceabff12b978df652c3f3f,
+integración de a2192e99866bc48af138018d4542a9239b758794
+y 27fd8d19. H21/SER-02 y SER-01 mantienen su vínculo con
+la navegación explícita, la identidad exacta y el retorno al
+contenido retenido. a28d6833 reproduce la colisión de identidad
+de episodios; 27fd8d19 conserva identificadores sin confundir
+filas equivalentes por presentación. 612088bf reproduce
+eventos no terminales o ajenos al modal; a2192e99 exige cierre
+verdadero o botón admitido y, para aceptar el siguiente episodio,
+la titularidad del diálogo visible. Un cierre falso no cancela
+la solicitud de temporada vigente.
+
+PM reprodujo en el corte local combinado las pruebas dirigidas
+retained-identity-green (31/31) y episode-modal-green (88/88)
+sobre doble BrightScript, sin agregar sus poblaciones.
+28b84f7a incorpora ambas fases a la entrada de verificación
+Roku. 5e302bbc corrige el arnés de admisión de búsqueda para
+cargar los validadores reales requeridos por la rutina del
+corte, preservando aserciones anteriores y compatibilidad con
+el contrato histórico. Catalog row scope green: 9/9 en el
+mismo corte local. No se cambia implementación productiva
+con esa reparación del arnés.
+
+No se adjudican SER-01, SER-02 ni UX-04 por estas pruebas;
+los recorridos de reproducción efectiva, datos del proveedor,
+regresión integral de la revisión y CI hospedada mantienen sus
+comprobaciones independientes. No reemplaza evidencia física
+ni modifica LAB-0013 o el NO-GO de LAB-0014.

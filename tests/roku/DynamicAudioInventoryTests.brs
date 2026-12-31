@@ -65,7 +65,7 @@ sub Main()
         m.manualAudioSet = false : m.autoAudioPicked = false
         AutoSelectSpanishAudio()
         rows = GetAudioChoices()
-        check_value(mode + ": preference does not filter five uniquely identified native rows", true, rows.Count() = 5 and rows[0].label = "Português" and rows[1].label = "Español" and rows[2].label = "English" and rows[3].label = "Japonés" and rows[4].trackId = "unknown")
+        check_value(mode + ": preference does not filter five uniquely identified native rows", true, rows.Count() = 5 and rows[0].label = "Portugués" and rows[1].label = "Español" and rows[2].label = "Inglés" and rows[3].label = "Japonés" and rows[4].trackId = "unknown")
         check_value(mode + ": automatic request is not a current-track confirmation", true, ActiveInventoryId(rows) = "" and m.video.audioTrack <> "other")
         for each row in rows
             m.video.currentAudioTrack = "other"
@@ -77,6 +77,8 @@ sub Main()
         end for
     end for
     CheckTsInventory()
+    if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
+    if CheckProvisionalInventory() then CheckEmptyInventoryRetainsRows()
     print "FAILURES=";m.failures
 end sub
 
@@ -98,4 +100,40 @@ sub CheckTsInventory()
     check_value("Manual Japanese TS request preserves index and resume position without claiming current language", true, m.routeWrites = 1 and m.routeIndex = 2 and m.vodTargetAudioIdx = 3 and m.pendingVodSeek = 90 and m.notice = "Audio solicitado: Japonés (Pista 4)")
     ApplyAudioChoice({kind:"tsidx",idx:5,label:"Francés"})
     check_value("Ambiguous TS PID cannot start a manual route", 1, m.routeWrites)
+end sub
+
+sub CheckEqualLanguageInventory()
+    m.tsSelectable = false
+    m.video.availableAudioTracks = [{Track:"spa-a",Language:"spa"},{Track:"spa-b",Language:"spa"},{Track:"eng",Language:"eng"},{Track:"por",Language:"por"}]
+    m.video.currentAudioTrack = "spa-b"
+    rows = GetAudioChoices()
+    check_value("Two distinct Spanish audio tracks retain independent selectable IDs", true, rows.Count() = 4 and rows[0].trackId = "spa-a" and rows[1].trackId = "spa-b" and ActiveInventoryId(rows) = "spa-b")
+    check_value("Equal language track labels are distinguishable without invented locale", true, rows[0].label = "Español · Pista 1" and rows[1].label = "Español · Pista 2")
+    check_value("Recognized English and Portuguese use Spanish display labels", true, rows[2].label = "Inglés" and rows[3].label = "Portugués")
+    ApplyAudioChoice(rows[0])
+    check_value("Track request does not claim effective selection until confirmation", true, m.video.audioTrack = "spa-a" and ActiveInventoryId(GetAudioChoices()) = "spa-b")
+    m.video.currentAudioTrack = "spa-a"
+    check_value("Actual track identity changes active marker", "spa-a", ActiveInventoryId(GetAudioChoices()))
+end sub
+
+sub CheckEmptyInventoryRetainsRows()
+    m.tsSelectable = false
+    m.video.availableAudioTracks = [{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.currentAudioTrack = "spa"
+    rows = GetAudioChoices()
+    check_value("Verified native roster exposes two tracks", true, rows.Count() = 2 and rows[0].active)
+    m.video.availableAudioTracks = []
+    rows = GetAudioChoices()
+    check_value("Transient empty roster retains two pending choices without active claims", true, rows.Count() = 2 and rows[0].kind = "pending" and rows[1].kind = "pending" and not rows[0].active and not rows[1].active)
+    oldRequest = m.video.audioTrack
+    if rows.Count() > 1 then ApplyAudioChoice(rows[1])
+    check_value("Pending native row cannot submit an audio choice", oldRequest, m.video.audioTrack)
+    m.video.availableAudioTracks = [{Track:"spa",Language:"spa"},{Track:"eng",Language:"eng"}]
+    m.video.currentAudioTrack = "eng"
+    rows = GetAudioChoices()
+    check_value("Restored current roster confirms effective track", "eng", ActiveInventoryId(rows))
+    m.audioMenuPlaybackSerial++
+    m.video.availableAudioTracks = []
+    rows = GetAudioChoices()
+    check_value("Successor attempt cannot reuse previous native track rows", true, rows.Count() = 1 and rows[0].kind <> "pending")
 end sub

@@ -1954,10 +1954,25 @@ sub RenderRail()
     toggleFrame.visible = canCompact and railOn and m.railToggleFocused = true
     toggleLabel = m.top.FindNode("railToggleLabel")
     toggleLabel.width = rowWidth
-    toggleLabel.text = Tern(compact,"Ampliar menú","Contraer menú")
+    toggleIcon = m.top.FindNode("railToggleIcon")
+    toggleIcon.translation = [14,13]
+    toggleLabel.translation = [48,0]
+    toggleLabel.width = rowWidth - 54
+    toggleLabel.horizAlign = "left"
+    toggleLabel.visible = true
+    toggleLabel.text = "Contraer menú"
+    if compact
+        toggleIcon.translation = [6,13]
+        toggleLabel.translation = [40,0]
+        toggleLabel.width = rowWidth - 44
+        toggleLabel.text = "Ampliar"
+        toggleLabel.visible = railOn and m.railToggleFocused = true
+        if not toggleLabel.visible then toggleIcon.translation = [Int((rowWidth-28)/2),13]
+    end if
     if not canCompact then toggleLabel.text = "Menú fijo"
+    toggleIcon.blendColor = Tern(canCompact,THEME_ACCENT_LT(),THEME_MUTED())
     toggleLabel.color = Tern(canCompact,THEME_TEXT(),THEME_MUTED())
-    toggleLabel.font = ThemeFont(Tern(compact,17,20),true)
+    toggleLabel.font = ThemeFont(Tern(compact,16,20),true)
     RefreshFavCategoryLabel()
     for i = 0 to m.NAV.Count() - 1
         active  = (i = m.navIdx)
@@ -1971,35 +1986,47 @@ sub RenderRail()
         focus = m.navFocus[i]
         icon = m.navIcons[i]
         lbl = m.navLabels[i]
-        isFavNav = (m.NAV[i].id = "favs")
+        ' El foco y la selección usan la misma familia azul en todas las rutas.
         if focused
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), "0x39BBFFFF")
-            bg.blendColor = Tern(isFavNav, "0x362A10FF", THEME_ACCENT())
+            focus.blendColor = THEME_ACCENT_LT()
+            bg.blendColor = THEME_ACCENT()
             icon.blendColor = "0xFFFFFFFF"
             icon.opacity = 1.0
             lbl.color = "0xFFFFFFFF"
         else if active
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
-            bg.blendColor = Tern(isFavNav, "0x241E0ED8", "0x174D76AA")
-            icon.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
+            focus.blendColor = THEME_ACCENT_LT()
+            bg.blendColor = THEME_ACCENT()
+            icon.blendColor = THEME_ACCENT_LT()
             icon.opacity = 1.0
-            lbl.color = Tern(isFavNav, THEME_GOLD(), THEME_TEXT())
+            lbl.color = THEME_TEXT()
         else
             focus.blendColor = "0x00000000"
             bg.blendColor = "0x00000000"
-            icon.blendColor = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0x9CA3B8FF")
-            icon.opacity = Tern(isFavNav and m.favList.Count() > 0, 0.95, 0.85)
-            lbl.color = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0xCBD5E1FF")
+            icon.blendColor = THEME_MUTED()
+            icon.opacity = 0.85
+            lbl.color = THEME_TEXT()
         end if
-        lbl.visible = true
+        ' En el menú compacto sólo la fila enfocada revela su nombre.
+        ' El icono permanece centrado cuando no se está explorando la fila.
+        lbl.visible = not compact or focused
         bg.width = rowWidth
         m.navRows[i].translation = [rowX,126+i*68]
-        icon.translation = Tern(compact,[Int((rowWidth-28)/2),2],[22,13])
-        lbl.translation = Tern(compact,[0,28],[62,0])
-        lbl.width = Tern(compact,rowWidth,180)
-        lbl.height = Tern(compact,26,54)
-        lbl.horizAlign = Tern(compact,"center","left")
-        lbl.font = ThemeFont(Tern(compact,18,24),true)
+        if compact
+            icon.translation = [Int((rowWidth-28)/2),13]
+            if focused then icon.translation = [6,13]
+            lbl.translation = [40,0]
+            lbl.width = rowWidth - 44
+            lbl.height = 54
+            lbl.horizAlign = "left"
+            lbl.font = ThemeFont(16,true)
+        else
+            icon.translation = [22,13]
+            lbl.translation = [62,0]
+            lbl.width = 180
+            lbl.height = 54
+            lbl.horizAlign = "left"
+            lbl.font = ThemeFont(24,true)
+        end if
     end for
 end sub
 sub RenderHeader()
@@ -2596,7 +2623,7 @@ sub RenderGrid()
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
-        if livePreviewLoading then m.activeLiveLoadingView = stateView
+        if m.gridState = "loading" then m.activeLiveLoadingView = stateView
         typeFilteredEmpty = false
         if nav.id = "search" and m.gridState = "empty" and m.rawItems <> invalid
             if m.rawItems.Count() > 0 and (m.searchTypeFilter = "movies" or m.searchTypeFilter = "series")
@@ -2607,7 +2634,15 @@ sub RenderGrid()
                 end for
             end if
         end if
+        ' El anfitrión declara lienzo lógico FHD; el rail y la retícula
+        ' ya están posicionados por RenderRail y RenderHeader.
+        railWidth = m.railLayoutWidth
+        if railWidth = invalid then railWidth = 300
+        gridOrigin = m.gridArea.translation
+        if gridOrigin = invalid then gridOrigin = [40, 250]
         stateView.CallFunc("PresentCatalogState", {
+            viewportWidth: 1920 - railWidth - gridOrigin[0] - 40
+            viewportHeight: 1080 - gridOrigin[1] - 40
             state: m.gridState
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id) and IsLiveSection(nav.id)
@@ -2848,7 +2883,13 @@ sub MakeTileGrid(isPoster as Boolean)
     tileH   = Tern(isPoster, POSTER_TILE_H(), CH_TILE_H())
     labelH  = TILE_LABEL_H()
     stepX   = TILE_W() + GRID_GAP()
-    if isPoster and m.railExtraContentWidth <> invalid then stepX += Int(m.railExtraContentWidth/(GRID_COLS()-1))
+    inset = 0
+    if isPoster
+        layout = CatalogPosterGridLayout(m.gridArea.translation, m.railLayoutWidth, VisRows())
+        tileH = layout.posterHeight
+        stepX = layout.stepX
+        inset = layout.inset
+    end if
     stepY   = tileH + labelH + GRID_GAP()
     cols    = GRID_COLS()
     firstIdx = m.rowOffset * cols
@@ -2857,6 +2898,7 @@ sub MakeTileGrid(isPoster as Boolean)
 
     navId = m.NAV[m.navIdx].id
     sig = navId + "|" + m.catIdx.ToStr() + "|" + SafeStr(m.vodFilter) + "|" + m.seriesMode.ToStr() + "|" + m.seriesContentId + "|" + m.rowOffset.ToStr() + "|" + m.items.Count().ToStr() + "|" + isPoster.ToStr()
+    sig += "|" + tileH.ToStr() + "|" + stepX.ToStr() + "|" + inset.ToStr()
     if m.renderedTiles <> invalid and m.renderedTiles.Count() > 0 and m.tileGridSignature = sig
         for each rt in m.renderedTiles
             focused = (m.region = "grid") and (rt.idx = m.gridIdx)
@@ -2879,7 +2921,7 @@ sub MakeTileGrid(isPoster as Boolean)
         row = Int(i / cols) - m.rowOffset
         focused = (m.region = "grid") and (i = m.gridIdx)
         tile = m.gridArea.CreateChild("Group")
-        tile.translation = [col * stepX, row * stepY]
+        tile.translation = [inset + col * stepX, inset + row * stepY]
 
         wrap = tile.CreateChild("Poster")
         wrap.uri = "pkg:/images/ui/card_white.9.png"
@@ -3805,9 +3847,11 @@ sub RenderVodDetail()
     else if m.vodDetailLoading
         indicator = g.CreateChild("LoadingIndicator")
         indicator.translation = [122, 745]
+        indicator.spinnerSize = 48 : indicator.centerWidth = 48 : indicator.centerHeight = 48
         indicator.control = "start"
         loading = g.CreateChild("Label")
-        loading.translation = [202, 763] : loading.width = 330 : loading.height = 40
+        loading.translation = [202, 745] : loading.width = 330 : loading.height = 48
+        loading.vertAlign = "center"
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub
@@ -4678,6 +4722,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    m.player.liveNavigationAvailable = false
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
@@ -4787,6 +4832,8 @@ sub RetireCodecWarning()
 end sub
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if idx < 0 or idx >= m.items.Count() then return
+    ' Sólo el catálogo Live posee los atajos de canal y guía.
+    m.player.liveNavigationAvailable = IsLiveSection(m.NAV[m.navIdx].id)
     if not m.recoveryInternal
         RecoveryCancel()
         m.recoveryTried = {}
@@ -5003,6 +5050,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
+    m.player.liveNavigationAvailable = false
     m.vodPlaybackScope = invalid
     if m.vodRetainedDetail <> invalid
         m.vodRetainedDetail = invalid
@@ -5665,12 +5713,14 @@ sub MaybeEnterPending()
     if m.gridState = "ready" and m.region = "nav" and m.navCursor = m.navIdx then EnterContent()
 end sub
 sub ShowSearchDialog()
+    if m.searchDlg <> invalid then return
     if m.searchViewScopeBound = true and m.searchViewScope <> CurrentWatchScope()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
     dlg = CreateObject("roSGNode", "KeyboardDialog")
-    dlg.title = "Buscar pelicula o serie (escribe y pulsa Buscar o Back)"
+    if dlg = invalid then return
+    dlg.title = "Buscar películas o series"
     dlg.buttons = ["Buscar", "Cancelar"]
     if HistorySearchSuggestions().Count() > 0 then dlg.buttons = ["Buscar", "Cancelar", "Desde tu historial"]
     m.searchHistoryRequested = false
@@ -5679,7 +5729,8 @@ sub ShowSearchDialog()
         dlg.text = m.lastSearch
         m.searchText = m.lastSearch
     end if
-    m.searchCancel = false
+    m.searchCancel = true
+    m.searchDecision = ""
     dlg.ObserveField("text", "OnSearchText")
     buttonObserved = dlg.ObserveField("buttonSelected", "OnSearchButton")
     closeObserved = dlg.ObserveField("wasClosed", "OnSearchClosed")
@@ -5707,28 +5758,38 @@ sub OnSearchButton(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
+    if m.searchDecision <> invalid and m.searchDecision <> "" then return
     idx = event.GetData()
     if idx = 2 and dlg.buttons.Count() > 2
         m.searchHistoryRequested = true
-    else if idx <> 0 and idx <> 1
+        m.searchDecision = "history"
+        m.searchCancel = false
+    else if idx = 0
+        m.searchDecision = "search"
+        m.searchCancel = false
+    else if idx = 1
+        m.searchDecision = "cancel"
+        m.searchCancel = true
+    else
         return
     end if
-    if idx = 1 then m.searchCancel = true   ' "Cancelar"
     dlg.close = true
 end sub
 sub OnSearchClosed(event as Object)
+    if event.GetData() <> true then return
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
     term = dlg.text
+    decision = m.searchDecision
     cancel = m.searchCancel
+    m.searchDecision = ""
     fromHistory = m.searchHistoryRequested = true
     m.searchHistoryRequested = false
     m.searchDlg = invalid
     dlg.UnobserveField("text")
     dlg.UnobserveField("buttonSelected")
     dlg.UnobserveField("wasClosed")
-    m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     target = m.searchTargetIdx
     m.searchTargetIdx = invalid
     if m.searchDialogScopeBound = true and m.searchDialogScope <> CurrentWatchScope()
@@ -5736,11 +5797,15 @@ sub OnSearchClosed(event as Object)
         return
     end if
     m.searchDialogScopeBound = false
-    if fromHistory and not cancel
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    if scene.dialog <> invalid and not dlg.IsSameNode(scene.dialog) then return
+    m.top.SetFocus(true)
+    if decision = "history" and fromHistory and not cancel
         ShowHistorySearchSuggestions(target)
         return
     end if
-    if not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
+    if decision = "search" and not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
 end sub
 
 sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = false as Boolean)
@@ -5937,8 +6002,20 @@ sub OnVodNextEpisodeChoice(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.vodDetailWarning = invalid then return
     if not dlg.IsSameNode(m.vodDetailWarning) then return
+    field = event.GetField()
+    value = event.GetData()
+    if field = "wasClosed"
+        if value <> true then return
+    else if field = "buttonSelected"
+        if value <> 0 and value <> 1 then return
+    else
+        return
+    end if
+    scene = m.top.GetScene()
+    dialogOwned = false
+    if scene <> invalid and scene.dialog <> invalid then dialogOwned = dlg.IsSameNode(scene.dialog) and dlg.wasClosed <> true
     choice = m.vodNextEpisodeChoice
-    accepted = event.GetField() = "buttonSelected" and event.GetData() = 1
+    accepted = field = "buttonSelected" and value = 1 and dialogOwned
     FinishVodNextEpisodeChoice(choice, accepted)
 end sub
 
@@ -6054,6 +6131,15 @@ sub OnVodEpisodeSeasonCancel(event as Object)
     sender = event.GetRoSGNode()
     if owner = invalid or sender = invalid then return
     if not owner.dialog.IsSameNode(sender) then return
+    field = event.GetField()
+    value = event.GetData()
+    if field = "wasClosed"
+        if value <> true then return
+    else if field = "buttonSelected"
+        if value <> 0 then return
+    else
+        return
+    end if
     FinishVodEpisodeSeasonRequest(owner, invalid)
 end sub
 

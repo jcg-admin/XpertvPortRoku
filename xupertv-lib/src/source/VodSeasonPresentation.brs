@@ -71,14 +71,43 @@ end sub
 
 function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic, detail = invalid as Dynamic, parentDetail = invalid as Dynamic) as Object
     episodes = []
-    fallback = ""
-    if Type(detail) = "roAssociativeArray" then fallback = imageFor(detail)
-    if fallback = "" and Type(parentDetail) = "roAssociativeArray" then fallback = imageFor(parentDetail)
-    if fallback = "" then fallback = imageFor(series)
+    ' Las fuentes de respaldo provienen exclusivamente de los padres
+    ' admitidos para esta solicitud; nunca de otra fila de catálogo.
+    fallbacks = []
+    seen = {}
+    seen.SetModeCaseSensitive()
+    parents = [{row:detail,kind:"season-fallback"},{row:parentDetail,kind:"title-fallback"},{row:series,kind:"series-fallback"}]
+    for each parent in parents
+        if Type(parent.row) = "roAssociativeArray" and admitRow(parent.row)
+            art = imageFor(parent.row)
+            if art <> "" and not seen.DoesExist(art)
+                seen[art] = true
+                fallbacks.Push({fileUrl:art,fileType:parent.kind})
+            end if
+        end if
+    end for
     for each episode in rows
         if Type(episode) = "roAssociativeArray" and validId(episode.contentId) and admitRow(episode)
-            if imageFor(episode) = "" then episode.posterUrl = fallback
-            episodes.Push(episode)
+            projected = {}
+            projected.Append(episode)
+            own = imageFor(episode)
+            if own = "" and fallbacks.Count() > 0 then projected.posterUrl = fallbacks[0].fileUrl
+            if fallbacks.Count() > 0
+                candidates = []
+                if Type(episode.posterList) = "roArray"
+                    ' Reservar hasta tres entradas al final sin aumentar
+                    ' el presupuesto preexistente de 64 filas inspeccionadas.
+                    for each candidate in episode.posterList
+                        if candidates.Count() >= 64 - fallbacks.Count() then exit for
+                        candidates.Push(candidate)
+                    end for
+                end if
+                for each fallback in fallbacks
+                    if fallback.fileUrl <> own and fallback.fileUrl <> projected.posterUrl then candidates.Push(fallback)
+                end for
+                if candidates.Count() > 0 then projected.posterList = candidates
+            end if
+            episodes.Push(projected)
         end if
     end for
     return episodes

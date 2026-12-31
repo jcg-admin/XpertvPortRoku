@@ -43,6 +43,11 @@ code.push(...theme.split("\n").filter(line => /^function (THEME_|POSTER_TILE_H|C
 code.push(theme.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0]);
 code.push(...["LivePreviewOwnerFixture.brs", "check_value.brs"].map(name =>
   readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")));
+code.push(`function IncludeLiveDesignFocus() as Boolean\nreturn ${mode?.startsWith("design-focus-") ?? false}\nend function`);
+code.push(`function IncludeLiveNavigationOwner() as Boolean
+return ${mode?.startsWith("navigation-owner-") ?? false}
+end function`);
+code.push(`function IncludeLiveDialogOwnership() as Boolean\nreturn ${mode?.startsWith("dialog-owner-") ?? false}\nend function`);
 const work = mkdtempSync(join(tmpdir(), "xpr-live-preview-owner-"));
 try {
   const program = join(work, "Probe.brs");
@@ -52,8 +57,29 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(41).fill("PASS"));
+  if (mode === "design-focus-red") {
+    const rows = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})/gm)];
+    assert.equal(rows.length,48);
+    assert.deepEqual(rows.filter(row=>row[1]==="FAIL").map(row=>JSON.parse(row[2]).label),[
+      "Primary action has a single rectangular control focus",
+      "Focused channel row owns one rectangular control focus",
+      "Focused favorite uses the same rectangular focus component",
+      "Search control uses a rectangular focus component",
+    ]);
+    assert.match(result.stdout,/^FAILURES= 4\s*$/m);
+  } else if (mode === "dialog-owner-red") {
+    const rows = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})/gm)];
+    assert.equal(rows.length,43);
+    assert.deepEqual(rows.filter(row=>row[1]==="FAIL").map(row=>JSON.parse(row[2]).label),[
+      "Nonterminal keyboard notification cannot retire the active owner",
+      "Replaced keyboard cannot steal focus or commit stale filter",
+    ]);
+    assert.match(result.stdout,/^FAILURES= 2\s*$/m);
+    process.exitCode = 0;
+  } else {
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "design-focus-green" ? 48 : mode === "dialog-owner-green" ? 43 : mode === "navigation-owner-green" ? 44 : 41).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+  }
 } finally {
   rmSync(work, {recursive:true, force:true});
 }

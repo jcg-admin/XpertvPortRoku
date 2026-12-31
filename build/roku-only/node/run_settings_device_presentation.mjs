@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "capability-red"].includes(phase));
 const read = path => readFileSync(join(source, path), "utf8");
 function routine(code, name) {
   const match = code.match(new RegExp("^(function|sub) " + name +
@@ -21,7 +21,7 @@ const utilities = read("source/ChannelUtilities.brs");
 const work = mkdtempSync(join(tmpdir(), "xpr-device-presentation-"));
 try {
   const program = join(work, "probe.brs");
-  writeFileSync(program, [
+  const legacy = [
     routine(screen, "OnSettingsShown").replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()"),
     routine(screen, "CodecMarkColor"),
     ...["Hardware_Mark", "HardwareSupportStatusText"].map(name => routine(hardware, name)),
@@ -30,7 +30,9 @@ try {
     read("source/SettingsCodecPresentation.brs"),
     fixture("SettingsDevicePresentationTests.brs"),
     fixture("check_value.brs")
-  ].join("\n"));
+  ];
+  if (phase !== "capability-red") {
+  writeFileSync(program,legacy.join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -56,6 +58,21 @@ try {
   ];
   assert.deepEqual(layout, Array(3).fill(phase === "green"));
   console.log("DEVICE_LAYOUT " + layout.map(ok => ok ? "PASS" : "FAIL").join(" "));
+  }
+  if (phase !== "red") {
+    writeFileSync(program, [...["Hardware_Decode","Hardware_CodecSupported","Hardware_VariantSupported","HardwareSupportStatusText"].map(name=>routine(hardware,name)),
+      routine(hardware,"Hardware_Detect").replace('CreateObject("roDeviceInfo")',"ProbeDevice()"),
+      routine(utilities,"SafeStr"),read("source/SettingsCodecPresentation.brs"),
+      fixture("SettingsCapabilityBoundaryTests.brs"),fixture("check_value.brs")].join("\n"));
+    const result = runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});
+    assert.ifError(result.error);
+    assert.equal(result.status,0,result.stderr);
+    assert.equal(result.stderr,"");
+    process.stdout.write(result.stdout);
+    const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(([,state])=>state);
+    assert.equal(outcomes.length,15);
+    assert.equal(outcomes.filter(state=>state==="FAIL").length,phase==="capability-red"?8:0);
+  }
 } finally {
   rmSync(work, {recursive:true, force:true});
 }

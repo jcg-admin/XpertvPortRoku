@@ -24,6 +24,11 @@ sub FlashAV(message as String)
     m.flashes++
 end sub
 sub RetireVodWatchdog()
+    m.vodWatchTimer = invalid
+end sub
+sub ArmVodWatchdog(kind as String)
+    m.armRequests.Push(kind)
+    m.vodWatchTimer = {watchKind:kind,vodGeneration:m.vodGen,playbackAttempt:m.audioMenuPlaybackSerial}
 end sub
 sub SetVodPlaybackState(state as String)
     m.vodPlaybackState=state
@@ -45,6 +50,9 @@ sub ArrangePause()
     m.vodPlaybackState="PLAYBACK_PLAYING"
     m.vodGen=5
     m.audioMenuPlaybackSerial=6
+    m.vodRetryProgress={generation:5,attempt:6,position:30}
+    m.vodWatchTimer=invalid
+    m.armRequests=[]
     m.videoStateHasNoticeEpoch=true
     m.menuOpen=false
     m.uiPaused=false
@@ -72,6 +80,7 @@ sub Main()
     check_value("Physical resume does not claim playback before notice",true,m.video.control="resume" and m.uiPaused and m.flashes=1)
     DeliverState("playing",4)
     check_value("Current playing notice confirms resume",true,not m.uiPaused and m.notice="Reproduciendo" and m.flashes=2)
+    check_value("Established playback does not request a startup deadline on resume",0,m.armRequests.Count())
     ArrangePause()
     m.video.state="none"
     SendPauseToggle()
@@ -82,5 +91,12 @@ sub Main()
     m.video.control="fixture-marker"
     SendPauseToggle()
     check_value("New attempt is not blocked by retired pending command","pause",m.video.control)
+    ArrangePause()
+    m.vodRetryProgress=invalid
+    SendPauseToggle()
+    DeliverState("paused",4)
+    SendPauseToggle()
+    DeliverState("playing",4)
+    check_value("Unconfirmed playback resume requests one owned startup deadline",true,m.armRequests.Count()=1 and m.armRequests[0]="startup" and m.vodWatchTimer.vodGeneration=m.vodGen and m.vodWatchTimer.playbackAttempt=m.audioMenuPlaybackSerial)
     print "FAILURES=";m.failures
 end sub

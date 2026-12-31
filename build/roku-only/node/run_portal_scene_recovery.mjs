@@ -1,3 +1,4 @@
+import {readPortalSource} from "./portal_source_locator.mjs";
 /** Verifica parser y cooldown productivos, con registro, escena y reloj dobles. */
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
@@ -7,7 +8,7 @@ import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
 assert.ok(["red", "green", "shape-red", "shape-green", "blank-red", "blank-green", "boundary-baseline", "boundary-green", "signal-owner", "cooldown-storage-red", "cooldown-storage-green"].includes(phase));
-const source = (path) => readFileSync(join(sourceRoot, "source", path), "utf8");
+const source = (path) => readPortalSource(sourceRoot, path);
 const extract = (text, name) => text.match(new RegExp("^function " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"))?.[0];
 const signalOwner = phase === "signal-owner";
 const boundary = phase.startsWith("boundary-");

@@ -3,6 +3,8 @@
   <interface>
     <field id="control" type="string" alias="busySpinner.control" />
     <field id="spinnerSize" type="float" value="0" onChange="OnSpinnerSizeChanged" />
+    <field id="centerWidth" type="float" value="0" onChange="OnSpinnerSizeChanged" />
+    <field id="centerHeight" type="float" value="0" onChange="OnSpinnerSizeChanged" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/LoadingIndicator.brs" />
   <children>

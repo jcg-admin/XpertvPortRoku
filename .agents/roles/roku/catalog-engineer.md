@@ -4,7 +4,7 @@
 - **Activación:** Paginación, búsqueda, filtros, caché o filas.
 - **Contrato y rutas:** usa [la plantilla](../../context/assignment-template.md).
   Anota revisión, responsable, pruebas y rutas exclusivas. Punto de partida:
-  `xupertv-roku/components/HomeScreen.brs`; no reserva por sí solo ese archivo ni sus consumidores.
+  `xupertv-lib/src/components/HomeScreen/HomeScreen.brs`; no reserva por sí solo ese archivo ni sus consumidores.
 - **Procedimientos:** [test-driven-development](../../skills/test-driven-development/SKILL.md), [behavioral-characterization](../../skills/behavioral-characterization/SKILL.md).
 - **Referencia/verificación:** `tests/roku/GridDirectionTests.brs`. Identifica los casos dirigidos y
   registra revisión, entorno, comando, resultado y límites.

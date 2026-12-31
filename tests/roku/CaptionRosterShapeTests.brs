@@ -100,6 +100,7 @@ sub Main()
     if CheckCaptionRemember() then CheckCaptionRememberedRequest()
     if CheckCaptionOverride() then CheckNativeCaptionOverride()
     if CheckCaptionRosterConfirmation() then CheckNativeCaptionRosterConfirmation()
+    if CheckSameLanguageCaptions() then CheckEqualLanguageCaptions()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -322,4 +323,16 @@ sub CheckNativeCaptionRosterConfirmation()
     m.video.subtitleTrack = "new-spa"
     OnCaptionProjectionChanged(MakeCaptionNotice(m.video,"availableSubtitleTracks","",31))
     check_value("Repeated successor caption roster does not request another track", "new-spa", m.video.subtitleTrack)
+end sub
+
+sub CheckEqualLanguageCaptions()
+    m.vodSubs = []
+    m.subLangIdx = -1
+    m.nativeSubTrack = "cc-b"
+    m.video.globalCaptionMode = "On"
+    m.video.currentSubtitleTrack = "cc-b"
+    m.video.availableSubtitleTracks = [{Track:"cc-a",Language:"es"},{Track:"cc-b",Language:"es"}]
+    picks = GetSubChoices()
+    check_value("Same language caption identities stay independent", true, picks.Count() = 3 and picks[1].trackId = "cc-a" and picks[2].trackId = "cc-b" and not picks[1].active and picks[2].active)
+    check_value("Equal native caption labels are visually distinguishable", true, picks[1].label = "es (CC) · Pista 1" and picks[2].label = "es (CC) · Pista 2")
 end sub

@@ -108,9 +108,9 @@ brs_cli=$tools/brs/node_modules/brs/bin/cli.js
 printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 # Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
 portal_source=$work/portal
-mkdir -p "$portal_source/components" "$portal_source/source"
+mkdir -p "$portal_source/components" "$portal_source/source/PortalService"
 for member in components/MainScene.brs components/PortalRetrySchedule.brs \
-    source/ChannelUtilities.brs source/PortalSessionState.brs source/AppTitleVersionLabel.brs \
+    source/ChannelUtilities.brs source/PortalService/PortalSessionState.brs source/AppTitleVersionLabel.brs \
     source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
@@ -119,7 +119,7 @@ printf '%s\n' 'Directed Roku Portal activation checks passed (separate library c
 "$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" ack
 "$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" scope-recovery
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
-"$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalSessionState.brs" green
+"$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalService/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
 for phase in boundary-green signal-owner cooldown-storage-green; do
     "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"
@@ -161,6 +161,10 @@ run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_overlay_focus green
 run_directed run_live_preview_owner green
+run_directed run_live_preview_owner dialog-owner-green
+run_directed run_live_preview_owner design-focus-green
+run_directed run_live_preview_owner navigation-owner-green
+run_directed run_live_remote_navigation guide-focus-green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
 "$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
@@ -196,6 +200,8 @@ run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
 run_directed run_vod_watchdog mature-recovery-green
+run_directed run_vod_watchdog first-advance-green
+run_directed run_vod_resume_osd green
 run_directed run_vod_watchdog buffer-position-green
 run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
@@ -217,9 +223,11 @@ run_directed run_vod_retained_detail green
 run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
 run_directed run_retained_episode_list green
+run_directed run_retained_episode_list retained-identity-green
 run_directed run_composite_vod_journey green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green
+run_directed run_vod_episode_navigation episode-modal-green
 run_directed run_vod_near_end_notice green
 run_directed run_vod_near_end_notice rebuffer-green
 run_directed run_vod_next_episode_preference green
@@ -234,9 +242,11 @@ run_directed run_home_continue_watching green
 run_directed run_home_continue_watching overview-return
 run_directed run_home_continue_watching legacy-descriptor-green
 run_directed run_home_continue_watching remove-progress
+run_directed run_home_progress_readback green
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore inflight
+run_directed run_search_navigation_restore keyboard-confirmation-green
 run_directed run_search_scope_return green
 run_directed run_vod_progress_projection green
 run_directed run_episode_observer_owner green
@@ -260,11 +270,16 @@ printf '%s\n' 'Directed Roku Portal search observer retirement'
 printf '%s\n' 'Directed Roku first-page partial recovery'
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" partial-group-green
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" openable-id-green
 run_directed run_catalog_poster_shape episode-art-green
+run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-green
 "$node" build/roku-only/node/run_vod_metadata.mjs "$brs_cli" genre-malformed-green
 run_directed run_vod_season_ids artwork-green
+run_directed run_vod_season_ids art-chain-green
+run_directed run_vod_season_ids search-composite
 run_directed run_vod_season_ids season-order-green
 run_directed run_vod_season_ids episode-order
 run_directed run_vod_season_ids horizontal-rail
@@ -293,7 +308,10 @@ run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
 run_directed run_vod_detail_poster reuse
 run_directed run_vod_detail_poster deadline
+"$node" build/roku-only/node/run_vod_detail_loading.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs"
 run_directed run_episode_artwork_state green
+run_directed run_episode_artwork_state art-chain-load
 printf '%s\n' 'Directed Roku grouped recommendations'
 "$node" build/roku-only/node/run_vod_partial_page.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" recommend-green

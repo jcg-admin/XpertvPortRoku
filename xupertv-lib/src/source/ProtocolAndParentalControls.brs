@@ -97,7 +97,7 @@ function v4a10() as Boolean
     return false
 end function
 function v4a11(pin as String) as Boolean
-    if Len(pin) <> 4 then return false
+    if Len(pin) <> 4 or not ValidParentalCounter(pin) or ParentalStorageUnavailable() then return false
     di = CreateObject("roDeviceInfo")
     salt = ""
     if di <> invalid then salt = di.GetRandomUUID().Replace("-", "")
@@ -117,13 +117,23 @@ function PersistParentalPin(reg as Dynamic, salt as String, hash as String) as B
     if saved then saved = reg.Write("pin_hash", hash)
     if saved then saved = reg.Write("pin_version", "2")
     if saved and reg.Exists("adult_pin") then saved = reg.Delete("adult_pin")
+    expected = {pin_salt:salt,pin_hash:hash,pin_version:"2"}
+    if saved then saved = ParentalPinFieldsMatch(reg,fields,expected)
     if saved then saved = reg.Flush()
+    if saved then saved = ParentalPinFieldsMatch(reg,fields,expected)
     if saved then return true
     ' No confirmar una escritura parcial. Restaurar la configuración anterior.
-    RestoreParentalPinFields(reg, fields, previous)
+    if not RestoreParentalPinFields(reg,fields,previous) then MarkParentalStorageUnavailable()
     return false
 end function
-sub RestoreParentalPinFields(reg as Object, fields as Object, previous as Object)
+function ParentalPinFieldsMatch(reg as Object, fields as Object, expected as Object) as Boolean
+    for each key in fields
+        if reg.Exists(key) <> expected.DoesExist(key) then return false
+        if expected.DoesExist(key) and reg.Read(key) <> expected[key] then return false
+    end for
+    return true
+end function
+function RestoreParentalPinFields(reg as Object, fields as Object, previous as Object) as Boolean
     restored = true
     for each key in fields
         if previous.DoesExist(key)
@@ -133,8 +143,11 @@ sub RestoreParentalPinFields(reg as Object, fields as Object, previous as Object
         end if
     end for
     ' Nunca confirmar una restauración parcial en almacenamiento persistente.
-    if restored then reg.Flush()
-end sub
+    if restored then restored = ParentalPinFieldsMatch(reg,fields,previous)
+    if restored then restored = reg.Flush()
+    if restored then restored = ParentalPinFieldsMatch(reg,fields,previous)
+    return restored
+end function
 function v4a12(pin as String) as Boolean
     if v4a13() > 0 then return false
     if not v4a10() then return false

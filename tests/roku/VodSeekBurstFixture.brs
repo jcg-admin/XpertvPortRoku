@@ -47,6 +47,7 @@ sub ArrangeSeek()
     m.menuOpen=false
     m.autoAudioPicked=true
     m.vodManualSeek=invalid
+    m.vodPostSeekSample=invalid
     m.vodRetryProgress=invalid
     m.observed=0
 end sub
@@ -93,6 +94,9 @@ sub Main()
     m.vodManualSeek.issuedAt=CreateObject("roDateTime").AsSeconds()-4
     DeliverPosition(21)
     check_value("Expiry notice does not fabricate confirmed progress",true,m.vodRetryProgress=invalid and m.vodManualSeek=invalid)
+    if CheckPostSeekObservation() then CheckPostSeekAdvance()
+    if CheckPostSeekObservation() then CheckNearEndSeekBurst()
+    if CheckPostSeekSwitch() then CheckSourceSwitchAfterLanding()
     if CheckSeekIntervals() then CheckSeekIntervalCommands()
     if CheckSeekIntervalStorage() then CheckSeekIntervalRegistry()
     print "FAILURES=";m.failures
@@ -172,4 +176,67 @@ sub CheckSeekIntervalRegistry()
     check_value("Failed first save does not leave changed preference",true,not SaveSeekIntervalPreference(60) and SeekIntervalPreference()=15)
     m.seekRegistry=invalid
     check_value("Unavailable storage defaults without accepting write",true,SeekIntervalPreference()=15 and not SaveSeekIntervalPreference(60))
+end sub
+
+sub CheckPostSeekAdvance()
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    DeliverPosition(35)
+    DeliverPosition(35)
+    check_value("Duplicate landing cannot confirm native retry progress",true,m.vodRetryProgress=invalid and m.observed=0)
+    DeliverPosition(36)
+    check_value("Following advance confirms exact current position",true,m.vodRetryProgress.position=36)
+    for each waitState in ["paused","buffering"]
+        ArrangeSeek()
+        m.video.state=waitState
+        m.video.control=waitState
+        SendSeek("seekfwd")
+        DeliverPosition(35)
+        DeliverPosition(36)
+        m.video.state="playing"
+        DeliverPosition(36)
+        check_value(waitState + " position readback is not playback advance after resume",true,m.vodRetryProgress=invalid and m.observed=0 and m.video.control=waitState)
+        DeliverPosition(37)
+        check_value(waitState + " recovery accepts owned advance",true,m.vodRetryProgress.position=37)
+    end for
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    m.vodManualSeek.issuedAt=CreateObject("roDateTime").AsSeconds()-4
+    DeliverPosition(21)
+    DeliverPosition(21)
+    check_value("Repeated expired seek observation cannot seed retry progress",true,m.vodRetryProgress=invalid and m.observed=0)
+    DeliverPosition(22)
+    check_value("Natural advancement after expiration can seed current progress",true,m.vodRetryProgress.position=22)
+    ArrangeSeek()
+    SendSeek("seekfwd")
+    DeliverPosition(35)
+    m.audioMenuPlaybackSerial++
+    DeliverPosition(10)
+    check_value("Previous attempt post-seek sample cannot block successor observations",true,m.vodRetryProgress.position=10 and m.vodRetryProgress.attempt=m.audioMenuPlaybackSerial)
+end sub
+
+sub CheckSourceSwitchAfterLanding()
+    ArrangeSeek()
+    DeliverPosition(20)
+    SendSeek("seekfwd")
+    DeliverPosition(35)
+    DeliverPosition(35)
+    check_value("Quality or TS audio successor uses last confirmed time after landing",20,VodSourceSwitchPosition())
+    DeliverPosition(36)
+    check_value("A source change can use actual post-seek advance",36,VodSourceSwitchPosition())
+end sub
+
+sub CheckNearEndSeekBurst()
+    for each waitState in ["paused","buffering"]
+        ArrangeSeek()
+        m.video.state=waitState
+        m.video.control=waitState
+        m.video.position=110
+        SendSeek("seekfwd")
+        check_value(waitState + " seek clamps to last safe position",118,m.video.seek)
+        SendSeek("seekfwd")
+        check_value(waitState + " repeated forward at the clamp preserves target and intent",true,m.video.seek=118 and m.vodManualSeek.target=118 and m.video.control=waitState)
+        SendSeek("seekback")
+        check_value(waitState + " reversal uses pending destination without resuming",true,m.video.seek=103 and m.video.control=waitState)
+    end for
 end sub

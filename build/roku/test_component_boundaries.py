@@ -36,6 +36,22 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.write("xupertv-lib/src/components/SetupScreen.xml",
                    b'<component name="SetupScreen" extends="Group"><children>'
                    b'<Poster uri="pkg:/images/jglcustoms_logo.png"/></children></component>')
+        self.catalog = "components/CatalogStateView/CatalogStateView"
+        self.catalog_xml = "xupertv-lib/src/" + self.catalog + ".xml"
+        self.write("xupertv-lib/src/" + self.catalog + ".brs", b"sub PresentCatalogState(model as Object)\nend sub")
+        self.xml(self.catalog_xml, "CatalogStateView", "Group", "pkg:/" + self.catalog + ".brs")
+        self.portal = "components/PortalService/"
+        self.portal_private = ["PortalRequestTask", "PortalResponsePolicy",
+                               "PortalAttemptBudget", "PortalRequestCandidates"]
+        self.portal_shared = [self.portal + name + ".brs" for name in ("PortalApi", "PortalRouting")]
+        self.portal_shared += ["source/PortalService/" + name + ".brs" for name in (
+            "PortalSessionState", "PortalIdentityHelpers"
+        )]
+        for member in self.portal_shared + [self.portal + name + ".brs" for name in self.portal_private]:
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        self.xml("xupertv-lib/src/" + self.portal + "PortalRequestTask.xml",
+                 "PortalRequestTask", "Task",
+                 *("pkg:/" + self.portal + name + ".brs" for name in self.portal_private))
         self.head = self.commit("Create fixture layout")
 
     def git(self, *args):
@@ -112,3 +128,61 @@ class ComponentBoundaryTest(unittest.TestCase):
         (self.root / ("xupertv-lib/src/" + self.task)).unlink()
         with self.assertRaisesRegex(ValueError, "Missing.*Bridge"):
             verify_component_boundaries(self.commit("Remove co-located task script"))
+
+    def test_catalog_state_requires_independent_owner(self):
+        old = "xupertv-lib/src/components/HomeScreen/CatalogStateView/CatalogStateView"
+        for suffix in (".xml", ".brs"):
+            current = self.root / ("xupertv-lib/src/" + self.catalog + suffix)
+            destination = self.root / (old + suffix)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            current.rename(destination)
+        self.xml(old + ".xml", "CatalogStateView", "Group",
+                 "pkg:/components/HomeScreen/CatalogStateView/CatalogStateView.brs")
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Reintroduce HomeScreen ownership"))
+
+    def test_catalog_state_script_not_imported_by_consumers(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.catalog + ".brs")
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Bypass CatalogStateView node contract"))
+
+    def test_catalog_state_requires_single_complete_component(self):
+        (self.root / self.catalog_xml).unlink()
+        with self.assertRaisesRegex(ValueError, "CatalogStateView"):
+            verify_component_boundaries(self.commit("Remove CatalogStateView declaration"))
+
+    def test_portal_rejects_obsolete_service_member(self):
+        self.write("xupertv-lib/src/source/PortalRouting.brs", b"duplicated obsolete script")
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Reintroduce dispersed routing"))
+
+    def test_portal_rejects_missing_service_member(self):
+        (self.root / "xupertv-lib/src/source/PortalService/PortalSessionState.brs").unlink()
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Remove session owner"))
+
+    def test_portal_rejects_import_of_private_transport(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 "pkg:/" + self.portal + "PortalAttemptBudget.brs")
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Borrow private transport policy"))
+
+    def test_portal_rejects_changed_task_type(self):
+        self.xml("xupertv-lib/src/" + self.portal + "PortalRequestTask.xml",
+                 "PortalRequestTask", "Group",
+                 *("pkg:/" + self.portal + name + ".brs" for name in self.portal_private))
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Change transport execution boundary"))
+
+    def test_portal_shared_dependencies_allow_explicit_consumers(self):
+        self.xml(self.player, "VideoPlayer", "Group", "pkg:/" + self.factory,
+                 *("pkg:/" + member for member in self.portal_shared))
+        proof = verify_component_boundaries(self.commit("Import shared Portal dependencies"))
+        self.assertEqual(proof["portal_service_boundary"], "PASS")
+
+    def test_portal_session_stays_in_global_source_scope(self):
+        path = self.root / "xupertv-lib/src/source/PortalService/PortalSessionState.brs"
+        path.rename(self.root / ("xupertv-lib/src/" + self.portal + path.name))
+        with self.assertRaisesRegex(ValueError, "PortalService"):
+            verify_component_boundaries(self.commit("Hide shared session from source scope"))

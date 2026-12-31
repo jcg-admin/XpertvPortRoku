@@ -6,6 +6,7 @@ function GetSubChoices() as Object
     return [{kind:"off",label:"Off",active:true},{label:"SRT"}]
 end function
 function GetQualityChoices() as Object
+    if m.qualityRows <> invalid then return m.qualityRows
     return [{label:"720p"},{label:"1080p HDMI",shortLabel:"1080p",active:true}]
 end function
 function ScreenFormats() as Object
@@ -64,6 +65,7 @@ sub Main()
     end if
     if m.checkEffectiveSummary then CheckEffectiveAudioSummary()
     if m.checkDirectLiveMenu then CheckDirectLiveMenu()
+    if m.checkQualitySingle then CheckSingleQualityMenu()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -152,4 +154,17 @@ sub CheckDirectLiveMenu()
     end for
     check_value("Direct Live exposes only implemented audio caption display favorite exit actions","audio,subs,screen,fav,exit",ids.Join(","))
     check_value("Direct Live exit returns to its origin instead of advertising guide",true,rows[rows.Count()-1].id="exit" and rows[rows.Count()-1].val="Volver" and rows.Count()=5)
+end sub
+
+sub CheckSingleQualityMenu()
+    m.menuMode = "vod"
+    m.qualityRows = [{kind:"variant",shortLabel:"720p",label:"720p (Única disponible)",active:true}]
+    rows = BuildPlayerMenuRows()
+    check_value("Singleton quality is informative rather than selectable", true, rows[1].val = "720p (Única disponible)" and not rows[1].hasSub)
+    m.qualityRows = [{kind:"pending",label:"Actualizando calidad…",active:false}]
+    rows = BuildPlayerMenuRows()
+    check_value("Pending quality has no unsupported submenu", true, rows[1].val = "Actualizando calidad…" and not rows[1].hasSub)
+    m.qualityRows = [{kind:"variant",shortLabel:"720p",active:true},{kind:"variant",shortLabel:"480p",active:false}]
+    rows = BuildPlayerMenuRows()
+    check_value("Multiple alternatives preserve the actual selection route", true, rows[1].val = "720p (2 disp.)" and rows[1].hasSub)
 end sub

@@ -23,6 +23,14 @@ COMPONENT_LOCATIONS = {
     "components/Tasks/BridgeTask.brs": BRIDGE_TASK,
     "components/Tasks/BridgeTask.xml": BRIDGE_XML,
     "components/Tasks/PortalRequestTask.brs": "components/portal/PortalRequestTask.brs",
+    "components/Tasks/PortalRequestTask.xml": "components/portal/PortalRequestTask.xml",
+    "components/portal/PortalRequestTask.brs": "components/PortalService/PortalRequestTask.brs",
+    "components/portal/PortalRequestTask.xml": "components/PortalService/PortalRequestTask.xml",
+    **{f"source/{name}.brs": f"components/PortalService/{name}.brs"
+       for name in ("PortalApi", "PortalRouting", "PortalAttemptBudget",
+                    "PortalRequestCandidates", "PortalResponsePolicy")},
+    **{f"source/{name}.brs": f"source/PortalService/{name}.brs"
+       for name in ("PortalSessionState", "PortalIdentityHelpers")},
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",

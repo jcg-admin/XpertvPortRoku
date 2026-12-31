@@ -91,6 +91,7 @@ sub Main()
         CheckFilteredCatalogCopy()
         CheckSearchTypeEmptyCopy()
         CheckLiveLoadingLayout()
+        if IncludeViewportEntry() then CheckEffectiveCatalogViewport()
     end if
     print "FAILURES=";m.failures
 end sub
@@ -178,4 +179,46 @@ sub CheckSearchTypeEmptyCopy()
     PresentCatalogState(m.gridArea.children[0].config)
     check_value("No returned search rows are not mislabeled as type-filtered", true, HasLabel(m.top, "Sin resultados de búsqueda") and not HasLabel(m.top, "Sin coincidencias con el tipo actual"))
     m.searchTypeFilter = "all"
+end sub
+
+sub CheckEffectiveCatalogViewport()
+    m.NAV = [{id:"vod"}] : m.navIdx = 0
+    m.gridState = "empty" : m.rawItems = []
+    m.gridArea.translation = [40, 250]
+    m.railLayoutWidth = 300
+    RenderGrid()
+    config = m.gridArea.children[0].config
+    check_value("Expanded rail provides exact safe content dimensions", true, config.viewportWidth = 1540 and config.viewportHeight = 790)
+    m.railLayoutWidth = 152
+    RenderGrid()
+    config = m.gridArea.children[0].config
+    check_value("Compact rail provides its expanded content width", true, config.viewportWidth = 1688 and config.viewportHeight = 790)
+    for each width in [1540, 1688]
+        m.top = NewVisual("CatalogStateView")
+        PresentCatalogState({state:"empty", viewportWidth:width, viewportHeight:790, isHistory:false, isFavorites:false})
+        group = m.top.children[0]
+        check_value("Empty title and badge use the effective viewport center", true, group.children[2].width = width and group.children[0].translation[0] * 2 + group.children[0].width = width)
+        PresentCatalogState({state:"error", viewportWidth:width, viewportHeight:790, isLive:false,errorDetail:"Synthetic error"})
+        group = m.top.children[0]
+        check_value("Error and retry use the effective viewport center", true, group.children[2].width = width and group.children[6].translation[0] * 2 + group.children[6].width = width)
+    end for
+    m.gridState = "loading"
+    RenderGrid()
+    owner = m.gridArea.children[0]
+    ClearGridArea()
+    check_value("Non-Live loading retires its owner before removing the grid", true, owner.config.state = "clear")
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState({state:"loading", viewportWidth:1540, viewportHeight:790,tileHeight:POSTER_TILE_H(),visibleRows:2})
+    row = m.top.children[GRID_COLS() * 2]
+    spinner = m.liveLoadingIndicator
+    lastSkeleton = m.top.children[GRID_COLS() * 2 - 1]
+    check_value("Catalog loading centers on its viewport and bounds the last skeleton", true, row.translation[0] = 770 and row.translation[1] = 395 and lastSkeleton.translation[0] + lastSkeleton.width <= 1540 and lastSkeleton.translation[1] + lastSkeleton.height <= 790)
+    PresentCatalogState({state:"clear"})
+    check_value("Catalog clear stops the owned spinner", true, spinner.control = "stop" and m.top.children.Count() = 0)
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState({state:"loading", isLive:true, viewportWidth:1580, viewportHeight:1040})
+    panel = m.top.children[0]
+    row = panel.children[1]
+    check_value("Live loading centers in the actual preview video footprint", true, row.translation[0] = 522 and row.translation[1] = 294 and panel.translation[0] = 40 and panel.translation[1] = 146)
+    check_value("Live loading uses a bounded spinner, without an opaque loading bar", true, row.children[0].spinnerSize = 48 and panel.children[0].color = "0x00000000")
 end sub

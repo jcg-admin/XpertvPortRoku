@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green", "envelope-red", "envelope-green", "conflict-green", "privacy-green", "registration-red", "registration-green", "decoded-registration", "setup-keys"].includes(phase));
+assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green", "envelope-red", "envelope-green", "conflict-green", "privacy-green", "registration-red", "registration-green", "decoded-registration", "setup-keys", "startup-budget-red"].includes(phase));
 const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
@@ -15,7 +15,7 @@ if (scene.includes("sub RetireOwnedPlaybackContext(")) names.push("RetireOwnedPl
 if (phase !== "red") names.push("OnRenewSnToken");
 if (scene.includes("sub RetirePortalSetupWork(")) names.push("RetirePortalSetupWork");
 const bodies = [...names.map(extract), retry];
-if (phase === "setup-keys") bodies.push(scene.match(/^function onKeyEvent\([^\n]*\)[\s\S]*?^end function/m)?.[0]);
+if (phase === "setup-keys" || phase === "startup-budget-red") bodies.push(scene.match(/^function onKeyEvent\([^\n]*\)[\s\S]*?^end function/m)?.[0]);
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-setup-ownership-"));
 try {
@@ -24,7 +24,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalSetupOwnershipTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-") + "\n    m.checkEnvelopeDiagnosis = " + phase.startsWith("envelope-") + "\n    m.checkConflictDiagnosis = " + (phase === "conflict-green") + "\n    m.checkPrivateError = " + (phase === "privacy-green") + "\n    m.checkRegistration = " + phase.startsWith("registration-") + "\n    m.checkDecodedRegistration = " + (phase === "decoded-registration") + "\n    m.checkSetupKeys = " + (phase === "setup-keys"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-") + "\n    m.checkEnvelopeDiagnosis = " + phase.startsWith("envelope-") + "\n    m.checkConflictDiagnosis = " + (phase === "conflict-green") + "\n    m.checkPrivateError = " + (phase === "privacy-green") + "\n    m.checkRegistration = " + phase.startsWith("registration-") + "\n    m.checkDecodedRegistration = " + (phase === "decoded-registration") + "\n    m.checkSetupKeys = " + (phase === "setup-keys" || phase === "startup-budget-red"))),
   ].join("\n"));
   const result = runDirectedBrs(interpreter, ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -41,7 +41,7 @@ try {
   if (phase === "privacy-green") expected.push("PASS", "PASS");
   if (phase.startsWith("registration-")) expected.push(...Array(4).fill(phase === "registration-red" ? "FAIL" : "PASS"));
   if (phase === "decoded-registration") expected.push(...Array(2).fill("PASS"));
-  if (phase === "setup-keys") expected.push(...Array(14).fill("PASS"));
+  if (phase === "setup-keys" || phase === "startup-budget-red") expected.push(...Array(17).fill("PASS"), ...Array(3).fill(phase === "startup-budget-red" ? "FAIL" : "PASS"), "PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   if (phase === "setup-keys") {
     const setup = readFileSync(join(dirname(sceneFile), "SetupScreen.xml"), "utf8");

@@ -42,10 +42,21 @@ class VodControlOverlayTest(unittest.TestCase):
                                 bounds(self.node("vodPlayPauseHint"))[-1])
 
     def test_explicit_hardware_hint_not_unimplemented_episode_action(self):
-        for name, text in (("vodSeekBackHint", "-15 s"),
-                           ("vodPlayPauseHint", "Play/Pausa"), ("vodSeekForwardHint", "+15 s"),
-                           ("vodOptionsHint", "OK: Audio / Subtítulos / Calidad / Opciones")):
-            self.assertIn(text, self.node(name).get("text"))
+        for name, text in (("vodSeekBackHint", "Retroceder"),
+                           ("vodPlayPauseHint", "Reproducir/Pausa"),
+                           ("vodSeekForwardHint", "Adelantar"),
+                           ("vodOptionsHint", "Opciones")):
+            self.assertEqual(text, self.node(name).get("text"))
+        for name, asset in (("vodSeekBackIcon", "seek_back.png"),
+                            ("vodSeekForwardIcon", "seek_forward.png"),
+                            ("vodOptionsIcon", "menu.png")):
+            self.assertEqual("pkg:/images/ui/" + asset, self.node(name).get("uri"))
+        # El XML no debe inventar un intervalo antes de cargar la preferencia.
+        # La proyección real de 30/60 s se verifica en el arnés BrightScript.
+        entry = (PLAYER / "VideoPlayer.brs").read_text()
+        self.assertIn('interval = SeekIntervalPreference().ToStr() + " s"', entry)
+        self.assertIn('m.vodSeekBackHint.text = "Retroceder " + interval', entry)
+        self.assertIn('m.vodSeekForwardHint.text = "Adelantar " + interval', entry)
         self.assertIsNone(self.osd.find(".//*[@id='vodPreviousEpisode']"))
         self.assertIsNone(self.osd.find(".//*[@id='vodNextEpisode']"))
 

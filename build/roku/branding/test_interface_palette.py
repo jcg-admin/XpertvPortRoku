@@ -43,7 +43,7 @@ class InterfacePaletteTest(unittest.TestCase):
             "THEME_RAIL": "0X081321E8",
             "THEME_ACCENT": "0X174D76FF",
             "THEME_ACCENT_LT": "0XA4DEFFFF",
-            "THEME_GOLD": "0XFFC83DFF",
+            "THEME_GOLD": "0X9BC6E8FF",
             "THEME_GREEN": "0X34D399FF",
             "THEME_ERR_ICON": "0XFF5A6EFF",
         }

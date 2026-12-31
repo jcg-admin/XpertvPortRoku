@@ -101,6 +101,24 @@ class SourceLocatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             current_product(self.repo, prior)
 
+    def test_portal_services_resolve_current_and_historical_without_ambiguity(self):
+        self.put("xupertv-app/src/manifest")
+        paths = (
+            ("components/portal/PortalRequestTask.brs", "components/PortalService/PortalRequestTask.brs"),
+            ("source/PortalRouting.brs", "components/PortalService/PortalRouting.brs"),
+            ("source/PortalSessionState.brs", "source/PortalService/PortalSessionState.brs"),
+            ("source/PortalIdentityHelpers.brs", "source/PortalService/PortalIdentityHelpers.brs"),
+        )
+        for prior, target in paths:
+            with self.subTest(prior=prior):
+                path = self.put("xupertv-lib/src/" + target)
+                self.assertEqual(current_product(self.repo, prior), path)
+                stale = self.put("xupertv-lib/src/" + prior)
+                with self.assertRaisesRegex(ValueError, "ambiguous"):
+                    current_product(self.repo, prior)
+                stale.unlink()
+                path.unlink()
+
     def test_layout_refuses_partial_and_mixed_sources(self):
         self.put("xupertv-app/src/manifest")
         with self.assertRaisesRegex(ValueError, "Incomplete"):

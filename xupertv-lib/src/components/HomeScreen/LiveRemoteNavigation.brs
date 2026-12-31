@@ -17,13 +17,13 @@ sub RequestFullLiveChannel(idx as Integer)
     PlayLiveItem(idx, true)
 end sub
 sub SelectFullLiveCategory()
-    RecoveryCancel()
     idx = m.fullPanelCursor
     if idx < 0 or idx >= m.categories.Count() then return
     if m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) and idx <> m.catIdx then m.adultUnlocked = false
     end if
     if IsCatAdult(m.categories[idx]) and not m.adultUnlocked
+        RecoveryCancel()
         m.pinContext = "fullcategory"
         m.adultPendingCat = idx
         m.adultPendingIdx = -1
@@ -41,6 +41,7 @@ sub SelectFullLiveCategory()
         RenderFullLivePanel()
         return
     end if
+    RecoveryCancel()
     m.catIdx = idx
     m.savedLiveCatIdx = idx
     m.fullPanelMode = "loading"

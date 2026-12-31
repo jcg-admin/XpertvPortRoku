@@ -13,6 +13,18 @@ from prepare_sources import (
 )
 
 VIDEO_PLAYER = "components/VideoPlayer/VideoPlayer.xml"
+CATALOG_VIEW = "components/CatalogStateView/CatalogStateView"
+CATALOG_FILES = {CATALOG_VIEW + ".xml", CATALOG_VIEW + ".brs"}
+PORTAL_ROOT = "components/PortalService/"
+PORTAL_TASK_XML = PORTAL_ROOT + "PortalRequestTask.xml"
+PORTAL_PRIVATE = {PORTAL_ROOT + name + ".brs" for name in (
+    "PortalRequestTask", "PortalAttemptBudget", "PortalRequestCandidates", "PortalResponsePolicy"
+)}
+PORTAL_SHARED = {PORTAL_ROOT + name + ".brs" for name in ("PortalApi", "PortalRouting")}
+PORTAL_SHARED |= {"source/PortalService/" + name + ".brs" for name in (
+    "PortalIdentityHelpers", "PortalSessionState"
+)}
+PORTAL_FILES = PORTAL_PRIVATE | PORTAL_SHARED | {PORTAL_TASK_XML}
 BRIDGE_ROOT = "components/VideoPlayer/bridge"
 BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
 FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
@@ -65,7 +77,26 @@ def verify_component_boundaries(revision):
     if any(not regular(tables[LIB_ROOT], name) for name in BRIDGE_FILES | {VIDEO_PLAYER}):
         raise ValueError("Missing regular co-located Bridge or VideoPlayer member")
 
-    consumers = {FACTORY: [], BRIDGE_TASK + ".brs": []}
+    catalog_names = {name.rsplit("/", 1)[-1].casefold() for name in CATALOG_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in catalog_names
+                    and (owner != LIB_ROOT or name not in CATALOG_FILES)):
+                raise ValueError(f"Misplaced or duplicate CatalogStateView member: {owner}/{name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in CATALOG_FILES):
+        raise ValueError("Missing regular CatalogStateView component member")
+
+    portal_names = {name.rsplit("/", 1)[-1].casefold() for name in PORTAL_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in portal_names
+                    and (owner != LIB_ROOT or name not in PORTAL_FILES)):
+                raise ValueError(f"Misplaced or duplicate PortalService member: {owner}/{name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in PORTAL_FILES):
+        raise ValueError("Missing regular PortalService member")
+
+    consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
+                 **{name: [] for name in PORTAL_PRIVATE}}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -87,6 +118,12 @@ def verify_component_boundaries(revision):
                 or (name == VIDEO_PLAYER and component_name != "VideoPlayer")
             ):
                 raise ValueError(f"Invalid co-located Bridge component declaration: {name}")
+            if owner == LIB_ROOT and name == CATALOG_VIEW + ".xml" and (
+                    component_name != "CatalogStateView" or node.get("extends") != "Group"):
+                raise ValueError("Invalid CatalogStateView component declaration")
+            if owner == LIB_ROOT and name == PORTAL_TASK_XML and (
+                    component_name != "PortalRequestTask" or node.get("extends") != "Task"):
+                raise ValueError("Invalid PortalService task declaration")
             counts["component_xml"] += 1
             scripts = set()
             for child in node.iter():
@@ -115,7 +152,14 @@ def verify_component_boundaries(revision):
         raise ValueError("Expected only the VideoPlayer XML Bridge factory consumer")
     if consumers[BRIDGE_TASK + ".brs"] != [(LIB_ROOT, BRIDGE_TASK + ".xml")]:
         raise ValueError("Expected only the BridgeTask XML task script consumer")
+    if consumers[CATALOG_VIEW + ".brs"] != [(LIB_ROOT, CATALOG_VIEW + ".xml")]:
+        raise ValueError("Expected only the CatalogStateView XML script consumer")
+    for private_member in PORTAL_PRIVATE:
+        if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
+            raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
     return {
+        "portal_service_boundary": "PASS",
+        "catalog_state_boundary": "PASS",
         "source_revision": revision,
         "bridge_boundary": "PASS",
         **counts,

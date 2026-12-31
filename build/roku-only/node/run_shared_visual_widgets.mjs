@@ -11,6 +11,9 @@ function extract(code, name) {
   assert.ok(value, name);
   return value[0];
 }
+assert.match(read("LoadingIndicator.brs"),
+  /poster\.ObserveField\("loadStatus", "OnSpinnerArtworkReady"\)/,
+  "Artwork callback is wired to the native BusySpinner poster");
 const settings = read("SettingsScreen.xml");
 const setup = read("SetupScreen.xml");
 const setupSpinner = setup.match(/<LoadingIndicator id="setupSpinner"[^>]*>/)?.[0];
@@ -18,6 +21,13 @@ assert.ok(setupSpinner, "Setup uses shared sized LoadingIndicator");
 assert.match(setupSpinner, /control="stop"/);
 const attr = (tag, name) => tag.match(new RegExp(name+'="([^"]+)"'))?.[1];
 const spinner = [...JSON.parse(attr(setupSpinner, "translation")), Number(attr(setupSpinner, "spinnerSize"))];
+const centerWidth = Number(attr(setupSpinner, "centerWidth") ?? 0);
+const centerHeight = Number(attr(setupSpinner, "centerHeight") ?? 0);
+if (centerWidth > 0 && centerHeight > 0) {
+  spinner[2] = Math.min(spinner[2], centerWidth, centerHeight);
+  spinner[0] += (centerWidth - spinner[2]) / 2;
+  spinner[1] += (centerHeight - spinner[2]) / 2;
+}
 const panel = setup.match(/<Rectangle id="setupPanel"[^>]*>/)?.[0];
 const hint = setup.match(/<Label id="setupHint"[\s\S]*?>/)?.[0];
 const cancel = setup.match(/<Label id="setupCancel"[\s\S]*?>/)?.[0];
@@ -63,6 +73,10 @@ try {
   writeFileSync(program, [
     extract(read("FocusFrame.brs"), "UpdateFocusFrame"),
     extract(read("LoadingIndicator.brs"), "OnSpinnerSizeChanged"),
+    // La ausencia del callback en RED se representa por un observador inerte.
+    read("LoadingIndicator.brs").includes("sub OnSpinnerArtworkReady(") ?
+      extract(read("LoadingIndicator.brs"), "OnSpinnerArtworkReady") :
+      "sub OnSpinnerArtworkReady()\nend sub",
     extract(read("SetupScreen.brs"), "OnSetupBusyChanged"),
     ...["SharedVisualWidgetFixture.brs", "check_value.brs"].map(name =>
       readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))
@@ -72,6 +86,6 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 11);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length, 26);
   assert.match(result.stdout, /FAILURES= 0/);
 } finally { rmSync(temp, {recursive: true, force: true}); }

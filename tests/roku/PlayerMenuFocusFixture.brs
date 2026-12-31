@@ -24,9 +24,11 @@ function Tern(condition as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
     return no
 end function
 function BuildPlayerMenuRows() as Object
+    if m.customMenuRows <> invalid then return m.customMenuRows
     return [{label:"Idioma",val:"Español",hasSub:true},{label:"Subtítulos",val:"Apagados",hasSub:true}]
 end function
 function GetSubListForMode(mode as String) as Object
+    if mode = "audio" and m.customAudioRows <> invalid then return m.customAudioRows
     if mode = "audio" then return [{label:"Español",kind:"native",active:true},{label:"Inglés",kind:"native",active:false}]
     if mode = "subs" then return [{label:"Apagados",kind:"off",active:true,offConfirmed:true},{label:"Español",kind:"native",active:false}]
     return [{label:"Completa",active:true},{label:"Original",active:false}]
@@ -84,14 +86,53 @@ sub Main()
     check_value("No rounded outline survives submenu rebuild",false,OldPillFocusPresent())
     m.osdMode="vod" : m.menuSubMode="audio" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,314,720,76))
+    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,438,720,76))
     check_value("Audio active badge remains a separate confirmed label",true,HasMenuLabel("ACTIVA") and HasMenuLabel("Inglés"))
     m.menuSubMode="subs" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,314,720,76))
+    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,438,720,76))
     check_value("Subtitle active/off labels and roster ownership remain unchanged",true,HasMenuLabel("APAGADOS") and m.subtitleRosterReads=1 and m.menuSubCursor=1)
+    if CheckMenuGeometry() then CheckMenuSafeArea()
     m.menuOpen=false
     RenderPlayerMenu()
     check_value("Closing menu removes all visual focus nodes",true,not m.playerMenu.visible and VisibleMenuFrames().Count()=0 and m.playerMenu.children.Count()=0)
     print "FAILURES=";m.failures
+end sub
+
+function MenuLeavesCaptionArea() as Boolean
+    for each child in m.playerMenu.children
+        y = 0
+        if child.translation <> invalid then y = child.translation[1]
+        height = child.height
+        if child.kind = "FocusFrame" then height = child.frameHeight
+        if height <> invalid and y + height > 790 then return false
+    end for
+    return true
+end function
+sub CheckMenuSafeArea()
+    m.osdMode = "vod"
+    m.menuSubMode = ""
+    m.customMenuRows = []
+    for i = 1 to 10
+        m.customMenuRows.Push({label:"Fila " + i.ToStr(),val:"Valor",hasSub:false})
+    end for
+    m.menuCursor = 9
+    RenderPlayerMenu()
+    check_value("Long VOD menu stays above caption area", true, MenuLeavesCaptionArea())
+    check_value("Long VOD menu scrolls to focused row without drawing every row", true, HasMenuLabel("Fila 10") and not HasMenuLabel("Fila 1") and VisibleMenuFrames().Count() = 1)
+    m.customMenuRows = invalid
+    m.customAudioRows = []
+    for i = 1 to 10
+        m.customAudioRows.Push({label:"Pista " + i.ToStr(),kind:"native",active:i=1})
+    end for
+    m.menuSubMode = "audio"
+    m.menuSubCursor = 9
+    RenderPlayerMenu()
+    check_value("Long track panel and scrim leave subtitle region unobstructed", true, MenuLeavesCaptionArea())
+    check_value("Scrolling track panel retains focused last native language", true, HasMenuLabel("Pista 10") and not HasMenuLabel("Pista 1") and VisibleMenuFrames().Count()=1)
+    m.customMenuRows = [{id:"quality",label:"Calidad",val:"720p (Única disponible)",hasSub:false}]
+    m.menuCursor = 0
+    m.menuSubMode = "quality"
+    RenderPlayerMenu()
+    check_value("Quality submenu closes when alternatives disappear", true, m.menuSubMode="" and VisibleMenuFrames().Count()=1)
 end sub

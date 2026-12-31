@@ -1,6 +1,6 @@
 /** Verifica decisiones de presentación de Vivo sin simular un dispositivo. */
 import assert from "node:assert/strict";
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -17,8 +17,10 @@ const routines = ["RenderHeader", "ClearGridArea", "IsLiveSection", "IsVodSectio
 });
 const theme = read("source/VisualTheme.brs")
   .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
+const currentView = "components/CatalogStateView/CatalogStateView.brs";
 const names = ["components/HomeScreen/LiveBrowserPresentation.brs",
-  "components/HomeScreen/CatalogStateView/CatalogStateView.brs"];
+  existsSync(join(source, currentView)) ? currentView :
+    "components/HomeScreen/CatalogStateView/CatalogStateView.brs"];
 const fixture = path => readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-live-catalog-layout-"));
 try {

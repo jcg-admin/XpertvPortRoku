@@ -1,3 +1,4 @@
+import {readPortalSource} from "./portal_source_locator.mjs";
 /** Valida lectura productiva de contexto técnico con registro sintético. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -7,7 +8,7 @@ import {join} from "node:path";
 
 const [source, brs, phase="shape"] = process.argv.slice(2);
 assert.ok(source && brs && ["shape","allocation"].includes(phase));
-const session = readFileSync(join(source,"source/PortalSessionState.brs"),"utf8");
+const session = readPortalSource(source, "PortalSessionState.brs");
 const utilities = readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
 function routine(body, name) {
   const match = body.match(new RegExp("^function " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function","m"));

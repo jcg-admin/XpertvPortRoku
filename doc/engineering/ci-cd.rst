@@ -1452,3 +1452,75 @@ merges futuros autorizados, conservar el formato predeterminado
 de GitHub admitido por Git Gate, sin personalizar el título ni
 eludir su verificación. Validar siempre el resultado post-merge
 por separado; la CI de autoría no lo sustituye.
+
+Continuidad del receptor y restricción de escritura
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la reanudación del 30 de diciembre, DevOps verificó mediante
+lectura la genealogía de recepción de los PR #56–65: el workflow
+de recepción utilizado en esas entregas corresponde al blob
+54d250a8ce5bc9085eabeb4076d2b9882ecae54a, SHA-256
+e2bb4edd1f46a8c30b92a7374959594c45bd01d7b80ff85a78acd58aa3f62317.
+Sus ejecuciones históricas verify y stage terminaron correctamente.
+La identidad binaria coincide con el workflow cuya creación
+en la nueva sesión rechazó el control de escritura del conector.
+Los resultados anteriores permanecen válidos para aquellos cortes;
+no demuestran que la nueva operación esté disponible. No se ha
+establecido la causa del cambio de disponibilidad.
+
+La referencia remota intake/dot/resume-verified-source conserva
+el OID 2d61ba9f4e300f6c1b0c377c9f39eca973a71f0a y el blob
+3eec825ab7e32947e20ea6a8750511498eb251c4. Su función actual es
+únicamente verificar/retirar el staging preservado del PR #65, con
+destino, identidad y ascendencia fijados. El código no acepta una
+nueva entrega como receptor de fuentes. No cambiar este controlador
+para evitar el rechazo vigente ni atribuirle una recepción no
+ejecutada. La preservación de estas referencias históricas no
+constituye autorización de publicación privilegiada.
+
+Continúa vigente el destino autorizado jcg-admin/XpertvPortRoku y
+la operación ordinaria mediante ramas y PR cuando los controles
+efectivos lo permitan. Autorización de Dirección y disponibilidad
+efectiva de un mecanismo de escritura son condiciones diferentes.
+No se crea un receptor alternativo para eludir el control; DevOps
+evalúa las opciones de autenticación Git y verifica su alcance sin
+exponer credenciales. Mientras no haya un carril admitido, mantener
+los commits y las pruebas en local, con genealogía íntegra y
+custodia reproducible. Verificar el candidato y su base remota
+antes de la publicación, sin force push. La restricción de entrega
+no suspende los trabajos independientes ni dispensa G01, G02,
+Quality Gate o la adjudicación del incidente del PR #58.
+
+
+Dirección confirma el diagnóstico y mantiene como prioridad la
+recuperación de la entrega ordinaria mediante Git y Pull Requests.
+DevOps debe delimitar la intervención mínima realmente necesaria:
+primero verificar el acceso de escritura y el destino autorizado;
+si no existe un mecanismo autenticado disponible, identificar el
+paso que sólo Dirección puede ejecutar. No introducir otro publicador,
+otro mecanismo de credenciales ni modificar referencias protegidas
+por esta actividad. Cualquier comprobación de autenticación debe
+evitar revelar secretos. Acreditar el carril efectivo antes de
+transferir el corte exacto; después, exigir CI hospedada y revisión
+independiente del PR. Esta continuidad no requiere una aprobación
+humana rutinaria por cada incremento local.
+
+Comprobación de DevOps: el dry-run HTTPS sin interacción terminó
+con código 128 por falta de autenticación; no escribió ninguna
+referencia. El checkout autorizado no tiene helper de credenciales
+ni extraHeader configurados. La consulta de los OID locales de
+producto eacfc621 y experimental c9eb9f4f devolvió 422 sin commit
+en GitHub, mientras que el ancla experimental publicada sí quedó
+localizada. El conector no proporciona una operación create_commit
+que acepte todos los campos y bytes del objeto original, por lo
+que crear commits nuevos no garantiza preservar sus OID.
+
+Intervención mínima propuesta: Dirección usa una sesión Git propia
+ya autenticada para importar el bundle verificado, cotejar SHA-256,
+base, punta y Git Gate, y publicar exclusivamente la rama temporal
+de trabajo por la vía ordinaria. No usar force push, no actualizar
+ramas permanentes, publicador ni referencias protegidas. No se
+solicitan credenciales ni un workflow nuevo. Una vez accesibles
+los objetos originales, Dot podrá continuar la revisión, PR y CI
+del corte exacto por el carril ordinario autorizado. La cualificación
+del merge automatizado conserva sus condiciones previas.

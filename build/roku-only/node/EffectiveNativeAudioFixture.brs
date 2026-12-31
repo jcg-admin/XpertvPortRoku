@@ -16,7 +16,7 @@ sub Main()
     OnAudioFormat(signal)
     rows = GetAudioChoices()
     check_value("While English is effective only its row is active", true, rows.Count() = 2 and rows[0].trackId = "english" and rows[0].active and rows[1].trackId = "spanish" and not rows[1].active)
-    check_value("Effective AAC is global and neither track label infers a codec", true, m.top.detectedAudioFormat = "aac" and rows[0].label = "English" and rows[1].label = "Español")
+    check_value("Effective AAC is global and neither track label infers a codec", true, m.top.detectedAudioFormat = "aac" and rows[0].label = "Inglés" and rows[1].label = "Español")
 
     OnAvailableAudioTracks(signal)
     check_value("Repeated notice preserves the request and native fallback", true, m.video.audioTrack = "spanish" and GetActiveAudioTrackId() = "english")

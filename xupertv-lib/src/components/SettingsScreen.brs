@@ -25,6 +25,7 @@ sub init()
         m.categoryFrames.Push(m.top.FindNode("categoryFrame" + suffix))
     end for
     m.confirmAction = ""
+    m.settingsStorageRecovery = invalid
     m.pinDlg = invalid
     m.pinStage = ""
     m.firstPin = ""
@@ -36,7 +37,13 @@ end sub
 sub OnSettingsShown(event as Object)
     if event.GetData() <> true or m.top.visible = false
         m.cacheClearScope = invalid
-        if m.confirmAction = "temporaryCache" and m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
+        if m.confirmDlg <> invalid then CloseConfirm(m.confirmDlg)
+        m.firstPin = ""
+        if m.pinDlg <> invalid
+            CloseSettingsPin(m.pinDlg)
+        else if m.pinResetTimer <> invalid
+            RetireSettingsPinReset()
+        end if
         return
     end if
     m.cacheClearScope = invalid
@@ -72,6 +79,10 @@ sub OnSettingsShown(event as Object)
     HighlightSettings()
 end sub
 sub RefreshSettingsStorage()
+    if m.settingsStorageRecovery <> invalid
+        m.storageSnapshot.text = "Datos locales pendientes de confirmación."
+        return
+    end if
     reg = CreateObject("roRegistrySection", "jglcustoms")
     scope = CurrentWatchScope()
     value = BuildSettingsStoragePresentation(reg, scope)
@@ -178,7 +189,7 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
     return false
 end function
 sub ActivateSetting()
-    if m.top.visible = false then return
+    if m.top.visible = false or m.confirmDlg <> invalid or m.pinDlg <> invalid then return
     if m.idx = 13
         OpenTemporaryCacheConfirmation()
     else if m.idx = 12
@@ -222,28 +233,10 @@ sub ActivateSetting()
             m.status.color = "0xFFC83DFF"
             m.status.text = "No se pudo consultar el estado de red de Roku."
         end if
-    else if m.idx = 0
-        m.confirmScope = CurrentWatchScope()
-        m.confirmAction = "history"
-        dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Borrar historial"
-        dlg.message = "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos."
-        dlg.buttons = ["Cancelar", "Sí, borrar historial"]
-        m.confirmDlg = dlg
-        dlg.ObserveField("buttonSelected", "OnConfirmChoice")
-        dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        m.top.GetScene().dialog = dlg
-    else if m.idx = 1
-        m.confirmScope = CurrentWatchScope()
-        m.confirmAction = "favorites"
-        dlg = CreateObject("roSGNode", "StandardMessageDialog")
-        dlg.title = "Vaciar favoritos multimedia"
-        dlg.message = "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial."
-        dlg.buttons = ["Cancelar", "Sí, vaciar favoritos"]
-        m.confirmDlg = dlg
-        dlg.ObserveField("buttonSelected", "OnConfirmChoice")
-        dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        m.top.GetScene().dialog = dlg
+    else if m.idx = 0 and m.categoryIdx = 5
+        OpenSettingsConfirmation("history", "Borrar historial", "¿Quieres borrar el historial y progreso de este contexto local? Se conservarán los favoritos y otros contextos.", "Sí, borrar historial")
+    else if m.idx = 1 and m.categoryIdx = 5
+        OpenSettingsConfirmation("favorites", "Vaciar favoritos multimedia", "¿Quieres vaciar los favoritos de películas, series y canales del contexto local vigente? Se conservarán otros contextos y el historial.", "Sí, vaciar favoritos")
     else if m.idx = 2 and not v4a10()
         OpenPin("create1", "Crear PIN +18", "Escribe un PIN numérico de 4 dígitos.")
     else if m.idx = 2
@@ -414,45 +407,130 @@ function PrepareScopedRemoval(reg as Object, collection as Object, scope as Stri
     key = collection.key
     if not reg.Exists(key) then return {key:key,changed:false}
     raw = reg.Read(key)
-    if Len(raw) > 32768 then return invalid
+    if Type(raw) <> "String" and Type(raw) <> "roString" then return invalid
+    limit = 32768
+    if key = "watchProgress" then limit = 8192
+    if Len(raw) > limit then return invalid
     data = ParseJSON(raw)
     if Type(data) <> "roArray" then return invalid
     out = []
+    seen = {}
     for each row in data
         owns = false
-        if Type(row) = "roAssociativeArray" then owns = row[collection.field] = scope
+        if key = "favoritesScopedV1"
+            if Type(row) <> "roAssociativeArray" then return invalid
+            if not IsWatchScope(row.scope) or Type(row.items) <> "roArray" then return invalid
+            if row.DoesExist("vodItems") and Type(row.vodItems) <> "roArray" then return invalid
+            if seen.DoesExist(row.scope) then return invalid
+            seen[row.scope] = true
+        end if
+        if Type(row) = "roAssociativeArray"
+            owner = row[collection.field]
+            owns = IsWatchScope(owner) and owner = scope
+            if key = "historyScopedV1"
+                continueOwner = row._homeContinueScope
+                if IsWatchScope(continueOwner) and continueOwner = scope and not owns then return invalid
+                if owns and continueOwner <> invalid
+                    if not IsWatchScope(continueOwner) or continueOwner <> scope then return invalid
+                end if
+            end if
+        end if
         if not owns then out.Push(row)
     end for
     if out.Count() = data.Count() then return {key:key,changed:false}
-    return {key:key,changed:true,encoded:FormatJson(out)}
+    return {key:key,changed:true,original:raw,encoded:FormatJson(out)}
+end function
+
+function ScopedRemovalMatches(reg as Object, plan as Object, raw as String) as Boolean
+    return reg.Exists(plan.key) and reg.Read(plan.key) = raw
+end function
+
+function RecoverScopedRemoval(reg as Object, scope as String) as Boolean
+    pending = m.settingsStorageRecovery
+    if pending = invalid then return true
+    if pending.scope <> scope or CurrentWatchScope() <> scope then return false
+    ' No sobrescribir datos ajenos ni confirmar una colección provisional.
+    for each plan in pending.plans
+        if not ScopedRemovalMatches(reg,plan,plan.original) and not ScopedRemovalMatches(reg,plan,plan.encoded) then return false
+    end for
+    for each plan in pending.plans
+        if CurrentWatchScope() <> scope then return false
+        if not ScopedRemovalMatches(reg,plan,plan.original)
+            if not reg.Write(plan.key,plan.original) then return false
+            if not ScopedRemovalMatches(reg,plan,plan.original) then return false
+        end if
+    end for
+    if CurrentWatchScope() <> scope or not reg.Flush() then return false
+    for each plan in pending.plans
+        if not ScopedRemovalMatches(reg,plan,plan.original) then return false
+    end for
+    if CurrentWatchScope() <> scope then return false
+    m.settingsStorageRecovery = invalid
+    return true
 end function
 
 function ClearScopedCollections(reg as Object, collections as Object, scope as Dynamic) as Boolean
     if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
+    if not RecoverScopedRemoval(reg,scope) then return false
     plans = []
     for each collection in collections
         plan = PrepareScopedRemoval(reg,collection,scope)
         if plan = invalid then return false
-        plans.Push(plan)
+        if plan.changed then plans.Push(plan)
     end for
+    if CurrentWatchScope() <> scope then return false
+    m.settingsStorageRecovery = {scope:scope,plans:plans}
+    accepted = true
     for each plan in plans
-        if CurrentWatchScope() <> scope then return false
-        if plan.changed and not reg.Write(plan.key,plan.encoded) then return false
+        if CurrentWatchScope() <> scope or not ScopedRemovalMatches(reg,plan,plan.original)
+            accepted = false
+            exit for
+        end if
+        if not reg.Write(plan.key,plan.encoded) or not ScopedRemovalMatches(reg,plan,plan.encoded)
+            accepted = false
+            exit for
+        end if
     end for
-    return CurrentWatchScope() = scope and reg.Flush()
+    if accepted then accepted = CurrentWatchScope() = scope
+    if accepted then accepted = reg.Flush()
+    if accepted
+        for each plan in plans
+            if not ScopedRemovalMatches(reg,plan,plan.encoded) then accepted = false
+        end for
+    end if
+    if accepted then accepted = CurrentWatchScope() = scope
+    if not accepted
+        RecoverScopedRemoval(reg,scope)
+        return false
+    end if
+    m.settingsStorageRecovery = invalid
+    return true
 end function
+
 sub OpenPin(stage as String, title as String, message as String)
+    if m.top.visible <> true or m.pinDlg <> invalid or m.confirmDlg <> invalid then return
     wait = v4a13()
     if wait > 0
+        m.firstPin = ""
         m.status.color = "0xFF5A6EFF" : m.status.text = "Demasiados intentos. Espera " + wait.ToStr() + " segundos."
         return
     end if
+    scene = m.top.GetScene()
     dlg = CreateObject("roSGNode", "PinDialog")
+    if scene = invalid or dlg = invalid
+        m.firstPin = ""
+        m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo abrir el control parental."
+        return
+    end if
     dlg.title = title : dlg.message = message : dlg.buttons = ["Aceptar", "Cancelar"]
     m.pinStage = stage : m.pinDlg = dlg
-    dlg.ObserveField("buttonSelected", "OnSettingsPinButton")
-    dlg.ObserveField("wasClosed", "OnSettingsPinClosed")
-    m.top.GetScene().dialog = dlg
+    if not dlg.ObserveField("buttonSelected", "OnSettingsPinButton") or not dlg.ObserveField("wasClosed", "OnSettingsPinClosed")
+        m.firstPin = ""
+        CloseSettingsPin(dlg)
+        m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo abrir el control parental."
+        return
+    end if
+    scene.dialog = dlg
 end sub
 sub OnSettingsPinButton(event as Object)
     dlg = event.GetRoSGNode()
@@ -633,27 +711,36 @@ end sub
 
 sub OpenTemporaryCacheConfirmation()
     if m.top.visible <> true or m.categoryIdx <> 4 or m.idx <> 13 or m.confirmDlg <> invalid then return
+    OpenSettingsConfirmation("temporaryCache", "Limpiar caché temporal", "Se eliminarán resultados y detalles guardados para reutilización. Se conservan la vista actual, historial, favoritos, progreso y preferencias.", "Sí, limpiar")
+end sub
+
+sub OpenSettingsConfirmation(action as String, title as String, message as String, confirmLabel as String)
+    if m.top.visible <> true or m.confirmDlg <> invalid or m.pinDlg <> invalid then return
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then ShowTemporaryCacheResult("unavailable") : return
+    scene = m.top.GetScene()
+    m.status.color = "0xFF5A6EFF"
+    if not IsWatchScope(scope) or scene = invalid
+        m.status.text = "No se pudo abrir la confirmación."
+        return
+    end if
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
-    if dlg = invalid then ShowTemporaryCacheResult("unavailable") : return
-    dlg.title = "Limpiar caché temporal"
-    dlg.message = "Se eliminarán resultados y detalles guardados para reutilización. Se conservan la vista actual, historial, favoritos, progreso y preferencias."
-    dlg.buttons = ["Cancelar", "Sí, limpiar"]
+    if dlg = invalid
+        m.status.text = "No se pudo abrir la confirmación."
+        return
+    end if
+    dlg.title = title
+    dlg.message = [message]
+    ' StandardDialog enfoca el primer botón inicialmente; cancelar precede a confirmar.
+    dlg.buttons = ["Cancelar", confirmLabel]
     m.confirmScope = scope
-    m.confirmAction = "temporaryCache"
+    m.confirmAction = action
     m.confirmDlg = dlg
-    if not dlg.ObserveField("buttonSelected", "OnConfirmChoice")
+    if not dlg.ObserveField("buttonSelected", "OnConfirmChoice") or not dlg.ObserveField("wasClosed", "OnConfirmClosed")
         CloseConfirm(dlg)
-        ShowTemporaryCacheResult("unavailable")
+        m.status.text = "No se pudo abrir la confirmación."
         return
     end if
-    if not dlg.ObserveField("wasClosed", "OnConfirmClosed")
-        CloseConfirm(dlg)
-        ShowTemporaryCacheResult("unavailable")
-        return
-    end if
-    m.top.GetScene().dialog = dlg
+    scene.dialog = dlg
 end sub
 
 function TakeTemporaryCacheRequest() as Dynamic
@@ -666,6 +753,7 @@ end function
 sub ShowTemporaryCacheResult(result as Dynamic)
     if m.top.visible <> true or m.categoryIdx <> 4 then return
     if result = "cleared"
+        if m.storageSnapshot <> invalid then RefreshSettingsStorage()
         m.status.color = "0xA4DEFFFF"
         m.status.text = "Caché temporal eliminada. La vista actual se conserva."
     else if result = "busy"

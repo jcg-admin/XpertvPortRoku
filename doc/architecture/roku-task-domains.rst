@@ -427,8 +427,33 @@ Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
 mezcles el cliente de Bridge ni el sondeo de códec con estos
 colaboradores. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
-El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
-agrupan como componentes propios dentro de la pantalla.
+El sondeo y ``PlaybackErrorDialog`` se agrupan como componentes propios
+dentro de la pantalla. ``CatalogStateView`` tiene módulo independiente:
+``components/CatalogStateView/``. Su XML es el único importador de su
+script; la pantalla crea el nodo y le entrega el modelo mediante
+``PresentCatalogState``. La vista tiene el ciclo de vida de sus hijos
+e indicador; HomeScreen conserva las decisiones de catálogo y la
+propiedad del contenedor. La migración conservó los estados de la vista; el incremento
+funcional posterior entrega las dimensiones del área lógica FHD
+disponible a partir del rail y la posición de la cuadrícula ya
+compuesta. Las vistas vacía, de error y de carga centran sus textos
+y acciones en esas dimensiones; las siluetas de carga quedan
+dentro del área segura. Para Live se centra el indicador sobre la
+huella de video de la vista previa existente, sin banda opaca;
+el contenedor retira explícitamente cualquier indicador antes de
+reemplazar el área. La composición física, incluida la escala
+aplicada por firmware, permanece sin cualificar. El colaborador
+``components/HomeScreen/CatalogTileLayout.brs`` calcula el espacio
+de las portadas del catálogo incluyendo los cuatro píxeles del
+marco, rótulo y separación. Con el origen lógico usual, los 790
+píxeles disponibles para dos filas requieren limitar la imagen a
+326 píxeles de altura. La firma de renderizado incorpora las
+dimensiones calculadas para recrear las tarjetas cuando cambia el
+área, sin cambiar el número de columnas, el desplazamiento o la
+selección. Live conserva su presentación específica. El verificador de fronteras comprueba ubicación,
+declaración y consumidor exclusivos; los arneses de reproducción
+histórica conservan la selección explícita de la ruta antigua si
+el corte reproducido aún la utiliza.
 
 Fronteras de source y pruebas
 ----------------------------
@@ -467,15 +492,33 @@ arranque y los consumidores externos a la composición.
   ``TsAudioLanguagePolicy`` y ``TsProgramTables``.
   Los tres scripts de ``PortalRequestTask`` son
   ``PortalAttemptBudget``, ``PortalRequestCandidates`` y
-  ``PortalResponsePolicy``: podrían quedar en su frontera Portal,
-  no junto a la vista que solicita una operación.
+  ``PortalResponsePolicy``: se ubican con el Task en
+  ``components/PortalService/``. Sólo el XML de ese Task puede
+  importar sus cuatro scripts de transporte privados; el control
+  de fronteras verifica ubicación, declaración y consumidores.
 * **Contratos compartidos.** ``PortalApi``, ``PortalIdentityHelpers``,
   ``PortalRouting`` y ``PortalSessionState`` se cargan desde
   ``MainScene``, ``HomeScreen``, ``VideoPlayer``,
   ``DebugScreen`` y ``CodecProbeTask``. La API entrega el
   transporte/resultado de operaciones a distintos dueños; el estado
   y la persistencia de sesión no son privados del consumidor que los
-  consulta. ``ManifestProxyEndpoint`` enlaza a
+  consulta. Estos cuatro colaboradores pertenecen a PortalService,
+  conservando las importaciones de cada consumidor. En particular,
+  el estado y la identidad se ubican en ``source/PortalService/``
+  para continuar visibles al contrato global de persistencia de
+  reproducción. Moverlos al ámbito exclusivo de componentes
+  produjo siete referencias BS1140 no resueltas en
+  ``WatchPersistenceContext``; la agrupación bajo el dominio fuente
+  preserva la dirección de esa dependencia sin trasladar ni duplicar
+  el servicio de persistencia. El auxiliar
+  puro ``PortalValueFormatting`` se mantiene en ``source/``:
+  la coerción también participa en selección de códec.
+  ``PortalRetrySchedule`` permanece con la coordinación de escena
+  porque su temporizador depende del dueño de la escena.
+  Ninguna función, campo o nombre del Task cambió en la migración;
+  los localizadores de caracterización admiten una sola ruta
+  presente según el corte, sin recrear un árbol histórico.
+  ``ManifestProxyEndpoint`` enlaza a
   ``VideoPlayer`` con ``ManifestProxy``; si se mueve,
   ambos URI cambian juntos dentro de esa frontera. Otros contratos
   compartidos son ``ChannelUtilities``, ``HardwareCapabilities``,

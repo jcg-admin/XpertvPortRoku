@@ -50,6 +50,10 @@ RUNNERS = (
     ("run_live_catalog_layout.mjs", "green"),
     ("run_live_overlay_focus.mjs", "green"),
     ("run_live_preview_owner.mjs", "green"),
+    ("run_live_preview_owner.mjs", "dialog-owner-green"),
+    ("run_live_preview_owner.mjs", "design-focus-green"),
+    ("run_live_preview_owner.mjs", "navigation-owner-green"),
+    ("run_live_remote_navigation.mjs", "guide-focus-green"),
     ("run_catalog_viewport.mjs", "after"),
     ("run_category_rail_layout.mjs", "rectangular-green"),
     ("run_settings_connection.mjs", "refresh"),
@@ -85,6 +89,8 @@ RUNNERS = (
     ("run_live_vod_recovery_scope.mjs", "green"),
     ("run_vod_first_error.mjs", "green"),
     ("run_vod_watchdog.mjs", "mature-recovery-green"),
+    ("run_vod_watchdog.mjs", "first-advance-green"),
+    ("run_vod_resume_osd.mjs", "green"),
     ("run_vod_watchdog.mjs", "buffer-position-green"),
     ("run_finite_seek.mjs", "observed-green"),
     ("run_playback_status_projection.mjs", "rebuffer-green"),
@@ -106,9 +112,11 @@ RUNNERS = (
     ("run_vod_mini_viewport.mjs", "green"),
     ("run_retained_viewport_lifecycle.mjs", "green"),
     ("run_retained_episode_list.mjs", "green"),
+    ("run_retained_episode_list.mjs", "retained-identity-green"),
     ("run_composite_vod_journey.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "near-end-green"),
+    ("run_vod_episode_navigation.mjs", "episode-modal-green"),
     ("run_vod_near_end_notice.mjs", "green"),
     ("run_vod_near_end_notice.mjs", "rebuffer-green"),
     ("run_vod_next_episode_preference.mjs", "green"),
@@ -123,9 +131,11 @@ RUNNERS = (
     ("run_home_continue_watching.mjs", "overview-return"),
     ("run_home_continue_watching.mjs", "legacy-descriptor-green"),
     ("run_home_continue_watching.mjs", "remove-progress"),
+    ("run_home_progress_readback.mjs", "green"),
     ("run_home_continue_watching.mjs", "overview-options-green"),
     ("run_search_navigation_restore.mjs", "green"),
     ("run_search_navigation_restore.mjs", "inflight"),
+    ("run_search_navigation_restore.mjs", "keyboard-confirmation-green"),
     ("run_search_scope_return.mjs", "green"),
     ("run_vod_progress_projection.mjs", "green"),
     ("run_episode_observer_owner.mjs", "green"),
@@ -137,11 +147,15 @@ RUNNERS = (
     ("run_search_result_owner.mjs", "blocked-later-page-green"),
     ("run_search_result_owner.mjs", "retirement-green"),
     ("run_search_result_owner.mjs", "partial-group-green"),
+    ("run_search_result_owner.mjs", "openable-id-green"),
     ("run_catalog_poster_shape.mjs", "episode-art-green"),
+    ("run_catalog_poster_shape.mjs", "nested-art-green"),
     ("run_vod_badge_layout.mjs", "bounded-green"),
     ("run_vod_metadata.mjs", "genre-green"),
     ("run_vod_metadata.mjs", "genre-malformed-green"),
     ("run_vod_season_ids.mjs", "artwork-green"),
+    ("run_vod_season_ids.mjs", "art-chain-green"),
+    ("run_vod_season_ids.mjs", "search-composite"),
     ("run_vod_season_ids.mjs", "season-order-green"),
     ("run_vod_season_ids.mjs", "episode-order"),
     ("run_vod_season_ids.mjs", "horizontal-rail"),
@@ -169,7 +183,9 @@ RUNNERS = (
     ("run_vod_detail_poster.mjs", "green"),
     ("run_vod_detail_poster.mjs", "reuse"),
     ("run_vod_detail_poster.mjs", "deadline"),
+    ("run_vod_detail_loading.mjs", "green"),
     ("run_episode_artwork_state.mjs", "green"),
+    ("run_episode_artwork_state.mjs", "art-chain-load"),
     ("run_vod_partial_page.mjs", "recommend-green"),
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_vod_partial_page.mjs", "identity-green"),
@@ -254,7 +270,7 @@ class RokuVerifyEntryTest(unittest.TestCase):
                 self.write(self.tools / tool / name, b"{}\n")
         self.write(self.project / "xupertv-lib/src/components/MainScene.brs", b"fixture scene\n")
         self.write(self.project / "xupertv-lib/src/components/PortalRetrySchedule.brs", b"fixture retry\n")
-        self.write(self.project / "xupertv-lib/src/source/PortalSessionState.brs", b"fixture state\n")
+        self.write(self.project / "xupertv-lib/src/source/PortalService/PortalSessionState.brs", b"fixture state\n")
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
         self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
         self.write(self.project / "xupertv-lib/src/source/SceneOverlayNavigation.brs", b"fixture overlay owner\n")
@@ -306,6 +322,11 @@ case "$1" in
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
         [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_vod_detail_loading.mjs)
+    [ "$#" -eq 3 ] && [ "$2" = "$EXPECTED_BRS" ] &&
+        [ -f "${3%/components/HomeScreen/HomeScreen.brs}/fixture-staged" ] || exit 2
+    printf '%s %s\n' "${1##*/}" green >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_search_result_owner.mjs|build/roku-only/node/run_vod_partial_page.mjs|build/roku-only/run_vod_detail_owner_probe.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&

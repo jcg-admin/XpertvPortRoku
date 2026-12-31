@@ -529,11 +529,13 @@ function ImageUrlsForItem(it as Object) as Object
         if scanLast > 63 then scanLast = 63
         for index = 0 to scanLast
             p = posters[index]
-            if Type(p) = "roAssociativeArray" and p.fileUrl <> invalid
-                u = SafeStr(p.fileUrl).Trim()
+            if Type(p) = "roAssociativeArray" and GetInterface(p.fileUrl, "ifString") <> invalid
+                u = p.fileUrl.Trim()
                 if u <> "" and seen[u] = invalid
                     seen[u] = true
-                    if LCase(SafeStr(p.fileType)) = "icon"
+                    icon = false
+                    if GetInterface(p.fileType, "ifString") <> invalid then icon = LCase(p.fileType.Trim()) = "icon"
+                    if icon
                         icons.Push(u)
                     else
                         others.Push(u)

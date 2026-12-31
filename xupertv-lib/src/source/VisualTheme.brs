@@ -4,14 +4,16 @@ function ThemeSecondarySurfaceColor()    as String : return "0x142A46F2" : end f
 function THEME_LINE()        as String : return "0xFFFFFF30" : end function
 function THEME_RAIL()        as String : return "0x081321E8" : end function
 function THEME_TEXT()        as String : return "0xF8FAFCFF" : end function
-function THEME_MUTED()       as String : return "0x9CA3B8FF" : end function
-function THEME_MUTED2()      as String : return "0x6B7280FF" : end function
+function THEME_MUTED()       as String : return "0xAEBBCDFF" : end function
+function THEME_MUTED2()      as String : return "0xA4B2C4FF" : end function
 function THEME_ACCENT()      as String : return "0x174D76FF" : end function
 function THEME_ACCENT_LT()   as String : return "0xA4DEFFFF" : end function
+function ThemeFocusColor() as String : return "0x80B6EAFF" : end function
 function THEME_ACCENT2()     as String : return "0x1878D1FF" : end function
 function THEME_LIVE()        as String : return "0xFF2E4CFF" : end function
 function THEME_GREEN()       as String : return "0x34D399FF" : end function
-function THEME_GOLD()        as String : return "0xFFC83DFF" : end function
+' Nombre histórico: acento de favorito; nunca alerta ni foco amarillo.
+function THEME_GOLD()        as String : return "0x9BC6E8FF" : end function
 function THEME_ERR_BG()      as String : return "0x261219FF" : end function
 function THEME_ERR_LINE()    as String : return "0x4C1D2BFF" : end function
 function THEME_ERR_ICON()    as String : return "0xFF5A6EFF" : end function

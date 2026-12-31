@@ -120,6 +120,7 @@ sub OnLiveCategorySearchButton(event as Object)
 end sub
 
 sub OnLiveCategorySearchClosed(event as Object)
+    if event.GetData() <> true then return
     owner = m.liveSearchDialog
     if owner = invalid then return
     node = event.GetRoSGNode()
@@ -127,6 +128,9 @@ sub OnLiveCategorySearchClosed(event as Object)
     m.liveSearchDialog = invalid
     node.UnobserveField("buttonSelected")
     node.UnobserveField("wasClosed")
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    if scene.dialog <> invalid and not node.IsSameNode(scene.dialog) then return
     if owner.owner <> LiveCategorySearchOwner() then return
     m.top.SetFocus(true)
     if owner.accepted then ApplyLiveCategorySearch(SafeStr(node.text))

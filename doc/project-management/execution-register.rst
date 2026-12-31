@@ -369,3 +369,121 @@ conciliación. PM/BA mantiene las 27 etiquetas/19 claves y sus
 estados técnicos. Quality conserva la comparación visual y
 funcional física, SEC-01/CAT-02 sus condiciones de cierre y
 QUAL-01 las admisiones exactas; no se cambia LAB-0014.
+
+Despacho del registro acumulativo de LAB-0013
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reanudación sobre develop 00d89a1ef757d3f17b8ef110283b287af847665e
+y línea experimental 789d7596db8f7eff564110c7e63c84dd5824330d.
+Dirección acepta el registro consolidado v0.7.0 como refinamiento
+del alcance vigente. No otorga aceptación ni modifica el corte de
+LAB-0013/0014. Las observaciones físicas se custodian privadamente;
+sólo se trazan localizadores H y verificaciones sanitizadas.
+
+PM y BA conservan el desglose modular existente y la distribución
+20 I-F, tres I-D y cuatro P-R de las 27 etiquetas y 19 claves
+(23 P0 y cuatro P1). Despacho concurrente por capacidad y rutas,
+con revisión de Calidad independiente y base exacta para cada frente:
+
+* UX/UI Design y SceneGraph: scenegraph-navigation-controls,
+  catalog-presentation-transform; tema, foco, iconografía original y
+  viewport. Verificar contraste, geometría, contraste de estados y
+  recuperación de foco. No confundir medición de nodos con pantalla.
+* Architecture: roku-source-organization, catalog-state-boundary;
+  inventario de consumidores, movimiento de componentes cohesionados,
+  imports, contratos SceneGraph, BSC y composición Modelo B.
+* Video y Audio: playback-source-recovery, live-vod-attempt-state,
+  audio-track-ownership, subtitle-position-boundary; propietario y
+  transición efectiva, medios sintéticos y regresiones de sesión.
+* Catalog y Live: catalog-pagination-owner,
+  catalog-presentation-transform; identidad de página, temporadas,
+  búsqueda y retorno. Coordinar exclusión de escrituras compartidas
+  con Architecture y SceneGraph.
+* Settings y Security: storage-preferences-boundary,
+  parental-policy-boundary; verificar lectura, escritura, aislamiento,
+  cancelación y preferencia efectiva. No login ni perfiles nuevos.
+* PM/BA y Documentation: architecture-rtm-boundary; alcance,
+  referencias activas de AGENTS.md, .agents y documentos vigentes,
+  con revisión documental independiente. No rehacer 108 tareas
+  históricas ni adelantar conciliaciones pendientes.
+* DevOps y QA: secure-workflow-publication, media-evidence-freshness;
+  plan de candidato exacto, verificación de genealogía y ramas,
+  sin aplicar promoción a test mientras Gate y autoridad estén
+  pendientes. Motor experimental separado.
+
+Definition of Done: oráculo discriminante RED/GREEN cuando aplique,
+regresión local sobre el corte, revisión independiente, G01, revisión
+del diff, integridad y CI de integración; limitaciones y residual
+documentados. Dirección conserva la aceptación definitiva y la
+cualificación independiente, incluso si todos los controles locales
+aprueban. Véase :doc:`../requirements/traceability` para la
+conciliación de los 38 localizadores.
+
+Continuidad local y restricción del carril de integración
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El candidato local cd2328ac35a4e39549cd95d6a600b46b4ac2b1ce
+conserva como ancestro el develop remoto
+00d89a1ef757d3f17b8ef110283b287af847665e; la diferencia
+comprobada es 90 commits alcanzables desde el candidato y no
+desde la base, incluidos merges locales. No constituye una
+recepción hospedada ni 90 funcionalidades independientes.
+
+El corte incluye la centralización visual y los recursos
+originales, estados de carga y arranque, recuperación Live,
+propiedad de pistas, progreso persistido, selección en búsqueda
+y Ajustes, fronteras CatalogStateView/PortalService, trazabilidad
+y controles documentales. Una corrección de alcance de Portal
+mantiene el estado e identidad compartidos en source/PortalService.
+Los resultados dirigidos se verifican por su corte y población;
+no se trasladan aprobaciones previas, no se adjudican hallazgos
+físicos por presencia de cambios ni se alteran los estados de RTM.
+
+DevOps confirma el éxito histórico del receptor en los PR #56–65,
+pero registra una restricción efectiva de escritura para el flujo
+de nueva recepción. Véase :doc:`../engineering/ci-cd` para las
+identidades verificadas y el límite actual. El HEAD remoto develop,
+test y la línea experimental permanecen los observados al despacho;
+no se modifica ninguno por este registro. La dependencia de
+integración afecta sólo publicación y CI hospedada del candidato.
+PM mantiene activos los frentes de Ingeniería y Calidad local,
+y asigna a DevOps la comprobación de un carril permitido antes
+de intentar una nueva transferencia. Estado del candidato:
+implementación local e integración hospedada pendiente. No se
+promueve a test ni se modifica el NO-GO de LAB-0014.
+
+
+Seguimiento de Dirección: el nuevo candidato local
+eacfc6213b3a92b8734ea89326167f81759f61d9 conserva 103 commits
+alcanzables fuera de la base develop 00d89a1e (incluidos merges).
+La lectura de referencias remotas confirma develop, test, main y
+experimental sin cambio. Se incorporaron localmente el ajuste tardío
+de geometría del indicador, el avance observado tras seek y el
+control de dependencias del arnés de búsqueda. No se confunden
+estas incorporaciones con CI hospedada ni aceptación física.
+DevOps conserva el encargo de comprobar el carril ordinario y
+determinar la intervención mínima; QA conserva los oráculos de
+corte exacto. Sigue pendiente la transferencia, no la autorización
+general del trabajo de ingeniería.
+
+DevOps confirmó que el dry-run HTTPS no interactivo no dispone
+de autenticación efectiva y que los candidatos locales aún no
+son accesibles como objetos GitHub. Dirección sólo tendría que
+usar su sesión Git previamente autenticada para importar y
+publicar una rama temporal con los controles descritos en
+:doc:`../engineering/ci-cd`; el PR y CI posteriores corresponden
+a Coordinación y QA. Esta intervención se propone, no se reporta
+como ejecutada. No se ha intentado escritura remota durante el
+diagnóstico.
+
+Siguiente continuidad de episodios: el candidato local
+28b84f7a1bcb99b0a2ceabff12b978df652c3f3f conserva 111 commits
+alcanzables fuera de develop 00d89a1e, incluidos merges.
+Catalog/Video y QA conservan H21, SER-01/02 y UX-04 en curso:
+identidades retenidas y notificaciones terminales por dueño
+del modal verificadas en controles dirigidos del corte (31/31,
+88/88), y reparación del arnés de búsqueda 9/9. Véase
+:doc:`../requirements/traceability` para los OID exactos y
+las fases incorporadas al carril Roku. Regresión integral de
+candidato, CI hospedada y cualificación física se verifican
+por separado. No altera la custodia o la disposición LAB-0014.

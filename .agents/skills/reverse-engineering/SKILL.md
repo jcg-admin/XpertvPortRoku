@@ -5,7 +5,7 @@ description: Recuperar comportamiento de un ensamblado autorizado
 
 # Recuperar comportamiento de un ensamblado autorizado
 
-Consulta doc/engineering/managed-inventory.rst. Trabaja desde la raíz del repositorio.
+Consulta [`doc/engineering/managed-inventory.rst`](../../../doc/engineering/managed-inventory.rst). Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

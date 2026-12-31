@@ -35,7 +35,7 @@ function BuildPlayerMenuRows() as Object
     if m.menuMode = "live" or m.menuMode = "live-direct"
         favVal = Tern(m.top.isFavorite = true, "En Favoritos", "Agregar")
         if m.menuMode = "live" then rows.Push({ id: "guide",  label: "Lista de canales",     val: "Abrir guía",     hasSub: false })
-        rows.Push({ id: "audio",  label: "Idioma / Audio",       val: audioVal,         hasSub: true })
+        rows.Push({ id: "audio",  label: "Audio",       val: audioVal,         hasSub: true })
         rows.Push({ id: "subs",   label: "Subtítulos (CC)",      val: subVal,           hasSub: true })
         rows.Push({ id: "screen", label: "Formato de pantalla",  val: screenVal,        hasSub: true })
         rows.Push({ id: "fav",    label: "Favorito",             val: favVal,           hasSub: false })
@@ -58,12 +58,12 @@ function BuildPlayerMenuRows() as Object
             end for
         end if
         rows.Push({ id: "playpause", label: "Reproducción",        val: playVal,   hasSub: false })
-        rows.Push({ id: "quality",   label: "Calidad de video",    val: qVal,      hasSub: true })
-        rows.Push({ id: "audio",     label: "Idioma / Audio",      val: audioVal,  hasSub: true })
+        rows.Push({ id: "quality",   label: "Calidad de video",    val: qVal,      hasSub: qItems.Count() > 1 })
+        rows.Push({ id: "audio",     label: "Audio",      val: audioVal,  hasSub: true })
         rows.Push({ id: "subs",      label: "Subtítulos",          val: subVal,    hasSub: true })
-        rows.Push({ id: "subcfg",    label: "Sync y tamaño local",  val: subCfgVal, hasSub: true })
+        rows.Push({ id: "subcfg",    label: "Tamaño y sincronización",  val: subCfgVal, hasSub: true })
         rows.Push({ id: "screen",    label: "Formato de pantalla", val: screenVal, hasSub: true })
-        rows.Push({ id: "exit",      label: "Salir del video",     val: "Volver",  hasSub: false })
+        rows.Push({ id: "exit",      label: "Salir de reproducción",     val: "Volver",  hasSub: false })
         episode = m.top.episodeNavigation
         if m.vodSourceInstalled = true and m.vodIgnoreTerminal <> true and m.video <> invalid and (m.video.state = "playing" or m.video.state = "paused") and Type(episode) = "roAssociativeArray" and episode.epoch <> invalid and episode.contentId = m.top.vodContentId and episode.seriesId = m.top.vodSeriesContentId
             if episode.listAvailable = true and CanRequestRetainedSeasonList(episode.contentId, episode.seriesId)

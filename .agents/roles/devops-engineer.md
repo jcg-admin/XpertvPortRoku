@@ -6,7 +6,7 @@
   Backlog; Business Analyst define criterios observables. Build Engineering
   mantiene los constructores reproducibles; Quality Engineering verifica
   sin confundir automatización con cualificación física. Documentación
-  mantiene `doc/engineering/ci-cd.rst`.
+  mantiene [`doc/engineering/ci-cd.rst`](../../doc/engineering/ci-cd.rst).
 - **Ejecución:** utilizar ramas de trabajo y PR a develop; preservar OID;
   preflight de publicación seguido de verificación hospedada del SHA.
   Si hay incertidumbre de dependencias, ejecutar CI completa. Medir tiempos
