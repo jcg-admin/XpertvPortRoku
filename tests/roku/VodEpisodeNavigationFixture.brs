@@ -485,6 +485,7 @@ sub Main()
     if IncludeProviderSeasonCases() then CheckProviderSeasonCases()
     if IncludeResumeSeasonCases() then CheckResumeSeasonLegacy()
     if IncludeResumeSeasonHydration() then CheckResumeSeasonHydration()
+    if IncludeResumeBoundary() then CheckResumeSeasonBoundary()
 end sub
 
 sub PrepareNearEndHome()
@@ -769,4 +770,62 @@ sub CheckResumeSeasonHydration()
     check_value("Late retired response cannot consume replacement",true,m.vodResumeSeasonRequest.owner.IsSameNode(owned) and m.player.episodeNavigation.resumeState="loading")
     OnVodResumeSeasonError({owner:owned,GetRoSGNode:EventOwner})
     check_value("Current error retires only its request; playback remains",true,owned.retired and m.vodResumeSeasonRequest=invalid and m.player.visible and m.player.position=42 and m.player.episodeNavigation.resumeState="unavailable")
+end sub
+
+function PrepareResumeSeasonBoundary(cause = "" as String) as Object
+    PrepareResumeSeasonFixture()
+    StartVodResumeSeason(m.vodDetailItem,"season")
+    data = ResumeSeasonPayload()
+    data.assetData.simpleProgramList.Delete(0)
+    directory=[{contentId:"season",seasonNumber:"1"},{contentId:"season-two",seasonNumber:"2"}]
+    if cause="missing-origin" then directory.Delete(0)
+    if cause="duplicate-id" then directory.Push({contentId:"season-two",seasonNumber:"2"})
+    if cause="duplicate-number" then directory.Push({contentId:"foreign",seasonNumber:"2"})
+    if cause="gap" then directory[1].seasonNumber="3"
+    if cause="foreign-origin" then directory[0].contentId="foreign"
+    if cause="locked" then directory[1].isLock=true
+    if cause="malformed" then directory[1].seasonNumber={}
+    if cause="foreign-scope" then directory[1]._historyScope="other"
+    data.assetData.sameSeasonSeriesList=directory
+    if cause="no-directory" then data.assetData.Delete("sameSeasonSeriesList")
+    OnVodResumeSeasonResponse({owner:m.resumeOwner,payload:data,GetRoSGNode:EventOwner,GetData:EventPayload})
+    return {epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"season-two",pending:true,direction:"next"}
+end function
+
+sub CheckResumeSeasonBoundary()
+    request = PrepareResumeSeasonBoundary()
+    navigation = m.player.episodeNavigation
+    check_value("Exact related consecutive season is offered only as a loading intent",true,navigation.nextPending=true and navigation.nextSeriesId="season-two" and navigation.nextId="" and m.player.position=42 and m.started=invalid)
+    OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+    task=m.lastTask
+    check_value("Explicit boundary intent requests only the admitted season",true,task<>invalid and task.control="RUN" and task.request.contentId="season-two" and m.started=invalid)
+    NotifySeasonResult(task,{assetData:{contentId:"season-two",seasonNumber:"2",simpleProgramList:[{contentId:"d",seasonNumber:"2",episodeNumber:1,seriesContentId:"season-two"}]}})
+    check_value("Exact verified next-season edge preserves prior progress",true,m.started<>invalid and m.started.id="d" and m.started.parent="season-two" and m.player.saved[0]="b" and m.player.saved[1]="season")
+    for each cause in ["no-directory","missing-origin","duplicate-id","duplicate-number","gap","foreign-origin","locked","malformed","foreign-scope"]
+        request=PrepareResumeSeasonBoundary(cause)
+        OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+        check_value("Unverified directory cannot dispatch next season: "+cause,true,m.lastTask=invalid and m.started=invalid and m.player.position=42)
+    end for
+    for each cause in ["cancel","provider","scope","epoch","foreign-parent","missing-parent","locked-edge","foreign-later-row","duplicate-later-row","late"]
+        request=PrepareResumeSeasonBoundary()
+        OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+        task=m.lastTask
+        owner=m.vodEpisodeSeasonRequest
+        data={assetData:{contentId:"season-two",seasonNumber:"2",simpleProgramList:[{contentId:"d",seasonNumber:"2",episodeNumber:1,seriesContentId:"season-two"}]}}
+        if cause="cancel" and owner<>invalid then NotifySeasonCancel(owner.dialog,0,"buttonSelected")
+        if cause="provider" then m.fixtureProviderConfig.kv="B"
+        if cause="scope" then m.fixtureScope="other"
+        if cause="epoch" then m.vodEpisodeNavigationEpoch=8
+        if cause="foreign-parent" then data.assetData.contentId="foreign"
+        if cause="missing-parent" then data.assetData.Delete("contentId")
+        if cause="locked-edge" then data.assetData.simpleProgramList[0].isLock=true
+        if cause="foreign-later-row" then data.assetData.simpleProgramList.Push({contentId:"e",episodeNumber:2,seriesContentId:"foreign"})
+        if cause="duplicate-later-row"
+            data.assetData.simpleProgramList.Push({contentId:"e",episodeNumber:2})
+            data.assetData.simpleProgramList.Push({contentId:"e",episodeNumber:3})
+        end if
+        if cause="late" and owner<>invalid then RetireVodEpisodeSeasonRequest()
+        NotifySeasonResult(task,data)
+        check_value("Rejected boundary leaves resume playback untouched: "+cause,true,task<>invalid and task.control="STOP" and m.started=invalid and m.player.position=42 and m.player.visible)
+    end for
 end sub

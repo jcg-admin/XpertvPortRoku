@@ -6238,6 +6238,7 @@ function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoc
         if not VodResumeSeasonCurrent(snapshot) or snapshot.child <> contentId or snapshot.parent <> seriesId or snapshot.epoch <> epoch then return {}
         seasons = [snapshot.season]
         seasonIndex = 0
+        if snapshot.seasons <> invalid then seasons = snapshot.seasons : seasonIndex = snapshot.seasonIndex
     else
         if m.vodDetailMode <> "episode" or m.vodDetailItem = invalid or m.vodDetailSeries = invalid then return {}
         if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
@@ -6438,6 +6439,7 @@ function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Bool
         if automatic or not VodResumeSeasonCurrent(m.vodResumeSeasonSnapshot) then return invalid
         seasons = [m.vodResumeSeasonSnapshot.season]
         seasonIndex = 0
+        if m.vodResumeSeasonSnapshot.seasons <> invalid then seasons = m.vodResumeSeasonSnapshot.seasons : seasonIndex = m.vodResumeSeasonSnapshot.seasonIndex
     end if
     target = ResolveVodSeriesNeighbor(seasons, seasonIndex, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
     if target = invalid or target.seriesId <> targetSeries or (target.pending = true) <> pending then return invalid
@@ -6463,6 +6465,7 @@ sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Bo
         m.vodDetailSeries = snapshot.detail
         m.vodDetailSeriesData = snapshot.detail
         m.vodDetailSeasons = [snapshot.season]
+        if snapshot.seasons <> invalid then m.vodDetailSeasons = snapshot.seasons
         m.vodDetailLoading = false
         m.vodDetailRegion = "play"
     end if
@@ -6479,13 +6482,24 @@ function StartVodEpisodeSeasonRequest(request as Object, target as Object, autom
     scope = m.vodPlaybackScope
     catalogContext = CurrentPortalCatalogContext()
     if catalogContext = invalid or scope = invalid or scope <> CurrentWatchScope() then return false
+    resume = m.vodResumeSeasonSnapshot
+    titleId = ""
+    resumeSerial = invalid
+    if resume <> invalid
+        if automatic or not VodResumeSeasonCurrent(resume) then return false
+        titleId = resume.parent
+        resumeSerial = resume.serial
+    else
+        if m.vodDetailSeries = invalid then return false
+        titleId = SafeStr(m.vodDetailSeries.contentId)
+    end if
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog <> invalid then return false
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return false
     task = Api_OpTask("itemData", {contentId:target.seriesId,itemType:"0"})
     if task = invalid then return false
-    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:scope,catalogContext:catalogContext,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
+    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:scope,catalogContext:catalogContext,titleId:titleId,resumeSerial:resumeSerial,request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
     if not task.ObserveField("rawResp", "OnVodEpisodeSeasonResponse") or not task.ObserveField("error", "OnVodEpisodeSeasonError") or not dlg.ObserveField("buttonSelected", "OnVodEpisodeSeasonCancel") or not dlg.ObserveField("wasClosed", "OnVodEpisodeSeasonCancel")
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6497,6 +6511,12 @@ function StartVodEpisodeSeasonRequest(request as Object, target as Object, autom
     ' No arrancar el transporte de una selección que dejó de pertenecer al contexto.
     owner = m.vodEpisodeSeasonRequest
     if owner = invalid or not owner.task.IsSameNode(task) then return false
+    if resumeSerial <> invalid
+        if m.vodResumeSeasonSnapshot = invalid or m.vodResumeSeasonSnapshot.serial <> resumeSerial
+            RetireVodEpisodeSeasonRequest()
+            return false
+        end if
+    end if
     if catalogContext <> CurrentPortalCatalogContext() or scope <> CurrentWatchScope() or scope <> m.vodPlaybackScope or ResolveVodEpisodeNavigationTarget(request, automatic) = invalid or scene.dialog <> invalid
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6504,6 +6524,12 @@ function StartVodEpisodeSeasonRequest(request as Object, target as Object, autom
     scene.dialog = dlg
     owner = m.vodEpisodeSeasonRequest
     if owner = invalid or not owner.task.IsSameNode(task) then return false
+    if resumeSerial <> invalid
+        if m.vodResumeSeasonSnapshot = invalid or m.vodResumeSeasonSnapshot.serial <> resumeSerial
+            RetireVodEpisodeSeasonRequest()
+            return false
+        end if
+    end if
     if catalogContext <> CurrentPortalCatalogContext() or scope <> CurrentWatchScope() or scope <> m.vodPlaybackScope or ResolveVodEpisodeNavigationTarget(request, automatic) = invalid or scene.dialog = invalid or not dlg.IsSameNode(scene.dialog) or dlg.wasClosed = true
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6574,8 +6600,23 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
     if m.player = invalid or not m.player.visible then return
     request = owner.request
     if request.epoch <> m.vodEpisodeNavigationEpoch or request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
-    valid = m.top.visible = true and dialogOwned and owner.scope <> invalid and owner.scope = CurrentWatchScope() and owner.scope = m.vodPlaybackScope and m.vodDetailSeries <> invalid
-    if valid then valid = owner.titleId = SafeStr(m.vodDetailSeries.contentId)
+    valid = m.top.visible = true and dialogOwned and owner.scope <> invalid and owner.scope = CurrentWatchScope() and owner.scope = m.vodPlaybackScope
+    seasons = m.vodDetailSeasons
+    seasonIndex = m.vodDetailSeasonIdx
+    series = m.vodDetailSeries
+    seriesData = m.vodDetailSeriesData
+    if owner.resumeSerial <> invalid
+        resume = m.vodResumeSeasonSnapshot
+        if resume = invalid or not VodResumeSeasonCurrent(resume) then return
+        if resume.serial <> owner.resumeSerial or resume.parent <> owner.titleId then return
+        seasons = resume.seasons
+        seasonIndex = resume.seasonIndex
+        series = resume.detail
+        seriesData = resume.detail
+    else
+        if series = invalid then return
+        if valid then valid = owner.titleId = SafeStr(series.contentId)
+    end if
     if valid and owner.automatic then valid = owner.mode = VodNextEpisodeMode()
     target = invalid
     if valid then target = ResolveVodEpisodeNavigationTarget(request, owner.automatic)
@@ -6583,7 +6624,10 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = target.seriesId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
-            season = m.vodDetailSeasons[target.seasonIndex]
+            if owner.resumeSerial <> invalid
+                if not HasPlayableEpisodeId(ad.contentId) or SafeStr(ad.contentId) <> target.seriesId or ad.simpleProgramList.Count() > 500 then return
+            end if
+            season = seasons[target.seasonIndex]
             direction = 1
             if request.direction = "previous" then direction = -1
             rawEdge = invalid
@@ -6592,16 +6636,21 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
             end if
             episodes = []
             if rawEdge <> invalid
-                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, m.vodDetailSeriesData)
-                OrderVisibleVodEpisodes(episodes)
+                if owner.resumeSerial <> invalid
+                    exact = BuildVodResumeSeasonSnapshot({child:rawEdge,parent:target.seriesId,epoch:request.epoch,serial:owner.resumeSerial,scope:owner.scope,catalogContext:owner.catalogContext},data)
+                    if exact <> invalid then episodes = exact.season.episodes
+                else
+                    episodes = AdmitVodEpisodes(ad.simpleProgramList, series, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl, ad, seriesData)
+                    OrderVisibleVodEpisodes(episodes)
+                end if
             end if
             if episodes.Count() > 0
                 candidate = {seasonId:season.seasonId,key:season.key,loaded:true,episodes:episodes}
                 projection = []
-                for i = 0 to m.vodDetailSeasons.Count() - 1
-                    if i = target.seasonIndex then projection.Push(candidate) else projection.Push(m.vodDetailSeasons[i])
+                for i = 0 to seasons.Count() - 1
+                    if i = target.seasonIndex then projection.Push(candidate) else projection.Push(seasons[i])
                 end for
-                admitted = ResolveVodSeriesNeighbor(projection, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+                admitted = ResolveVodSeriesNeighbor(projection, seasonIndex, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
                 if admitted <> invalid and admitted.pending <> true and admitted.seriesId = target.seriesId and SafeStr(admitted.item.contentId) = rawEdge
                     season.episodes = episodes
                     season.loaded = true
