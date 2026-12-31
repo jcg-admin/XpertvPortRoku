@@ -201,13 +201,7 @@ function v4a13() as Integer
     if not ValidParentalCounter(untilText) then return 30
     remain = Val(untilText) - CreateObject("roDateTime").AsSeconds()
     if remain <= 0
-        removed = reg.Delete("lock_until")
-        if removed and reg.Exists("failed_count") then removed = reg.Delete("failed_count")
-        if removed then removed = reg.Flush()
-        if not removed
-            MarkParentalStorageUnavailable()
-            return 30
-        end if
+        if not v4a15() then return 30
         return 0
     end if
     if remain > 30 then return 30
@@ -234,10 +228,45 @@ function v4a14() as Integer
     end if
     return v4a13()
 end function
-sub v4a15()
+function v4a15() as Boolean
+    ' El permiso parental sólo continúa tras verificar el retiro persistente.
     reg = v4a09()
-    reg.Delete("failed_count") : reg.Delete("lock_until") : reg.Flush()
-end sub
+    if reg = invalid or ParentalStorageUnavailable()
+        MarkParentalStorageUnavailable()
+        return false
+    end if
+    fields = ["failed_count", "lock_until"]
+    previous = {}
+    for each key in fields
+        if reg.Exists(key)
+            value = reg.Read(key)
+            if not ValidParentalCounter(value)
+                MarkParentalStorageUnavailable()
+                return false
+            end if
+            if key = "failed_count" and Val(value) > 4
+                MarkParentalStorageUnavailable()
+                return false
+            end if
+            if key = "lock_until" and Val(value) > CreateObject("roDateTime").AsSeconds() then return false
+            previous[key] = value
+        end if
+    end for
+    if previous.Count() = 0 then return true
+    removed = true
+    for each key in fields
+        if removed and previous.DoesExist(key) then removed = reg.Delete(key)
+    end for
+    expected = {}
+    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
+    if removed then removed = reg.Flush()
+    if removed then removed = ParentalPinFieldsMatch(reg, fields, expected)
+    if removed then return true
+    ' Restaurar sólo los contadores afectados, no la credencial ni su legado.
+    RestoreParentalPinFields(reg, fields, previous)
+    MarkParentalStorageUnavailable()
+    return false
+end function
 
 function HasVodSeasonRestrictionShape(row as Object) as Boolean
     if Type(row) <> "roAssociativeArray" then return false
