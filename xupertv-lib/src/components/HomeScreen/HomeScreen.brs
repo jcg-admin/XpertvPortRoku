@@ -1939,10 +1939,13 @@ function ReadRawHistoryRows(reg as Object, snapshot = invalid as Dynamic) as Dyn
     return rows
 end function
 function HistoryItems() as Object
-    if m.historyStorageRecovery <> invalid then return []
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return []
     reg = CreateObject("roRegistrySection", "jglcustoms")
+    if reg = invalid then return []
+    ' Resolver sólo la restauración pendiente del propietario vigente.
+    ' Consultar Historial no vuelve a confirmar el intento fallido.
+    if not RestoreConfirmedHistoryStorage(reg,scope) then return []
     items = ReadRawHistoryRows(reg)
     if items = invalid then return []
     safe = []
