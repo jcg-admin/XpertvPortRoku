@@ -3509,7 +3509,7 @@ cambiar las 27 etiquetas/19 claves/H01–H38. El corte
 LAB-0040 y los controles de LAB-0042 permanecen inmutables.
 
 Correcciones locales posteriores a la prueba física de LAB-0040
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 La evidencia física de LAB-0040 no se modifica. H22/H29 conservan
 P0 y requieren repetir la búsqueda en Roku; el recorrido con nodos

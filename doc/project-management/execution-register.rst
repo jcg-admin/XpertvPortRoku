@@ -1630,7 +1630,7 @@ RTM VISTA PREVIA, ancestro y denominadores históricos
 conservados; sin generar libro, aceptación no otorgada.
 
 Seguimiento de correcciones físicas LAB-0040
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Se conserva el despacho por H y claves canónicas del registro
 anterior. El sucesor integra correcciones verificables para
