@@ -1,3 +1,4 @@
+import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Ejecuta selección y propiedad de temporadas con tareas sintéticas. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -55,6 +56,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-season-ids-"));
 try {
   const file = join(work, "Probe.brs");
   code.push(...catalogRowContextSupport(source,code));
+  if (composite) code.push(...searchCatalogContextFunctions(source,code));
   writeFileSync(file, code.join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, file], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

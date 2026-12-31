@@ -1,3 +1,4 @@
+import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 /** Ejecuta la búsqueda y su filtro con tareas sintéticas, sin red. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -52,7 +53,7 @@ try {
   if (phase !== "demand-green") fixtures[0] = fixtures[0].replace("    CheckDemandSearchPaging()\n", "");
   const program = join(temp, "Probe.brs");
   if (blocks.join("\n").includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
-  writeFileSync(program, [...blocks, ...fixtures].join("\n"));
+  writeFileSync(program, [...blocks, ...fixtures, ...searchCatalogContextFunctions(source,[...blocks,...fixtures])].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

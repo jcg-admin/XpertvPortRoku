@@ -1,3 +1,4 @@
+import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 /** Ejecuta el callback real con nodos sintéticos; no abre conexiones. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -56,7 +57,7 @@ try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...support, `function IncludeOpenableIdentity() as Boolean\nreturn ${phase.startsWith("openable-id-")}\nend function`, ...["SearchResultOwnerTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...nodes.map((node) => node[0]), ...searchCatalogContextFunctions(dirname(componentsDirectory),nodes.map(node=>node[0])), ...stringify, ...support, `function IncludeOpenableIdentity() as Boolean\nreturn ${phase.startsWith("openable-id-")}\nend function`, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
       let fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
       if (phase !== "restriction-shape-green") fixture = fixture.replace("    CheckRestrictionShapeDuringPaging()\n", "");

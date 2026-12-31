@@ -85,6 +85,7 @@ sub ArrangeSearchReturn()
     m.items = [{contentId:"movie",_searchResultKind:"resourceList"}] : m.rawItems = m.items
     m.gridIdx = 0 : m.rowOffset = 0
     m.searchViewScopeBound = true : m.searchViewScope = m.scope : m.searchQuery = "owned query"
+    m.searchViewCatalogContext = CurrentPortalCatalogContext()
     m.searchTask = {key:"owned",IsSameNode:SameTask,UnobserveField:Unobserve,control:"RUN",detached:0}
     m.searchSnapshot = {scope:m.scope}
     m.searchPage = 1 : m.searchPendingPage = 2
