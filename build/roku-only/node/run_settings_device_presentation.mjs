@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Contrasta el texto productivo con los datos de dispositivo sintéticos. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -15,7 +16,7 @@ function routine(code, name) {
   return match[0];
 }
 const fixture = name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
-const screen = read("components/SettingsScreen.brs");
+const screen = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const hardware = read("source/HardwareCapabilities.brs");
 const utilities = read("source/ChannelUtilities.brs");
 const work = mkdtempSync(join(tmpdir(), "xpr-device-presentation-"));
@@ -27,7 +28,7 @@ try {
     ...["Hardware_Mark", "HardwareSupportStatusText"].map(name => routine(hardware, name)),
     routine(utilities, "SafeStr"),
     routine(read("source/VisualTheme.brs"), "Tern"),
-    read("source/SettingsCodecPresentation.brs"),
+    readFileSync(settingsMember(source,"SettingsCodecPresentation.brs"),"utf8"),
     fixture("SettingsDevicePresentationTests.brs"),
     fixture("check_value.brs")
   ];
@@ -42,7 +43,7 @@ try {
     ([, state, data]) => [state, JSON.parse(data).label]);
   assert.equal(outcomes.length, 17);
   assert.deepEqual(outcomes.map(([state]) => state), Array(17).fill(phase === "red" ? "FAIL" : "PASS"));
-  const xml = read("components/SettingsScreen.xml");
+  const xml = readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
   const attributes = id => {
     const element = xml.match(new RegExp('<(?:Label|Rectangle) id="' + id + '" ([^>]+)>'));
     assert.ok(element, id);
@@ -62,7 +63,7 @@ try {
   if (phase !== "red") {
     writeFileSync(program, [...["Hardware_Decode","Hardware_CodecSupported","Hardware_VariantSupported","HardwareSupportStatusText"].map(name=>routine(hardware,name)),
       routine(hardware,"Hardware_Detect").replace('CreateObject("roDeviceInfo")',"ProbeDevice()"),
-      routine(utilities,"SafeStr"),read("source/SettingsCodecPresentation.brs"),
+      routine(utilities,"SafeStr"),readFileSync(settingsMember(source,"SettingsCodecPresentation.brs"),"utf8"),
       fixture("SettingsCapabilityBoundaryTests.brs"),fixture("check_value.brs")].join("\n"));
     const result = runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});
     assert.ifError(result.error);

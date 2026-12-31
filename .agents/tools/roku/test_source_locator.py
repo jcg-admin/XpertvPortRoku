@@ -75,6 +75,20 @@ class SourceLocatorTests(unittest.TestCase):
         self.assertEqual(revision_bytes(self.repo, self.commit(), "components/5ac93.brs",
                                         split_path=renderer), b"fixture")
 
+    def test_settings_member_preserves_exact_historical_and_current_layout(self):
+        self.put("xupertv-app/src/manifest")
+        old = "source/SettingsOptionNavigation.brs"
+        current = "components/SettingsScreen/SettingsOptionNavigation.brs"
+        prior = self.put("xupertv-lib/src/" + old)
+        revision = self.commit()
+        self.assertEqual(current_product(self.repo, current), prior)
+        prior.rename(self.put("xupertv-lib/src/" + current))
+        self.assertEqual(revision_bytes(self.repo, revision, current), b"fixture")
+        self.assertEqual(current_product(self.repo, old), self.repo / "xupertv-lib/src" / current)
+        self.put("xupertv-lib/src/" + old)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            current_product(self.repo, current)
+
     def test_bridge_task_resolves_historical_and_current_exactly_once(self):
         for name in BRIDGE_TASKS:
             with self.subTest(name=name):

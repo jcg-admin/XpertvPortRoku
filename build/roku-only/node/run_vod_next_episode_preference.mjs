@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -7,11 +8,11 @@ import {tmpdir} from "node:os";
 const [source,brs]=process.argv.slice(2);
 const preference=readFileSync(join(source,"source/VodNextEpisodePreference.brs"),"utf8")
   .replaceAll('CreateObject("roRegistrySection", "xuper_prefs")',"FakePreferenceRegistry()");
-const settings=readFileSync(join(source,"components/SettingsScreen.brs"),"utf8")
+const settings=readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8")
   .match(/^sub ActivateSetting\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
 assert.ok(settings);
 for(const component of ["SettingsScreen.xml","HomeScreen/HomeScreen.xml"])
-  assert.match(readFileSync(join(source,"components",component),"utf8"),/pkg:\/source\/VodNextEpisodePreference\.brs/);
+  assert.match(readFileSync(component==="SettingsScreen.xml" ? settingsMember(source,component) : join(source,"components",component),"utf8"),/pkg:\/source\/VodNextEpisodePreference\.brs/);
 const dir=mkdtempSync(join(tmpdir(),"xpr-next-preference-"));
 try {
   const script=join(dir,"probe.brs");

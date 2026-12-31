@@ -1,3 +1,4 @@
+import {settingsMember, settingsSourceRoot} from "./settings_source_locator.mjs";
 /** Ejecuta el callback de Ajustes con nodos y roDeviceInfo sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -13,7 +14,7 @@ const bodies = names.map((name) =>
   code.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0]);
 bodies.push(code.match(/^function onKeyEvent\([^\r\n]*\)[\s\S]*?^end function/m)?.[0]);
 if (code.includes("NextVisibleSettingsOption(")) {
-  bodies.push(readFileSync(join(dirname(file), "../source/SettingsOptionNavigation.brs"), "utf8"));
+  bodies.push(readFileSync(settingsMember(settingsSourceRoot(file),"SettingsOptionNavigation.brs"), "utf8"));
 }
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-bridge-lifecycle-"));

@@ -56,6 +56,15 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.xml("xupertv-lib/src/" + self.portal + "PortalRequestTask.xml",
                  "PortalRequestTask", "Task",
                  *("pkg:/" + self.portal + name + ".brs" for name in self.portal_private))
+        self.settings = "components/SettingsScreen/"
+        self.settings_xml = self.settings + "SettingsScreen.xml"
+        self.settings_parts = [self.settings + name + ".brs" for name in (
+            "SettingsScreen", "SettingsCodecPresentation", "SettingsOptionNavigation",
+            "SettingsStoragePresentation")]
+        for member in self.settings_parts:
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        self.xml("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", "Group",
+                 *("pkg:/" + member for member in self.settings_parts))
         self.head = self.commit("Create fixture layout")
 
     def git(self, *args):
@@ -86,6 +95,18 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.assertEqual(proof["bridge_boundary"], "PASS")
         self.assertEqual(proof["declared_host_assets"], 0)
         self.assertEqual(proof["runtime"], "NOT_RUN")
+
+    def test_settings_requires_exclusive_component_and_helpers(self):
+        self.assertEqual(verify_component_boundaries(self.head)["settings_boundary"], "PASS")
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.settings_parts[-1])
+        with self.assertRaisesRegex(ValueError, "SettingsScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow private settings presentation"))
+
+    def test_settings_rejects_flat_duplicate(self):
+        self.write("xupertv-lib/src/source/SettingsOptionNavigation.brs", b"sub Init()\nend sub")
+        with self.assertRaisesRegex(ValueError, "Misplaced or duplicate SettingsScreen"):
+            verify_component_boundaries(self.commit("Restore obsolete settings helper"))
 
     def test_setup_cannot_borrow_the_host_splash(self):
         self.write("xupertv-lib/src/components/SetupScreen.xml",

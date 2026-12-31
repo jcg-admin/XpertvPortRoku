@@ -24,7 +24,7 @@ append(screen + ".brs", [hasSidebar ? "HandleSettingsActionKey" : "onKeyEvent"])
 // El contrato histórico de opciones permanece en el panel de acciones.
 if (hasSidebar) program[0] = program[0].replace("function HandleSettingsActionKey(", "function onKeyEvent(");
 if (phase === "after") {
-  assert.match(read(screen + ".xml"), /uri="pkg:\/source\/SettingsOptionNavigation\.brs"/);
+  assert.match(read(screen + ".xml"), /uri="pkg:\/(?:source|components\/SettingsScreen)\/SettingsOptionNavigation\.brs"/);
   append("roku:/source/SettingsOptionNavigation.brs", ["NextVisibleSettingsOption"]);
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-settings-option-"));

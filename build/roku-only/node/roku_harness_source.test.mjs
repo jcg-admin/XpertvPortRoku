@@ -66,3 +66,30 @@ test("finds one historical or co-located Bridge factory in either harness layout
   assert.equal(locate().member, current);
   assert.equal(readFileSync(videoBridgeFactory({source:lib}).path, "utf8"), "current");
 });
+
+test("Settings aliases resolve only one component layout", t => {
+  const root = mkdtempSync(join(tmpdir(), "xpr-settings-roots-"));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  const repo = pathToFileURL(root + "/");
+  const lib = join(root,"xupertv-lib/src");
+  mkdirSync(join(root,"xupertv-app/src"),{recursive:true});
+  const file = member => {
+    const path = join(lib,member);
+    mkdirSync(dirname(path),{recursive:true});
+    writeFileSync(path,member);
+    return path;
+  };
+  const locate = member => rokuHarnessURL("roku:/" + member,repo,{explicit:""});
+  for (const [old,current] of [
+    ["components/SettingsScreen.xml","components/SettingsScreen/SettingsScreen.xml"],
+    ["source/SettingsOptionNavigation.brs","components/SettingsScreen/SettingsOptionNavigation.brs"],
+  ]) {
+    const previous = file(old);
+    assert.equal(readFileSync(locate(current),"utf8"),old);
+    const next = file(current);
+    assert.throws(()=>locate(old),/Ambiguous/);
+    rmSync(previous);
+    assert.equal(readFileSync(locate(old),"utf8"),current);
+    assert.equal(readFileSync(next,"utf8"),current);
+  }
+});

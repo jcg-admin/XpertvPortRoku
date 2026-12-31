@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica conteos locales sin devolver títulos ni modificar el registro. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -10,7 +11,7 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-settings-storage-diagnostic-"));
 try {
   const program = join(temp, "Probe.brs");
   const read = name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
-  const code = readFileSync(join(source,"source/SettingsStoragePresentation.brs"),"utf8");
+  const code = readFileSync(settingsMember(source,"SettingsStoragePresentation.brs"),"utf8");
   const legacy = read("SettingsStorageDiagnosticFixture.brs");
   function run(body, count, failed) {
     writeFileSync(program,[code,body,read("check_value.brs")].join("\n"));
@@ -31,7 +32,7 @@ try {
   if (phase === "green") run(legacy,11,0);
   if (phase !== "view-red") run(legacy.replace("sub Main()", "sub LegacyMain()")+"\n"+read("SettingsStorageBoundaryTests.brs"),6,0);
   if (phase !== "boundary-red") {
-    const settings = readFileSync(join(source,"components/SettingsScreen.brs"),"utf8");
+    const settings = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
     const routines = ["RefreshSettingsStorage","ShowTemporaryCacheResult"].map(name => {
       const match = settings.match(new RegExp("^sub "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end sub","m"));
       assert.ok(match,name);

@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Comprueba que las observaciones se mantienen separadas y no revelan secretos. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -9,8 +10,8 @@ assert.ok(["red","green","recent-red"].includes(phase));
 const code=readFileSync(join(source,"source/SettingsConnectionPresentation.brs"),"utf8");
 assert.match(code,/function BuildSettingsRuntimeSnapshot/);
 const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
-const settings=readFileSync(join(source,"components/SettingsScreen.brs"),"utf8");
-const xml=readFileSync(join(source,"components/SettingsScreen.xml"),"utf8");
+const settings=readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
+const xml=readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 assert.match(scene,/CallFunc\("SetRuntimeDiagnostic", observation\)/);
 assert.match(settings,/m.top.action = "runtimeDiagnosticRefresh"/);
 assert.match(xml,/id="runtimeDiagnostic"/);

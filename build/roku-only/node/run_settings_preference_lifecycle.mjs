@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Ejecuta los observadores productivos de Ajustes con nodos sintéticos. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -14,7 +15,7 @@ function routine(code, name) {
   assert.ok(match, name);
   return match[0];
 }
-const screen = read("components/SettingsScreen.brs");
+const screen = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const names = ["OnSettingsPinResetFire", "OnConfirmChoice", "CloseConfirm", "OnSettingsPinButton", "CloseSettingsPin"];
 if (screen.includes("sub RetireSettingsPinReset(")) names.push("RetireSettingsPinReset");
 const work = mkdtempSync(join(tmpdir(),"xpr-settings-preferences-"));

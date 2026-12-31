@@ -15,10 +15,10 @@
   <script type="text/brightscript" uri="pkg:/source/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalService/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
-  <script type="text/brightscript" uri="pkg:/source/SettingsOptionNavigation.brs" />
-  <script type="text/brightscript" uri="pkg:/source/SettingsCodecPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SettingsScreen/SettingsOptionNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SettingsScreen/SettingsCodecPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
-  <script type="text/brightscript" uri="pkg:/source/SettingsStoragePresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SettingsScreen/SettingsStoragePresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodNextEpisodePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodResumePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/AudioLanguagePreference.brs" />
@@ -26,7 +26,7 @@
   <script type="text/brightscript" uri="pkg:/source/ScreenModePreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodQualityPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
-  <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SettingsScreen/SettingsScreen.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x081321FF" />
     <Rectangle translation="[72,70]" width="6" height="44" color="0x39BBFFFF" />

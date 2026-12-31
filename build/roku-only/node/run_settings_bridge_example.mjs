@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Reproduce la entrada de configuración sin leer una red real. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -7,7 +8,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const settings = readFileSync(join(source, "components/SettingsScreen.brs"), "utf8");
+const settings = readFileSync(settingsMember(source,"SettingsScreen.brs"), "utf8");
 const capabilities = readFileSync(join(source, "source/HardwareCapabilities.brs"), "utf8");
 const open = settings.match(/^sub OpenBridgeDialog\(\)[\s\S]*?^end sub/m)?.[0];
 assert.ok(open);
