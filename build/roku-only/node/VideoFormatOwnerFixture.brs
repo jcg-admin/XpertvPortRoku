@@ -90,26 +90,29 @@ sub CheckFormatAfterFinish()
     check_value("A later loading attempt still publishes its own formats", true, m.top.detectedVideoFormat = "avc" and m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedAudioFormat = "aac")
 end sub
 
+function CodecCache_Load(scoped = false as Boolean) as Object
+    return {}
+end function
 function CurrentWatchScope() as Dynamic
     return m.scope
 end function
 
-sub CodecCache_Save(itemId as String, codec as String)
-    m.cacheWrites.Push([itemId,codec])
+sub CodecCache_Save(itemId as String, codec as String, scoped = false as Boolean)
+    m.cacheWrites.Push([itemId,codec,scoped])
 end sub
 
 sub CheckVodCodecCachePublication()
     m.cacheWrites = []
     m.vodCodecCache = {}
-    m.scope = "fixture-provider"
+    m.scope = "v1:" + String(64,"a")
     m.vodPlaybackScope = m.scope
     m.lastVodPlaybackItem = {contentId:"movie",version:"current"}
     m.lastVodPlaybackSeriesId = ""
-    m.activeVodCodecKey = "movie|current"
+    m.activeVodCodecKey = VodCodecKey(m.lastVodPlaybackItem)
     m.player = {id:3,IsSameNode:MatchVideo,visible:true,vodContentId:"movie",vodSeriesContentId:"",
         detectedVideoCodec:"H.264/AVC",detectedVideoFormat:"avc",vodPlaybackState:"PLAYBACK_PLAYING"}
     OnDetectedVideoCodec(FmtEvent(m.player,"H.264/AVC"))
-    check_value("Owned native format may update exact VOD cache", true, m.cacheWrites.Count() = 1 and m.cacheWrites[0][0] = "movie" and m.cacheWrites[0][1] = "H.264/AVC" and m.vodCodecCache["movie|current"] = "H.264/AVC" and m.vodCodecCache["movie"] = "H.264/AVC")
+    check_value("Owned native format may update exact VOD cache", true, m.cacheWrites.Count() = 1 and m.cacheWrites[0][0] = VodCodecScopePrefix("movie") and m.cacheWrites[0][1] = "H.264/AVC" and m.cacheWrites[0][2] and m.vodCodecCache[m.activeVodCodecKey] = "H.264/AVC" and m.vodCodecCache[VodCodecScopePrefix("movie")] = "H.264/AVC")
     m.activeVodCodecKey = ""
     m.vodPlaybackScope = invalid
     m.livePreviewOwner = {item:{channelCode:"live"}}
@@ -117,7 +120,7 @@ sub CheckVodCodecCachePublication()
     m.player.detectedVideoFormat = "hevc"
     OnDetectedVideoCodec(FmtEvent(m.player,"H.265/HEVC"))
     check_value("Live renderer cannot overwrite the last VOD cache", 1, m.cacheWrites.Count())
-    m.activeVodCodecKey = "movie|current"
+    m.activeVodCodecKey = VodCodecKey(m.lastVodPlaybackItem)
     m.vodPlaybackScope = m.scope
     OnDetectedVideoCodec(FmtEvent(m.player,"H.265/HEVC"))
     check_value("Live ownership rejects publication even with retained VOD fields", 1, m.cacheWrites.Count())
@@ -139,10 +142,10 @@ sub CheckVodCodecCachePublication()
     OnDetectedVideoCodec(FmtEvent(m.player,"H.264/AVC"))
     check_value("Different series context cannot publish to the last item cache", 1, m.cacheWrites.Count())
     m.player.vodSeriesContentId = ""
-    m.scope = "new-provider"
+    m.scope = "v1:" + String(64,"b")
     OnDetectedVideoCodec(FmtEvent(m.player,"H.264/AVC"))
     check_value("Retired provider scope cannot populate persistent codec cache", 1, m.cacheWrites.Count())
-    m.scope = "fixture-provider"
+    m.scope = "v1:" + String(64,"a")
     m.lastVodPlaybackItem.version = "next"
     OnDetectedVideoCodec(FmtEvent(m.player,"H.264/AVC"))
     check_value("Changed content version cannot publish to retired cache key", 1, m.cacheWrites.Count())
@@ -168,5 +171,5 @@ sub CheckVodCodecCachePublication()
     m.player.detectedVideoFormat = "hevc"
     m.player.detectedVideoCodec = "H.265/HEVC"
     OnDetectedVideoCodec(FmtEvent(m.player,"H.265/HEVC"))
-    check_value("Matching episodic owner may report a new format while loading", true, m.cacheWrites.Count() = before + 1 and m.vodCodecCache["movie|current"] = "H.265/HEVC")
+    check_value("Matching episodic owner may report a new format while loading", true, m.cacheWrites.Count() = before + 1 and m.vodCodecCache[m.activeVodCodecKey] = "H.265/HEVC")
 end sub

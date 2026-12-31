@@ -30,6 +30,7 @@ const parts = [routine(player, "OnGridCodecProbeDone"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (player.includes("function IsHomeShelf(")) parts.push(routine(player,"IsHomeShelf"));
 if (player.includes("SyncGridCodecProbeScope()")) {
+  if (player.includes("function VodCodecScopePrefix(")) parts.push(routine(player,"VodCodecScopePrefix"), routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"), "function CurrentWatchScope() as Dynamic\nreturn \"v1:\" + String(64,\"a\")\nend function", readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"));
   parts.push(...["SyncGridCodecProbeScope", "GridCodecProbeEligible", "VodCodecKey", "VodContentVersion"]
     .map(name => routine(player, name)));
 }

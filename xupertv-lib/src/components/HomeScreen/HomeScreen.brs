@@ -80,7 +80,8 @@ sub init()
     m.favoritesScope = invalid
     m.catCache    = {}
     m.itemCache   = {}
-    m.vodCodecCache = CodecCache_Load()
+    m.vodCodecCache = CodecCache_Load(true)
+    m.codecCacheLoaded = true
     m.vodAudioCache = {}
     m.activeVodCodecKey = ""
     m.codecWarningDlg = invalid
@@ -3156,39 +3157,67 @@ function VodContentVersion(it as Object) as String
     end for
     return ""
 end function
+function VodCodecScopePrefix(itemId as String) as String
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or itemId = "" then return ""
+    context = CurrentPortalCatalogContext()
+    if Type(context) <> "String" and Type(context) <> "roString" then return ""
+    if context = "" then return ""
+    ' La configuración técnica puede cambiar sin cambiar el contexto persistente.
+    binding = WatchScopeDigest(FormatJson(["codec-cache-v1", scope, context, itemId]))
+    if not IsWatchScope(binding) then return ""
+    return binding + "|"
+end function
 function VodCodecKey(it as Object) as String
     id = ItemCode(it)
     if id = "" then return ""
-    return id + "|" + VodContentVersion(it)
+    prefix = VodCodecScopePrefix(id)
+    ' El aviso de UI conserva la identidad lógica si falta contexto;
+    ' ninguna entrada no verificada se admite en el caché.
+    if prefix = "" then return id + "|" + VodContentVersion(it)
+    return prefix + VodContentVersion(it)
 end function
+sub EnsureVodCodecCache()
+    if m.codecCacheLoaded = false
+        m.vodCodecCache = CodecCache_Load(true)
+        m.codecCacheLoaded = true
+    end if
+end sub
 function VodCodecForItem(it as Object) as String
     if it = invalid then return ""
     fromApi = Hardware_CodecFromMetadata(it)
     if fromApi <> "" then return fromApi
-    key = VodCodecKey(it)
-    if key <> "" and m.vodCodecCache[key] <> invalid then return SafeStr(m.vodCodecCache[key])
     id = ItemCode(it)
-    if id <> "" and m.vodCodecCache[id] <> invalid then return SafeStr(m.vodCodecCache[id])
+    prefix = VodCodecScopePrefix(id)
+    if prefix = "" then return ""
+    EnsureVodCodecCache()
+    key = prefix + VodContentVersion(it)
+    if m.vodCodecCache[key] <> invalid then return SafeStr(m.vodCodecCache[key])
+    if m.vodCodecCache[prefix] <> invalid then return SafeStr(m.vodCodecCache[prefix])
     return ""
 end function
 function VodCodecForPreflight(it as Object) as String
     if it = invalid then return ""
     fromApi = Hardware_CodecFromMetadata(it)
     if fromApi <> "" then return fromApi
-    id = ItemCode(it)
+    prefix = VodCodecScopePrefix(ItemCode(it))
     version = VodContentVersion(it)
-    if id = "" or version = "" then return ""
-    ' La pista por ID sin versión se conserva sólo como indicio en catálogo.
-    return SafeStr(m.vodCodecCache[id + "|" + version])
+    if prefix = "" or version = "" then return ""
+    ' La pista sin versión sólo orienta la presentación del catálogo.
+    EnsureVodCodecCache()
+    return SafeStr(m.vodCodecCache[prefix + version])
 end function
-sub SaveVodCodec(key as String, itemId as String, codec as String)
-    if codec = "" then return
-    if key <> "" then m.vodCodecCache[key] = codec
-    if itemId <> ""
-        m.vodCodecCache[itemId] = codec
-        CodecCache_Save(itemId, codec)
-    end if
-end sub
+function SaveVodCodec(key as String, itemId as String, codec as String) as Boolean
+    if codec = "" then return false
+    prefix = VodCodecScopePrefix(itemId)
+    ' La clave de la tarea o reproducción captura el contexto de origen.
+    if prefix = "" or Left(key, Len(prefix)) <> prefix then return false
+    EnsureVodCodecCache()
+    m.vodCodecCache[key] = codec
+    m.vodCodecCache[prefix] = codec
+    CodecCache_Save(prefix, codec, true)
+    return true
+end function
 sub OnDetectedVideoCodec(event as Object)
     ' Sólo la reproducción VOD vigente puede publicar en el caché del título.
     if m.player = invalid or m.player.visible <> true or m.livePreviewOwner <> invalid then return
@@ -3486,7 +3515,7 @@ sub OnCodecProbeResult(event as Object)
     codec = SafeStr(res.codec)
     if codec = "" then return
     resultKey = SafeStr(res.key)
-    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if not SaveVodCodec(resultKey, SafeStr(res.id), codec) then return
     if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
             if rt.key = resultKey
@@ -3508,7 +3537,7 @@ sub OnDetailCodecProbeResult(event as Object)
     codec = SafeStr(res.codec)
     if codec = "" then return
     resultKey = SafeStr(res.key)
-    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if not SaveVodCodec(resultKey, SafeStr(res.id), codec) then return
     if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
             if rt.key = resultKey
@@ -7099,6 +7128,7 @@ sub RetireCatalogContext()
     m.historyScopeNeedsReload = false
     m.catalogContextNeedsReload = true
     m.vodCodecCache = {}
+    m.codecCacheLoaded = false
     m.vodAudioCache = {}
     m.favList = []
     m.favs = {}

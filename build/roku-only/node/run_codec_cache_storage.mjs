@@ -20,6 +20,7 @@ try {
   const script = join(root, "Test.brs");
   writeFileSync(script, [
     ...bodies,
+    `function CheckScopedStorage() as Boolean\nreturn ${phase === "green"}\nend function`,
     readFileSync(new URL(repair ? "../../../tests/roku/CodecCacheOrderRepairTests.brs" : "../../../tests/roku/CodecCacheStorageTests.brs", import.meta.url), "utf8"),
     readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
   ].join("\n"));
@@ -37,7 +38,7 @@ try {
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
   assert.deepEqual(outcomes, phase === "repair-red" ? ["FAIL", "FAIL", "PASS"]
-    : Array(repair ? 3 : 4).fill("PASS"));
+    : Array(repair ? 3 : 6).fill("PASS"));
   assert.match(result.stdout, phase === "repair-red" ? /^FAILURES=\s*2\s*$/m : /^FAILURES=\s*0\s*$/m);
   }
 } finally {

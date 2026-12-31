@@ -12,7 +12,7 @@ const root = new URL("../../../", import.meta.url);
 const from = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
 const home = from("roku:/components/HomeScreen/HomeScreen.brs");
 const hardware = from("roku:/source/HardwareCapabilities.brs");
-const names = ["VodContentVersion", "VodCodecKey", "VodCodecForItem", "PlayVodDetail",
+const names = ["VodContentVersion", "VodCodecKey", "VodCodecScopePrefix", "EnsureVodCodecCache", "VodCodecForItem", "PlayVodDetail",
   "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection"];
 if (home.includes("function VodCodecForPreflight(")) names.push("VodCodecForPreflight");
 function extract(source, name) {
@@ -22,7 +22,7 @@ function extract(source, name) {
 }
 if (home.includes("function OfferVodResumeChoice(")) names.push("OfferVodResumeChoice");
 if (home.includes("function IsHomeShelf(")) names.push("IsHomeShelf");
-const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn invalid\nend function", "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
+const bodies = [restrictionShape(from("roku:/source/ProtocolAndParentalControls.brs"),home),"function CurrentWatchScope() as Dynamic\nreturn \"v1:\" + String(64,\"a\")\nend function", "function CodecCache_Load(scoped = false as Boolean) as Object\nreturn {}\nend function", extract(from("roku:/source/WatchPersistenceContext.brs"), "IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"), "function ReadVodWatchPosition(contentId as Dynamic, seriesId as Dynamic) as Dynamic\nreturn invalid\nend function", ...names.map((name) => extract(home, name)),
   ...["Hardware_CodecLabel", "Hardware_CodecFromMetadata", "Hardware_CodecSupported"].map((name) => extract(hardware, name))];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-hint-"));
 try {

@@ -87,17 +87,21 @@ sub Main()
     m.failures = 0
     Setup("",false,"")
     m.vodDetailItem.version = "changed"
-    m.vodCodecCache = {"same-content|old":"H.265/HEVC","same-content":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("same-content")+"old"] = "H.265/HEVC"
+    m.vodCodecCache[VodCodecScopePrefix("same-content")] = "H.265/HEVC"
     check_value("History remains a catalog display and filter hint", "H.265/HEVC", VodCodecForItem(m.vodDetailItem))
     PlayVodDetail()
     check_value("Old-version hint does not delay direct selection", true, m.vodDetailWarning = invalid and m.calls = 1)
     Setup("",false,"")
-    m.vodCodecCache = {"same-content|":"H.265/HEVC","same-content":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("same-content")] = "H.265/HEVC"
     PlayVodDetail()
     check_value("Versionless history does not trigger warning", true, m.vodDetailWarning = invalid and m.calls = 1)
     Setup("",false,"")
     m.vodDetailItem.version = "current"
-    m.vodCodecCache = {"same-content|current":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("same-content")+"current"] = "H.265/HEVC"
     PlayVodDetail()
     check_value("A same-version codec observation cannot block a different rendition", true, m.vodDetailWarning = invalid and m.calls = 1)
     Setup("",false,"")
@@ -109,7 +113,8 @@ sub Main()
     OnVodDetailWarning({GetData:FakeChoice, GetRoSGNode:FakeNode, GetField:FakeField, dlg:warning, choice:0})
     check_value("Warning confirmation hands the same title to selection", "1:same-content", m.calls.ToStr()+":"+m.itemId)
     Setup("",false,"")
-    m.vodCodecCache = {"same-content":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("same-content")] = "H.265/HEVC"
     m.vodDetailItem.videoCodec = "avc1"
     PlayVodDetail()
     check_value("Explicit AVC overrides cached HEVC", 1, m.calls)
@@ -118,11 +123,13 @@ sub Main()
     PlayVodDetail()
     check_value("Unknown codec proceeds to normal selection", 1, m.calls)
     PrepareEpisode()
-    m.vodCodecCache = {"episode-one":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("episode-one")] = "H.265/HEVC"
     OpenItem(0)
     check_value("Episode ignores a versionless warning hint", true, m.episodeOpened and not m.episodeWarning)
     PrepareEpisode()
-    m.vodCodecCache = {"episode-one|new":"H.265/HEVC"}
+    m.vodCodecCache = {}
+    m.vodCodecCache[VodCodecScopePrefix("episode-one")+"new"] = "H.265/HEVC"
     OpenItem(0)
     check_value("Current episode evidence still warns", true, m.episodeWarning and not m.episodeOpened)
     print "FAILURES=";m.failures
