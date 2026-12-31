@@ -53,7 +53,7 @@ const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extrac
 if (app.includes("CurrentVodPageCacheKey(")) {
   blocks.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
 }
-if (app.includes("MergeVodPageRows(")) {
+if (app.includes("MergeVodPageRows(") || app.includes("ResolveVodPageAdmission(")) {
   blocks.push(restrictionShape(readFileSync(join(dirname(source),"../../source/ProtocolAndParentalControls.brs"),"utf8"),app));
   blocks.push(readFileSync(join(dirname(source), "../../source/VodCatalogPageData.brs"), "utf8"));
 }

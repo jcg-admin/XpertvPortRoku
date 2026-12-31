@@ -976,32 +976,22 @@ sub OnVodPageResp(event as Object)
         FinishVodPageFailure("context_changed")
         return
     end if
-    raw = event.GetData()
-    data = Api_ParseOp(raw)
-    if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
-    validationError = VodPageValidationError(data, m.pendingVodPage)
-    if validationError <> ""
-        FinishVodPageFailure(validationError)
+    retryingPartial = m.vodRetryInFlight = true
+    admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), m.pendingVodPage, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
+    if admission.state = "invalid"
+        FinishVodPageFailure(admission.detail)
         return
     end if
-    newItems = data.assetList
-    previousCount = m.rawItems.Count()
-    if m.vodRetryInFlight = true
-        MergeRetriedVodPageRows(m.rawItems, newItems)
-    else
-        MergeVodPageRows(m.rawItems, newItems)
-    end if
-    if HasMalformedVodPageRows(newItems)
+    m.rawItems = admission.rows
+    if admission.state = "partial"
         ' Conservar las filas válidas, pero no avanzar ni almacenar una página incompleta.
         ApplyVodFilter(true)
-        FinishVodPageFailure("invalid_list")
+        FinishVodPageFailure(admission.detail)
         RenderHeader() : RenderGrid()
         return
     end if
-    m.vodPage = m.pendingVodPage
-    progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
-    m.vodTotal = progress.total
-    retryingPartial = m.vodRetryInFlight = true
+    m.vodPage = admission.acceptedPage
+    m.vodTotal = admission.total
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     if cacheKey <> invalid then RememberVodPageCache(cacheKey, CreateObject("roDateTime").AsSeconds())
@@ -1012,7 +1002,7 @@ sub OnVodPageResp(event as Object)
     MaybeEnterPending()
     if retryingPartial or m.vodTotal = invalid then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
-    if not progress.advanced then return
+    if not admission.advanced then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
         if m.vodAutoFetchCount = invalid then m.vodAutoFetchCount = 0
         if m.vodAutoFetchCount < 25
