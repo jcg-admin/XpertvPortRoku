@@ -91,6 +91,15 @@ class BranchFlowEntryTest(unittest.TestCase):
         self.assertIn("TRANSPORT_DRY_RUN_PASS", result.stdout)
         self.assertNotIn("PUBLISHED", result.stdout)
 
+    def test_transport_plan_failure_does_not_disclose_helper_output(self):
+        helper = self.root / ".agents/tools/branch_flow.py"
+        helper.write_text('import sys\nprint("sensitive plan diagnostic", file=sys.stderr)\nsys.exit(23)\n')
+        result = self.run_flow("check-transport")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TRANSPORT_UNVERIFIED", result.stderr)
+        self.assertNotIn("sensitive plan diagnostic", result.stdout + result.stderr)
+        self.assertFalse(self.trace.exists())
+
     def test_transport_failure_does_not_disclose_git_output_or_confirm(self):
         git = self.bin / "git"
         git.write_text('#!/bin/sh\nprintf "sensitive diagnostic\\n" >&2\nexit 128\n')

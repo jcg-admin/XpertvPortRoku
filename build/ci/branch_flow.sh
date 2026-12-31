@@ -45,7 +45,19 @@ fi
 if [ "$action" = pr ]; then
     exec "$python" -B "$helper" pr "$branch" "$head" "$4"
 fi
-plan=$("$python" -B "$helper" plan "$branch" "$head")
+if [ "$action" = check-transport ]; then
+    # Protege también las consultas de planificación que usan Git.
+    unset GIT_TRACE GIT_TRACE_PACKET GIT_TRACE_CURL GIT_CURL_VERBOSE \
+        GIT_TRACE2 GIT_TRACE2_EVENT GIT_TRACE2_PERF
+    GIT_ASKPASS=/bin/false GCM_INTERACTIVE=never
+    export GIT_ASKPASS GCM_INTERACTIVE
+    if ! plan=$("$python" -B "$helper" plan "$branch" "$head" 2>/dev/null); then
+        printf '%s\n' 'TRANSPORT_UNVERIFIED; plan or Git transport not verified; no ref updated' >&2
+        exit 1
+    fi
+else
+    plan=$("$python" -B "$helper" plan "$branch" "$head")
+fi
 # La salida del verificador contiene exclusivamente dos OID completos.
 # shellcheck disable=SC2086
 set -- $plan
@@ -61,10 +73,7 @@ fi
 if [ "$action" = check-transport ]; then
     # Conserva el mismo plan y hook G02; la simulación no actualiza refs.
     # No se conserva ni se imprime la salida de los gestores de credenciales.
-    unset GIT_TRACE GIT_TRACE_PACKET GIT_TRACE_CURL GIT_CURL_VERBOSE \
-        GIT_TRACE2 GIT_TRACE2_EVENT GIT_TRACE2_PERF
-    if GIT_ASKPASS=/bin/false GCM_INTERACTIVE=never \
-        XPR_BRANCH_FLOW=apply XPR_FLOW_EXPECTED="$previous" \
+    if XPR_BRANCH_FLOW=apply XPR_FLOW_EXPECTED="$previous" \
         git -c push.followTags=false -c push.recurseSubmodules=no \
         push --dry-run --porcelain origin "$head:refs/heads/$branch" >/dev/null 2>&1; then
         printf '%s\n' 'TRANSPORT_DRY_RUN_PASS; no ref updated; hosted controls not evaluated'
