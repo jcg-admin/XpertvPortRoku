@@ -1675,3 +1675,19 @@ La ruta debe ser absoluta, directa, externa al checkout y de un archivo
 regular acotado; no se aceptan enlaces ni claves JSON duplicadas. Esta
 entrada no modifica el árbol fuente para registrar su propio OID, no
 reemplaza la propuesta histórica y no confiere admisión.
+
+Resultado técnico LAB-0015, versión 2.0.58
+-----------------------------------------
+
+El corte ``1823c808f574ce916ba8659c7d21fd78644785ed`` se construyó
+privadamente mediante el Modelo B. Dos ejecuciones independientes
+generaron bytes iguales. La huella SHA-256 del ZIP y la del recibo
+se cotejaron en custodia privada del expediente XPR-ROKU-LAB-0015.
+Resultado de construcción técnica: PASS; admisión: NOT_GRANTED.
+La verificación exacta de CI hospedada sigue pendiente.
+
+El expediente permite revisar identidad y repetibilidad, no
+adjudicarse la propia admisión. Instalación en Roku, cualificación
+física y promoción estable permanecen NOT_RUN. No se modifica el
+NO-GO histórico de LAB-0014. Este registro es posterior al corte
+construido y no constituye una nueva construcción.

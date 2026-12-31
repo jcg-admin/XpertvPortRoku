@@ -691,3 +691,27 @@ PM/BA conservan QUAL-01, el backlog y RTM VISTA PREVIA.
 POST: la CI posterior al merge 52917685550 terminó PASS.
 La comprobación hospedada no constituye admisión de laboratorio
 ni acredita ejecución física; se mantiene la separación anterior.
+
+Construcción técnica privada LAB-0015
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Build reportó y Coordinación verificó el resultado del corte
+``1823c808f574ce916ba8659c7d21fd78644785ed``, versión 2.0.58,
+identificado como XPR-ROKU-LAB-0015. Dos construcciones
+independientes del Modelo B produjeron bytes idénticos.
+Construcción técnica PASS; ZIP y recibo con SHA-256 comprobados
+en custodia privada bajo esa identidad lógica. No incorporar
+el paquete, su expediente ni sus secretos al repositorio.
+
+La admisión del laboratorio permanece NOT_GRANTED. Su CI
+hospedada del corte exacto sigue pendiente, sin confundirla con
+las dos CI aprobadas del PR #67. Instalación, cualificación
+física y promoción estable: NOT_RUN. LAB-0014 y su NO-GO
+histórico permanecen intactos. Esta actualización documental es
+posterior a la construcción y no cambia ni regenera el ZIP.
+
+PM/BA mantienen QUAL-01 y las obligaciones de los 38 hallazgos;
+Quality y Build continúan la revisión de admisión con el recibo
+exacto, DevOps verifica publicación y CI cuando corresponda y
+las especialidades productivas prosiguen el siguiente incremento.
+RTM VISTA PREVIA, sin aceptación física ni cambio de población.

@@ -2817,3 +2817,20 @@ criterios ni se concede aceptación física o estable.
 
 POST: CI posterior 52917685550 PASS, comprobada por separado.
 No cambia QUAL-01 ni la disposición NO-GO histórica de LAB-0014.
+
+Recepción técnica privada de LAB-0015
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0015, versión 2.0.58, corte
+``1823c808f574ce916ba8659c7d21fd78644785ed``.
+Construcción técnica PASS: dos ejecuciones independientes
+byte-idénticas, ZIP y recibo verificados por SHA-256 y conservados
+en el expediente privado correspondiente a esa identidad.
+
+Admisión NOT_GRANTED; CI hospedada de ese OID pendiente.
+Instalación, cualificación física y promoción NOT_RUN.
+No se atribuye aceptación funcional a la reproducción del
+empaquetado. Los 27 criterios y sus 19 claves conservan la
+disposición correspondiente; la RTM continúa VISTA PREVIA.
+LAB-0014 permanece NO-GO e inmutable; registrar la evidencia
+de la nueva revisión sin sustituir la del laboratorio anterior.
