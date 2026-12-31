@@ -1,3 +1,13 @@
+function v4a21() as Dynamic
+    return {}
+end function
+function v4a21_activeKv() as String
+    return m.catalogVersion
+end function
+function v4a25() as Dynamic
+    return {portalCode:"fixture-provider"}
+end function
+
 function EventNode() as Object
     return m.owner
 end function
@@ -42,7 +52,7 @@ function IsFavCat(cat as Object) as Boolean
     return cat.favorite
 end function
 function FavItems() as Object
-    return ["favorite"]
+    return [{id:"favorite"}]
 end function
 function IsVodSection(section as String) as Boolean
     return false
@@ -64,21 +74,21 @@ sub CheckLocalCategory(favorite as Boolean, expected as String)
     m.navIdx = 0
     m.categories = [{id:23, favorite:favorite}]
     m.catIdx = 0
-    m.itemCache = {"live:23":["cached"]}
+    m.itemCache = {"live:23":[{id:"cached"}]}
     m.liveCatalogCacheStamps = {"items:live:23":{scope:"v1:"+String(64,"a"),at:CreateObject("roDateTime").AsSeconds()}}
     m.activeItemCacheKey = "old_category"
     m.parseCount = 0
     m.focusEffects = 0
     m.networkCalls = 0
-    old = {id:"inflight", IsSameNode:SameNode, control:"RUN"}
+    old = {id:"inflight", IsSameNode:SameNode, UnobserveField:UnobserveFixtureTask, control:"RUN"}
     m.itemTask = old
     LoadItemsForCurrentCategory()
-    check_value("Local category renders immediately", expected, m.items[0])
+    check_value("Local category renders immediately", expected, m.items[0].id)
     check_value("Local category starts no HTTP task", 0, m.networkCalls)
     check_value("Local category stops the outgoing task", "STOP", old.control)
     check_value("Local category clears outgoing ownership", true, m.itemTask = invalid and m.activeItemCacheKey = invalid)
     OnItemsResp({owner:old, value:{channelList:["late"]}, GetRoSGNode:EventNode, GetData:EventData})
-    check_value("Late response leaves local rows and focus", true, m.items[0] = expected and m.focusEffects = 1)
+    check_value("Late response leaves local rows and focus", true, m.items[0].id = expected and m.focusEffects = 1)
     check_value("Late response is not parsed or cached", true, m.parseCount = 0 and m.itemCache.old_category = invalid)
 end sub
 
@@ -92,6 +102,7 @@ sub VerifyMalformedReplyRecovery()
     m.errorCount = 0
     m.itemTask = {id:"current", IsSameNode:SameNode}
     m.activeItemCacheKey = "malformed"
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     m.items = [{id:"previous"}]
     owner = m.itemTask
     OnItemsResp({owner:owner, value:{channelList:[false]}, GetRoSGNode:EventNode, GetData:EventData})
@@ -100,6 +111,12 @@ sub VerifyMalformedReplyRecovery()
 end sub
 sub Main()
     m.failures = 0
+    m.catalogVersion="config-a"
+    m.player = {visible:false}
+    m.NAV = [{id:"live"}]
+    m.navIdx = 0
+    m.categories = [{id:23, favorite:false}]
+    m.catIdx = 0
     m.parseCount = 0
     m.errorCount = 0
     m.focusEffects = 0
@@ -112,6 +129,7 @@ sub Main()
     retired = {id:"old", IsSameNode:SameNode}
     active = {id:"new", IsSameNode:SameNode}
     m.itemTask = active
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     OnItemsResp({owner:retired, value:{channelList:["old_category"]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Retired payload is not parsed", 0, m.parseCount)
     check_value("Visible rows remain in current category", "existing", m.items[0])
@@ -131,11 +149,19 @@ sub Main()
     if IncludeStartupMalformedCase() then VerifyStartupMalformedReply()
     if IncludeEmptyEnvelopeCase() then VerifyEmptyEnvelope()
     if IncludeStartupTaskCase() then VerifyStartupTaskFailure()
-    if IncludeEmptyCacheCase() then VerifyRevisitAfterEmpty()
+    if IncludeEmptyCacheCase()
+        VerifyRevisitAfterEmpty()
+        VerifyTechnicalContextRetirement()
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 
-sub ObserveFixtureTask(field as String, observer as String)
+function ObserveFixtureTask(field as String, observer as String) as Boolean
+    return true
+end function
+sub UnobserveFixtureTask(field as String)
+    if m.detached = invalid then m.detached = 0
+    m.detached++
 end sub
 
 sub VerifyUnavailableStart()
@@ -171,6 +197,7 @@ sub VerifyStartupMalformedReply()
     owner = {id:"startup", IsSameNode:SameNode}
     m.itemTask = owner
     m.activeItemCacheKey = "first"
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     OnItemsResp({owner:owner, value:{channelList:[false]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Malformed startup response tries the next category without publishing", true, m.startupAttempts = 1 and m.errorCount = 0 and m.itemTask = invalid and m.activeItemCacheKey = invalid)
 end sub
@@ -184,11 +211,13 @@ sub VerifyEmptyEnvelope()
     owner = {id:"current-envelope", IsSameNode:SameNode}
     m.itemTask = owner
     m.activeItemCacheKey = "current"
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     OnItemsResp({owner:owner, value:{}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Missing channel list cannot evict rows or write an empty cache", true, m.errorCount = 1 and m.items.Count() = 1 and m.itemCache.current = invalid)
     m.errorCount = 0
     m.itemTask = owner
     m.activeItemCacheKey = "current"
+    m.activeItemCatalogContext = CurrentPortalCatalogContext()
     OnItemsResp({owner:owner, value:{channelList:[]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Explicit empty channel list may be cached", true, m.errorCount = 0 and m.items.Count() = 0 and Type(m.itemCache.current) = "roArray")
 end sub
@@ -227,4 +256,20 @@ sub VerifyRevisitAfterEmpty()
     check_value("Revisiting an empty Live category asks for current channels", true, m.networkCalls = 2 and m.itemTask <> invalid and m.gridState = "loading")
     OnItemsResp({owner:m.futureTask, value:{channelList:[{id:"now-available"}]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Channels that appear later can replace the cached empty category", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].id = "now-available")
+end sub
+
+sub VerifyTechnicalContextRetirement()
+    m.NAV=[{id:"vivo"}] : m.navIdx=0 : m.catIdx=0
+    m.categories=[{id:23,favorite:false}]
+    m.itemCache={} : m.items=[{id:"retained"}]
+    m.catalogVersion="config-a"
+    m.startupActive=false
+    m.futureTask={id:"provider-owner",IsSameNode:SameNode,ObserveField:ObserveFixtureTask,UnobserveField:UnobserveFixtureTask,detached:0}
+    LoadItemsForCurrentCategory()
+    owner=m.itemTask
+    check_value("Real request captures category and technical context before RUN",true,owner<>invalid and owner.control="RUN" and m.activeItemCacheContext="vivo:23" and m.activeItemCatalogContext=CurrentPortalCatalogContext())
+    m.catalogVersion="config-b"
+    parses=m.parseCount : focus=m.focusEffects
+    OnItemsResp({owner:owner,value:{channelList:[{id:"old-provider"}]},GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Provider change retires owned category response before data or focus",true,m.itemTask=invalid and owner.control="STOP" and owner.detached=2 and m.items[0].id="retained" and m.parseCount=parses and m.focusEffects=focus and m.itemCache.Count()=0)
 end sub
