@@ -1,3 +1,6 @@
+function ClosedEventData() as Boolean
+    return true
+end function
 function SourceOf()
     return m.source
 end function
@@ -23,7 +26,7 @@ sub RenderCategories()
 end sub
 sub RenderGrid()
 end sub
-sub RunSearch(term)
+sub RunSearch(term, preserveType = false as Boolean)
     m.previewActiveAtSubmit = m.player.visible
     m.submitted = term
 end sub
@@ -31,7 +34,8 @@ sub CloseSearch(text, cancel)
     m.searchText = text
     m.searchDlg.text = text
     m.searchCancel = cancel
-    OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf})
+    m.searchDecision = Tern(cancel, "cancel", "search")
+    OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf, GetData:ClosedEventData})
 end sub
 function IsLiveSection(id as String) as Boolean
     return id = "vivo"

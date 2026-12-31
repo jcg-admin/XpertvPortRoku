@@ -11,7 +11,7 @@ let app = readFileSync(source, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(app)) {
   app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
 }
-const code = ["EnterContent", "SetSection", "OnSearchClosed", "RetireSearchTask", ...(phase !== "red" ? ["RetireCatalogItemTask"] : [])].map((name) => {
+const code = ["EnterContent", "SetSection", "OnSearchClosed", "RetireSearchTask", ...(app.includes("sub CommitSearchDialogTerm(") ? ["CommitSearchDialogTerm"] : []), ...(phase !== "red" ? ["RetireCatalogItemTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);
   return match[0];

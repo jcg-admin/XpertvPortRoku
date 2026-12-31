@@ -26,7 +26,7 @@ sub RunReturnCheck(owner as Integer, section as String)
     m.navCursor = 2
     m.items = ["synthetic-row"]
     m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
-    m.itemTask = {control:"RUN"}
+    m.itemTask = {control:"RUN", UnobserveField:UnobserveSearchField}
     m.searchTask = {control:"RUN", UnobserveField:UnobserveSearchField}
     priorCatalog = m.itemTask
     priorSearch = m.searchTask
@@ -125,7 +125,7 @@ sub CheckInterruptedLiveList()
     m.catIdx = 1
     m.items = [{channelCode:"retained"}]
     m.searchTask = invalid
-    m.itemTask = {serial:42, control:"RUN", IsSameNode:SameSearchTask}
+    m.itemTask = {serial:42, control:"RUN", IsSameNode:SameSearchTask, UnobserveField:UnobserveSearchField}
     m.activeItemCacheKey = "vivo:23"
     m.categoryStarts = 0
     m.retriedCategory = invalid
@@ -194,7 +194,7 @@ sub CheckVodPageSettingsHandoff()
         m.items = ["first", "retained"] : m.rawItems = m.items
         m.vodPage = 1 : m.pendingVodPage = 2 : m.vodLoadingMore = true
         m.vodFailedPage = invalid : m.vodRetryInFlight = false
-        prior = {serial:4,control:"RUN",IsSameNode:SameSettingsSignalNode}
+        prior = {serial:4,control:"RUN",IsSameNode:SameSettingsSignalNode,UnobserveField:UnobserveSearchField}
         m.itemTask = prior : m.searchTask = invalid
         m.top = {scene:host,GetScene:FixtureScene}
         m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
