@@ -81,7 +81,13 @@ sub Main()
     check_value("Duplicate contradictory channel cannot hydrate its row",invalid,m.rawItems[2].posterUrl)
     third=m.requests[2]
     OnHistoryArtworkError(FixtureEvent(third,"timeout"))
-    check_value("Three-column budget stops despite fourth eligible row",true,m.requests.Count()=3 and m.historyArtworkOwner.task=invalid and m.rawItems[4].posterUrl=invalid)
+    if IncludeQueueExpansion()
+        added=m.requests.Count()=4 and m.requests[3].column=4
+        if added then OnHistoryArtworkError(FixtureEvent(m.requests[3],"timeout"))
+        check_value("Sequential column queue visits fourth public row without retry",true,added and m.requests.Count()=4 and m.historyArtworkOwner.task=invalid and m.rawItems[4].posterUrl=invalid)
+    else
+        check_value("Three-column historical budget stops despite fourth eligible row",true,m.requests.Count()=3 and m.historyArtworkOwner.task=invalid and m.rawItems[4].posterUrl=invalid)
+    end if
     deadline=m.historyArtworkOwner.timer
     OnHistoryArtworkDeadline(FixtureEvent(deadline,true))
     check_value("View expiry removes in-memory signed and public rehydration and stops timer",true,m.historyArtworkOwner=invalid and m.rawItems[0].posterUrl=invalid and m.items[0].posterUrl=invalid and deadline.control="stop")
@@ -334,10 +340,10 @@ sub CheckHistoryArtworkVod()
             m.rawItems.Push(row)
         end for
         StartHistoryArtworkHydration()
-        for i=0 to 2
+        for i=0 to 3
             if m.requests.Count()>i then OnHistoryArtworkError(FixtureEvent(m.requests[i],"timeout"))
         end for
-        check_value("VOD artwork budget stops after three independent requests",true,m.requests.Count()=3 and m.historyArtworkOwner=invalid)
+        check_value("VOD artwork queue completes four unique attempts without retry",true,m.requests.Count()=4 and m.historyArtworkOwner=invalid)
     end if
     for each kind in ["foreign","scope","locked","provider","type","parent-mismatch","parent-absent","parent-match"]
         episode=Instr(1,kind,"parent-")=1
@@ -403,4 +409,55 @@ sub CheckHistoryArtworkEnvelope()
             check_value("Reject malformed or conflicting envelope "+kind,true,m.rawItems[0].posterUrl=invalid)
         end if
     end for
+end sub
+
+sub CheckHistoryArtworkQueue()
+    VodHistorySetup(false)
+    for i=2 to 7
+        m.rawItems.Push({_historyKind:"vod",_historyScope:m.scope,contentId:"title-"+i.ToStr(),type:"1"})
+    end for
+    StartHistoryArtworkHydration()
+    for i=0 to 6
+        if m.requests.Count()>i
+            task=m.requests[i]
+            if i=1
+                OnHistoryArtworkError(FixtureEvent(task,"timeout"))
+                OnHistoryArtworkError(FixtureEvent(task,"duplicate timeout"))
+            else
+                OnHistoryArtworkResponse(FixtureEvent(task,{assetData:{contentId:task.contentId,type:"1",posterUrl:"https://fixture.invalid/owned.jpg"}}))
+            end if
+        end if
+    end for
+    complete=m.requests.Count()=7 and m.rawItems[0].posterUrl<>invalid and m.rawItems[1].posterUrl=invalid and m.rawItems[6].posterUrl<>invalid
+    check_value("All seven visible history entries attempted once despite failure",true,complete)
+    if m.historyArtworkOwner<>invalid then RetireHistoryArtwork()
+    VodHistorySetup(false)
+    for i=2 to 12
+        m.rawItems.Push({_historyKind:"vod",_historyScope:m.scope,contentId:"title-"+i.ToStr(),type:"1"})
+    end for
+    StartHistoryArtworkHydration()
+    for i=0 to 11
+        if m.requests.Count()>i then OnHistoryArtworkError(FixtureEvent(m.requests[i],"timeout"))
+    end for
+    check_value("Queue never exceeds ten-row history window even on failures",true,m.requests.Count()=10 and m.historyArtworkOwner=invalid)
+    ArrangeHistoryArtwork()
+    m.rawItems=[]
+    m.catCache.vivo=[]
+    for i=1 to 6
+        m.rawItems.Push(MakeRow("live-"+i.ToStr(),i))
+        m.catCache.vivo.Push({id:i,name:"Public "+i.ToStr()})
+    end for
+    StartHistoryArtworkHydration()
+    for i=0 to 5
+        if m.requests.Count()>i
+            task=m.requests[i]
+            code="live-"+task.column.ToStr()
+            if i=2
+                OnHistoryArtworkError(FixtureEvent(task,"timeout"))
+            else
+                OnHistoryArtworkResponse(FixtureEvent(task,{channelList:[{channelCode:code,id:code,posterUrl:"https://fixture.invalid/logo.png"}]}))
+            end if
+        end if
+    end for
+    check_value("All six distinct Live columns advance past first batch",true,m.requests.Count()=6 and m.rawItems[5].posterUrl<>invalid and m.rawItems[2].posterUrl=invalid)
 end sub
