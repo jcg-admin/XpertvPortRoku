@@ -135,6 +135,7 @@ sub Main()
     if IncludeHomeOwnerCases() then CheckHomeOwnerCases()
     if IncludeMissingOwnerCases() then CheckMissingOwnerCases()
     if IncludeMetadataCases() then CheckDirectMetadata()
+    if IncludeMatchedMetadataCases() then CheckMatchedDirectMetadata()
     print "FAILURES=";m.failures
 end sub
 
@@ -296,4 +297,17 @@ sub CheckDirectMetadata()
     ArrangeDirectMetadata("history",21,"malformed","Historical category")
     OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
     check_value("Invalid favorite column cannot override verified historical column",true,m.savedRows.Count()=1 and m.savedRows[0]._favColumnId=21 and m.savedRows[0]._favCategoryName="Historical category")
+end sub
+
+sub CheckMatchedDirectMetadata()
+    for each section in ["history","search"]
+        ArrangeDirectMetadata(section,invalid,invalid,invalid)
+        m.items=[m.originalRow]
+        OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+        check_value("Matched direct "+section+" without origin does not persist playback fallback",true,m.savedRows.Count()=1 and m.savedRows[0].channelCode="channel-a" and m.savedRows[0]._favColumnId=invalid and m.savedRows[0]._favCategoryName=invalid)
+    end for
+    ArrangeDirectMetadata("vivo",invalid,invalid,invalid)
+    m.items=[m.originalRow]
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Matched regular Live keeps the existing category fallback",true,m.savedRows.Count()=1 and m.savedRows[0].channelCode="channel-a" and m.savedRows[0]._favColumnId=76182 and m.savedRows[0]._favCategoryName="TV en vivo")
 end sub

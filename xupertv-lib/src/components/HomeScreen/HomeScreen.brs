@@ -6842,7 +6842,7 @@ sub OnPlayerMenuAction(event as Object)
             return
         end if
         if not LiveFavoriteRestrictionAllowed(cur) then return
-        added = ToggleFavItem(cur, selection.state = "matched")
+        added = ToggleFavItem(cur, selection.state = "matched" and owner.directSelection <> true)
         if added = invalid
             ShowFavToast("No se pudo guardar Favoritos")
             return
