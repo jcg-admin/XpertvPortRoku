@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import os
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -11,7 +12,7 @@ from embedded_archive_guard import HOST_MEMBERS
 from embedded_outer_readiness import inner_handoff
 from embedded_technical_build import (
     compose_archives, isolated_tool_environment, require_toolchain,
-    require_unused_version, verify_revision,
+    require_unused_version, verify_revision, require_no_grafts,
 )
 from test_embedded_archive_guard import LIBRARY_MANIFEST, MANIFEST, ROOT_XML
 from zipfile import ZipFile
@@ -109,6 +110,21 @@ class TechnicalBuildTest(unittest.TestCase):
                     self.assertEqual(env["GIT_GRAFT_FILE"], os.devnull)
                     self.assertEqual(env["GIT_NO_LAZY_FETCH"], "1")
                 self.assertEqual(os.environ["GIT_GRAFT_FILE"], "injected")
+
+    def test_graft_check_uses_actual_common_dir_under_isolation(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            with patch("embedded_technical_build.ROOT", repo):
+                require_no_grafts()
+                grafts = repo / ".git/info/grafts"
+                grafts.write_text("invalid graft fixture\n")
+                with self.assertRaisesRegex(ValueError, "Git grafts"):
+                    require_no_grafts()
+                grafts.unlink()
+                grafts.symlink_to(repo / "missing")
+                with self.assertRaisesRegex(ValueError, "Git grafts"):
+                    require_no_grafts()
 
     def test_public_lane_and_short_revision_are_rejected_before_build(self):
         with patch.dict(os.environ, {"XPR_EXECUTION_LANE": "public"}):

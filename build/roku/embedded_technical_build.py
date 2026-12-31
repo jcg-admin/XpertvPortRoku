@@ -124,6 +124,16 @@ def compose_archives(host, library, host_compile, revision, version):
     return inner, outer, {**proof, "physical": "NOT_RUN", "published": False}
 
 
+def require_no_grafts():
+    """Comprueba los injertos físicos incluso al neutralizar GIT_GRAFT_FILE."""
+    common = Path(git("rev-parse", "--git-common-dir").decode().strip())
+    if not common.is_absolute():
+        common = ROOT / common
+    grafts = common / "info/grafts"
+    if grafts.exists() or grafts.is_symlink():
+        raise ValueError("Git grafts are not permitted")
+
+
 def verify_revision(revision, previous, version):
     """Coteja un HEAD limpio y versiones comprometidas antes de escribir."""
     if os.environ.get("XPR_EXECUTION_LANE") != "private":
@@ -136,11 +146,7 @@ def verify_revision(revision, previous, version):
             raise ValueError("Complete Git history is required")
         if git("for-each-ref", "--format=%(refname)", "refs/replace").strip():
             raise ValueError("Replacement references are not permitted")
-        grafts = Path(git("rev-parse", "--git-path", "info/grafts").decode().strip())
-        if not grafts.is_absolute():
-            grafts = ROOT / grafts
-        if grafts.exists() or grafts.is_symlink():
-            raise ValueError("Git grafts are not permitted")
+        require_no_grafts()
         for oid in (revision, previous):
             require_local_commit(oid)
         if git("rev-parse", "HEAD").decode().strip() != revision:
