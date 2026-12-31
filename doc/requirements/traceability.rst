@@ -4051,3 +4051,36 @@ Identificar primera frontera divergente antes de
 atribuir causa; no aceptar cambio funcional por
 evidencia meramente sintética. P0 abierto, RTM
 VISTA PREVIA, aceptación no otorgada.
+
+Corte de diagnóstico de frontera de página 2.0.95
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01, QUAL-01 y
+SEC-01: corte 51a3e640, base publicada 699153ff,
+sonda 1f79960d/c2e19292/93ac52b9 de tipo/valor acotado
+en fronteras de página. Línea compacta Diag, campos
+y etapas fijas, sin contenido de proveedor ni
+cambio de admisión. Instrumentación diagnóstica,
+no corrección acreditada del P0. Pública local y
+doble construcción privada PASS, 2.0.95 SHA-256
+``1a89d69aaf402d5bbb1703d7d8bbbf052a5cf5305a31236613ef144ebae0b8a9``;
+campaña Roku integral PASS rc0, 261 fases y replay
+362/362 separado. Transporte Git timeout 35 s sin
+referencia observada; publicación/CI hospedada e
+instalación no acreditadas.
+
+QA/Architecture deben transcribir línea Diag de
+las vistas VOD afectadas en Roku, versión y etapa
+de error, o registrar su ausencia, con Live control.
+Comparar primera frontera divergente; no inferir
+tipo/valor privado ni causa si falta evidencia.
+No modificar guarda para aparentar disponibilidad.
+Modos históricos no canónicos terminal green y
+four-k-terminal: una aserción Live FAIL reproducida
+también en 699153ff (timer startup/commit del canal).
+Conservar FAIL y aserciones sin exclusión ni
+debilitamiento; resultado integral por separado.
+
+P0 físico abierto; LAB-0049 FAIL y LAB-0050/0051
+HOLD/no entregar intactos. RTM VISTA PREVIA,
+aceptación/admisión no otorgadas.

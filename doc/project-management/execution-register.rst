@@ -2360,3 +2360,74 @@ aceptación por mera instrumentación.
 RTM VISTA PREVIA, sin libro nuevo ni modificar
 ancestro/denominadores, P0 abierto y aceptación
 no otorgada. Conservar expedientes y FAIL históricos.
+
+Corte de diagnóstico físico de tipo de página
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: corte de diagnóstico
+``51a3e640a8c4b0215bc4ca730cfd0e4afd26e872``,
+2.0.95, derivado de la fuente publicada 699153ff.
+Verificación pública local PASS, dos construcciones
+privadas byte-idénticas PASS; SHA-256 ZIP
+``1a89d69aaf402d5bbb1703d7d8bbbf052a5cf5305a31236613ef144ebae0b8a9``.
+Campaña Roku integral exacta PASS (rc0), 261 fases
+dirigidas y replay histórico 362/362 separado.
+No sumar poblaciones ni acreditar admisión o entrega
+como corrección funcional del P0. Transporte Git:
+comprobación agotada a 35 s, sin referencia observada;
+no se acredita publicación ni CI hospedada, ni
+instalación o cualificación física por el agente.
+
+La sonda 1f79960d/c2e19292 y decodificación acotada
+93ac52b9 muestran una línea Diag compacta ante fallo
+de filtro, sin modificar la admisión del catálogo.
+El propósito es localizar la primera frontera de
+tipo/valor de página que diverge en Roku real. No
+incorpora la hipótesis de normalización funcional
+2.0.94; diagnóstico no significa solución demostrada.
+
+Lectura de la línea: las etiquetas fijas L/i (o I),
+C, W, F, B, A, G/g, E, T y M representan carga,
+identidad, creación, transferencia, configuración,
+almacenamiento, copia Home, consulta/retorno del
+ticket, terminal hijo, toma y comparación. Cada
+token contiene tipo y entero acotado o indicación
+de desconocido/ausente. Códigos de tipo I/i/j =
+Integer/roInt/roInteger; L/l = LongInteger/
+roLongInteger; F/f = Float/roFloat; D/d/x =
+Double/roDouble/roIntrinsicDouble; S/s = texto
+(no se muestra su contenido), N = invalid,
+B/b = Boolean/roBoolean, O = otro. Sufijo ?
+significa valor no mostrado y _ campo ausente;
+- representa código diagnóstico no válido. El
+compacto sólo presenta indicadores negativos
+O-/V-/G-/K- evaluados (dueño, enlace de dueño,
+generación y contexto, respectivamente). No inferir
+un indicador positivo ni etapa ejecutada si no aparece.
+
+Prueba física requerida: confirmar versión y corte,
+abrir las vistas VOD que fallan, conservar resultado
+y transcribir únicamente la línea Diag y etapa del
+error si aparece; comprobar Live como control
+diferencial. Si no aparece Diag, registrar ausencia
+sin fabricar un token. Si carga, registrar resultado
+de vista y flujo, sin anticipar aceptación general.
+Mantener la traza en custodia privada autorizada;
+no capturar payload, datos de proveedor, secretos
+ni identificadores personales. QA y Architecture
+compararán la primera frontera divergente antes
+de autorizar un cambio de contrato.
+
+Se identificó FAIL de una aserción Live en los
+modos históricos no canónicos terminal green y
+four-k-terminal: el mismo FAIL se reproduce en
+699153ff, «Current playing stops the startup timer
+and commits the channel». No se ha excluido ni
+debilitado su aserción. No atribuirlo al nuevo
+diagnóstico, ni declararlo PASS; carril integral
+exacto se informa por separado.
+
+P0 disponibilidad física sigue abierto. LAB-0049
+FAIL físico, LAB-0050/0051 HOLD/no entregar y
+FAIL históricos preservados. RTM VISTA PREVIA,
+sin libro nuevo. Aceptación y admisión no otorgadas.
