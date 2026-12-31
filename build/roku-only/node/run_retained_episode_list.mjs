@@ -7,7 +7,7 @@ import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["red","green","episode-number-red","retained-identity-red","retained-identity-green"].includes(phase));
+assert.ok(["red","green","episode-number-red","retained-identity-red","retained-identity-green","retained-dialog-red","retained-dialog-green"].includes(phase));
 const read=name=>readFileSync(join(source,"components",name),"utf8");
 function routine(body,name) {
     const result=body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
@@ -50,9 +50,11 @@ try {
             readFileSync(join(source,"source/VodMetadataPresentation.brs"),"utf8"),
             readFileSync(listPath,"utf8").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"NewListDialog()"),
             `function IncludeRetainedIdentityCases() as Boolean\nreturn ${phase.startsWith("retained-identity-")}\nend function`,
+            `function IncludeRetainedDialogCases() as Boolean\nreturn ${phase.startsWith("retained-dialog-")}\nend function`,
             existing.slice(0,existing.indexOf("sub Main()")).replace('series = "" as Dynamic) as Dynamic','series = "" as Dynamic, episodeList = invalid as Dynamic) as Dynamic'),fixture("OwnedSeasonListHomeFixture.brs")]);
         if(phase==="episode-number-red") { assert.equal(lifecycle.length,20); assert.equal(lifecycle.filter(row=>row==="FAIL").length,3); }
         else if(phase.startsWith("retained-identity-")) assert.deepEqual(lifecycle,[...Array(20).fill("PASS"),...Array(3).fill(phase.endsWith("-red")?"FAIL":"PASS")]);
+        else if(phase.startsWith("retained-dialog-")) assert.deepEqual(lifecycle,[...Array(20).fill("PASS"),...(phase.endsWith("-red")?["FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","PASS"]:Array(8).fill("PASS"))]);
         else assert.deepEqual(lifecycle,Array(20).fill("PASS"));
     }
 } finally {rmSync(root,{recursive:true,force:true});}

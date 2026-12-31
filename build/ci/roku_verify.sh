@@ -234,6 +234,7 @@ run_directed run_vod_mini_viewport green
 run_directed run_retained_viewport_lifecycle green
 run_directed run_retained_episode_list green
 run_directed run_retained_episode_list retained-identity-green
+run_directed run_retained_episode_list retained-dialog-green
 run_directed run_composite_vod_journey green
 run_directed run_vod_episode_navigation green
 run_directed run_vod_episode_navigation near-end-green

@@ -128,6 +128,7 @@ sub Main()
     ChooseList(old,true,"wasClosed")
     check_value("Retired list cannot resume beneath another modal", true, m.player.resumes = 0 and m.top.listScene.dialog.IsSameNode(other))
     if IncludeRetainedIdentityCases() then CheckRetainedIdentityCases()
+    if IncludeRetainedDialogCases() then CheckRetainedDialogCases()
     print "FAILURES=";m.failures
 end sub
 
@@ -143,4 +144,37 @@ sub CheckRetainedIdentityCases()
     m.vodDetailSeasons[0].episodes.Push({contentId:"bad/id",name:"Invalid identity"})
     rows = BuildRetainedSeasonRows("episode","season")
     check_value("Path-like episode ID is never presented as a selectable action",3,rows.Count())
+end sub
+
+sub CheckRetainedDialogCases()
+    ArrangeSeason()
+    RequestList(SeasonListRequest(),m.player)
+    ConfirmDetail()
+    dlg = m.vodRetainedEpisodeList.dialog
+    m.top.listScene.dialog = invalid
+    ChooseList(dlg,1,"buttonSelected")
+    check_value("Detached dialog cannot open another episode",true,m.openedItem = invalid and m.player.control <> "stop")
+    check_value("Detached button cannot displace retained list before closure",true,m.vodRetainedEpisodeList <> invalid and m.player.resumes = 0)
+
+    ArrangeSeason()
+    RequestList(SeasonListRequest(),m.player)
+    ConfirmDetail()
+    dlg = m.vodRetainedEpisodeList.dialog
+    dlg.wasClosed = true
+    ChooseList(dlg,1,"buttonSelected")
+    check_value("Closed dialog selection cannot stop retained video",true,m.openedItem = invalid and m.player.control <> "stop")
+    ChooseList(dlg,true,"wasClosed")
+    check_value("Terminal notice resumes retained renderer once",true,m.player.resumes = 1 and m.player.control <> "stop" and m.newStarts = 0)
+    check_value("Terminal notice retires the episode list",true,m.vodRetainedEpisodeList = invalid)
+
+    ArrangeSeason()
+    RequestList(SeasonListRequest(),m.player)
+    ConfirmDetail()
+    dlg = m.vodRetainedEpisodeList.dialog
+    ChooseList(dlg,1,"unrelated")
+    check_value("Unknown event field cannot consume retained list",true,m.vodRetainedEpisodeList <> invalid and m.player.resumes = 0)
+    ChooseList(dlg,-1,"buttonSelected")
+    check_value("Invalid button index cannot consume retained list",true,m.vodRetainedEpisodeList <> invalid and m.player.resumes = 0)
+    ChooseList(dlg,true,"wasClosed")
+    check_value("Closing the list restores video, not another episode",true,m.player.resumes = 1 and m.openedItem = invalid and m.player.control <> "stop")
 end sub
