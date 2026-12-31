@@ -111,4 +111,16 @@ sub CheckPlaybackHistoryArt()
     StartVodPlayback(it,false,"")
     stored=m.starts[0].historyItem
     check_value("Contradictory detail identity is not handed to history",invalid,stored.posterList)
+    PrepareRetryDetail(false)
+    it={contentId:"same-title",name:"Controlled title"}
+    m.vodDetailItem=it
+    m.vodDetailData={contentId:{foreign:true},posterUrl:"https://fixture.invalid/malformed.jpg"}
+    StartVodPlayback(it,false,"")
+    check_value("Malformed detail identity cannot enrich history",invalid,m.starts[0].historyItem.posterList)
+    PrepareRetryDetail(false)
+    it={contentId:"same-title",name:"Controlled title"}
+    m.vodDetailItem=it
+    m.vodDetailData={contentId:"same-title",_historyScope:"v1:"+String(64,"b"),posterUrl:"https://fixture.invalid/foreign.jpg"}
+    StartVodPlayback(it,false,"")
+    check_value("Foreign explicit detail scope cannot enrich history",invalid,m.starts[0].historyItem.posterList)
 end sub

@@ -63,7 +63,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = retry ? [...Array(14).fill("PASS"), ...(historyArt ? [phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", phase.endsWith("-red") ? "FAIL" : "PASS", "PASS"] : [])] : [
+  const expected = retry ? [...Array(14).fill("PASS"), ...(historyArt ? [phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", "PASS", "PASS"] : [])] : [
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
