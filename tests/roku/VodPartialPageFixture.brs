@@ -60,10 +60,10 @@ end sub
 function EventFor(task as Object, value as Dynamic) as Object
     return {task:task, payload:value, GetData:Payload, GetRoSGNode:Owner}
 end function
-sub PreparePage()
+sub PreparePage(page = 2 as Integer, section = "vod" as String)
     m.navIdx = 0
     m.catIdx = 0
-    m.NAV = [{id:"vod", vodCol:1}]
+    m.NAV = [{id:section, vodCol:1}]
     m.categories = [{tag:"sample"}]
     m.vodFilter = "all"
     m.seriesMode = false
@@ -82,7 +82,7 @@ sub PreparePage()
     m.vodPageRequestOwner = invalid
     m.requests = []
     m.deniedField = ""
-    LoadVodPage(2)
+    LoadVodPage(page)
 end sub
 sub Main()
     m.failures = 0
@@ -528,7 +528,7 @@ sub CheckPageObserverFailures()
 end sub
 
 sub PrepareFirstPageForTotalContract()
-    PreparePage()
+    PreparePage(1)
     m.rawItems = []
     m.items = []
     m.gridIdx = 0
@@ -590,8 +590,7 @@ sub CheckPageEnvelope()
 end sub
 
 sub CheckRecommendedPageEnvelope()
-    PreparePage()
-    m.NAV[0].id = "home"
+    PreparePage(1,"home")
     m.rawItems = []
     m.items = []
     m.vodPage = 0
@@ -655,7 +654,7 @@ sub CheckMixedPageRecovery()
 end sub
 
 sub CheckMixedFirstPageRecovery()
-    PreparePage()
+    PreparePage(1)
     m.vodPage = 0
     m.pendingVodPage = 1
     m.rawItems = []
