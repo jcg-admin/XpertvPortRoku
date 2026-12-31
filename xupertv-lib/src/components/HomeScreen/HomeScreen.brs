@@ -6298,13 +6298,15 @@ sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Bo
 end sub
 
 function StartVodEpisodeSeasonRequest(request as Object, target as Object, automatic as Boolean) as Boolean
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return false
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog <> invalid then return false
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return false
     task = Api_OpTask("itemData", {contentId:target.seriesId,itemType:"0"})
     if task = invalid then return false
-    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
+    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,catalogContext:catalogContext,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
     if not task.ObserveField("rawResp", "OnVodEpisodeSeasonResponse") or not task.ObserveField("error", "OnVodEpisodeSeasonError") or not dlg.ObserveField("buttonSelected", "OnVodEpisodeSeasonCancel") or not dlg.ObserveField("wasClosed", "OnVodEpisodeSeasonCancel")
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6351,6 +6353,10 @@ sub OnVodEpisodeSeasonResponse(event as Object)
     sender = event.GetRoSGNode()
     if owner = invalid or sender = invalid then return
     if not owner.task.IsSameNode(sender) then return
+    if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() or owner.scope = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodPlaybackScope
+        RetireVodEpisodeSeasonRequest()
+        return
+    end if
     FinishVodEpisodeSeasonRequest(owner, Api_ParseOp(event.GetData()))
 end sub
 
@@ -6370,6 +6376,8 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
         dialogOwned = owner.dialog.IsSameNode(scene.dialog) and owner.dialog.wasClosed <> true
     end if
     RetireVodEpisodeSeasonRequest()
+    ' Un terminal o cancelación de otro contexto no controla el reproductor.
+    if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() or owner.scope = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodPlaybackScope then return
     if m.player = invalid or not m.player.visible then return
     request = owner.request
     if request.epoch <> m.vodEpisodeNavigationEpoch or request.contentId <> m.player.vodContentId or request.seriesId <> m.player.vodSeriesContentId then return
