@@ -267,6 +267,7 @@ RUNNERS = (
     ("run_caption_roster.mjs", "regional-green"),
     ("run_caption_roster.mjs", "roster-confirmation-green"),
     ("run_caption_roster.mjs", "override-green"),
+    ("run_caption_roster.mjs", "retired-green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
     ("run_codec_metadata_conflict.mjs", "green"),
