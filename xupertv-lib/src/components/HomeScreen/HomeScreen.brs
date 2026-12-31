@@ -1273,9 +1273,16 @@ function ReadLiveCatalogCacheEntry(cache as Object, key as String, kind as Strin
     stamp = invalid
     if m.liveCatalogCacheStamps <> invalid then stamp = m.liveCatalogCacheStamps[kind + ":" + key]
     scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
+    ' Una consulta de otro proveedor no debe consumir ni invalidar la entrada.
+    if catalogContext = invalid or not IsWatchScope(scope) then return invalid
+    if stamp <> invalid
+        if stamp.catalogContext <> invalid and stamp.catalogContext <> catalogContext then return invalid
+        if stamp.scope <> invalid and stamp.scope <> scope then return invalid
+    end if
     valid = false
     if stamp <> invalid
-        if IsWatchScope(scope) and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
+        if stamp.catalogContext = catalogContext and stamp.scope = scope and now >= stamp.at and now - stamp.at < 120 then valid = true
     end if
     if not valid
         cache.Delete(key)
@@ -1287,7 +1294,8 @@ end function
 
 function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as String, rows as Object, limit as Integer, kind as String, now as Integer) as Dynamic
     scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then return order
+    catalogContext = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or catalogContext = invalid then return order
     if rows.Count() > 512 then return order
     projected = []
     for each row in rows
@@ -1304,7 +1312,7 @@ function RememberLiveCatalogCacheEntry(cache as Object, order as Dynamic, key as
             if cache[Mid(stampKey,Len(prefix)+1)] = invalid then m.liveCatalogCacheStamps.Delete(stampKey)
         end if
     end for
-    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,at:now}
+    m.liveCatalogCacheStamps[prefix+key] = {scope:scope,catalogContext:catalogContext,at:now}
     return order
 end function
 
@@ -1771,12 +1779,8 @@ function InjectFavCategory(cats as Object) as Object
     return out
 end function
 sub RefreshFavCategoryLabel()
-    if m.catCache <> invalid and m.catCache["vivo"] <> invalid
-        vivoCats = m.catCache["vivo"]
-        if vivoCats.Count() > 0 and IsFavCat(vivoCats[0])
-            vivoCats[0].name = "Favoritos (" + m.favList.Count().ToStr() + ")"
-        end if
-    end if
+    ' La etiqueta local se refresca al mostrar categorías, no en snapshots
+    ' reutilizables que pueden pertenecer a otra configuración.
     if m.categories <> invalid and m.categories.Count() > 0 and IsFavCat(m.categories[0]) and m.NAV[m.navIdx].id = "vivo"
         m.categories[0].name = "Favoritos (" + m.favList.Count().ToStr() + ")"
     end if
