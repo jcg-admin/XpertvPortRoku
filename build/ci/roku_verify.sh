@@ -314,6 +314,7 @@ run_directed run_catalog_row_scope green
     "$work_native/source/components/HomeScreen/HomeScreen.brs" empty-cache-green
 run_directed run_live_catalog_row_scope green
 run_directed run_live_catalog_row_scope mixed-admission-green
+run_directed run_live_catalog_row_scope column-provider-green
 run_directed run_season_row_scope green
 run_directed run_catalog_context_retirement green
 run_directed run_vod_detail_poster green
