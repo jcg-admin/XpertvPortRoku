@@ -2204,6 +2204,9 @@ sub RenderHeader()
     nav = m.NAV[m.navIdx]
     m.hardwareLabel.visible = false
     m.hardwareSummary.visible = IsLiveSection(nav.id)
+    ' Las dos líneas extensas sólo caben en Vivo, que no tiene pestañas.
+    if m.hardwareCompat1 <> invalid then m.hardwareCompat1.visible = nav.id = "vivo"
+    if m.hardwareCompat2 <> invalid then m.hardwareCompat2.visible = nav.id = "vivo"
     m.eyebrow.visible = true
     m.eyebrow.text = UCase(nav.label)
     m.eyebrow.color = Tern(nav.id = "favs", THEME_GOLD(), THEME_ACCENT_LT())
@@ -2239,8 +2242,9 @@ sub RenderHeader()
         m.titleAccent.visible = false
         m.catRow.translation = [20, 110]
         if nav.id = "favs"
-            m.sectionSub.translation = [0, 60]
-            m.catRow.translation = [40, 92]
+            ' Banda de resumen y pestañas antes del borde Live (y=142).
+            m.sectionSub.translation = [0, 40]
+            m.catRow.translation = [40, 94]
         end if
         m.gridArea.translation = [0, 0]
     else if nav.id = "search"
@@ -2386,6 +2390,7 @@ sub RenderCategories()
         return
     end if
     CHIP_H  = 48
+    if nav.id = "favs" and IsLiveSection(nav.id) then CHIP_H = 38
     FS      = 17
     AVAIL_W = 1520
     if m.railExtraContentWidth <> invalid then AVAIL_W += m.railExtraContentWidth
