@@ -1170,3 +1170,29 @@ Admisión NOT_GRANTED; instalación, cualificación física y
 promoción NOT_RUN. PM/BA conservan RTM VISTA PREVIA,
 H01–H38, las 27 etiquetas y 19 claves y los artefactos
 anteriores. Este registro posterior no cambia ningún ZIP.
+
+Verificación LAB-0031 y despacho LAB-0032
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0031, versión 2.0.74, corte
+``29356a0c37ae383d9b278d6e2438766ac890af0d``: verificación
+pública local exacta PASS y repetición de construcción
+privada byte-idéntica PASS. La primera campaña Roku integral
+registró FAIL por ETIMEDOUT en overview-green; su fase
+aislada concluyó 20/20 PASS, sin sustituir la campaña
+integral ni alterar el FAIL original. La réplica completa
+serial seguía en ejecución al registrar.
+
+Se prepara LAB-0032 con correcciones posteriores a ese corte.
+0a236657 protegió la duración VOD ya establecida; el control
+ampliado independiente detectó 13 PASS/2 FAIL. 611d7918
+conserva la duración nativa confirmada ante valores
+transitorios del renderer durante buffering y reinicia
+la evidencia al instalar o retirar la ruta. GREEN 15/15
+y QA adicional 9/9, en poblaciones separadas. No acredita
+duración, seek ni buffering efectivos en Roku físico.
+
+La verificación integral del sucesor, su corte de construcción
+y CI hospedada aún no se acreditan. RTM VISTA PREVIA,
+admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. Se conservan los laboratorios previos.

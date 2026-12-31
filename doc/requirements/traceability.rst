@@ -3171,3 +3171,27 @@ para el carril de revisión existente; no se acredita
 publicación o CI hospedada. Admisión NOT_GRANTED; instalación,
 cualificación física y promoción NOT_RUN. RTM VISTA PREVIA,
 sin modificar criterios o entregas históricas.
+
+Verificación local LAB-0031 y duración del sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0031, versión 2.0.74, fuente
+``29356a0c37ae383d9b278d6e2438766ac890af0d``, pública local
+PASS y repetición de construcción byte-idéntica PASS. La
+primera campaña Roku integral registró FAIL por ETIMEDOUT
+en overview-green; control aislado 20/20 PASS. La réplica
+integral serial permanece en ejecución. No se reemplaza
+el FAIL histórico por una prueba dirigida.
+
+VID-03/04 y RES-01/02: 0a236657 conserva la duración VOD
+establecida; ampliación independiente 13 PASS/2 FAIL.
+611d7918 conserva evidencia de duración nativa confirmada
+durante buffering y la reinicia al instalar o retirar la
+ruta. GREEN 15/15 y QA adicional 9/9 son poblaciones
+distintas. LAB-0032 permanece en preparación; no se atribuye
+aún verificación integral ni construcción a un corte nuevo.
+
+RTM VISTA PREVIA; H01–H38, 27 etiquetas y 19 claves se
+conservan. Admisión NOT_GRANTED; instalación, cualificación
+física y promoción NOT_RUN. CI hospedada del corte exacto
+pendiente. No cambiar los artefactos ni la aceptación.
