@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "shape-red", "shape-green", "blank-red", "blank-green", "boundary-baseline", "boundary-green", "signal-owner", "cooldown-storage-red", "cooldown-storage-green","cooldown-rollback-red"].includes(phase));
+assert.ok(["red", "green", "shape-red", "shape-green", "blank-red", "blank-green", "boundary-baseline", "boundary-green", "signal-owner", "cooldown-storage-red", "cooldown-storage-green","cooldown-rollback-red","cooldown-initial-red"].includes(phase));
 const source = (path) => readPortalSource(sourceRoot, path);
 const extract = (text, name) => text.match(new RegExp("^function " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"))?.[0];
 const signalOwner = phase === "signal-owner";
@@ -37,7 +37,7 @@ try {
     owner ?? "", classifier ?? "", parser, support, ...storageHelpers,
     ...["PortalSceneRecoveryTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkShape = " + (boundary || phase.startsWith("shape-") || phase.startsWith("blank-")) + "\n    m.checkBlankCodes = " + (boundary || phase.startsWith("blank-")) + "\n    m.checkBoundary = " + boundary + "\n    m.checkSignalOwner = " + signalOwner + "\n    m.checkCooldownStorage = " + phase.startsWith("cooldown-storage-") + "\n    m.checkRegistryUnavailable = " + (phase==="cooldown-storage-green") + "\n    m.checkCooldownRollback = " + (phase==="cooldown-storage-green" || phase==="cooldown-rollback-red") + "\n    m.checkCooldownRestore = " + (phase==="cooldown-storage-green"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkShape = " + (boundary || phase.startsWith("shape-") || phase.startsWith("blank-")) + "\n    m.checkBlankCodes = " + (boundary || phase.startsWith("blank-")) + "\n    m.checkBoundary = " + boundary + "\n    m.checkSignalOwner = " + signalOwner + "\n    m.checkCooldownStorage = " + phase.startsWith("cooldown-storage-") + "\n    m.checkRegistryUnavailable = " + (phase==="cooldown-storage-green") + "\n    m.checkCooldownRollback = " + (phase==="cooldown-storage-green" || phase==="cooldown-rollback-red") + "\n    m.checkCooldownRestore = " + (phase==="cooldown-storage-green") + "\n    m.checkCooldownInitialRollback = " + (phase==="cooldown-storage-green" || phase==="cooldown-initial-red"))),
   ].join("\n"));
   const result = runDirectedBrs(interpreter, ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -55,6 +55,8 @@ try {
   if (phase==="cooldown-storage-green") expected.push(...Array(11).fill("PASS"));
   if (phase==="cooldown-rollback-red") expected.push("PASS","FAIL","FAIL","PASS","PASS","FAIL","FAIL","PASS","PASS","PASS","PASS");
   if (phase==="cooldown-storage-green") expected.push(...Array(11).fill("PASS"));
+  if (phase==="cooldown-initial-red") expected.push(...Array(4).fill(["PASS","FAIL","FAIL"]).flat(),"PASS","PASS");
+  if (phase==="cooldown-storage-green") expected.push(...Array(14).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + expected.filter(row => row === "FAIL").length + "\\s*$", "m"));
 } finally {

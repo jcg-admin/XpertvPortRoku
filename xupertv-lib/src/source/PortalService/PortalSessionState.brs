@@ -90,8 +90,15 @@ function RestorePortalSessionRecord(reg as Object, key as String, hadPrevious as
     else if reg.Exists(key)
         restored = reg.Delete(key)
     end if
-    if restored then restored = reg.Flush()
     if not restored then return false
+    ' No confirmar cambios que la lectura de restitución no demuestra.
+    if hadPrevious
+        if not reg.Exists(key) then return false
+        if reg.Read(key) <> previous then return false
+    else if reg.Exists(key)
+        return false
+    end if
+    if not reg.Flush() then return false
     if not hadPrevious then return not reg.Exists(key)
     if not reg.Exists(key) then return false
     return reg.Read(key) = previous
@@ -324,9 +331,9 @@ function v4a37(rc as String) as Boolean
     if now - last < 1800 then return false
     timestamp = now.ToStr()
     if not reg.Write(key, timestamp) then return false
-    if not reg.Exists(key) then return false
-    if reg.Read(key) <> timestamp then return false
-    saved = reg.Flush()
+    saved = reg.Exists(key)
+    if saved then saved = reg.Read(key) = timestamp
+    if saved then saved = reg.Flush()
     if saved then saved = reg.Exists(key) and reg.Read(key) = timestamp
     if saved then return true
     ' No consumir el intervalo si el guardado no pudo confirmarse. La
