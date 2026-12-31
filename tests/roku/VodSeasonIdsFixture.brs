@@ -50,7 +50,18 @@ function Children(count as Integer, offset as Integer) as Object
 end function
 sub RemoveChildren(nodes as Object)
 end sub
+function v4a21() as Dynamic
+    return m.fixtureProviderConfig
+end function
+function v4a21_activeKv() as String
+    if m.fixtureProviderConfig = invalid then return ""
+    return m.fixtureProviderConfig.kv
+end function
+function v4a25() as Dynamic
+    return m.fixtureProviderSession
+end function
 sub Main()
+    m.fixtureProviderConfig = {kv:"base"}
     m.failures = 0
     m.requests = []
     if IncludeSearchComposite()
@@ -65,6 +76,7 @@ sub Main()
     end if
     if IncludeMetadataCache()
         CheckMetadataCache()
+        if IncludeMetadataProvider() then CheckMetadataProviderCache()
         print "FAILURES="; m.failures
         return
     end if
@@ -539,4 +551,36 @@ sub CheckSeasonNumberOwnership()
     check_value("A verified season boundary retains the episode identity", "chapter", ResolveVodRawSeasonBoundary(rows,season,1,HasPlayableEpisodeId,IsAvailableVodSeasonRow))
     rows = [{contentId:"foreign",episodeNumber:1,seasonNumber:2,season:3}]
     check_value("Contradictory season aliases cannot choose a playback target", true, ResolveVodRawSeasonBoundary(rows,season,1,HasPlayableEpisodeId,IsAvailableVodSeasonRow)=invalid)
+end sub
+
+sub CheckMetadataProviderCache()
+    CloseVodDetail()
+    m.testScope = "v1:" + String(64,"a")
+    m.vodMetadataCache = invalid
+    m.fixtureProviderConfig = {kv:"A"}
+    m.fixtureProviderSession = {portalCode:"provider",token:"old-token"}
+    title = {contentId:"series-a",programType:"teleplay"}
+    season = VodMetadataCacheKey("season",title,"season-a","0")
+    RememberVodMetadataCache(season,{contentId:"season-a",simpleProgramList:[{contentId:"episode-a"}]})
+    detail = VodMetadataCacheKey("detail",title,"series-a","0")
+    RememberVodMetadataCache(detail,{contentId:"series-a",description:"Provider A"})
+    check_value("Same technical context restores its cached season",true,ReadVodMetadataCache(season)<>invalid)
+    m.fixtureProviderSession.token = "new-token"
+    check_value("Token renewal keeps valid season metadata",true,ReadVodMetadataCache(season)<>invalid)
+    m.fixtureProviderConfig.kv = "B"
+    bSeason = VodMetadataCacheKey("season",title,"season-a","0")
+    check_value("A and B configuration distinguish same season key",true,bSeason<>season)
+    check_value("B cannot directly read retired A key",true,ReadVodMetadataCache(season)=invalid)
+    check_value("B misses its new season without deleting A",true,ReadVodMetadataCache(bSeason)=invalid and m.vodMetadataCache.Count()=2)
+    m.NAV=[{id:"series"}]
+    OpenVodDetail(title)
+    check_value("Opening same series on B goes to provider, not A detail",true,m.detailTask<>invalid and m.vodDetailData=invalid)
+    CloseVodDetail()
+    RememberVodMetadataCache(season,{contentId:"season-a",simpleProgramList:[{contentId:"retired-write"}]})
+    m.fixtureProviderConfig.kv = "A"
+    snapshot=ReadVodMetadataCache(season)
+    check_value("A resumes its own snapshot, stale key write rejected",true,snapshot<>invalid and snapshot.simpleProgramList[0].contentId="episode-a")
+    m.fixtureProviderConfig = invalid
+    check_value("Missing configuration cannot create or read metadata key",true,VodMetadataCacheKey("season",title,"season-a","0")=invalid and ReadVodMetadataCache(season)=invalid)
+    check_value("Metadata key and cache exclude transient tokens",true,Instr(1,FormatJson(m.vodMetadataCache),"new-token")=0 and Instr(1,FormatJson(m.vodMetadataCache),"old-token")=0)
 end sub
