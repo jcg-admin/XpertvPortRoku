@@ -1,5 +1,8 @@
 sub SyncVodDurationFromVideo()
     if m.osdMode <> "vod" or m.video = invalid then return
+    ' No aceptar relojes del renderer que aún conserva la fuente retirada.
+    if m.vodSourceInstalled = false then return
+    if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then return
     st = SafeStr(m.video.state)
     if st <> "playing" and st <> "paused" then return
     vd = m.video.duration
@@ -76,6 +79,8 @@ sub UpdateVodProgress(posn as Dynamic)
     positionType = LCase(Type(p))
     validPosition = positionType = "integer" or positionType = "roint" or positionType = "longinteger" or positionType = "rolonginteger" or positionType = "float" or positionType = "rofloat" or positionType = "double" or positionType = "rodouble"
     if validPosition then validPosition = p >= 0
+    if m.vodSourceInstalled = false then validPosition = false
+    if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then validPosition = false
     if not validPosition then p = 0
     if m.vodSeekBubble <> invalid and m.vodSeekIntent <> invalid
         intent = m.vodSeekIntent
