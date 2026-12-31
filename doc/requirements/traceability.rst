@@ -3282,3 +3282,33 @@ RTM VISTA PREVIA; H01–H38, 27 etiquetas y 19 claves intactos.
 Admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. Sin transferencia de resultados
 entre fuentes ni modificación de artefactos.
+
+Verificación LAB-0034 y controles del sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0034 2.0.77, corte 47d792c4, pública local,
+construcción, repetición byte-idéntica y campaña Roku
+integral serial PASS: 226 fases, 5517 marcadores;
+replay histórico 362/362 separado. Conservar el FAIL
+esperado del reintento por destino existente; recibo en
+custodia privada. No acredita aceptación física.
+
+SET-01/02 y SEC-01: 74ad62ce retira únicamente eventos
+terminales de diálogos y protege acciones destructivas
+y foco de eventos retirados. SEC-01: 4309d26c revalida
+historial VOD/Live, preserva cambios concurrentes y
+mantiene guarda ante restauración no confirmada; revisar
+consumidores historial, favoritos y último canal.
+QUAL-01: 4c46499b ancla verificación histórica de versión
+a merge fijo y manifiestos alcanzables. QA independiente
+PASS dirigido, sin aceptación transversal.
+
+Los tres cambios son posteriores a LAB-0034; corte
+``7e825a6563e1fcb558d1d3a9a9f6cd56e7101d8f`` (2.0.78),
+construcción, pública local y Roku integral exactas
+en ejecución. CI hospedada no acreditada; transporte
+Git autenticado dry-run rc 128 por credencial.
+
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
+intactos. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN.

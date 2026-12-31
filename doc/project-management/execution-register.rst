@@ -1309,3 +1309,36 @@ Mantener la limitación visible sin modificar denominadores.
 RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. No modificar
 los artefactos históricos ni sus disposiciones.
+
+Verificación LAB-0034 y despacho LAB-0035
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0034, versión 2.0.77, fuente 47d792c4,
+verificación pública local y réplica serial Roku integral
+PASS, con 226 fases y 5517 marcadores; replay histórico
+362/362 en población separada. Construcción privada y
+repetición byte-idéntica PASS, expediente de verificación
+en custodia privada. Se conserva FAIL esperado del primer
+reintento sobre destino existente, sin modificar el ZIP.
+
+El corte posterior
+``7e825a6563e1fcb558d1d3a9a9f6cd56e7101d8f``, 2.0.78,
+integra 74ad62ce (Ajustes: sólo retirar avisos terminales,
+prevenir acciones destructivas de diálogos cerrados y
+retiro indebido del foco), 4309d26c (SEC-01: revalidar
+snapshot de historial VOD/Live, preservar cambios
+concurrentes, restaurar únicamente escrituras propias y
+mantener guarda si no se confirma la restauración;
+consumidores historial, favoritos y último canal) y
+4c46499b (anclar historial de versión técnica al merge
+histórico fijo y revisar manifiestos nuevos alcanzables).
+QA independiente PASS focalizado. No se transfieren
+resultados a LAB-0034 ni se declara cierre transversal.
+
+Construcción, verificación pública y Roku integral exactas
+del corte 2.0.78 en ejecución al registrar. Dry-run Git
+autenticado sigue sin verificarse (rc 128 por credencial);
+conservar carril existente y no solicitar secretos.
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. Se preservan
+los laboratorios anteriores y sus disposiciones.
