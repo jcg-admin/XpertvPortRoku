@@ -96,6 +96,13 @@ sub Main()
             check_value("Live " + mode + " requires fresh owner", true, m.itemTask <> invalid and m.offered.control = "RUN")
         end if
     end for
+    if m.testContextGuard = true
+        ResetLiveItems("",false,false)
+        m.fixturePortalContextInvalid = true
+        LoadItemsForCurrentCategory()
+        check_value("Missing provider context releases observers without starting", true, m.itemTask = invalid and m.offered.control = "STOP" and m.offered.observers.Count() = 0 and m.errorScope = "channelList")
+        m.fixturePortalContextInvalid = false
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 

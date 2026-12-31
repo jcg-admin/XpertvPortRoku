@@ -12,7 +12,7 @@ const owner = portal.match(/^function CurrentPortalCatalogContext[(][^\n]*[)][\s
 assert.ok(owner, "CurrentPortalCatalogContext");
 const scope = home.match(/^function LiveCatalogRequestContextCurrent[(][^\n]*[)][\s\S]*?^end function/m);
 assert.ok(scope, "LiveCatalogRequestContextCurrent");
-const routines = ["OnItemsResp", "OnItemsError", "RetireCatalogItemTask"].map(name => {
+const routines = ["OnItemsResp", "OnItemsError", "RetireCatalogItemTask", "OpenSeries"].map(name => {
     const match = home.match(new RegExp(`^sub ${name}\\([^\\n]*\\)[\\s\\S]*?^end sub`, "m"));
     assert.ok(match, name);
     return match[0];
@@ -28,10 +28,10 @@ try {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
-    assert.equal((result.stdout.match(/^PASS \{/gm) ?? []).length, 10);
+    assert.equal((result.stdout.match(/^PASS \{/gm) ?? []).length, 13);
     assert.equal((result.stdout.match(/^FAIL \{/gm) ?? []).length, 0);
     // El dueño debe fijarse al crear la tarea y retirarse al cancelar.
-    assert.match(home, /m\.activeItemCatalogContext\s*=\s*CurrentPortalCatalogContext\(\)/);
+    assert.match(home, /catalogContext\s*=\s*CurrentPortalCatalogContext\(\)/);
     assert.match(home, /m\.activeItemCatalogContext\s*=\s*invalid/);
 } finally {
     rmSync(dir, {recursive:true, force:true});

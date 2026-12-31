@@ -17,7 +17,7 @@ export function liveCatalogContextFunctions(source, blocks) {
     }
     if (!contains("CurrentPortalCatalogContext")) {
         // Sólo el contexto del proveedor es simulado; los dueños son reales.
-        result.push('function CurrentPortalCatalogContext() as Dynamic\n    return "fixture"\nend function');
+        result.push('function CurrentPortalCatalogContext() as Dynamic\n    if m.fixturePortalContextInvalid = true then return invalid\n    return "fixture"\nend function');
     }
     return result;
 }

@@ -175,6 +175,7 @@ RUNNERS = (
     ("run_grid_artwork_state.mjs", "green"),
     ("run_live_artwork_ownership.mjs", "green"),
     ("run_catalog_cache.mjs", "green"),
+    ("run_live_catalog_scope.mjs", "green"),
     ("run_vod_page_cache.mjs", "green"),
     ("run_catalog_row_scope.mjs", "green"),
     ("run_live_catalog_row_scope.mjs", "green"),
