@@ -95,12 +95,14 @@ def require_unused_version(version, previous, registry, tags):
 
 
 
-def require_monotonic_source_version(revision, previous, version):
-    """Impide retroceder respecto de versiones comprometidas en el rango."""
+def require_monotonic_source_version(revision, version):
+    """Preserva las versiones comprometidas desde el ancla histórica fija."""
     manifests = ("xupertv-app/src/manifest", "xupertv-lib/src/manifest")
     requested = tuple(map(int, version.split(".")))
-    commits = git("rev-list", "--full-history", previous + ".." + revision,
-                  "--", *manifests).decode().splitlines()
+    commits = [HISTORICAL_MERGE, *git(
+        "rev-list", "--full-history", HISTORICAL_MERGE + ".." + revision,
+        "--", *manifests,
+    ).decode().splitlines()]
     for commit in commits:
         for path in manifests:
             # Una genealogía lateral puede preceder la creación del proyecto.
@@ -180,7 +182,7 @@ def verify_revision(revision, previous, version):
         prior_registry = json.loads(blob(previous, REGISTRY))
         tags = git("for-each-ref", "--format=%(refname:short)", "refs/tags").decode().splitlines()
         require_unused_version(version, previous_versions.pop(), registry, tags)
-        require_monotonic_source_version(revision, previous, version)
+        require_monotonic_source_version(revision, version)
         prior = {(row["id"], row["version"]) for row in prior_registry["builds"]}
         current = {(row["id"], row["version"]) for row in registry["builds"]}
         if not prior <= current:
