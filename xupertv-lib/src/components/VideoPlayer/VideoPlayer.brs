@@ -137,6 +137,7 @@ sub init()
     m.top.ObserveField("statusMessage", "OnStatusMessage")
     m.top.ObserveField("isFavorite", "OnFavoriteChanged")
     m.vodDuration = 0
+    m.vodNativeDurationConfirmed = false
     m.slbCacheData = invalid
     m.slbCacheAt = 0
     m.liveChannelCode = ""
@@ -867,6 +868,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodNativeDurationConfirmed = false
     if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodDeferredSourceChoice = invalid
     if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
@@ -1009,6 +1011,7 @@ function StreamFormatForUrl(url as String, fallback = "hls" as String) as String
     return fallback
 end function
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
+    m.vodNativeDurationConfirmed = false
     StopVodDurTask()
     m.tsSelectable = (fmt = "ts" and Left(LCase(url), 7) = "http://")
     m.tsActiveAudioIdx = 0
@@ -1590,6 +1593,7 @@ function RenewTerminalVodRenderer() as Boolean
         return false
     end if
     m.video = replacement
+    m.vodNativeDurationConfirmed = false
     m.vodSourceInstalled = false
     m.vodIgnoreTerminal = true
     previous.control = "stop"
@@ -1710,6 +1714,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
+    m.vodNativeDurationConfirmed = false
     m.vodWatchPriorDuration = m.video.duration
     m.vodWatchProgressSample = invalid
     m.vodWatchProgressConfirmed = invalid
@@ -2427,6 +2432,7 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        m.vodNativeDurationConfirmed = false
         if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
         m.vodManualSeek = invalid
         m.vodPostSeekSample = invalid
