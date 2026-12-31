@@ -169,6 +169,23 @@ class TechnicalBuildTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "previously committed source version"):
                     verify_revision(regressed, previous, "2.0.76")
 
+                # Una genealogía lateral puede no tener el árbol dividido.
+                local_git("switch", "-qc", "candidate", unchanged)
+                local_git("switch", "-qc", "lateral", previous)
+                local_git("rm", "xupertv-app/src/manifest", "xupertv-lib/src/manifest")
+                local_git("commit", "-qm", "Absent manifest fixture")
+                local_git("switch", "-q", "candidate")
+                local_git("merge", "--no-ff", "-s", "ours", "-m", "Merge absent fixture", "lateral")
+                merged = local_git("rev-parse", "HEAD")
+                self.assertEqual(verify_revision(merged, previous, "2.0.77")["version"], "2.0.77")
+                local_git("switch", "-q", "lateral")
+                commit_version(78)
+                local_git("switch", "-q", "candidate")
+                local_git("merge", "--no-ff", "-s", "ours", "-m", "Merge higher fixture", "lateral")
+                merged = local_git("rev-parse", "HEAD")
+                with self.assertRaisesRegex(ValueError, "previously committed source version"):
+                    verify_revision(merged, previous, "2.0.77")
+
     def test_public_lane_and_short_revision_are_rejected_before_build(self):
         with patch.dict(os.environ, {"XPR_EXECUTION_LANE": "public"}):
             with self.assertRaisesRegex(ValueError, "private technical"):
