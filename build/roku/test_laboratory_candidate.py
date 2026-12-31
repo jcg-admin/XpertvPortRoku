@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import subprocess
+import sys
 from unittest.mock import patch
 
 from laboratory_candidate import CANDIDATE, git, read_external_candidate, validate_candidate
@@ -103,3 +104,36 @@ class LaboratoryCandidateTests(unittest.TestCase):
                 self.assertEqual(validate_candidate(self.record, self.revision, git)["ancestry"], "PASS")
                 self.assertEqual(git("rev-parse", "--show-toplevel").strip().decode(),
                                  str(CANDIDATE.parents[2]))
+
+    def test_proposal_cli_outputs_only_validated_unadmitted_manifest(self):
+        revision = git("rev-parse", "HEAD^{commit}").strip().decode()
+        comparison = self.record["comparison_revision"]
+        result = subprocess.run(
+            [sys.executable, "-B", str(CANDIDATE.with_name("laboratory_candidate.py")),
+             "--revision", revision, "--propose", "--comparison", comparison],
+            capture_output=True, text=True, check=True,
+        )
+        proposal = json.loads(result.stdout)
+        self.assertEqual(proposal, self.record | {
+            "source_revision": revision, "comparison_revision": comparison,
+        })
+        self.assertEqual(validate_candidate(proposal, revision, git)["admission"], "NOT_GRANTED")
+
+    def test_proposal_cli_rejects_missing_or_unrelated_comparison(self):
+        script = CANDIDATE.with_name("laboratory_candidate.py")
+        revision = git("rev-parse", "HEAD^{commit}").strip().decode()
+        for options in (
+            ["--propose"],
+            ["--comparison", self.revision],
+            ["--propose", "--comparison", revision],
+            ["--propose", "--comparison", self.revision[:8]],
+            ["--propose", "--comparison", "f" * 40],
+            ["--propose", "--comparison", self.revision, "--candidate", str(CANDIDATE)],
+        ):
+            with self.subTest(options=options):
+                result = subprocess.run(
+                    [sys.executable, "-B", str(script), "--revision", revision, *options],
+                    capture_output=True, text=True,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")

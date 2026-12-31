@@ -17,6 +17,20 @@ FIELDS = {"schema", "status", "source_revision", "comparison_revision",
           "qualification_scope", "baseline_sha256"}
 
 
+def propose_candidate(revision, comparison, git, baseline=None):
+    """Prepara un manifiesto externo sin conceder autoridad ni modificar fuentes."""
+    record = {
+        "schema": "xpr_laboratory_candidate_v1",
+        "status": "PROPOSED",
+        "source_revision": revision,
+        "comparison_revision": comparison,
+        "qualification_scope": "integral-redesign-v1",
+        "baseline_sha256": LEGACY.baseline_sha256,
+    }
+    validate_candidate(record, revision, git, baseline)
+    return record
+
+
 def validate_candidate(record, revision, git, baseline=None):
     """Coteja identidad y ascendencia; conserva separada la autoridad de admisión."""
     if (not isinstance(record, dict) or record.keys() != FIELDS
@@ -92,9 +106,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--baseline", type=Path)
-    parser.add_argument("--candidate", type=Path, help="External proposed manifest; does not grant admission")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--candidate", type=Path, help="External proposed manifest; does not grant admission")
+    mode.add_argument("--propose", action="store_true", help="Print an unadmitted proposal")
+    parser.add_argument("--comparison", help="Exact ancestor for the proposed source")
     args = parser.parse_args()
+    if bool(args.comparison) != args.propose:
+        parser.error("--comparison is required only with --propose")
     try:
+        if args.propose:
+            record = propose_candidate(args.revision, args.comparison, git, args.baseline)
+            print(json.dumps(record, indent=2))
+            return 0
         record = read_external_candidate(args.candidate) if args.candidate else json.loads(CANDIDATE.read_bytes())
         result = validate_candidate(record, args.revision, git, args.baseline)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
