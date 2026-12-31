@@ -9,12 +9,13 @@ function CurrentPortalCatalogContext() as Dynamic
     return m.nextContext
 end function
 function IsVodSection(id as String) as Boolean
-    return id="vod"
+    return id="vod" or id="home"
 end function
 function IsHomeShelf(name as String) as Boolean
-    return false
+    return m.localShelf=true
 end function
 sub PrepareIdentity(firstScope as Dynamic,nextScope as Dynamic,firstContext as String,nextContext as String)
+    m.localShelf=false
     m.scopeReads=0 : m.contextReads=0
     m.firstScope=firstScope : m.nextScope=nextScope
     m.firstContext=firstContext : m.nextContext=nextContext
@@ -39,5 +40,29 @@ sub Main()
     check_value("Ordinary cache key preserves exact legacy format",FormatJson([a,"provider-a","vod",76177,"Drama"]),CurrentVodPageCacheKey())
     PrepareIdentity(invalid,invalid,"provider-a","provider-a")
     check_value("Direct access still does not create a persisted cache key",invalid,CurrentVodPageCacheKey())
+    if IncludeGuardCases() then CheckRejectedIdentityGuards()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckRejectedIdentityGuards()
+    for each cause in ["page-type","page-value","nav-missing","categories-missing","nav-index","category-index","section","series","local","technical","tag"]
+        PrepareIdentity(invalid,invalid,"provider-a","provider-a")
+        ticket=CurrentVodPageIdentity(1)
+        page=1
+        expected="identity_"+cause
+        if cause="page-type" then page="1"
+        if cause="page-value" then page=0
+        if cause="nav-missing" then m.NAV=invalid
+        if cause="categories-missing" then m.categories=invalid
+        if cause="nav-index" then m.navIdx=1
+        if cause="category-index" then m.catIdx=1
+        if cause="section" then m.NAV[0].id="search"
+        if cause="series" then m.seriesMode=true
+        if cause="local" then m.NAV[0].id="home" : m.localShelf=true
+        if cause="technical" then m.nextContext=invalid
+        if cause="tag" then m.categories[0].tag=invalid
+        reason={}
+        admitted=VodPageIdentityMatches(ticket,page,reason)
+        check_value("View identity guard "+cause+" remains closed with exact bounded reason",true,not admitted and reason.code=expected)
+    end for
 end sub

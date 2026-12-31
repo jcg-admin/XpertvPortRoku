@@ -76,6 +76,10 @@ function Tern(flag as Boolean,yes as Dynamic,no as Dynamic) as Dynamic
     return no
 end function
 
+function TransportTicketMatchesSnapshot(wire as Dynamic, bound as Dynamic) as Boolean
+    return wire <> invalid and bound <> invalid and wire.sectionId=bound.sectionId and wire.columnId=bound.columnId and wire.tag=bound.tag and wire.page=bound.page and wire.scope=bound.scope and wire.catalogContext=bound.catalogContext and wire.cacheKey=bound.cacheKey and wire.generation=bound.generation and wire.navIndex=invalid and wire.categoryIndex=invalid
+end function
+
 sub CheckCatalogWire()
     m.top.fixtureCatalogContext=FormatJson(["provider","49920"])
     m.top.fixtureCatalogScope=""
@@ -84,15 +88,17 @@ sub CheckCatalogWire()
     owner=m.vodPageRequestOwner
     transport=owner.CallFunc("GetTransportForFixture")
     snapshot=owner.CallFunc("GetCatalogPageRequest")
+    homeSnapshot=CurrentVodPageTicket()
     initial=CurrentVodPageIdentity(1)
-    check_value("CallFunc returns precise scalar ticket and generation",true,VodPageIdentityMatches(snapshot,1) and snapshot.generation=m.vodPageRequestGeneration and snapshot.catalogContext=initial.catalogContext and snapshot.scope=initial.scope and snapshot.cacheKey=initial.cacheKey)
+    check_value("CallFunc returns precise scalar ticket and generation",true,VodPageIdentityMatches(homeSnapshot,1) and TransportTicketMatchesSnapshot(snapshot,homeSnapshot) and snapshot.generation=m.vodPageRequestGeneration)
     check_value("CallFunc preserves exact column page tag types",true,Type(snapshot.columnId)=Type(initial.columnId) and Type(snapshot.page)=Type(initial.page) and Type(snapshot.tag)=Type(initial.tag))
     copy=owner.CallFunc("GetCatalogPageRequest")
     copy.tag="modified"
     check_value("Caller mutation never changes owner's immutable ticket",true,owner.CallFunc("GetCatalogPageRequest").tag="deferred")
+    m.pendingVodPage=invalid
     transport.rawResp=FormatJson({assetList:[{contentId:"stable"}],totalSize:1})
-    check_value("Delayed response under intact ticket is admitted",true,m.items.Count()=1 and m.items[0].contentId="stable" and m.vodPage=1 and m.vodPageRequestOwner=invalid)
-    check_value("Caller snapshot remains usable after owner retires and detaches",true,snapshot.generation=m.vodPageRequestGeneration and VodPageIdentityMatches(snapshot,1))
+    check_value("Delayed response under intact ticket uses captured page despite temporary cursor",true,m.items.Count()=1 and m.items[0].contentId="stable" and m.vodPage=1 and m.pendingVodPage=1 and m.vodPageRequestOwner=invalid)
+    check_value("Caller snapshot remains usable after owner retires and detaches",true,snapshot.generation=m.vodPageRequestGeneration and TransportTicketMatchesSnapshot(snapshot,homeSnapshot) and VodPageIdentityMatches(homeSnapshot,1))
     check_value("Retired getter returns invalid, saved ticket remains intact",true,owner.CallFunc("GetCatalogPageRequest")=invalid and snapshot.tag="deferred")
 
     PrepareSceneCatalog(1,"deferred")

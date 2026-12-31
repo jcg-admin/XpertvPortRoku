@@ -27,7 +27,18 @@ sub Main()
             if cause="scope" then m.watchScope="v1:"+String(64,"b")
             if cause="provider" then m.providerContext="other"
             if cause="cache" then m.cacheKey="cache-b"
-            ticket=TakeVodPageOwner(Reply(owner,"stale"))
+            if cause="page"
+                reason={}
+                previous=CurrentVodPageTicket()
+                if not VodPageIdentityMatches(previous,2,reason)
+                    m.failure="context_changed"
+                    m.vodPageIdentityMismatch=reason.code
+                    ticket=invalid
+                end if
+                RetireVodPageOwner()
+            else
+                ticket=TakeVodPageOwner(Reply(owner,"stale"))
+            end if
         else
             ticket="missing owner"
         end if
@@ -56,6 +67,30 @@ sub Main()
     m.top.replaceOnDetach=true
     LoadVodPage(3)
     check_value("Replacement load cannot orphan successor formed during retirement",true,m.pendingVodPage=2 and m.vodPageRequestOwner.id="successor" and m.top.children.Count()=1 and m.failure="" and m.vodLoadingMore and m.vodPageRequestBinding.ticket.page=2)
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.pendingVodPage=invalid
+    ticket=TakeVodPageOwner(Reply(owner,"owned current response"))
+    check_value("Owned response uses captured page when presentation cursor is absent",true,ticket<>invalid and ticket.page=1 and m.pendingVodPage=1 and m.failure="")
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.pendingVodPage=2
+    ticket=TakeVodPageOwner(Reply(owner,"owned current response"))
+    check_value("Owned response does not invent a different request from presentation page",true,ticket<>invalid and ticket.page=1 and m.pendingVodPage=1 and m.failure="")
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.NAV[1]=m.NAV[0] : m.navIdx=1
+    ticket=TakeVodPageOwner(Reply(owner,"other view"))
+    check_value("Distinct navigation index with equal metadata remains a different view",true,ticket=invalid and m.failure="context_changed")
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.categories[1]=m.categories[0] : m.catIdx=1
+    ticket=TakeVodPageOwner(Reply(owner,"other category"))
+    check_value("Distinct category index with equal tag remains a different view",true,ticket=invalid and m.failure="context_changed")
     for each kind in ["ticket","identity","section","column","category","page","scope","provider","cache"]
         m.vodPageIdentityMismatch=kind
         SetGridError("filter","context_changed")

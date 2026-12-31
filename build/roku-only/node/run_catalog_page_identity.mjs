@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","red","snapshot-red","load-red"].includes(phase));
+assert.ok(["green","red","snapshot-red","load-red","guard-red","view-red"].includes(phase));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
@@ -27,9 +27,9 @@ function verify(script,expected,failures=0) {
 }
 try{
  const script=join(root,"probe.brs");
- writeFileSync(script,[routine(home,"CurrentVodPageIdentity"),routine(home,"CurrentVodPageCacheKey"),routine(home,"VodPageIdentityMatches"),...checks,fixture("CatalogIdentitySnapshotFixture.brs"),fixture("check_value.brs")].join("\n"));
- if(phase!=="red") verify(script,phase==="snapshot-red"?4:7,phase==="snapshot-red"?3:0);
- if(phase!=="snapshot-red") {
+ writeFileSync(script,[routine(home,"CurrentVodPageIdentity"),routine(home,"CurrentVodPageCacheKey"),routine(home,"VodPageIdentityMatches"),...checks,"function IncludeGuardCases() as Boolean\nreturn "+(phase==="green"||phase==="guard-red")+"\nend function",fixture("CatalogIdentitySnapshotFixture.brs"),fixture("check_value.brs")].join("\n"));
+ if(phase!=="red" && phase!=="view-red") verify(script,phase==="snapshot-red"?4:phase==="green"?18:7,phase==="snapshot-red"?3:phase==="guard-red"?11:0);
+ if(phase!=="snapshot-red" && phase!=="guard-red") {
  const bound=transport.replace(/(not |if )CatalogPageContextCurrent\(/g,"$1m.CatalogPageContextCurrent(")
  .replace(/= (CurrentWatchScope|CurrentPortalCatalogContext)\(/g,"= m.$1(")
  .replace(/= Api_OpTask\(/g,"= m.Api_OpTask(")
@@ -45,6 +45,6 @@ try{
  .replace('owner.parent=invalid','owner.parent=invalid\n if m.replaceOnDetach=true\n    m.homeState.pendingVodPage=2\n    m.homeState.vodPageRequestGeneration++\n    m.homeState.vodPageRequestOwner=FixtureTask("successor")\n    m.homeState.vodPageRequestBinding={owner:m.homeState.vodPageRequestOwner,ticket:{page:2,generation:m.homeState.vodPageRequestGeneration}}\n    m.homeState.vodLoadingMore=true\n end if');
  const names=["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches","SetGridError"];
  writeFileSync(script,[bound,adapter,...names.map(n=>routine(home,n)),...checks,routine(read("source/ChannelUtilities.brs"),"SafeStr"),common,bridge,fixture("CatalogPageIdentityFixture.brs"),fixture("check_value.brs")].join("\n"));
- verify(script,phase==="red"?9:phase==="load-red"?28:29,phase==="red"?20:phase==="load-red"?1:0);
+ verify(script,phase==="red"?9:phase==="load-red"?28:phase==="view-red"?29:33,phase==="red"?24:phase==="load-red"?5:phase==="view-red"?4:0);
  }
 } finally {rmSync(root,{recursive:true,force:true});}

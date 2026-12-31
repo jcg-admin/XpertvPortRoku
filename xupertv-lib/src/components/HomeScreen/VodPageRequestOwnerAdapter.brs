@@ -9,7 +9,9 @@ function CreateVodPageRequestOwner(ticket as Object) as Dynamic
     if owner = invalid then return invalid
     owner.visible = false
     ticket.generation = m.vodPageRequestGeneration
-    if owner.CallFunc("ConfigureCatalogPageRequest",ticket) <> true
+    ' El transporte recibe sólo su contrato; los índices pertenecen a Home.
+    transport = {sectionId:ticket.sectionId,columnId:ticket.columnId,tag:ticket.tag,page:ticket.page,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,cacheKey:ticket.cacheKey}
+    if owner.CallFunc("ConfigureCatalogPageRequest",transport) <> true
         m.top.RemoveChild(owner)
         return invalid
     end if

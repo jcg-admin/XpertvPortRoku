@@ -403,6 +403,19 @@ sub SetGridError(context as String, detail as Dynamic)
             reason = m.vodPageIdentityMismatch
             if reason = "ticket" then stage = "solicitud"
             if reason = "identity" then stage = "vista"
+            if reason = "identity_page-type" then stage = "tipo de página"
+            if reason = "identity_page-value" then stage = "página no válida"
+            if reason = "identity_nav-missing" then stage = "navegación sin inicializar"
+            if reason = "identity_categories-missing" then stage = "categorías sin inicializar"
+            if reason = "identity_nav-index" then stage = "posición de navegación"
+            if reason = "identity_category-index" then stage = "posición de categoría"
+            if reason = "identity_section" then stage = "sección no aplicable"
+            if reason = "identity_series" then stage = "vista de episodios"
+            if reason = "identity_local" then stage = "vista local"
+            if reason = "identity_technical" then stage = "contexto técnico no disponible"
+            if reason = "identity_tag" then stage = "categoría no válida"
+            if reason = "nav-index" then stage = "selección de navegación"
+            if reason = "category-index" then stage = "selección de categoría"
             if reason = "section" then stage = "sección"
             if reason = "column" then stage = "catálogo"
             if reason = "category" then stage = "categoría"
@@ -1066,19 +1079,41 @@ function RestoreVodPageCache(now as Integer) as Boolean
     return true
 end function
 
-function CurrentVodPageIdentity(page as Dynamic) as Dynamic
-    if Type(page) <> "Integer" and Type(page) <> "roInt" then return invalid
-    if page < 1 then return invalid
-    if m.NAV = invalid or m.categories = invalid then return invalid
-    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
-    nav = m.NAV[m.navIdx]
-    cat = m.categories[m.catIdx]
-    if nav.id = "favs" or not IsVodSection(nav.id) or m.seriesMode = true then return invalid
-    if nav.id = "home" and IsHomeShelf("local") then return invalid
-    catalogContext = CurrentPortalCatalogContext()
-    if catalogContext = invalid then return invalid
-    if Type(cat.tag) <> "String" and Type(cat.tag) <> "roString" then return invalid
-    identity = {sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext}
+function CurrentVodPageIdentity(page as Dynamic, reason = invalid as Dynamic) as Dynamic
+    failure = ""
+    if Type(page) <> "Integer" and Type(page) <> "roInt"
+        failure = "identity_page-type"
+    else if page < 1
+        failure = "identity_page-value"
+    else if m.NAV = invalid
+        failure = "identity_nav-missing"
+    else if m.categories = invalid
+        failure = "identity_categories-missing"
+    else if m.navIdx < 0 or m.navIdx >= m.NAV.Count()
+        failure = "identity_nav-index"
+    else if m.catIdx < 0 or m.catIdx >= m.categories.Count()
+        failure = "identity_category-index"
+    else
+        nav = m.NAV[m.navIdx]
+        cat = m.categories[m.catIdx]
+        if nav.id = "favs" or not IsVodSection(nav.id)
+            failure = "identity_section"
+        else if m.seriesMode = true
+            failure = "identity_series"
+        else if nav.id = "home" and IsHomeShelf("local")
+            failure = "identity_local"
+        else
+            catalogContext = CurrentPortalCatalogContext()
+            if catalogContext = invalid
+                failure = "identity_technical"
+            else if Type(cat.tag) <> "String" and Type(cat.tag) <> "roString"
+                failure = "identity_tag"
+            end if
+        end if
+    end if
+    if reason <> invalid then reason.code = failure
+    if failure <> "" then return invalid
+    identity = {navIndex:m.navIdx,categoryIndex:m.catIdx,sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext}
     identity.cacheKey = CurrentVodPageCacheKey(identity)
     return identity
 end function
@@ -1087,9 +1122,14 @@ function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic, reason = inv
     if Type(ticket) <> "roAssociativeArray"
         mismatch = "ticket"
     else
-        current = CurrentVodPageIdentity(page)
+        current = CurrentVodPageIdentity(page,reason)
         if current = invalid
             mismatch = "identity"
+            if reason <> invalid and reason.code <> invalid then mismatch = reason.code
+        else if ticket.navIndex <> current.navIndex
+            mismatch = "nav-index"
+        else if ticket.categoryIndex <> current.categoryIndex
+            mismatch = "category-index"
         else if ticket.sectionId <> current.sectionId
             mismatch = "section"
         else if ticket.columnId <> current.columnId
@@ -1129,11 +1169,15 @@ function TakeVodPageOwner(event as Object) as Dynamic
     ' El retiro puede activar callbacks; nunca modificar un sucesor.
     if m.vodPageRequestOwner <> invalid or generation <> m.vodPageRequestGeneration then return invalid
     reason = {}
-    if not VodPageIdentityMatches(ticket,m.pendingVodPage,reason)
+    page = invalid
+    if Type(ticket) = "roAssociativeArray" then page = ticket.page
+    if not VodPageIdentityMatches(ticket,page,reason)
         m.vodPageIdentityMismatch = reason.code
         FinishVodPageFailure("context_changed")
         return invalid
     end if
+    ' La página de la solicitud no depende del cursor temporal de presentación.
+    m.pendingVodPage = ticket.page
     return ticket
 end function
 sub LoadVodPage(page as Integer)
@@ -1180,7 +1224,7 @@ sub OnVodPageResp(event as Object)
     if ticket = invalid then return
     cacheKey = ticket.cacheKey
     retryingPartial = m.vodRetryInFlight = true
-    admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), m.pendingVodPage, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
+    admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), ticket.page, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
     if admission.state = "invalid"
         FinishVodPageFailure(admission.detail)
         return
