@@ -3378,3 +3378,34 @@ RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
 Admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. No se acredita CI hospedada exacta
 ni aceptación funcional; fallos históricos preservados.
+
+Incidencia física de búsqueda: despacho P0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección informa que búsqueda no funciona en la última
+entrega probada. FAIL reportado (clase R, v0.7.0);
+atribución provisional a LAB-0040, 2.0.83, 0940a60d,
+último ZIP comunicado, pendiente confirmar identidad
+instalada. No se conoce dispositivo, consulta, recorrido
+ni síntoma específico. PASS local del corte se conserva
+sin convertirlo en aceptación funcional.
+
+H22 (P0) y H29 (teclado y retorno, secciones 5.9/5.9.1
+del registro v0.7.0) se vinculan directamente a CAT-03,
+UX-02/03/05 y SEC-01; CAT-02 apoya la verificación
+transversal de deduplicación, caché y límites. La prioridad
+P0 deriva del acceso bloqueado reportado, no de una
+reclasificación general de H29. Catalog/Search/Library:
+reproducir envío, respuesta activa, admisión parcial,
+selección de película/serie, Cancelar/Atrás y retorno
+con foco; conservar datos válidos, descartar respuesta
+retirada, impedir cruce de contexto. QA independiente
+verifica RED/GREEN, casos negativos y CI exacta; la
+repetición física del recorrido corregido decide el
+cierre funcional. No inventar causa ni ampliar alcance.
+
+Backlog existente catalog-pagination-owner, tarea
+XPR-TSK-ASIS-C06-01, P0 en curso. RTM VISTA PREVIA:
+no generar otro libro, cambiar claves o suplir ancestro.
+Los denominadores históricos y el artefacto reportado
+se conservan. Admisión y aceptación permanecen separadas.
