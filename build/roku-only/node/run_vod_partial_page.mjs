@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 const [brs, source, requestedPhase] = process.argv.slice(2);
+const navRetry = ["nav-retry-red","nav-retry-green"].includes(requestedPhase);
 const lifecycle = ["lifecycle-red", "lifecycle-green"].includes(requestedPhase);
 const observerCase = ["observer-red", "observer-green"].includes(requestedPhase);
 const categorySwitch = requestedPhase === "category-switch-green";
@@ -24,7 +25,7 @@ const totalContract = requestedPhase === "total-contract-green";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
 const envelope = requestedPhase === "page-envelope";
 const recommend = requestedPhase.startsWith("recommend-");
-const phase = lifecycle || recommend || envelope || totalContract || mixedRecovery || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = navRetry || lifecycle || recommend || envelope || totalContract || mixedRecovery || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -111,6 +112,7 @@ try {
       .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
   }
   if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
+  if (navRetry) fixtureCode = fixtureCode.replace("    CheckSettingsPagination()", "    CheckSelectedNavFirstPageRetry()\n    CheckSettingsPagination()");
   if (mixedRecovery) fixtureCode = fixtureCode.replace("    CheckSettingsPagination()", "    CheckSettingsPagination()\n    CheckMixedPageRecovery()\n    CheckMixedFirstPageRecovery()");
   const allBlocks = [...blocks, fixtureCode, check];
   writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));addLivePreviewOwnerFixture(program);
@@ -128,7 +130,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if (mixedRecovery) {
+  if (navRetry) {
+    assert.equal(outcomes.length,55);
+    assert.equal(outcomes.filter(result=>result==="FAIL").length, requestedPhase==="nav-retry-red"?1:0);
+  } else if (mixedRecovery) {
     const expected = requestedPhase === "mixed-recovery-green"
       ? Array(62).fill("PASS")
       : [...Array(53).fill("PASS"), ...Array(6).fill("FAIL")];

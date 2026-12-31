@@ -6910,6 +6910,15 @@ sub Select_()
             return
         end if
     end if
+    if m.region = "nav" and m.navCursor = m.navIdx and m.gridState = "error" and m.gridErrorScope = "filter"
+        if IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode
+            if m.vodLoadingMore <> true
+                m.pendingEnter = true
+                LoadItemsForCurrentCategory(false)
+            end if
+            return
+        end if
+    end if
     if m.region = "nav"
         if m.NAV[m.navIdx].id = "vivo" and m.navCursor = m.navIdx and m.categories.Count() > 0
             m.liveCatCursor = m.catIdx
