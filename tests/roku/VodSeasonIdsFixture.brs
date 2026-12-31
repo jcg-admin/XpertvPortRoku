@@ -71,6 +71,7 @@ sub Main()
     end if
     if IncludeDetailCoalescing()
         CheckDetailCoalescing()
+        if IncludeDetailProvider() then CheckDetailProvider()
         print "FAILURES=";m.failures
         return
     end if
@@ -583,4 +584,63 @@ sub CheckMetadataProviderCache()
     m.fixtureProviderConfig = invalid
     check_value("Missing configuration cannot create or read metadata key",true,VodMetadataCacheKey("season",title,"season-a","0")=invalid and ReadVodMetadataCache(season)=invalid)
     check_value("Metadata key and cache exclude transient tokens",true,Instr(1,FormatJson(m.vodMetadataCache),"new-token")=0 and Instr(1,FormatJson(m.vodMetadataCache),"old-token")=0)
+end sub
+
+sub CheckDetailProvider()
+    CloseVodDetail()
+    m.testScope="v1:"+String(64,"a")
+    m.fixtureProviderConfig={kv:"A"}
+    m.fixtureProviderSession={portalCode:"provider",token:"A-token"}
+    m.vodMetadataCache=invalid
+    title={contentId:"same-provider-title",programType:"teleplay"}
+    OpenVodDetail(title)
+    first=m.detailTask
+    m.fixtureProviderSession.token="renewed"
+    OpenVodDetail(title)
+    check_value("Token renewal coalesces same provider detail",true,first.IsSameNode(m.detailTask))
+    m.fixtureProviderConfig.kv="B"
+    OpenVodDetail(title)
+    nextTask=m.detailTask
+    check_value("Same scope and title but different config starts successor",true,first.control="STOP" and not first.IsSameNode(nextTask))
+    data={assetData:{contentId:"same-provider-title",sameSeasonSeriesList:[{contentId:"same-provider-title",seasonNumber:1},{contentId:"second-provider-season",seasonNumber:2}]}}
+    OnVodDetailResp(Reply(first,data))
+    check_value("First provider terminal cannot consume replacement",true,m.detailTask<>invalid and m.vodDetailData=invalid)
+    CloseVodDetail()
+    m.vodMetadataCache=invalid
+    OpenVodDetail(title)
+    owner=m.detailTask
+    m.fixtureProviderConfig.kv="C"
+    OnVodDetailResp(Reply(owner,data))
+    check_value("Owned response after provider changes is not published",true,owner.control="STOP" and m.detailTask=invalid and m.vodDetailData=invalid and not m.vodDetailLoading)
+    CloseVodDetail()
+    m.vodMetadataCache=invalid
+    OpenVodDetail(title)
+    owner=m.detailTask
+    count=m.requests.Count()
+    m.fixtureProviderConfig.kv="D"
+    OnVodDetailError(Reply(owner,invalid))
+    check_value("Retired provider error cannot trigger a retry",true,owner.control="STOP" and m.detailTask=invalid and m.requests.Count()=count)
+    CloseVodDetail()
+    OpenVodDetail(title)
+    if m.detailTask<>invalid then OnVodDetailResp(Reply(m.detailTask,data))
+    m.vodDetailSeasonIdx=1
+    EnterVodSeasonEpisodes()
+    seasonTask=m.detailTask
+    m.fixtureProviderConfig.kv="E"
+    OnVodDetailResp(Reply(seasonTask,{assetData:{contentId:"second-provider-season",simpleProgramList:[{contentId:"retired-episode"}]}}))
+    admitted=false
+    if m.vodDetailSeasons.Count()>1 then admitted=m.vodDetailSeasons[1].loaded=true
+    check_value("Retired provider season cannot publish episodes",true,not admitted and m.vodSeasonRequest=invalid and m.detailTask=invalid and seasonTask.control="STOP")
+    CloseVodDetail()
+    m.fixtureProviderConfig=invalid
+    count=m.requests.Count()
+    OpenVodDetail(title)
+    check_value("Unavailable provider cannot start detail request",true,m.detailTask=invalid and m.requests.Count()=count and not m.vodDetailLoading)
+    CloseVodDetail()
+    m.fixtureProviderConfig={kv:"F"}
+    OpenVodDetail(title)
+    retained=m.detailTask
+    CloseVodDetail()
+    OnVodDetailError(Reply(retained,invalid))
+    check_value("Explicit cancellation leaves late error inert",true,retained.control="STOP" and m.detailTask=invalid and m.vodDetailMode="")
 end sub

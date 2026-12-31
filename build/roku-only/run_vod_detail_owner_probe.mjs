@@ -28,6 +28,8 @@ const code = [...shelf,...(admission?["OpenItem","DoOpenItem","UnlockAndOpenPend
   assert.ok(match, name);
   return match[0];
 });
+const portal = metadataSource("PortalService/PortalSessionState.brs");
+code.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?^end function/m)[0]);
 if (cacheHelpers.length) {
   code.push(readFileSync(join(dirname(source), "VodMetadataCache.brs"),"utf8"));
   const scope = metadataSource("WatchPersistenceContext.brs");
