@@ -58,6 +58,10 @@ sub ArrangeLiveLast()
     m.lastLivePersistenceSuspended = false
     m.pendingLiveSave = {scope:CurrentWatchScope(),provider:"fixture",categoryId:"7",channelId:"successor",channelCode:"successor-code",protected:false}
     m.catIdx = 1
+    m.player.channelCode = "successor-code"
+    m.player.requestGeneration = 3
+    m.items = []
+    m.livePreviewOwner={item:{channelCode:"successor-code"},scope:CurrentWatchScope(),generation:3,directSelection:false}
 end sub
 sub Main()
     m.failures = 0
@@ -114,7 +118,18 @@ sub Main()
         OnPlayerState(Notice(m.player,"playing"))
         check_value("Repeated playback callback does not confirm a second row",1,m.historyCalls)
     end if
-    if IncludeDirectLiveOwner() then CheckDirectLiveOwner()
+    if IncludeDirectLiveOwner()
+        CheckDirectLiveOwner()
+        ArrangeLiveLast()
+        m.player.stateGeneration=3
+        m.livePreviewOwner.item.channelCode="retired-code"
+        OnPlayerState(Notice(m.player,"playing"))
+        check_value("Live catalog confirmation cannot persist an old ticket",true,m.registry.writes=0 and m.pendingLiveSave<>invalid)
+        ArrangeDirectLive("home","error")
+        m.player.requestGeneration=2
+        OnPlayerState(Notice(m.player,"error"))
+        check_value("Direct Live with contradictory renderer generation cannot recover",true,m.lastRecovery="" and not m.vodDiagnostic and m.player.visible)
+    end if
     print "FAILURES="; m.failures
 end sub
 
@@ -144,6 +159,8 @@ sub ArrangeDirectLive(section as String, state as String)
     ArrangeLiveLast()
     m.NAV=[{id:section}]
     m.player.channelCode="successor-code"
+    m.player.requestGeneration=3
+    m.items=[]
     m.player.CallFunc=EmptyRetry
     m.player.state=state
     m.player.stateGeneration=3

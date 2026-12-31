@@ -63,7 +63,7 @@ HOME_XML = "components/HomeScreen/HomeScreen.xml"
 WATCH_CONTEXT = "source/WatchPersistence/WatchPersistenceContext.brs"
 WATCH_STORE = "source/WatchPersistence/WatchProgressStore.brs"
 WATCH_CONSUMERS = {
-    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen"},
+    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen", "LiveScreen"},
     WATCH_STORE: {"HomeScreen", "VideoPlayer"},
 }
 

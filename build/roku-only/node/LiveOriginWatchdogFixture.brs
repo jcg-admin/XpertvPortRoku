@@ -15,6 +15,10 @@ sub SetUpStartupWatch()
     m.top.identity = "player"
     m.top.IsSameNode = SameRenderer
     m.player = m.top
+    m.player.channelCode = "fixture-live-code"
+    m.player.requestGeneration = m.liveGen
+    m.items = []
+    m.livePreviewOwner = {item:{channelCode:"fixture-live-code"},generation:m.liveGen}
     m.watchTimer = {identity:"watch", IsSameNode:SameRenderer, generation:m.liveGen, kind:"startup", control:"start"}
     m.liveBackupUrls = ["https://fixture.invalid/second", "https://fixture.invalid/third"]
     m.liveBackupHeaders = [{tag:"second"}, {tag:"third"}]

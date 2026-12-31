@@ -21,22 +21,23 @@ try {
  const script=join(root,"probe.brs");
  const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
  const utilities=read("source/ChannelUtilities.brs");
- const routine=name=>utilities.match(new RegExp("^function "+name+"\\([^\\n]*\\)[\\s\\S]*?^end function","m"))[0];
- writeFileSync(script,[read("components/LiveScreen/LiveScreen.brs"),routine("SafeStr"),routine("IsValidStr"),fixture("LiveScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
+ const routine=(name,body=utilities)=>body.match(new RegExp("^function "+name+"\\([^\\n]*\\)[\\s\\S]*?^end function","m"))[0];
+ const checks=[routine("WatchContextId",read("source/WatchPersistence/WatchPersistenceContext.brs")),routine("IsWatchScope",read("source/WatchPersistence/WatchPersistenceContext.brs")),routine("HasVodSeasonRestrictionShape",read("source/ProtocolAndParentalControls.brs"))];
+ writeFileSync(script,[read("components/LiveScreen/LiveScreen.brs"),routine("SafeStr"),routine("IsValidStr"),...checks,fixture("LiveScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
  const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  process.stdout.write(result.stdout);
- assert.equal(result.stdout.match(/^PASS /gm)?.length,22);
+ assert.equal(result.stdout.match(/^PASS /gm)?.length,27);
  assert.doesNotMatch(result.stdout,/^FAIL /m);
  // El intérprete ejecuta un ámbito global; el doble enlaza las llamadas
  // internas de LiveScreen a su instancia para modelar dos nodos distintos.
  const bound=read("components/LiveScreen/LiveScreen.brs")
    .replace(/(= )ProjectPreviewItem\(/g,"$1m.ProjectPreviewItem(")
-   .replace(/(identity:|or |if )PreviewIdentity\(/g,"$1m.PreviewIdentity(")
+   .replace(/(identity:|or |if |= )PreviewIdentity\(/g,"$1m.PreviewIdentity(")
    .replace(/= ResolvePreviewRow\(/g,"= m.ResolvePreviewRow(")
    .replace(/not PreviewScopeAllowed\(/g,"not m.PreviewScopeAllowed(");
  const common=fixture("LiveScreenOwnerFixture.brs").split("sub Main()")[0];
- writeFileSync(script,[bound,adapter,routine("SafeStr"),routine("IsValidStr"),common,
+ writeFileSync(script,[bound,adapter,routine("SafeStr"),routine("IsValidStr"),...checks,common,
    fixture("LiveScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
  const bridge=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(bridge.error);assert.equal(bridge.status,0,bridge.stderr);assert.equal(bridge.stderr,"");

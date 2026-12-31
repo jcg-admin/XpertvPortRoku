@@ -5038,6 +5038,7 @@ end sub
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if idx < 0 or idx >= m.items.Count() then return
     it = m.items[idx]
+    if not HasVodSeasonRestrictionShape(it) then return
     catName = "TV en vivo"
     columnId = 76182
     inFavContext = (m.NAV[m.navIdx].id = "favs")
@@ -5130,10 +5131,10 @@ sub OnPlayerState(event as Object)
         if owner = invalid or owner.item = invalid or owner.directSelection <> true then return
         if owner.generation <> m.recoveryGeneration or LivePreviewScope() <> CurrentWatchScope() then return
         if SafeStr(owner.item.channelCode) = "" or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return
-        if ResolveLivePreviewSelection().state = "stale" then return
         if state <> m.player.state then return
     end if
     liveActive = (liveSection or directLive) and m.player.visible
+    if liveActive and ResolveLivePreviewSelection().state = "stale" then return
     liveFull = liveActive and m.liveFullscreen
     diagnosticScope = invalid
     if (state = "error" or state = "nocodec") and not liveActive

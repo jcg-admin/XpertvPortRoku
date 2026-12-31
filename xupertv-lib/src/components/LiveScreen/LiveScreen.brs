@@ -4,15 +4,22 @@ sub init()
     m.ticket = invalid
 end sub
 
+function PreviewScalarId(value as Dynamic) as String
+    kind = LCase(Type(value))
+    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return ""
+    id = SafeStr(value)
+    if not WatchContextId(id) then return ""
+    return id
+end function
+
 function PreviewIdentity(item as Dynamic) as String
     if Type(item) <> "roAssociativeArray" then return ""
-    if IsValidStr(SafeStr(item.id)) then return SafeStr(item.id)
-    if IsValidStr(SafeStr(item.channelCode)) then return SafeStr(item.channelCode)
-    return ""
+    if item.id <> invalid then return PreviewScalarId(item.id)
+    return PreviewScalarId(item.channelCode)
 end function
 
 function ProjectPreviewItem(item as Dynamic) as Dynamic
-    if Type(item) <> "roAssociativeArray" then return invalid
+    if not HasVodSeasonRestrictionShape(item) then return invalid
     ' Sólo datos necesarios para identidad, autorización y Favoritos.
     projected = {}
     for each key in ["id","contentId","channelCode","name","title","restricted","isLock","_historyScope","_homeContinueScope","_historyKind","_favColumnId","_historyColumnId","_favCategoryName","showIconUrl","posterUrl","showPosterUrl","iconUrl","imageUrl"]
@@ -26,14 +33,14 @@ function ProjectPreviewItem(item as Dynamic) as Dynamic
             end if
         end if
     end for
-    if SafeStr(projected.channelCode) = "" or PreviewIdentity(projected) = "" then return invalid
+    if PreviewScalarId(projected.channelCode) = "" or PreviewIdentity(projected) = "" then return invalid
     return projected
 end function
 
 function PreviewScopeAllowed(item as Object, scope as Dynamic) as Boolean
     for each key in ["_historyScope","_homeContinueScope"]
         value = item[key]
-        if value <> invalid and (scope = invalid or value <> scope) then return false
+        if value <> invalid and (not IsWatchScope(value) or scope = invalid or value <> scope) then return false
     end for
     return true
 end function
@@ -46,6 +53,7 @@ function ConfigureLivePreview(ticket as Dynamic) as Boolean
     if ticket.generation <= m.lastGeneration then return false
     item = ProjectPreviewItem(ticket.item)
     if item = invalid then return false
+    if ticket.scope <> invalid and not IsWatchScope(ticket.scope) then return false
     if not PreviewScopeAllowed(item,ticket.scope) then return false
     m.ticket = {item:item,identity:PreviewIdentity(item),channelCode:SafeStr(item.channelCode),scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,navId:ticket.navId,categoryKey:ticket.categoryKey,originRegion:ticket.originRegion,protected:ticket.protected = true,columnId:ticket.columnId,categoryName:ticket.categoryName,directSelection:ticket.directSelection = true}
     m.lastGeneration = ticket.generation
@@ -78,8 +86,10 @@ function ResolvePreviewRow(rows as Object, code as String, generation as Dynamic
     for i = 0 to rows.Count()-1
         row = rows[i]
         if Type(row) = "roAssociativeArray"
-            if SafeStr(row.channelCode) = code
-                if index >= 0 or PreviewIdentity(row) <> owner.identity or not PreviewScopeAllowed(row,scope) then return {state:"ambiguous",index:-1}
+            rowCode = PreviewScalarId(row.channelCode)
+            identity = PreviewIdentity(row)
+            if rowCode = code or identity = owner.identity
+                if index >= 0 or rowCode <> code or identity <> owner.identity or not PreviewScopeAllowed(row,scope) or not HasVodSeasonRestrictionShape(row) then return {state:"ambiguous",index:-1}
                 index = i
             end if
         end if

@@ -17,7 +17,7 @@ function LivePreviewCandidates() as Object
     rows = []
     for each item in m.items
         if Type(item) = "roAssociativeArray"
-            rows.Push({id:item.id,channelCode:item.channelCode,_historyScope:item._historyScope,_homeContinueScope:item._homeContinueScope})
+            rows.Push({id:item.id,channelCode:item.channelCode,restricted:item.restricted,isLock:item.isLock,_historyScope:item._historyScope,_homeContinueScope:item._homeContinueScope})
         else
             rows.Push(invalid)
         end if

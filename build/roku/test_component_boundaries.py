@@ -104,6 +104,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         components = [
             (self.player, "VideoPlayer", True),
+            ("xupertv-lib/src/" + self.live_xml, "LiveScreen", False),
             ("xupertv-lib/src/" + self.search_xml, "SearchScreen", False),
             ("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", False),
             ("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", True),

@@ -46,5 +46,12 @@ sub Main()
     conflict.item._historyScope="foreign"
     check_value("Contradictory explicit scope cannot become channel owner",false,ConfigureLivePreview(conflict))
     check_value("Foreign scoped duplicate row cannot restore focus","ambiguous",ResolvePreviewRow([{id:"channel-id",channelCode:"code",_historyScope:"foreign"}],"code",8,invalid,"provider").state)
+    check_value("Duplicate identity with alternate code is ambiguous","ambiguous",ResolvePreviewRow([{id:"channel-id",channelCode:"code"},{id:"channel-id",channelCode:"other"}],"code",8,invalid,"provider").state)
+    conflict=FixtureLiveTicket() : conflict.generation=9 : conflict.item.restricted="unknown"
+    check_value("Unknown restriction fails closed",false,ConfigureLivePreview(conflict))
+    conflict=FixtureLiveTicket() : conflict.generation=10 : conflict.item.isLock="true"
+    check_value("Malformed lock fails closed",false,ConfigureLivePreview(conflict))
+    check_value("Malformed neighboring code cannot crash or select","matched",ResolvePreviewRow([{id:"other",channelCode:{}},{id:"channel-id",channelCode:"code"}],"code",8,invalid,"provider").state)
+    check_value("Malformed matching row fails closed","ambiguous",ResolvePreviewRow([{id:"channel-id",channelCode:"code",restricted:"unknown"}],"code",8,invalid,"provider").state)
     print "FAILURES=";m.failures
 end sub

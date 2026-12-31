@@ -25,5 +25,5 @@ try {
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase==="direct-red"?[...Array(10).fill("PASS"),...Array(5).fill("FAIL")]:phase==="history-red"?[...Array(11).fill("PASS"),"FAIL","FAIL"]:Array(phase==="direct-green"?15:phase==="history-green"?13:10).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase==="direct-red"?[...Array(10).fill("PASS"),...Array(5).fill("FAIL")]:phase==="history-red"?[...Array(11).fill("PASS"),"FAIL","FAIL"]:Array(phase==="direct-green"?17:phase==="history-green"?13:10).fill("PASS"));
 } finally {rmSync(work,{recursive:true,force:true});}
