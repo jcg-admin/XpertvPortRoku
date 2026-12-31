@@ -213,7 +213,19 @@ function WatchMigrationMatches(reg as Object, key as String, expected as String)
     return reg.Read(key) = expected
 end function
 
-function RestoreWatchMigration(reg as Object, attempted as Object) as Boolean
+function WatchMigrationSnapshotMatches(reg as Object, snapshots as Object) as Boolean
+    for each snapshot in snapshots
+        if reg.Exists(snapshot.key) <> snapshot.exists then return false
+        if snapshot.exists
+            expected = snapshot.raw
+            if snapshot.written then expected = snapshot.encoded
+            if not WatchMigrationMatches(reg, snapshot.key, expected) then return false
+        end if
+    end for
+    return true
+end function
+
+function RestoreWatchMigration(reg as Object, attempted as Object, snapshots as Object) as Boolean
     restored = true
     for each plan in attempted
         if not WatchMigrationMatches(reg, plan.key, plan.raw)
@@ -225,13 +237,15 @@ function RestoreWatchMigration(reg as Object, attempted as Object) as Boolean
                 if not WatchMigrationMatches(reg, plan.key, plan.raw) then restored = false
             end if
         end if
+        plan.written = false
     end for
     if not restored then return false
+    ' No consolidar una representación ajena o parcial, incluso si pertenece
+    ' a una colección que no necesitaba migrarse originalmente.
+    if not WatchMigrationSnapshotMatches(reg, snapshots) then return false
+    if attempted.Count() = 0 then return true
     if not reg.Flush() then return false
-    for each plan in attempted
-        if not WatchMigrationMatches(reg, plan.key, plan.raw) then return false
-    end for
-    return true
+    return WatchMigrationSnapshotMatches(reg, snapshots)
 end function
 
 function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, holdGuard=false as Boolean) as Dynamic
@@ -241,33 +255,35 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, hol
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return previous
     collections = [{key:"historyScopedV1",field:"_historyScope",limit:32768},{key:"favoritesScopedV1",field:"scope",limit:32768},{key:"lastLiveScopedV1",field:"scope",limit:32768},{key:"watchProgress",field:"scope",limit:8192}]
+    snapshots = []
     plans = []
     for each collection in collections
-        if reg.Exists(collection.key)
-            raw = reg.Read(collection.key)
-            plan = PlanLocalWatchMigration(raw, collection.field, previous, nextScope, provider, collection.key, collection.limit)
+        snapshot = {key:collection.key,exists:reg.Exists(collection.key),written:false}
+        if snapshot.exists
+            snapshot.raw = reg.Read(collection.key)
+            plan = PlanLocalWatchMigration(snapshot.raw, collection.field, previous, nextScope, provider, collection.key, collection.limit)
             if plan = invalid then return previous
-            if plan.changed then plans.Push({key:collection.key,raw:raw,encoded:plan.encoded})
+            if plan.changed
+                snapshot.encoded = plan.encoded
+                plans.Push(snapshot)
+            end if
         end if
+        snapshots.Push(snapshot)
     end for
+    ' Reservar incluso sin cambios: retirar el marcador exige que todas las
+    ' colecciones conserven su representación y existencia observadas.
+    if not ReserveWatchStorageGuard() then return previous
+    if not WatchMigrationSnapshotMatches(reg, snapshots) then return previous
     if plans.Count() = 0
-        ' La retirada de un marcador anterior también debe confirmar su
-        ' nueva representación antes de admitir el alcance sucesor.
-        if holdGuard
-            if not ReserveWatchStorageGuard() then return previous
-        end if
+        if not holdGuard then ReleaseWatchStorageGuard()
         return invalid
     end if
-    ' Reservar la exclusión compartida antes de modificar una colección.
-    ' Si el SDK no confirma el campo, las representaciones quedan intactas.
-    if not ReserveWatchStorageGuard() then return previous
     attempted = []
     saved = true
     conflict = false
     for each plan in plans
-        ' Revalidar la representación antes de escribir: puede haber cambiado
-        ' desde que se preparó el plan de migración.
-        if not WatchMigrationMatches(reg, plan.key, plan.raw)
+        ' Confirmar todas las colecciones, no sólo la siguiente escritura.
+        if not WatchMigrationSnapshotMatches(reg, snapshots)
             conflict = true
             saved = false
             exit for
@@ -276,15 +292,16 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, hol
         saved = reg.Write(plan.key, plan.encoded)
         if saved then saved = WatchMigrationMatches(reg, plan.key, plan.encoded)
         if not saved then exit for
+        plan.written = true
     end for
+    if saved and not WatchMigrationSnapshotMatches(reg, snapshots)
+        saved = false
+        conflict = true
+    end if
     if saved then saved = reg.Flush()
-    if saved
-        for each plan in plans
-            if not WatchMigrationMatches(reg, plan.key, plan.encoded)
-                saved = false
-                conflict = true
-            end if
-        end for
+    if saved and not WatchMigrationSnapshotMatches(reg, snapshots)
+        saved = false
+        conflict = true
     end if
     if saved
         if not holdGuard then ReleaseWatchStorageGuard()
@@ -292,7 +309,7 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, hol
     end if
     ' Sólo restaurar valores propios verificados. Un conflicto conserva la
     ' exclusión compartida hasta una nueva inicialización.
-    restored = RestoreWatchMigration(reg, attempted)
+    restored = RestoreWatchMigration(reg, attempted, snapshots)
     if restored and not conflict then ReleaseWatchStorageGuard()
     return previous
 end function

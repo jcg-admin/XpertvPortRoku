@@ -35,6 +35,10 @@ function MigrationWrite(key as String, value as String) as Boolean
         return true
     end if
     m.data[key] = value
+    if m.writeReplaceKey <> invalid and m.writeReplaceKey <> ""
+        m.data[m.writeReplaceKey] = m.writeReplaceValue
+        m.writeReplaceKey = ""
+    end if
     return true
 end function
 function MigrationFlush() as Boolean
@@ -56,6 +60,10 @@ function MigrationGlobalSetField(field as String,value as Dynamic) as Boolean
     if value = true and m.rejectTrue = true then return false
     if value = true and m.lieTrue = true then return true
     if value = false and m.rejectFalse = true then return false
+    if value = true and m.guardReplaceKey <> invalid and m.guardReplaceKey <> ""
+        m.registry.data[m.guardReplaceKey] = m.guardReplaceValue
+        m.guardReplaceKey = ""
+    end if
     m[field] = value
     return true
 end function
@@ -78,6 +86,8 @@ sub ResetMigrationAttempt(history as Object,favorites as Object,live as Object,p
     m.registry.lieWriteKey = ""
     m.registry.flushReplaceKey = ""
     m.registry.flushReplaceValue = ""
+    m.registry.writeReplaceKey = ""
+    m.registry.writeReplaceValue = ""
     m.registry.durable = FormatJson(m.registry.data)
 end sub
 sub Main()
@@ -303,6 +313,54 @@ sub Main()
         beforeCalls = m.registry.writeCalls
         MigrateLegacyWatchContext("provider",first)
         check_value("Uncertain migration cannot write again",beforeCalls,m.registry.writeCalls)
+    end if
+    if CheckMigrationSnapshot()
+        m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+        unchanged = [{scope:otherScope,contentId:"foreign",position:10}]
+        inserted = FormatJson(progress)
+        for each absent in [false,true]
+            ResetMigrationAttempt(history,favorites,live,unchanged)
+            m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+            if absent then m.registry.data.Delete("watchProgress")
+            m.registry.flushReplaceKey = "watchProgress"
+            m.registry.flushReplaceValue = inserted
+            pending = MigrateLegacyWatchContext("provider",first)
+            suffix = " unchanged"
+            if absent then suffix = " absent"
+            check_value("Flush insertion retains predecessor" + suffix,oldScope,pending)
+            check_value("Flush insertion retains foreign mutation" + suffix,true,inserted=m.registry.data.watchProgress)
+            check_value("Flush insertion denies access" + suffix,invalid,CurrentWatchScope())
+            check_value("Flush insertion restores own values" + suffix,true,FormatJson(history)=m.registry.data.historyScopedV1)
+        end for
+
+        ResetMigrationAttempt([],[],[],[])
+        m.registry.data.Delete("watchProgress")
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields,xprWatchStorageUnavailable:false,guardReplaceKey:"watchProgress",guardReplaceValue:inserted,registry:m.registry}
+        pending = MigrateLegacyWatchContext("provider",first,true)
+        check_value("No-op reservation change retains predecessor",oldScope,pending)
+        check_value("No-op reservation change remains guarded",true,m.global.xprWatchStorageUnavailable=true and CurrentWatchScope()=invalid)
+        check_value("No-op reservation change does not write or flush",true,m.registry.writeCalls=0 and m.registry.flushCalls=0 and m.registry.data.watchProgress=inserted)
+
+        ResetMigrationAttempt(history,favorites,live,unchanged)
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        m.registry.writeReplaceKey = "watchProgress"
+        m.registry.writeReplaceValue = inserted
+        pending = MigrateLegacyWatchContext("provider",first)
+        check_value("Between-write mutation retains predecessor",oldScope,pending)
+        check_value("Between-write mutation restores only own values",true,m.registry.data.historyScopedV1=FormatJson(history) and m.registry.data.watchProgress=inserted)
+        check_value("Between-write mutation cannot touch later collections",true,m.registry.writeCalls=2 and m.registry.flushCalls=0)
+        check_value("Between-write mutation remains guarded",invalid,CurrentWatchScope())
+
+        ResetMigrationAttempt(history,favorites,live,unchanged)
+        m.registry.data.Delete("watchProgress")
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        pending = MigrateLegacyWatchContext("provider",first)
+        check_value("Stable absent collection permits migration",true,pending=invalid and m.registry.writeCalls=3 and not m.registry.data.DoesExist("watchProgress"))
+        ResetMigrationAttempt([],[],[],[])
+        m.registry.data.Delete("watchProgress")
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        pending = MigrateLegacyWatchContext("provider",first)
+        check_value("Stable no-op settles without writes",true,pending=invalid and m.registry.writeCalls=0 and m.registry.flushCalls=0 and CurrentWatchScope()=oldScope)
     end if
     print "FAILURES="; m.failures
 end sub

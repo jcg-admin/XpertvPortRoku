@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"] = process.argv.slice(2);
-assert.ok(["red","rollback-red","guard-red","marker-save-red","readback-red","readback-green","green"].includes(phase));
+assert.ok(["red","rollback-red","guard-red","marker-save-red","readback-red","readback-green","snapshot-red","snapshot-green","green"].includes(phase));
 const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
 const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
   "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
@@ -24,16 +24,30 @@ end function`);
 const work=mkdtempSync(join(tmpdir(),"xpr-provider-local-"));
 try {
   const script=join(work,"Probe.brs");
-  const checkMarker=["marker-save-red","readback-red","readback-green","green"].includes(phase);
-  writeFileSync(script,[context,"function CheckMarkerSaveRejection() as Boolean\nreturn "+checkMarker+"\nend function","function CheckHistoryMigrationBoundary() as Boolean\nreturn "+(phase==="green")+"\nend function", "function CheckMigrationReadback() as Boolean\nreturn "+phase.startsWith("readback-")+"\nend function",...["ProviderLocalContextTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  const checkMarker=["marker-save-red","readback-red","readback-green","snapshot-red","snapshot-green","green"].includes(phase);
+  writeFileSync(script,[context,"function CheckMarkerSaveRejection() as Boolean\nreturn "+checkMarker+"\nend function","function CheckHistoryMigrationBoundary() as Boolean\nreturn "+(phase==="green")+"\nend function", "function CheckMigrationReadback() as Boolean\nreturn "+phase.startsWith("readback-")+"\nend function", "function CheckMigrationSnapshot() as Boolean\nreturn "+phase.startsWith("snapshot-")+"\nend function",...["ProviderLocalContextTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,phase.startsWith("readback-")?73:phase==="green"?71:checkMarker?66:60);
+  assert.equal(marks.length,phase.startsWith("snapshot-")?83:phase.startsWith("readback-")?73:phase==="green"?71:checkMarker?66:60);
   const failed=marks.filter(x=>x[1]==="FAIL").map(x=>JSON.parse(x[2]).label);
   if(phase==="green") assert.deepEqual(failed,[]);
+  if(phase==="snapshot-green") assert.deepEqual(failed,[]);
+  if(phase==="snapshot-red") assert.deepEqual(failed,[
+    "Flush insertion retains predecessor unchanged",
+    "Flush insertion denies access unchanged",
+    "Flush insertion restores own values unchanged",
+    "Flush insertion retains predecessor absent",
+    "Flush insertion denies access absent",
+    "Flush insertion restores own values absent",
+    "No-op reservation change retains predecessor",
+    "Between-write mutation retains predecessor",
+    "Between-write mutation restores only own values",
+    "Between-write mutation cannot touch later collections",
+    "Between-write mutation remains guarded",
+  ]);
   if(phase==="readback-green") assert.deepEqual(failed,[]);
   if(phase==="readback-red") assert.deepEqual(failed,[
     "Unobserved migration write retains predecessor",
