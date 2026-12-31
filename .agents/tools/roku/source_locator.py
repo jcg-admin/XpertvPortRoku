@@ -31,6 +31,8 @@ COMPONENT_LOCATIONS = {
                     "PortalRequestCandidates", "PortalResponsePolicy")},
     **{f"source/{name}.brs": f"source/PortalService/{name}.brs"
        for name in ("PortalSessionState", "PortalIdentityHelpers")},
+    "components/DebugScreen.brs": "components/DebugScreen/DebugScreen.brs",
+    "components/DebugScreen.xml": "components/DebugScreen/DebugScreen.xml",
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",

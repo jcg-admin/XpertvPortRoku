@@ -15,11 +15,11 @@ function getRoutine(path, name) {
   assert.ok(match, name);
   return match[0];
 }
-const fill = getRoutine("roku:/components/DebugScreen.brs", "Fill")
+const fill = getRoutine("roku:/components/DebugScreen/DebugScreen.brs", "Fill")
   .replace('CreateObject("roAppInfo")', "FixtureApp()");
 const presentation = [];
 if (fill.includes("BuildDebugStatusHeader(")) {
-  const debugXml = readFileSync(rokuHarnessURL("roku:/components/DebugScreen.xml", root), "utf8");
+  const debugXml = readFileSync(rokuHarnessURL("roku:/components/DebugScreen/DebugScreen.xml", root), "utf8");
   assert.match(debugXml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
   presentation.push(getRoutine("roku:/source/DebugStatusPresentation.brs", "BuildDebugStatusHeader"));
 }

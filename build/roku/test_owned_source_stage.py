@@ -158,6 +158,33 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertFalse(developer["package_generated"])
             self.assertFalse(developer["network"])
 
+    def test_owned_profile_omits_grouped_debug_component(self):
+        app, lib = self.use_composition()
+        factory = "source/VideoBridgeFactory.brs"
+        self.composed[lib + factory] = b'sub Marker()\nend sub\n'
+        self.composed[lib + "components/bridge/BridgeTask.brs"] = b"development Bridge"
+        self.composed[lib + "components/DebugScreen/DebugScreen.brs"] = b"development debug"
+        self.composed[lib + "components/DebugScreen/DebugScreen.xml"] = b"<component />"
+        self.composed[lib + "components/MainScene.xml"] = (
+            b'<component><children><DebugScreen id="debugScreen"/></children></component>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            developer = self.prepare(root / "developer", development=True)
+            owned = self.prepare(root / "owned")
+            self.assertEqual(developer["source_profile"], "development")
+            self.assertNotIn("source_profile", owned)
+            self.assertEqual((root / "developer" / factory).read_bytes(), self.composed[lib + factory])
+            self.assertNotEqual((root / "owned" / factory).read_bytes(), self.composed[lib + factory])
+            for name in ("components/DebugScreen/DebugScreen.brs", "components/bridge/BridgeTask.brs"):
+                self.assertIn(name, developer["files"])
+                self.assertNotIn(name, owned["files"])
+            self.assertIn(b"DebugScreen", (root / "developer/components/MainScene.xml").read_bytes())
+            self.assertNotIn(b"DebugScreen", (root / "owned/components/MainScene.xml").read_bytes())
+            self.assertEqual((root / "developer/manifest").read_bytes(), self.composed[app + "manifest"])
+            self.assertFalse(developer["package_generated"])
+            self.assertFalse(developer["network"])
+
     def test_single_root_mixed_roots_wrong_owner_and_skew_are_rejected(self):
         app, lib = self.use_composition()
         original = self.composed

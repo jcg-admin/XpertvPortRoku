@@ -20,6 +20,8 @@ from build_candidate import (  # noqa: E402
 
 OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
     "components/DebugScreen.brs",
+    "components/DebugScreen/DebugScreen.brs",
+    "components/DebugScreen/DebugScreen.xml",
 })
 
 
@@ -229,7 +231,9 @@ def require_owned_scene_components(stage, inventory):
     """No retire el componente de desarrollo dejando un nodo activo sin tipo."""
     for path in scene_ui_paths(stage, inventory):
         scene = ET.parse(path).getroot()
-        if scene.find("./children/DebugScreen") is not None and "components/DebugScreen.xml" not in inventory:
+        if scene.find("./children/DebugScreen") is not None and sum(
+                name in inventory for name in ("components/DebugScreen.xml",
+                                               "components/DebugScreen/DebugScreen.xml")) != 1:
             raise ValueError(f"Missing staged DebugScreen component required by {path.stem}")
 
 

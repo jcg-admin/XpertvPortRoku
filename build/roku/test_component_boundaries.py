@@ -40,7 +40,7 @@ class ComponentBoundaryTest(unittest.TestCase):
         self.catalog_xml = "xupertv-lib/src/" + self.catalog + ".xml"
         self.write("xupertv-lib/src/" + self.catalog + ".brs", b"sub PresentCatalogState(model as Object)\nend sub")
         self.xml(self.catalog_xml, "CatalogStateView", "Group", "pkg:/" + self.catalog + ".brs")
-        for name in ("FocusFrame", "LoadingIndicator"):
+        for name in ("FocusFrame", "LoadingIndicator", "DebugScreen"):
             path = f"components/{name}/{name}"
             self.write("xupertv-lib/src/" + path + ".brs", b"sub Init()\nend sub")
             self.xml("xupertv-lib/src/" + path + ".xml", name, "Group", "pkg:/" + path + ".brs")
@@ -192,7 +192,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             verify_component_boundaries(self.commit("Hide shared session from source scope"))
 
     def test_visual_components_keep_their_scripts_with_their_owner(self):
-        for name in ("FocusFrame", "LoadingIndicator"):
+        for name in ("FocusFrame", "LoadingIndicator", "DebugScreen"):
             with self.subTest(component=name):
                 root = self.root / "xupertv-lib/src/components"
                 directory = root / name

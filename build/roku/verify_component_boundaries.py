@@ -30,7 +30,7 @@ BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
 FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
 BRIDGE_FILES = {BRIDGE_TASK + ".brs", BRIDGE_TASK + ".xml", FACTORY}
 OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_FILES
-VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator")
+VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator", "DebugScreen")
 VISUAL_OWNERS = {
     f"components/{name}/{name}.brs": f"components/{name}/{name}.xml"
     for name in VISUAL_COMPONENTS
