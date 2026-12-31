@@ -1,3 +1,4 @@
+import {addVodDetailOwnerFixture} from "./node/vod_detail_owner_fixture.mjs";
 import {addLivePreviewOwnerFixture} from "./node/live_preview_owner_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
@@ -76,7 +77,7 @@ try {
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
       if (!episodeAdmission) fixture = fixture.replace("    CheckEpisodeAdmission()\n", "");
       return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
-    })].join("\n"));addLivePreviewOwnerFixture(script);
+    })].join("\n"));addLivePreviewOwnerFixture(script);addVodDetailOwnerFixture(script);
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   if (phase !== "series-shape-red") assert.equal(result.stderr, "");

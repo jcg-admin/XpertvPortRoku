@@ -58,12 +58,16 @@ LIVE_XML = "components/LiveScreen/LiveScreen.xml"
 LIVE_SCRIPT = "components/LiveScreen/LiveScreen.brs"
 LIVE_ADAPTER = "components/HomeScreen/LivePreviewOwnerAdapter.brs"
 LIVE_FILES = {LIVE_XML, LIVE_SCRIPT, LIVE_ADAPTER}
+DETAIL_XML = "components/VodDetailScreen/VodDetailScreen.xml"
+DETAIL_SCRIPT = "components/VodDetailScreen/VodDetailScreen.brs"
+DETAIL_ADAPTER = "components/HomeScreen/VodDetailRequestOwnerAdapter.brs"
+DETAIL_FILES = {DETAIL_XML, DETAIL_SCRIPT, DETAIL_ADAPTER}
 HOME_XML = "components/HomeScreen/HomeScreen.xml"
 
 WATCH_CONTEXT = "source/WatchPersistence/WatchPersistenceContext.brs"
 WATCH_STORE = "source/WatchPersistence/WatchProgressStore.brs"
 WATCH_CONSUMERS = {
-    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen", "LiveScreen"},
+    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer", "SearchScreen", "LiveScreen", "VodDetailScreen"},
     WATCH_STORE: {"HomeScreen", "VideoPlayer"},
 }
 
@@ -178,6 +182,15 @@ def verify_component_boundaries(revision):
     if any(not regular(tables[LIB_ROOT], name) for name in LIVE_FILES):
         raise ValueError("Missing LiveScreen owner member")
 
+    detail_names = {path.rsplit("/", 1)[-1].casefold() for path in DETAIL_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in detail_names
+                    and (owner != LIB_ROOT or name not in DETAIL_FILES)):
+                raise ValueError(f"Misplaced or duplicate VodDetailScreen member: {name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in DETAIL_FILES):
+        raise ValueError("Missing VodDetailScreen owner member")
+
     watch_names = {path.rsplit("/", 1)[-1].casefold() for path in WATCH_CONSUMERS}
     for owner, table in tables.items():
         for name in table:
@@ -191,7 +204,7 @@ def verify_component_boundaries(revision):
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
                  **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
                  **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE},
-                 SEARCH_SCRIPT: [], SEARCH_ADAPTER: [], LIVE_SCRIPT: [], LIVE_ADAPTER: []}
+                 SEARCH_SCRIPT: [], SEARCH_ADAPTER: [], LIVE_SCRIPT: [], LIVE_ADAPTER: [], DETAIL_SCRIPT: [], DETAIL_ADAPTER: []}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -287,6 +300,11 @@ def verify_component_boundaries(revision):
         raise ValueError("Invalid LiveScreen owner declaration")
     if consumers[LIVE_SCRIPT] != [(LIB_ROOT, LIVE_XML)] or consumers[LIVE_ADAPTER] != [(LIB_ROOT, HOME_XML)]:
         raise ValueError("Invalid LiveScreen script consumer")
+    detail_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + DETAIL_XML))
+    if detail_node.get("name") != "VodDetailScreen" or detail_node.get("extends") != "Group":
+        raise ValueError("Invalid VodDetailScreen owner declaration")
+    if consumers[DETAIL_SCRIPT] != [(LIB_ROOT, DETAIL_XML)] or consumers[DETAIL_ADAPTER] != [(LIB_ROOT, HOME_XML)]:
+        raise ValueError("Invalid VodDetailScreen script consumer")
     for member, expected in WATCH_CONSUMERS.items():
         if watch_consumers[member] != {(LIB_ROOT, component) for component in expected}:
             raise ValueError(f"Invalid WatchPersistence script consumers: {member}")
@@ -295,6 +313,7 @@ def verify_component_boundaries(revision):
         "watch_persistence_boundary": "PASS",
         "search_screen_boundary": "PASS",
         "live_screen_boundary": "PASS",
+        "vod_detail_screen_boundary": "PASS",
         "settings_boundary": "PASS",
         "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",

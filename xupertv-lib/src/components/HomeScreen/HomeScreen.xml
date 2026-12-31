@@ -58,6 +58,7 @@
   <script type="text/brightscript" uri="pkg:/source/VodCatalogPageData.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveStartupRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveBrowserPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodDetailRequestOwnerAdapter.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeScreen.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x081321FF" />

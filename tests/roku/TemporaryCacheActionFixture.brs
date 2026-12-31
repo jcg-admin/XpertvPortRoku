@@ -54,7 +54,7 @@ sub Seed()
     m.catTask = invalid
     m.itemTask = invalid
     m.searchTask = invalid
-    m.detailTask = invalid
+    m.vodDetailRequestOwner = invalid
     m.scope = "scope"
 end sub
 sub Main()
@@ -62,7 +62,7 @@ sub Main()
     Seed()
     check_value("Foreign scope cannot mutate bounded cache", "unavailable",ClearTemporaryCatalogCache("other"))
     check_value("Foreign scope preserves all cache entries", true,m.catCache.Count()=1 and m.vodMetadataCache.Count()=1)
-    for each field in ["catTask","itemTask","searchTask","detailTask"]
+    for each field in ["catTask","itemTask","searchTask","vodDetailRequestOwner"]
         m[field]={control:"RUN"}
         check_value("Pending " + field + " denies cleanup without canceling current view",true,ClearTemporaryCatalogCache("scope")="busy" and m[field].control="RUN" and m.itemCache.Count()=1)
         m[field]=invalid

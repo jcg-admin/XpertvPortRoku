@@ -37,16 +37,16 @@ sub CheckSearchDetailComposite()
     RequestMoreSearchResults()
     pageTwo = m.searchTask
     Select_()
-    movie = m.detailTask
+    movie = m.vodDetailRequestOwner
     check_value("Ready movie opens real detail while another page is pending",true,m.vodDetailMode = "movie" and m.vodDetailItem.contentId = "shared" and movie <> invalid and m.searchTask.IsSameNode(pageTwo) and m.compositeRequests.Peek().args.itemType = "1")
     OnSearchResp(Reply(pageTwo,{resourceResult:{resourceList:[film,{contentId:"extra",title:"Fixture extra"}]},seriesResult:"invalid"}))
-    check_value("Partial late page preserves open movie and exact focused identity",true,m.vodDetailMode = "movie" and movie.IsSameNode(m.detailTask) and m.items.Count() = 4 and m.items[m.gridIdx]._searchResultKind = "resourceList" and m.searchPageFailed and m.searchPage = 1)
+    check_value("Partial late page preserves open movie and exact focused identity",true,m.vodDetailMode = "movie" and movie.IsSameNode(m.vodDetailRequestOwner) and m.items.Count() = 4 and m.items[m.gridIdx]._searchResultKind = "resourceList" and m.searchPageFailed and m.searchPage = 1)
     OnVodDetailResp(Reply(movie,{assetData:{contentId:"shared",description:"Fixture description"}}))
     HandleVodDetailKey("back")
     check_value("Movie Back returns to same search query and focused resource",true,m.vodDetailMode = "" and m.searchQuery = "fixture query" and m.items[m.gridIdx].contentId = "shared" and m.items[m.gridIdx]._searchResultKind = "resourceList" and m.content.visible and m.rail.visible)
     m.gridIdx = 2
     Select_()
-    seriesTask = m.detailTask
+    seriesTask = m.vodDetailRequestOwner
     check_value("Same-ID series opens a separate itemData type without autoplay",true,m.vodDetailMode = "series" and seriesTask <> invalid and m.compositeRequests.Peek().args.itemType = "0" and m.played = invalid)
     OnVodDetailResp(Reply(seriesTask,{assetData:{contentId:"shared",simpleProgramList:[{contentId:"episode-one",seasonNumber:1,seriesNumber:1}],sameSeasonSeriesList:[{contentId:"shared",seasonNumber:1}]}}))
     HandleVodDetailKey("OK")
