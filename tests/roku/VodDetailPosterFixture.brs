@@ -86,6 +86,7 @@ sub Main()
     else
         check_value("Grid art adds no animated children", true, tile.childCount = 0 and tile.uri = catalog)
     end if
+    if IncludePanoramaFallback() then CheckPanoramaFallback()
     if IncludeArtworkReuse() then CheckDetailArtworkReuse()
     if IncludeArtworkDeadline() then CheckDetailArtworkDeadline()
     print "FAILURES="; m.failures
@@ -286,3 +287,34 @@ function FakeDetailArtworkTimer() as Dynamic
     m.lastDetailTimer = node
     return node
 end function
+
+
+sub CheckPanoramaFallback()
+    item = {contentId:"owned",backdropUrl:"https://fixture.invalid/wide.png",posterUrl:"https://fixture.invalid/portrait.png"}
+    detail = {contentId:"foreign",posterUrl:"https://foreign.invalid/portrait.png"}
+    layout = ResolveVodDetailLayout(item,detail,false)
+    p = NewPoster("panorama-fallback")
+    SetupVodDetailPoster(p,layout.item,layout.detail,layout.width,layout.height)
+    check_value("Panorama remains first in the wide detail aperture", true, p.uri = item.backdropUrl and p.loadDisplayMode = "scaleToFit")
+    OnPosterLoadStatus(PosterStatus(p,"failed"))
+    check_value("Owned portrait is the next fallback when panorama fails", item.posterUrl,p.uri)
+    check_value("Foreign art never enters the candidate list", true, p.fallbackUrls.Count() <= 2 and Instr(1,FormatJson(p.fallbackUrls),"foreign.invalid") = 0)
+    OnPosterLoadStatus(PosterStatus(p,"ready"))
+    check_value("Portrait fallback retires the spinner on success", true, not p.spinner.visible and not p.label.visible)
+    RetireVodDetailPoster()
+    layout = ResolveVodDetailLayout(item,{contentId:"owned",backdropUrl:"https://fixture.invalid/detail.png",posterUrl:"https://fixture.invalid/detail-portrait.png"},false)
+    exhausted = NewPoster("panorama-exhausted")
+    SetupVodDetailPoster(exhausted,layout.item,layout.detail,layout.width,layout.height)
+    check_value("Both panoramic candidates precede portraits", true, exhausted.fallbackUrls.Count() = 4 and exhausted.fallbackUrls[0] = item.backdropUrl and exhausted.fallbackUrls[1] = "https://fixture.invalid/detail.png")
+    for index = 0 to 4
+        OnPosterLoadStatus(PosterStatus(exhausted,"failed"))
+    end for
+    check_value("Exhaustion retires the observer and shows the bounded error", true, exhausted.uri = "" and exhausted.observed = invalid and exhausted.label.visible and not exhausted.spinner.visible)
+    item.posterList = []
+    for index = 0 to 63
+        item.posterList.Push({fileUrl:"https://fixture.invalid/extra" + index.ToStr() + ".png"})
+    end for
+    bounded = ResolveVodDetailLayout(item,detail,false)
+    check_value("Fallback projection has an explicit sixteen-URL ceiling", 16,bounded.detail.posterList.Count())
+    RetireVodDetailPoster()
+end sub
