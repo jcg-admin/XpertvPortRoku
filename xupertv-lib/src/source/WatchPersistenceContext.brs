@@ -166,6 +166,13 @@ function PlanLocalWatchMigration(raw as String, field as String, previous as Str
     hasDestination = false
     for each row in rows
         if Type(row) <> "roAssociativeArray" then return invalid
+        if key = "historyScopedV1"
+            ' Los marcadores del historial y de Continuar viendo deben coincidir.
+            continuation = row._homeContinueScope
+            if continuation <> invalid and continuation <> row[field]
+                if row[field] = previous or row[field] = successor or continuation = previous or continuation = successor then return invalid
+            end if
+        end if
         if row[field] = successor then hasDestination = true
         if row[field] = previous
             if key = "lastLiveScopedV1" and row.provider <> provider then return invalid
@@ -176,7 +183,10 @@ function PlanLocalWatchMigration(raw as String, field as String, previous as Str
     if hasDestination then return invalid
     if (key = "favoritesScopedV1" or key = "lastLiveScopedV1") and matches <> 1 then return invalid
     for each row in rows
-        if row[field] = previous then row[field] = successor
+        if row[field] = previous
+            row[field] = successor
+            if key = "historyScopedV1" and row._homeContinueScope = previous then row._homeContinueScope = successor
+        end if
     end for
     encoded = FormatJson(rows)
     if Len(encoded) > limit then return invalid
