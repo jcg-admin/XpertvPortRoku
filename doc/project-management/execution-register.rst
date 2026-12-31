@@ -763,3 +763,29 @@ el expediente, DevOps sigue el carril de integración, PM/BA conservan
 las obligaciones de alcance y RTM VISTA PREVIA. Las especialidades
 continúan el siguiente incremento sin repetir construcciones.
 LAB-0014, LAB-0015 y LAB-0016 conservan sus disposiciones e identidad.
+
+Construcción técnica privada LAB-0018
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+XPR-ROKU-LAB-0018, versión 2.0.61, identifica el corte
+``e58cfb02dce6727d1088f1bac7311c1706f46f93``. Build completó
+dos construcciones técnicas independientes byte-idénticas.
+Construcción PASS; ZIP con SHA-256 comprobado y artefacto
+conservado en custodia privada bajo esta identidad. Se incorporan
+la recuperación del reloj de reproducción nativa durante buffering,
+el retorno de foco desde categorías al inicio y diagnósticos
+de recuperación Live en Ajustes.
+
+El PR #68, merge ``959b0d51``, conserva CI del candidato
+52919795878 y posterior 52920218793 PASS. No se trasladan esos
+resultados a LAB-0018. En este registro la comprobación local
+CI del nuevo corte estaba en ejecución; CI hospedada exacta
+y publicación pendientes. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN. Esta anotación posterior
+no cambia ni reconstruye el ZIP.
+
+Build y Quality revisan evidencia y custodia del corte exacto;
+DevOps verifica integración y CI; PM/BA conservan QUAL-01,
+el backlog y RTM VISTA PREVIA. Las otras especialidades prosiguen
+sus actividades. Se conservan inmutables LAB-0015 a LAB-0017
+y el NO-GO histórico de LAB-0014.

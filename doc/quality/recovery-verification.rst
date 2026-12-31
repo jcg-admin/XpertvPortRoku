@@ -1721,3 +1721,19 @@ Publicación y CI hospedada del corte exacto pendientes; admisión
 NOT_GRANTED. Instalación, pruebas físicas y promoción NOT_RUN.
 La CI aprobada del PR #68 no se transfiere a esta revisión.
 No se alteran los artefactos previos ni se concede aceptación.
+
+Resultado técnico LAB-0018, versión 2.0.61
+-----------------------------------------
+
+El corte ``e58cfb02dce6727d1088f1bac7311c1706f46f93`` corresponde
+a XPR-ROKU-LAB-0018. Dos construcciones técnicas independientes
+generaron bytes idénticos; resultado PASS. La huella SHA-256 del
+ZIP fue comprobada y el artefacto permanece en custodia privada
+bajo la identidad del laboratorio. Este registro posterior no
+modifica el corte ni constituye otra construcción.
+
+Admisión NOT_GRANTED, instalación, cualificación física y
+promoción NOT_RUN. CI local seguía en ejecución al consultar;
+CI hospedada exacta y publicación pendientes. No se transfieren
+resultados de la CI del PR #68 al corte nuevo. LAB-0015 a
+LAB-0017 son inmutables y LAB-0014 conserva su NO-GO histórico.

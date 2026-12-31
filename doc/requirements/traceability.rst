@@ -2868,3 +2868,21 @@ Admisión NOT_GRANTED; instalación, cualificación física y
 promoción NOT_RUN. Se preservan los 27 criterios, 19 claves,
 38 hallazgos y RTM VISTA PREVIA. No se concede aceptación
 funcional por la construcción ni se alteran laboratorios previos.
+
+Recepción técnica privada de LAB-0018
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: XPR-ROKU-LAB-0018, versión 2.0.61, revisión
+``e58cfb02dce6727d1088f1bac7311c1706f46f93``.
+Construcción técnica PASS por dos ejecuciones independientes
+byte-idénticas, ZIP y SHA-256 en expediente privado.
+No se acredita aceptación funcional, audibilidad ni visibilidad
+en Roku físico por repetibilidad del empaquetado.
+
+El PR #68 y ambas CI 52919795878/52920218793 conservan PASS en
+sus respectivas revisiones. La CI local del corte nuevo seguía
+en ejecución; publicación y CI hospedada exacta pendientes.
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. La RTM sigue VISTA PREVIA y se preservan las
+27 etiquetas, 19 claves y los 38 hallazgos, sin alterar laboratorios
+previos.
