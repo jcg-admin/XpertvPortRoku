@@ -174,7 +174,7 @@ end function
 
 sub CheckReusedVideoCaptionTrack()
     ResetSubContent()
-    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off"}
+    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off", availableSubtitleTracks:[{TrackName:"old-title-caption",Language:"es"}]}
     ApplySubChoice({kind:"native",trackId:"old-title-caption",label:"Español"})
     check_value("A current manual caption installs its native track ID", true, m.nativeSubTrack = "old-title-caption" and m.video.subtitleTrack = "old-title-caption")
     ResetSubContent()
@@ -196,7 +196,7 @@ sub CheckCaptionModeOwnership()
     m.osdMode = "vod"
     m.menuOpen = false
     m.vodSourceInstalled = true
-    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off"}
+    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off", availableSubtitleTracks:[{TrackName:"native-owner",Language:"es"}]}
     m.vodSubs = [{lang:"es",url:"cycle.srt"}]
     m.nextSubtitleTask = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:true}
     ApplySubChoice({kind:"native",trackId:"native-owner",label:"Español"})
@@ -217,6 +217,8 @@ sub CheckNativeAndExternalRoster()
     m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off", availableSubtitleTracks:[{TrackName:"cc1",Language:"en"}]}
     CycleSub()
     check_value("Caption shortcut selects a native-only track", true, m.nativeSubTrack = "cc1" and m.video.subtitleTrack = "cc1" and m.video.globalCaptionMode = "On")
+    ' El doble representa la confirmación asíncrona del Video nativo.
+    m.video.currentSubtitleTrack = "cc1"
     CycleSub()
     check_value("Cycling a native track turns captions off", true, m.nativeSubTrack = "" and m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off")
     m.vodSubs = [{lang:"es",url:"cycle.srt"}]

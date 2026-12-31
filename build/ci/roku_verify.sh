@@ -326,6 +326,10 @@ run_directed run_subtitle_lifecycle bounded-cache-green
 run_directed run_subtitle_lifecycle encoding-green
 run_directed run_subtitle_lifecycle pending-clock-green
 run_directed run_subtitle_lifecycle seek-clock-green
+run_directed run_subtitle_lifecycle native-reset-green
+run_directed run_subtitle_lifecycle cycle-owner-green
+run_directed run_subtitle_lifecycle caption-roster-green
+run_directed run_subtitle_overlap green
 run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_subtitle_selection green

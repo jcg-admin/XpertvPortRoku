@@ -227,20 +227,30 @@ sub RenderSubAt(posn as Dynamic)
     ' Al retroceder, una cue anterior puede solapar a la cue actual.
     if m.lastSubtitleTime <> invalid and look < m.lastSubtitleTime then m.subCueIdx = 0
     m.lastSubtitleTime = look
-    if m.subCueIdx >= m.subCues.Count() then m.subCueIdx = 0
-    if m.subCues[m.subCueIdx].s > look then m.subCueIdx = 0
+    if m.subCueIdx > m.subCues.Count() then m.subCueIdx = 0
+    if m.subCueIdx < m.subCues.Count()
+        if m.subCues[m.subCueIdx].s > look then m.subCueIdx = 0
+    end if
+    ' El cursor conserva la primera cue aún vigente. Una cue larga puede
+    ' contener otras: no avanzar directamente a la última que se proyectó.
+    while m.subCueIdx < m.subCues.Count()
+        if m.subCues[m.subCueIdx].e > look then exit while
+        m.subCueIdx += 1
+    end while
     txt = ""
+    visibleCount = 0
     i = m.subCueIdx
-    while i < m.subCues.Count()
+    while i < m.subCues.Count() and visibleCount < 4
         c = m.subCues[i]
-        if look < c.s
-            exit while
-        else if look < c.e
-            txt = c.t
-            m.subCueIdx = i
-            exit while
+        if look < c.s then exit while
+        if look < c.e
+            ' El área del reproductor es finita; limitar la composición a
+            ' cuatro cues evita crecimiento sin límite en archivos anómalos.
+            if txt <> "" then txt += Chr(10)
+            txt += c.t
+            visibleCount += 1
         end if
-        i = i + 1
+        i += 1
     end while
     if m.subLabel.text <> txt
         m.subLabel.text = txt
