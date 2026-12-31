@@ -75,6 +75,15 @@ class ComponentBoundaryTest(unittest.TestCase):
                                  ("components/LibraryRoot.xml", "LibraryRoot", "Group")):
             self.xml("xupertv-lib/src/" + path, name, base,
                      *("pkg:/" + member for member in self.scene_helpers))
+        self.search_script = "components/SearchScreen/SearchScreen.brs"
+        self.search_xml = "components/SearchScreen/SearchScreen.xml"
+        self.search_adapter = "components/HomeScreen/SearchRequestOwnerAdapter.brs"
+        for member in (self.search_script, self.search_adapter):
+            self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
+        self.xml("xupertv-lib/src/" + self.search_xml, "SearchScreen", "Group",
+                 "pkg:/" + self.search_script)
+        self.xml("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", "Group",
+                 "pkg:/" + self.search_adapter)
         self.install_watch_fixture()
         self.head = self.commit("Create fixture layout")
 
@@ -85,6 +94,7 @@ class ComponentBoundaryTest(unittest.TestCase):
             self.write("xupertv-lib/src/" + member, b"sub Init()\nend sub")
         components = [
             (self.player, "VideoPlayer", True),
+            ("xupertv-lib/src/" + self.search_xml, "SearchScreen", False),
             ("xupertv-lib/src/" + self.settings_xml, "SettingsScreen", False),
             ("xupertv-lib/src/components/HomeScreen/HomeScreen.xml", "HomeScreen", True),
             ("xupertv-lib/src/" + self.scene_xml, "MainScene", False),
@@ -99,6 +109,19 @@ class ComponentBoundaryTest(unittest.TestCase):
             if progress:
                 additions += f'<script uri="pkg:/{self.watch_store}"/>'
             self.write(path, raw.replace("</component>", additions + "</component>").encode())
+
+    def test_search_transport_owner_is_exclusive(self):
+        self.assertEqual(verify_component_boundaries(self.head)["search_screen_boundary"], "PASS")
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.search_script)
+        with self.assertRaisesRegex(ValueError, "SearchScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow search transport script"))
+
+    def test_search_adapter_is_private_to_home(self):
+        self.xml("xupertv-lib/src/components/Unrelated.xml", "Unrelated", "Group",
+                 "pkg:/" + self.search_adapter)
+        with self.assertRaisesRegex(ValueError, "SearchScreen.*consumer"):
+            verify_component_boundaries(self.commit("Borrow Home search adapter"))
 
     def test_watch_persistence_rejects_obsolete_or_private_paths(self):
         self.assertEqual(verify_component_boundaries(self.head)["watch_persistence_boundary"], "PASS")

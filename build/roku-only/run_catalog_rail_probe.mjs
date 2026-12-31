@@ -1,3 +1,4 @@
+import {searchRequestOwnerFixture} from "./node/live_catalog_context_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -30,7 +31,7 @@ try {
   writeFileSync(join(work, "manifest"), "title=Search focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
   const checkColumns = ["green", "columns-owner-red"].includes(phase);
-  writeFileSync(script, [...code, `function IncludeColumnsOwnerCase() as Boolean\nreturn ${checkColumns}\nend function`, `function IncludeBlankQueryCase() as Boolean\nreturn ${["blank-red", "green", "columns-owner-red"].includes(phase)}\nend function`, `function IncludeLivePreviewCases() as Boolean\nreturn ${phase !== "red"}\nend function`, ...["CatalogRailFixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, ...searchRequestOwnerFixture(code), `function IncludeColumnsOwnerCase() as Boolean\nreturn ${checkColumns}\nend function`, `function IncludeBlankQueryCase() as Boolean\nreturn ${["blank-red", "green", "columns-owner-red"].includes(phase)}\nend function`, `function IncludeLivePreviewCases() as Boolean\nreturn ${phase !== "red"}\nend function`, ...["CatalogRailFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
