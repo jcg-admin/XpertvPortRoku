@@ -30,6 +30,11 @@ BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
 FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
 BRIDGE_FILES = {BRIDGE_TASK + ".brs", BRIDGE_TASK + ".xml", FACTORY}
 OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_FILES
+VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator")
+VISUAL_OWNERS = {
+    f"components/{name}/{name}.brs": f"components/{name}/{name}.xml"
+    for name in VISUAL_COMPONENTS
+}
 
 # Excepción de fuentes existente, sólo para el recurso visual de arranque.
 # Validar su procedencia no prueba que libpkg/pkg se resuelvan en Roku físico.
@@ -95,8 +100,19 @@ def verify_component_boundaries(revision):
     if any(not regular(tables[LIB_ROOT], name) for name in PORTAL_FILES):
         raise ValueError("Missing regular PortalService member")
 
+    for script, declaration in VISUAL_OWNERS.items():
+        name = script.rsplit("/", 1)[-1].removesuffix(".brs")
+        if not all(regular(tables[LIB_ROOT], path) for path in (script, declaration)):
+            raise ValueError(f"Missing co-located {name} component")
+        for owner, table in tables.items():
+            for path in table:
+                if (path.rsplit("/", 1)[-1].casefold() in
+                        {f"{name}.brs".casefold(), f"{name}.xml".casefold()}
+                        and (owner != LIB_ROOT or path not in (script, declaration))):
+                    raise ValueError(f"Misplaced or duplicate {name} component")
+
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
-                 **{name: [] for name in PORTAL_PRIVATE}}
+                 **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS}}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -154,10 +170,18 @@ def verify_component_boundaries(revision):
         raise ValueError("Expected only the BridgeTask XML task script consumer")
     if consumers[CATALOG_VIEW + ".brs"] != [(LIB_ROOT, CATALOG_VIEW + ".xml")]:
         raise ValueError("Expected only the CatalogStateView XML script consumer")
+    for script, declaration in VISUAL_OWNERS.items():
+        name = script.rsplit("/", 1)[-1].removesuffix(".brs")
+        node = ET.fromstring(blob(revision, LIB_ROOT + "/" + declaration))
+        if node.get("name") != name or node.get("extends") != "Group":
+            raise ValueError(f"Invalid {name} component declaration")
+        if consumers[script] != [(LIB_ROOT, declaration)]:
+            raise ValueError(f"Invalid {name} script consumer")
     for private_member in PORTAL_PRIVATE:
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
     return {
+        "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",
         "catalog_state_boundary": "PASS",
         "source_revision": revision,
