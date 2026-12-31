@@ -378,3 +378,29 @@ sub CheckHistoryIdentityAlias()
     check_value("History boxed identity survives projection", "17",HistoryDescriptorId(boxed))
     check_value("History malformed identities remain rejected",true,HistoryDescriptorId(1!)=invalid and HistoryDescriptorId(true)=invalid and HistoryDescriptorId(invalid)=invalid and HistoryDescriptorId("a/b")=invalid)
 end sub
+
+sub CheckHistoryArtworkEnvelope()
+    ArrangeHistoryArtwork()
+    StartHistoryArtworkHydration()
+    OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{_historyScope:"v1:"+String(64,"b"),channelList:[{channelCode:"a",id:"a",posterUrl:"https://fixture.invalid/a.png"}]}))
+    check_value("Reject foreign Live envelope before image assignment",invalid,m.rawItems[0].posterUrl)
+    for each kind in ["outer-type","outer-parent","query-control","query-del","valid"]
+        VodHistorySetup(kind="outer-parent")
+        StartHistoryArtworkHydration()
+        uri="https://fixture.invalid/movie.jpg?sig=synthetic"
+        response={assetData:{contentId:"title",type:"1",posterUrl:uri}}
+        if kind="outer-type" then response.type="0"
+        if kind="outer-parent"
+            response.assetData.seasonId="parent"
+            response.seasonId="different"
+        end if
+        if kind="query-control" then response.assetData.posterUrl="https://fixture.invalid/movie.jpg?sig="+Chr(1)+"synthetic"
+        if kind="query-del" then response.assetData.posterUrl="https://fixture.invalid/movie.jpg?sig="+Chr(127)+"synthetic"
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],response))
+        if kind="valid"
+            check_value("Legitimate signed query remains exactly unchanged",uri,m.rawItems[0].posterUrl)
+        else
+            check_value("Reject malformed or conflicting envelope "+kind,true,m.rawItems[0].posterUrl=invalid)
+        end if
+    end for
+end sub
