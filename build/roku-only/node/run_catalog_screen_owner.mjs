@@ -82,4 +82,7 @@ end sub`);
  home.CallFunc("RunCatalogChecks")
 end sub`);
  verify(main,11);
+ // Reuse identical scene journey with a valid persisted scope/cache identity.
+ writeComponent("FixtureCommon.brs",commonReal.replace("function CurrentWatchScope() as Dynamic\n return invalid","function CurrentWatchScope() as Dynamic\n return \"v1:"+"a".repeat(64)+"\""));
+ verify(main,11);
 } finally {rmSync(root,{recursive:true,force:true});}
