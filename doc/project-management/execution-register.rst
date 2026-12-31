@@ -2280,3 +2280,83 @@ prueba física. H23/H30 y reproducción/menú conservan
 su disposición, sin adjudicación adicional.
 RTM VISTA PREVIA, sin generar libro, admisión/aceptación
 no otorgadas ni publicación.
+
+P0 disponibilidad: carril de diagnóstico desde fuente publicada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirma referencia publicada
+fix/player-menu-ownership = 699153ff, base 8c09002d,
+263 commits preservados y develop intacto. El carril
+de instrumentación se deriva de esa fuente exacta,
+sin incorporar correcciones funcionales posteriores
+no acreditadas físicamente. No se acredita aquí
+merge, CI hospedada ni publicación de instalables.
+
+Matriz diferencial de observaciones y genealogía:
+
+* 0940a60d, LAB-0040 2.0.83: Dirección observó Series
+  con 96 títulos y acceso a ficha/episodio. Referencia
+  física positiva parcial, no aceptación integral.
+* 0446e786: introduce CatalogScreen y su adaptador
+  como dueño independiente de paginación; cambio
+  arquitectónico localizado, no laboratorio probado
+  ni causa causalmente adjudicada.
+* de1457dc, LAB-0043 2.0.86: FAIL físico de disponibilidad
+  en cuatro categorías VOD, Live lista 1034 canales;
+  no acredita sintonía audiovisual. Posible regresión
+  respecto de 0040, no comparación controlada.
+* 699153ff, LAB-0049 2.0.92: FAIL físico reportado en
+  Películas, Series e Inicio/Explorar, diagnóstico
+  «tipo de página». La fuente rechaza Type(page) fuera
+  de Integer/roInt; el tipo y origen efectivos en Roku
+  físico no se conocen. PASS técnico y local previos
+  se preservan; no confundirlos con disponibilidad.
+
+LAB-0046 conserva FAIL físico context_changed,
+LAB-0047 FAIL físico «(vista)». LAB-0050 2.0.93 y
+LAB-0051 2.0.94 quedan HOLD/no entregar; conservar
+artefactos y evidencias de cada revisión. El nuevo
+carril no presume que una hipótesis funcional de
+2.0.94 corrige el fallo físico.
+
+Architecture comparó los cuatro OID en 40 ejecuciones
+sintéticas: cinco por corte con contexto estable y
+cinco por corte con llegada de scope. Las 20 estables
+terminaron READY; llegada de scope READY 5/5 en 0940
+frente a ERROR 15/15 en 0446/de1457/699. La traza
+Create/Configure/Append/CurrentTicket/Take conserva
+tipo y valor de página en esos escenarios. La
+diferencia scope/cacheKey inválido a válido es
+reproducida localmente, no causa física demostrada
+del rechazo por tipo de página.
+
+Resultado de frontera sobre 699153ff: revisión
+independiente local 50/50 controles originales,
+1167 registros diagnósticos no equivalentes a
+aserciones únicas; en las fronteras observadas la
+página 1 conserva Integer, y un caso adicional
+confirma página 2. LongInteger, roLongInteger y
+campo ausente reproducen el mismo rechazo mediante
+mutación controlada; 54 controles ampliados PASS.
+No acredita que alguno sea el tipo físico observado.
+
+P0 CAT-01/03, UX-01, QUAL-01 y SEC-01: Architecture,
+Catalog/Library, Security y QA independiente coordinan
+instrumentación mínima saneada desde 699. Registrar
+tipo efectivo y clasificación de valor de página en
+formación, copia, despacho, retorno y comprobación,
+estado de dueño/generación/contexto por correlación
+efímera no sensible. No registrar payload, URLs,
+tokens, credenciales, cabeceras ni identidad privada;
+sin enviar datos al exterior. Reproducir en Roku
+con las vistas afectadas y Live diferencial, obtener
+sólo la primera frontera divergente y contrastar
+con la matriz anterior. Instrumentación y prueba
+física pendientes; no relajar guardias ni coerción
+arbitraria. DoD: evidencia saneada de frontera real
+como insumo del siguiente fix verificable, no
+aceptación por mera instrumentación.
+
+RTM VISTA PREVIA, sin libro nuevo ni modificar
+ancestro/denominadores, P0 abierto y aceptación
+no otorgada. Conservar expedientes y FAIL históricos.

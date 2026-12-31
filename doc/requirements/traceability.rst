@@ -4012,3 +4012,42 @@ físico. LAB-0046 FAIL y 2.0.88 FAIL integral intactos.
 LAB-0048 2.0.91 físico NOT_RUN al registrar.
 RTM VISTA PREVIA; sin alterar ancestro, H01–H38,
 27 etiquetas, 19 claves o aceptación no otorgada.
+
+Diagnóstico prioritario desde 699153ff
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01, QUAL-01,
+SEC-01: rama publicada fix/player-menu-ownership
+699153ff, base8c09002d, develop intacto, 263 commits
+preservados. Carril diagnóstico derivado sólo de
+699, no de correcciones funcionales no cualificadas.
+
+Matriz histórica: 0940a60d LAB-0040 Series/fichas/
+episodios físicos funcionales; 0446e786 introduce
+propietario CatalogScreen/adapter; de1457dc LAB-0043
+FAIL cuatro VOD y Live lista canales; 699153ff
+LAB-0049 FAIL tres vistas, «tipo de página». Cambios
+genealógicos correlacionados, no causa demostrada.
+LAB-0050/0051 HOLD/no entregar; 0046/0047 FAIL
+físicos y 2.0.88 FAIL integral conservados.
+
+Diferencial local 40 ejecuciones: contexto estable
+READY 20/20; llegada de scope READY 5/5 en 0940 y
+ERROR 15/15 en 0446/de1457/699. Tipo/valor se conservan
+en las fronteras observadas; diferencia scope/cacheKey
+sintética no adjudica causa física de tipo de página.
+
+Control local 699: original50/50, 1167 registros
+diagnósticos, página1 tipo Integer y caso adicional
+página2; mutaciones LongInteger, roLongInteger y
+ausencia de campo reproducen rechazo, 54 ampliados
+PASS. No inferir tipo físico efectivo a partir de
+mutaciones. QA/Architecture/Security e Ingeniería
+instrumentarán formación, traslado y comprobación
+del ticket con tipo/estado de valor y propiedad
+no sensibles, traza física mínima y control Live.
+Sin divulgar payload, secretos o datos de proveedor.
+Identificar primera frontera divergente antes de
+atribuir causa; no aceptar cambio funcional por
+evidencia meramente sintética. P0 abierto, RTM
+VISTA PREVIA, aceptación no otorgada.
