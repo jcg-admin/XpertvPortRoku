@@ -2611,7 +2611,7 @@ sub RenderFullLivePanel()
     end if
 end sub
 sub OpenFullLivePanel(focusFav = false as Boolean)
-    RecoveryCancel()
+    ' Abrir la guía no retira la reproducción ni sus observadores.
     m.fullPanelFavFocus = focusFav
     if m.gridState = "ready" and m.items.Count() > 0
         m.fullPanelMode = "channels"

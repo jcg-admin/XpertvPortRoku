@@ -19,6 +19,7 @@ const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), 
 const parts = [
   routine(home, "OpenFullLivePanel"),
   routine(navigation, "RequestFullLiveChannel"),
+  routine(readFileSync(join(source, "components/HomeScreen/LivePlaybackRecovery.brs"), "utf8"), "StopRecoveryTimers"),
   `function IncludeClosedGuideCases() as Boolean\nreturn ${!["red", "guide-red"].includes(phase)}\nend function`,
   `function IncludeGuideFocusCases() as Boolean\nreturn ${phase.startsWith("guide-focus-")}\nend function`,
   `function IncludeOpenGuideCases() as Boolean\nreturn ${phase !== "red"}\nend function`,
@@ -41,7 +42,7 @@ try {
   const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
   if (!["red", "guide-red"].includes(phase)) expected.push(phase === "channel-red" ? "FAIL" : "PASS", "PASS");
-  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(4).fill("PASS")));
+  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(8).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));

@@ -25,6 +25,7 @@ sub CalculateFullPanelWidth(mode as String)
 end sub
 sub RecoveryCancel()
     m.cancelCount = m.cancelCount + 1
+    m.recoveryGeneration++
 end sub
 sub RenderRail()
 end sub
@@ -70,6 +71,10 @@ sub Main()
     m.content = {visible: false}
     m.rail = {visible: false}
     m.cancelCount = 0
+    m.recoveryGeneration = 7
+    m.recoveryState = "PLAYING"
+    m.watchTimer = {control:"start"}
+    m.recoveryTimer = {control:"start"}
     m.closeCount = 0
     m.renderCount = 0
     m.gridIdx = 0
@@ -91,7 +96,7 @@ sub Main()
     handled = HandleFullLiveKey("back")
     check_value("Back from categories closes guide without leaving fullscreen", true, handled and m.fullPanelMode = "" and m.liveFullscreen and m.closeCount = 1)
     handled = HandleFullLiveKey("back")
-    check_value("Back from fullscreen restores embedded view and focus", true, handled and not m.liveFullscreen and m.player.displayMode = "embedded" and m.content.visible and m.rail.visible and m.top.focused and m.cancelCount = 1)
+    check_value("Back from fullscreen restores embedded view and focus", true, handled and not m.liveFullscreen and m.player.displayMode = "embedded" and m.content.visible and m.rail.visible and m.top.focused and m.cancelCount = 0 and m.watchTimer = invalid and m.recoveryTimer = invalid and m.recoveryGeneration = 7)
     m.liveFullscreen = true
     m.navIdx = 1
     m.fullPanelMode = "channels"
@@ -143,6 +148,7 @@ sub Main()
         check_value("Ready catalog can still tune the next channel", 1, m.requested)
     end if
     if IncludeGuideFocusCases() then CheckGuideFocusCases()
+    if IncludeGuideFocusCases() then CheckGuideOpeningOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -164,4 +170,27 @@ sub CheckGuideFocusCases()
     before = m.cancelCount
     SelectFullLiveCategory()
     check_value("Invalid category selection cannot cancel playback recovery",true,m.cancelCount = before and m.requested = invalid and m.fullPanelMode = "categories")
+end sub
+
+sub CheckGuideOpeningOwnership()
+    m.navIdx = 0
+    m.liveFullscreen = true
+    m.gridState = "ready"
+    m.fullPanelMode = ""
+    m.recoveryGeneration = 20
+    m.recoveryState = "RECOVERING"
+    m.watchTimer = {control:"start"}
+    m.recoveryTimer = {control:"start"}
+    watch = m.watchTimer
+    transition = m.recoveryTimer
+    m.player.statusMessage = "Reintentando"
+    before = m.cancelCount
+    m.requested = invalid
+    HandleFullLiveKey("right")
+    check_value("Opening guide keeps the current recovery generation", true, m.recoveryGeneration=20 and m.cancelCount=before and m.recoveryState="RECOVERING" and watch.control="start" and transition.control="start")
+    check_value("Opening guide only changes focus and does not tune", true,m.fullPanelMode="channels" and m.requested=invalid)
+    m.fullPanelMode = ""
+    HandleFullLiveKey("back")
+    check_value("Return to preview stops recovery timer without retiring playback", true,m.watchTimer=invalid and m.recoveryTimer=invalid and watch.control="stop" and transition.control="stop" and m.recoveryGeneration=20 and m.cancelCount=before)
+    check_value("Return to preview preserves active renderer and clears recovery state", true,not m.liveFullscreen and m.player.displayMode="embedded" and m.recoveryState="IDLE" and m.player.statusMessage="")
 end sub

@@ -50,7 +50,10 @@ sub SelectFullLiveCategory()
     LoadItemsForCurrentCategory()
 end sub
 sub ExitLiveFullscreen()
-    RecoveryCancel()
+    ' Detener los temporizadores de recuperación, no la solicitud de Video.
+    StopRecoveryTimers()
+    m.recoveryState = "IDLE"
+    m.player.statusMessage = ""
     CloseFullLivePanel()
     m.liveFullscreen = false
     m.player.displayMode = "embedded"
