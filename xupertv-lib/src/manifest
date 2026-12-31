@@ -1,7 +1,7 @@
 title=XuperTV Library
 major_version=2
 minor_version=0
-build_version=58
+build_version=59
 
 rsg_version=1.3
 sg_component_libs_provided=XuperTVLib
