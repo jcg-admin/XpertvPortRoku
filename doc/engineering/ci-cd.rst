@@ -1524,3 +1524,20 @@ solicitan credenciales ni un workflow nuevo. Una vez accesibles
 los objetos originales, Dot podrá continuar la revisión, PR y CI
 del corte exacto por el carril ordinario autorizado. La cualificación
 del merge automatizado conserva sus condiciones previas.
+
+Carril experimental de encargos
+-------------------------------
+
+Las ramas temporales ``feature/experimental-*``, ``fix/experimental-*``,
+``refactor/experimental-*``, ``docs/experimental-*`` y
+``qa/experimental-*`` parten de la punta publicada de
+``feature/experimental-media-engine``. La receta
+``branch_flow.sh plan/apply`` verifica su ascendencia sin exigir que
+desciendan de ``develop``. El PR de estas ramas apunta únicamente a
+la línea experimental. Las demás ramas conservan ``develop`` como
+destino. El nombre por sí solo no autoriza publicación o integración:
+se mantienen el Git Gate, la comprobación del OID remoto previo y
+las reglas de revisión del destino. No se publica directamente sobre
+la línea experimental. Los merges alojados deben conservar el mensaje
+estándar y el árbol reproducible de sus dos padres; no se reescribe
+la genealogía para cambiar de carril.
