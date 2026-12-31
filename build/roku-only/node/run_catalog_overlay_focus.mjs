@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,7 +18,7 @@ try {
   writeFileSync(join(root, "manifest"), "title=Catalog overlay focus\nmajor_version=1\n");
   const entry = join(root, "probe.brs");
   writeFileSync(entry, [...callbacks,
-    readFileSync(join(source, "source/SceneOverlayNavigation.brs"), "utf8"),
+    readFileSync(sceneMember(source,"SceneOverlayNavigation.brs"), "utf8"),
     ...["CatalogOverlayFocusFixture.brs", "check_value.brs"].map(
       name => readFileSync(new URL(name, fixtures), "utf8"))
   ].join("\n"));

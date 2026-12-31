@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 /** Reproduce fallas y avisos retirados del temporizador opcional de inicio. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -7,7 +8,7 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
-const scene = readFileSync(join(source,"components/MainScene.brs"),"utf8");
+const scene = readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 function routine(name) {
   const match = scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub","m"));
   assert.ok(match,name);

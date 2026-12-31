@@ -91,6 +91,30 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         self.assertEqual(inventory_bytes(result)["components/MainScene.brs"],
                          {"bytes": 13, "sha256": sha256(b"shared script").hexdigest()})
 
+    def test_projects_colocated_scene_and_rejects_mixed_wrapper(self):
+        from unittest.mock import patch
+        from embedded_source_assembly import project_library_sources
+        prefix = "xupertv-lib/src/"
+        scene = "components/MainScene/MainScene"
+        tree = {
+            "manifest": b"manifest bytes",
+            "components/LibraryRoot.xml": b'<component name="LibraryRoot" extends="Group"/>',
+            scene + ".xml": b'<component name="MainScene" extends="Scene"/>',
+            scene + ".brs": b"shared script",
+        }
+        def projection(members):
+            entries = [(prefix + name, b"100644", b"blob") for name in members]
+            read_blob = lambda _, path: members[path.removeprefix(prefix)]
+            with patch("embedded_source_assembly.blob", side_effect=read_blob):
+                return project_library_sources(self.revision, entries)
+        projected = projection(tree)
+        self.assertEqual(projected[scene + ".brs"], b"shared script")
+        self.assertNotIn(scene + ".xml", projected)
+        with self.assertRaisesRegex(ValueError, "Ambiguous.*MainScene"):
+            projection({**tree, "components/MainScene.xml": tree[scene + ".xml"]})
+        with self.assertRaisesRegex(ValueError, "Ambiguous.*MainScene"):
+            projection({**tree, "components/MainScene.brs": b"duplicate"})
+
     def test_rejects_unsafe_library_input_before_projection(self):
         from embedded_source_assembly import project_library_sources
         for entries in (

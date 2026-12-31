@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 /** Ejecuta la navegación de MainScene con dobles de nodos y eventos. */
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "./directed_brs.mjs";
@@ -9,8 +10,8 @@ const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(["red", "green", "reset-red", "reset-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const name = "SceneOverlayNavigation.brs";
-const scene = read("components/MainScene.brs");
-const xml = read("components/MainScene.xml");
+const scene = readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
+const xml = readFileSync(sceneMember(source,"MainScene.xml"),"utf8");
 const routine = (code, symbol) => {
   const match = code.match(new RegExp("^(function|sub) " + symbol + "\\([^\\n]*\\n[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, symbol);
@@ -19,8 +20,8 @@ const routine = (code, symbol) => {
 const symbols = ["OnShowSettings", "OnSettingsAction", "OnShowDebug", "OnDebugAction", "CloseDebug"];
 if (scene.includes("sub RetireOwnedPlaybackContext(")) symbols.push("RetireOwnedPlaybackContext");
 const bodies = symbols.map((symbol) => routine(scene, symbol));
-if (xml.includes("pkg:/source/" + name)) {
-  bodies.push(read("source/" + name));
+if (xml.includes("pkg:/source/" + name) || xml.includes("pkg:/components/MainScene/" + name)) {
+  bodies.push(readFileSync(sceneMember(source,name),"utf8"));
   assert.doesNotMatch(scene, /m\.(settingsScreen|debugScreen)\.SetFocus\(true\)/);
 }
 bodies.push(routine(read("source/ChannelUtilities.brs"), "SafeStr"));

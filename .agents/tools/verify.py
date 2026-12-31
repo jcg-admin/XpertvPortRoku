@@ -30,7 +30,10 @@ def inspect_channel(mode, app):
             raise ValueError("Componentes XML")
         print(len(nodes), "componentes")
     elif mode == "structure":
-        required = {"manifest", "source/Main.brs", "components/MainScene.xml"}
+        scene = {name for name in ("components/MainScene.xml","components/MainScene/MainScene.xml") if (app / name).is_file()}
+        if len(scene) != 1:
+            raise ValueError("Missing or ambiguous MainScene declaration")
+        required = {"manifest", "source/Main.brs", *scene}
         for p in app.rglob("*.xml"):
             required.update(re.findall(r'uri="pkg:/([^"]+)"', p.read_text()))
         missing = sorted(p for p in required if not (app / p).is_file())

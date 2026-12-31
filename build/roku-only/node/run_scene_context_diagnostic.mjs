@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 import {settingsMember} from "./settings_source_locator.mjs";
 /** Reproduce la renovación de contexto con Ajustes abierto usando fuentes productivas. */
 import assert from "node:assert/strict";
@@ -13,7 +14,7 @@ const routine=(code,name)=>{
   assert.ok(part,name);
   return part;
 };
-const scene=read("components/MainScene.brs");
+const scene=readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 const components=["OnRenewActive","ShowHome"];
 if(scene.includes("sub RetireOwnedPlaybackContext(")) components.push("RetireOwnedPlaybackContext");
 if(phase==="green") {
@@ -26,7 +27,7 @@ try {
   const file=join(sandbox,"Probe.brs");
   writeFileSync(file,[
     ...components.map(name=>routine(scene,name)),
-    read("source/SceneOverlayNavigation.brs"),
+    readFileSync(sceneMember(source,"SceneOverlayNavigation.brs"),"utf8"),
     routine(read("components/HomeScreen/HomeScreen.brs"),"RetirePlaybackContext"),
     routine(readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8"),"SetRuntimeDiagnostic"),
     read("source/SettingsConnectionPresentation.brs"),

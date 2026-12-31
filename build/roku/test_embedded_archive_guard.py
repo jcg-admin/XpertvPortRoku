@@ -90,6 +90,19 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
         self.assertEqual(report["authorization"], "NOT_CONFERRED")
         self.assertEqual(report["runtime"], "NOT_RUN")
 
+    def test_current_nested_lifecycle_excludes_both_scene_wrappers(self):
+        current = self.inner_entries[:-1] + [("components/MainScene/MainScene.brs", b"fixture")]
+        report = self.inspect_inner(fixture_zip(current), fixture_inventory(current))
+        self.assertEqual(report["members"], 3)
+        for added in ("components/MainScene.brs", "components/MainScene.xml",
+                      "components/MainScene/MainScene.xml", "components/MainScene.XML"):
+            with self.subTest(added=added), self.assertRaises(ValueError):
+                entries = current + [(added, b"fixture")]
+                self.inspect_inner(fixture_zip(entries), fixture_inventory(entries))
+        legacy = self.inner_entries + [("components/mainscene/MainScene.brs", b"fixture")]
+        with self.assertRaises(ValueError):
+            self.inspect_inner(fixture_zip(legacy), fixture_inventory(legacy))
+
     def test_inner_archive_rejects_crc_and_projected_inventory_differences(self):
         corrupt = self.library.replace(b"fixture shared lifecycle", b"fixture bruise lifecycle")
         with self.assertRaisesRegex(ValueError, "Invalid embedded ZIP structure"):

@@ -37,6 +37,10 @@ COMPONENT_LOCATIONS = {
        for name in ("SettingsCodecPresentation", "SettingsOptionNavigation", "SettingsStoragePresentation")},
     "components/DebugScreen.brs": "components/DebugScreen/DebugScreen.brs",
     "components/DebugScreen.xml": "components/DebugScreen/DebugScreen.xml",
+    **{f"components/MainScene.{extension}": f"components/MainScene/MainScene.{extension}"
+       for extension in ("brs", "xml")},
+    "components/PortalRetrySchedule.brs": "components/MainScene/PortalRetrySchedule.brs",
+    "source/SceneOverlayNavigation.brs": "components/MainScene/SceneOverlayNavigation.brs",
     "components/HomeScreen.brs": "components/HomeScreen/HomeScreen.brs",
     "components/VideoPlayer.brs": "components/VideoPlayer/VideoPlayer.brs",
     "components/Tasks/ManifestProxy.brs": "components/VideoPlayer/hls/ManifestProxy.brs",

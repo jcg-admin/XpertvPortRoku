@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 import {settingsMember} from "./settings_source_locator.mjs";
 /** Comprueba que las observaciones se mantienen separadas y no revelan secretos. */
 import assert from "node:assert/strict";
@@ -9,14 +10,14 @@ const [source,brs,phase]=process.argv.slice(2);
 assert.ok(["red","green","recent-red"].includes(phase));
 const code=readFileSync(join(source,"source/SettingsConnectionPresentation.brs"),"utf8");
 assert.match(code,/function BuildSettingsRuntimeSnapshot/);
-const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
+const scene=readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
 const settings=readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const xml=readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 assert.match(scene,/CallFunc\("SetRuntimeDiagnostic", observation\)/);
 assert.match(settings,/m.top.action = "runtimeDiagnosticRefresh"/);
 assert.match(xml,/id="runtimeDiagnostic"/);
 const extract=(text,name)=>{const match=text.match(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\)[\\s\\S]*?^end \\1`,"m")); assert.ok(match,name);return match[0];};
-const ownership=readFileSync(join(source,"source/SceneOverlayNavigation.brs"),"utf8");
+const ownership=readFileSync(sceneMember(source,"SceneOverlayNavigation.brs"),"utf8");
 const lab=mkdtempSync(join(tmpdir(),"xpr-runtime-observation-"));
 try{
  const entry=join(lab,"Probe.brs");

@@ -6,13 +6,13 @@ from pathlib import PurePosixPath
 import re
 
 from embedded_archive_guard import (
-    HOST_MEMBERS, MAX_EXPANDED_BYTES, MAX_MEMBER_BYTES, MAX_MEMBERS, NESTED_BLOCKED,
-    NESTED_REQUIRED, NESTED_ROOT,
+    HOST_MEMBERS, MAX_EXPANDED_BYTES, MAX_MEMBER_BYTES, MAX_MEMBERS,
+    NESTED_ROOT, require_nested_members,
 )
 from embedded_library import LIBRARY_URI
 from embedded_source_preflight import bind_preflight
 from library_provider import MANIFEST_PATH, ROOT_PATH
-from prepare_sources import admitted, remember_portable_member
+from prepare_sources import remember_portable_member
 
 
 MAX_OBSERVED_BYTES = 4 * 1024 * 1024
@@ -75,9 +75,9 @@ def verify_observed_inputs(source_plan, recipe, contract, *, pairs_hook):
     app, lib = inventories["xupertv-app"], inventories["xupertv-lib"]
     check_inventory_records(app)
     check_inventory_records(lib)
-    if (app.keys() != HOST_MEMBERS or not NESTED_REQUIRED <= lib.keys()
-            or any(not admitted(name) or name in NESTED_BLOCKED for name in lib)):
+    if app.keys() != HOST_MEMBERS:
         raise ValueError("Unexpected observed embedded inventory members")
+    require_nested_members(lib)
     expected_provider = {MANIFEST_PATH: lib["manifest"]["sha256"], ROOT_PATH: lib[NESTED_ROOT]["sha256"]}
     if (plan.get("planned_library_provider_files") != expected_provider
             or lib["manifest"]["sha256"] != library["manifest_sha256"]

@@ -1,3 +1,4 @@
+import {sceneMember} from "./scene_source_locator.mjs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -20,13 +21,13 @@ return invalid
 end function`;
 const body=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
 if (existsSync(path)) {
-  const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
+  const scene=readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
   const player=readFileSync(join(source,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
   assert.match(scene,/nextWatchScope = BuildVerifiedWatchScope\(data, portalCode\)/);
   assert.match(scene,/watchScope:\s*nextWatchScope/);
   assert.match(player,/m\.vodWatchAttemptScope = CurrentWatchScope\(\)/);
   for (const xml of ["MainScene.xml","LibraryRoot.xml","HomeScreen/HomeScreen.xml","VideoPlayer/VideoPlayer.xml"])
-    assert.match(readFileSync(join(source,"components",xml),"utf8"),/pkg:\/source\/WatchPersistenceContext\.brs/);
+    assert.match(readFileSync(xml==="MainScene.xml" ? sceneMember(source,xml) : join(source,"components",xml),"utf8"),/pkg:\/source\/WatchPersistenceContext\.brs/);
 }
 const work=mkdtempSync(join(tmpdir(),"xpr-watch-scope-"));
 try {

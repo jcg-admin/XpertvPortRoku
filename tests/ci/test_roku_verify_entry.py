@@ -299,12 +299,12 @@ class RokuVerifyEntryTest(unittest.TestCase):
             for name in ("package.json", "package-lock.json"):
                 self.write(self.project / "build/toolchain" / tool / name, b"{}\n")
                 self.write(self.tools / tool / name, b"{}\n")
-        self.write(self.project / "xupertv-lib/src/components/MainScene.brs", b"fixture scene\n")
-        self.write(self.project / "xupertv-lib/src/components/PortalRetrySchedule.brs", b"fixture retry\n")
+        self.write(self.project / "xupertv-lib/src/components/MainScene/MainScene.brs", b"fixture scene\n")
+        self.write(self.project / "xupertv-lib/src/components/MainScene/PortalRetrySchedule.brs", b"fixture retry\n")
         self.write(self.project / "xupertv-lib/src/source/PortalService/PortalSessionState.brs", b"fixture state\n")
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
         self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
-        self.write(self.project / "xupertv-lib/src/source/SceneOverlayNavigation.brs", b"fixture overlay owner\n")
+        self.write(self.project / "xupertv-lib/src/components/MainScene/SceneOverlayNavigation.brs", b"fixture overlay owner\n")
         self.write(self.project / "xupertv-lib/src/source/WatchPersistenceContext.brs", b"fixture watch scope\n")
         self.write(self.project / "xupertv-lib/src/manifest", b"fixture manifest\n")
         self.write(self.project / "tests/roku/replay_sessions.sh",
@@ -321,8 +321,8 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   tests/roku/run_portal_activation_owner.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ "$4" = green ] || exit 2
-    git cat-file blob HEAD:xupertv-lib/src/components/MainScene.brs > "$3/expected"
-    cmp "$3/expected" "$3/components/MainScene.brs" || exit 2
+    git cat-file blob HEAD:xupertv-lib/src/components/MainScene/MainScene.brs > "$3/expected"
+    cmp "$3/expected" "$3/components/MainScene/MainScene.brs" || exit 2
     git cat-file blob HEAD:xupertv-lib/src/source/ChannelUtilities.brs > "$3/expected"
     cmp "$3/expected" "$3/source/ChannelUtilities.brs" || exit 2
     [ ! -e "$3/fixture-staged" ] || exit 2
@@ -330,7 +330,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_owned_cold_startup.mjs)
     [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && { [ "$4" = ack ] || [ "$4" = scope-recovery ]; } || exit 2
-    for path in manifest source/AppTitleVersionLabel.brs source/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs components/MainScene.brs; do
+    for path in manifest source/AppTitleVersionLabel.brs components/MainScene/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs components/MainScene/MainScene.brs; do
         git cat-file blob "HEAD:xupertv-lib/src/$path" | cmp - "$2/$path" || exit 2
     done
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
@@ -346,7 +346,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_portal_setup_ownership.mjs|build/roku-only/node/run_portal_stale_recovery.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
-        [ -f "${3%/components/MainScene.brs}/fixture-staged" ] || exit 2
+        [ -f "${3%/components/MainScene/MainScene.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_settings_connection.mjs)

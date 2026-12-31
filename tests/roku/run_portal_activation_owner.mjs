@@ -1,3 +1,4 @@
+import {sceneMember} from "../../build/roku-only/node/scene_source_locator.mjs";
 /** Ejecuta las etapas de activación productivas con un Portal y nodos dobles. */
 import assert from "node:assert/strict";
 import { runDirectedBrs } from "../../build/roku-only/node/directed_brs.mjs";
@@ -7,7 +8,7 @@ import { join } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const scene = readFileSync(join(sourceRoot, "components", "MainScene.brs"), "utf8");
+const scene = readFileSync(sceneMember(sourceRoot,"MainScene.brs"), "utf8");
 const utilities = readFileSync(join(sourceRoot, "source", "ChannelUtilities.brs"), "utf8");
 const extract = (body, kind, name) =>
   body.match(new RegExp("^" + kind + " " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end " + kind, "m"))?.[0];

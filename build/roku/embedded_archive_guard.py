@@ -11,7 +11,8 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from embedded_library import LIBRARY_MEMBER, LIBRARY_URI, plan_embedded_library
 from library_provider import MANIFEST_PATH, ROOT_PATH, inspect_provider
-from prepare_sources import APP_BOOTSTRAP_PAIR, APP_MEMBERS, OWNED_OMIT, admitted, remember_portable_member
+from prepare_sources import (APP_BOOTSTRAP_PAIR, APP_MEMBERS, OWNED_OMIT, admitted, remember_portable_member,
+                            SCENE_XML_ALIASES, SCENE_SCRIPT_ALIASES, scene_member)
 from build_candidate import roku_version_text
 
 
@@ -24,7 +25,19 @@ CHUNK_BYTES = 64 * 1024
 HOST_MEMBERS = APP_MEMBERS | APP_BOOTSTRAP_PAIR
 NESTED_ROOT = "components/LibraryRoot.xml"
 NESTED_REQUIRED = {"manifest", NESTED_ROOT, "components/MainScene.brs"}
-NESTED_BLOCKED = OWNED_OMIT | {"source/Main.brs", "components/MainScene.xml"} | APP_BOOTSTRAP_PAIR
+NESTED_BLOCKED = OWNED_OMIT | {"source/Main.brs", *SCENE_XML_ALIASES} | APP_BOOTSTRAP_PAIR
+
+
+def require_nested_members(members):
+    """Exige inventario y un único script del ciclo de vida en ambos layouts."""
+    if (not (NESTED_REQUIRED - set(SCENE_SCRIPT_ALIASES)) <= members.keys()
+            or any(not admitted(name) or name in NESTED_BLOCKED for name in members)):
+        raise ValueError("Missing or unexpected nested library member")
+    scene_member(members, SCENE_SCRIPT_ALIASES)
+    blocked = {name.casefold() for name in SCENE_XML_ALIASES}
+    if any(name.casefold() in blocked for name in members):
+        raise ValueError("Unexpected nested MainScene wrapper")
+
 
 
 def scan_members(archive):
@@ -87,9 +100,7 @@ def inspect_inner_library(library_bytes, *, expected_version, expected_provider_
     try:
         with ZipFile(BytesIO(library_bytes)) as nested:
             library = scan_members(nested)
-            if (not NESTED_REQUIRED <= library.keys()
-                    or any(not admitted(name) or name in NESTED_BLOCKED for name in library)):
-                raise ValueError("Missing or unexpected nested library member")
+            require_nested_members(library)
             check_inventory(library, expected_library_inventory)
             manifest = nested.read(library["manifest"])
             root = nested.read(library[NESTED_ROOT])
