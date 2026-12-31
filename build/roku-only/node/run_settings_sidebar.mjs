@@ -32,6 +32,30 @@ for (const [,group,children] of panels) {
 assert.equal(contentClear,phase !== "geometry-red", "Status must not overlap category content");
 assert.ok(status.bottom <= footer.y, "Status must not overlap the footer");
 console.log("Settings geometry: " + (contentClear ? "PASS" : "RED reproduced"));
+const inTitleSafe = rectangle => rectangle.x >= 96 && rectangle.right <= 1824
+  && rectangle.y >= 54 && rectangle.bottom <= 1026
+  && rectangle.x * 2/3 >= 64 && rectangle.right * 2/3 <= 1216
+  && rectangle.y * 2/3 >= 36 && rectangle.bottom * 2/3 <= 684;
+const nodeById = id => {
+  const match = xml.match(new RegExp(`<[^>]*id="${id}"[^>]*>`));
+  assert.ok(match,id);
+  return bounds(match[0]);
+};
+const safeFailures = [];
+for (let i=0; i<8; ++i) {
+  const frame = nodeById(`categoryFrame${i}`);
+  const bg = nodeById(`categoryBg${i}`);
+  const label = nodeById(`category${i}`);
+  assert.deepEqual(frame,bg,`Category ${i} focus must align with the background`);
+  assert.ok(label.x >= frame.x+16 && label.right <= frame.right-16,
+    `Category ${i} label must stay padded within its selected row`);
+  if (!inTitleSafe(frame) || !inTitleSafe(label)) safeFailures.push(`category ${i}`);
+}
+const version = nodeById("appVersion");
+if (!inTitleSafe(footer)) safeFailures.push("footer");
+if (!inTitleSafe(version)) safeFailures.push("version");
+assert.ok(footer.right <= version.x,"Footer must remain separate from the version");
+assert.deepEqual(safeFailures,[],"FHD/HD title-safe controls");
 
 const code = readFileSync(join(source, "components/SettingsScreen.brs"), "utf8");
 const names = ["onKeyEvent", "HandleSettingsActionKey", "HighlightSettings"];
