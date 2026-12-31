@@ -192,6 +192,7 @@ RUNNERS = (
     ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_vod_partial_page.mjs", "identity-green"),
     ("run_vod_partial_page.mjs", "mixed-recovery-green"),
+    ("run_vod_partial_page.mjs", "total-contract-green"),
     ("run_subtitle_lifecycle.mjs", "cache-green"),
     ("run_subtitle_lifecycle.mjs", "bounded-cache-green"),
     ("run_subtitle_lifecycle.mjs", "encoding-green"),

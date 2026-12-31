@@ -566,6 +566,14 @@ sub CheckPageTotalContract()
     OnVodPageResp(EventFor(m.itemTask, {assetList:[],totalSize:0}))
     Move("down")
     check_value("An explicit zero remains a legitimately empty catalog", true, FormatJson(m.requests) = "[1]" and m.gridState = "empty")
+
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"A"}],totalSize:1.5}))
+    check_value("Fractional totals do not trigger speculative continuation", true, m.vodTotal = invalid and FormatJson(m.requests) = "[1]")
+    Move("down")
+    check_value("Explicit demand still requests the next page", "[1,2]", FormatJson(m.requests))
+    check_value("Fractional numeric totals preserve the previous valid total", 12, ResolveVodPageTotal(2.5,12))
+    check_value("Whole numeric float totals remain compatible", 12, ResolveVodPageTotal(12.0,invalid))
 end sub
 
 sub CheckPageEnvelope()

@@ -41,8 +41,12 @@ end function
 
 function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dynamic
     totalType = LCase(Type(total))
-    if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
+    if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger"
         if total >= 0 then return total
+    end if
+    if totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
+        ' Los conteos fraccionarios no acreditan el final del catálogo.
+        if total >= 0 and total = Fix(total) then return total
     end if
     if totalType = "string" or totalType = "rostring"
         digits = total.Trim()
