@@ -54,8 +54,10 @@ if (pendingMenu || qualitySummary) {
 }
 const captions = read("components/VideoPlayer/subtitles/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
-if (captions.includes("function CaptionRendererRetired(")) parts.push(routine(captions, "CaptionRendererRetired"));
-if (captions.includes("function CaptionFieldText(")) parts.push(routine(captions, "CaptionFieldText"));
+for (const name of ["CaptionFieldText", "CaptionTrackId", "CaptionIdentityCounts", "CaptionRendererRetired",
+  "NativeCaptionLanguageIdentity", "RememberNativeCaptionRequest", "OwnsNativeCaptionPreference", "ConfirmNativeCaptionPreference"]) {
+  if (captions.includes("function " + name + "(") || captions.includes("sub " + name + "(")) parts.push(routine(captions, name));
+}
 const recovery = phase === "characterize";
 const sameRetry = phase === "same-retry";
 const manual = ["manual-red", "manual"].includes(phase);
