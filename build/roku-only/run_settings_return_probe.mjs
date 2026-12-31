@@ -1,4 +1,4 @@
-import {searchRequestOwnerFixture} from "./node/live_catalog_context_fixture.mjs";
+import {searchCatalogContextFunctions} from "./node/live_catalog_context_fixture.mjs";
 import {sceneMember, sceneSourceRoot} from "./node/scene_source_locator.mjs";
 import {liveCatalogCacheFunctions} from "./node/live_catalog_cache_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
@@ -55,7 +55,9 @@ try {
       if (phase === "red") return fixture.replace("    CheckInterruptedSearch()", "").replace("    CheckInterruptedLiveList()", "");
       return phase === "search-settings-red" ? fixture.replace("    CheckInterruptedLiveList()", "") : fixture;
     })];
-  writeFileSync(script,[...fixtureBlocks,...searchRequestOwnerFixture(fixtureBlocks),...liveCatalogCacheFunctions(join(dirname(source),"../.."),fixtureBlocks)].join("\n"));
+  const sourceRoot = join(dirname(source),"../..");
+  const cacheBlocks = [...fixtureBlocks, ...liveCatalogCacheFunctions(sourceRoot,fixtureBlocks)];
+  writeFileSync(script,[...cacheBlocks,...searchCatalogContextFunctions(sourceRoot,cacheBlocks)].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
