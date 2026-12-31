@@ -188,7 +188,11 @@ sub CheckVodPageSettingsHandoff()
         if mode = "hosted" then host.librarySignalOwner = receiver
         host.hosted = mode <> "legacy"
         host.supportsSettings = true : host.showSettings = false : receiver.showSettings = false
-        m.NAV = [{id:"vod"}, {id:"settings"}]
+        m.NAV = [{id:"vod",vodCol:76177}, {id:"settings"}]
+        m.categories = [{tag:"Drama"}] : m.catIdx = 0
+        m.fixturePortalContextInvalid = false
+        m.vodPageCache = invalid : m.seriesMode = false
+        m.vodPageRequestOwner = invalid
         m.region = "nav" : m.navIdx = 0 : m.navCursor = 1
         m.gridState = "ready" : m.gridIdx = 1 : m.rowOffset = 1
         m.items = ["first", "retained"] : m.rawItems = m.items
@@ -196,7 +200,12 @@ sub CheckVodPageSettingsHandoff()
         m.vodFailedPage = invalid : m.vodRetryInFlight = false
         prior = {serial:4,control:"RUN",IsSameNode:SameSettingsSignalNode,UnobserveField:UnobserveSearchField}
         m.itemTask = prior : m.searchTask = invalid
-        m.top = {scene:host,GetScene:FixtureScene}
+        m.top = {serial:99,scene:host,GetScene:FixtureScene,IsSameNode:SameSettingsSignalNode,RemoveChild:DetachSettingsPageOwner,removed:0}
+        if UsesCatalogPageOwner()
+            m.itemTask = invalid
+            m.vodPageRequestOwner = MakeSettingsPageOwner(prior, CurrentVodPageIdentity(2), m.top)
+            pageOwner = m.vodPageRequestOwner
+        end if
         m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
         m.settingsScreen = {visible:true, serial:17, IsSameNode:SameSettingsSignalNode}
         EnterContent()
@@ -204,11 +213,60 @@ sub CheckVodPageSettingsHandoff()
         if mode = "hosted" or mode = "legacy"
             OnSettingsAction({value:"close",GetData:EventData,owner:m.settingsScreen,GetRoSGNode:SearchEventNode})
             expectedSignal = (mode = "hosted" and receiver.showSettings and not host.showSettings) or (mode = "legacy" and host.showSettings and not receiver.showSettings)
-            check_value(mode + " accepts Settings and retires page for exact retry", true, retained and expectedSignal and m.itemTask = invalid and prior.control = "STOP" and not m.vodLoadingMore and m.vodFailedPage = 2 and m.homeScreen.focusCount = 1)
+            ownerRetired = m.itemTask = invalid
+            if UsesCatalogPageOwner()
+                ownerRetired = ownerRetired and m.vodPageRequestOwner = invalid and pageOwner.parent = invalid and pageOwner.detached.Count() = 2 and pageOwner.detached[0] = "rawResp" and pageOwner.detached[1] = "error" and m.top.removed = 1
+            end if
+            check_value(mode + " accepts Settings and retires page for exact retry", true, retained and expectedSignal and ownerRetired and prior.control = "STOP" and not m.vodLoadingMore and m.vodFailedPage = 2 and m.homeScreen.focusCount = 1)
         else
             stillOwned = false
             if m.itemTask <> invalid then stillOwned = m.itemTask.IsSameNode(prior)
+            if UsesCatalogPageOwner()
+                stillOwned = m.vodPageRequestOwner <> invalid and m.vodPageRequestOwner.IsSameNode(pageOwner) and pageOwner.parent <> invalid and pageOwner.detached.Count() = 0 and m.itemTask = invalid and pageOwner.ticket.page = 2
+            end if
             check_value(mode + " rejected Settings preserves current VOD page", true, retained and stillOwned and prior.control = "RUN" and m.vodLoadingMore and m.vodFailedPage = invalid and m.pendingVodPage = 2 and not host.showSettings and not receiver.showSettings)
         end if
     end for
+    if UsesCatalogPageOwner() then CheckSettingsPageOwnerRejection(pageOwner)
+end sub
+
+function MakeSettingsPageOwner(task as Object, ticket as Object, parent as Object) as Object
+    ' Doble explícito del nodo, no del propietario Home ni de sus validaciones.
+    return {serial:task.serial,ticket:ticket,transport:task,parent:parent,detached:[],CallFunc:SettingsPageOwnerCall,GetParent:SettingsPageParent,IsSameNode:SameSettingsSignalNode,UnobserveField:DetachSettingsPageObserver}
+end function
+function SettingsPageParent() as Dynamic
+    return m.parent
+end function
+sub DetachSettingsPageObserver(field as String)
+    m.detached.Push(field)
+end sub
+sub DetachSettingsPageOwner(owner as Object)
+    if owner.parent = invalid then return
+    m.removed++
+    owner.parent = invalid
+end sub
+function SettingsPageOwnerCall(name as String, completed = false as Boolean) as Dynamic
+    if name = "GetCatalogPageRequest" then return m.ticket
+    if name = "RetireCatalogPageRequest"
+        if m.transport <> invalid and not completed then m.transport.control = "STOP"
+        m.transport = invalid
+        m.ticket = invalid
+        return true
+    end if
+    return invalid
+end function
+
+sub CheckSettingsPageOwnerRejection(retired as Object)
+    check_value("Retired VOD terminal after Settings cannot mutate the retained page", true, TakeVodPageOwner({owner:retired,GetRoSGNode:SearchEventNode}) = invalid and m.items[1] = "retained")
+    m.pendingVodPage = 2 : m.vodLoadingMore = true
+    task = {serial:45,control:"RUN"}
+    successor = MakeSettingsPageOwner(task, CurrentVodPageIdentity(2), m.top)
+    m.vodPageRequestOwner = successor
+    check_value("Retired node cannot consume a successor page", true, TakeVodPageOwner({owner:retired,GetRoSGNode:SearchEventNode}) = invalid and m.vodPageRequestOwner.IsSameNode(successor) and task.control = "RUN")
+    ' Modelar la notificación terminal del nodo: el Task interno ya se retiró.
+    successor.transport = invalid
+    m.fixturePortalContextInvalid = true
+    result = TakeVodPageOwner({owner:successor,GetRoSGNode:SearchEventNode})
+    check_value("Context replacement cannot publish the old VOD page or retain its rows", true, result = invalid and m.vodPageRequestOwner = invalid and successor.parent = invalid and successor.detached.Count() = 2 and not m.vodLoadingMore and m.items.Count() = 0 and m.vodFailedPage = invalid)
+    m.fixturePortalContextInvalid = false
 end sub

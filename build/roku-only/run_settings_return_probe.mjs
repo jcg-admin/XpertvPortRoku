@@ -32,6 +32,21 @@ if (phase !== "red") {
     code.push(match[0]);
   }
 }
+// El arnés conserva el transporte Live histórico, pero usa las fronteras
+// productivas de CatalogScreen para los casos VOD cuando están disponibles.
+const usesCatalogPageOwner = app.includes("sub RetireVodPageOwner(");
+code.push(`function UsesCatalogPageOwner() as Boolean\nreturn ${usesCatalogPageOwner}\nend function`);
+if (usesCatalogPageOwner) {
+  const adapter = readFileSync(join(dirname(source), "VodPageRequestOwnerAdapter.brs"), "utf8");
+  for (const name of ["CurrentVodPageIdentity", "VodPageIdentityMatches", "TakeVodPageOwner",
+                     "RetireVodPageOwner", "CurrentVodPageCacheKey", "IsHomeShelf", "FinishVodPageFailure",
+                     "CurrentVodPageTicket", "ReleaseVodPageRequestOwner"]) {
+    const body = ["CurrentVodPageTicket", "ReleaseVodPageRequestOwner"].includes(name) ? adapter : app;
+    const match = body.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
+    assert.ok(match, name);
+    code.push(match[0]);
+  }
+}
 const cachePolicy = app.match(/^function StoreCatalogCacheEntry\([^\r\n]*\)[\s\S]*?^end function/m);
 if (cachePolicy) code.push(cachePolicy[0]);
 const settingsSignal = app.match(/^(sub RequestHomeSettings|function ResolveHomeSettingsOwner|function ResolveHomeSignalOwner)\([^\n]*\)[\s\S]*?^end (sub|function)/m);
@@ -63,7 +78,7 @@ try {
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : phase === "hosted-settings" ? 32 : 22);
+  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : phase === "hosted-settings" ? (usesCatalogPageOwner ? 35 : 32) : 22);
   const count = observed.filter((row) => row === "FAIL").length;
   assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" || phase === "live-settings-red" ? 2 : 0);
   console.log(`SUMMARY ${phase} ${observed.length - count} PASS ${count} FAIL`);
