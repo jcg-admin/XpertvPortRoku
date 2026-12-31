@@ -1,0 +1,46 @@
+/** Ejecuta transporte de ficha/temporada real y frontera Home sin Roku. */
+import assert from "node:assert/strict";
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+import {runDirectedBrs} from "./directed_brs.mjs";
+const [source,brs,phase="green"]=process.argv.slice(2);
+assert.ok(["green","red"].includes(phase));
+const read=path=>readFileSync(join(source,path),"utf8");
+const home=read("components/HomeScreen/HomeScreen.brs");
+const transport=read("components/CatalogScreen/CatalogScreen.brs");
+const adapter=read("components/HomeScreen/VodPageRequestOwnerAdapter.brs");
+assert.doesNotMatch(home,/Api_OpTask\("filter"/);
+assert.match(adapter,/CreateChild\("CatalogScreen"\)/);
+assert.match(adapter,/CallFunc\("RetireCatalogPageRequest",completed\)/);
+const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"))[0];
+const scope=read("source/WatchPersistence/WatchPersistenceContext.brs");
+const checks=["WatchContextId","IsWatchScope"].map(n=>routine(scope,n));
+const fixture=name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
+const root=mkdtempSync(join(tmpdir(),"xpr-catalog-page-identity-"));
+function verify(script,expected,failures=0) {
+ const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
+ assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+ process.stdout.write(result.stdout);
+ assert.equal(result.stdout.match(/^FAIL /gm)?.length ?? 0,failures);
+ assert.equal(result.stdout.match(/^PASS /gm)?.length,expected);
+}
+try{
+ const script=join(root,"probe.brs");
+ const bound=transport.replace(/(not |if )CatalogPageContextCurrent\(/g,"$1m.CatalogPageContextCurrent(")
+ .replace(/= (CurrentWatchScope|CurrentPortalCatalogContext)\(/g,"= m.$1(")
+ .replace(/= Api_OpTask\(/g,"= m.Api_OpTask(")
+ .replace(/^\s+RetireCatalogPageRequest\(\)/gm,"        m.RetireCatalogPageRequest()")
+ .replace(/not TakeCatalogPageTransport\(/g,"not m.TakeCatalogPageTransport(");
+ const common=fixture("CatalogScreenOwnerFixture.brs").split("function PageTicket")[0];
+ let bridge=fixture("CatalogScreenBridgeFixture.brs").split("sub Main()")[0];
+ bridge=bridge.replace('if name="GetCatalogPageRequest" then return m.GetCatalogPageRequest()', 'if name="GetCatalogPageRequest"\n if m.noTerminalGetter=true and m.requestState="finished" then return invalid\n return m.GetCatalogPageRequest()\n end if')
+ .replace('return section="vod"','return section="vod" or section="anime"')
+ .replace('owner.top=owner','owner.top=owner\n owner.watchScope=m.homeScope')
+ .replace('function CurrentVodPageCacheKey() as Dynamic\n    return invalid','function CurrentVodPageCacheKey() as Dynamic\n    return m.cacheKey')
+ .replace('m.providerContext="provider" : m.watchScope=invalid','m.providerContext="provider" : m.watchScope=invalid : m.cacheKey=invalid')
+ .replace('owner.parent=invalid','owner.parent=invalid\n if m.replaceOnDetach=true\n    m.homeState.pendingVodPage=2\n    m.homeState.vodPageRequestGeneration++\n    m.homeState.vodPageRequestOwner=FixtureTask("successor")\n end if');
+ const names=["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches","SetGridError"];
+ writeFileSync(script,[bound,adapter,...names.map(n=>routine(home,n)),...checks,routine(read("source/ChannelUtilities.brs"),"SafeStr"),common,bridge,fixture("CatalogPageIdentityFixture.brs"),fixture("check_value.brs")].join("\n"));
+ verify(script,phase==="red"?9:28,phase==="red"?19:0);
+} finally {rmSync(root,{recursive:true,force:true});}

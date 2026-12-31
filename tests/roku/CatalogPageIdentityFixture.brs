@@ -1,0 +1,65 @@
+sub Main()
+    m.failures=0
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner : task=owner.transportTask
+    owner.noTerminalGetter=true
+    owner.OnCatalogPageTransportResponse(Reply(task,"owned"))
+    ticket=TakeVodPageOwner(Reply(owner,owner.rawResp))
+    check_value("Terminal owner retains accepted Home ticket without getter round trip",true,ticket<>invalid and ticket.page=1 and ticket.columnId=76177 and m.failure="")
+    PreparePageHome()
+    LoadVodPage(1)
+    copy=CurrentVodPageTicket()
+    copy.tag="altered"
+    check_value("Home getter returns only a copy of its immutable ticket",true,CurrentVodPageTicket().tag="Drama")
+    for each cause in ["section","column","tag","page","scope","provider","cache"]
+        PreparePageHome()
+        m.watchScope="v1:"+String(64,"a")
+        m.top.homeScope=m.watchScope
+        m.cacheKey="cache-a"
+        LoadVodPage(1)
+        owner=m.vodPageRequestOwner
+        if owner<>invalid
+            if cause="section" then m.NAV[0].id="anime"
+            if cause="column" then m.NAV[0].vodCol=76180
+            if cause="tag" then m.categories[0].tag="Other"
+            if cause="page" then m.pendingVodPage=2
+            if cause="scope" then m.watchScope="v1:"+String(64,"b")
+            if cause="provider" then m.providerContext="other"
+            if cause="cache" then m.cacheKey="cache-b"
+            ticket=TakeVodPageOwner(Reply(owner,"stale"))
+        else
+            ticket="missing owner"
+        end if
+        check_value("Changed "+cause+" remains rejected",true,ticket=invalid and m.failure="context_changed")
+        expected=cause
+        if cause="tag" then expected="category"
+        check_value("Mismatch class is fixed for "+cause,expected,m.vodPageIdentityMismatch)
+    end for
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.watchScope="v1:"+String(64,"a")
+    m.cacheKey="new-scope-cache"
+    ticket=TakeVodPageOwner(Reply(owner,"old direct response"))
+    check_value("Late local scope establishment rejects old direct response without new transport",true,ticket=invalid and m.failure="context_changed" and m.vodPageIdentityMismatch="scope" and m.top.children.Count()=1 and m.vodPageRequestOwner=invalid)
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.top.homeState=m
+    m.top.replaceOnDetach=true
+    ticket=TakeVodPageOwner(Reply(owner,"old"))
+    check_value("Retirement cannot turn old callback into successor failure",true,ticket=invalid and m.failure="" and m.pendingVodPage=2 and m.vodPageRequestOwner<>invalid)
+    for each kind in ["ticket","identity","section","column","category","page","scope","provider","cache"]
+        m.vodPageIdentityMismatch=kind
+        SetGridError("filter","context_changed")
+        check_value("Known mismatch renders bounded reason and consumes it",true,Instr(1,m.errorDetail,"(")>0 and m.vodPageIdentityMismatch=invalid)
+    end for
+    m.vodPageIdentityMismatch="SECRET://fixture.invalid"
+    SetGridError("filter","context_changed")
+    check_value("Unknown mismatch never appears in error text","Catálogo: La solicitud ya no corresponde a esta vista. Vuelve a intentarlo.",m.errorDetail)
+    print "FAILURES=";m.failures
+end sub
+
+sub RenderGrid()
+end sub

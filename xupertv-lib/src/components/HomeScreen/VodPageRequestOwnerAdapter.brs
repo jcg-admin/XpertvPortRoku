@@ -34,6 +34,11 @@ sub ReleaseVodPageRequestOwner(owner as Object, completed = false as Boolean)
 end sub
 
 function CurrentVodPageTicket() as Dynamic
-    if m.vodPageRequestOwner = invalid then return invalid
-    return m.vodPageRequestOwner.CallFunc("GetCatalogPageRequest")
+    owner = m.vodPageRequestOwner
+    bound = m.vodPageRequestBinding
+    if owner = invalid or bound = invalid or not owner.IsSameNode(bound.owner) then return invalid
+    if bound.ticket.generation <> m.vodPageRequestGeneration then return invalid
+    ticket = {}
+    ticket.Append(bound.ticket)
+    return ticket
 end function

@@ -349,6 +349,21 @@ sub SetGridError(context as String, detail as Dynamic)
         message = "No se pudo iniciar la consulta del catálogo. Vuelve a intentarlo."
     else if code = "context_changed"
         message = "La solicitud ya no corresponde a esta vista. Vuelve a intentarlo."
+        if context = "filter"
+            stage = ""
+            reason = m.vodPageIdentityMismatch
+            if reason = "ticket" then stage = "solicitud"
+            if reason = "identity" then stage = "vista"
+            if reason = "section" then stage = "sección"
+            if reason = "column" then stage = "catálogo"
+            if reason = "category" then stage = "categoría"
+            if reason = "page" then stage = "página"
+            if reason = "scope" then stage = "ámbito local"
+            if reason = "provider" then stage = "proveedor"
+            if reason = "cache" then stage = "caché"
+            if stage <> "" then message = "La solicitud ya no corresponde a esta vista (" + stage + "). Vuelve a intentarlo."
+            m.vodPageIdentityMismatch = invalid
+        end if
     else if serverFailure
         message = "El servicio devolvió un error HTTP " + Right(code,3) + ". Vuelve a intentarlo más tarde."
     else if code = "http_401" or code = "http_403"
@@ -1008,15 +1023,37 @@ function CurrentVodPageIdentity(page as Dynamic) as Dynamic
     if Type(cat.tag) <> "String" and Type(cat.tag) <> "roString" then return invalid
     return {sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext,cacheKey:CurrentVodPageCacheKey()}
 end function
-function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic) as Boolean
-    if ticket = invalid then return false
-    current = CurrentVodPageIdentity(page)
-    if current = invalid then return false
-    return ticket.sectionId = current.sectionId and ticket.columnId = current.columnId and ticket.tag = current.tag and ticket.page = current.page and ticket.scope = current.scope and ticket.catalogContext = current.catalogContext and ticket.cacheKey = current.cacheKey
+function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic, reason = invalid as Dynamic) as Boolean
+    mismatch = ""
+    if Type(ticket) <> "roAssociativeArray"
+        mismatch = "ticket"
+    else
+        current = CurrentVodPageIdentity(page)
+        if current = invalid
+            mismatch = "identity"
+        else if ticket.sectionId <> current.sectionId
+            mismatch = "section"
+        else if ticket.columnId <> current.columnId
+            mismatch = "column"
+        else if ticket.tag <> current.tag
+            mismatch = "category"
+        else if ticket.page <> current.page
+            mismatch = "page"
+        else if ticket.scope <> current.scope
+            mismatch = "scope"
+        else if ticket.catalogContext <> current.catalogContext
+            mismatch = "provider"
+        else if ticket.cacheKey <> current.cacheKey
+            mismatch = "cache"
+        end if
+    end if
+    if reason <> invalid then reason.code = mismatch
+    return mismatch = ""
 end function
 sub RetireVodPageOwner(completed = false as Boolean)
     owner = m.vodPageRequestOwner
     m.vodPageRequestOwner = invalid
+    m.vodPageRequestBinding = invalid
     if owner = invalid then return
     owner.UnobserveField("rawResp")
     owner.UnobserveField("error")
@@ -1028,8 +1065,13 @@ function TakeVodPageOwner(event as Object) as Dynamic
     sender = event.GetRoSGNode()
     if sender = invalid or not owner.IsSameNode(sender) then return invalid
     ticket = CurrentVodPageTicket()
+    generation = m.vodPageRequestGeneration
     RetireVodPageOwner(true)
-    if not VodPageIdentityMatches(ticket,m.pendingVodPage)
+    ' El retiro puede activar callbacks; nunca modificar un sucesor.
+    if m.vodPageRequestOwner <> invalid or generation <> m.vodPageRequestGeneration then return invalid
+    reason = {}
+    if not VodPageIdentityMatches(ticket,m.pendingVodPage,reason)
+        m.vodPageIdentityMismatch = reason.code
         FinishVodPageFailure("context_changed")
         return invalid
     end if
@@ -1041,6 +1083,7 @@ sub LoadVodPage(page as Integer)
     active = CurrentVodPageTicket()
     if m.vodLoadingMore and VodPageIdentityMatches(active,page) then return
     RetireVodPageOwner()
+    m.vodPageIdentityMismatch = invalid
     m.pendingVodPage = page
     m.vodLoadingMore = true
     ticket = CurrentVodPageIdentity(page)
@@ -1053,6 +1096,10 @@ sub LoadVodPage(page as Integer)
         FinishVodPageFailure("catalog_owner_unavailable")
         return
     end if
+    ' El propietario aceptó el ticket; Home conserva su copia inmutable.
+    accepted = {}
+    accepted.Append(ticket)
+    m.vodPageRequestBinding = {owner:owner,ticket:accepted}
     m.vodPageRequestOwner = owner
     responseObserved = owner.ObserveField("rawResp","OnVodPageResp")
     errorObserved = owner.ObserveField("error","OnVodPageError")
