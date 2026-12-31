@@ -597,6 +597,7 @@ end function
 
 sub ShowHistorySearchSuggestions(target as Dynamic)
     scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
     if not IsWatchScope(scope) or m.historySearchDialog <> invalid then return
     terms = HistorySearchSuggestions()
     if terms.Count() = 0 then return
@@ -617,7 +618,13 @@ sub ShowHistorySearchSuggestions(target as Dynamic)
         dlg.UnobserveField("wasClosed")
         return
     end if
-    m.historySearchDialog = {dialog:dlg,scope:scope,origin:m.navIdx,target:target,terms:terms}
+    if scope <> CurrentWatchScope() or catalogContext <> CurrentPortalCatalogContext()
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        ShowUiNotice("La conexión cambió. Vuelve a buscar.")
+        return
+    end if
+    m.historySearchDialog = {dialog:dlg,scope:scope,catalogContext:catalogContext,origin:m.navIdx,target:target,terms:terms}
     scene.dialog = dlg
 end sub
 
@@ -648,8 +655,12 @@ sub OnHistorySearchSuggestionEvent(event as Object)
         if (Type(selected) = "Integer" or Type(selected) = "roInt") and selected >= 0 and selected < owner.terms.Count() then term = owner.terms[selected]
     end if
     RetireHistorySearchSuggestions()
-    if owner.scope <> CurrentWatchScope() or owner.origin <> m.navIdx then return
+    if owner.origin <> m.navIdx or m.top.visible <> true then return
     m.top.SetFocus(true)
+    if owner.scope <> CurrentWatchScope() or owner.catalogContext <> CurrentPortalCatalogContext()
+        ShowUiNotice("La conexión cambió. Vuelve a buscar.")
+        return
+    end if
     if term = invalid then return
     if owner.target <> invalid
         if owner.target < 0 or owner.target >= m.NAV.Count() then return
