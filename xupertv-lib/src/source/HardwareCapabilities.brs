@@ -173,7 +173,13 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
         if family = false then return invalid
         return true
     end if
-    if mainProfile = false and mainTenProfile = false then return false
+    if mainProfile = false and mainTenProfile = false
+        ' Los sondeos corresponden a niveles concretos (4.1 y 5.1).
+        ' Sin nivel efectivo de la fuente, no descartar toda la resolución
+        ' por una consulta específica ni sustituir una respuesta general.
+        if family = false then return false
+        return invalid
+    end if
     return invalid
 end function
 function Hardware_DescribeDeclaredMedia(data as Dynamic, info as Object) as Object

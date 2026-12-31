@@ -38,5 +38,16 @@ sub Main()
         check_value("Consistent rejected HEVC answers remain rejected", false, Hardware_VariantSupported({hevc:false,hevcMain4k:false,hevcMain10:false}, hevc, 2160))
         check_value("Unrelated declared codec does not inherit HEVC uncertainty", true, Hardware_VariantSupported({avc:true,hevc:false,hevcMain4k:true,hevcMain10:true}, "H.264/AVC", 1080))
     end if
+    if CheckHevcLevelEvidence()
+        hevc = "H.265/HEVC"
+        hd = {hevc:true,hevcMain1080:false,hevcMain10At1080:false}
+        uhd = {hevc:true,hevcMain4k:false,hevcMain10:false}
+        check_value("Rejected HD level probes do not deny every HEVC HD source", invalid, Hardware_VariantSupported(hd,hevc,1080))
+        check_value("Rejected UHD level probes do not deny every HEVC UHD source", invalid, Hardware_VariantSupported(uhd,hevc,2160))
+        check_value("Absent family evidence and rejected HD probes remain unknown", invalid, Hardware_VariantSupported({hevcMain1080:false,hevcMain10At1080:false},hevc,1080))
+        check_value("Absent family evidence and rejected UHD probes remain unknown", invalid, Hardware_VariantSupported({hevcMain4k:false,hevcMain10:false},hevc,2160))
+        check_value("General denial and rejected exact probes still deny the variant", false, Hardware_VariantSupported({hevc:false,hevcMain1080:false,hevcMain10At1080:false},hevc,1080))
+        check_value("Documented Express resolution limit still denies UHD", false, Hardware_VariantSupported({model:"3900RW",hevc:true,hevcMain4k:false,hevcMain10:false},hevc,2160))
+    end if
     print "FAILURES=";m.failures
 end sub
