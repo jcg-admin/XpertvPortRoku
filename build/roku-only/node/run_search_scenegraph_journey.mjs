@@ -1,0 +1,112 @@
+/** Recorrido compuesto con nodos reales de brs, sin red ni permisos Roku. */
+import assert from "node:assert/strict";
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+import {runDirectedBrs} from "./directed_brs.mjs";
+
+const [source,brs]=process.argv.slice(2);
+const read=path=>readFileSync(join(source,path),"utf8");
+const routine=(body,name)=>{
+  const match=body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
+  assert.ok(match,name); return match[0];
+};
+const collect=(path,names)=>names.map(name=>routine(read(path),name));
+const home=collect("components/HomeScreen/HomeScreen.brs",[
+ "EnterContent","ShowSearchDialog","OnSearchText","OnSearchButton","OnSearchClosed",
+ "CommitSearchDialogTerm","ApplyVodFilter","IsLocked","HasPlayableEpisodeId",
+ "IsVodFilterContext","IsVodSection","IsHomeShelf","ItemCode"
+]).map(src=>src.replace(/CreateObject\("roSGNode",\s*"KeyboardDialog"\)/g,'CreateObject("roSGNode","FixtureKeyboard")')
+ .replace(/m\.top\.GetScene\(\)/gi,"m.fixtureScene"));
+const catalog=collect("components/HomeScreen/SearchCatalog.brs",[
+ "SearchViewContextChanged","RetireSearchTask","TakeOwnedSearchTask","RunSearch","LoadSearchPage",
+ "OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","OnSearchErr","FinishSearchPageFailure",
+ "SearchRowKey","MergeSearchPageRows"
+]);
+const helpers=[
+ ...collect("source/ChannelUtilities.brs",["SafeStr"]),
+ ...collect("source/VisualTheme.brs",["Tern"]),
+ ...collect("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId","IsWatchScope"]),
+ ...collect("source/ProtocolAndParentalControls.brs",["HasVodSeasonRestrictionShape"]),
+ ...collect("source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed","VodCatalogRowContextAllowed","IsMergeableVodRow","MergeVodPageRows"])
+];
+const api=collect("components/PortalService/PortalApi.brs",["Api_ParseOp","Api_ReadReturnCode"]);
+const fixture=readFileSync(new URL("../../../tests/roku/SearchSceneGraphJourneyFixture.brs",import.meta.url),"utf8");
+const root=mkdtempSync(join(tmpdir(),"xpr-search-journey-"));
+try {
+ const write=(path,data)=>writeFileSync(join(root,path),data);
+ mkdirSync(join(root,"components"));mkdirSync(join(root,"source"));
+ write("manifest","title=Search Journey Fixture\n");
+ const provider=`
+function CurrentPortalCatalogContext() as Dynamic
+ return "fixture-provider"
+end function
+function CurrentWatchScope() as Dynamic
+ return invalid
+end function
+function Api_OpTask(op as String,args as Object) as Dynamic
+ if op <> "search" or args.value <> "movie" or args.page <> 1 then return invalid
+ task=CreateObject("roSGNode","FixturePortalTask")
+ m.global.fixtureTask=task
+ return task
+end function
+function FixtureResponse(mode as String) as String
+ data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Movie"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Series"}]}}
+ if mode="partial" then data.seriesResult={seriesList:"malformed"}
+ return FormatJson({returnCode:"0",data:data})
+end function
+`;
+ write("source/ProviderFixture.brs",provider);
+ write("components/HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="ExecuteSearch"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/></component>');
+ write("components/HomeProbe.brs",[...home,...catalog,...helpers,...api,read("components/HomeScreen/SearchRequestOwnerAdapter.brs"),fixture].join("\n"));
+ const xml=read("components/SearchScreen/SearchScreen.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/SearchScreen.brs"/></component>');
+ write("components/SearchScreen.xml",xml);
+ write("components/SearchScreen.brs",read("components/SearchScreen/SearchScreen.brs"));
+ write("components/FixtureKeyboard.xml",'<component name="FixtureKeyboard" extends="Group"><interface><field id="title" type="string"/><field id="buttons" type="array"/><field id="text" type="string"/><field id="buttonSelected" type="integer" alwaysNotify="true"/><field id="close" type="boolean" onChange="CloseKeyboard"/><field id="wasClosed" type="boolean" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureKeyboard.brs"/></component>');
+ write("components/FixtureKeyboard.brs",'sub CloseKeyboard()\n if m.top.close then m.top.wasClosed=true\nend sub\n');
+ write("components/FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
+ write("components/FixturePortalTask.brs",`sub OnControl()
+ if m.top.control <> "RUN" then return
+ mode=m.global.fixtureMode
+ if mode="retired" then return
+ if mode="error"
+    m.top.error="offline"
+ else
+    m.top.rawResp=FixtureResponse(mode)
+ end if
+end sub
+`);
+ write("source/Main.brs",`sub Main()
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog"]
+    scene=CreateObject("roSGNode","Scene")
+    home=scene.CreateChild("HomeProbe")
+    print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
+ end for
+end sub
+`);
+ const result=runDirectedBrs(brs,["-r",root,join(root,"source/Main.brs")],{encoding:"utf8",timeout:20000});
+ assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
+ assert.equal(result.stderr,"");
+ const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
+ assert.equal(rows.length,6,result.stdout);
+ for(const row of rows){
+   assert.equal(row.failed,undefined);
+   assert.equal(row.dialogRetired,true,row.mode);
+   assert.equal(row.taskRetired,true,row.mode);
+   assert.equal(row.children,0,row.mode);
+   if(row.mode==="valid"){
+     assert.equal(row.state,"ready");assert.equal(row.page,1);
+     assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
+     assert.equal(row.failedPage,false);assert.equal(row.partial,false);
+   }else if(row.mode==="partial"){
+     assert.deepEqual(row.renderedIds,["movie-one"]);
+     assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
+   }else{
+     assert.deepEqual(row.renderedIds,[]);
+     assert.equal(row.state,row.mode==="error"?"error":row.mode==="retired"?"loading":"ready");
+   }
+   assert.equal(row.allocated,!["cancel","stale-dialog"].includes(row.mode));
+   if(row.mode==="retired") assert.equal(row.stopped,true);
+   console.log("PASS SceneGraph search "+row.mode);
+ }
+}finally{rmSync(root,{recursive:true,force:true});}

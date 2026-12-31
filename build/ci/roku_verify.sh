@@ -261,6 +261,7 @@ run_directed run_home_continue_watching remove-progress
 run_directed run_home_progress_readback green
 run_directed run_home_continue_watching overview-options-green
 run_directed run_search_screen_owner green
+run_directed run_search_scenegraph_journey green
 run_directed run_search_navigation_restore green
 run_directed run_search_navigation_restore provider-context-green
 run_directed run_search_navigation_restore inflight
