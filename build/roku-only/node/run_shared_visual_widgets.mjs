@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica geometría y adaptación de los widgets compartidos con nodos sintéticos. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -14,7 +15,7 @@ function extract(code, name) {
 assert.match(read("LoadingIndicator/LoadingIndicator.brs"),
   /poster\.ObserveField\("loadStatus", "OnSpinnerArtworkReady"\)/,
   "Artwork callback is wired to the native BusySpinner poster");
-const settings = read("SettingsScreen.xml");
+const settings = readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 const setup = read("SetupScreen.xml");
 const setupSpinner = setup.match(/<LoadingIndicator id="setupSpinner"[^>]*>/)?.[0];
 assert.ok(setupSpinner, "Setup uses shared sized LoadingIndicator");

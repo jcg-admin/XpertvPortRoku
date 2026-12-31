@@ -351,7 +351,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_settings_connection.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] &&
-        [ -f "${3%/components/SettingsScreen.brs}/fixture-staged" ] || exit 2
+        [ -f "${3%/components/SettingsScreen/SettingsScreen.brs}/fixture-staged" ] || exit 2
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_vod_detail_loading.mjs)

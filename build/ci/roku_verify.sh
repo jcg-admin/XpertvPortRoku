@@ -167,7 +167,7 @@ run_directed run_live_preview_owner navigation-owner-green
 run_directed run_live_remote_navigation guide-focus-green
 run_directed run_catalog_viewport after
 run_directed run_category_rail_layout rectangular-green
-"$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen.brs" refresh
+"$node" build/roku-only/node/run_settings_connection.mjs "$brs_cli" "$work_native/source/components/SettingsScreen/SettingsScreen.brs" refresh
 run_directed run_settings_preference_lifecycle green
 run_directed run_settings_preference_lifecycle terminal-green
 run_directed run_settings_storage green

@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica persistencia real compartida, ajuste visual y acciones productivas. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -12,8 +13,8 @@ const extract = (code,name) => {
 };
 const prefPath=join(source,"source/ScreenModePreference.brs");
 assert.ok(existsSync(prefPath),"Screen preference must be shared with player");
-const settings=read("components/SettingsScreen.brs");
-const xml=read("components/SettingsScreen.xml");
+const settings=readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
+const xml=readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 const player=read("components/VideoPlayer/VideoPlayer.brs");
 assert.match(xml, /uri="pkg:\/source\/ScreenModePreference.brs"/);
 assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /uri="pkg:\/source\/ScreenModePreference.brs"/);

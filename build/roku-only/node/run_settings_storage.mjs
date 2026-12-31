@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Ejecuta los borrados productivos con resultados de registro controlados. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -8,7 +9,7 @@ import { join, resolve } from "node:path";
 const [input, second, phase] = process.argv.slice(2);
 const staged = statSync(input).isDirectory();
 const interpreter = staged ? second : input;
-const file = staged ? join(input, "components/SettingsScreen.brs") : second;
+const file = staged ? settingsMember(input,"SettingsScreen.brs") : second;
 assert.ok(["red", "green", "transaction-red", "boundary-red"].includes(phase));
 const code = readFileSync(file, "utf8");
 function routine(name) {

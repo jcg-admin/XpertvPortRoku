@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica la consulta real de Ajustes con una salida de audio simulada. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -12,7 +13,7 @@ function routines(text, names) {
   return names.map(name => text.match(new RegExp(
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"))?.[0] ?? "");
 }
-const settings = read("components/SettingsScreen.brs");
+const settings = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const hardware = read("source/HardwareCapabilities.brs");
 const fixture = path => readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-audio-capability-"));

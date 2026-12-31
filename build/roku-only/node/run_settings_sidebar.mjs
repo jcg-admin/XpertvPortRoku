@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica navegación de categorías de Ajustes con nodos sintéticos. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -5,7 +6,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
-const xml = readFileSync(join(source, "components/SettingsScreen.xml"), "utf8");
+const xml = readFileSync(settingsMember(source,"SettingsScreen.xml"), "utf8");
 const attr = (tag, key) => tag.match(new RegExp(key + '="([^"]+)"'))?.[1];
 const bounds = tag => {
   const [x,y] = JSON.parse(attr(tag,"translation"));
@@ -57,10 +58,10 @@ if (!inTitleSafe(version)) safeFailures.push("version");
 assert.ok(footer.right <= version.x,"Footer must remain separate from the version");
 assert.deepEqual(safeFailures,[],"FHD/HD title-safe controls");
 
-const code = readFileSync(join(source, "components/SettingsScreen.brs"), "utf8");
+const code = readFileSync(settingsMember(source,"SettingsScreen.brs"), "utf8");
 const names = ["onKeyEvent", "HandleSettingsActionKey", "HighlightSettings"];
 const sections = names.map(name => code.match(new RegExp("^(sub|function) "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1","m"))?.[0]).filter(Boolean);
-const helper = readFileSync(join(source, "source/SettingsOptionNavigation.brs"), "utf8");
+const helper = readFileSync(settingsMember(source,"SettingsOptionNavigation.brs"), "utf8");
 const files = ["SettingsSidebarFixture.brs", "check_value.brs"].map(name => readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"));
 const lab = mkdtempSync(join(tmpdir(),"xpr-settings-sidebar-"));
 try {

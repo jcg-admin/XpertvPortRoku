@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Ejecuta la acción productiva para intervalo de avance y retroceso. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -5,7 +6,7 @@ import {mkdtempSync, readFileSync, writeFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source, brs] = process.argv.slice(2);
-const code = readFileSync(join(source, "components/SettingsScreen.brs"), "utf8");
+const code = readFileSync(settingsMember(source,"SettingsScreen.brs"), "utf8");
 const sections = ["ActivateSeekIntervalSetting", "SettingsSeekIntervalLabel", "NextSettingsSeekInterval"].map(name => {
   const match=code.match(new RegExp("^(sub|function) "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(match,name);

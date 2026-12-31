@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica el ajuste productivo de calidad inicial y su persistencia. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -7,14 +8,14 @@ import {join} from "node:path";
 const [source, brs] = process.argv.slice(2);
 const read = path => readFileSync(join(source,path),"utf8");
 const fixture = name => readFileSync(new URL("../../../tests/roku/"+name, import.meta.url),"utf8");
-const settings = read("components/SettingsScreen.brs");
+const settings = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const routine = name => {
   const match=settings.match(new RegExp("^(sub|function) "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(match,name);
   return match[0];
 };
 const pref = read("source/VodQualityPreference.brs").replaceAll('CreateObject("roRegistrySection", "xuper_prefs")',"FakeScreenRegistry()");
-const xml = read("components/SettingsScreen.xml");
+const xml = readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 assert.match(xml, /id="opt11"/);
 assert.match(xml, /uri="pkg:\/source\/VodQualityPreference.brs"/);
 assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /uri="pkg:\/source\/VodQualityPreference.brs"/);

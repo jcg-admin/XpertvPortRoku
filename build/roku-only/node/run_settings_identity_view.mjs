@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Contrasta el texto de Ajustes con roAppInfo sintético, sin dispositivo. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -8,8 +9,8 @@ import { join, resolve } from "node:path";
 const [source, brs] = process.argv.slice(2);
 const read = (name) => readFileSync(join(source, name), "utf8");
 const fixture = (name) => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
-const xml = read("components/SettingsScreen.xml");
-const settings = read("components/SettingsScreen.brs");
+const xml = readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
+const settings = readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
 const reused = /<AppIdentityLabel id="appVersion"/.test(xml);
 if (xml.includes('id="categoryPanel7"')) {
   assert.match(xml, /id="appVersion" translation="\[1300,950\]" width="548" horizAlign="right" color="0xA4DEFFB3"/);

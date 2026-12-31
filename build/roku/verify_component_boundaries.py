@@ -30,6 +30,13 @@ BRIDGE_TASK = BRIDGE_ROOT + "/BridgeTask"
 FACTORY = BRIDGE_ROOT + "/VideoBridgeFactory.brs"
 BRIDGE_FILES = {BRIDGE_TASK + ".brs", BRIDGE_TASK + ".xml", FACTORY}
 OBSOLETE_BRIDGE_FILES = (BRIDGE_TASK_MEMBERS | BRIDGE_FACTORY_MEMBERS) - BRIDGE_FILES
+SETTINGS_ROOT = "components/SettingsScreen/"
+SETTINGS_XML = SETTINGS_ROOT + "SettingsScreen.xml"
+SETTINGS_PRIVATE = {SETTINGS_ROOT + name + ".brs" for name in (
+    "SettingsScreen", "SettingsCodecPresentation", "SettingsOptionNavigation",
+    "SettingsStoragePresentation",
+)}
+SETTINGS_FILES = SETTINGS_PRIVATE | {SETTINGS_XML}
 VISUAL_COMPONENTS = ("FocusFrame", "LoadingIndicator")
 VISUAL_OWNERS = {
     f"components/{name}/{name}.brs": f"components/{name}/{name}.xml"
@@ -100,6 +107,15 @@ def verify_component_boundaries(revision):
     if any(not regular(tables[LIB_ROOT], name) for name in PORTAL_FILES):
         raise ValueError("Missing regular PortalService member")
 
+    settings_names = {name.rsplit("/", 1)[-1].casefold() for name in SETTINGS_FILES}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in settings_names
+                    and (owner != LIB_ROOT or name not in SETTINGS_FILES)):
+                raise ValueError(f"Misplaced or duplicate SettingsScreen member: {name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in SETTINGS_FILES):
+        raise ValueError("Missing co-located SettingsScreen member")
+
     for script, declaration in VISUAL_OWNERS.items():
         name = script.rsplit("/", 1)[-1].removesuffix(".brs")
         if not all(regular(tables[LIB_ROOT], path) for path in (script, declaration)):
@@ -112,7 +128,8 @@ def verify_component_boundaries(revision):
                     raise ValueError(f"Misplaced or duplicate {name} component")
 
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
-                 **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS}}
+                 **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
+                 **{name: [] for name in SETTINGS_PRIVATE}}
     counts = {"component_xml": 0, "pkg_scripts": 0, "pkg_assets": 0, "declared_host_assets": 0}
     for owner, table in tables.items():
         component_names = {}
@@ -177,10 +194,17 @@ def verify_component_boundaries(revision):
             raise ValueError(f"Invalid {name} component declaration")
         if consumers[script] != [(LIB_ROOT, declaration)]:
             raise ValueError(f"Invalid {name} script consumer")
+    settings_node = ET.fromstring(blob(revision, LIB_ROOT + "/" + SETTINGS_XML))
+    if settings_node.get("name") != "SettingsScreen" or settings_node.get("extends") != "Group":
+        raise ValueError("Invalid SettingsScreen component declaration")
+    for private_member in SETTINGS_PRIVATE:
+        if consumers[private_member] != [(LIB_ROOT, SETTINGS_XML)]:
+            raise ValueError(f"Invalid SettingsScreen private script consumer: {private_member}")
     for private_member in PORTAL_PRIVATE:
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
     return {
+        "settings_boundary": "PASS",
         "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",
         "catalog_state_boundary": "PASS",

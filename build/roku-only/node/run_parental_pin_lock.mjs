@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica el contrato de bloqueo en la rutina de PIN productiva. */
 import assert from "node:assert/strict";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -32,7 +33,7 @@ try {
       ["components/HomeScreen/HomeScreen.brs",["OnPinVerifyButton","OnPinCreateButton"]],
       ["components/SettingsScreen.brs",["OnSettingsPinButton"]]
     ]) {
-      const body=readFileSync(join(source,file),"utf8");
+      const body=readFileSync(file==="components/SettingsScreen.brs" ? settingsMember(source,"SettingsScreen.brs") : join(source,file),"utf8");
       for (const symbol of symbols) {
         const match=body.match(new RegExp("^sub "+symbol+"\\([^\\n]*\\)[\\s\\S]*?^end sub","m"));
         assert.ok(match,symbol);

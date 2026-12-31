@@ -33,8 +33,14 @@ export function rokuHarnessURL(path, repo, {optional = false, explicit} = {}) {
   if (!relative || relative.split("/").some(part => !part || part === "." || part === "..") ||
       /[\\:\0]/.test(relative)) throw new Error("Invalid Roku package-relative path");
   const roots = sourceRoots(repo, explicit);
-  const historical = /^components\/HomeScreen\/HomeScreen\.(brs|xml)$/.test(relative)
+  let historical = /^components\/HomeScreen\/HomeScreen\.(brs|xml)$/.test(relative)
     ? [relative.replace("/HomeScreen/HomeScreen.", "/HomeScreen.")] : [];
+  const settings = /^(?:components\/SettingsScreen\/|components\/|source\/)(SettingsScreen\.(?:brs|xml)|Settings(?:CodecPresentation|OptionNavigation|StoragePresentation)\.brs)$/.exec(relative);
+  if (settings) {
+    const name = settings[1];
+    const previous = name.startsWith("SettingsScreen.") ? "components/" : "source/";
+    historical = ["components/SettingsScreen/" + name, previous + name].filter(candidate=>candidate!==relative);
+  }
   const candidates = relative === "manifest" && roots.length === 2 ? roots.slice(0, 1) : roots;
   const paths = candidates.flatMap(root => [relative, ...historical].map(name => join(root, name))).filter(isFile);
   if (paths.length === 1) return pathToFileURL(paths[0]);

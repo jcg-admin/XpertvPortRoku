@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Reproduce la renovación de contexto con Ajustes abierto usando fuentes productivas. */
 import assert from "node:assert/strict";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -27,7 +28,7 @@ try {
     ...components.map(name=>routine(scene,name)),
     read("source/SceneOverlayNavigation.brs"),
     routine(read("components/HomeScreen/HomeScreen.brs"),"RetirePlaybackContext"),
-    routine(read("components/SettingsScreen.brs"),"SetRuntimeDiagnostic"),
+    routine(readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8"),"SetRuntimeDiagnostic"),
     read("source/SettingsConnectionPresentation.brs"),
     fixture("SceneContextDiagnosticTests.brs"),fixture("check_value.brs"),
   ].join("\n"));

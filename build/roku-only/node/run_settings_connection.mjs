@@ -1,3 +1,4 @@
+import {settingsMember, settingsSourceRoot} from "./settings_source_locator.mjs";
 /** Ejecuta el callback de Ajustes con nodos y roDeviceInfo sintéticos. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -16,10 +17,10 @@ if (code.includes("sub RetireBridgePing(")) {
   bodies.push(code.match(/^sub RetireBridgePing\(\)[\s\S]*?^end sub/m)?.[0]);
 }
 if (code.includes("BuildSettingsCodecGuidance(")) {
-  bodies.push(readFileSync(join(dirname(file), "../source/SettingsCodecPresentation.brs"), "utf8"));
+  bodies.push(readFileSync(settingsMember(settingsSourceRoot(file),"SettingsCodecPresentation.brs"), "utf8"));
 }
 if (code.includes("BuildSettingsConnectionPresentation(")) {
-  bodies.push(readFileSync(join(dirname(file), "../source/SettingsConnectionPresentation.brs"), "utf8"));
+  bodies.push(readFileSync(join(settingsSourceRoot(file), "source/SettingsConnectionPresentation.brs"), "utf8"));
 }
 if (phase === "refresh") {
   bodies.push(code.match(/^sub ActivateSetting\(\)[\s\S]*?^end sub/m)?.[0]);

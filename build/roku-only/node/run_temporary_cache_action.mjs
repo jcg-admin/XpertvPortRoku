@@ -1,3 +1,4 @@
+import {settingsMember} from "./settings_source_locator.mjs";
 /** Verifica el contrato real de la limpieza selectiva y la presentación. */
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -9,8 +10,8 @@ assert.ok(["red","green"].includes(phase));
 const cachePath=join(source,"components/HomeScreen/TemporaryCatalogCache.brs");
 if(phase==="red") assert.ok(existsSync(cachePath),"No existe un dueño de limpieza selectiva");
 const cache=readFileSync(cachePath,"utf8");
-const settings=readFileSync(join(source,"components/SettingsScreen.brs"),"utf8");
-const xml=readFileSync(join(source,"components/SettingsScreen.xml"),"utf8");
+const settings=readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8");
+const xml=readFileSync(settingsMember(source,"SettingsScreen.xml"),"utf8");
 const scene=readFileSync(join(source,"components/MainScene.brs"),"utf8");
 assert.match(xml,/id="opt13" text="Limpiar caché temporal"/);
 assert.match(scene,/CallFunc\("ClearTemporaryCatalogCache", scope\)/);
