@@ -123,6 +123,7 @@ RUNNERS = (
     ("run_retained_viewport_lifecycle.mjs", "green"),
     ("run_retained_episode_list.mjs", "green"),
     ("run_retained_episode_list.mjs", "retained-identity-green"),
+    ("run_retained_episode_list.mjs", "retained-dialog-green"),
     ("run_composite_vod_journey.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "green"),
     ("run_vod_episode_navigation.mjs", "near-end-green"),

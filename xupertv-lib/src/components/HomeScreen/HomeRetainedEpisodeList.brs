@@ -108,16 +108,29 @@ sub OnRetainedEpisodeListAction(event as Object)
     owner = m.vodRetainedEpisodeList
     sender = event.GetRoSGNode()
     if owner = invalid or sender = invalid or not owner.dialog.IsSameNode(sender) then return
-    if event.GetField() = "wasClosed" and event.GetData() <> true then return
+    field = event.GetField()
+    selected = event.GetData()
+    if field = "wasClosed"
+        if selected <> true then return
+    else if field = "buttonSelected"
+        if (Type(selected) <> "Integer" and Type(selected) <> "roInt") then return
+        if selected < 0 or selected >= owner.actions.Count() then return
+    else
+        return
+    end if
     scene = m.top.GetScene()
     if scene = invalid then return
     if scene.dialog <> invalid and not owner.dialog.IsSameNode(scene.dialog)
         RetireRetainedEpisodeList()
         return
     end if
-    selected = event.GetData()
     action = {kind:"cancel"}
-    if event.GetField() = "buttonSelected" and (Type(selected) = "Integer" or Type(selected) = "roInt") and selected >= 0 and selected < owner.actions.Count() then action = owner.actions[selected]
+    if field = "buttonSelected"
+        ' Sólo una selección del diálogo visible puede cambiar episodio.
+        ' El cierre terminal conserva su propio retorno al renderer.
+        if scene.dialog = invalid or sender.wasClosed = true then return
+        action = owner.actions[selected]
+    end if
     RetireRetainedEpisodeList()
     request = owner.request
     if not RetainedSeasonListRequestMatches(request) or m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "paused" then return
