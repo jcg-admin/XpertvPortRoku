@@ -143,7 +143,7 @@ sub Main()
     timer = m.episodeArtworkTimer
     check_value("Five visible rows share one 15-second deadline without changing cursor or order", true, visibleRows.Count() = 5 and m.episodeArtworkOwners.Count() = 5 and m.timerAttempts = beforeAttempts + 1 and timer.duration = 15 and timer.repeat = false and m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[1].episodes[1].contentId = "second")
     ready = visibleRows[0] : failed = visibleRows[1] : pending = visibleRows[2]
-    check_value("Panoramic card loader admits wide artwork first with portrait fallback", true, ready.width = 288 and ready.height = 162 and ready.loadDisplayMode = "scaleToZoom" and ready.uri = "https://fixture.invalid/wide.jpg" and ready.fallbackUrls.Count() = 2 and ready.fallbackUrls[1] = "https://fixture.invalid/ready.jpg")
+    check_value("Panoramic card loader admits wide artwork first with portrait fallback", true, ready.width = 288 and ready.height = 162 and ready.loadDisplayMode = "scaleToFit" and ready.uri = "https://fixture.invalid/wide.jpg" and ready.fallbackUrls.Count() = 2 and ready.fallbackUrls[1] = "https://fixture.invalid/ready.jpg")
     m.vodDetailOverlay.visible = false
     OnEpisodeArtworkVisibility(EpisodeNotice(m.vodDetailOverlay,false))
     check_value("Hidden episode region pauses animation while maintaining bounded request", true, not ready.spinner.visible and ready.spinner.control = "stop" and ready.label.text = "Cargando…" and ready.observed <> invalid)
