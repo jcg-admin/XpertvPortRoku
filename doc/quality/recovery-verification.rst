@@ -1635,3 +1635,43 @@ Quality y Business Analyst vinculan las observaciones a las
 sujetos a aceptación integral y cuatro P1 conservados. Este
 complemento no introduce una condición circular de construir
 el ZIP ni permite que una evidencia se conceda su admisión.
+
+Propuesta de corte posterior a LAB-0014
+---------------------------------------
+
+El candidato de fuente ``3e1abdc1208702243550ef11ce0f1c3e3f7f3554``
+se compara con ``27f945e5a0079c95dc5e2e776267335639bbee19``.
+``build/roku/lab-followup-candidate.json`` registra una propuesta,
+no un perfil admitido ni un nuevo laboratorio. La inspección sin red:
+
+.. code-block:: sh
+
+   python3 -B build/roku/laboratory_candidate.py \
+     --revision 3e1abdc1208702243550ef11ce0f1c3e3f7f3554
+
+Sólo verifica identidad de commit y ascendencia; sin ``--baseline``
+la huella del paquete de referencia queda NOT_RUN. Un archivo privado
+local puede cotejarse con ``--baseline /ruta/absoluta`` sin copiarlo.
+El resultado mantiene NOT_GRANTED: no ejecuta las cohortes de
+cualificación ni construye o instala un ZIP.
+
+Para una construcción futura siguen siendo necesarios un perfil de
+laboratorio revisado para el corte exacto, evidencia nueva de las
+cohortes funcionales, integración multimedia y delta reproducible,
+herramientas y baseline verificados en custodia privada, y la autoridad
+independiente del contrato de paquete. No se reutilizan evidencias de
+LAB-0013 ni se altera la disposición NO-GO de LAB-0014. La aceptación
+física y la publicación estable son decisiones separadas.
+
+Para inspeccionar un nuevo corte ya comprometido, entregar un manifiesto
+externo con el mismo esquema, estado PROPOSED y OID exacto:
+
+.. code-block:: sh
+
+   python3 -B build/roku/laboratory_candidate.py --revision OID \
+     --candidate /ruta/privada/candidate.json
+
+La ruta debe ser absoluta, directa, externa al checkout y de un archivo
+regular acotado; no se aceptan enlaces ni claves JSON duplicadas. Esta
+entrada no modifica el árbol fuente para registrar su propio OID, no
+reemplaza la propuesta histórica y no confiere admisión.
