@@ -281,7 +281,9 @@ function VodExplicitSeasonNumberMatches(row as Object, season as Object) as Bool
             if hasValue
                 kind = LCase(Type(value))
                 if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "longinteger" and kind <> "rolonginteger" then return false
-                return VodSeasonNumericSortKey({key:SafeStr(value)}) = expected
+                ' Todas las variantes declaradas deben identificar la misma temporada.
+                number = VodSeasonNumericSortKey({key:SafeStr(value)})
+                if expected = "" or number = "" or number <> expected then return false
             end if
         end if
     end for
