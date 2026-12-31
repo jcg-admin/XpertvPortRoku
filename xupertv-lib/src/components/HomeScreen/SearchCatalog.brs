@@ -183,10 +183,15 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     rows = group[listField]
     if Type(rows) <> "roArray" then return false
     validGroup = rows.Count() = 0
+    malformedMember = false
     allowedRows = []
     for each row in rows
-        if IsMergeableVodRow(row)
-            if HasVodSeasonRestrictionShape(row)
+        if Type(row) <> "roAssociativeArray"
+            malformedMember = true
+        else if HasVodSeasonRestrictionShape(row)
+            if Type(row.contentId) = "roAssociativeArray" or Type(row.contentId) = "roArray"
+                malformedMember = true
+            else if IsMergeableVodRow(row)
                 if IsLocked(row)
                     ' Una fila bloqueada confirma que la página no está vacía,
                     ' pero nunca se presenta sin autorización.
@@ -195,6 +200,8 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
                 else if HasPlayableEpisodeId(row.contentId) and WatchContextId(SafeStr(row.contentId))
                     validGroup = true
                     allowedRows.Push(row)
+                else
+                    malformedMember = true
                 end if
             end if
         end if
@@ -205,7 +212,7 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
         row["_searchResultKind"] = listField
         items.Push(row)
     end for
-    return validGroup
+    return validGroup and not malformedMember
 end function
 sub OnSearchErr(event as Object)
     if not TakeOwnedSearchTask(event) then return
