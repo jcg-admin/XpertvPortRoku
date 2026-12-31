@@ -6799,20 +6799,30 @@ sub OnPlayerMenuAction(event as Object)
         owner = LivePreviewSnapshot()
         if owner = invalid or owner.generation <> m.recoveryGeneration or owner.generation <> m.player.requestGeneration then return
         selection = ResolveLivePreviewSelection()
-        if selection.state <> "matched" then return
-        playingIdx = selection.index
-        if playingIdx >= 0 and playingIdx < m.items.Count()
+        if selection.state = "matched"
+            playingIdx = selection.index
+            if playingIdx < 0 or playingIdx >= m.items.Count() or IsLivePreviewCategoryProtected() then return
             cur = m.items[playingIdx]
-            if not IsLocked(cur) and not (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]))
-                added = ToggleFavItem(cur)
-                if added = invalid
-                    ShowFavToast("No se pudo guardar Favoritos")
-                    return
-                end if
-                m.player.isFavorite = added
-                ShowFavToast(Tern(added, "Agregado a Favoritos: " + SafeStr(cur.name), "Quitado de Favoritos: " + SafeStr(cur.name)))
+        else if selection.state = "missing" and owner.directSelection = true
+            ' Historial y Búsqueda pueden no conservar una fila del canal.
+            ' Usar únicamente el descriptor del dueño Live admitido.
+            cur = {}
+            cur.Append(owner.item)
+            if LiveFavoriteColumn(cur._favColumnId) = invalid
+                cur["_favColumnId"] = owner.columnId
+                cur["_favCategoryName"] = owner.categoryName
             end if
+        else
+            return
         end if
+        if not LiveFavoriteRestrictionAllowed(cur) then return
+        added = ToggleFavItem(cur)
+        if added = invalid
+            ShowFavToast("No se pudo guardar Favoritos")
+            return
+        end if
+        m.player.isFavorite = added
+        ShowFavToast(Tern(added, "Agregado a Favoritos: " + SafeStr(cur.name), "Quitado de Favoritos: " + SafeStr(cur.name)))
     else if act = "exitPlayer"
         if IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen
             ExitLiveFullscreen()

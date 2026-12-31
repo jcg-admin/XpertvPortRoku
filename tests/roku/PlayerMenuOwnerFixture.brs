@@ -33,6 +33,8 @@ end sub
 function ToggleFavItem(row as Object) as Boolean
     m.favorites++
     m.favoriteCode = row.channelCode
+    m.favoriteColumn = row._favColumnId
+    m.favoriteCategory = row._favCategoryName
     return true
 end function
 sub ShowFavToast(message as String)
@@ -61,7 +63,7 @@ sub ArrangeMenuOwner(live as Boolean)
     m.catIdx = 0
     m.categories = [{name:"Fixture"}]
     m.favoritesPersistenceSuspended = false
-    m.closes=0 : m.exits=0 : m.guides=0 : m.favorites=0 : m.favoriteCode=""
+    m.closes=0 : m.exits=0 : m.guides=0 : m.favorites=0 : m.favoriteCode="" : m.favoriteColumn=invalid : m.favoriteCategory=invalid
     m.recoveryGeneration=10
     m.scope="v1:"+String(64,"a")
     m.catalogContext="fixture-provider"
@@ -128,6 +130,7 @@ sub Main()
     OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
     check_value("Existing persistence guard still rejects mutation",0,m.favorites)
     if IncludeHomeOwnerCases() then CheckHomeOwnerCases()
+    if IncludeMissingOwnerCases() then CheckMissingOwnerCases()
     print "FAILURES=";m.failures
 end sub
 
@@ -165,4 +168,49 @@ sub CheckHomeOwnerCases()
     captured.info.Delete("menuActionOwnerEpoch")
     OnPlayerMenuAction(captured)
     check_value("Missing Home owner epoch cannot exit",0,m.exits)
+end sub
+
+sub ArrangeDirectMissing(section as String)
+    ArrangeMenuOwner(true)
+    m.NAV[0].id=section
+    m.livePreviewOwner.ticket.directSelection=true
+    if section="history"
+        m.items=[m.items[1]]
+    else
+        m.items=[]
+    end if
+end sub
+
+sub CheckMissingOwnerCases()
+    ArrangeDirectMissing("history")
+    check_value("Direct History retains the verified owner despite absent row",true,CanFavoriteLivePreview() and ResolveLivePreviewSelection().state="missing")
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct History favorites the owner with its column metadata",true,m.favorites=1 and m.favoriteCode="channel-a" and m.favoriteColumn=7 and m.favoriteCategory="Fixture" and m.livePreviewOwner.ticket.item._favColumnId=invalid and m.items[0].channelCode="channel-b")
+    ArrangeDirectMissing("search")
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct Search favorites the owner despite empty results",true,m.favorites=1 and m.favoriteCode="channel-a" and m.favoriteColumn=7 and m.favoriteCategory="Fixture")
+    ArrangeDirectMissing("history")
+    m.scope="v1:"+String(64,"b")
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct missing owner from another scope cannot save",0,m.favorites)
+    ArrangeDirectMissing("search")
+    m.catalogContext="next-provider"
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct missing owner from another context cannot save",0,m.favorites)
+    ArrangeDirectMissing("history")
+    m.recoveryGeneration=11
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct missing owner from another generation cannot save",0,m.favorites)
+    ArrangeDirectMissing("search")
+    m.livePreviewOwner.ticket.protected=true
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct missing protected owner cannot save",0,m.favorites)
+    ArrangeDirectMissing("history")
+    m.items.Push({id:"different",channelCode:"channel-a",name:"Ambiguous"})
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Direct contradictory identity cannot be treated as missing",0,m.favorites)
+    ArrangeDirectMissing("history")
+    m.livePreviewOwner.ticket.directSelection=false
+    OnPlayerMenuAction(FixtureMenuEvent(m.player,"toggleFav",8))
+    check_value("Non-direct missing owner does not gain menu authorization",0,m.favorites)
 end sub
