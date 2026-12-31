@@ -3511,10 +3511,11 @@ LAB-0040 y los controles de LAB-0042 permanecen inmutables.
 Correcciones locales posteriores a la prueba física de LAB-0040
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La evidencia física de LAB-0040 no se modifica. H22/H29 conservan
-P0 y requieren repetir la búsqueda en Roku; el recorrido con nodos
-SceneGraph y proveedor sintético no reproduce por sí solo el fallo
-de firmware. Se corrigieron por separado los controles sin ámbito
+La evidencia física de LAB-0040 no se modifica. H22 mantiene P0;
+H29 conserva P1 salvo que se compruebe bloqueo o salida involuntaria.
+El frente de búsqueda requiere repetir el recorrido en Roku: los
+nodos SceneGraph y el proveedor sintético no reproducen por sí solos
+el fallo físico reportado. Se corrigieron por separado los controles sin ámbito
 local, el contexto del teclado y los resultados ocultos por el filtro
 global. La causa física única no está acreditada.
 
