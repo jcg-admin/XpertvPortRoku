@@ -1,6 +1,80 @@
+function LivePinCategoryIdentity() as String
+    if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return ""
+    category = m.categories[m.catIdx]
+    return SafeStr(GetCatId(category)) + "|" + SafeStr(category.favoriteKind)
+end function
+
+function LivePinContextMatches(owner as Dynamic) as Boolean
+    if Type(owner) <> "roAssociativeArray" or m.top.visible <> true then return false
+    if not IsWatchScope(owner.scope) or CurrentWatchScope() <> owner.scope then return false
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return false
+    return owner.navIdx = m.navIdx and owner.navId = m.NAV[m.navIdx].id and owner.catIdx = m.catIdx and owner.category = LivePinCategoryIdentity()
+end function
+
+function LivePinRowMatches(owner as Object, item as Dynamic) as Boolean
+    if not HasVodSeasonRestrictionShape(item) then return false
+    if owner.identity <> LiveStableId(item) or owner.code <> SafeStr(item.channelCode) then return false
+    for each field in ["_historyScope","_homeContinueScope"]
+        explicitScope = item[field]
+        if explicitScope <> invalid
+            if not IsWatchScope(explicitScope) or explicitScope <> owner.scope then return false
+        end if
+    end for
+    return true
+end function
+
+function ResolveLivePinOwner(owner as Dynamic) as Integer
+    if not LivePinContextMatches(owner) or m.gridState <> "ready" then return -1
+    if owner.fullscreen <> m.liveFullscreen then return -1
+    if owner.fullscreen
+        if m.player = invalid or m.player.visible <> true then return -1
+        if owner.generation <> m.player.requestGeneration or owner.generation <> m.recoveryGeneration then return -1
+    end if
+    target = -1
+    for i = 0 to m.items.Count()-1
+        row = m.items[i]
+        if Type(row) = "roAssociativeArray"
+            if LiveStableId(row) = owner.identity or SafeStr(row.channelCode) = owner.code
+                if target >= 0 or not LivePinRowMatches(owner,row) then return -1
+                target = i
+            end if
+        end if
+    end for
+    if target < 0 then return -1
+    if not IsLocked(m.items[target]) and not IsLivePreviewCategoryProtected() then return -1
+    if CurrentWatchScope() <> owner.scope then return -1
+    return target
+end function
+
+function CaptureLivePinOwner(idx as Integer, fullscreen as Boolean) as Dynamic
+    if m.top.visible <> true or m.gridState <> "ready" or idx < 0 or idx >= m.items.Count() then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return invalid
+    item = m.items[idx]
+    if Type(item) <> "roAssociativeArray" then return invalid
+    identity = LiveStableId(item)
+    code = SafeStr(item.channelCode)
+    if not WatchContextId(identity) or not WatchContextId(code) then return invalid
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    generation = invalid
+    if fullscreen
+        if m.player = invalid then return invalid
+        generation = m.player.requestGeneration
+        if generation = invalid then return invalid
+    end if
+    owner = {scope:scope,navIdx:m.navIdx,navId:m.NAV[m.navIdx].id,catIdx:m.catIdx,category:LivePinCategoryIdentity(),identity:identity,code:code,fullscreen:fullscreen,generation:generation}
+    if ResolveLivePinOwner(owner) <> idx then return invalid
+    return owner
+end function
+
+function LiveChannelPinGrantMatches(item as Dynamic) as Boolean
+    grant = m.liveChannelPinGrant
+    if not LivePinContextMatches(grant) then return false
+    return LivePinRowMatches(grant,item)
+end function
+
 sub RequestFullLiveChannel(idx as Integer)
     if m.gridState <> "ready" or m.items.Count() = 0 then return
-    RecoveryCancel()
     if idx < 0 then idx = m.items.Count() - 1
     if idx >= m.items.Count() then idx = 0
     protected = false
@@ -9,11 +83,15 @@ sub RequestFullLiveChannel(idx as Integer)
     end if
     if IsLocked(m.items[idx]) then protected = true
     if protected and not m.adultUnlocked
+        owner = CaptureLivePinOwner(idx,true)
+        if owner = invalid then return
+        m.liveChannelPinOwner = owner
         m.pinContext = "fullchannel"
         m.adultPendingIdx = idx
         PinDispatch()
         return
     end if
+    RecoveryCancel()
     PlayLiveItem(idx, true)
 end sub
 sub SelectFullLiveCategory()
