@@ -20,10 +20,10 @@ const dir = mkdtempSync(join(tmpdir(),"xpr-overlay-resume-"));
 try {
   const probe = join(dir,"probe.brs");
   writeFileSync(probe, [
-    ...["ShowHome","OnSettingsAction","OnDebugAction","CloseDebug",...(scene.includes("sub RetireOwnedPlaybackContext(")?["RetireOwnedPlaybackContext"]:[])].map(name => routine(scene,name)),
+    ...["ShowHome","OnSettingsAction","OnDebugAction","CloseDebug",...(phase === "green" ? ["OnSessionStale"] : []),...(scene.includes("sub RetireOwnedPlaybackContext(")?["RetireOwnedPlaybackContext"]:[])].map(name => routine(scene,name)),
     read("source/SceneOverlayNavigation.brs"),
     routine(read("source/ChannelUtilities.brs"),"SafeStr"),
-    fixture("SceneOverlayResumeTests.brs"), fixture("check_value.brs")
+    fixture("SceneOverlayResumeTests.brs").replace("m.failures = 0", "m.failures = 0\n    m.testExplicitRearm = " + (phase === "green")), fixture("check_value.brs")
   ].join("\n"));
   const r = runDirectedBrs(brs,["-r",dir,probe],{encoding:"utf8",timeout:15000});
   assert.ifError(r.error);
@@ -32,7 +32,7 @@ try {
   process.stdout.write(r.stdout);
   const marks = [...r.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([,state,row]) => [state,JSON.parse(row).label]);
-  assert.equal(marks.length,12);
+  assert.equal(marks.length,phase === "green" ? 18 : 12);
   const failures = [
     "Renewal does not move focus out of Settings",
     "Renewal cannot restart catalog behind Settings",
