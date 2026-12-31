@@ -238,15 +238,16 @@
       <Label id="vodSeekForwardHint" text="Adelantar" translation="[1180,875]" width="400" height="36" color="0xE2E8F0FF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
+      <Poster id="vodOptionsBg" uri="pkg:/images/ui/card_white.9.png" width="320" height="40" translation="[800,936]" blendColor="0x174D76E8" />
       <Poster id="vodOptionsIcon" uri="pkg:/images/ui/menu.png" width="32" height="32" translation="[816,940]" loadDisplayMode="scaleToFit" />
-      <Label id="vodOptionsHint" text="Opciones" translation="[800,936]" width="320" height="40" color="0xA4DEFFFF" horizAlign="center" vertAlign="center">
+      <Label id="vodOptionsHint" text="Opciones" translation="[800,936]" width="320" height="40" color="0xFFFFFFFF" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
 
       <FocusFrame id="vodControlHighlight" translation="[888,866]" frameWidth="280" frameHeight="58" visible="false" />
 
       <!-- Ayuda de navegación debajo de las opciones. -->
-      <Label id="backHint" text="Arriba/Abajo: controles · OK: elegir · Atrás: ocultar"
+      <Label id="backHint" text="↓ Opciones · ↑ Transporte · OK: elegir · Atrás: ocultar"
         color="0xCBD5E1FF" translation="[1140,990]" width="600" height="32" horizAlign="center" vertAlign="center">
         <Font role="font" uri="font:SystemFontFile" size="20" />
       </Label>

@@ -18,10 +18,26 @@ function HandleVodControlKey(key as String) as Boolean
     if not active
         if key <> "up" and key <> "down" and key <> "OK" then return false
         m.vodControlIndex = 1
+        m.vodControlReturnIndex = 1
+    else if key = "down"
+        ' Opciones ocupa la fila inferior; no efectuar transporte al navegar.
+        if m.vodControlIndex < 3
+            m.vodControlReturnIndex = m.vodControlIndex
+            m.vodControlIndex = 3
+        end if
+    else if key = "up"
+        if m.vodControlIndex = 3
+            previous = m.vodControlReturnIndex
+            if previous = invalid or previous < 0 or previous > 2 then previous = 1
+            m.vodControlIndex = previous
+        end if
     else if key = "left"
         if m.vodControlIndex > 0 then m.vodControlIndex--
     else if key = "right"
-        if m.vodControlIndex < 3 then m.vodControlIndex++
+        if m.vodControlIndex < 3
+            if m.vodControlIndex = 2 then m.vodControlReturnIndex = 2
+            m.vodControlIndex++
+        end if
     else if key = "OK"
         if m.vodControlIndex = 3
             m.vodControlIndex = invalid
@@ -38,15 +54,14 @@ function HandleVodControlKey(key as String) as Boolean
     top = target.translation[1]
     right = left + target.width
     bottom = top + target.height
-    if m.vodControlIndex = 1
-        ' El icono de Play/Pausa y su texto formulan una sola acción.
-        icon = m.top.FindNode("vodPlayRing")
-        if icon <> invalid
-            if icon.translation[0] < left then left = icon.translation[0]
-            if icon.translation[1] < top then top = icon.translation[1]
-            if icon.translation[0] + icon.width > right then right = icon.translation[0] + icon.width
-            if icon.translation[1] + icon.height > bottom then bottom = icon.translation[1] + icon.height
-        end if
+    iconIds = ["vodSeekBackIcon","vodPlayRing","vodSeekForwardIcon","vodOptionsIcon"]
+    ' El icono y el texto forman una sola acción y un solo foco.
+    icon = m.top.FindNode(iconIds[m.vodControlIndex])
+    if icon <> invalid
+        if icon.translation[0] < left then left = icon.translation[0]
+        if icon.translation[1] < top then top = icon.translation[1]
+        if icon.translation[0] + icon.width > right then right = icon.translation[0] + icon.width
+        if icon.translation[1] + icon.height > bottom then bottom = icon.translation[1] + icon.height
     end if
     m.vodControlHighlight.translation = [left - 4, top - 4]
     m.vodControlHighlight.frameWidth = right - left + 8

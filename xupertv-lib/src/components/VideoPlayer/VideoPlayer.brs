@@ -346,7 +346,7 @@ sub OnVodContentSet(event as Object)
     if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = "--:--"
     m.uiPaused = false
     backHint = m.top.FindNode("backHint")
-    if backHint <> invalid then backHint.text = "Arriba/Abajo: controles · OK: elegir · Atrás: ocultar"
+    if backHint <> invalid then backHint.text = "↓ Opciones · ↑ Transporte · OK: elegir · Atrás: ocultar"
     m.vodUrls           = invalid
     m.vodUrlHeaders     = invalid
     m.slbDataVod        = invalid

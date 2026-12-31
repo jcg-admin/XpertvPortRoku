@@ -5,9 +5,18 @@ sub ShowOSD()
     m.osd.visible = true
     m.shows++
 end sub
-function OpenPlayerMenu(mode as String) as Boolean
+sub RenderPlayerMenu()
     m.menus++
-    return true
+end sub
+sub SetPlaybackUiState(state as String)
+end sub
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function Tern(condition as Boolean, yes as String,no as String) as String
+    if condition then return yes
+    return no
 end function
 function TimerEventNode() as Object
     return m.node
@@ -23,7 +32,7 @@ sub Main()
     m.shows = 0
     m.menus = 0
     m.top = {displayMode:"fullscreen", transport:"", FindNode:FindControlNode, nodes:{}}
-    m.top.nodes = {vodControlHighlight:{visible:false}, vodSeekBackHint:{translation:[440,875],width:400,height:36},vodPlayPauseHint:{translation:[948,875],width:216,height:36},vodPlayRing:{translation:[892,870],width:50,height:50},vodSeekForwardHint:{translation:[1180,875],width:400,height:36},vodOptionsHint:{translation:[800,936],width:320,height:40}}
+    m.top.nodes = {vodControlHighlight:{visible:false}, vodSeekBackHint:{translation:[440,875],width:400,height:36},vodPlayPauseHint:{translation:[948,875],width:216,height:36},vodPlayRing:{translation:[892,870],width:50,height:50},vodSeekForwardHint:{translation:[1180,875],width:400,height:36},vodOptionsHint:{translation:[800,936],width:320,height:40},vodOptionsIcon:{translation:[816,940],width:32,height:32}}
     m.video = {state:"playing",content:{}}
     m.osd = {visible:false}
     m.liveOsd = {visible:false}
@@ -55,9 +64,15 @@ sub Main()
     check_value("Paused OSD consumes Back without resuming", true, HandleVodControlKey("back") and not m.osd.visible and m.video.state = "paused")
     m.video.state = "playing"
     HandleVodControlKey("down")
+    prior = m.top.transport
+    check_value("Down from pause reaches visible Options lower row",true,HandleVodControlKey("down") and m.vodControlIndex=3 and m.top.nodes.vodControlHighlight.translation[1]=932 and m.top.transport=prior)
+    check_value("Up from Options returns to pause without transport",true,HandleVodControlKey("up") and m.vodControlIndex=1 and m.top.transport=prior)
     HandleVodControlKey("right")
+    check_value("Down from forward reaches Options and Up restores forward",true,HandleVodControlKey("down") and m.vodControlIndex=3 and HandleVodControlKey("up") and m.vodControlIndex=2)
     HandleVodControlKey("right")
-    check_value("Options selection opens current playback menu", true, HandleVodControlKey("OK") and m.menus = 1 and not m.top.nodes.vodControlHighlight.visible)
+    check_value("Options selection opens current playback menu", true, HandleVodControlKey("OK") and m.menus = 1 and not m.top.nodes.vodControlHighlight.visible and m.menuOpen and m.top.menuOpen and m.menuMode="vod" and not m.osd.visible and m.top.transport=prior)
+    check_value("An open options menu owns remote keys",false,HandleVodControlKey("down"))
+    ClosePlayerMenu()
     HandleVodControlKey("up")
     timer = {id:1,IsSameNode:TimerSame}
     m.osdTimer = timer

@@ -13,10 +13,12 @@ const routines=existsSync(path)?readFileSync(path,"utf8"):"function HandleVodCon
 const hide=player.match(/^sub HideOSD\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
 const retire=player.match(/^sub RetireOsdTimer\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
 assert.ok(hide && retire);
+const menu=["OpenPlayerMenu","ClosePlayerMenu"].map(name=>player.match(new RegExp("^function "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end function","m"))?.[0]);
+assert.ok(menu.every(Boolean));
 const temp=mkdtempSync(join(tmpdir(),"xpr-control-focus-"));
 try {
   const file=join(temp,"Probe.brs");
-  writeFileSync(file,[routines,hide,retire,...["VodControlFocusFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
+  writeFileSync(file,[routines,hide,retire,...menu,...["VodControlFocusFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);
@@ -33,5 +35,5 @@ try {
       }
     }
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(18).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(22).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}
