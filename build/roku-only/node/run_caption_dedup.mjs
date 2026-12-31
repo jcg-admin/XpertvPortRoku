@@ -27,6 +27,7 @@ const parts = [routine(captions, "GetSubChoices"), routine(player, "QuickCycleRo
   ...(captions.includes("function CaptionFieldText(") ? [routine(captions, "CaptionFieldText")] : []),
   readFileSync(new URL("caption_dedup_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (captions.includes("function CaptionRendererRetired(")) parts.push(routine(captions, "CaptionRendererRetired"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
