@@ -3720,3 +3720,36 @@ campaña exacta integral, construcción y CI hospedada
 pendientes. Estados/prioridades canónicas preservadas.
 RTM VISTA PREVIA; LAB-0043 FAIL físico reportado intacto,
 sin aceptación ni publicación de material privado.
+
+Regresión de orden de variantes: corte 2.0.88
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01, VID-01/05 y RES-02: candidato 2.0.88, fuente
+0b4cfb18, pública local y doble construcción PASS;
+Roku integral FAIL en run_vod_variant_height
+(other-codec-green): la recuperación prioriza UHD HEVC
+indeterminada frente a HD confirmada. Disposición:
+no recomendado para prueba física, FAIL original y
+artefactos preservados; no se concede admisión.
+
+cb0fbe42/7563c028, candidato local independiente,
+corrigen recuperación para preferir compatibilidad
+confirmada; conservan primera indeterminada elegible
+si no existe confirmada en sufijo, orden por clase,
+cursor monótono y caso mixto original. RED 28 PASS/
+6 FAIL, GREEN 34/34. QA independiente 33/33, 29/29 y
+17/17 separados; invariantes productivas verificadas.
+No acredita reproducción nativa física ni incapacidad
+HEVC, ni reemplaza el FAIL de 0b4cfb18.
+
+H34, CAT-01/03, UX-01 y QUAL-01: 17493f3f distingue
+etapas locales contexto, preparación de propietario,
+observadores e inicio; QA95/95. Contrato y reintento
+sin modificación, mensajes saneados. No se demuestra
+causa del FAIL físico de catálogo de LAB-0043, que
+continúa P0; no se atribuye al selector multimedia.
+
+LAB-0046 2.0.89 en preparación, sin resultado integral,
+construcción ni admisión acreditadas. RTM VISTA PREVIA,
+aceptación no otorgada; físico y promoción del sucesor
+NOT_RUN. Evidencia y criterios históricos preservados.
