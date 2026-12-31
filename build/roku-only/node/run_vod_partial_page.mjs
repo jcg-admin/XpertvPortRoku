@@ -54,7 +54,7 @@ if (app.includes("function IsHomeShelf(")) symbols.push("IsHomeShelf");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("CurrentVodPageCacheKey(")) {
-  blocks.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
+  blocks.push("function CurrentVodPageCacheKey(identity = invalid as Dynamic) as Dynamic\nreturn invalid\nend function", "function RestoreVodPageCache(now as Integer) as Boolean\nreturn false\nend function");
 }
 if (app.includes("MergeVodPageRows(") || app.includes("ResolveVodPageAdmission(")) {
   blocks.push(restrictionShape(readFileSync(join(dirname(source),"../../source/ProtocolAndParentalControls.brs"),"utf8"),app));

@@ -38,7 +38,7 @@ end function
 function IsHomeShelf(kind as String) as Boolean
     return false
 end function
-function CurrentVodPageCacheKey() as Dynamic
+function CurrentVodPageCacheKey(identity = invalid as Dynamic) as Dynamic
     return invalid
 end function
 sub FinishVodPageFailure(detail as Dynamic)

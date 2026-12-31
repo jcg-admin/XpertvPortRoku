@@ -12,7 +12,7 @@ const context=readFileSync(join(source,"source/WatchPersistence/WatchPersistence
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 const portal=readFileSync(join(source,"source/PortalService/PortalSessionState.brs"),"utf8");
 const code=["CurrentVodPageCacheKey","RememberVodPageCache","RestoreVodPageCache","StoreCatalogCacheEntry","IsHomeShelf"].map(n=>routine(home,n)).filter(Boolean);
-if (!routine(home,"CurrentVodPageCacheKey")) code.push(`function CurrentVodPageCacheKey() as Dynamic
+if (!routine(home,"CurrentVodPageCacheKey")) code.push(`function CurrentVodPageCacheKey(identity = invalid as Dynamic) as Dynamic
  return invalid
 end function
 sub RememberVodPageCache(key as Dynamic, now as Integer)
