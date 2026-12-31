@@ -2015,3 +2015,67 @@ posterior a ese corte. El FAIL integral 2.0.88
 0b4cfb18 permanece intacto. P0 físico de disponibilidad
 LAB-0043 abierto, RTM VISTA PREVIA, admisión y
 aceptación no otorgadas.
+
+LAB-0046: nuevo resultado físico de disponibilidad VOD
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección confirma prueba física de LAB-0046,
+versión 2.0.89, corte asociado
+``c83e5558b17f9753ff43041894907a71bf39fd97``, Roku
+3940MX, Roku OS 16.0.4 build 853, con FAIL reportado
+en las cuatro categorías VOD: Películas, Series,
+Infantil y Anime. El mensaje observado es:
+«Catálogo: La solicitud ya no corresponde a esta vista.
+Vuelve a intentarlo.» Corresponde al mensaje asociado
+a context_changed en la fuente del corte; no prueba
+por sí mismo qué comparación ni etapa lo originó.
+
+Se conserva el recibo de LAB-0046 anterior a esta prueba
+(NOT_RUN en ese momento) y su evidencia local PASS
+exacta, incluida construcción doble, pública local,
+252 fases Roku y replay 362/362 separado. La nueva
+cualificación de Dirección no modifica el artefacto,
+SHA ni el resultado técnico. Tampoco se altera el
+FAIL integral del candidato 2.0.88 no recomendado.
+No se acredita verificación independiente de los bytes
+instalados ni CI hospedada de LAB-0046.
+
+La comparación de genealogía 0040/0043/0046 identifica
+0446e786 como introducción de propietario separado
+CatalogScreen y VodPageRequestOwnerAdapter; éste crea
+el nodo, asigna generación y obtiene el ticket por
+contrato. Es una hipótesis de investigación delimitada,
+no adjudicación de causa. Catalog/Library, Portal/
+Network, Architecture y QA independiente deben seguir
+el contrato real de ticket, generación, identidad,
+scope y contexto técnico, observación, retiro, respuesta
+y comparación del renderer. Reproducir en el primer
+corte divergente con escenario representativo y el
+control diferencial Live, preservando aislamiento y
+datos privados; no relajar comparación ni admitir una
+respuesta retirada para obtener resultados.
+
+El P0 de disponibilidad H04/H05/H09/H26/H34 (CAT-01/03,
+UX-01 y QUAL-01) se mantiene abierto. Cierre técnico:
+evidencia RED/GREEN que identifique etapa y comparación,
+pruebas negativas de retiro, contexto alterado, ticket
+erróneo, respuesta parcial, error y reintento; campaña
+exacta e independiente del sucesor. Cierre funcional:
+las cuatro categorías disponibles en Roku, filtros,
+paginación, ficha y retorno coherentes, Live sin
+regresión. No exigir instalación o borrar datos
+para comenzar diagnóstico.
+
+H23/H33/H30: mantener abiertos conteos, arte, reinicio
+y recuperación ya registrados; hidratación transitoria
+del sucesor no acredita conteo duradero ni arte físico.
+Audio, subtítulos, reproducción y menú se mantienen
+por sus criterios originales H12–H18 y relacionados;
+la indisponibilidad de catálogo no les asigna nuevo
+FAIL individual ni PASS sin recorrerlos. Los frentes
+independientes continúan en paralelo.
+
+LAB-0047 2.0.90 permanece en preparación, aún sin
+construcción acreditada al registrar. RTM VISTA PREVIA,
+admisión y aceptación no otorgadas; no promover.
+No se publican capturas ni localizadores privados.

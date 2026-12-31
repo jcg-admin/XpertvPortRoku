@@ -3832,3 +3832,39 @@ sin construcción aún. LAB-0046 2.0.89 c83e5558 inmutable,
 FAIL 2.0.88 0b4cfb18 preservado. RTM VISTA PREVIA;
 P0 disponibilidad VOD físico LAB-0043 abierto,
 admisión/aceptación no otorgadas.
+
+Confirmación física de context_changed en LAB-0046
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta FAIL físico LAB-0046, 2.0.89,
+c83e5558, Roku 3940MX/OS 16.0.4 build 853, en
+Películas, Series, Infantil y Anime. Texto observado:
+«Catálogo: La solicitud ya no corresponde a esta vista.
+Vuelve a intentarlo.» La fuente lo asocia a
+context_changed; no acredita la causa de esa condición.
+El PASS local exacto de LAB-0046 y recibo previo
+NOT_RUN se conservan; no modificarlos retroactivamente.
+
+H04/H05/H09/H26/H34, CAT-01/03, UX-01, QUAL-01:
+P0 disponibilidad sigue abierto. En genealogía
+0040/0043/0046, 0446e786 introdujo CatalogScreen/
+VodPageRequestOwnerAdapter. Hipótesis a caracterizar,
+no causa adjudicada: identidad/ticket/generación,
+contexto técnico, observadores y propiedad al recibir
+respuesta. Catalog/Library/Portal/Network/Architecture
+con QA independiente: localizar comparación y etapa
+mediante RED/GREEN, negativos de retiro/cambio de
+ámbito y ticket incorrecto, parcial/error/reintento,
+Live control diferencial. DoD técnico campaña exacta
+y cierre funcional cuatro categorías en Roku,
+sin degradar Live ni el aislamiento de datos.
+
+H23/H33/H30 no reciben nueva aceptación: conteos,
+arte, reinicio y recuperación siguen abiertos.
+Los criterios VID/AUD/SUB y menú H12–H18 no se
+adjudican por el fallo de acceso al catálogo.
+LAB-0047 2.0.90 en preparación sin construcción
+acreditada; LAB-0046 inmutable y FAIL 2.0.88
+preservado. No atribuir aceptación a CI local.
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves
+conservadas, sin material privado ni nueva promoción.
