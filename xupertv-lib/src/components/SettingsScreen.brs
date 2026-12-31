@@ -354,7 +354,9 @@ sub OnConfirmChoice(event as Object)
     if dlg = invalid or m.confirmDlg = invalid or not dlg.isSameNode(m.confirmDlg) then return
     action = m.confirmAction
     scope = m.confirmScope
-    accepted = event.GetData() = 1
+    scene = m.top.GetScene()
+    accepted = false
+    if scene <> invalid and scene.dialog <> invalid then accepted = scene.dialog.IsSameNode(dlg) and event.GetData() = 1
     CloseConfirm(dlg)
     if m.top.visible <> true or not accepted then return
     if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return
@@ -378,8 +380,14 @@ sub CloseConfirm(dlg as Object)
     m.confirmAction = ""
     m.confirmScope = invalid
     dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
+    scene = m.top.GetScene()
+    restoreFocus = true
+    if scene <> invalid and scene.dialog <> invalid
+        restoreFocus = scene.dialog.IsSameNode(dlg)
+        if restoreFocus then scene.dialog = invalid
+    end if
     dlg.close = true
-    if m.top.visible = true then m.top.SetFocus(true)
+    if m.top.visible = true and restoreFocus then m.top.SetFocus(true)
 end sub
 sub ClearLocalHistory()
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -518,6 +526,8 @@ sub OpenPin(stage as String, title as String, message as String)
         return
     end if
     scene = m.top.GetScene()
+    if scene = invalid then return
+    if scene.dialog <> invalid then return
     dlg = CreateObject("roSGNode", "PinDialog")
     if scene = invalid or dlg = invalid
         m.firstPin = ""
@@ -537,7 +547,10 @@ end sub
 sub OnSettingsPinButton(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
-    if event.GetData() <> 0 or m.top.visible <> true
+    scene = m.top.GetScene()
+    ownsScene = false
+    if scene <> invalid and scene.dialog <> invalid then ownsScene = scene.dialog.IsSameNode(dlg)
+    if event.GetData() <> 0 or m.top.visible <> true or not ownsScene
         m.firstPin = ""
         CloseSettingsPin(dlg)
         return
@@ -600,8 +613,14 @@ sub CloseSettingsPin(dlg as Object)
     m.pinStage = ""
     RetireSettingsPinReset()
     dlg.UnobserveField("buttonSelected") : dlg.UnobserveField("wasClosed")
+    scene = m.top.GetScene()
+    restoreFocus = true
+    if scene <> invalid and scene.dialog <> invalid
+        restoreFocus = scene.dialog.IsSameNode(dlg)
+        if restoreFocus then scene.dialog = invalid
+    end if
     dlg.close = true
-    if m.top.visible = true then m.top.SetFocus(true)
+    if m.top.visible = true and restoreFocus then m.top.SetFocus(true)
 end sub
 sub RetireSettingsPinReset()
     timer = m.pinResetTimer
@@ -640,6 +659,9 @@ sub OnSettingsPinResetFire(event as Object)
     RetireSettingsPinReset()
     if m.top.visible <> true then return
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
+    scene = m.top.GetScene()
+    if scene = invalid or scene.dialog = invalid then return
+    if not scene.dialog.IsSameNode(dlg) then return
     dlg.message = message
     dlg.messageColor = "0xFF5A6EFF"
     dlg.pin = ""
@@ -725,6 +747,7 @@ sub OpenSettingsConfirmation(action as String, title as String, message as Strin
         m.status.text = "No se pudo abrir la confirmación."
         return
     end if
+    if scene.dialog <> invalid then return
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid
         m.status.text = "No se pudo abrir la confirmación."

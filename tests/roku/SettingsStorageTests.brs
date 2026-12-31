@@ -37,6 +37,7 @@ sub Main()
     m.confirmAction = "history"
     m.confirmScope = "account-a"
     m.confirmDlg = {id:1,IsSameNode:FixtureSame,UnobserveField:FixtureUnobserve}
+    m.top.scene.dialog = m.confirmDlg
     m.scope = "account-b"
     OnConfirmChoice({node:m.confirmDlg,GetRoSGNode:FixtureNode,GetData:FixtureAccepted})
     check_value("Stale dialog cannot erase replacement account", true, m.fixture.writes=0 and m.top.action="" and m.confirmDlg=invalid)
@@ -45,7 +46,7 @@ end sub
 sub ResetRegistryFixture(failedKey as String, flushSucceeds as Boolean)
     m.scope = "account-a"
     m.settingsStorageRecovery = invalid
-    m.top = {action:"",SetFocus:FixtureFocus}
+    m.top = {action:"",SetFocus:FixtureFocus,scene:{dialog:invalid},GetScene:FixtureStorageScene}
     m.status = {}
     m.fixture = {keys:{history:"legacy-history",lastSearch:"legacy-search",favorites:"legacy-favorites",historyScopedV1:"[{""_historyScope"":""account-a""},{""_historyScope"":""account-b""},{""legacy"":true}]",watchProgress:"[{""scope"":""account-a""},{""scope"":""account-b""},{""legacy"":true}]",favoritesScopedV1:"[{""scope"":""account-a"",""items"":[]},{""scope"":""account-b"",""items"":[]}]"},failedKey:failedKey,flushSucceeds:flushSucceeds,writes:0,Exists:FixtureExists,Delete:FixtureDelete,Read:FixtureRead,Write:FixtureWrite,Flush:FixtureFlush}
 end sub
@@ -89,4 +90,8 @@ function FixtureNode() as Object
 end function
 function FixtureAccepted() as Integer
     return 1
+end function
+
+function FixtureStorageScene() as Object
+    return m.scene
 end function

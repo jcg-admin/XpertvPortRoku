@@ -49,8 +49,11 @@ sub SettingsPinScheduleReset(dlg as Object, message as String)
 end sub
 sub RefreshParentalOptions()
 end sub
+function FixtureSettingsScene() as Object
+    return m.scene
+end function
 sub ResetSettings()
-    m.top = {visible:true, focusCount:0, SetFocus:FocusFixture}
+    m.top = {visible:true, focusCount:0, SetFocus:FocusFixture,scene:{dialog:invalid},GetScene:FixtureSettingsScene}
     m.historyClears = 0
     m.favoriteClears = 0
     m.pinWrites = 0
@@ -71,6 +74,7 @@ sub Main()
     activeTimer = FixtureNode("active")
     dlg = FixtureNode("pin")
     m.pinDlg = dlg
+    m.top.scene.dialog = dlg
     m.pinResetDlg = dlg
     m.pinResetTimer = activeTimer
     OnSettingsPinResetFire(FixtureEvent(oldTimer))
@@ -88,6 +92,7 @@ sub Main()
     ResetSettings()
     dlg = FixtureNode("confirmation")
     m.confirmDlg = dlg
+    m.top.scene.dialog = dlg
     m.confirmAction = "history"
     m.confirmScope = CurrentWatchScope()
     m.top.visible = false
@@ -98,12 +103,14 @@ sub Main()
     m.top.visible = true
     dlg = FixtureNode("new")
     m.confirmDlg = dlg
+    m.top.scene.dialog = dlg
     m.confirmAction = "unknown"
     m.confirmScope = CurrentWatchScope()
     OnConfirmChoice(FixtureEvent(dlg, 1))
     check_value("Unknown confirmation cannot default to deleting history", 0, m.historyClears)
     dlg = FixtureNode("favorites")
     m.confirmDlg = dlg
+    m.top.scene.dialog = dlg
     m.confirmAction = "favorites"
     m.confirmScope = CurrentWatchScope()
     OnConfirmChoice(FixtureEvent(dlg, 1))
@@ -113,6 +120,7 @@ sub Main()
     ResetSettings()
     dlg = FixtureNode("confirmed-pin")
     m.pinDlg = dlg
+    m.top.scene.dialog = dlg
     m.pinStage = "create2"
     m.firstPin = dlg.pin
     m.top.visible = false
@@ -123,6 +131,7 @@ sub Main()
     ResetSettings()
     dlg = FixtureNode("cancel-pin")
     m.pinDlg = dlg
+    m.top.scene.dialog = dlg
     m.pinStage = "new2"
     m.firstPin = dlg.pin
     OnSettingsPinButton(FixtureEvent(dlg, 1))
