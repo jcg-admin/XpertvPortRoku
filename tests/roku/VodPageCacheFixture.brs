@@ -262,6 +262,27 @@ sub Main()
         end if
         check_value("Changed technical configuration retires " + outcome + " before presentation",true,m.itemTask=invalid and owner.detached=2 and m.parses=0 and m.items.Count()=0 and m.vodPage=0 and m.gridState="error")
     end for
+    for each outcome in ["complete","partial","invalid"]
+        ArrangeCache()
+        m.vodPageRequestKey=CurrentVodPageCacheKey()
+        m.vodLoadingMore=true : m.pendingVodPage=2
+        owner={id:"owned",IsSameNode:SamePageOwner,UnobserveField:UnobservePage,detached:0}
+        m.itemTask=owner
+        publishedRows=m.rawItems
+        m.items=publishedRows
+        incoming={assetList:[{contentId:"next"}],totalSize:2}
+        if outcome="partial" then incoming.assetList.Push(false)
+        if outcome="invalid" then incoming.assetList=[false]
+        OnVodPageResp({node:owner,GetRoSGNode:EventNode,GetData:EventData,payload:incoming})
+        check_value("Previously published list remains stable after " + outcome,true,publishedRows.Count()=1 and publishedRows[0].contentId="first")
+        if outcome="complete"
+            check_value("Complete page commits rows and cursor together",true,m.rawItems.Count()=2 and m.vodPage=2 and m.vodTotal=2 and m.vodFailedPage=invalid)
+        else if outcome="partial"
+            check_value("Partial page publishes valid rows but retains prior cursor and count",true,m.rawItems.Count()=2 and m.vodPage=1 and m.vodTotal=50 and m.vodFailedPage=2)
+        else
+            check_value("Rejected page does not publish data or advance cursor",true,m.rawItems.Count()=1 and m.vodPage=1 and m.vodTotal=50 and m.vodFailedPage=2)
+        end if
+    end for
     print "FAILURES=";m.failures
 end sub
 
