@@ -1,0 +1,43 @@
+/** Ejercita el propietario de arte con transporte y reloj sintéticos. */
+import assert from "node:assert/strict";
+import {runDirectedBrs} from "./directed_brs.mjs";
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const [source,brs,phase="green"] = process.argv.slice(2);
+const read=path=>readFileSync(join(source,path),"utf8");
+const routines=(path,names)=>names.map(name=>{
+ const match=read(path).match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
+ assert.ok(match,name);return match[0];
+});
+const home="components/HomeScreen/HomeScreen.brs";
+const owner="components/HomeScreen/HistoryArtworkHydration.brs";
+const homeSource=read(home);
+assert.match(read("components/HomeScreen/HomeScreen.xml"),/HistoryArtworkHydration\.brs/);
+assert.match(homeSource,/m\.rawItems\s*=\s*HistoryItems\(\)[\s\S]{0,400}StartHistoryArtworkHydration\(\)/);
+assert.match(homeSource,/sub RetireCatalogItemTask\(\)[\s\S]{0,130}RetireHistoryArtwork\(\)/);
+assert.doesNotMatch(read(owner),/CreateObject\("roRegistrySection"|\.Write\(/);
+const ownerSource=phase==="mutation-red" ? read(owner).replace("row.posterUrl = url","' Mutation: drop visual application") : read(owner);
+const parts=[
+ ownerSource.replace('return CreateObject("roDateTime").AsSeconds()',"return FixtureHistoryNow()").replace('CreateObject("roSGNode","Timer")',"FixtureArtworkTimer()"),
+ ...routines(home,["ReadLiveCatalogCacheEntry","ResolveLiveCatalogAdmission","LiveCategoryArray","IsCatAdult","IsLocked"]).map(code=>code.replaceAll("InStr(name,", "InStr(1,name,")),
+ ...routines("source/ChannelUtilities.brs",["SafeStr"]),
+ ...routines("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId","IsWatchScope"]),
+ ...routines("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId"]),
+ ...routines("source/ProtocolAndParentalControls.brs",["HasVodSeasonRestrictionShape"]),
+ ...routines("source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed"]),
+ ...routines("components/HomeScreen/LiveFavorites.brs",["LiveFavoriteIdentity","LiveFavoriteColumn"]),
+ ...routines("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem","UrlHost","IsSafeArtworkHost"]),
+ ...routines("components/HomeScreen/VodMetadataCache.brs",["VodCacheArtwork"]),
+ read("components/HomeScreen/HistoryDescriptor.brs"),
+ ...["HistoryArtworkHydrationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))
+];
+const dir=mkdtempSync(join(tmpdir(),"xpr-history-artwork-hydration-"));
+try {
+ const script=join(dir,"Probe.brs");writeFileSync(script,parts.join("\n"));
+ const r=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
+ assert.ifError(r.error);assert.equal(r.status,0,r.stderr);assert.equal(r.stderr,"");
+ process.stdout.write(r.stdout);
+ if (phase==="mutation-red") { assert.match(r.stdout,/^FAIL .*One response hydrates both exact rows/m); assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,1); }
+ else { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,27); assert.doesNotMatch(r.stdout,/^FAIL /m); }
+} finally {rmSync(dir,{recursive:true,force:true});}

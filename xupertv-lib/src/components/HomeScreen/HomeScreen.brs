@@ -219,6 +219,7 @@ function CountStarPress() as Boolean
     return true
 end function
 sub OnClockTick(event as Object)
+    if m.historyArtworkOwner <> invalid and not HistoryArtworkViewCurrent(m.historyArtworkOwner) then RetireHistoryArtwork()
     UpdateClock()
 end sub
 sub UpdateClock()
@@ -230,6 +231,7 @@ sub RefreshHistoryScope()
     if m.NAV = invalid then return
     if m.NAV[m.navIdx].id <> "history" then return
     scope = CurrentWatchScope()
+    if m.historyArtworkOwner <> invalid and not HistoryArtworkViewCurrent(m.historyArtworkOwner) then RetireHistoryArtwork()
     if scope = m.historyRenderScope then return
     m.historyRenderScope = scope
     m.historyScopeNeedsReload = true
@@ -285,6 +287,7 @@ sub OnStart(event as Object)
 end sub
 sub OnHalt(event as Object)
     if event.GetData() <> true then return
+    if m.historyArtworkOwner <> invalid then RetireHistoryArtwork()
     ClosePlayer(false)
 end sub
 function IsVodFavoriteShelf() as Boolean
@@ -382,6 +385,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         return
     end if
     if nav.id = "history"
+        if m.historyArtworkOwner <> invalid then RetireHistoryArtwork()
         m.historyRenderScope = CurrentWatchScope()
         m.historyScopeNeedsReload = false
         m.categories = []
@@ -389,6 +393,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         ApplyVodFilter(false)
         RenderHeader() : RenderCategories() : RenderGrid()
         MaybeEnterPending()
+        if m.liveCatalogCacheStamps <> invalid and m.catCache <> invalid then StartHistoryArtworkHydration()
         return
     end if
     if nav.id = "search"
@@ -4892,6 +4897,7 @@ sub ExitSeries()
     RenderHeader() : RenderGrid()
 end sub
 sub OpenItem(idx as Integer)
+    if m.historyArtworkOwner <> invalid then RetireHistoryArtwork()
     if idx < 0 or idx >= m.items.Count() then return
     it = m.items[idx]
     nav = m.NAV[m.navIdx]
@@ -5920,6 +5926,7 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
+    if m.historyArtworkOwner <> invalid then RetireHistoryArtwork()
     if m.vodPageRequestOwner <> invalid
         ticket = CurrentVodPageTicket()
         if m.vodPageCache <> invalid and ticket <> invalid and m.vodLoadingMore = true

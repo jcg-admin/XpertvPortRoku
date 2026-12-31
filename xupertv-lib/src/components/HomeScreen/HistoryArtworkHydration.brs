@@ -1,0 +1,278 @@
+' Rehidratar únicamente arte transitorio del Historial. No modificar registro.
+function HistoryArtworkNow() as Integer
+    return CreateObject("roDateTime").AsSeconds()
+end function
+
+function HistoryArtworkColumnAllowed(column as Integer, now as Integer) as Boolean
+    if m.catCache = invalid or column <= 0 then return false
+    categories = ReadLiveCatalogCacheEntry(m.catCache,"vivo","categories",now)
+    if Type(categories) <> "roArray" then return false
+    matches = 0
+    allowed = false
+    for each category in categories
+        if Type(category) = "roAssociativeArray"
+            id = LiveFavoriteColumn(category.id)
+            alternate = LiveFavoriteColumn(category.columnId)
+            if id = column or alternate = column
+                matches++
+                if (category.id <> invalid and id = invalid) or (category.columnId <> invalid and alternate = invalid) then return false
+                if (id <> invalid and alternate <> invalid and id <> alternate) then return false
+                allowed = HasVodSeasonRestrictionShape(category) and CatalogRowLocalScopeAllowed(category) and HistoryDescriptorText(category.name,128) <> invalid and not IsCatAdult(category) and not IsLocked(category)
+            end if
+        end if
+    end for
+    return matches = 1 and allowed
+end function
+
+function HistoryArtworkRowMissing(row as Dynamic, scope as String) as Boolean
+    if Type(row) <> "roAssociativeArray" then return false
+    if row._historyKind <> "live" or row._historyScope <> scope or not CatalogRowLocalScopeAllowed(row) then return false
+    if not HasVodSeasonRestrictionShape(row) or IsLocked(row) then return false
+    if HistoryDescriptorId(row.channelCode) = invalid or LiveFavoriteColumn(row._historyColumnId) = invalid then return false
+    for each field in ["id","contentId"]
+        if row[field] <> invalid and HistoryDescriptorId(row[field]) = invalid then return false
+    end for
+    if ImageUrlsForItem(row).Count() <> 0 then return false
+    count = 0
+    for each other in m.rawItems
+        if Type(other) = "roAssociativeArray" and other._historyScope = scope and other._historyKind = "live"
+            if HistoryDescriptorId(other.channelCode) = HistoryDescriptorId(row.channelCode)
+                count++
+            end if
+        end if
+    end for
+    return count = 1
+end function
+
+function HistoryArtworkCandidate(row as Object, channels as Object, scope as String) as Dynamic
+    if CurrentWatchScope() <> scope then return invalid
+    expected = HistoryDescriptorId(row.channelCode)
+    expectedId = HistoryDescriptorId(row.id)
+    selected = invalid
+    matches = 0
+    for each channel in channels
+        if Type(channel) = "roAssociativeArray"
+            code = HistoryDescriptorId(channel.channelCode)
+            id = HistoryDescriptorId(channel.id)
+            if code = expected or (expectedId <> invalid and id = expectedId)
+                matches++
+                if code <> expected or (expectedId <> invalid and id <> expectedId) then return invalid
+                if not CatalogRowLocalScopeAllowed(channel) or not HasVodSeasonRestrictionShape(channel) or IsLocked(channel) then return invalid
+                if row.contentId <> invalid and HistoryDescriptorId(channel.contentId) <> HistoryDescriptorId(row.contentId) then return invalid
+                selected = channel
+            end if
+        end if
+    end for
+    if matches <> 1 or selected = invalid then return invalid
+    for each url in ImageUrlsForItem(selected)
+        if Len(url) <= 2048
+            ' La query se conserva intacta en memoria; sólo validamos su ruta
+            ' como imagen, sin convertirla en una URL persistible.
+            base = url
+            query = Instr(1,url,"?")
+            if query > 0 then base = Left(url,query-1)
+            if base <> "" and VodCacheArtwork(base)
+                safe = true
+                for each bad in ["@","#"," ","\",Chr(9),Chr(10),Chr(13)]
+                    if Instr(1,url,bad) > 0 then safe = false
+                end for
+                if safe and IsSafeArtworkHost(UrlHost(base)) then return url
+            end if
+        end if
+    end for
+    return invalid
+end function
+
+function HistoryArtworkViewCurrent(owner as Object) as Boolean
+    if owner = invalid or m.top.visible <> true or m.historyArtworkOwner = invalid then return false
+    if owner.generation <> m.historyArtworkOwner.generation then return false
+    if m.NAV[m.navIdx].id <> "history" or m.vodDetailMode <> "" then return false
+    if m.player <> invalid and m.player.visible then return false
+    now = HistoryArtworkNow()
+    return owner.scope = CurrentWatchScope() and owner.context = CurrentPortalCatalogContext() and now >= owner.started and now < owner.deadline
+end function
+
+sub RetireHistoryArtwork()
+    owner = m.historyArtworkOwner
+    m.historyArtworkOwner = invalid
+    if owner = invalid then return
+    if owner.task <> invalid
+        owner.task.UnobserveField("rawResp")
+        owner.task.UnobserveField("error")
+        owner.task.control = "STOP"
+    end if
+    if owner.timer <> invalid
+        owner.timer.UnobserveField("fire")
+        owner.timer.control = "stop"
+    end if
+    changed = false
+    for each item in owner.hydrated
+        if item.row.posterUrl = item.uri
+            item.row.Delete("posterUrl")
+            changed = true
+        end if
+    end for
+    if changed
+        m.tileGridSignature = ""
+        if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
+        if m.NAV[m.navIdx].id = "history"
+            if m.gridArea <> invalid then m.gridArea.RemoveChildren(m.gridArea.GetChildren(-1,0))
+            if owner.scope = CurrentWatchScope() and m.vodDetailMode = "" and (m.player = invalid or not m.player.visible) then RenderGrid()
+        end if
+    end if
+end sub
+
+sub OnHistoryArtworkDeadline(event as Object)
+    owner = m.historyArtworkOwner
+    sender = event.GetRoSGNode()
+    if owner = invalid or owner.timer = invalid or sender = invalid then return
+    if owner.timer.IsSameNode(sender) then RetireHistoryArtwork()
+end sub
+
+sub StartHistoryArtworkHydration()
+    RetireHistoryArtwork()
+    scope = CurrentWatchScope()
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or context = invalid then return
+    now = HistoryArtworkNow()
+    columns = []
+    for each row in m.rawItems
+        if HistoryArtworkRowMissing(row,scope)
+            column = LiveFavoriteColumn(row._historyColumnId)
+            if HistoryArtworkColumnAllowed(column,now)
+                duplicate = false
+                for each known in columns
+                    if known = column then duplicate = true
+                end for
+                if not duplicate then columns.Push(column)
+                if columns.Count() >= 3 then exit for
+            end if
+        end if
+    end for
+    if columns.Count() = 0 then return
+    stamp = m.liveCatalogCacheStamps["categories:vivo"]
+    if stamp = invalid then return
+    deadline = stamp.at + 120
+    remaining = deadline - now
+    if remaining <= 0 or remaining > 120 then return
+    timer = CreateObject("roSGNode","Timer")
+    if timer = invalid then return
+    timer.duration = remaining
+    timer.repeat = false
+    if not timer.ObserveField("fire","OnHistoryArtworkDeadline")
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+        return
+    end if
+    if m.historyArtworkGeneration = invalid then m.historyArtworkGeneration = 0
+    m.historyArtworkGeneration++
+    m.historyArtworkOwner = {scope:scope,context:context,started:now,columns:columns,task:invalid,column:invalid,generation:m.historyArtworkGeneration,timer:timer,deadline:deadline,hydrated:[]}
+    timer.control = "start"
+    AdvanceHistoryArtwork()
+end sub
+
+sub AdvanceHistoryArtwork()
+    owner = m.historyArtworkOwner
+    if owner = invalid then return
+    if not HistoryArtworkViewCurrent(owner)
+        RetireHistoryArtwork()
+        return
+    end if
+    while owner.columns.Count() > 0
+        column = owner.columns.Shift()
+        if HistoryArtworkColumnAllowed(column,HistoryArtworkNow())
+            task = Api_OpTask("channels",{columnId:column})
+            if task <> invalid
+                responseObserved = task.ObserveField("rawResp","OnHistoryArtworkResponse")
+                errorObserved = task.ObserveField("error","OnHistoryArtworkError")
+                if responseObserved and errorObserved and HistoryArtworkViewCurrent(owner)
+                    owner.task = task
+                    owner.column = column
+                    task.control = "RUN"
+                    return
+                end if
+                task.UnobserveField("rawResp")
+                task.UnobserveField("error")
+                task.control = "STOP"
+            end if
+        end if
+    end while
+    if owner.hydrated.Count() = 0 then RetireHistoryArtwork()
+end sub
+
+function TakeHistoryArtworkTask(event as Object) as Dynamic
+    owner = m.historyArtworkOwner
+    if owner = invalid or owner.task = invalid then return invalid
+    sender = event.GetRoSGNode()
+    if sender = invalid or not owner.task.IsSameNode(sender) then return invalid
+    if not HistoryArtworkViewCurrent(owner)
+        RetireHistoryArtwork()
+        return invalid
+    end if
+    owner.task = invalid
+    sender.UnobserveField("rawResp")
+    sender.UnobserveField("error")
+    return owner
+end function
+
+sub OnHistoryArtworkResponse(event as Object)
+    owner = TakeHistoryArtworkTask(event)
+    if owner = invalid then return
+    if HistoryArtworkColumnAllowed(owner.column,HistoryArtworkNow())
+        data = Api_ParseOp(event.GetData())
+        if not HistoryArtworkViewCurrent(owner)
+            if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation then RetireHistoryArtwork()
+            return
+        end if
+        rows = HistoryArtworkResponseRows(data)
+        if rows <> invalid and HistoryArtworkColumnAllowed(owner.column,HistoryArtworkNow())
+            changed = false
+            for each row in m.rawItems
+                if HistoryArtworkRowMissing(row,owner.scope) and LiveFavoriteColumn(row._historyColumnId) = owner.column
+                    url = HistoryArtworkCandidate(row,rows,owner.scope)
+                    if url <> invalid
+                        ' Sólo la colección visual, nunca HistoryAdd ni registry.
+                        row.posterUrl = url
+                        owner.hydrated.Push({row:row,uri:url})
+                        changed = true
+                    end if
+                end if
+            end for
+            if changed and HistoryArtworkViewCurrent(owner)
+                m.tileGridSignature = ""
+                RenderGrid()
+            end if
+        end if
+    end if
+    if HistoryArtworkViewCurrent(owner)
+        AdvanceHistoryArtwork()
+    else if m.historyArtworkOwner <> invalid and m.historyArtworkOwner.generation = owner.generation
+        RetireHistoryArtwork()
+    end if
+end sub
+
+sub OnHistoryArtworkError(event as Object)
+    owner = TakeHistoryArtworkTask(event)
+    if owner <> invalid and HistoryArtworkViewCurrent(owner) then AdvanceHistoryArtwork()
+end sub
+
+function HistoryArtworkResponseRows(data as Dynamic) as Dynamic
+    ' No elegir entre aliases contradictorios ni descartar una fila ajena
+    ' antes de verificar unicidad. Una respuesta parcial no acredita logos.
+    if Type(data) <> "roAssociativeArray" then return invalid
+    rows = invalid
+    for each field in ["channelList","liveList","list"]
+        if data.DoesExist(field)
+            candidate = data[field]
+            if Type(candidate) <> "roArray" or candidate.Count() > 512 then return invalid
+            if candidate.Count() > 0
+                if rows <> invalid then return invalid
+                for each channel in candidate
+                    if Type(channel) <> "roAssociativeArray" or not CatalogRowLocalScopeAllowed(channel) then return invalid
+                end for
+                rows = candidate
+            end if
+        end if
+    end for
+    return rows
+end function
