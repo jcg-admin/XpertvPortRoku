@@ -199,6 +199,7 @@ run_directed run_playback_status_projection foreground-green
 run_directed run_spinner_viewport green
 run_directed run_live_vod_recovery_scope green
 run_directed run_vod_first_error green
+run_directed run_video_format_owner finished-green
 run_directed run_vod_watchdog mature-recovery-green
 run_directed run_vod_watchdog first-advance-green
 run_directed run_vod_resume_osd green
