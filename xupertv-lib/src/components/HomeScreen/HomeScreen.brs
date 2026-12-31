@@ -6409,15 +6409,16 @@ sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Bo
 end sub
 
 function StartVodEpisodeSeasonRequest(request as Object, target as Object, automatic as Boolean) as Boolean
+    scope = m.vodPlaybackScope
     catalogContext = CurrentPortalCatalogContext()
-    if catalogContext = invalid then return false
+    if catalogContext = invalid or scope = invalid or scope <> CurrentWatchScope() then return false
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog <> invalid then return false
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
     if dlg = invalid then return false
     task = Api_OpTask("itemData", {contentId:target.seriesId,itemType:"0"})
     if task = invalid then return false
-    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:m.vodPlaybackScope,catalogContext:catalogContext,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
+    m.vodEpisodeSeasonRequest = {task:task,dialog:dlg,scope:scope,catalogContext:catalogContext,titleId:SafeStr(m.vodDetailSeries.contentId),request:request,target:target,automatic:automatic,mode:VodNextEpisodeMode()}
     if not task.ObserveField("rawResp", "OnVodEpisodeSeasonResponse") or not task.ObserveField("error", "OnVodEpisodeSeasonError") or not dlg.ObserveField("buttonSelected", "OnVodEpisodeSeasonCancel") or not dlg.ObserveField("wasClosed", "OnVodEpisodeSeasonCancel")
         RetireVodEpisodeSeasonRequest()
         return false
@@ -6425,7 +6426,21 @@ function StartVodEpisodeSeasonRequest(request as Object, target as Object, autom
     dlg.title = "Cargando temporada"
     dlg.message = ["Buscando episodios de la temporada seleccionada."]
     dlg.buttons = ["Cancelar"]
+    ' Configurar observadores y mostrar el diálogo pueden activar callbacks.
+    ' No arrancar el transporte de una selección que dejó de pertenecer al contexto.
+    owner = m.vodEpisodeSeasonRequest
+    if owner = invalid or not owner.task.IsSameNode(task) then return false
+    if catalogContext <> CurrentPortalCatalogContext() or scope <> CurrentWatchScope() or scope <> m.vodPlaybackScope or ResolveVodEpisodeNavigationTarget(request, automatic) = invalid or scene.dialog <> invalid
+        RetireVodEpisodeSeasonRequest()
+        return false
+    end if
     scene.dialog = dlg
+    owner = m.vodEpisodeSeasonRequest
+    if owner = invalid or not owner.task.IsSameNode(task) then return false
+    if catalogContext <> CurrentPortalCatalogContext() or scope <> CurrentWatchScope() or scope <> m.vodPlaybackScope or ResolveVodEpisodeNavigationTarget(request, automatic) = invalid or scene.dialog = invalid or not dlg.IsSameNode(scene.dialog) or dlg.wasClosed = true
+        RetireVodEpisodeSeasonRequest()
+        return false
+    end if
     task.control = "RUN"
     return true
 end function
