@@ -166,6 +166,7 @@ sub Main()
         HistoryAdd({channelCode:"sixth",name:"Sixth",_historyColumnId:7},"live",true)
         check_value("Verified retry clears uncertainty and records exact owner",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="sixth")
     end if
+    if IncludeHistoryOverlayCase() then CheckHistoryOverlay()
     if IncludeStorageArtworkCase() then CheckStorageArtwork()
     if IncludeHistoryReadRecoveryCase() then CheckHistoryReadRecovery()
     if IncludeHistoryOwnerCase() then CheckHistoryOwner()
@@ -570,4 +571,69 @@ sub CheckStorageArtwork()
     check_value("Different provider cannot read earlier history or progress",true,HistoryItems().Count()=0 and ReadVodWatchSnapshot().Count()=0)
     m.historyScope=scope
     check_value("Returning scope restores exact counts","Historial: 2 · Progreso: 1 · Favoritos: 1",BuildSettingsStoragePresentation(m.registry,scope))
+end sub
+
+
+sub FixtureOverlayFocus(value as Boolean)
+    if value then m.focusCount++
+end sub
+function FixtureOverlaySame(other as Object) as Boolean
+    return m.serial=other.serial
+end function
+function FixtureOverlayNode() as Object
+    return m.owner
+end function
+function FixtureOverlayData() as Dynamic
+    return m.value
+end function
+sub OverlayHistoryOpen()
+    OnShowSettings({value:true,GetData:FixtureOverlayData})
+end sub
+sub OverlayHistoryClose(owner as Object)
+    OnSettingsAction({value:"close",owner:owner,GetData:FixtureOverlayData,GetRoSGNode:FixtureOverlayNode})
+end sub
+
+sub CheckHistoryOverlay()
+    a=m.historyScope
+    b="v1:"+String(64,"b")
+    m.NAV=[{id:"history"},{id:"search"}]
+    m.navIdx=0
+    m.gridIdx=0 : m.rowOffset=0 : m.region="grid"
+    m.vodFilter="all" : m.vodDetailMode=""
+    m.registry.data={historyScopedV1:FormatJson([{_historyKind:"live",_historyScope:a,channelCode:"one",name:"One"}])}
+    m.rawItems=HistoryItems() : m.items=m.rawItems
+    m.historyRenderScope=a : m.gridState="ready"
+    m.scopeRenders=0 : m.scopeDetailCloses=0 : m.scopePlayerCloses=0
+    m.player={visible:false}
+    m.top={showSettings:false,deferLibraryActivation:false}
+    m.homeScreen={visible:true,halt:false,focusCount:0,SetFocus:FixtureOverlayFocus}
+    m.settingsScreen={serial:1,visible:false,focusCount:0,SetFocus:FixtureOverlayFocus,IsSameNode:FixtureOverlaySame}
+    m.debugScreen={visible:false}
+    m.homeResumePending=false
+    OverlayHistoryOpen()
+    check_value("Opening unchanged History keeps its rows and focus owner",true,m.settingsScreen.visible and m.settingsScreen.focusCount=1 and m.rawItems.Count()=1 and m.scopeRenders=0)
+    m.registry.data.historyScopedV1="[]"
+    check_value("Diagnostic independently reads actual empty scoped storage","Historial: 0 · Progreso: 0 · Favoritos: 0",BuildSettingsStoragePresentation(m.registry,a))
+    OverlayHistoryClose({serial:2})
+    check_value("Foreign overlay close cannot revalidate or change History",true,m.settingsScreen.visible and m.rawItems.Count()=1 and m.scopeRenders=0)
+    OverlayHistoryClose(m.settingsScreen)
+    check_value("Owned Settings return retires stale History rows",true,not m.settingsScreen.visible and m.rawItems.Count()=0 and m.items.Count()=0 and m.gridState="empty" and m.homeScreen.focusCount=1)
+    count=m.scopeRenders
+    OverlayHistoryOpen()
+    OverlayHistoryClose(m.settingsScreen)
+    check_value("Repeated unchanged overlay return does not rebuild History",true,count=m.scopeRenders and m.homeScreen.focusCount=2)
+
+    m.registry.data.historyScopedV1=FormatJson([{_historyKind:"live",_historyScope:a,channelCode:"one",name:"One"},{_historyKind:"live",_historyScope:b,channelCode:"two",name:"Two"}])
+    m.rawItems=HistoryItems() : m.items=m.rawItems : m.gridState="ready"
+    OverlayHistoryOpen()
+    m.historyScope=b
+    OverlayHistoryClose(m.settingsScreen)
+    check_value("Scope change under Settings retires predecessor and reads only successor",true,m.historyRenderScope=b and m.items.Count()=1 and m.items[0].channelCode="two")
+    m.historyScope=a
+    m.navIdx=1
+    m.rawItems=[{channelCode:"untouched"}] : m.items=m.rawItems
+    count=m.scopeRenders
+    OverlayHistoryOpen()
+    OverlayHistoryClose(m.settingsScreen)
+    check_value("Non-History overlay return retains its own catalog rows",true,m.items.Count()=1 and m.items[0].channelCode="untouched" and m.scopeRenders=count)
 end sub
