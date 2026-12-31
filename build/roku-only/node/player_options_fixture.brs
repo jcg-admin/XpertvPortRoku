@@ -196,6 +196,10 @@ sub CheckEpisodeActionEmission()
     m.rows = [{id:"exit",hasSub:false}]
     handled = HandleMenuKey("OK")
     check_value("Retired episode row cannot turn into an exit or another action", true, handled and m.top.menuOpen and m.top.episodeAction = invalid and m.top.menuAction = "")
+    m.menuRows = [{id:"quality",hasSub:true}]
+    m.rows = [{id:"nextEpisode",episode:request,hasSub:false}]
+    handled = HandleMenuKey("OK")
+    check_value("A newly inserted next episode cannot consume a click on the old quality row", true, handled and m.top.menuOpen and m.top.episodeAction = invalid)
 end sub
 
 function PanelLabelY(nodes as Object,text as String,rightColumn as Boolean) as Integer

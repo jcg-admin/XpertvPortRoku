@@ -3279,14 +3279,20 @@ function HandleMenuKey(key as String) as Boolean
     end if
     if key = "play" then return true
     previousEpisodeAction = invalid
+    previousRowId = invalid
     if key = "OK" and m.menuSubMode = "" and m.menuRows <> invalid and m.menuCursor >= 0 and m.menuCursor < m.menuRows.Count()
         previousRow = m.menuRows[m.menuCursor]
+        previousRowId = previousRow.id
         if previousRow.id = "previousEpisode" or previousRow.id = "nextEpisode" or previousRow.id = "episodeList" then previousEpisodeAction = previousRow.episode
     end if
     m.menuRows = BuildPlayerMenuRows()
     if m.menuRows.Count() = 0 then return true
     if m.menuCursor >= m.menuRows.Count() then m.menuCursor = m.menuRows.Count() - 1
     if m.menuCursor < 0 then m.menuCursor = 0
+    if previousRowId <> invalid and m.menuRows[m.menuCursor].id <> previousRowId
+        RenderPlayerMenu()
+        return true
+    end if
     if previousEpisodeAction <> invalid
         currentRow = m.menuRows[m.menuCursor]
         if currentRow.episode = invalid or FormatJson(currentRow.episode) <> FormatJson(previousEpisodeAction)

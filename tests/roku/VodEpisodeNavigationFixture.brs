@@ -75,11 +75,15 @@ function ObserveFakeDialog(field as String, callback as String) as Boolean
 end function
 sub UnobserveFakeDialog(field as String)
 end sub
+function ObserveSeasonTask(field as String, callback as String) as Boolean
+    if field = "rawResp" and m.changeContext then m.config.kv = "B"
+    return true
+end function
 function Api_OpTask(op as String, args as Object) as Dynamic
     if m.failSeasonTask then return invalid
     if m.taskSerial = invalid then m.taskSerial = 50
     m.taskSerial++
-    m.lastTask = {serial:m.taskSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,control:"STOP",request:args}
+    m.lastTask = {serial:m.taskSerial,IsSameNode:NodeMatches,ObserveField:ObserveSeasonTask,UnobserveField:UnobserveFakeDialog,control:"STOP",request:args,config:m.fixtureProviderConfig,changeContext:m.changeContextOnSeasonObserve}
     return m.lastTask
 end function
 function Api_ParseOp(value as Dynamic) as Dynamic
@@ -135,6 +139,7 @@ function v4a25() as Dynamic
     return m.fixtureProviderSession
 end function
 sub PrepareAutoFixture()
+    m.changeContextOnSeasonObserve=false
     m.fixtureProviderConfig={kv:"A"}
     m.fixtureProviderSession={portalCode:"provider",token:"A-token"}
     m.seasonParses=0
@@ -602,6 +607,13 @@ sub CheckProviderSeasonCases()
     m.fixtureProviderConfig.kv="B"
     NotifySeasonCancel(dialog,0,"buttonSelected")
     check_value("Retired provider cancel does not close current player",true,m.closes=0 and task.control="STOP" and m.vodEpisodeSeasonRequest=invalid)
+    PrepareUnloadedSeason(false)
+    RetireVodEpisodeSeasonRequest()
+    m.top.scene.dialog=invalid
+    m.changeContextOnSeasonObserve=true
+    request={epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
+    OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+    check_value("Provider replaced during observer setup must not dispatch next season",true,m.lastTask.control="STOP" and m.vodEpisodeSeasonRequest=invalid and m.top.scene.dialog=invalid and m.started=invalid)
     PrepareUnloadedSeason(false)
     RetireVodEpisodeSeasonRequest()
     m.top.scene.dialog=invalid

@@ -107,20 +107,20 @@ sub CheckEpisodeNavigationMenu()
     m.top.episodeNavigation = {epoch:3,contentId:"child",seriesId:"season",previousId:"prior",nextId:""}
     m.vodSourceInstalled = true : m.vodIgnoreTerminal = false
     rows = BuildPlayerMenuRows()
-    check_value("Only an actual available neighbor is offered", true, rows.Count() = 8 and rows[7].id = "previousEpisode" and rows[7].episode.targetId = "prior" and rows[7].episode.epoch = 3)
+    check_value("Only an actual available neighbor is offered", true, rows.Count() = 8 and rows[1].id = "previousEpisode" and rows[1].episode.targetId = "prior" and rows[1].episode.epoch = 3)
     m.vodSourceInstalled = false
     check_value("Loading source exposes no actionable neighbor", 7, BuildPlayerMenuRows().Count())
     m.vodSourceInstalled = true : m.top.episodeNavigation.nextId = "following"
     rows = BuildPlayerMenuRows()
-    check_value("Both available episode routes carry their exact owner", true, rows.Count() = 9 and rows[8].id = "nextEpisode" and rows[8].episode.targetId = "following" and rows[8].episode.seriesId = "season")
+    check_value("Both available episode routes carry their exact owner", true, rows.Count() = 9 and rows[1].id = "nextEpisode" and rows[1].episode.targetId = "following" and rows[1].episode.seriesId = "season" and rows[2].id = "previousEpisode" and rows[8].id = "exit")
     m.top.episodeNavigation.nextId = "child"
     m.top.episodeNavigation.nextSeriesId = "next-season"
     rows = BuildPlayerMenuRows()
-    check_value("Cross-season menu carries distinct parent despite equal child", true, rows[8].episode.targetId = "child" and rows[8].episode.targetSeriesId = "next-season")
+    check_value("Cross-season menu carries distinct parent despite equal child", true, rows[1].episode.targetId = "child" and rows[1].episode.targetSeriesId = "next-season")
     m.top.episodeNavigation.nextId = ""
     m.top.episodeNavigation.nextPending = true
     rows = BuildPlayerMenuRows()
-    check_value("Unloaded season exposes loading intent without fake child", true, rows[8].episode.targetId = "" and rows[8].episode.targetSeriesId = "next-season" and rows[8].episode.pending = true and rows[8].val = "Cargar episodios")
+    check_value("Unloaded season exposes loading intent without fake child", true, rows[1].episode.targetId = "" and rows[1].episode.targetSeriesId = "next-season" and rows[1].episode.pending = true and rows[1].val = "Cargar episodios")
     m.top.vodContentId = "other"
     check_value("A retired origin cannot advertise a neighbor", 7, BuildPlayerMenuRows().Count())
 end sub

@@ -27,8 +27,8 @@ try {
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?90:phase==="provider-season-red"?85:84);
-  if(phase==="provider-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,5);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?91:phase==="provider-season-red"?85:84);
+  if(phase==="provider-season-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
   else if(phase==="episode-modal-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,4);
   else if(phase==="near-end-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,1);
   else assert.doesNotMatch(result.stdout,/^FAIL /m);
