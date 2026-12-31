@@ -1019,3 +1019,58 @@ admisión, CI hospedada y promoción tiene controles separados.
 LAB-0014 permanece NO-GO e inmutable. La RTM conserva VISTA
 PREVIA; no se modifica el ancestro operativo requerido, los
 denominadores documentales ni el universo de aceptación.
+
+Incremento de propiedad funcional y controles dirigidos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte integrado ``18ce531fafce8a38cd18d4289af09a24b7147f58``
+recibe las correcciones de los especialistas despachados desde
+b0e625bd. PM/BA conservaron su alcance y las claves existentes:
+
+* Architecture/SceneGraph: 570d9091 encapsula FocusFrame y
+  LoadingIndicator con sus scripts y contratos de nodo. El
+  control de fronteras pasó de tres fallas en 17 pruebas a
+  17/17 en comprobación independiente del corte integrado.
+  eb378351 adecua el arnés de recursos compartidos, 26/26.
+  El arnés spinner_viewport reprodujo ENOENT por una ruta
+  retirada durante la integración. b1bdd73e corrige ese
+  consumidor e integra en e3156cc0; conservar el FAIL del
+  arnés sin atribuirlo al spinner físico.
+* Subtitle/Video: fc55fcac descarta subtítulos tardíos del
+  intento terminal, RED 10 PASS/15 FAIL y GREEN 25/25.
+  322d1192 cubre el desfase entre estado terminal del renderer
+  y aviso lógico, sin proyectar el reloj retirado:
+  RED 26 PASS/10 FAIL, GREEN 36/36, reproducido por QA.
+  Son poblaciones dirigidas, no resultado de visualización
+  física ni recuento acumulativo.
+* Live/Catalog: f1044575 captura el contexto técnico del
+  proveedor al solicitar columnas y retira observadores
+  al recibir terminales obsoletos. La caracterización previa
+  reportó 14 PASS/7 FAIL y el control dirigido posterior
+  column-provider-green 16/16; son poblaciones distintas.
+  23b8cf37 delimita la caché Live por contexto técnico: RED
+  14 PASS/7 FAIL y GREEN 21/21 del arnés de caché.
+* Security/Live: 75b26c1b relaciona autorización PIN de
+  categoría fullscreen con identidad y renderer vigente.
+  RED 49 PASS/8 FAIL, GREEN 57/57.
+* Settings/Persistence: af2c2484 evita recuperación y flush
+  cuando una operación de retiro no escribió datos, RED
+  25 PASS/5 FAIL y GREEN 35/35 con controles ampliados.
+  b79773f5 mantiene las ocho categorías, pie y versión
+  dentro de la zona segura: RED detectó diez controles
+  fuera de la zona; GREEN 40/40 dirigidos, sin equivalencia
+  a píxeles del dispositivo.
+* Video/Library: 106d8e6a conserva cadencia de escritura por
+  dueño, título y temporada: RED 50 PASS/4 FAIL y GREEN
+  54/54. No acredita durabilidad de un registro Roku real.
+
+La verificación pública local de 18ce531f concluyó PASS;
+la campaña combinada del sucesor que incluye b1bdd73e y
+23b8cf37 conserva verificación independiente. QA conserva las
+poblaciones y los fallos de arnés sin trasladar el resultado
+de un corte a otro.
+Cada seguimiento conserva dueño, evidencia y dependencias
+en el backlog existente. No se cierra la revisión transversal
+UX-02/CAT-02/SEC-01 ni se concede aceptación. Admisión,
+instalación, cualificación física y promoción no acreditadas;
+RTM VISTA PREVIA y LAB-0014 NO-GO histórico intacto.
