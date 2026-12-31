@@ -24,7 +24,7 @@ const parts = [
   routine(home, "UnlockAndOpenPending"),
   routine(home, "PinCancel"),
   routine(home, "OpenItem"),
-  ...["LivePinCategoryIdentity","LivePinContextMatches","LivePinRowMatches","ResolveLivePinOwner","CaptureLivePinOwner","LiveChannelPinGrantMatches"].map(name=>routine(navigation,name)),
+  ...["LivePinCategoryIdentity","LivePinContextMatches","LivePinRowMatches","ResolveLivePinOwner","CaptureLivePinOwner","LiveChannelPinGrantMatches","CaptureFullLiveCategoryPin","ResolveFullLiveCategoryPin"].map(name=>routine(navigation,name)),
   ...["IsLivePreviewCategoryProtected","CanExpandLivePreview"].map(name=>routine(home,name)),
   ...["WatchContextId","IsWatchScope"].map(name=>routine(readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8"),name)),
   routine(utilities, "IsValidStr"),
@@ -53,7 +53,7 @@ try {
   const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
   if (!["red", "guide-red"].includes(phase)) expected.push(phase === "channel-red" ? "FAIL" : "PASS", "PASS");
-  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(35).fill("PASS")));
+  if (phase.startsWith("guide-focus-")) expected.push(...(phase === "guide-focus-red" ? ["FAIL","PASS","FAIL","FAIL"] : Array(43).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));

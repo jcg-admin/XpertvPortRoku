@@ -101,6 +101,36 @@ sub RequestFullLiveChannel(idx as Integer)
     RecoveryCancel()
     PlayLiveItem(idx, true)
 end sub
+function ResolveFullLiveCategoryPin(owner as Dynamic) as Integer
+    if not LivePinContextMatches(owner) then return -1
+    if m.liveFullscreen <> true or m.fullPanelMode <> "categories" then return -1
+    if m.player = invalid or m.player.visible <> true then return -1
+    if owner.generation <> m.player.requestGeneration or owner.generation <> m.recoveryGeneration then return -1
+    target = -1
+    for i = 0 to m.categories.Count()-1
+        category = m.categories[i]
+        if Type(category) = "roAssociativeArray" and SafeStr(GetCatId(category)) = owner.target
+            if target >= 0 or not IsCatAdult(category) then return -1
+            target = i
+        end if
+    end for
+    if target < 0 or not LivePinContextMatches(owner) then return -1
+    return target
+end function
+
+function CaptureFullLiveCategoryPin(idx as Integer) as Dynamic
+    if m.top.visible <> true or idx < 0 or idx >= m.categories.Count() then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.player = invalid then return invalid
+    target = SafeStr(GetCatId(m.categories[idx]))
+    if not WatchContextId(target) or target = "0" then return invalid
+    scope = CurrentWatchScope()
+    catalogContext = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or catalogContext = invalid then return invalid
+    owner = {scope:scope,catalogContext:catalogContext,navIdx:m.navIdx,navId:m.NAV[m.navIdx].id,catIdx:m.catIdx,category:LivePinCategoryIdentity(),target:target,generation:m.player.requestGeneration}
+    if ResolveFullLiveCategoryPin(owner) <> idx then return invalid
+    return owner
+end function
+
 sub SelectFullLiveCategory()
     idx = m.fullPanelCursor
     if idx < 0 or idx >= m.categories.Count() then return
@@ -108,7 +138,9 @@ sub SelectFullLiveCategory()
         if IsCatAdult(m.categories[m.catIdx]) and idx <> m.catIdx then m.adultUnlocked = false
     end if
     if IsCatAdult(m.categories[idx]) and not m.adultUnlocked
-        RecoveryCancel()
+        owner = CaptureFullLiveCategoryPin(idx)
+        if owner = invalid then return
+        m.liveCategoryPinOwner = owner
         m.pinContext = "fullcategory"
         m.adultPendingCat = idx
         m.adultPendingIdx = -1
