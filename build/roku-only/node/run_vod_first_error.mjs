@@ -15,7 +15,7 @@ function routine(data, symbol) {
 // El modo red conserva la regresión histórica 28e38cd852e765afd2953ad1539e51a652fba014.
 // El modo green ejercita fuentes de un solo layout; no acredita Roku físico.
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "access-red"].includes(phase),
   "Usage: node run_vod_first_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -27,7 +27,7 @@ const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjec
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
 const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
-const parts = [routine(player, "OnVideoState"), routine(player, "PlayUrl"), routine(projection, "SetPlaybackUiState"),
+const parts = [`function CheckAccessErrors() as Boolean\nreturn ${phase !== "red"}\nend function`,routine(player, "OnVideoState"), routine(player, "PlayUrl"), routine(projection, "SetPlaybackUiState"),
   ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("vod_first_error_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
@@ -49,10 +49,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 1 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["PASS","FAIL","PASS","PASS"] : Array(4).fill("PASS"));
+  const fails = phase === "red" ? 1 : phase === "access-red" ? 4 : 0;
+  assert.deepEqual(outcomes, phase === "red" ? ["PASS","FAIL","PASS","PASS"] : phase === "access-red" ? [...Array(4).fill("PASS"),"FAIL","FAIL","FAIL","FAIL","PASS"] : Array(9).fill("PASS"));
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
