@@ -45,7 +45,7 @@ try {
         assert.match(result.stdout,new RegExp(`FAILURES= ${failures.length}\\s*$`));
     };
     if (phase === "green" || phase === "red") run(fixture, 13, phase === "red" ? 8 : 0);
-    if (phase === "green" || phase === "transaction-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + transaction, 6, phase === "transaction-red" ? 5 : 0);
+    if (phase === "green" || phase === "transaction-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + transaction, 12, phase === "transaction-red" ? 5 : 0);
     if (phase === "green" || phase === "boundary-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + readFileSync(new URL("../../../tests/roku/SettingsStorageRemovalBoundaryTests.brs",import.meta.url),"utf8"),5,0);
 } finally {
     rmSync(root, { recursive: true, force: true });

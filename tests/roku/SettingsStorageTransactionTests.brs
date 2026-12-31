@@ -35,10 +35,34 @@ sub Main()
     m.scope = "account-a"
     ClearLocalHistory()
     check_value("same context retries after durable rollback", true, m.top.action = "historyCleared" and m.fixture.keys.historyScopedV1 <> originalHistory and m.fixture.keys.watchProgress <> originalProgress)
+    ResetRegistryFixture("", true)
+    m.fixture.keys.watchProgress = "[{""scope"":""account-b""}]"
+    m.fixture.Write = FixtureConcurrentProgressWrite
+    originalHistory = m.fixture.keys.historyScopedV1
+    ClearLocalHistory()
+    check_value("Unchanged progress collection updated during removal rejects success", "", m.top.action)
+    check_value("Concurrent progress is never overwritten", "[{""scope"":""account-b""},{""scope"":""account-a""}]", m.fixture.keys.watchProgress)
+    check_value("Concurrent progress update restores only owned history", originalHistory, m.fixture.keys.historyScopedV1)
+
+    ResetRegistryFixture("", true)
+    m.fixture.keys.Delete("watchProgress")
+    m.fixture.Write = FixtureConcurrentProgressWrite
+    originalHistory = m.fixture.keys.historyScopedV1
+    ClearLocalHistory()
+    check_value("New progress key during deletion rejects success", "", m.top.action)
+    check_value("New progress key is preserved", "[{""scope"":""account-b""},{""scope"":""account-a""}]", m.fixture.keys.watchProgress)
+    check_value("Unexpected progress key restores owned history", originalHistory, m.fixture.keys.historyScopedV1)
     print "FAILURES="; m.failures
 end sub
 
 function FixtureDiscardWrite(key as String, value as String) as Boolean
     m.writes++
+    return true
+end function
+
+function FixtureConcurrentProgressWrite(key as String, value as String) as Boolean
+    m.writes++
+    m.keys[key] = value
+    if m.writes = 1 then m.keys.watchProgress = "[{""scope"":""account-b""},{""scope"":""account-a""}]"
     return true
 end function

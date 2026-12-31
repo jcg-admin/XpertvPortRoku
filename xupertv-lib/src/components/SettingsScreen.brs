@@ -417,7 +417,7 @@ sub ClearLocalFavorites()
 end sub
 function PrepareScopedRemoval(reg as Object, collection as Object, scope as String) as Dynamic
     key = collection.key
-    if not reg.Exists(key) then return {key:key,changed:false}
+    if not reg.Exists(key) then return {key:key,changed:false,existed:false}
     raw = reg.Read(key)
     if Type(raw) <> "String" and Type(raw) <> "roString" then return invalid
     limit = 32768
@@ -449,7 +449,7 @@ function PrepareScopedRemoval(reg as Object, collection as Object, scope as Stri
         end if
         if not owns then out.Push(row)
     end for
-    if out.Count() = data.Count() then return {key:key,changed:false}
+    if out.Count() = data.Count() then return {key:key,changed:false,existed:true,original:raw}
     return {key:key,changed:true,original:raw,encoded:FormatJson(out)}
 end function
 
@@ -485,10 +485,15 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
     if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
     if not RecoverScopedRemoval(reg,scope) then return false
     plans = []
+    unchanged = []
     for each collection in collections
         plan = PrepareScopedRemoval(reg,collection,scope)
         if plan = invalid then return false
-        if plan.changed then plans.Push(plan)
+        if plan.changed
+            plans.Push(plan)
+        else
+            unchanged.Push(plan)
+        end if
     end for
     if CurrentWatchScope() <> scope then return false
     m.settingsStorageRecovery = {scope:scope,plans:plans}
@@ -508,6 +513,17 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
     if accepted
         for each plan in plans
             if not ScopedRemovalMatches(reg,plan,plan.encoded) then accepted = false
+        end for
+    end if
+    if accepted
+        ' Una colección que no requería escritura también pertenece al borrado.
+        ' No confirmar si apareció un nuevo valor durante el intento.
+        for each plan in unchanged
+            if reg.Exists(plan.key) <> plan.existed
+                accepted = false
+            else if plan.existed and not ScopedRemovalMatches(reg,plan,plan.original)
+                accepted = false
+            end if
         end for
     end if
     if accepted then accepted = CurrentWatchScope() = scope
