@@ -30,8 +30,18 @@ sub CheckProfile(label as String,expectedScope as Dynamic)
         if valid
             snapshot=owner.CallFunc("ProbeContext")
             valid=CurrentWatchScope()=expectedScope and snapshot.scope=expectedScope and CurrentPortalCatalogContext()=snapshot.context
-            ticket=owner.CallFunc("GetCatalogPageRequest")
-            valid=valid and VodPageIdentityMatches(ticket,1)
+            ' Home conserva índices de vista; el hijo sólo posee el transporte.
+            homeTicket=CurrentVodPageTicket()
+            transportTicket=owner.CallFunc("GetCatalogPageRequest")
+            valid=valid and Type(homeTicket)="roAssociativeArray" and Type(transportTicket)="roAssociativeArray"
+            if Type(homeTicket)="roAssociativeArray" and Type(transportTicket)="roAssociativeArray"
+                valid=valid and VodPageIdentityMatches(homeTicket,1) and homeTicket.navIndex=index and homeTicket.categoryIndex=m.catIdx
+                valid=valid and homeTicket.generation=m.vodPageRequestGeneration and not transportTicket.DoesExist("navIndex") and not transportTicket.DoesExist("categoryIndex")
+                valid=valid and transportTicket.Count()=8
+                for each field in ["sectionId","columnId","tag","page","scope","catalogContext","generation","cacheKey"]
+                    valid=valid and transportTicket.DoesExist(field) and Type(transportTicket[field])=Type(homeTicket[field]) and transportTicket[field]=homeTicket[field]
+                end for
+            end if
             task=owner.CallFunc("GetTransportForFixture")
             valid=valid and task.columnId=m.NAV[index].vodCol and task.page=1
             task.rawResp=FixtureEnvelope("owned")
