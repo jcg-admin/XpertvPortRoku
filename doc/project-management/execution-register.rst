@@ -960,3 +960,62 @@ POST LAB-0029: la verificación pública local y la campaña integral de
 fuentes/replay Roku terminaron PASS para el corte 093a7f70.
 Los resultados físicos, admisión y promoción continúan independientes;
 no se ha ejecutado CI hospedada para este corte.
+
+Conciliación del alcance vigente v0.7.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PM/BA cotejaron el texto completo de la directiva acumulativa
+v0.7.0 con el corte documental
+``b0e625bd71c9d14da30792f2b3eb6d81e90babed``. Se conservan
+H01–H38, las 27 etiquetas y las 19 claves canónicas: 23 P0 y
+cuatro P1. No se incorporan capturas al repositorio ni se
+interpreta su contenido visual como aceptación de recorridos.
+La conciliación semántica permanece en
+:doc:`../requirements/traceability`; las actividades operativas
+se actualizan en el refinamiento modular existente.
+
+LAB-0029 conserva como fuente de construcción el corte
+``093a7f70f30b848715274b54254eed00377a3f75``. Las verificaciones
+pública y Roku local integral terminaron PASS para ese OID;
+el registro posterior b0e625bd no cambia ni reconstruye el
+ZIP. No se declara CI hospedada del candidato ni promoción.
+Admisión NOT_GRANTED; instalación y cualificación física NOT_RUN.
+
+Se mantiene el despacho concurrente por dependencias:
+
+* UX-02, P0: SceneGraph/UX y QA comprueban geometría transversal
+  y foco de los recorridos que faltan, no sólo los nodos
+  corregidos. CatalogStateView tiene módulo propio, pero
+  MakeLiveCatalogLoadingState conserva geometría fija mientras
+  la presentación general recibe viewport. Caracterizar contra
+  el preview efectivo y ambos estados del rail antes de corregir;
+  una diferencia estática no prueba recorte físico.
+* CAT-02/CAT-03 y SEC-01, P0: Catalog/Library/Security verifican
+  conjuntamente el contrato de admisión Search/VOD/Live, retiro
+  por contexto técnico, callbacks tardíos y conservación del
+  resultado previamente admitido. Priorizar la matriz transversal
+  de PIN, cancelación, registros legados y fallas Write/Flush.
+  Las correcciones de propietario, admisión y PIN de LAB-0025
+  a LAB-0029 son antecedentes comprobables, no aceptación global.
+* UX-04/05, VID, RES, AUD y SUB: Media, Audio, Library y QA
+  revisan los recorridos compuestos con estado vigente, seek,
+  cambio de pista, regreso y error terminal. Incorporar oráculos
+  adicionales si existe una brecha concreta; no repetir una
+  corrección ya verificada ni atribuir resultados de dobles a
+  imagen, reloj, audio o subtítulos físicos.
+* Arquitectura y Library: continuar el monolito modular exigido
+  por la directiva (6.6). El movimiento de CatalogStateView y los
+  módulos PortalService y WatchPersistence son avances, no cierre.
+  HomeScreen y VideoPlayer conservan una coordinación extensa;
+  MainScene, SettingsScreen y componentes transversales todavía
+  comparten el nivel components/. Despachar las extracciones
+  pequeñas por propietario con pruebas de consumidores, XML,
+  URI pkg:/, BSC y composición Modelo B. No imponer nombres o
+  traslados no justificados ni bloquear los P0 independientes.
+
+Build y DevOps conservan G01/G02 y la adjudicación exclusiva
+del merge histórico #58; la preparación de construcción,
+admisión, CI hospedada y promoción tiene controles separados.
+LAB-0014 permanece NO-GO e inmutable. La RTM conserva VISTA
+PREVIA; no se modifica el ancestro operativo requerido, los
+denominadores documentales ni el universo de aceptación.
