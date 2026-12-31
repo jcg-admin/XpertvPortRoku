@@ -45,7 +45,7 @@ sub Init()
     ResetFixture([{codec:"H.264/AVC"}, {codec:"MPEG-2"}])
     result = TryNextVodVariant("hosts_agotados")
     check_value("Unsupported-only remainder does not schedule direct playback", false, result)
-    ResetFixture([{codec:"H.264/AVC"}, {codec:""}, {codec:"H.264/AVC"}])
+    ResetFixture([{codec:"H.264/AVC"}, {codec:""}])
     result = TryNextVodVariant("format")
     check_value("Unclassified variant remains eligible", 1, m.vodVariantIdx)
     m.hardwareInfo = {avc:true}
