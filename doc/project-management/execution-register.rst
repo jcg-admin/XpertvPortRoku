@@ -2585,3 +2585,26 @@ permanece abierto hasta repetir criterios físicos de
 catálogo, búsqueda, temporadas, reproducción, controles,
 retorno e Historial. No se adjudica nuevo estado de
 aceptación ni se modifica 2.0.96.
+
+Ampliación dirigida: buffering y ventana de arte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: 11b8d763 permite enfocar únicamente Opciones con
+renderer VOD instalado en buffering y retirar controles
+visibles sin convertir Back en salida de reproducción.
+Rechaza transporte de foco obsoleto, renderer terminal
+o no instalado; no emite seek/pausa. RED 24 PASS/4 FAIL,
+GREEN29/29; vecinos menú7/7, owner14/14 y foco16/16
+separados. No acredita estado ni interacción física.
+
+12db8307 drena una única vez la cola de hasta diez
+filas de Historial con dueño, tarea única y plazo
+existentes, revalidando identidad antes de asignar;
+no reintenta una fila fallida dentro de esa vista.
+RED 0 PASS/3 FAIL, GREEN3/3; vecinos envelope40/40,
+VOD51/51, cold41/41, return38/38 separados.
+cbcfebb8 rechaza cinco sobres/URI contradictorios
+sin divulgar sus datos; 18be1986 añade cola acotada
+al carril Roku canónico. Verificación integral y
+física del corte sucesor pendientes; no se concede
+aceptación ni se cierra P0.
