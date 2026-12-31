@@ -4,7 +4,7 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-const [source,brs]=process.argv.slice(2);
+const [source,brs,phase="green"]=process.argv.slice(2);
 const read=name=>readFileSync(join(source,name),"utf8");
 function routine(data,name) {
     const found=[...data.matchAll(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b","gm"))];
@@ -33,6 +33,6 @@ try {
     assert.equal(result.status,0,result.stderr);
     assert.equal(result.stderr,"");
     process.stdout.write(result.stdout);
-    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(16).fill("PASS"));
-    assert.match(result.stdout,/FAILURES= 0/);
+    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),phase === "red" ? [...Array(16).fill("PASS"),"FAIL","FAIL","PASS","PASS"] : Array(20).fill("PASS"));
+    assert.match(result.stdout, phase === "red" ? /FAILURES= 2/ : /FAILURES= 0/);
 } finally {rmSync(temp,{recursive:true,force:true});}

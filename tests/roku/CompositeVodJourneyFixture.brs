@@ -201,5 +201,26 @@ sub Main()
     OnControlChanged({data:m.player.control,GetData:ReadControl})
     check_value("Changed context does not publish former owner's progress",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
     check_value("Scope retirement cannot launch deferred audio",true,m.vodDeferredSourceChoice=invalid and m.audioDispatches=0 and m.video.content=invalid)
+    ArrangeJourney()
+    m.video.state = "buffering"
+    m.video.position = 99
+    ClosePlayer()
+    check_value("Explicit return during buffering saves last confirmed progress",true,m.registry.writes=2 and ParseJson(m.registry.raw)[0].position=82)
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Buffering return followed by STOP consumes only one saved sample",true,m.registry.writes=2 and m.video.content=invalid and m.vodWatchProgressConfirmed=invalid)
+    ArrangeJourney()
+    m.video.state = "buffering"
+    m.video.position = 99
+    m.fixtureScope = "v1:" + String(64,"b")
+    ClosePlayer()
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Buffering return after context retirement cannot write",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
+    ArrangeJourney()
+    m.video.state = "buffering"
+    m.video.position = 99
+    m.pendingVodSeek = 99
+    ClosePlayer()
+    OnControlChanged({data:m.player.control,GetData:ReadControl})
+    check_value("Pending seek cannot manufacture return progress",true,m.registry.writes=1 and ParseJson(m.registry.raw)[0].position=81)
     print "FAILURES=";m.failures
 end sub
