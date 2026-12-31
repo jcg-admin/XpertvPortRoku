@@ -1237,3 +1237,37 @@ en preparación. No se concede aceptación transversal.
 RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
 cualificación física y promoción NOT_RUN. Se conservan
 las disposiciones y artefactos históricos.
+
+Integración hospedada PR #69 y construcción LAB-0033
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: PR #69 MERGED en
+``8c09002df1c8386c89a55bc30fb5b4b062d99dea``, padres
+ordenados 959b0d51 y 7e579e2a, árbol idéntico al candidato.
+CI candidata 52992615962 PASS y posterior 52993477965 PASS.
+La revisión técnica COMMENT no constituye aprobación
+formal de GitHub; el ruleset exige cero aprobaciones.
+Se conservan genealogía y resultado del control vigente.
+
+LAB-0032, versión 2.0.75, fuente 1c2920a6: verificación
+pública local, construcción privada y repetición byte-idéntica
+PASS. El primer intento Roku integral conserva FAIL por
+ETIMEDOUT; la réplica serial concluyó PASS con 223 fases
+dirigidas y 5240 marcadores crudos. El replay histórico
+362/362 es una población separada. No sumar poblaciones
+como cobertura única ni transferir resultados al sucesor.
+
+LAB-0033, versión 2.0.76, corte
+``1edf614160d9dae313ff0bc914da93b2d12df6f4``: incorpora
+el merge hospedado indicado, construcción técnica privada
+PASS y repetición independiente byte-idéntica PASS.
+Verificación pública exacta y QA Roku local en ejecución
+al registrar; CI hospedada exacta no acreditada.
+El dry-run Git autenticado desde el entorno de ejecución
+sigue bloqueado. Mantener carril de transporte autorizado
+y revisión especializada, sin eludir controles.
+
+RTM VISTA PREVIA; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. Se conservan
+las disposiciones y artefactos anteriores; este registro
+posterior no modifica el corte construido.

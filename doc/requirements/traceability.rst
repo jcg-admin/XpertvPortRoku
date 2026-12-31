@@ -3227,3 +3227,28 @@ anterior.
 RTM VISTA PREVIA, 27 etiquetas/19 claves/H01–H38 intactos.
 Admisión NOT_GRANTED; instalación, físico y promoción
 NOT_RUN. No se modifican artefactos ni criterios canónicos.
+
+Cierre de verificación LAB-0032 y fuente LAB-0033
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0032, 2.0.75, fuente 1c2920a6, pública local,
+construcción privada y repetición byte-idéntica PASS.
+Primera campaña Roku FAIL ETIMEDOUT conservada; réplica
+serial integral PASS, 223 fases y 5240 marcadores crudos;
+replay histórico 362/362 separado.
+
+PR #69 MERGED, 8c09002d, árbol idéntico al candidato 7e579e2a,
+padres 959b0d51 y 7e579e2a; CI candidata 52992615962 y
+posterior 52993477965 PASS. Revisión técnica COMMENT,
+no aprobación formal GitHub (ruleset: cero requeridas).
+Esta evidencia hospedada no corresponde a fuentes sucesoras.
+
+LAB-0033, versión 2.0.76, fuente
+``1edf614160d9dae313ff0bc914da93b2d12df6f4``: incluye
+el merge hospedado; construcción técnica privada y
+repetición byte-idéntica PASS, pública y QA Roku local
+en curso. No se acredita CI hospedada de ese OID.
+Admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. RTM VISTA PREVIA, 27 etiquetas,
+19 claves y H01–H38 conservados. Ninguna aceptación
+funcional se deriva exclusivamente de estas evidencias.
