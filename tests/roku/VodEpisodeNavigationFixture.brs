@@ -724,6 +724,37 @@ sub CheckResumeSeasonHydration()
         noNext=m.player.episodeNavigation.nextId=invalid or m.player.episodeNavigation.nextId=""
         check_value("Unsafe resume response never supplies a next action: "+cause,true,noNext and m.started=invalid and owner.retired=true and m.player.position=42)
     end for
+    for each cause in ["provider","scope","epoch"]
+        for each terminal in ["response","error"]
+            PrepareResumeSeasonFixture()
+            StartVodResumeSeason(m.vodDetailItem,"season")
+            owner=m.resumeOwner
+            if cause="provider" then m.fixtureProviderConfig.kv="B"
+            if cause="scope" then m.fixtureScope="other"
+            if cause="epoch" then m.vodEpisodeNavigationEpoch=8
+            event={owner:owner,payload:ResumeSeasonPayload(),GetRoSGNode:EventOwner,GetData:EventPayload}
+            if terminal="response"
+                OnVodResumeSeasonResponse(event)
+            else
+                OnVodResumeSeasonError(event)
+            end if
+            check_value("Stale "+cause+" "+terminal+" retires matching loading status",true,m.vodResumeSeasonRequest=invalid and owner.retired and m.player.episodeNavigation.resumeState<>"loading" and m.player.position=42)
+        end for
+    end for
+    for each terminal in ["response","error"]
+        PrepareResumeSeasonFixture()
+        StartVodResumeSeason(m.vodDetailItem,"season")
+        owner=m.resumeOwner
+        m.vodEpisodeNavigationEpoch=8
+        m.player.episodeNavigation={contentId:"b",seriesId:"season",epoch:8,resumeSerial:999,resumeState:"loading"}
+        event={owner:owner,payload:ResumeSeasonPayload(),GetRoSGNode:EventOwner,GetData:EventPayload}
+        if terminal="response"
+            OnVodResumeSeasonResponse(event)
+        else
+            OnVodResumeSeasonError(event)
+        end if
+        check_value("Stale "+terminal+" cannot clear successor loading",true,m.player.episodeNavigation.resumeSerial=999 and m.player.episodeNavigation.resumeState="loading" and owner.retired)
+    end for
     PrepareResumeSeasonFixture()
     m.vodDetailItem._historyScope=invalid
     StartVodResumeSeason(m.vodDetailItem,"season")
