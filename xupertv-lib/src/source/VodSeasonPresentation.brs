@@ -1,15 +1,18 @@
 function BuildVodSeasonGroups(episodes as Object, seasonKeyFor as Dynamic) as Object
     groups = []
     positions = {}
+    positions.SetModeCaseSensitive()
     for each ep in episodes
-        key = seasonKeyFor(ep)
-        mapKey = key
-        if mapKey = "" then mapKey = "__episodes"
+        key = NormalizeVodSeasonKey(seasonKeyFor(ep))
+        parent = VodEpisodeDeclaredSeasonId(ep)
+        mapKey = FormatJson([key,parent])
         idxValue = positions[mapKey]
         if idxValue = invalid
             label = "Episodios"
             if key <> "" then label = "Temporada " + key
-            groups.Push({ key: key, name: label, episodes: [] })
+            group = {key:key,name:label,episodes:[]}
+            if parent <> "" then group.declaredSeasonId = parent
+            groups.Push(group)
             idxValue = groups.Count() - 1
             positions[mapKey] = idxValue
         end if
@@ -24,7 +27,33 @@ end function
 sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as String, validId as Dynamic, admitRow as Dynamic)
     seen = {}
     seen.SetModeCaseSensitive()
-    keyCounts = {}
+    directoryIds = {}
+    directoryIds.SetModeCaseSensitive()
+    directoryNumbers = {}
+    directoryNumbers.SetModeCaseSensitive()
+    numberConflicts = {}
+    numberConflicts.SetModeCaseSensitive()
+    directoryPairs = {}
+    directoryPairs.SetModeCaseSensitive()
+    directoryKeyCounts = {}
+    directoryKeyCounts.SetModeCaseSensitive()
+    for each descriptor in directory
+        if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId)
+            directoryId = SafeStr(descriptor.contentId)
+            directoryIds[directoryId] = true
+            if validId(descriptor.seasonNumber)
+                directoryKey = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
+                if directoryNumbers[directoryId] <> invalid and directoryNumbers[directoryId] <> directoryKey then numberConflicts[directoryId] = true
+                directoryNumbers[directoryId] = directoryKey
+                pairKey = FormatJson([directoryId,directoryKey])
+                if not directoryPairs.DoesExist(pairKey)
+                    directoryPairs[pairKey] = true
+                    if directoryKeyCounts[directoryKey] = invalid then directoryKeyCounts[directoryKey] = 0
+                    directoryKeyCounts[directoryKey] += 1
+                end if
+            end if
+        end if
+    end for
     accepted = []
     initialCount = groups.Count()
     for each descriptor in directory
@@ -34,10 +63,9 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
                 seen[seasonId] = true
                 key = ""
                 if validId(descriptor.seasonNumber)
-                    key = SafeStr(descriptor.seasonNumber)
-                    if keyCounts[key] = invalid then keyCounts[key] = 0
-                    keyCounts[key] += 1
+                    key = NormalizeVodSeasonKey(SafeStr(descriptor.seasonNumber))
                 end if
+                if numberConflicts[seasonId] = true then key = ""
                 accepted.Push({seasonId:seasonId, key:key})
             end if
         end if
@@ -46,9 +74,35 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
         seasonId = descriptor.seasonId
         key = descriptor.key
         matched = invalid
+        ownerMatches = 0
         for each group in groups
-            if group.seasonId = invalid
-                if (key <> "" and keyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
+            if numberConflicts[seasonId] = true then exit for
+            if group.seasonId = invalid and group.declaredSeasonId = seasonId
+                ' El identificador declarado podría ser de la serie completa.
+                ' No atribuir un número contradictorio a este directorio.
+                if key = "" or group.key = "" or group.key = key
+                    matched = group
+                    ownerMatches += 1
+                end if
+            end if
+        end for
+        if ownerMatches <> 1 then matched = invalid
+        ' El ID de la ficha sólo es un ámbito de serie cuando no aparece
+        ' en el directorio. El número debe identificar una sola temporada.
+        rootMatch = false
+        if matched = invalid and ownerMatches = 0 and currentId <> "" and not directoryIds.DoesExist(currentId) and key <> "" and directoryKeyCounts[key] = 1
+            for each group in groups
+                if group.seasonId = invalid and group.declaredSeasonId = currentId and group.key = key
+                    matched = group
+                    rootMatch = true
+                    exit for
+                end if
+            end for
+        end if
+        for each group in groups
+            if matched <> invalid or numberConflicts[seasonId] = true then exit for
+            if group.seasonId = invalid and group.declaredSeasonId = invalid
+                if (key <> "" and directoryKeyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
                     matched = group
                     exit for
                 end if
@@ -59,6 +113,18 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             if key <> "" then label = "Temporada " + key
             groups.Push({key:key, name:label, seasonId:seasonId, episodes:[], loaded:false})
         else
+            if (matched.declaredSeasonId = seasonId or rootMatch) and key <> "" and directoryKeyCounts[key] = 1 and matched.key = key
+                ' Sólo el número inequívoco del directorio puede completar
+                ' la fila que ya tiene el propietario explícito.
+                for idx = groups.Count() - 1 to 0 step -1
+                    anonymous = groups[idx]
+                    if anonymous.seasonId = invalid and anonymous.declaredSeasonId = invalid and anonymous.key = key
+                        MergeVodSeasonEpisodeRows(matched.episodes,anonymous.episodes,validId)
+                        groups.Delete(idx)
+                    end if
+                end for
+                OrderVisibleVodEpisodes(matched.episodes)
+            end if
             matched.seasonId = seasonId
             matched.loaded = true
             if matched.key = "" and key <> ""
@@ -67,6 +133,13 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
             end if
         end if
     end for
+    if directoryIds.Count() > 0
+        ' El directorio aporta propietarios concretos. No usar un padre
+        ' alternativo para capítulos que no pudieron vincularse.
+        for each group in groups
+            if group.seasonId = invalid then group.ownerUnresolved = true
+        end for
+    end if
 end sub
 
 function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic, detail = invalid as Dynamic, parentDetail = invalid as Dynamic) as Object
@@ -333,3 +406,37 @@ function ResolveVodRawSeasonBoundary(rows as Object, season as Object, direction
     if identityCount <> 1 or numberCount > 1 then return invalid
     return edgeId
 end function
+
+
+function NormalizeVodSeasonKey(value as String) as String
+    number = VodSeasonNumericSortKey({key:value})
+    if number <> "" then return number
+    return value
+end function
+
+function VodEpisodeDeclaredSeasonId(row as Object) as String
+    value = row.seriesContentId
+    kind = LCase(Type(value))
+    if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return ""
+    id = value.ToStr()
+    if id.Trim() = "" then return ""
+    return id
+end function
+
+
+sub MergeVodSeasonEpisodeRows(target as Object,incoming as Object,validId as Dynamic)
+    seen = {}
+    seen.SetModeCaseSensitive()
+    for each row in target
+        if validId(row.contentId) then seen[SafeStr(row.contentId)] = true
+    end for
+    for each row in incoming
+        if validId(row.contentId)
+            id = SafeStr(row.contentId)
+            if not seen.DoesExist(id)
+                seen[id] = true
+                target.Push(row)
+            end if
+        end if
+    end for
+end sub

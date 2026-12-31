@@ -69,6 +69,11 @@ sub Main()
     m.fixtureProviderConfig = {kv:"base"}
     m.failures = 0
     m.requests = []
+    if IncludeSeasonIdentity()
+        CheckSeasonIdentity()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeSearchComposite()
         CheckSearchDetailComposite()
         print "FAILURES=";m.failures
@@ -664,4 +669,73 @@ sub CheckDetailProvider()
     CloseVodDetail()
     OnVodDetailError(Reply(retained,invalid))
     check_value("Explicit cancellation leaves late error inert",true,retained.control="STOP" and m.vodDetailRequestOwner=invalid and m.vodDetailMode="")
+end sub
+
+
+sub CheckSeasonIdentity()
+    rows = [{contentId:"one",seasonNumber:"01"},{contentId:"two",seasonNumber:1},{contentId:"three",seasonNumber:"002"}]
+    groups = BuildVodSeasonGroups(rows, EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:2}],"season-a",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Numeric aliases do not split embedded and remote seasons", true, groups.Count() = 2 and groups[0].seasonId = "season-a" and groups[0].episodes.Count() = 2 and groups[1].seasonId = "season-b" and groups[1].episodes.Count() = 1)
+    rows = [{contentId:"first",seasonNumber:1,seriesContentId:"season-A"},{contentId:"second",seasonNumber:"01",seriesContentId:"season-a"}]
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:"01"},{contentId:"season-a",seasonNumber:1}],"season-A",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Distinct explicit season identities sharing a number stay separate", true, groups.Count() = 2 and groups[0].seasonId = "season-A" and groups[0].episodes[0].contentId = "first" and groups[1].seasonId = "season-a" and groups[1].episodes[0].contentId = "second")
+    groups = BuildVodSeasonGroups([{contentId:"anonymous",seasonNumber:"1"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:"01"},{contentId:"season-a",seasonNumber:1}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Ambiguous label cannot attribute anonymous episode to either provider ID", true, groups[0].seasonId = invalid and groups.Count() = 3)
+    groups = BuildVodSeasonGroups([{contentId:"same",seasonNumber:1,seriesContentId:"season-A"},{contentId:"same",seasonNumber:"01"},{contentId:"extra",seasonNumber:1}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:1}],"season-A",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Explicit owner and unique numeric aliases combine without duplicating child identity", true, groups.Count() = 1 and groups[0].seasonId = "season-A" and groups[0].episodes.Count() = 2)
+    rows = [{contentId:"first",seasonNumber:1,seriesContentId:"root"},{contentId:"second",seasonNumber:2,seriesContentId:"root"}]
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:2}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Current series parent keeps numbered seasons separate with unique directory owners", true, groups.Count() = 2 and groups[0].key = "1" and groups[0].episodes.Count() = 1 and groups[0].seasonId = "season-a" and groups[1].key = "2" and groups[1].episodes.Count() = 1 and groups[1].seasonId = "season-b" and groups[1].episodes[0].seriesContentId = "root")
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"root",seasonNumber:2}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Exact directory identity only attaches the compatible numbered group", true, groups.Count() = 2 and groups[0].seasonId = invalid and groups[1].seasonId = "root" and groups[1].episodes.Count() = 1 and groups[1].episodes[0].contentId = "second")
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"root"}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Unnumbered directory entry cannot choose ambiguous numbered groups", true, groups.Count() = 3 and groups[0].seasonId = invalid and groups[1].seasonId = invalid and groups[2].seasonId = "root" and groups[2].episodes.Count() = 0)
+    groups = BuildVodSeasonGroups([{contentId:"first",seasonNumber:1,seriesContentId:"root"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"root",seasonNumber:2}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Contradictory directory number does not bind the existing group", true, groups.Count() = 2 and groups[0].seasonId = invalid and groups[1].seasonId = "root" and groups[1].episodes.Count() = 0)
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:1}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Current series parent cannot choose between ambiguous directory numbers", true, groups.Count() = 4 and groups[0].seasonId = invalid and groups[1].seasonId = invalid)
+    groups = BuildVodSeasonGroups(rows,EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-a",seasonNumber:1},{contentId:"season-b",seasonNumber:2}],"another-root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Foreign parent is not treated as the current series owner", true, groups.Count() = 4 and groups[0].seasonId = invalid and groups[1].seasonId = invalid)
+    groups = BuildVodSeasonGroups([{contentId:"chapter",seasonNumber:1,seriesContentId:"root"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"ambiguous",seasonNumber:1},{contentId:"ambiguous",seasonNumber:2},{contentId:"distinct",seasonNumber:3}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Conflicting numbers for one directory identity cannot attribute chapters", true, groups.Count() = 3 and groups[0].seasonId = invalid and groups[1].seasonId = "ambiguous" and groups[1].episodes.Count() = 0 and groups[2].seasonId = "distinct")
+    m.vodDetailSeries = {contentId:"root"}
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailData = m.vodDetailSeries
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = groups
+    requestCount = m.requests.Count()
+    EnterVodSeasonEpisodes()
+    check_value("Unresolved group cannot enter episode focus or request",true,m.vodDetailRegion = "seasons" and m.requests.Count() = requestCount)
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Unresolved group cannot open detail using the root fallback",true,m.vodDetailMode = "series" and m.vodDetailItem.contentId = "root")
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    groups = BuildVodSeasonGroups([{contentId:"owned",seasonNumber:3,seriesContentId:"distinct"}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"distinct",seasonNumber:3}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    m.vodDetailSeasons = groups
+    EnterVodSeasonEpisodes()
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Resolved group keeps exact season parent in episode detail",true,m.vodDetailMode = "episode" and m.vodEpisodeParentId = "distinct")
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    groups = BuildVodSeasonGroups([{contentId:"legacy",seasonNumber:1}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    m.vodDetailSeasons = groups
+    EnterVodSeasonEpisodes()
+    OpenVodEpisodeDetail(groups[0].episodes[0])
+    check_value("Without directory legacy episode route remains available",true,m.vodDetailMode = "episode" and m.vodEpisodeParentId = "root")
 end sub
