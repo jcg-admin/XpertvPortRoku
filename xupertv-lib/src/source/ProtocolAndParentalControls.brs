@@ -87,12 +87,15 @@ function v4a09() as Object
     return CreateObject("roRegistrySection", "rucotv_parental")
 end function
 function v4a10() as Boolean
+    ' Esta consulta elige verificación o alta inicial, no prueba la credencial.
+    ' Un registro inaccesible, parcial o legado nunca acredita ausencia de PIN.
     reg = v4a09()
-    if reg = invalid then return false
-    if reg.Exists("pin_hash") and reg.Exists("pin_salt") then return true
+    if reg = invalid or ParentalStorageUnavailable() then return true
+    if reg.Exists("pin_hash") or reg.Exists("pin_salt") or reg.Exists("pin_version") then return true
     if reg.Exists("adult_pin")
         oldPin = reg.Read("adult_pin")
-        if Len(oldPin) = 4 then return v4a11(oldPin)
+        if Len(oldPin) = 4 and ValidParentalCounter(oldPin) then v4a11(oldPin)
+        return true
     end if
     return false
 end function
@@ -149,12 +152,17 @@ function RestoreParentalPinFields(reg as Object, fields as Object, previous as O
     return restored
 end function
 function v4a12(pin as String) as Boolean
+    if Len(pin) <> 4 or not ValidParentalCounter(pin) then return false
     if v4a13() > 0 then return false
-    if not v4a10() then return false
+    if not v4a10() or ParentalStorageUnavailable() then return false
     reg = v4a09()
     if reg = invalid then return false
+    if not reg.Exists("pin_hash") or not reg.Exists("pin_salt") then return false
+    if reg.Exists("pin_version") and reg.Read("pin_version") <> "2" then return false
     expected = reg.Read("pin_hash")
-    actual = v4a08("jglcustoms|pin|v2|" + reg.Read("pin_salt") + "|" + pin)
+    salt = reg.Read("pin_salt")
+    if expected = "" or salt = "" then return false
+    actual = v4a08("jglcustoms|pin|v2|" + salt + "|" + pin)
     return actual <> "" and actual = expected
 end function
 function ValidParentalCounter(value as String) as Boolean

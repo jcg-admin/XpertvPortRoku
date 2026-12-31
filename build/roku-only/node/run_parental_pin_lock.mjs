@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
 const [source, brs, phase="green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green"].includes(phase));
+assert.ok(source && brs && ["red","green","credential-route-red"].includes(phase));
 const code = readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8");
 function routine(name) {
   const match = code.match(new RegExp("^(sub|function) " + name +
@@ -30,9 +30,18 @@ try {
   process.stdout.write(run.stdout);
   const marks = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([,status,data]) => [status,JSON.parse(data).label]);
-  assert.equal(marks.length,14);
+  assert.equal(marks.length,29);
   const missed = marks.filter(([kind]) => kind === "FAIL").map(([,label])=>label);
   if (phase === "green") assert.deepEqual(missed,[]);
+  else if (phase === "credential-route-red") assert.deepEqual(missed,[
+    "Failed legacy migration preserves the configured PIN route",
+    "Malformed legacy marker does not authorize first PIN setup",
+    "Partial hash is an existing credential, not an empty registry",
+    "Empty salt does not authorize a PIN",
+    "Unrecognized declared PIN format does not authorize a PIN",
+    "Unreadable parental registry cannot authorize first PIN setup",
+    "Orphaned version marker cannot authorize first PIN setup"
+  ]);
   else assert.ok(missed.includes("Active lock remains enforced inside verification") &&
     missed.includes("Failed persistence cannot authorize subsequent PIN"));
 } finally {
