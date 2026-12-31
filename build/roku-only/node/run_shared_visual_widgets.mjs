@@ -11,7 +11,7 @@ function extract(code, name) {
   assert.ok(value, name);
   return value[0];
 }
-assert.match(read("LoadingIndicator.brs"),
+assert.match(read("LoadingIndicator/LoadingIndicator.brs"),
   /poster\.ObserveField\("loadStatus", "OnSpinnerArtworkReady"\)/,
   "Artwork callback is wired to the native BusySpinner poster");
 const settings = read("SettingsScreen.xml");
@@ -71,11 +71,11 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-shared-widget-"));
 try {
   const program = join(temp, "Probe.brs");
   writeFileSync(program, [
-    extract(read("FocusFrame.brs"), "UpdateFocusFrame"),
-    extract(read("LoadingIndicator.brs"), "OnSpinnerSizeChanged"),
+    extract(read("FocusFrame/FocusFrame.brs"), "UpdateFocusFrame"),
+    extract(read("LoadingIndicator/LoadingIndicator.brs"), "OnSpinnerSizeChanged"),
     // La ausencia del callback en RED se representa por un observador inerte.
-    read("LoadingIndicator.brs").includes("sub OnSpinnerArtworkReady(") ?
-      extract(read("LoadingIndicator.brs"), "OnSpinnerArtworkReady") :
+    read("LoadingIndicator/LoadingIndicator.brs").includes("sub OnSpinnerArtworkReady(") ?
+      extract(read("LoadingIndicator/LoadingIndicator.brs"), "OnSpinnerArtworkReady") :
       "sub OnSpinnerArtworkReady()\nend sub",
     extract(read("SetupScreen.brs"), "OnSetupBusyChanged"),
     ...["SharedVisualWidgetFixture.brs", "check_value.brs"].map(name =>
