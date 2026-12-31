@@ -570,3 +570,13 @@ identificó dos fallos del contrato de entrada CI por falta de
 registro en su prueba; corrección y revalidación pendientes.
 QA conserva revisión del corte combinado y cualificación
 física; no atribuir a estas pruebas visión ni sincronización real.
+
+Seguimiento independiente: 8ac8a48e corrige el registro
+regional-green en el contrato de entrada CI, 7/7 tras
+los dos fallos observados; no es una nueva función ni
+acredita CI global. SceneGraph entregó fe2838216c814c18d11923cf960438155b7446c7
+para retorno de foco desde OSD al minirreproductor.
+El caso discriminante pasó de 9 PASS/1 FAIL a 10/10;
+controles vecinos de viewport retenido 16/16, spinner 7/7
+y controles VOD 16/16, separados. Integración conjunta,
+regresión y verificación física pendientes.

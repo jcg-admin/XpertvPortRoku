@@ -2734,3 +2734,10 @@ las cuatro fases vecinas separadas (30, 33, 38 y 40 controles).
 No constituye acreditación de subtítulos visibles ni
 sincronización audiovisual física. Continúan el Quality
 Gate exacto, la CI hospedada y las disposiciones de aceptación.
+
+UX-02/04: fe2838216c814c18d11923cf960438155b7446c7
+corrige transferencia de foco desde OSD al minirreproductor
+(RED 9 PASS/1 FAIL, GREEN 10/10); las fases vecinas 16/16,
+7/7 y 16/16 no se suman. No acredita apariencia ni mando físico.
+El registro de entrada CI de SUB-01/02 fue corregido por
+8ac8a48e (7/7), sin atribuir CI del corte completo.
