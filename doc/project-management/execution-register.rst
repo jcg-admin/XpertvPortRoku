@@ -627,3 +627,35 @@ Despacho vigente:
 * PM/BA: conservar las 27 etiquetas y 19 claves canónicas, los
   denominadores de sus cohortes y la RTM en vista previa. Actualizar
   estados sólo con evidencia del corte correspondiente.
+
+Adjudicación histórica y recepción del corte consolidado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección adjudicó exclusivamente el merge histórico
+``56b162a6e74d121a8870551f2ec3a0976bbed418`` del PR #58 como
+procedencia hospedada válida. La CI posterior 52801953267 conserva
+su FAIL; la CI del candidato 52801249455 fue PASS. Esta decisión no
+exime commits nuevos, no desactiva G01/G02 y no autoriza LAB-0014.
+DevOps y Quality deben aplicar y revisar el control limitado al OID,
+padres ordenados, árbol e identidad documentados en
+:doc:`../engineering/ci-cd`, incluyendo casos positivos y negativos.
+
+Dirección confirmó la publicación de
+``3f82702d9d2e47d29f9f33a692e773674a2cb31e`` en
+``refactor/integrated-followup``, sobre
+``27f945e5a0079c95dc5e2e776267335639bbee19``. Se conservan los
+23 commits del candidato anterior y 15 adicionales: 38 en total.
+No se requiere publicar otra rama redundante. El PR hacia
+``develop``, su CI hospedada y revisión, el merge y la CI posterior
+se verifican por separado. Retirar la rama temporal sólo después de
+comprobar la preservación de todos sus OID en el destino.
+
+PM/BA mantienen QUAL-01 y el Sprint Backlog existente: Build y
+Quality verifican el perfil, baseline y evidencia de ambas fases del
+corte exacto siguiente. La decisión histórica sólo resuelve la
+procedencia del objeto indicado: no es una admisión del paquete ni
+aceptación física. LAB-0014 permanece inmutable y NO-GO; el
+siguiente laboratorio no se construye hasta superar el Gate vigente.
+Roku, Media, Portal, Catálogo y SceneGraph continúan sus actividades
+funcionales independientes. RTM permanece VISTA PREVIA, sin sumar
+poblaciones de pruebas ni modificar los denominadores históricos.
