@@ -359,7 +359,7 @@ sub SetGridError(context as String, detail as Dynamic)
             if reason = "category" then stage = "categoría"
             if reason = "page" then stage = "página"
             if reason = "scope" then stage = "ámbito local"
-            if reason = "provider" then stage = "proveedor"
+            if reason = "provider" then stage = "contexto técnico"
             if reason = "cache" then stage = "caché"
             if stage <> "" then message = "La solicitud ya no corresponde a esta vista (" + stage + "). Vuelve a intentarlo."
             m.vodPageIdentityMismatch = invalid
@@ -846,22 +846,27 @@ sub OpenHomeRecentLiveItem(idx as Integer)
     LoadHomeRecentLiveShelf()
 end sub
 
-function CurrentVodPageCacheKey() as Dynamic
-    scope = CurrentWatchScope()
-    if not IsWatchScope(scope) then return invalid
+function CurrentVodPageCacheKey(identity = invalid as Dynamic) as Dynamic
     ' La persistencia local no identifica la configuración técnica.
-    catalogContext = CurrentPortalCatalogContext()
-    if catalogContext = invalid then return invalid
-    if m.NAV = invalid or m.categories = invalid then return invalid
-    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
-    nav = m.NAV[m.navIdx]
-    if nav.id = "favs" then return invalid
-    if not IsVodSection(nav.id) or m.seriesMode = true then return invalid
-    if nav.id = "home" and IsHomeShelf("local") then return invalid
-    tag = m.categories[m.catIdx].tag
+    if identity = invalid
+        scope = CurrentWatchScope()
+        if not IsWatchScope(scope) then return invalid
+        catalogContext = CurrentPortalCatalogContext()
+        if catalogContext = invalid then return invalid
+        if m.NAV = invalid or m.categories = invalid then return invalid
+        if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
+        nav = m.NAV[m.navIdx]
+        if nav.id = "favs" then return invalid
+        if not IsVodSection(nav.id) or m.seriesMode = true then return invalid
+        if nav.id = "home" and IsHomeShelf("local") then return invalid
+        identity = {scope:scope,catalogContext:catalogContext,sectionId:nav.id,columnId:nav.vodCol,tag:m.categories[m.catIdx].tag}
+    end if
+    ' Una identidad ya capturada no consulta de nuevo el registro ni el Portal.
+    if not IsWatchScope(identity.scope) or identity.catalogContext = invalid then return invalid
+    tag = identity.tag
     if Type(tag) <> "String" and Type(tag) <> "roString" then return invalid
-    if Len(tag) > 128 or nav.vodCol = invalid then return invalid
-    return FormatJson([scope,catalogContext,nav.id,nav.vodCol,tag])
+    if Len(tag) > 128 or identity.columnId = invalid then return invalid
+    return FormatJson([identity.scope,identity.catalogContext,identity.sectionId,identity.columnId,tag])
 end function
 
 function VodCacheFocusId(row as Dynamic) as String
@@ -1021,7 +1026,9 @@ function CurrentVodPageIdentity(page as Dynamic) as Dynamic
     catalogContext = CurrentPortalCatalogContext()
     if catalogContext = invalid then return invalid
     if Type(cat.tag) <> "String" and Type(cat.tag) <> "roString" then return invalid
-    return {sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext,cacheKey:CurrentVodPageCacheKey()}
+    identity = {sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext}
+    identity.cacheKey = CurrentVodPageCacheKey(identity)
+    return identity
 end function
 function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic, reason = invalid as Dynamic) as Boolean
     mismatch = ""
@@ -1082,7 +1089,9 @@ sub LoadVodPage(page as Integer)
     if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return
     active = CurrentVodPageTicket()
     if m.vodLoadingMore and VodPageIdentityMatches(active,page) then return
+    generation = m.vodPageRequestGeneration
     RetireVodPageOwner()
+    if m.vodPageRequestOwner <> invalid or generation <> m.vodPageRequestGeneration then return
     m.vodPageIdentityMismatch = invalid
     m.pendingVodPage = page
     m.vodLoadingMore = true

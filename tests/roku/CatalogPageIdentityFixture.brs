@@ -50,6 +50,12 @@ sub Main()
     m.top.replaceOnDetach=true
     ticket=TakeVodPageOwner(Reply(owner,"old"))
     check_value("Retirement cannot turn old callback into successor failure",true,ticket=invalid and m.failure="" and m.pendingVodPage=2 and m.vodPageRequestOwner<>invalid)
+    PreparePageHome()
+    LoadVodPage(1)
+    m.top.homeState=m
+    m.top.replaceOnDetach=true
+    LoadVodPage(3)
+    check_value("Replacement load cannot orphan successor formed during retirement",true,m.pendingVodPage=2 and m.vodPageRequestOwner.id="successor" and m.top.children.Count()=1 and m.failure="" and m.vodLoadingMore and m.vodPageRequestBinding.ticket.page=2)
     for each kind in ["ticket","identity","section","column","category","page","scope","provider","cache"]
         m.vodPageIdentityMismatch=kind
         SetGridError("filter","context_changed")

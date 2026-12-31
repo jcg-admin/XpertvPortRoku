@@ -34,7 +34,7 @@ end function`);
 end sub`);
  if(missing("CurrentWatchScope")) extra.push("function CurrentWatchScope() as Dynamic\nreturn invalid\nend function");
  if(missing("CurrentPortalCatalogContext")) extra.push('function CurrentPortalCatalogContext() as Dynamic\nreturn "fixture"\nend function');
- if(missing("CurrentVodPageCacheKey")) extra.push("function CurrentVodPageCacheKey() as Dynamic\nreturn invalid\nend function");
+ if(missing("CurrentVodPageCacheKey")) extra.push("function CurrentVodPageCacheKey(identity = invalid as Dynamic) as Dynamic\nreturn invalid\nend function");
  if(missing("IsHomeShelf")) extra.push("function IsHomeShelf(name as String) as Boolean\nreturn false\nend function");
  if(missing("IsVodSection")) extra.push('function IsVodSection(name as String) as Boolean\nreturn name="vod" or name="anime" or name="home" or name="movies"\nend function');
  if(missing("FinishVodPageFailure")) extra.push("sub FinishVodPageFailure(detail as Dynamic)\nm.vodLoadingMore=false\nend sub");
