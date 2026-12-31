@@ -1094,3 +1094,44 @@ registrar; no se transfieren resultados de cortes anteriores.
 Admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. El registro posterior no cambia el
 corte congelado ni exige reconstruirlo.
+
+Verificación LAB-0030 y despacho sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST LAB-0030, versión 2.0.73, corte
+``5ed8e075ae227bd822e584fed99bafd8b610a51d``: la verificación
+pública local exacta terminó PASS. Dos construcciones privadas
+independientes fueron byte-idénticas, con CRC 10/161 miembros
+del anfitrión y biblioteca respectivamente. La campaña Roku
+independiente seguía en ejecución al registrar; no se atribuye
+PASS a esa campaña. Admisión NOT_GRANTED; instalación,
+cualificación física y promoción NOT_RUN.
+
+En el sucesor ``d47b9d06e39eda4f1af95e2429a948e997d8ffc8``
+se integraron los siguientes controles dirigidos, posteriores
+al corte construido:
+
+* Audio: 9c5f14df reevalúa preferencia automática explícita
+  al desaparecer una pista efectiva, sin sustituir una
+  selección manual ni una solicitud independiente. RED
+  22 PASS/2 FAIL, GREEN 24/24; los controles override 9/9,
+  restore 15/15 y roster-confirmation 14/14 son separados.
+* SceneGraph: 194d2422 conserva legibilidad del rail compacto
+  con dos líneas y evita solape del icono con acento decorativo.
+  RED 21 PASS/6 FAIL, GREEN 27/27, reproducido por QA;
+  recorrido vecino shelf 3/3. No acredita pixels físicos.
+* Catalog: 1ebd52ad delimita caché de temporada y detalle al
+  contexto técnico, sin confundirlo con la renovación de
+  sesión. RED 24 PASS/6 FAIL, GREEN 30/30; otros controles
+  de orden 27/27 e identidad/inflight 13/13 y 10/10.
+  a014412d retira terminales de detalle y temporada si cambia
+  proveedor, antes de interpretar o reintentar. RED 14 PASS/
+  4 FAIL y GREEN 18/18, con vecinos owner 14/14 y season 13/13.
+  Son poblaciones separadas; no acredita datos de proveedor
+  ni reproducción efectiva.
+
+La versión sucesora 2.0.74 está en preparación; no se registra
+aún un artefacto ni una CI integral nueva. QA conserva la
+revisión independiente por OID, Build los controles técnicos
+y PM/BA los criterios existentes. RTM VISTA PREVIA, admisión y
+cualificación independientes. No se reconstruye LAB-0030.
