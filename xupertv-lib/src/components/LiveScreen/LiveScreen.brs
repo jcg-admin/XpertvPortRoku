@@ -14,7 +14,11 @@ end function
 
 function PreviewIdentity(item as Dynamic) as String
     if Type(item) <> "roAssociativeArray" then return ""
-    if item.id <> invalid then return PreviewScalarId(item.id)
+    if item.id <> invalid
+        kind = LCase(Type(item.id))
+        if kind <> "string" and kind <> "rostring" then return PreviewScalarId(item.id)
+        if item.id <> "" then return PreviewScalarId(item.id)
+    end if
     return PreviewScalarId(item.channelCode)
 end function
 

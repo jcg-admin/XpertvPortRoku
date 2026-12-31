@@ -53,5 +53,10 @@ sub Main()
     check_value("Malformed lock fails closed",false,ConfigureLivePreview(conflict))
     check_value("Malformed neighboring code cannot crash or select","matched",ResolvePreviewRow([{id:"other",channelCode:{}},{id:"channel-id",channelCode:"code"}],"code",8,invalid,"provider").state)
     check_value("Malformed matching row fails closed","ambiguous",ResolvePreviewRow([{id:"channel-id",channelCode:"code",restricted:"unknown"}],"code",8,invalid,"provider").state)
+    fallback=FixtureLiveTicket() : fallback.generation=11 : fallback.item.id=""
+    check_value("Explicit empty identity retains valid code fallback",true,ConfigureLivePreview(fallback))
+    check_value("Empty identity still maps to the matching channel","matched",ResolvePreviewRow([{id:"",channelCode:"code"}],"code",11,invalid,"provider").state)
+    malformed=FixtureLiveTicket() : malformed.generation=12 : malformed.item.id={}
+    check_value("Malformed explicit identity cannot use code fallback",false,ConfigureLivePreview(malformed))
     print "FAILURES=";m.failures
 end sub
