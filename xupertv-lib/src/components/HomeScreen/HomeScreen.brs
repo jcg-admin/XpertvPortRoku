@@ -2221,8 +2221,9 @@ sub RenderHeader()
         m.titleAccent.visible = false
         m.catRow.translation = [20, 110]
         if nav.id = "favs"
-            m.sectionSub.translation = [0, 60]
-            m.catRow.translation = [40, 92]
+            ' Banda de resumen y pestañas antes del borde Live (y=142).
+            m.sectionSub.translation = [0, 40]
+            m.catRow.translation = [40, 94]
         end if
         m.gridArea.translation = [0, 0]
     else if nav.id = "search"
@@ -2368,6 +2369,7 @@ sub RenderCategories()
         return
     end if
     CHIP_H  = 48
+    if nav.id = "favs" and IsLiveSection(nav.id) then CHIP_H = 38
     FS      = 17
     AVAIL_W = 1520
     if m.railExtraContentWidth <> invalid then AVAIL_W += m.railExtraContentWidth

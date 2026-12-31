@@ -9,7 +9,10 @@ const [source, brs, phase="green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: run_live_catalog_layout.mjs SOURCE BRS");
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen/HomeScreen.brs");
-const routines = ["RenderHeader", "ClearGridArea", "IsLiveSection", "IsVodSection"].map(name => {
+const favoriteCheck = phase !== "partial-red";
+const symbols = ["RenderHeader", "ClearGridArea", "IsLiveSection", "IsVodSection"];
+if (favoriteCheck) symbols.push("IsVodFavoriteShelf", "RenderCategories", "CategoryDisplayName");
+const routines = symbols.map(name => {
   const match = home.match(new RegExp(
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(match, name);
@@ -25,15 +28,15 @@ const fixture = path => readFileSync(new URL("../../../tests/roku/" + path, impo
 const work = mkdtempSync(join(tmpdir(), "xpr-live-catalog-layout-"));
 try {
   const program = join(work, "Probe.brs");
-  writeFileSync(program, [...routines, theme, ...names.map(read), fixture("LiveCatalogLayoutFixture.brs"),
+  writeFileSync(program, [...routines, theme, ...(favoriteCheck ? [read("source/CategoryRailLayout.brs")] : []), ...names.map(read), `function IncludeFavoriteTabBands() as Boolean\nreturn ${favoriteCheck}\nend function`, fixture("LiveCatalogLayoutFixture.brs"),
     fixture("check_value.brs")].join("\n"));
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), phase==="partial-red"?[...Array(3).fill("PASS"),"FAIL","FAIL","PASS","PASS",...Array(6).fill("PASS")]:Array(13).fill("PASS"));
-  assert.match(result.stdout, phase==="partial-red"?/^FAILURES= 2\s*$/m:/^FAILURES= 0\s*$/m);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), phase==="partial-red"?[...Array(3).fill("PASS"),"FAIL","FAIL","PASS","PASS",...Array(6).fill("PASS")]:phase==="favorite-overlap-red"?[...Array(13).fill("PASS"),"FAIL","FAIL","PASS","FAIL","PASS","PASS"]:Array(19).fill("PASS"));
+  assert.match(result.stdout, phase==="favorite-overlap-red"?/^FAILURES= 3\s*$/m:phase==="partial-red"?/^FAILURES= 2\s*$/m:/^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive: true, force: true});
 }

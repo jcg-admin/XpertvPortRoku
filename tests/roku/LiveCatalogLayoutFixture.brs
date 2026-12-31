@@ -121,8 +121,41 @@ sub Main()
     RenderLiveBrowser(frame, live)
     check_value("Retained preview does not become untuned while retrieving another category", true,
                 FindVisual(frame, "Label", "Vista previa sin sintonizar") = invalid and FindVisual(frame, "Label", "EN VIVO") <> invalid and FindVisual(frame, "Label", "Cargando canales…") <> invalid)
+    if IncludeFavoriteTabBands() then CheckFavoriteTabBands()
     print "FAILURES=";m.failures
 end sub
 function VodPartialPageNotice() as String
     return ""
 end function
+
+sub RenderLiveCategories()
+end sub
+sub CheckFavoriteTabBands()
+    m.NAV = [{id:"favs",label:"Favoritos"}]
+    m.navIdx=0
+    m.categories=[{name:"Canales",favoriteKind:"live"},{name:"Películas",favoriteKind:"movie"},{name:"Series",favoriteKind:"series"}]
+    m.catIdx=0 : m.region="cats" : m.items=[] : m.rawItems=[]
+    m.gridState="empty" : m.uiNotice=""
+    m.liveCatOverlay=NewVisual("fixture")
+    RenderHeader() : RenderCategories()
+    chipNode=m.catRow.children[0]
+    focus=chipNode.children[0]
+    top=m.catRow.translation[1]+chipNode.translation[1]+focus.translation[1]
+    bottom=top+focus.frameHeight
+    summaryBottom=26+m.sectionSub.translation[1]+m.sectionSub.height
+    check_value("Favorite channel summary ends before the focused tab in FHD",true,summaryBottom < top and summaryBottom*2/3 < top*2/3)
+    check_value("Favorite tabs end before the preview border in HD and FHD",true,bottom < 142 and bottom*2/3 < 142*2/3)
+    check_value("Favorite channel has all three tabs with one focused category",true,m.catRow.children.Count()=3 and focus.kind="FocusFrame" and m.catRow.children[1].children[0].kind="Poster")
+    m.gridState="ready"
+    m.items=[{channelCode:"fixture"}]
+    m.favList=[]
+    RenderHeader() : RenderCategories()
+    check_value("Populated channel favorites preserve summary separation",true,Instr(1,m.sectionSub.text,"1 canal")=1 and 26+m.sectionSub.translation[1]+m.sectionSub.height < m.catRow.translation[1])
+    m.gridState="empty" : m.items=[]
+    m.catIdx=1
+    RenderHeader() : RenderCategories()
+    check_value("Movie favorites keep their own title, standard grid and tab focus",true,m.sectionTitle.visible and m.gridArea.translation[1]=250 and m.catRow.translation[1]=160 and m.catRow.children[1].children[0].kind="FocusFrame")
+    m.catIdx=2
+    RenderHeader() : RenderCategories()
+    check_value("Series favorites retain a distinct selected tab without the live geometry",true,m.sectionTitle.visible and m.gridArea.translation[1]=250 and m.catRow.children[2].children[0].kind="FocusFrame")
+end sub
