@@ -52,6 +52,10 @@ sub PrepareVodFailure()
     m.switchingLive = false
     m.vodErrorActive = false
     m.vodDetailMode = "episode"
+    m.scope = invalid
+    m.fixtureProvider = "fixture-provider"
+    m.vodDetailContextRetired = false
+    m.vodDetailViewContext = {scope:m.scope,catalogContext:m.fixtureProvider}
     m.vodDetailOverlay = { visible: false }
     m.content = { visible: false }
     m.rail = { visible: false }
@@ -169,3 +173,7 @@ sub CheckFourKTerminalDetail()
     NotifyOwnedPlayer({GetData:ReadState, data:"nocodec"})
     check_value("A generic format failure keeps retry initially selected", true, m.vodErrorCode = "VOD-005" and m.vodErrorChoice = 0)
 end sub
+
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureProvider
+end function

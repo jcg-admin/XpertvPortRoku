@@ -8,6 +8,7 @@ sub PrepareRetryDetail(seriesMode as Boolean)
     m.sectionTitle = {text:"VOD"}
     m.liveCatOverlay = {visible:false}
     m.scope = "v1:" + String(64, "a")
+    m.vodDetailViewContext = {scope:m.scope,catalogContext:m.fixtureProvider}
     m.vodPlaybackScope = "prior-owner"
 end sub
 
@@ -38,6 +39,7 @@ sub Main()
     check_value("Same movie removes earlier episode context", true, m.player.vodContentId = "same-title" and m.player.vodSeriesContentId = "" and m.player.columnId = 87026 and not m.seriesMode and m.vodDetailMode = "movie" and m.starts.Count() = 1)
     PrepareVodFailure()
     m.scope = "v1:" + String(64, "a")
+    m.vodDetailViewContext = {scope:m.scope,catalogContext:m.fixtureProvider}
     m.vodPlaybackScope = m.scope
     m.player.requestGeneration = 3
     m.player.stateGeneration = 3
@@ -54,6 +56,7 @@ sub Main()
     NotifyOwnedPlayer({GetData:ReadState,data:"error"})
     check_value("Retired generation cannot replace the last scoped error", "VOD-002:source_timeout",GetRecentVodDiagnostic())
     if IncludePlaybackHistoryArt() then CheckPlaybackHistoryArt()
+    if IncludeRetryContext() then CheckRetryContext()
     print "FAILURES="; m.failures
 end sub
 
@@ -123,4 +126,34 @@ sub CheckPlaybackHistoryArt()
     m.vodDetailData={contentId:"same-title",_historyScope:"v1:"+String(64,"b"),posterUrl:"https://fixture.invalid/foreign.jpg"}
     StartVodPlayback(it,false,"")
     check_value("Foreign explicit detail scope cannot enrich history",invalid,m.starts[0].historyItem.posterList)
+end sub
+
+sub CheckRetryContext()
+    for each kind in ["provider","scope","retired","missing"]
+        PrepareRetryDetail(false)
+        ' Reproductor propietario real: iniciar, recibir terminal y renderizar error.
+        StartVodPlayback(m.lastVodPlaybackItem,false,"")
+        m.starts=[]
+        m.player.state="error"
+        NotifyOwnedPlayer({GetData:ReadState,data:"error"})
+        if kind="provider" then m.fixtureProvider="replacement"
+        if kind="scope" then m.scope="v1:"+String(64,"b")
+        if kind="retired" then m.vodDetailContextRetired=true
+        if kind="missing" then m.vodDetailViewContext=invalid
+        HandleVodErrorKey("OK")
+        check_value("Terminal retry rejects "+kind+" origin",true,not m.player.visible and m.starts.Count()=0 and m.vodRetrySnapshot=invalid and not m.vodErrorActive)
+    end for
+    for each kind in ["scoped","direct"]
+        PrepareRetryDetail(false)
+        if kind="direct"
+            m.scope=invalid
+            m.vodDetailViewContext={scope:invalid,catalogContext:m.fixtureProvider}
+        end if
+        StartVodPlayback(m.lastVodPlaybackItem,false,"")
+        m.starts=[]
+        m.player.state="error"
+        NotifyOwnedPlayer({GetData:ReadState,data:"error"})
+        HandleVodErrorKey("OK")
+        check_value("Stable "+kind+" terminal retry preserves selected title",true,m.player.visible and m.player.vodContentId="same-title" and m.starts.Count()=1)
+    end for
 end sub

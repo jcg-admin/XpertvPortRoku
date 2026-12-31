@@ -63,6 +63,8 @@ sub NewProgressFixture()
     m.lastVodPlaybackSeriesMode = true
     m.lastVodPlaybackSeriesId = "series-owned"
     m.vodDetailMode = "episode"
+    m.vodDetailViewContext = {scope:invalid,catalogContext:"fixture-provider"}
+    m.vodDetailContextRetired = false
     m.vodErrorActive = false
     m.startupPlayback = false
     m.vodSourceInstalled = true
@@ -189,3 +191,7 @@ sub CharacterizeProgressRetry()
         check_value("Explicit retry starts a fresh selection without inheriting a seek", true, m.top.vodPlaybackState = "PLAYBACK_LOADING" and m.licTask.generation = m.vodGen and QueuedFixtureResume() = 0)
     end if
 end sub
+
+function CurrentPortalCatalogContext() as Dynamic
+    return "fixture-provider"
+end function

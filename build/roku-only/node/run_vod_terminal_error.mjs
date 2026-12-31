@@ -15,12 +15,13 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry", "four-k-terminal", "history-art-red", "history-art-green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry", "four-k-terminal", "history-art-red", "history-art-green", "retry-context-red", "retry-context-green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
 const fourK = phase === "four-k-terminal";
 const historyArt = phase.startsWith("history-art-");
-const retry = phase === "home-retry" || historyArt;
+const retryContext=phase.startsWith("retry-context-");
+const retry = phase === "home-retry" || historyArt || retryContext;
 const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8");
 const startVod = retry ? routine(home, "StartVodPlayback") : "";
 if (retry) {
@@ -35,6 +36,8 @@ if (retry) {
   }
 }
 const parts = [
+  `function IncludeRetryContext() as Boolean\nreturn ${retryContext}\nend function`,
+  ...(!retry ? ["function CurrentWatchScope() as Dynamic\nreturn m.scope\nend function"] : []),
   `function IncludePlaybackHistoryArt() as Boolean\nreturn ${historyArt}\nend function`,
   `function IncludeFourKTerminal() as Boolean\nreturn ${fourK}\nend function`,
   ...["OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
@@ -63,7 +66,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = retry ? [...Array(14).fill("PASS"), ...(historyArt ? [phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", "PASS", "PASS"] : [])] : [
+  const expected = retry ? [...Array(14).fill("PASS"), ...(historyArt ? [phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", "PASS", "PASS"] : []), ...(retryContext ? [...Array(4).fill(phase.endsWith("-red")?"FAIL":"PASS"),"PASS","PASS"] : [])] : [
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
