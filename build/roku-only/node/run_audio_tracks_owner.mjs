@@ -40,6 +40,8 @@ const parts = [routine(audio, "OnAvailableAudioTracks"),
 if (phase === "restore-green" || override || rosterConfirmation) {
   parts.push(...["NativeAudioLanguageIdentity","RememberNativeAudioRequest","OwnsNativeAudioPreference","ConfirmNativeAudioPreference","RestoreNativeAudioPreference"].map(name => routine(audio, name)));
   parts.push(read("source/NativeAudioTracks.brs"));
+} else if (audio.includes("NativeAudioSelectionRetired(")) {
+  parts.push(routine(read("source/NativeAudioTracks.brs"),"NativeAudioSelectionRetired"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-audio-tracks-owner-"));
 try {

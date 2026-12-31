@@ -2702,6 +2702,7 @@ end function
 function GetAudioChoices() as Object
     if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return [{kind:"pending",label:"Actualizando pistas…",active:false}]
     if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando pistas…", active:false}]
+    if NativeAudioSelectionRetired(m.video) then return [{kind:"unavailable",trackId:"",label:"Pistas no disponibles",active:false}]
     items = []
     at = invalid
     if m.video <> invalid then at = m.video.availableAudioTracks
@@ -3071,6 +3072,7 @@ end sub
 
 sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch = invalid as Dynamic)
     if it = invalid or it.kind = "pending" or it.kind = "variant" then return
+    if (it.kind = "native" or it.kind = "tsidx") and NativeAudioSelectionRetired(m.video) then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
         ' Las pistas están ligadas al Video que ya recibió contenido.
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return

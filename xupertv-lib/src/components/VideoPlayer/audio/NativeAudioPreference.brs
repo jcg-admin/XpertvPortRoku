@@ -7,6 +7,7 @@ sub OnCurrentAudioTrack(event as Object)
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
     end if
     if m.video = invalid or m.video.content = invalid then return
+    if NativeAudioSelectionRetired(m.video) then return
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.IsSameNode(m.video) then return
@@ -60,6 +61,7 @@ sub OnAvailableAudioTracks(event as Object)
     end if
     ' Una notificación en cola puede llegar después de retirar el contenido.
     if m.video = invalid or m.video.content = invalid then return
+    if NativeAudioSelectionRetired(m.video) then return
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.IsSameNode(m.video) then return
@@ -83,6 +85,7 @@ end sub
 sub AutoSelectSpanishAudio()
     if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
     if m.video = invalid or m.video.content = invalid then return
+    if NativeAudioSelectionRetired(m.video) then return
     if m.manualAudioSet = true then return
     at = m.video.availableAudioTracks
     if Type(at) <> "roArray" then return

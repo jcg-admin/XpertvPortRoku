@@ -373,8 +373,10 @@ run_directed run_audio_tracks_owner roster-confirmation-green
 run_directed run_audio_tracks_owner override-green
 run_directed run_audio_language_preference green
 run_directed run_dynamic_audio_inventory green
+run_directed run_dynamic_audio_inventory terminal-green
 run_directed run_vod_ts_audio_preference green
 run_directed run_native_audio_preference_entry green
+run_directed run_native_audio_preference_entry terminal-green
 run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
