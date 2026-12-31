@@ -5,8 +5,8 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 
-const [source, brs] = process.argv.slice(2);
-assert.ok(source && brs);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(source && brs && ["red","green"].includes(phase));
 const read = path => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
 const audio = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
@@ -31,6 +31,7 @@ try {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
     process.stdout.write(result.stdout);
-    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 8);
-    assert.match(result.stdout, /FAILURES= 0\s*$/);
+    const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
+    assert.deepEqual(outcomes, phase === "red"
+        ? [...Array(8).fill("PASS"),"FAIL","FAIL","PASS","PASS"] : Array(12).fill("PASS"));
 } finally { rmSync(work, {recursive:true, force:true}); }
