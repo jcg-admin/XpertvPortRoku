@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,8 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeLegacyHistoryStorage() as Boolean\nreturn ${phase==="confirmed-storage-red"}\nend function`,
+  `function IncludeHistoryOwnerCase() as Boolean\nreturn ${phase.startsWith("owner-")}\nend function`,
   `function IncludeConfirmedHistoryStorageCase() as Boolean\nreturn ${phase.startsWith("confirmed-storage-")}\nend function`,
   `function IncludeConfirmedLiveHistory() as Boolean\nreturn ${phase === "confirmed-live"}\nend function`,
   `function IncludeRestrictionShapeCase() as Boolean\nreturn ${phase === "restriction-contract"}\nend function`,
@@ -64,7 +66,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "confirmed-storage-red" ? [...Array(6).fill("PASS"),"FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : phase === "confirmed-storage-green" ? Array(14).fill("PASS") : phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "confirmed-live" ? 12 : phase === "restriction-contract" ? 34 : phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
+  if(phase.startsWith("owner-")) {
+    assert.equal(marks.length,18);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    if(phase==="owner-red") assert.deepEqual(failed,["live","vod"].flatMap(kind=>["Stale history read cannot write ","History replacement preserves owner bytes ","History conflict denies consumption ","Successor cannot write through unsettled history ","Predecessor cannot overwrite foreign replacement ","Fresh runtime reads only actual successor history "].filter(label=>kind!=="vod"||label!=="History replacement preserves owner bytes ").map(label=>label+kind))); else assert.deepEqual(failed,[]);
+  } else assert.deepEqual(marks, phase === "confirmed-storage-red" ? [...Array(6).fill("PASS"),"FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : phase === "confirmed-storage-green" ? Array(14).fill("PASS") : phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "confirmed-live" ? 12 : phase === "restriction-contract" ? 34 : phase === "legacy-restrictions" ? 10 : phase === "descriptor" ? 18 : phase === "scope" ? 17 : phase === "series-pair" ? 11 : ["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);

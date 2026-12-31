@@ -184,6 +184,7 @@ RUNNERS = (
     ("run_history_list_identity.mjs", "restriction-contract"),
     ("run_history_list_identity.mjs", "confirmed-live"),
     ("run_history_list_identity.mjs", "confirmed-storage-green"),
+    ("run_history_list_identity.mjs", "owner-green"),
     ("run_catalog_state_view.mjs", "green"),
     ("run_grid_artwork_state.mjs", "green"),
     ("run_live_artwork_ownership.mjs", "green"),

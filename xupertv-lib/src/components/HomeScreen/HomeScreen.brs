@@ -1908,16 +1908,23 @@ function HasValidCatalogIdentity(item as Object) as Boolean
     end for
     return true
 end function
-function ReadRawHistoryRows(reg as Object) as Dynamic
+function ReadRawHistoryRows(reg as Object, snapshot = invalid as Dynamic) as Dynamic
     if reg = invalid then return invalid
-    if not reg.Exists("historyScopedV1") then return []
-    raw = reg.Read("historyScopedV1")
+    existed = reg.Exists("historyScopedV1")
+    raw = ""
+    if existed then raw = reg.Read("historyScopedV1")
+    if snapshot <> invalid
+        snapshot.existed = existed
+        snapshot.raw = raw
+    end if
+    if not existed then return []
     if Len(raw) > 32768 then return invalid
     rows = ParseJSON(raw)
     if Type(rows) <> "roArray" then return invalid
     return rows
 end function
 function HistoryItems() as Object
+    if m.historyStorageRecovery <> invalid then return []
     scope = CurrentWatchScope()
     if not IsWatchScope(scope) then return []
     reg = CreateObject("roRegistrySection", "jglcustoms")
@@ -1952,7 +1959,10 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
     key = ItemCode(copy)
     if kind = "vod" then key = SafeStr(copy.contentId)
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    history = ReadRawHistoryRows(reg)
+    if reg = invalid then return
+    if not RestoreConfirmedHistoryStorage(reg,scope) then return
+    snapshot = {}
+    history = ReadRawHistoryRows(reg,snapshot)
     if history = invalid then return
     out = [copy]
     ownCount = 1
@@ -1981,21 +1991,20 @@ sub HistoryAdd(it as Object, kind as String, confirmed = false as Boolean)
     encoded = FormatJson(out)
     ' No liberar espacio borrando filas de otra cuenta o datos no vinculados.
     if Len(encoded) > 32768 or CurrentWatchScope() <> scope then return
-    if kind = "live" and confirmed
-        existed = reg.Exists("historyScopedV1")
-        prior = ""
-        if existed then prior = reg.Read("historyScopedV1")
-        if CurrentWatchScope() <> scope then return
-        accepted = reg.Write("historyScopedV1",encoded)
-        if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
-        if accepted then accepted = CurrentWatchScope() = scope
-        if accepted then accepted = reg.Flush()
-        if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
-        if accepted then accepted = CurrentWatchScope() = scope
-        m.homeRecentLiveStorageUncertain = not accepted
-        if not accepted then RestoreConfirmedHistoryStorage(reg,existed,prior)
+    if not ConfirmedHistoryStorageMatches(reg,snapshot.existed,snapshot.raw) then return
+    if CurrentWatchScope() <> scope then return
+    m.historyStorageRecovery = {scope:scope,existed:snapshot.existed,raw:snapshot.raw,encoded:encoded}
+    accepted = reg.Write("historyScopedV1",encoded)
+    if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = scope
+    if accepted then accepted = reg.Flush()
+    if accepted then accepted = ConfirmedHistoryStorageMatches(reg,true,encoded)
+    if accepted then accepted = CurrentWatchScope() = scope
+    if not accepted or (kind = "live" and confirmed) then m.homeRecentLiveStorageUncertain = not accepted
+    if accepted
+        m.historyStorageRecovery = invalid
     else
-        if reg.Write("historyScopedV1", encoded) then reg.Flush()
+        RestoreConfirmedHistoryStorage(reg,scope)
     end if
 end sub
 function ConfirmedHistoryStorageMatches(reg as Object, existed as Boolean, raw as String) as Boolean
@@ -2003,19 +2012,26 @@ function ConfirmedHistoryStorageMatches(reg as Object, existed as Boolean, raw a
     if not existed then return true
     return reg.Read("historyScopedV1") = raw
 end function
-sub RestoreConfirmedHistoryStorage(reg as Object, existed as Boolean, raw as String)
-    if not ConfirmedHistoryStorageMatches(reg,existed,raw)
+function RestoreConfirmedHistoryStorage(reg as Object, scope as String) as Boolean
+    pending = m.historyStorageRecovery
+    if pending = invalid then return true
+    if pending.scope <> scope or CurrentWatchScope() <> scope then return false
+    if not ConfirmedHistoryStorageMatches(reg,pending.existed,pending.raw)
+        if not ConfirmedHistoryStorageMatches(reg,true,pending.encoded) then return false
         restored = false
-        if existed
-            restored = reg.Write("historyScopedV1",raw)
+        if pending.existed
+            restored = reg.Write("historyScopedV1",pending.raw)
         else
             restored = reg.Delete("historyScopedV1")
         end if
-        if not restored then return
+        if not restored then return false
     end if
-    if not ConfirmedHistoryStorageMatches(reg,existed,raw) then return
-    reg.Flush()
-end sub
+    if not ConfirmedHistoryStorageMatches(reg,pending.existed,pending.raw) or CurrentWatchScope() <> scope then return false
+    if not reg.Flush() then return false
+    if not ConfirmedHistoryStorageMatches(reg,pending.existed,pending.raw) or CurrentWatchScope() <> scope then return false
+    m.historyStorageRecovery = invalid
+    return true
+end function
 
 sub RenderRail()
     railOn = (m.region = "nav")
