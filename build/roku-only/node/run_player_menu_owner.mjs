@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(source&&brs&&["red","green","owner-red","owner-green"].includes(phase));
+assert.ok(source&&brs&&["red","green","owner-red","owner-green","missing-red"].includes(phase));
 const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const player=read("components/VideoPlayer/VideoPlayer.brs");
@@ -17,11 +17,12 @@ const routine=(source,name)=>{
 const ownerParts=[
   ...["IsLocked","IsCatAdult","CanFavoriteLivePreview","IsLivePreviewCategoryProtected"].map(name=>routine(home,name).replaceAll("InStr(name,","InStr(1,name,")),
   ...["LivePreviewSnapshot","ResolveLivePreviewSelection","LivePreviewCandidates"].map(name=>routine(read("components/HomeScreen/LivePreviewOwnerAdapter.brs"),name)),
-  ...["LiveFavoriteIdentity","LiveFavoriteRestrictionAllowed"].map(name=>routine(read("components/HomeScreen/LiveFavorites.brs"),name)),
+  ...["LiveFavoriteIdentity","LiveFavoriteRestrictionAllowed","LiveFavoriteColumn"].map(name=>routine(read("components/HomeScreen/LiveFavorites.brs"),name)),
   ...["ReadLivePreview","ResolvePreviewRow","PreviewScalarId","PreviewIdentity","PreviewScopeAllowed"].map(name=>routine(read("components/LiveScreen/LiveScreen.brs"),name)),
   ...["WatchContextId","IsWatchScope"].map(name=>routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),name)),
   routine(read("source/ProtocolAndParentalControls.brs"),"HasVodSeasonRestrictionShape"),
-  "function IncludeHomeOwnerCases() as Boolean\nreturn "+phase.startsWith("owner-")+"\nend function"
+  "function IncludeHomeOwnerCases() as Boolean\nreturn "+(phase.startsWith("owner-")||phase==="missing-red")+"\nend function",
+  "function IncludeMissingOwnerCases() as Boolean\nreturn "+["owner-green","missing-red"].includes(phase)+"\nend function"
 ];
 const consumer=home.match(/^sub OnPlayerMenuAction\([^\n]*\n[\s\S]*?^end sub\b/m);
 assert.ok(consumer);
@@ -34,7 +35,8 @@ try {
   process.stdout.write(result.stdout);
   const checks=[...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row=>row[1]);
   const expected=phase==="red"?["PASS","PASS",...Array(7).fill("FAIL"),"PASS","FAIL","PASS","FAIL","PASS"]:Array(14).fill("PASS");
-  if(phase.startsWith("owner-")) expected.push(...Array(7).fill(phase==="owner-red"?"FAIL":"PASS"));
+  if(phase.startsWith("owner-")||phase==="missing-red") expected.push(...Array(7).fill(phase==="owner-red"?"FAIL":"PASS"));
+  if(["owner-green","missing-red"].includes(phase)) expected.push("PASS",...Array(2).fill(phase==="missing-red"?"FAIL":"PASS"),...Array(6).fill("PASS"));
   assert.deepEqual(checks,expected);
   if(phase==="green"||phase==="owner-green") {
     assert.match(xml,/<field id="menuAction"\s+type="string" alwaysNotify="true"\s*\/>/);
