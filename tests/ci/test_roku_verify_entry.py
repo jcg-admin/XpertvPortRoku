@@ -224,6 +224,7 @@ RUNNERS = (
     ("run_vod_format_help.mjs", "denial-green"),
     ("run_caption_roster.mjs", "green"),
     ("run_caption_roster.mjs", "restore-green"),
+    ("run_caption_roster.mjs", "regional-green"),
     ("run_caption_roster.mjs", "roster-confirmation-green"),
     ("run_caption_roster.mjs", "override-green"),
     ("run_codec_identity.mjs", "green"),
