@@ -2345,6 +2345,15 @@ sub OnPosition(event as Object)
                 if posn >= 0 then m.vodRebufferPosition = posn
             else if posn > m.vodRebufferPosition
                 RetireVodWatchdog()
+            else if posn < m.vodRebufferPosition and not manualSeekWasPending and not postSeekAwaitingAdvance and not resumeQueued and not retryWasPending
+                ' HLS/DASH puede corregir un reloj especulativo al salir del búfer.
+                ' Sólo reanclar al reloj actual si no retrocede más allá del avance
+                ' acreditado del mismo título/intento; aún requiere otra muestra.
+                format = SafeStr(m.video.content.streamformat)
+                if m.vodSourceInstalled = true and m.playingBridge <> true and m.bridgeUsed <> true and m.tsProxyTask = invalid and (format = "hls" or format = "dash")
+                    snapshot = GetVodRetrySnapshot()
+                    if snapshot <> invalid and posn >= snapshot.position then m.vodRebufferPosition = posn
+                end if
             end if
         end if
     end if

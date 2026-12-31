@@ -72,11 +72,14 @@ end sub
 sub Fire(timer as Dynamic)
     if HasVodWatchdog() and timer <> invalid then OnVodWatchdog({node:timer,GetRoSGNode:source_node})
 end sub
-sub StartSyntheticVod()
+sub StartSyntheticVod(format = "mp4" as String)
     m.vodPlaybackState = "PLAYBACK_LOADING"
     m.top.state = "loading"
     m.video.state = "none"
-    PlayUrl("https://synthetic.invalid/movie.mp4", invalid, false, "mp4")
+    extension = "mp4"
+    if format = "hls" then extension = "m3u8"
+    if format = "dash" then extension = "mpd"
+    PlayUrl("https://synthetic.invalid/movie." + extension, invalid, false, format)
 end sub
 sub PublishState(state as String)
     m.video.state = state
@@ -143,6 +146,7 @@ sub Init()
     if CheckMatureRecovery() then CheckMatureBufferingRecovery()
     if CheckBufferedPosition() then CheckBufferedRecoveryPosition()
     if CheckMissingRebufferClock() then CheckMissingRebufferPosition()
+    if CheckBufferClockCorrection() then CheckCorrectedBufferClock()
     if CheckRecoveryCaptions() then CheckRecoveryCaptionHandoff()
     if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
@@ -223,9 +227,9 @@ function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
     return no
 end function
 
-function BeginSyntheticRebuffer() as Dynamic
+function BeginSyntheticRebuffer(format = "mp4" as String) as Dynamic
     m.video.position = 0
-    StartSyntheticVod()
+    StartSyntheticVod(format)
     m.pendingVodSeek = 0
     m.video.position = 29
     PublishState("playing")
@@ -584,7 +588,7 @@ sub CheckMatureBufferingRecovery()
     check_value("Mature retry remains bounded to one per selection", true, m.routeOrders.Count() = 0 and m.vodPlaybackState = "PLAYBACK_FAILED")
 end sub
 
-function BeginBufferedRecoveryPosition() as Dynamic
+function BeginBufferedRecoveryPosition(format = "mp4" as String) as Dynamic
     m.vodGen++
     m.top.vodContentId="movie"
     m.top.vodSeriesContentId=""
@@ -592,7 +596,7 @@ function BeginBufferedRecoveryPosition() as Dynamic
     m.vodUrlIdx=0
     m.routeOrders=[]
     m.vodRetrySeek=invalid
-    original=BeginSyntheticRebuffer()
+    original=BeginSyntheticRebuffer(format)
     m.rendererVodTitle="movie"
     m.rendererVodSeries=""
     m.vodRetryProgress={contentId:"movie",seriesId:"",generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,position:29}
@@ -704,4 +708,35 @@ sub CheckRecoveryCaptionHandoff()
     m.subLangIdx = 0
     PlayUrl("https://synthetic.invalid/other.mp4",invalid,false,"mp4")
     check_value("Another title cannot inherit prior SRT selection",-1,m.subLangIdx)
+end sub
+
+sub CheckCorrectedBufferClock()
+    for each format in ["hls", "dash"]
+        timer = BeginBufferedRecoveryPosition(format)
+        SendCurrentVodPosition(90)
+        PublishState("playing")
+        SendCurrentVodPosition(30)
+        SendCurrentVodPosition(30)
+        check_value(format + " corrected first clock and duplicate retain deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRetryProgress.position = 29)
+        retired = {id:"retired-video", IsSameNode:match_proxy}
+        SendCurrentVodPosition(31, retired)
+        check_value(format + " retired renderer cannot confirm correction", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRetryProgress.position = 29)
+        SendCurrentVodPosition(31)
+        resolved = m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31
+        check_value(format + " observed advance below speculative buffering clock resolves deadline", true, resolved)
+        ' Un retroceso por debajo del punto acreditado no permite declarar recuperación.
+        timer = BeginBufferedRecoveryPosition(format)
+        SendCurrentVodPosition(90)
+        PublishState("playing")
+        SendCurrentVodPosition(10)
+        SendCurrentVodPosition(11)
+        check_value(format + " unverified rewind retains prior progress and deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRetryProgress.position = 29)
+        timer = BeginBufferedRecoveryPosition(format)
+        m.vodRetryProgress.attempt = m.audioMenuPlaybackSerial - 1
+        SendCurrentVodPosition(90)
+        PublishState("playing")
+        SendCurrentVodPosition(30)
+        SendCurrentVodPosition(31)
+        check_value(format + " retired attempt cannot authorize reanchor", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(timer) and m.vodRebufferPosition = 90)
+    end for
 end sub

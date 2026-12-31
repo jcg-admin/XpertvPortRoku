@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green", "mature-recovery-red", "mature-recovery-green", "recovery-captions-red", "missing-rebuffer-red", "buffer-position-red", "buffer-position-green","first-advance-red","first-advance-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green", "mature-recovery-red", "mature-recovery-green", "recovery-captions-red", "missing-rebuffer-red", "buffer-position-red", "buffer-position-green","first-advance-red","first-advance-green", "buffer-correction-red", "buffer-correction-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -38,6 +38,8 @@ parts.push("function CheckFirstAdvance() as Boolean\nreturn " + firstAdvance + "
 const mature = phase.startsWith("mature-recovery-");
 const recoveryCaptions = phase === "buffer-position-green" || phase === "recovery-captions-red";
 parts.push(`function CheckRecoveryCaptions() as Boolean\nreturn ${recoveryCaptions}\nend function`);
+const correctedClock = phase.startsWith("buffer-correction-") || phase === "buffer-position-green";
+parts.push(`function CheckBufferClockCorrection() as Boolean\nreturn ${correctedClock}\nend function`);
 const bufferedPosition = phase.startsWith("buffer-position-") || phase === "missing-rebuffer-red" || phase === "recovery-captions-red";
 const missingRebuffer = phase === "buffer-position-green" || phase === "missing-rebuffer-red" || phase === "recovery-captions-red";
 parts.push(`function CheckMissingRebufferClock() as Boolean\nreturn ${missingRebuffer}\nend function`);
@@ -129,6 +131,7 @@ try {
   if (established) expected.push("PASS", phase === "established-resume-red" ? "FAIL" : "PASS");
   if (bufferedPosition) expected.push(...(phase === "buffer-position-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS"] : Array(9).fill("PASS")));
   if (missingRebuffer) expected.push(...(phase === "missing-rebuffer-red" ? ["PASS","PASS","PASS","FAIL","FAIL"] : Array(5).fill("PASS")));
+  if (correctedClock) for (let i=0;i<2;i++) expected.push("PASS","PASS",phase === "buffer-correction-red" ? "FAIL" : "PASS","PASS","PASS");
   if (recoveryCaptions) expected.push("PASS",phase === "recovery-captions-red" ? "FAIL" : "PASS","PASS","PASS","PASS");
   if (mature) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS")));
   if (menuProjection) expected.push(phase === "menu-projection-red" ? "FAIL" : "PASS");
