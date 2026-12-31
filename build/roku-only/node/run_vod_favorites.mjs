@@ -58,7 +58,7 @@ if(phase.startsWith("storage-")) {
    assert.deepEqual(marks,phase==="storage-red"?["PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","FAIL","FAIL","FAIL","PASS","FAIL","PASS"]:Array(15).fill("PASS"));
 } else if(phase.startsWith("overview-options-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.deepEqual(marks,phase.endsWith("-red")?[...Array(4).fill("FAIL"),"PASS"]:Array(8).fill("PASS"));
+   assert.deepEqual(marks,phase.endsWith("-red")?[...Array(4).fill("FAIL"),"PASS"]:Array(9).fill("PASS"));
 } else if(phase.startsWith("overview-single-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,phase.endsWith("-red")?["FAIL","FAIL","FAIL","PASS"]:Array(4).fill("PASS"));
