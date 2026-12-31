@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,7 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeHistoryReadRecoveryCase() as Boolean\nreturn ${phase.startsWith("read-recovery-")}\nend function`,
   `function IncludeHistoryFilter() as Boolean\nreturn ${phase.startsWith("history-filter-")}\nend function`,
   `function IncludeArtworkRestart() as Boolean\nreturn ${phase.startsWith("artwork-restart-")}\nend function`,
   `function IncludeLegacyHistoryStorage() as Boolean\nreturn ${phase==="confirmed-storage-red"}\nend function`,
@@ -74,7 +75,11 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  if(phase.startsWith("history-filter-")) {
+  if(phase.startsWith("read-recovery-")) {
+    assert.equal(marks.length,17);
+    const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+    assert.deepEqual(failed,phase.endsWith("-red") ? ["Reading after storage recovery restores previously saved history","Reading never recommits failed attempt or modifies foreign records","Repeated successful reads do not repeat recovery flush","Read recovery may roll back only its exact attempted bytes","Replacement during recovery flush remains inaccessible and guarded","Reading confirms original absence without writing a false history row"] : []);
+  } else if(phase.startsWith("history-filter-")) {
     assert.equal(marks.length,11);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
     assert.deepEqual(failed,phase.endsWith("-red") ? ["H264-only history retains Live beside admitted H264","A Live-only saved history remains visible under H264-only"] : []);

@@ -166,6 +166,7 @@ sub Main()
         HistoryAdd({channelCode:"sixth",name:"Sixth",_historyColumnId:7},"live",true)
         check_value("Verified retry clears uncertainty and records exact owner",true,m.homeRecentLiveStorageUncertain=false and HistoryItems()[0].channelCode="sixth")
     end if
+    if IncludeHistoryReadRecoveryCase() then CheckHistoryReadRecovery()
     if IncludeHistoryOwnerCase() then CheckHistoryOwner()
     if IncludeHistoryDescriptorCase() then CheckHistoryDescriptor()
     if IncludeArtworkRestart() then CheckHistoryArtworkRestart()
@@ -442,4 +443,70 @@ sub CheckHistoryCodecFilter()
     m.rawItems=HistoryItems() : m.items=[] : m.vodFilter="only_h264"
     ApplyVodFilter(false)
     check_value("A Live-only saved history remains visible under H264-only",true,m.gridState="ready" and m.items.Count()=1 and m.items[0].channelCode="Live")
+end sub
+
+
+sub CheckHistoryReadRecovery()
+    a = m.historyScope
+    b = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    prior = FormatJson([{_historyScope:a,_historyKind:"vod",contentId:"saved",name:"Saved"},{_historyScope:b,_historyKind:"vod",contentId:"foreign",name:"Foreign"}])
+    m.registry.data = {historyScopedV1:prior}
+    m.registry.rejectFlush = true
+    HistoryAdd({contentId:"failed",name:"Failed"},"vod")
+    check_value("Rejected flush leaves read recovery pending with exact prior bytes",true,m.historyStorageRecovery<>invalid and m.registry.data.historyScopedV1=prior)
+    check_value("Unavailable storage remains fail closed during read recovery",0,HistoryItems().Count())
+    m.registry.rejectFlush = false
+    m.registry.flushes = 0 : m.registry.writes = 0
+    m.historyScope = b
+    check_value("Another scope cannot recover or flush pending history",true,HistoryItems().Count()=0 and m.registry.flushes=0 and m.registry.writes=0 and m.historyStorageRecovery<>invalid)
+    m.historyScope = a
+    rows = HistoryItems()
+    check_value("Reading after storage recovery restores previously saved history",true,rows.Count()=1 and rows[0].contentId="saved" and m.historyStorageRecovery=invalid)
+    check_value("Reading never recommits failed attempt or modifies foreign records",true,m.registry.data.historyScopedV1=prior and m.registry.writes=0 and m.registry.flushes=1)
+    rows = HistoryItems()
+    check_value("Repeated successful reads do not repeat recovery flush",true,rows.Count()=1 and m.registry.flushes=1)
+
+    ' Cada caso parte de bytes y guardas independientes del resultado anterior.
+    m.historyStorageRecovery=invalid
+    m.registry.data={historyScopedV1:prior}
+    ' Si los bytes del intento reaparecen, sólo se restaura la representación anterior.
+    m.registry.rejectFlush = true
+    HistoryAdd({contentId:"retry",name:"Retry"},"vod")
+    m.registry.data.historyScopedV1 = m.historyStorageRecovery.encoded
+    m.registry.rejectFlush = false
+    m.registry.writes=0 : m.registry.flushes=0
+    rows=HistoryItems()
+    check_value("Read recovery may roll back only its exact attempted bytes",true,rows.Count()=1 and rows[0].contentId="saved" and m.registry.data.historyScopedV1=prior and m.registry.writes=1 and m.registry.flushes=1)
+
+    ' No se concede recuperación a una representación externa o contradictoria.
+    m.historyStorageRecovery=invalid
+    m.registry.data={historyScopedV1:prior}
+    m.registry.rejectFlush = true
+    HistoryAdd({contentId:"failure",name:"Failure"},"vod")
+    m.registry.rejectFlush = false
+    external=FormatJson([{_historyScope:b,_historyKind:"vod",contentId:"replacement",name:"Replacement"}])
+    m.registry.data.historyScopedV1=external
+    m.registry.writes=0 : m.registry.flushes=0
+    check_value("Unknown replacement is preserved and denied during read recovery",true,HistoryItems().Count()=0 and m.registry.data.historyScopedV1=external and m.registry.writes=0 and m.registry.flushes=0 and m.historyStorageRecovery<>invalid)
+
+    ' El reemplazo durante Flush no adquiere propiedad ni acceso implícitos.
+    m.historyStorageRecovery=invalid
+    m.registry.data={historyScopedV1:prior}
+    m.registry.rejectFlush=true
+    HistoryAdd({contentId:"failure",name:"Failure"},"vod")
+    m.registry.rejectFlush=false
+    m.registry.replaceOnFlush=external
+    m.registry.writes=0 : m.registry.flushes=0
+    check_value("Replacement during recovery flush remains inaccessible and guarded",true,HistoryItems().Count()=0 and m.registry.data.historyScopedV1=external and m.registry.writes=0 and m.registry.flushes=1 and m.historyStorageRecovery<>invalid)
+    m.registry.replaceOnFlush=invalid
+
+    ' Reinicio conservador del fixture: operación inicial sin registro previo.
+    m.historyStorageRecovery=invalid
+    m.registry.data={}
+    m.registry.rejectFlush=true
+    HistoryAdd({contentId:"initial",name:"Initial"},"vod")
+    check_value("Failed initial flush preserves absence under recovery guard",true,m.historyStorageRecovery<>invalid and not m.registry.Exists("historyScopedV1"))
+    m.registry.rejectFlush=false
+    m.registry.flushes=0 : m.registry.writes=0
+    check_value("Reading confirms original absence without writing a false history row",true,HistoryItems().Count()=0 and m.historyStorageRecovery=invalid and not m.registry.Exists("historyScopedV1") and m.registry.writes=0 and m.registry.flushes=1)
 end sub
