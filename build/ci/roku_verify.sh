@@ -160,6 +160,7 @@ run_directed run_grid_direction after
 run_directed run_grid_direction embedded-preview
 run_directed run_live_catalog_layout green
 run_directed run_live_overlay_focus green
+run_directed run_live_screen_owner green
 run_directed run_live_preview_owner green
 run_directed run_live_preview_owner dialog-owner-green
 run_directed run_live_preview_owner design-focus-green

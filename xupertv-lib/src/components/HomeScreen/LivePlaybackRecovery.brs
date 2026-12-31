@@ -61,21 +61,13 @@ function RecoveryEligible(idx as Integer) as Boolean
 end function
 function RecoveryOwnerRow() as Integer
     ' -2: aviso sin dueño vigente; -1: dueño vigente sin fila inequívoca.
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     if owner = invalid or m.player = invalid or m.player.visible <> true then return -2
-    if owner.generation <> m.recoveryGeneration or m.player.requestGeneration <> owner.generation or owner.scope <> CurrentWatchScope() then return -2
-    if owner.item = invalid then return -1
-    code = SafeStr(owner.item.channelCode)
-    identity = LiveStableId(owner.item)
-    if code = "" or identity = "" or code <> SafeStr(m.player.channelCode) then return -2
-    selected = -1
-    for idx = 0 to m.items.Count()-1
-        if SafeStr(m.items[idx].channelCode) = code
-            if selected >= 0 or LiveStableId(m.items[idx]) <> identity then return -1
-            selected = idx
-        end if
-    end for
-    if selected < 0 then return -1
+    if owner.generation <> m.recoveryGeneration or m.player.requestGeneration <> owner.generation or LivePreviewScope() <> CurrentWatchScope() then return -2
+    result = ResolveLivePreviewSelection()
+    if result.state = "stale" then return -2
+    if result.state <> "matched" then return -1
+    selected = result.index
     locked = IsLocked(m.items[selected]) or owner.protected = true
     if m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then locked = true
@@ -102,7 +94,8 @@ sub RecoveryQueue(reason as String)
         return
     end if
     m.player.statusMessage = "Canal no disponible · Probando siguiente"
-    if m.livePreviewOwner <> invalid and m.livePreviewOwner.directSelection = true
+    owner = LivePreviewSnapshot()
+    if owner <> invalid and owner.directSelection = true
         m.player.statusMessage = "Canal no disponible"
         if not m.recoveryRetryUsed then m.player.statusMessage = "Canal no disponible · Reintentando"
     end if
@@ -134,7 +127,7 @@ sub OnRecoveryTransition(event as Object)
         CompleteLiveRecoveryFailure("LIVE-003 · Canal no disponible · Atrás Regresar")
         return
     end if
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     if owner.directSelection = true
         if IsLocked(m.items[current]) then return
         if not m.recoveryRetryUsed
@@ -169,10 +162,10 @@ end sub
 
 sub CompleteLiveRecoveryFailure(message as String)
     ' Registrar sólo el resultado terminal de la reproducción vigente.
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     scope = CurrentWatchScope()
     if m.recoveryState = "RECOVERING" and owner <> invalid and scope <> invalid and m.player.visible = true
-        if owner.scope = scope and owner.protected = false and owner.generation = m.recoveryGeneration and m.player.requestGeneration = owner.generation
+        if LivePreviewScope() = scope and owner.protected = false and owner.generation = m.recoveryGeneration and m.player.requestGeneration = owner.generation
             if owner.item <> invalid and SafeStr(owner.item.channelCode) <> "" and SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
                 m.recentLiveDiagnostic = {scope:scope,code:"LIVE-003"}
             end if

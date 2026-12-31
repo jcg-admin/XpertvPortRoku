@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 /** Ejecuta presentación, selección y favoritos reales con nodos sintéticos. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -52,7 +53,7 @@ code.push(`function IncludeLiveDialogOwnership() as Boolean\nreturn ${mode?.star
 const work = mkdtempSync(join(tmpdir(), "xpr-live-preview-owner-"));
 try {
   const program = join(work, "Probe.brs");
-  writeFileSync(program, code.join("\n"));
+  writeFileSync(program, code.join("\n"));addLivePreviewOwnerFixture(program);
   const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

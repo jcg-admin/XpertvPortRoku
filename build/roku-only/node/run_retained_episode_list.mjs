@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Verifica acción real del menú y diálogo de episodios con dobles locales. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -22,7 +23,7 @@ const root=mkdtempSync(join(tmpdir(),"xpr-retained-episode-list-"));
 try {
     function run(name,parts) {
         const script=join(root,name+".brs");
-        writeFileSync(script,[...parts,check].join("\n"));
+        writeFileSync(script,[...parts,check].join("\n"));addLivePreviewOwnerFixture(script);
         const result=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
         assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
         process.stdout.write(result.stdout);

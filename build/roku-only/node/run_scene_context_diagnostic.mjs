@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {verifySceneRetirementOwnership} from "./scene_context_ownership.mjs";
 import {sceneMember} from "./scene_source_locator.mjs";
 import {settingsMember} from "./settings_source_locator.mjs";
@@ -30,7 +31,7 @@ try {
     routine(readFileSync(settingsMember(source,"SettingsScreen.brs"),"utf8"),"SetRuntimeDiagnostic"),
     read("source/SettingsConnectionPresentation.brs"),
     fixture("SceneContextDiagnosticTests.brs"),fixture("check_value.brs"),
-  ].join("\n"));
+  ].join("\n"));addLivePreviewOwnerFixture(file);
   const result=runDirectedBrs(brs,["-r",sandbox,file],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");

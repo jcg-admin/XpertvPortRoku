@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 /** Reproduce los estados de catálogo sobre nodos sintéticos, sin dispositivo. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -64,7 +65,7 @@ try {
   const program = join(work, "Probe.brs");
   if (home.includes("ResolveCatalogSelection(")) routines.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   routines.push(...catalogRowContextSupport(source,routines));
-  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, `function IncludeViewportEntry() as Boolean\nreturn ${viewport}\nend function`, ...fixtures].join("\n"));
+  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, `function IncludeViewportEntry() as Boolean\nreturn ${viewport}\nend function`, ...fixtures].join("\n"));addLivePreviewOwnerFixture(program);
   const result = runDirectedBrs(brs, ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

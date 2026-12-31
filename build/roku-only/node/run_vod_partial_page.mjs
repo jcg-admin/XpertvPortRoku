@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 /** Ejercita la paginación real con tareas y renderizado sintéticos. */
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -111,7 +112,7 @@ try {
   if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../../source/CatalogSelection.brs"), "utf8"));
   if (mixedRecovery) fixtureCode = fixtureCode.replace("    CheckSettingsPagination()", "    CheckSettingsPagination()\n    CheckMixedPageRecovery()\n    CheckMixedFirstPageRecovery()");
   const allBlocks = [...blocks, fixtureCode, check];
-  writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));
+  writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));addLivePreviewOwnerFixture(program);
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   if (requestedPhase === "identity-red") {

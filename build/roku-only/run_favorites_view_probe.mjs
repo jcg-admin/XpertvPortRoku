@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./node/live_preview_owner_fixture.mjs";
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -21,7 +22,7 @@ try {
   writeFileSync(join(work, "manifest"), "title=Favorites view probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
   writeFileSync(script, [...code, `function IncludeMissingFavoriteId() as Boolean\nreturn ${phase === "missing-id-green"}\nend function`, `function IncludeInlineRetired() as Boolean\nreturn ${phase === "inline-retired"}\nend function`, ...["FavoritesViewFixture.brs", "check_value.brs"].map(
-    (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
+    (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));addLivePreviewOwnerFixture(script);
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");

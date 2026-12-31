@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {searchCatalogContextFunctions} from "./live_catalog_context_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
@@ -22,7 +23,7 @@ try {
     ...["RetireSearchTask","TakeOwnedSearchTask","ClearRetiredSearchView"].map(n=>routine(search,n)),
     ...["SearchScopeReturnFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))
   ];
-  writeFileSync(script,[...blocks,...searchCatalogContextFunctions(source,blocks)].join("\n"));
+  writeFileSync(script,[...blocks,...searchCatalogContextFunctions(source,blocks)].join("\n"));addLivePreviewOwnerFixture(script);
   const result=runDirectedBrs(brs,["-r",temp,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);

@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -43,7 +44,7 @@ if (phase === "watchdog") {
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));
 try {
   const entry = join(dir, "Probe.brs");
-  writeFileSync(entry, parts.join("\n"));
+  writeFileSync(entry, parts.join("\n"));addLivePreviewOwnerFixture(entry);
   const result = spawnSync(resolve(brs), ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

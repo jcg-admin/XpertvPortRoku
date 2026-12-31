@@ -176,6 +176,7 @@ sub ExitLiveFullscreen()
     m.player.displayMode = "embedded"
     m.content.visible = true
     m.rail.visible = true
+    RestoreLivePreviewReturn()
     m.top.SetFocus(true)
 end sub
 sub ShowFullLiveCategories()

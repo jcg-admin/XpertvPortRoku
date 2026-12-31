@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import assert from "node:assert/strict";
 import {runDirectedBrs} from "./directed_brs.mjs";
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs";
@@ -22,7 +23,7 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
   const program=join(dir,"probe.brs");
   writeFileSync(program,[...code,readFileSync(join(source,"source/VodSeasonPresentation.brs"),"utf8"),
-    ...["VodEpisodeNavigationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+    ...["VodEpisodeNavigationFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));addLivePreviewOwnerFixture(program);
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);

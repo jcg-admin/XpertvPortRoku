@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
 import assert from "node:assert/strict";
@@ -126,7 +127,7 @@ try {
     ...(progress ? [here("VodProgressRetryFixture.brs")] : []),
     ...(bounded ? [here("VodBoundedRetryFixture.brs")] : []),
     ...(manual ? [here("VodRetryManualSeekFixture.brs")] : []),
-    here("../../../tests/roku/check_value.brs")].join("\n"));
+    here("../../../tests/roku/check_value.brs")].join("\n"));addLivePreviewOwnerFixture(entry);
   const run = spawnSync(resolve(brs), ["-r", dir, entry], { encoding: "utf8", timeout: 15000 });
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);

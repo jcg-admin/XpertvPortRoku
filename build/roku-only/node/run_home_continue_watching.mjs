@@ -1,3 +1,4 @@
+import {addLivePreviewOwnerFixture} from "./live_preview_owner_fixture.mjs";
 import {catalogRowContextSupport} from "./catalog_row_context_fixture.mjs";
 import {liveCatalogCacheFunctions} from "./live_catalog_cache_fixture.mjs";
 import {restrictionShape} from "./vod_restriction_fixture.mjs";
@@ -49,7 +50,7 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
   parts.push(...liveCatalogCacheFunctions(source,parts));
   parts.push(...catalogRowContextSupport(source,parts));
-  const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));
+  const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));addLivePreviewOwnerFixture(script);
   const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);

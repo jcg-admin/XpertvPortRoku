@@ -169,6 +169,7 @@ sub init()
     m.switchingLive = false
     m.recoveryState = "IDLE"
     m.recoveryGeneration = 0
+    m.livePreviewOwner = m.top.FindNode("liveScreen")
     m.recoveryTried = {}
     m.recoveryInternal = false
     m.recoveryWasPlaying = false
@@ -2842,15 +2843,10 @@ function HasActiveLivePreview() as Boolean
 end function
 function LivePreviewRow() as Integer
     if not HasActiveLivePreview() then return -1
-    playingCode = SafeStr(m.player.channelCode)
-    playingIdx = -1
-    for idx = 0 to m.items.Count() - 1
-        if SafeStr(m.items[idx].channelCode) = playingCode
-            if playingIdx >= 0 then return -2
-            playingIdx = idx
-        end if
-    end for
-    return playingIdx
+    result = ResolveLivePreviewSelection()
+    if result.state = "ambiguous" then return -2
+    if result.state = "matched" then return result.index
+    return -1
 end function
 function IsLivePreviewCategoryProtected() as Boolean
     if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return false
@@ -2858,7 +2854,7 @@ function IsLivePreviewCategoryProtected() as Boolean
 end function
 function CanExpandLivePreview(playingIdx as Integer) as Boolean
     if playingIdx < 0 then return false
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     if owner = invalid or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
     rowLocked = IsLocked(m.items[playingIdx])
     if rowLocked and not owner.protected then return false
@@ -2870,12 +2866,13 @@ function CanExpandLivePreview(playingIdx as Integer) as Boolean
     return true
 end function
 function CanFavoriteLivePreview() as Boolean
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     if owner = invalid or owner.protected then return false
     if not LiveFavoriteRestrictionAllowed(owner.item) then return false
     if LiveFavoriteIdentity(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
-    playingIdx = LivePreviewRow()
-    if playingIdx = -2 then return false
+    result = ResolveLivePreviewSelection()
+    if result.state = "stale" or result.state = "ambiguous" then return false
+    playingIdx = result.index
     if playingIdx >= 0
         if not LiveFavoriteRestrictionAllowed(m.items[playingIdx]) or IsLivePreviewCategoryProtected() then return false
     end if
@@ -2888,10 +2885,11 @@ function HasRetainedLiveCategoryStatus() as Boolean
 end function
 function CanRetainLivePreview() as Boolean
     if m.liveFullscreen or not HasActiveLivePreview() then return false
-    owner = m.livePreviewOwner
+    owner = LivePreviewSnapshot()
     if owner = invalid or owner.protected then return false
     if IsLocked(owner.item) or IsLivePreviewCategoryProtected() then return false
-    return SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
+    result = ResolveLivePreviewSelection()
+    return result.state <> "stale" and result.state <> "ambiguous" and SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
 end function
 sub MakeLiveBrowser(categoryStatus = "" as String)
     isFav = false
@@ -3312,7 +3310,7 @@ function SaveVodCodec(key as String, itemId as String, codec as String) as Boole
 end function
 sub OnDetectedVideoCodec(event as Object)
     ' Sólo la reproducción VOD vigente puede publicar en el caché del título.
-    if m.player = invalid or m.player.visible <> true or m.livePreviewOwner <> invalid then return
+    if m.player = invalid or m.player.visible <> true or LivePreviewSnapshot() <> invalid then return
     if m.lastVodPlaybackItem = invalid or SafeStr(m.activeVodCodecKey) = "" then return
     if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return
     if m.player.vodPlaybackState <> "PLAYBACK_LOADING" and m.player.vodPlaybackState <> "PLAYBACK_PLAYING" then return
@@ -4903,6 +4901,8 @@ sub DoOpenItem(idx as Integer)
         end if
         samePlaying = (m.player.visible and not m.liveFullscreen and SafeStr(m.player.channelCode) <> "" and SafeStr(m.player.channelCode) = SafeStr(it.channelCode))
         if samePlaying
+            playingIdx = LivePreviewRow()
+            if playingIdx <> idx or not CanExpandLivePreview(playingIdx) then return
             m.liveFullscreen = true
             m.fullPanelMode = ""
             m.fullPanelFavFocus = false
@@ -5037,25 +5037,7 @@ sub RetireCodecWarning()
 end sub
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if idx < 0 or idx >= m.items.Count() then return
-    ' Sólo el catálogo Live posee los atajos de canal y guía.
-    m.player.liveNavigationAvailable = IsLiveSection(m.NAV[m.navIdx].id)
-    if not m.recoveryInternal
-        RecoveryCancel()
-        m.recoveryTried = {}
-        m.recoveryRetryUsed = false
-    end if
     it = m.items[idx]
-    if m.liveChannelPinGrant <> invalid
-        if not LiveChannelPinGrantMatches(it) then m.liveChannelPinGrant = invalid
-    end if
-    m.gridIdx = idx
-    m.player.displayMode = Tern(fullscreen, "fullscreen", "embedded")
-    m.liveFullscreen = fullscreen
-    m.content.visible = not fullscreen
-    m.rail.visible = not fullscreen
-    m.player.visible = true
-    m.player.channelName = SafeStr(it.name)
-    m.player.channelLogo = FirstImageUrl(it)
     catName = "TV en vivo"
     columnId = 76182
     inFavContext = (m.NAV[m.navIdx].id = "favs")
@@ -5074,13 +5056,35 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         end if
         if IsValidStr(SafeStr(it._favCategoryName)) then catName = SafeStr(it._favCategoryName)
     end if
-    m.player.isFavorite = IsChannelFav(it)
     protected = IsLocked(it)
     if m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then protected = true
     end if
-    m.pendingLiveSave = invalid
     scope = CurrentWatchScope()
+    nextGeneration = m.recoveryGeneration + 1
+    if not m.recoveryInternal then nextGeneration++
+    ticket = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:nextGeneration, directSelection:not IsLiveSection(m.NAV[m.navIdx].id), navId:m.NAV[m.navIdx].id, originRegion:m.region}
+    if not PublishLivePreviewOwner(ticket) then return
+    ' Sólo el catálogo Live posee los atajos de canal y guía.
+    m.player.liveNavigationAvailable = IsLiveSection(m.NAV[m.navIdx].id)
+    if not m.recoveryInternal
+        RecoveryCancel()
+        m.recoveryTried = {}
+        m.recoveryRetryUsed = false
+    end if
+    if m.liveChannelPinGrant <> invalid
+        if not LiveChannelPinGrantMatches(it) then m.liveChannelPinGrant = invalid
+    end if
+    m.gridIdx = idx
+    m.player.displayMode = Tern(fullscreen, "fullscreen", "embedded")
+    m.liveFullscreen = fullscreen
+    m.content.visible = not fullscreen
+    m.rail.visible = not fullscreen
+    m.player.visible = true
+    m.player.channelName = SafeStr(it.name)
+    m.player.channelLogo = FirstImageUrl(it)
+    m.player.isFavorite = IsChannelFav(it)
+    m.pendingLiveSave = invalid
     if not protected and IsWatchScope(scope)
         saveCatId = Tern(inFavContext, "-99", columnId.ToStr())
         m.pendingLiveSave = {
@@ -5091,13 +5095,12 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.player.channelCategory = catName
     m.player.channelNumber = (idx + 1).ToStr()
     m.player.columnId = columnId
-    m.recoveryGeneration = m.recoveryGeneration + 1
+    m.recoveryGeneration = nextGeneration
     m.player.requestGeneration = m.recoveryGeneration
     m.recoveryState = "LOADING"
     m.recoveryWasPlaying = false
     m.switchingLive = true
     RecoveryWatch("startup", 15)
-    m.livePreviewOwner = {item:it, protected:protected, columnId:columnId, categoryName:catName, scope:scope, generation:m.recoveryGeneration, directSelection:not IsLiveSection(m.NAV[m.navIdx].id)}
     m.player.channelCode = it.channelCode
     it["_historyColumnId"] = columnId
     if m.pendingLiveSave <> invalid then m.pendingLiveSave.historyItem = it
@@ -5123,10 +5126,11 @@ sub OnPlayerState(event as Object)
     liveSection = IsLiveSection(m.NAV[m.navIdx].id)
     directLive = m.liveFullscreen = true and not liveSection
     if directLive
-        owner = m.livePreviewOwner
+        owner = LivePreviewSnapshot()
         if owner = invalid or owner.item = invalid or owner.directSelection <> true then return
-        if owner.generation <> m.recoveryGeneration or owner.scope <> CurrentWatchScope() then return
+        if owner.generation <> m.recoveryGeneration or LivePreviewScope() <> CurrentWatchScope() then return
         if SafeStr(owner.item.channelCode) = "" or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return
+        if ResolveLivePreviewSelection().state = "stale" then return
         if state <> m.player.state then return
     end if
     liveActive = (liveSection or directLive) and m.player.visible
@@ -5273,7 +5277,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
         end if
     end if
     RecoveryCancel()
-    m.livePreviewOwner = invalid
+    RetireLivePreviewOwner()
     m.liveChannelPinGrant = invalid
     m.switchingLive = false
     m.pendingLiveSave = invalid
@@ -5743,7 +5747,7 @@ sub ToggleFav()
     previewFavorite = m.region = "preview" and IsLiveSection(navId) and HasActiveLivePreview()
     if previewFavorite
         if not CanFavoriteLivePreview() then return
-        owner = m.livePreviewOwner
+        owner = LivePreviewSnapshot()
         it = {}
         it.Append(owner.item)
         if LiveFavoriteColumn(it._favColumnId) = invalid
@@ -6547,11 +6551,12 @@ function HandleRemoteKey(key as String) as Boolean
     if m.player.visible
         navId = m.NAV[m.navIdx].id
         if m.liveFullscreen = true and not IsLiveSection(navId)
-            owner = m.livePreviewOwner
-            valid = Type(owner) = "roAssociativeArray"
-            if valid then valid = Type(owner.item) = "roAssociativeArray" and owner.directSelection = true and owner.scope <> invalid and owner.scope = CurrentWatchScope()
+            owner = LivePreviewSnapshot()
+            valid = owner <> invalid
+            if valid then valid = Type(owner.item) = "roAssociativeArray" and owner.directSelection = true and LivePreviewScope() <> invalid and LivePreviewScope() = CurrentWatchScope()
             if valid then valid = owner.generation = m.recoveryGeneration and owner.generation = m.player.requestGeneration
             if valid then valid = SafeStr(owner.item.channelCode) <> "" and SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
+            if valid then valid = ResolveLivePreviewSelection().state <> "stale"
             if not valid
                 if key = "back" then ClosePlayer()
                 return true
@@ -7260,7 +7265,7 @@ sub RetireCatalogContext()
     m.startupPlayback = false
     m.startupTriedCats = {}
     m.pendingLiveSave = invalid
-    m.livePreviewOwner = invalid
+    RetireLivePreviewOwner()
     m.switchingLive = false
     m.fullPanelWaiting = false
     m.fullPanelPositions = {}
