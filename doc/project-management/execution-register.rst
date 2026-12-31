@@ -813,3 +813,150 @@ Quality revisan admisión por revisión y expediente, DevOps sigue
 la integración y CI, y las demás especialidades mantienen
 la continuidad del producto. LAB-0015 a LAB-0018 inmutables;
 LAB-0014 conserva su NO-GO histórico.
+
+
+Cortes técnicos LAB-0020 y LAB-0021
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+XPR-ROKU-LAB-0020, versión 2.0.63, corresponde a
+``c8e3d4d81355edcee3453dea4e798888d82be46d``. Construcción técnica
+repetida con ZIP byte-idéntico; la verificación pública local
+terminó PASS. Se preserva el dueño Live al abrir la guía
+(575a725f), sin retirar el intento activo por navegación.
+
+XPR-ROKU-LAB-0021, versión 2.0.64, corresponde a
+``580f9050bb6fafc0a6cfe89d153ea98101198f64``. Se obtuvo un ZIP
+técnico privado. Sus cambios conservan las teclas de pantalla
+completa ancladas al canal reproducido (8e489b64), el código
+utilizable de activación Portal (0b08fd13) y el progreso VOD
+confirmado tras error terminal al retornar (b205987b). Las
+pruebas dirigidas de esta revisión de respuesta Live, navegación,
+watchdog, Portal y recorrido VOD no reportaron fallas. No se
+atribuye a dichos controles una cualificación integral.
+
+La comprobación integral de ambas revisiones y repetibilidad
+de LAB-0021 se registran conforme concluya cada ejecución.
+Publicación y CI hospedada exacta pendientes. Admisión
+NOT_GRANTED; instalación, cualificación física y promoción
+NOT_RUN. No se modifica el NO-GO de LAB-0014 ni los artefactos
+de laboratorios anteriores. Quality conserva evidencia de
+cada revisión; DevOps verifica integración y PM/BA mantienen
+QUAL-01, RTM VISTA PREVIA y continuidad de producto.
+
+Corte técnico LAB-0022
+~~~~~~~~~~~~~~~~~~~~~~
+
+XPR-ROKU-LAB-0022, versión 2.0.65, identifica el corte
+``c9dc673f4f45c8926af204baa22f89e332089322``. Integra 128a8dc9
+para restituir el foco alcanzable al vaciar Inicio, cf8bb59d
+para rechazar recuperación de errores DRM/HTTP ambiguos y
+5506f114 para retirar solicitudes de catálogo por ámbito técnico.
+Las pruebas dirigidas de foco en Continuar viendo y Favoritos
+no reportaron fallas; no acreditan respuesta del mando físico.
+
+En LAB-0021 se cotejaron dos ZIP independientes byte-idénticos.
+En LAB-0022 la construcción y las pruebas integrales se registran
+al confirmar su resultado exacto. Los estados integrales de
+LAB-0020 y LAB-0021 requieren cierre de su verificación
+independiente por Coordinación. Admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. CI hospedada exacta
+y publicación de los nuevos cortes pendientes. PM/BA conservan
+QUAL-01 e Inicio, reproducción y catálogo en el backlog y la
+RTM VISTA PREVIA; no se modifican los laboratorios previos.
+
+Continuidad técnica LAB-0023 y LAB-0024
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST de LAB-0022: verificación pública PASS; la primera
+ejecución integral Roku terminó FAIL por ETIMEDOUT bajo carga.
+Se conserva el fallo y queda pendiente la repetición; no se
+clasifica como falla funcional confirmada del producto ni se
+traslada un PASS de otra cohorte.
+
+XPR-ROKU-LAB-0023, versión 2.0.66, corte
+``d9a0dc17c7a4485928055db5ace0e5464e91239a``: construcción
+técnica doble y revisión independiente PASS. El cambio 467b1798
+conserva los subtítulos locales SRT al recuperar una ruta del
+mismo título. Verificación pública e integral Roku todavía
+en ejecución al registrar.
+
+XPR-ROKU-LAB-0024, versión 2.0.67, corte
+``d5a023311771f3a3a34714ee366c262e266722a0``: se verificaron
+los controles dirigidos del readback y rollback de la preferencia
+de siguiente episodio (e1d6631f) y del aislamiento de caché VOD
+por configuración técnica del proveedor (200ee03f). Construcción
+técnica en ejecución al registrar, sin trasladar la evidencia
+de LAB-0023. Conservar los resultados de cada corte y las
+obligaciones SET-01, CAT-02 y SUB-01/02 en el backlog vigente.
+
+Admisión NOT_GRANTED; instalación, cualificación física y
+promoción NOT_RUN. Publicación y CI hospedada exacta pendientes.
+PM/BA mantienen RTM VISTA PREVIA, QA conserva la incidencia
+ETIMEDOUT y Build y DevOps completan las comprobaciones
+independientes. No recrear artefactos históricos ni adjudicar
+el rediseño por estos incrementos.
+
+
+Continuidad técnica LAB-0025 a LAB-0028
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0025, 2.0.68, corte
+``6ce7aa85900b7a5121ba549a2404f6f58df73b19``: 92b9c124 distingue
+pista solicitada de efectiva en Live/VOD; 737b2b9c delimita la admisión
+de páginas VOD antes de presentar filas y cursor.
+
+LAB-0026, 2.0.69, corte
+``ca9cb99318929d9821347473e729a1c4cd6ec408``: 88feae30 liga búsqueda
+a configuración técnica; 4aecad15 limita el códec observado al dueño
+vigente. La fase finished-green se incorporó a la entrada CI con
+prueba RED 2/7 fallidas y GREEN 7/7.
+
+LAB-0027, 2.0.70, corte
+``d1b87985751c4bd4bcb1a44cddc459e5abf9ea98``: 9a3a5f17 y f3228053
+protegen la detección y el retiro de contadores PIN; 85f477bd verifica
+las escrituras antes y después de flush. 0635d9bf vincula el PIN Live
+a un canal exacto, 01567a9e mantiene la guía en zona segura y
+347ac903 delimita caché de códec por contexto técnico. 47c817d7
+registra las dos fases de regresión del caché en CI.
+
+LAB-0028, 2.0.71, corte
+``efd6d4018604acca9a3f8b95fc6511d8d10fcc5b``: 209722d1 revoca el
+grant Live cuando cambia la configuración técnica, aunque el contexto
+local permanezca igual. Código y revisión dirigida PASS.
+
+POST: LAB-0022 conservó el FAIL inicial ETIMEDOUT y el reintento PASS.
+LAB-0023, LAB-0024 y LAB-0026 pasaron las verificaciones públicas y
+Roku integrales locales. LAB-0025 pública PASS; primer Roku FAIL por
+ETIMEDOUT, reintento en curso. LAB-0027 pública PASS. Los pares de
+construcción de LAB-0025 a LAB-0028 fueron byte-idénticos dentro de
+cada revisión. No extrapolar pruebas entre cortes. CI hospedada exacta
+y publicación pendientes; admisión NOT_GRANTED, instalación,
+cualificación física y promoción NOT_RUN. SEC-01 no se acepta en
+conjunto; RTM VISTA PREVIA y LAB-0014 NO-GO se conservan.
+
+
+Continuidad técnica LAB-0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0029, versión 2.0.72, corte
+``093a7f70f30b848715274b54254eed00377a3f75``: ae684392 separa la
+admisión de páginas Search y a6c71533 la de categorías/canales Live.
+Las respuestas parciales conservan filas válidas sin reemplazar
+la caché completa. c017ef16 restaura el arnés de propiedad Live:
+la extracción histórica omitía el contrato de contexto técnico.
+El mismo arnés corregido pasa también en la base, sin cambios
+productivos adicionales para esa falla de prueba.
+
+POST: LAB-0025 conservó FAIL ETIMEDOUT y repetición Roku PASS.
+LAB-0026, LAB-0027 y LAB-0028 pasaron la verificación pública
+y Roku integral local. Los cortes LAB-0020 a LAB-0029 conservan
+sus construcciones técnicas independientes y los resultados
+de cada revisión. La verificación integral LAB-0029 se registra
+por separado. Admisión NOT_GRANTED; instalación, cualificación
+física y promoción NOT_RUN. CI hospedada y publicación exacta
+pendientes; RTM VISTA PREVIA y LAB-0014 NO-GO intactos.
+
+POST LAB-0029: la verificación pública local y la campaña integral de
+fuentes/replay Roku terminaron PASS para el corte 093a7f70.
+Los resultados físicos, admisión y promoción continúan independientes;
+no se ha ejecutado CI hospedada para este corte.
