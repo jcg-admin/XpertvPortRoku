@@ -110,7 +110,7 @@ sub Main()
     m.top.failCreate=true
     LoadVodPage(1)
     SetGridError("filter","catalog_owner_unavailable")
-    check_value("Pre-callback allocation failure has bounded visible probe",true,m.failure="catalog_owner_unavailable" and Instr(1,m.errorDetail,"Diag L:I1 i:I1")>0 and m.vodPageProbeFailure=invalid)
+    check_value("Pre-callback allocation failure has bounded visible probe",true,m.failure="catalog_owner_unavailable" and Instr(1,m.errorDetail,"Diag L:I1 i:I1 C:I1")>0 and m.vodPageProbeFailure=invalid)
     print "FAILURES=";m.failures
 end sub
 
