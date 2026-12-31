@@ -94,6 +94,23 @@ def require_unused_version(version, previous, registry, tags):
         raise ValueError("Technical version already occurs in a Git tag")
 
 
+
+def require_monotonic_source_version(revision, previous, version):
+    """Impide retroceder respecto de versiones comprometidas en el rango."""
+    manifests = ("xupertv-app/src/manifest", "xupertv-lib/src/manifest")
+    requested = tuple(map(int, version.split(".")))
+    commits = git("rev-list", "--full-history", previous + ".." + revision,
+                  "--", *manifests).decode().splitlines()
+    for commit in commits:
+        for path in manifests:
+            # Una genealogía lateral puede preceder la creación del proyecto.
+            if not git("ls-tree", "-z", commit, "--", path):
+                continue
+            observed = roku_version_text(blob(commit, path).decode())
+            if tuple(map(int, observed.split("."))) > requested:
+                raise ValueError("Technical version is below a previously committed source version")
+
+
 def compose_archives(host, library, host_compile, revision, version):
     """Serializa y verifica los dos artefactos reales a partir de inventarios fuente."""
     if (roku_version_text(host["manifest"].decode()) != version
@@ -163,6 +180,7 @@ def verify_revision(revision, previous, version):
         prior_registry = json.loads(blob(previous, REGISTRY))
         tags = git("for-each-ref", "--format=%(refname:short)", "refs/tags").decode().splitlines()
         require_unused_version(version, previous_versions.pop(), registry, tags)
+        require_monotonic_source_version(revision, previous, version)
         prior = {(row["id"], row["version"]) for row in prior_registry["builds"]}
         current = {(row["id"], row["version"]) for row in registry["builds"]}
         if not prior <= current:
