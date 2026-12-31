@@ -684,4 +684,7 @@ sub CheckSeasonIdentity()
     groups = BuildVodSeasonGroups([{contentId:"anonymous",seasonNumber:"1"}],EpisodeSeasonKey)
     MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:"01"},{contentId:"season-a",seasonNumber:1}],"root",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
     check_value("Ambiguous label cannot attribute anonymous episode to either provider ID", true, groups[0].seasonId = invalid and groups.Count() = 3)
+    groups = BuildVodSeasonGroups([{contentId:"same",seasonNumber:1,seriesContentId:"season-A"},{contentId:"same",seasonNumber:"01"},{contentId:"extra",seasonNumber:1}],EpisodeSeasonKey)
+    MergeVodSeasonDirectory(groups,[{contentId:"season-A",seasonNumber:1}],"season-A",HasPlayableEpisodeId,IsAvailableVodSeasonRow)
+    check_value("Explicit owner and unique numeric aliases combine without duplicating child identity", true, groups.Count() = 1 and groups[0].seasonId = "season-A" and groups[0].episodes.Count() = 2)
 end sub
