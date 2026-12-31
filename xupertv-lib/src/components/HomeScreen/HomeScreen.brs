@@ -3492,6 +3492,7 @@ sub SyncGridCodecProbeScope()
 end sub
 
 function GridCodecProbeEligible(item as Object) as Boolean
+    if SafeStr(item._historyKind) = "live" then return false
     if SafeStr(item.contentId) = "" or VodCodecForItem(item) <> "" then return false
     key = VodCodecKey(item)
     return key <> "" and m.codecGridAttempted[key] = invalid
