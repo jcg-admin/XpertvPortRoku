@@ -214,7 +214,8 @@ sub ActivateSetting()
         nextMode = "off"
         if mode = "off" then nextMode = "ask"
         if mode = "ask" then nextMode = "auto"
-        if SaveVodNextEpisodeMode(nextMode)
+        saved = SaveVodNextEpisodeMode(nextMode)
+        if saved and VodNextEpisodeMode() = nextMode
             m.status.color = "0xA4DEFFFF"
             if nextMode = "ask"
                 m.status.text = "Se preguntará antes de reproducir el siguiente episodio."
