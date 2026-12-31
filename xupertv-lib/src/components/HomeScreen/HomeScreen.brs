@@ -3764,6 +3764,7 @@ sub RetireVodDetailTask()
     ReleaseVodDetailRequestOwner(owner)
 end sub
 sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     if not HasVodSeasonRestrictionShape(item) then return
     if not HasPlayableEpisodeId(item.contentId) then return
     if not WatchContextId(SafeStr(item.contentId)) then return
@@ -3978,6 +3979,7 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail(restoreFocus = true as Boolean)
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     m.vodDetailPinGrant = invalid
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     m.vodSynopsisExpanded = false
@@ -4973,6 +4975,7 @@ sub DoOpenItem(idx as Integer)
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
 sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     m.player.liveNavigationAvailable = false
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
@@ -5026,9 +5029,13 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if retry = invalid then retry = {}
     m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
+    resumeSeasonCandidate = seriesMode and m.vodDetailMode = "movie" and m.episodeActionObserved = true and it._historySeriesMode = true and it._historySeriesContentId = seriesId
     it["_historySeriesMode"] = seriesMode
     it["_historySeriesContentId"] = seriesId
     HistoryAdd(it, "vod")
+    if resumeSeasonCandidate and m.vodDetailItem <> invalid
+        if SafeStr(m.vodDetailItem.contentId) = SafeStr(it.contentId) then StartVodResumeSeason(it, seriesId)
+    end if
 end sub
 sub ShowCodecWarning(idx as Integer, codec as String, codecKey as String)
     dlg = CreateObject("roSGNode", "StandardMessageDialog")
@@ -5302,6 +5309,7 @@ function GetRecentVodDiagnostic() as Dynamic
     return entries.Peek()
 end function
 sub ClosePlayer(restoreFocus = true as Boolean)
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
@@ -6189,14 +6197,171 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     return HandleRemoteKey(key)
 end function
 
+sub RetireVodResumeSeasonRequest()
+    request = m.vodResumeSeasonRequest
+    m.vodResumeSeasonRequest = invalid
+    if request = invalid then return
+    owner = request.owner
+    owner.UnobserveField("rawResp")
+    owner.UnobserveField("error")
+    ReleaseVodDetailRequestOwner(owner)
+end sub
+
+sub RetireVodResumeSeason()
+    request = m.vodResumeSeasonRequest
+    RetireVodResumeSeasonRequest()
+    snapshot = m.vodResumeSeasonSnapshot
+    m.vodResumeSeasonSnapshot = invalid
+    if (snapshot <> invalid or request <> invalid) and m.player <> invalid then m.player.episodeNavigation = {}
+end sub
+
+function VodResumeSeasonCurrent(request as Dynamic) as Boolean
+    if request = invalid or m.player = invalid or not m.player.visible or not m.top.visible then return false
+    if request.scope = invalid or request.scope <> CurrentWatchScope() or request.scope <> m.vodPlaybackScope then return false
+    if request.catalogContext = invalid or request.catalogContext <> CurrentPortalCatalogContext() then return false
+    if request.epoch <> m.vodEpisodeNavigationEpoch or request.child <> m.player.vodContentId or request.parent <> m.player.vodSeriesContentId then return false
+    if m.vodDetailMode <> "movie" or m.vodDetailItem = invalid or SafeStr(m.vodDetailItem.contentId) <> request.child then return false
+    return m.lastVodPlaybackSeriesMode = true and m.lastVodPlaybackSeriesId = request.parent and m.lastVodPlaybackItem <> invalid and SafeStr(m.lastVodPlaybackItem.contentId) = request.child
+end function
+
+sub StartVodResumeSeason(item as Object, parent as String)
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then return
+    child = SafeStr(item.contentId)
+    if not WatchContextId(child) or not WatchContextId(parent) or child = parent then return
+    if item._historySeriesContentId <> parent then return
+    if item._historyScope <> invalid and item._historyScope <> m.vodPlaybackScope then return
+    if item._homeContinueScope <> invalid and item._homeContinueScope <> m.vodPlaybackScope then return
+    if item._historyScope <> m.vodPlaybackScope and item._homeContinueScope <> m.vodPlaybackScope then return
+    request = {child:child,parent:parent,epoch:m.vodEpisodeNavigationEpoch,scope:m.vodPlaybackScope,catalogContext:CurrentPortalCatalogContext()}
+    if not VodResumeSeasonCurrent(request) then return
+    m.player.episodeNavigation = {resumeState:"loading",contentId:child,seriesId:parent}
+    owner = CreateVodDetailRequestOwner(parent,"0",invalid,request.scope,request.catalogContext)
+    if owner = invalid
+        if VodResumeSeasonCurrent(request) then m.player.episodeNavigation = {resumeState:"unavailable",contentId:child,seriesId:parent}
+        return
+    end if
+    request.owner = owner
+    m.vodResumeSeasonRequest = request
+    responseObserved = owner.ObserveField("rawResp","OnVodResumeSeasonResponse")
+    errorObserved = owner.ObserveField("error","OnVodResumeSeasonError")
+    if not responseObserved or not errorObserved or not VodResumeSeasonCurrent(request) or owner.CallFunc("StartDetailRequest") <> true
+        if m.vodResumeSeasonRequest <> invalid and owner.IsSameNode(m.vodResumeSeasonRequest.owner)
+            RetireVodResumeSeasonRequest()
+            if VodResumeSeasonCurrent(request) then m.player.episodeNavigation = {resumeState:"unavailable",contentId:child,seriesId:parent}
+        end if
+    end if
+end sub
+
+function ResumeVodSeasonNumber(row as Object) as Dynamic
+    number = ""
+    for each field in ["seasonNumber","season","seasonNum","seasonNo","seriesNo"]
+        value = row[field]
+        if value <> invalid
+            if not HasPlayableEpisodeId(value)
+                if Type(value) <> "String" and Type(value) <> "roString" then return invalid
+                if value.Trim() <> "" then return invalid
+            else
+                key = VodSeasonNumericSortKey({key:SafeStr(value)})
+                if key = "" or (number <> "" and number <> key) then return invalid
+                number = key
+            end if
+        end if
+    end for
+    return number
+end function
+
+function BuildVodResumeSeasonSnapshot(request as Object, data as Dynamic) as Dynamic
+    if Type(data) <> "roAssociativeArray" then return invalid
+    ad = data.assetData
+    if ad = invalid then ad = data
+    if Type(ad) <> "roAssociativeArray" or not HasPlayableEpisodeId(ad.contentId) then return invalid
+    if SafeStr(ad.contentId) <> request.parent or not IsAvailableVodSeasonRow(ad) or Type(ad.simpleProgramList) <> "roArray" then return invalid
+    if ad.simpleProgramList.Count() = 0 or ad.simpleProgramList.Count() > 500 then return invalid
+    seen = {}
+    seen.SetModeCaseSensitive()
+    rows = []
+    currentCount = 0
+    orderKeys = {}
+    seasonNumber = ResumeVodSeasonNumber(ad)
+    if seasonNumber = invalid then return invalid
+    for each row in ad.simpleProgramList
+        if Type(row) <> "roAssociativeArray" or not HasPlayableEpisodeId(row.contentId) then return invalid
+        id = SafeStr(row.contentId)
+        if not WatchContextId(id) or id = request.parent or seen.DoesExist(id) then return invalid
+        seen[id] = true
+        if not VodCatalogRowContextAllowed(row) then return invalid
+        if row.seriesContentId <> invalid
+            if not HasPlayableEpisodeId(row.seriesContentId) or SafeStr(row.seriesContentId) <> request.parent then return invalid
+        end if
+        orderKey = VodEpisodeOrderKey(row)
+        if orderKey <> ""
+            if orderKeys.DoesExist(orderKey) then return invalid
+            orderKeys[orderKey] = true
+        end if
+        rowNumber = ResumeVodSeasonNumber(row)
+        if rowNumber = invalid then return invalid
+        if seasonNumber = "" and rowNumber <> "" then seasonNumber = rowNumber
+        if not VodExplicitSeasonNumberMatches(row,{key:seasonNumber}) then return invalid
+        if id = request.child
+            if not IsAvailableVodSeasonRow(row) then return invalid
+            currentCount++
+        end if
+        rows.Push(row)
+    end for
+    if currentCount <> 1 or not VodExplicitSeasonNumberMatches(ad,{key:seasonNumber}) then return invalid
+    if orderKeys.Count() > 0 and orderKeys.Count() <> rows.Count() then return invalid
+    OrderVisibleVodEpisodes(rows)
+    currentIndex = -1
+    for i = 0 to rows.Count()-1
+        if SafeStr(rows[i].contentId) = request.child then currentIndex = i
+    end for
+    if currentIndex < 0 then return invalid
+    return {child:request.child,parent:request.parent,epoch:request.epoch,scope:request.scope,catalogContext:request.catalogContext,detail:ad,season:{seasonId:request.parent,key:seasonNumber,name:"Episodios",loaded:true,episodes:rows},index:currentIndex}
+end function
+
+sub OnVodResumeSeasonResponse(event as Object)
+    request = m.vodResumeSeasonRequest
+    sender = event.GetRoSGNode()
+    if request = invalid or sender = invalid or not sender.IsSameNode(request.owner) then return
+    RetireVodResumeSeasonRequest()
+    if not VodResumeSeasonCurrent(request) then return
+    snapshot = BuildVodResumeSeasonSnapshot(request,Api_ParseOp(event.GetData()))
+    if not VodResumeSeasonCurrent(request) then return
+    if snapshot = invalid
+        m.player.episodeNavigation = {resumeState:"unavailable",contentId:request.child,seriesId:request.parent}
+        return
+    end if
+    m.vodResumeSeasonSnapshot = snapshot
+    navigation = BuildVodEpisodeNavigation(request.child,request.parent,request.epoch)
+    if navigation.nextId = invalid or navigation.nextId = "" then navigation.resumeState = "no-next"
+    m.player.episodeNavigation = navigation
+end sub
+
+sub OnVodResumeSeasonError(event as Object)
+    request = m.vodResumeSeasonRequest
+    sender = event.GetRoSGNode()
+    if request = invalid or sender = invalid or not sender.IsSameNode(request.owner) then return
+    RetireVodResumeSeasonRequest()
+    if VodResumeSeasonCurrent(request) then m.player.episodeNavigation = {resumeState:"unavailable",contentId:request.child,seriesId:request.parent}
+end sub
+
 function BuildVodEpisodeNavigation(contentId as String, seriesId as String, epoch as Integer) as Object
-    if m.vodDetailMode <> "episode" or m.vodDetailItem = invalid or m.vodDetailSeries = invalid then return {}
-    if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
-    if m.vodDetailSeasonIdx < 0 or m.vodDetailSeasonIdx >= m.vodDetailSeasons.Count() then return {}
+    seasons = m.vodDetailSeasons
+    seasonIndex = m.vodDetailSeasonIdx
+    snapshot = m.vodResumeSeasonSnapshot
+    if snapshot <> invalid
+        if not VodResumeSeasonCurrent(snapshot) or snapshot.child <> contentId or snapshot.parent <> seriesId or snapshot.epoch <> epoch then return {}
+        seasons = [snapshot.season]
+        seasonIndex = 0
+    else
+        if m.vodDetailMode <> "episode" or m.vodDetailItem = invalid or m.vodDetailSeries = invalid then return {}
+        if SafeStr(m.vodDetailItem.contentId) <> contentId or m.vodEpisodeParentId <> seriesId or m.vodDetailLoading = true or m.vodSeasonRequest <> invalid then return {}
+    end if
+    if seasonIndex < 0 or seasonIndex >= seasons.Count() then return {}
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return {}
     result = {epoch:epoch,contentId:contentId,seriesId:seriesId,previousId:"",nextId:"",previousSeriesId:seriesId,nextSeriesId:seriesId,previousPending:false,nextPending:false}
-    previous = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
-    following = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    previous = ResolveVodSeriesNeighbor(seasons, seasonIndex, contentId, seriesId, -1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    following = ResolveVodSeriesNeighbor(seasons, seasonIndex, contentId, seriesId, 1, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
     if previous <> invalid
         if previous.pending <> true then result.previousId = SafeStr(previous.item.contentId)
         result.previousPending = previous.pending = true
@@ -6382,7 +6547,14 @@ function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Bool
     if targetSeries = invalid then targetSeries = request.seriesId
     if direction = 1 and (targetSeries <> navigation.nextSeriesId or targetSeries <> current.nextSeriesId) then return invalid
     if direction = -1 and (targetSeries <> navigation.previousSeriesId or targetSeries <> current.previousSeriesId) then return invalid
-    target = ResolveVodSeriesNeighbor(m.vodDetailSeasons, m.vodDetailSeasonIdx, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+    seasons = m.vodDetailSeasons
+    seasonIndex = m.vodDetailSeasonIdx
+    if m.vodResumeSeasonSnapshot <> invalid
+        if automatic or not VodResumeSeasonCurrent(m.vodResumeSeasonSnapshot) then return invalid
+        seasons = [m.vodResumeSeasonSnapshot.season]
+        seasonIndex = 0
+    end if
+    target = ResolveVodSeriesNeighbor(seasons, seasonIndex, request.contentId, request.seriesId, direction, HasPlayableEpisodeId, IsAvailableVodSeasonRow)
     if target = invalid or target.seriesId <> targetSeries or (target.pending = true) <> pending then return invalid
     if not pending and SafeStr(target.item.contentId) <> request.targetId then return invalid
     return target
@@ -6399,6 +6571,16 @@ end function
 sub StartResolvedVodEpisode(request as Object, target as Object, automatic as Boolean)
     m.player.episodeNavigation = {}
     if not automatic then m.player.CallFunc("CommitVodReturnProgress", request.contentId, request.seriesId)
+    if m.vodResumeSeasonSnapshot <> invalid
+        snapshot = m.vodResumeSeasonSnapshot
+        m.vodResumeSeasonSnapshot = invalid
+        m.vodDetailMode = "episode"
+        m.vodDetailSeries = snapshot.detail
+        m.vodDetailSeriesData = snapshot.detail
+        m.vodDetailSeasons = [snapshot.season]
+        m.vodDetailLoading = false
+        m.vodDetailRegion = "play"
+    end if
     RetireVodDetailProbe()
     m.vodDetailSeasonIdx = target.seasonIndex
     m.vodDetailEpisodeIdx = target.index
@@ -7261,6 +7443,7 @@ function ResumeRetainedVodDetail() as Boolean
 end function
 
 sub RetireCatalogContext()
+    if m.vodResumeSeasonRequest <> invalid or m.vodResumeSeasonSnapshot <> invalid then RetireVodResumeSeason()
     m.liveColumnsPartial = false
     m.liveItemsPartial = false
     if m.gridArtworkOwners <> invalid then RetireGridPosterArtwork()
