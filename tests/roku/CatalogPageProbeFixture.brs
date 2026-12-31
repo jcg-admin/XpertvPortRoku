@@ -34,8 +34,11 @@ sub Main()
     trace = {load:10001, identity:10001, identityOut:10001, create:10001, wire:10001, configure:10001, stored:10001, homeAppend:10001, getIn:40001, getOut:139999, childTerminal:10001, take:170000, match:139999, matchOut:invalid, response:invalid, owner:true, bindingOwner:true, generation:true, context:false}
     trace.unexpected = {scope:"PRIVATE_PROBE_SENTINEL", rawResp:"PRIVATE_PROBE_SENTINEL"}
     check_value("Full trace keeps fixed stages and boolean flags", "L:I1 I:I1 i:I1 C:I1 W:I1 F:I1 B:I1 A:I1 G:L1 g:N? E:I1 T:_ M:N? O+ V+ G+ K-", CatalogPageProbeSummary(trace))
-    check_value("Compact trace keeps first distinct boundary", "L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:L1 g:N? T:_ M:N?", CatalogPageProbeSummary(trace, true))
+    check_value("Compact trace keeps first distinct boundary", "L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:L1 g:N? E:I1 T:_ M:N? K-", CatalogPageProbeSummary(trace, true))
     check_value("Identity failure falls back to input stage", "L:I1 I:S?", CatalogPageProbeSummary({load:10001,identity:119999}, true))
+    check_value("Compact trace preserves every negative ownership flag", "L:I1 O- V- G- K-", CatalogPageProbeSummary({load:10001,owner:false,bindingOwner:false,generation:false,context:false}, true))
+    check_value("Compact trace does not spend space on positive flags", "L:I1 E:I1", CatalogPageProbeSummary({load:10001,childTerminal:10001,owner:true,bindingOwner:true,generation:true,context:true}, true))
+    check_value("Full trace retains positive flags for console", "L:I1 E:I1 O+ V+ G+ K+", CatalogPageProbeSummary({load:10001,childTerminal:10001,owner:true,bindingOwner:true,generation:true,context:true}))
     forbidden = {load:"PRIVATE_PROBE_SENTINEL",owner:"PRIVATE_PROBE_SENTINEL",generation:{token:"PRIVATE_PROBE_SENTINEL"},context:1}
     check_value("Known fields reject arbitrary strings and nonboolean flags", "L:-", CatalogPageProbeSummary(forbidden))
     check_value("Known fields reject arbitrary nested values", "W:- G:-", CatalogPageProbeSummary({wire:{url:"PRIVATE_PROBE_SENTINEL"},getIn:["PRIVATE_PROBE_SENTINEL"]}))

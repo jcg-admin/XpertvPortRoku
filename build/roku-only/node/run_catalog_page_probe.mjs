@@ -23,7 +23,7 @@ try {
   process.stdout.write(result.stdout);
   assert.doesNotMatch(result.stdout, /PRIVATE_PROBE_SENTINEL/, "Diagnostic output must not copy arbitrary data");
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, Array(36).fill("PASS"));
+  assert.deepEqual(outcomes, Array(39).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});
