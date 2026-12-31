@@ -52,6 +52,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodMetadataCache.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/TemporaryCatalogCache.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/HistoryDescriptor.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/HistoryArtworkHydration.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodFavorites.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveFavorites.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/CatalogPosterArtwork.brs" />
