@@ -1710,3 +1710,9 @@ evidencia de sus cortes. Se conservan las prioridades
 canónicas de H21, SET-01, UX-02 y los demás criterios.
 RTM VISTA PREVIA; sin modificación de admisión, aceptación
 ni cualificación física. Los demás frentes continúan.
+
+El siguiente incremento incorpora la continuidad entre temporadas
+con identidad verificable, restauración de foco en Ajustes y
+contratos de subtítulos conciliados. Los ensayos dirigidos conservan
+sus negativos y límites; la campaña integral del nuevo corte y la
+cualificación física siguen siendo verificaciones independientes.

@@ -3609,3 +3609,26 @@ Se conservan estados, 27 etiquetas, 19 claves y H01–H38.
 RTM VISTA PREVIA, aceptación no otorgada. El resultado de
 cada encargo se registra por revisión exacta posteriormente,
 sin modificar el laboratorio previo ni la disposición física.
+
+Continuidad entre temporadas y controles posteriores
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+H21: ea4f56ea acepta sólo la temporada consecutiva identificada
+en el directorio del padre verificado. Sin ancla, número único,
+restricción válida o respuesta del dueño vigente no se ofrece un
+destino inventado. La selección es explícita, conserva el progreso
+anterior y no activa reproducción automática. 9f70ea44 prueba el
+recorrido compuesto 24/24; la mutación sin guardado falla como se
+espera. La primera ejecución del arnés de navegación agotó su plazo;
+c49d07e0 conserva las 145 aserciones en cuatro escenarios
+independientes, con 15 s por intérprete y salida idéntica.
+
+SET-01/UX-02: 4c47baf0 conserva el foco por categoría de Ajustes
+sólo si el control sigue visible; 43/43 verificaciones locales.
+SUB-01/02 y AUD-01/02: ece3e710 concilia los dos arneses históricos
+con inventario explícito y rechazo de IDs ambiguos. Las expectativas
+históricas se conservan; el carril activo verifica los contratos
+vigentes y no atribuye audibilidad ni visibilidad físicas.
+
+LAB-0043 permanece inmutable. La cualificación del siguiente corte
+se registra por separado; RTM VISTA PREVIA y aceptación NOT_GRANTED.

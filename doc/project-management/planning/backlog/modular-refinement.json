@@ -205,7 +205,8 @@
         "tests/roku/VodSeekBurstFixture.brs",
         "xupertv-lib/src/components/HomeScreen/VodResumeSeason.brs",
         "build/roku-only/node/run_episodic_persistence_journey.mjs",
-        "build/roku-only/node/run_vod_progress_projection.mjs"
+        "build/roku-only/node/run_vod_progress_projection.mjs",
+        "tests/roku/VodEpisodeNavigationFixture.brs"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -418,7 +419,9 @@
         "build/roku-only/node/run_vod_pause_ownership.mjs",
         "build/roku-only/node/run_vod_control_focus.mjs",
         "build/roku-only/node/run_vod_menu_readiness.mjs",
-        "build/roku-only/node/run_caption_roster.mjs"
+        "build/roku-only/node/run_caption_roster.mjs",
+        "build/roku-only/node/run_caption_switch.mjs",
+        "build/roku-only/node/run_caption_dedup.mjs"
       ],
       "kind": "workstream",
       "group": "tracks",
@@ -467,7 +470,9 @@
         "tests/roku/SceneOverlayNavigationTests.brs",
         "doc/quality/recovery-verification.rst",
         "xupertv-lib/src/components/SettingsScreen.xml",
-        "build/roku-only/node/run_home_header_geometry.mjs"
+        "build/roku-only/node/run_home_header_geometry.mjs",
+        "build/roku-only/node/run_settings_sidebar.mjs",
+        "tests/roku/SettingsSidebarFixture.brs"
       ],
       "kind": "workstream",
       "group": "navigation",
