@@ -96,6 +96,7 @@ RUNNERS = (
     ("run_playback_status_projection.mjs", "rebuffer-green"),
     ("run_video_position_owner.mjs", "persist-owner"),
     ("run_vod_watch_progress.mjs", "green"),
+    ("run_watch_progress_storage.mjs", "green"),
     ("run_playing_notice.mjs", "finished-handoff"),
     ("run_vod_resume_choice.mjs", "green"),
     ("run_vod_control_focus.mjs", "green"),

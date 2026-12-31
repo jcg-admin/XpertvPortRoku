@@ -43,8 +43,11 @@ function WriteVodWatchRecord(progress as Object) as Boolean
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if reg = invalid then return false
     records = []
-    if reg.Exists("watchProgress")
+    existed = reg.Exists("watchProgress")
+    raw = ""
+    if existed
         raw = reg.Read("watchProgress")
+        if Type(raw) <> "String" and Type(raw) <> "roString" then return false
         if Len(raw) > 8192 then return false
         records = ParseJSON(raw)
         if Type(records) <> "roArray" then return false
@@ -72,8 +75,43 @@ function WriteVodWatchRecord(progress as Object) as Boolean
     end for
     encoded = FormatJson(out)
     if Len(encoded) > 8192 or CurrentWatchScope() <> progress.scope then return false
-    if not reg.Write("watchProgress", encoded) then return false
-    return reg.Flush()
+    ' No sustituir cambios ocurridos desde la lectura ni confirmar otro contexto.
+    if not VodWatchStorageMatches(reg, existed, raw) then return false
+    if CurrentWatchScope() <> progress.scope then return false
+    accepted = reg.Write("watchProgress", encoded)
+    if accepted then accepted = VodWatchStorageMatches(reg, true, encoded)
+    if accepted then accepted = CurrentWatchScope() = progress.scope
+    if accepted then accepted = reg.Flush()
+    if accepted then accepted = VodWatchStorageMatches(reg, true, encoded)
+    if accepted then accepted = CurrentWatchScope() = progress.scope
+    if accepted then return true
+    ' Restaurar sólo nuestra representación; no sobrescribir un valor ajeno.
+    if not RestoreVodWatchStorage(reg, existed, raw, encoded)
+        ReserveWatchStorageGuard()
+    end if
+    return false
+end function
+
+function VodWatchStorageMatches(reg as Object, existed as Boolean, raw as String) as Boolean
+    if reg.Exists("watchProgress") <> existed then return false
+    if not existed then return true
+    return reg.Read("watchProgress") = raw
+end function
+
+function RestoreVodWatchStorage(reg as Object, existed as Boolean, raw as String, encoded as String) as Boolean
+    if not VodWatchStorageMatches(reg, existed, raw)
+        if not VodWatchStorageMatches(reg, true, encoded) then return false
+        restored = false
+        if existed
+            restored = reg.Write("watchProgress", raw)
+        else
+            restored = reg.Delete("watchProgress")
+        end if
+        if not restored then return false
+    end if
+    if not VodWatchStorageMatches(reg, existed, raw) then return false
+    if not reg.Flush() then return false
+    return VodWatchStorageMatches(reg, existed, raw)
 end function
 
 function ReadVodWatchRecords(reg as Object) as Object
