@@ -43,14 +43,24 @@ end sub
 
 sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean)
     if not IsWatchProgressRecord(progress) or not IsWatchScope(progress.scope) then return
-    if m.vodWatchProgressLastWrite <> invalid
+    owner = m.vodWatchProgressWriteOwner
+    sameRecord = false
+    if owner <> invalid
+        sameRecord = owner.scope = progress.scope and owner.contentId = progress.contentId and owner.seriesId = progress.seriesId
+    end if
+    ' La cadencia limita escrituras consecutivas del mismo registro; no
+    ' impide guardar el primer avance comprobado de un título distinto.
+    if sameRecord and m.vodWatchProgressLastWrite <> invalid
         if now < m.vodWatchProgressLastWrite
             m.vodWatchProgressLastWrite = now
             return
         end if
         if not terminal and now - m.vodWatchProgressLastWrite < 15 then return
     end if
-    if WriteVodWatchRecord(progress) then m.vodWatchProgressLastWrite = now
+    if WriteVodWatchRecord(progress)
+        m.vodWatchProgressLastWrite = now
+        m.vodWatchProgressWriteOwner = {scope:progress.scope, contentId:progress.contentId, seriesId:progress.seriesId}
+    end if
 end sub
 
 sub CommitVodReturnProgress(contentId as String, seriesId as String)
