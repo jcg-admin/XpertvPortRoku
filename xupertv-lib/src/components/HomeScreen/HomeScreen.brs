@@ -963,12 +963,16 @@ sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     cacheKey = m.vodPageRequestKey
-    if cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey() then return
+    contextChanged = cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey()
     m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
     finishedTask.UnobserveField("error")
+    if contextChanged
+        FinishVodPageFailure("context_changed")
+        return
+    end if
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if m.NAV[m.navIdx].id = "home" then data = NormalizeRecommendedPage(data)
@@ -1023,12 +1027,16 @@ end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
-    if m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey() then return
+    contextChanged = m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey()
     m.vodPageRequestKey = invalid
     finishedTask = m.itemTask
     m.itemTask = invalid
     finishedTask.UnobserveField("rawResp")
     finishedTask.UnobserveField("error")
+    if contextChanged
+        FinishVodPageFailure("context_changed")
+        return
+    end if
     if Api_LicenseGone(event.GetData()) then return
     FinishVodPageFailure(event.GetData())
 end sub
@@ -1037,6 +1045,18 @@ sub FinishVodPageFailure(detail as Dynamic)
     m.vodLoadingMore = false
     m.vodRetryInFlight = false
     m.itemTask = invalid
+    if detail = "context_changed"
+        ' Un resultado del ámbito retirado no autoriza conservar sus filas o cursor.
+        m.vodCacheActiveKey = invalid
+        m.vodFailedPage = invalid
+        m.pendingVodPage = invalid
+        m.vodPage = 0
+        m.vodTotal = invalid
+        m.rawItems = [] : m.items = []
+        m.gridIdx = 0 : m.rowOffset = 0
+        m.pendingEnter = false
+        RenderHeader()
+    end if
     if m.rawItems.Count() = 0
         SetGridError("filter", detail)
     else
