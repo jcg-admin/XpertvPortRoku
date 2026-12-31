@@ -1604,3 +1604,55 @@ No se copian credenciales al repositorio, los argumentos ni el chat.
 En un entorno efímero, la autenticación no se presupone persistente:
 compruébese en una sesión nueva con el comando anterior. La revisión,
 la CI y la autorización del servidor siguen siendo independientes.
+
+Diagnóstico del corte consolidado posterior a LAB-0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El PR #68 está integrado en ``develop``, merge exacto
+``959b0d51d1a67028316f8661208f4207dd7ff260``. DevOps comprobó
+la continuidad del candidato local
+``73d8ae747cc38a1c0af3126d4569a65b35ef3b8e``: el plan canónico
+de ``check-transport`` y Git Gate pasaron. La simulación de push
+HTTPS no interactiva devolvió código 128 por falta de credenciales
+(``CREDENTIAL_UNAVAILABLE``); la receta informó
+``TRANSPORT_UNVERIFIED``. Ninguna referencia remota se escribió.
+La consulta del objeto local anterior ``b0e625bd`` en el conector
+devolvió HTTP 422: no existe ese commit en el repositorio remoto.
+Aunque el conector tiene permisos de escritura, su operación
+de creación de commit no admite autor, committer y fechas exactas;
+no puede transportar los objetos originales conservando sus OID.
+
+Este impedimento de transporte es independiente de la política de
+integración. La comprobación del rango con
+``verify_flow_range(..., ordinary=True)`` rechazó los cambios bajo
+``build/`` y ``doc/project-management/``: el filtro exige revisión de
+alcance separado de controles y gestión. No es una regresión de
+Git Gate ni se resuelve habilitando la autenticación Git. No se
+reduce el filtro para admitir la automatización ordinaria.
+
+El carril existente para un rango de este alcance es:
+
+#. Acreditar la escritura Git mediante el gestor de credenciales
+   administrado indicado arriba y repetir ``check-transport``;
+   conservar el candidato y su genealogía mientras falte acceso.
+#. Publicar la rama temporal mediante ``branch_flow.sh apply``,
+   conservando G01, G02 y el OID exacto.
+#. Reutilizar o abrir un PR hacia ``develop``; verificar el alcance
+   especializado de Build, DevOps, Security, PM y Quality de manera
+   independiente, incluidos los cambios históricos de cada padre.
+#. Exigir CI hospedada del corte exacto y las protecciones vigentes,
+   realizar el merge normal del head verificado y comprobar los
+   padres, el árbol, la ascendencia y la CI posterior al merge.
+   La eliminación de una referencia temporal exige comprobar
+   antes que se preservaron sus commits.
+
+El automatismo ``pr-merge`` ordinario no sustituye dicha revisión:
+además de excluir rangos sensibles, requiere evidencia de identidad
+del integrador confinado, aprobación independiente del head, CI
+vinculada inequívocamente al PR/base/head y las comprobaciones de
+política descritas arriba. La revisión técnica y la publicación
+de este corte aún no acreditan CI hospedada ni integración.
+No se modifica el publicador privilegiado ni las protecciones.
+La intervención administrativa pendiente para el transporte
+consiste en configurar el gestor de credenciales Git persistente
+para este repositorio, sin compartir valores de secretos.
