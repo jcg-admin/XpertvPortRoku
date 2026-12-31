@@ -134,6 +134,8 @@ sub HighlightSettings()
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
+    ' El diálogo activo conserva las teclas hasta que se cierre.
+    if m.confirmDlg <> invalid or m.pinDlg <> invalid then return false
     if m.settingsInActions
         if key = "left" or key = "back"
             m.settingsInActions = false
