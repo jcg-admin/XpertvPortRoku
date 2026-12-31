@@ -1567,3 +1567,64 @@ sucesor ni alterar LAB-0040/0041.
 RTM VISTA PREVIA; sin adjudicar ancestro ni generar libro.
 Admisión NOT_GRANTED; instalación y cualificación física
 del nuevo corte, promoción y CI hospedada NOT_RUN.
+
+Confirmación de cualificación física de LAB-0040
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección confirmó que la versión probada físicamente
+fue LAB-0040, 2.0.83, asociada al corte de construcción
+``0940a60df5924fe8a624525259fbf6d5fb37ed31``.
+Se sustituye únicamente la atribución provisional de
+versión anterior, no se confirma una comprobación
+independiente del SHA instalado. El resultado físico
+reportado de búsqueda permanece FAIL; la ejecución de
+campo no satisface todavía la aceptación integral.
+Se recibieron siete capturas privadas reportadas por
+Dirección, que deben permanecer fuera de Git, CI,
+artefactos públicos y otros canales. No se tuvo acceso
+a ellas en este registro; no inferir detalles visuales
+ni causas a partir de su mera existencia.
+
+PM/BA concilian los hallazgos informados con las claves
+existentes del registro v0.7.0, sin crear nuevos H:
+
+* H22/H29: CAT-03 y CAT-02 transversal, UX-02/03/05,
+  SEC-01. Catalog/Search y Library con QA independiente:
+  búsqueda, teclado, selección, resultado parcial, retorno
+  y foco. Mantener P0 abierto hasta repetir el recorrido.
+* H21, H30 y H10/H11/H20: CAT-01/02, UX-02/03/04,
+  VID-05, SER-01/02, RES-01. Detail/Catalog y SceneGraph:
+  selector de temporadas, identidad, episodios, arte y
+  confianza de metadatos; distinguir ficha de reproducción,
+  reintento y retorno. Preservar prioridades canónicas.
+* H15/H18: UX-02, VID-01/05, SET-01, RES-02,
+  AUD-01/02 y SUB-01/02. Audio, Video y SceneGraph:
+  menú, pistas solicitadas y efectivas, controles, foco
+  y renderización; comprobar audio audible y subtítulos
+  visibles sólo en el entorno físico aplicable.
+* H23/H33: SEC-01, SET-02, HOME-01, RES-01, SER-01
+  y relaciones canónicas de persistencia. Security,
+  Library y Settings: lectura/escritura, conteos,
+  restauración, privacidad y ámbito; sin autenticación
+  propia ni perfiles anticipados.
+* H12–H14: VID-01–04, UX-02/04/05, SUB-02, RES-01/02.
+  Video/Media y QA: progresión efectiva, duración,
+  seek, buffering, retiro y recuperación.
+
+Los recorridos anteriores son criterios de nueva verificación,
+no nuevas observaciones individualizadas ni causas demostradas.
+Cada responsable caracteriza sobre la fuente vigente,
+reutiliza correcciones verificadas y sólo modifica ante
+una brecha efectiva. Quality Engineering conserva evidencia
+RED/GREEN, pruebas negativas y recorridos independientes;
+DoD técnico por revisión exacta, aceptación física por
+repetición de incidencia del corte corregido. Se mantiene
+la prioridad P0 de acceso a búsqueda; no reclasificar los
+demás criterios sin evidencia de bloqueo material.
+
+LAB-0040 conserva PASS local y FAIL físico reportado;
+no se trasladan los cambios de búsqueda posteriores a
+sus bytes. El candidato LAB-0042 y sus controles continúan
+por separado, sin modificar su fuente congelada.
+RTM VISTA PREVIA, ancestro y denominadores históricos
+conservados; sin generar libro, aceptación no otorgada.

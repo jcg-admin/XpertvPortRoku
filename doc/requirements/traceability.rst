@@ -3472,3 +3472,38 @@ No trasladar resultados entre cortes.
 RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
 Admisión NOT_GRANTED; físico y promoción del nuevo corte
 NOT_RUN; ninguna aceptación funcional definitiva.
+
+Conciliación física confirmada LAB-0040
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirma LAB-0040, 2.0.83, como versión probada.
+Fuente de construcción 0940a60d; identidad binaria
+instalada no comprobada independientemente. Búsqueda:
+FAIL físico reportado, sin invalidar evidencia local PASS.
+Siete capturas privadas reportadas, no examinadas en este
+registro ni publicadas. El informe vincula estos H
+existentes, sin adjudicar causa ni inventar síntomas:
+
+* H22/H29 (CAT-03, CAT-02 transversal, UX-02/03/05,
+  SEC-01): teclado, consulta, admisión, resultado parcial,
+  foco y retorno, P0 por acceso bloqueado.
+* H21/H30/H10/H11/H20 (CAT-01/02, UX-02/03/04,
+  VID-05, SER-01/02, RES-01): temporadas, episodios,
+  ficha, arte, metadatos válidos y retorno.
+* H15/H18 (UX-02, VID-01/05, SET-01, RES-02,
+  AUD-01/02, SUB-01/02): menú, selección efectiva,
+  audio audible y subtítulos visibles según entorno.
+* H23/H33 (SEC-01, SET-02, HOME-01, RES-01, SER-01):
+  escritura y lectura, contadores, contexto y recuperación.
+* H12–H14 (VID-01–04, UX-02/04/05, SUB-02, RES-01/02):
+  duración, posición efectiva, buffering, seek y retorno.
+
+Las relaciones y prioridades completas se conservan en la
+tabla original de v0.7.0; estas agrupaciones orientan el
+despacho a los responsables canónicos. QA debe distinguir
+evidencia reportada, causa reproducida, corrección local
+y repetición física; no declarar FAIL individual de un
+criterio sin su evidencia ni PASS físico del sucesor.
+La RTM sigue VISTA PREVIA, sin suplir el ancestro ni
+cambiar las 27 etiquetas/19 claves/H01–H38. El corte
+LAB-0040 y los controles de LAB-0042 permanecen inmutables.
