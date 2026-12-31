@@ -3,7 +3,8 @@ import {runDirectedBrs} from "./directed_brs.mjs";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-const [source,brs] = process.argv.slice(2);
+const [source,brs,phase = "green"] = process.argv.slice(2);
+assert.ok(["green","cadence-red"].includes(phase));
 const storePath = "source/WatchPersistence/WatchProgressStore.brs";
 const storeSource = readFileSync(join(source,storePath),"utf8");
 const playerPath = "components/VideoPlayer/vod/VodWatchProgress.brs";
@@ -51,6 +52,14 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,47);
-  assert.match(result.stdout,/FAILURES= 0/);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
+  assert.equal(outcomes.length, 54);
+  const failed = outcomes.filter(([, status]) => status === "FAIL").map(([, , row]) => JSON.parse(row).label);
+  assert.deepEqual(failed, phase === "cadence-red" ? [
+    "Next title saves confirmed advance within previous cadence",
+    "Same episode ID in another season has independent cadence",
+    "Replacement private scope has independent cadence",
+    "Previous scope keeps its own saved position",
+  ] : []);
+  assert.match(result.stdout, new RegExp("FAILURES= *" + failed.length + "\\s*$"));
 } finally {rmSync(root,{recursive:true,force:true});}
