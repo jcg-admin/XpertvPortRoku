@@ -104,5 +104,19 @@ sub Main()
     check_value("Hidden settings cannot enter actions", false, onKeyEvent("OK",true))
     check_value("Hidden settings cannot request closing", false, onKeyEvent("back",true))
     check_value("Hidden queued keys preserve action", "", m.top.action)
+    m.top.visible = true
+    m.categoryIdx = 1
+    HighlightSettings()
+    onKeyEvent("right",true)
+    check_value("Return to Audio restores the prior subtitle action focus", true, m.idx = 9 and m.actionFrames[9].visible and not m.actionFrames[5].visible and m.activations = 1)
+    onKeyEvent("back",true)
+    m.categoryIdx = 5
+    HighlightSettings()
+    onKeyEvent("right",true)
+    check_value("History category restores its own previous favorites focus", true, m.idx = 1 and m.actionFrames[1].visible and m.activations = 1)
+    onKeyEvent("back",true)
+    m.labels[1].visible = false
+    onKeyEvent("right",true)
+    check_value("A retired action cannot regain focus", true, m.idx = 0 and m.activations = 1)
     print "FAILURES=";m.failures
 end sub

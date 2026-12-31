@@ -72,5 +72,7 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),Array(40).fill("PASS"));
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]);
+  if (phase === "return-focus-red") { assert.equal(outcomes.length,43); assert.equal(outcomes.filter(value=>value === "FAIL").length,2); }
+  else assert.deepEqual(outcomes,Array(43).fill("PASS"));
 } finally { rmSync(lab,{recursive:true,force:true}); }

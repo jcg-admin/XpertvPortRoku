@@ -129,6 +129,10 @@ sub HighlightSettings()
         m.labels[i].visible = included
         m.bgs[i].visible = included
         active = m.settingsInActions and i = m.idx and included
+        if active
+            if m.settingsActionFocus = invalid then m.settingsActionFocus = {}
+            m.settingsActionFocus[m.categoryIdx.ToStr()] = i
+        end if
         m.actionFrames[i].visible = active
         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x101F38FF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
@@ -164,6 +168,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
     if key = "right" or key = "OK"
         first = NextVisibleSettingsOption(m.labels, -1, 1)
+        if m.settingsActionFocus <> invalid
+            remembered = m.settingsActionFocus[m.categoryIdx.ToStr()]
+            if remembered <> invalid and remembered >= 0 and remembered < m.labels.Count()
+                if m.labels[remembered].visible then first = remembered
+            end if
+        end if
         if first >= 0
             m.idx = first
             m.settingsInActions = true
