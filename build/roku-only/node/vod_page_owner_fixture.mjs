@@ -1,10 +1,12 @@
 /** Adapta los arneses de presentación al dueño de transporte CatalogScreen. */
-import {readFileSync,appendFileSync} from "node:fs";
-export function addVodPageOwnerFixture(path,home) {
+import {readFileSync,appendFileSync,existsSync} from "node:fs";
+export function addVodPageOwnerFixture(path,home,source) {
  const body=readFileSync(path,"utf8");
  if(!/\b(CurrentVodPageTicket|TakeVodPageOwner|RetireVodPageOwner|CreateVodPageRequestOwner|VodPageIdentityMatches)\(/.test(body)) return;
  const missing=name=>!new RegExp("^(sub|function) "+name+"\\(","mi").test(body);
  const extra=[];
+ const probe=source+"/source/VodCatalogPageProbe.brs";
+ if(source&&existsSync(probe)&&missing("CatalogPageProbeCode")) extra.push(readFileSync(probe,"utf8"));
  for(const name of ["CurrentVodPageIdentity","VodPageIdentityMatches","TakeVodPageOwner","RetireVodPageOwner"]) {
    if(missing(name)) {
      const routine=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));

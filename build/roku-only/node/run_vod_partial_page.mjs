@@ -116,7 +116,7 @@ try {
   if (mixedRecovery) fixtureCode = fixtureCode.replace("    CheckSettingsPagination()", "    CheckSettingsPagination()\n    CheckMixedPageRecovery()\n    CheckMixedFirstPageRecovery()");
   const allBlocks = [...blocks, fixtureCode, check];
   writeFileSync(program, [...allBlocks,...liveCatalogCacheFunctions(join(dirname(source),"../.."),allBlocks)].join("\n"));addLivePreviewOwnerFixture(program);
-  addVodPageOwnerFixture(program,app);
+  addVodPageOwnerFixture(program,app,join(dirname(source),"../.."));
   const result = runDirectedBrs(brs, ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   if (requestedPhase === "identity-red") {

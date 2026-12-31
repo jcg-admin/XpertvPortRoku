@@ -3,12 +3,16 @@
   <interface>
     <field id="rawResp" type="string" alwaysNotify="true" />
     <field id="error" type="string" alwaysNotify="true" />
+    <field id="probeConfigure" type="integer" />
+    <field id="probeStored" type="integer" />
+    <field id="probeTerminal" type="integer" />
     <function name="ConfigureCatalogPageRequest" />
     <function name="GetCatalogPageRequest" />
     <function name="RetireCatalogPageRequest" />
     <function name="StartCatalogPageRequest" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodCatalogPageProbe.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/WatchPersistence/WatchPersistenceContext.brs" />
   <script type="text/brightscript" uri="pkg:/components/PortalService/PortalRouting.brs" />

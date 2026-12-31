@@ -6,6 +6,7 @@ end sub
 
 function ConfigureCatalogPageRequest(ticket as Dynamic) as Boolean
     if m.requestState <> "idle" or m.request <> invalid or Type(ticket) <> "roAssociativeArray" then return false
+    m.top.probeConfigure = CatalogPageProbeCode(ticket.page,ticket.DoesExist("page"))
     if Type(ticket.sectionId) <> "String" and Type(ticket.sectionId) <> "roString" then return false
     if ticket.sectionId <> "vod" and ticket.sectionId <> "anime" and ticket.sectionId <> "home" then return false
     if Type(ticket.columnId) <> "Integer" and Type(ticket.columnId) <> "roInt" then return false
@@ -22,6 +23,7 @@ function ConfigureCatalogPageRequest(ticket as Dynamic) as Boolean
         if not IsWatchScope(ticket.scope) then return false
     end if
     m.request = {sectionId:ticket.sectionId,columnId:ticket.columnId,tag:ticket.tag,page:ticket.page,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,cacheKey:ticket.cacheKey}
+    m.top.probeStored = CatalogPageProbeCode(m.request.page,m.request.DoesExist("page"))
     return true
 end function
 
@@ -92,6 +94,7 @@ end function
 
 sub OnCatalogPageTransportResponse(event as Object)
     if not TakeCatalogPageTransport(event) then return
+    if m.request <> invalid then m.top.probeTerminal = CatalogPageProbeCode(m.request.page,m.request.DoesExist("page"))
     if CatalogPageContextCurrent()
         m.top.rawResp = event.GetData()
     else
@@ -101,6 +104,7 @@ end sub
 
 sub OnCatalogPageTransportError(event as Object)
     if not TakeCatalogPageTransport(event) then return
+    if m.request <> invalid then m.top.probeTerminal = CatalogPageProbeCode(m.request.page,m.request.DoesExist("page"))
     if CatalogPageContextCurrent()
         m.top.error = event.GetData()
     else

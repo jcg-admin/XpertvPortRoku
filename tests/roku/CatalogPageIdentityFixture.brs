@@ -99,6 +99,18 @@ sub Main()
     m.vodPageIdentityMismatch="SECRET://fixture.invalid"
     SetGridError("filter","context_changed")
     check_value("Unknown mismatch never appears in error text","Catálogo: La solicitud ya no corresponde a esta vista. Vuelve a intentarlo.",m.errorDetail)
+    PreparePageHome()
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    m.vodPageRequestBinding.ticket.Delete("page")
+    ticket=TakeVodPageOwner(Reply(owner,"secret-payload"))
+    SetGridError("filter","context_changed")
+    check_value("Visible page probe retains original reason and first boundary",true,ticket=invalid and Instr(1,m.errorDetail,"tipo de página")>0 and Instr(1,m.errorDetail,"A:I1 G:_ g:_ T:_ M:N?")>0 and m.vodPageProbeFailure=invalid)
+    PreparePageHome()
+    m.top.failCreate=true
+    LoadVodPage(1)
+    SetGridError("filter","catalog_owner_unavailable")
+    check_value("Pre-callback allocation failure has bounded visible probe",true,m.failure="catalog_owner_unavailable" and Instr(1,m.errorDetail,"Diag L:I1 i:I1")>0 and m.vodPageProbeFailure=invalid)
     print "FAILURES=";m.failures
 end sub
 

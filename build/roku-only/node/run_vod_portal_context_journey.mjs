@@ -35,7 +35,7 @@ const kit=routine(read(portal),"v4a21").replace("ReadAsciiFile(","FixtureReadAsc
 assert.match(kit,/FixtureReadAsciiFile\(/);
 const parser=routine(read(api),"Api_ParseOp").replace(/m\.top\.getScene\(\)/i,"FixtureScene()");
 assert.match(parser,/FixtureScene\(\)/);
-const common=[
+const common=[read("source/VodCatalogPageProbe.brs"),
  ...collect(portal,["q9","v4a19","v4a21_activeKv","v4a26","CurrentPortalCatalogContext","IsPortalSessionStorageFlag","PortalSessionStorageUnavailable"]),
  registry,kit,...collect(watch,["WatchContextId","WatchScopePair","IsWatchScope","IsWatchStorageFlag","WatchStorageUnavailable","CurrentWatchScope","ProviderLocalWatchPair","LegacyVerifiedWatchScope","WatchMigrationBinding","VerifiedPendingWatchScope"]),
  ...collect(util,["SafeStr","IsValidStr","PackagedResourceUri"]),digestStub,

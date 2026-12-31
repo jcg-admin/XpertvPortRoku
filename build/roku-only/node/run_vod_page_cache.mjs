@@ -57,7 +57,7 @@ try {
  const script=join(work,"Probe.brs");
  const blocks=[...code,...["VodPageCacheFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
  writeFileSync(script,[...blocks,...liveCatalogCacheFunctions(source,blocks)].join("\n"));
- addVodPageOwnerFixture(script,home);
+ addVodPageOwnerFixture(script,home,source);
  const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
  assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");

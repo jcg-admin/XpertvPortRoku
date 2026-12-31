@@ -432,6 +432,12 @@ sub SetGridError(context as String, detail as Dynamic)
         message = "El servicio no permitió el acceso. Verifica tu sesión."
     end if
     m.errorDetail = section + ": " + message
+    if context = "filter" and m.vodPageProbeFailure <> invalid
+        if m.vodPageProbeFailure <> ""
+            m.errorDetail += Chr(10)+"Diag "+m.vodPageProbeFailure
+        end if
+        m.vodPageProbeFailure = invalid
+    end if
     m.gridErrorScope = context
     m.gridState = "error"
     RenderGrid()
@@ -1080,6 +1086,7 @@ function RestoreVodPageCache(now as Integer) as Boolean
 end function
 
 function CurrentVodPageIdentity(page as Dynamic, reason = invalid as Dynamic) as Dynamic
+    if reason <> invalid then reason.probeIn = CatalogPageProbeCode(page)
     failure = ""
     if Type(page) <> "Integer" and Type(page) <> "roInt"
         failure = "identity_page-type"
@@ -1115,6 +1122,7 @@ function CurrentVodPageIdentity(page as Dynamic, reason = invalid as Dynamic) as
     if failure <> "" then return invalid
     identity = {navIndex:m.navIdx,categoryIndex:m.catIdx,sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext}
     identity.cacheKey = CurrentVodPageCacheKey(identity)
+    if reason <> invalid then reason.probeOut = CatalogPageProbeCode(identity.page,identity.DoesExist("page"))
     return identity
 end function
 function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic, reason = invalid as Dynamic) as Boolean
@@ -1153,6 +1161,7 @@ sub RetireVodPageOwner(completed = false as Boolean)
     owner = m.vodPageRequestOwner
     m.vodPageRequestOwner = invalid
     m.vodPageRequestBinding = invalid
+    m.vodPageProbe = invalid
     if owner = invalid then return
     owner.UnobserveField("rawResp")
     owner.UnobserveField("error")
@@ -1163,7 +1172,12 @@ function TakeVodPageOwner(event as Object) as Dynamic
     if not m.vodLoadingMore or owner = invalid then return invalid
     sender = event.GetRoSGNode()
     if sender = invalid or not owner.IsSameNode(sender) then return invalid
+    trace = m.vodPageProbe
     ticket = CurrentVodPageTicket()
+    if trace <> invalid
+        trace.owner = true
+        trace.childTerminal = owner.probeTerminal
+    end if
     generation = m.vodPageRequestGeneration
     RetireVodPageOwner(true)
     ' El retiro puede activar callbacks; nunca modificar un sucesor.
@@ -1171,13 +1185,30 @@ function TakeVodPageOwner(event as Object) as Dynamic
     reason = {}
     page = invalid
     if Type(ticket) = "roAssociativeArray" then page = ticket.page
-    if not VodPageIdentityMatches(ticket,page,reason)
+    if trace <> invalid
+        present = false
+        if Type(ticket) = "roAssociativeArray" then present = ticket.DoesExist("page")
+        trace.take = CatalogPageProbeCode(page,present)
+    end if
+    matches = VodPageIdentityMatches(ticket,page,reason)
+    if trace <> invalid
+        trace.match = reason.probeIn
+        trace.matchOut = reason.probeOut
+        if reason.code = "scope" or reason.code = "provider" or reason.code = "identity_technical" then trace.context = false
+        if matches or reason.code = "cache" then trace.context = true
+    end if
+    if not matches
+        m.vodPageProbeFailure = CatalogPageProbeSummary(trace,true)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
         m.vodPageIdentityMismatch = reason.code
         FinishVodPageFailure("context_changed")
         return invalid
     end if
     ' La página de la solicitud no depende del cursor temporal de presentación.
     m.pendingVodPage = ticket.page
+    if trace <> invalid
+        m.vodPageProbeTerminal = trace
+    end if
     return ticket
 end function
 sub LoadVodPage(page as Integer)
@@ -1189,31 +1220,47 @@ sub LoadVodPage(page as Integer)
     RetireVodPageOwner()
     if m.vodPageRequestOwner <> invalid or generation <> m.vodPageRequestGeneration then return
     m.vodPageIdentityMismatch = invalid
+    m.vodPageProbeFailure = invalid
+    m.vodPageProbeTerminal = invalid
+    m.vodPageProbe = {load:CatalogPageProbeCode(page)}
+    trace = m.vodPageProbe
     m.pendingVodPage = page
     m.vodLoadingMore = true
-    ticket = CurrentVodPageIdentity(page)
+    reason = {}
+    ticket = CurrentVodPageIdentity(page,reason)
+    trace.identity = reason.probeIn
+    trace.identityOut = reason.probeOut
     if ticket = invalid
+        m.vodPageProbeFailure = CatalogPageProbeSummary(trace,true)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
         FinishVodPageFailure("catalog_identity_unavailable")
         return
     end if
     owner = CreateVodPageRequestOwner(ticket)
     if owner = invalid
+        m.vodPageProbeFailure = CatalogPageProbeSummary(trace,true)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
         FinishVodPageFailure("catalog_owner_unavailable")
         return
     end if
     ' El propietario aceptó el ticket; Home conserva su copia inmutable.
     accepted = {}
     accepted.Append(ticket)
+    trace.homeAppend = CatalogPageProbeCode(accepted.page,accepted.DoesExist("page"))
     m.vodPageRequestBinding = {owner:owner,ticket:accepted}
     m.vodPageRequestOwner = owner
     responseObserved = owner.ObserveField("rawResp","OnVodPageResp")
     errorObserved = owner.ObserveField("error","OnVodPageError")
     if responseObserved <> true or errorObserved <> true
+        m.vodPageProbeFailure = CatalogPageProbeSummary(trace,true)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
         RetireVodPageOwner()
         FinishVodPageFailure("catalog_observer_unavailable")
         return
     end if
     if owner.CallFunc("StartCatalogPageRequest") <> true
+        m.vodPageProbeFailure = CatalogPageProbeSummary(trace,true)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
         RetireVodPageOwner()
         FinishVodPageFailure("catalog_start_unavailable")
         return
@@ -1222,6 +1269,12 @@ end sub
 sub OnVodPageResp(event as Object)
     ticket = TakeVodPageOwner(event)
     if ticket = invalid then return
+    trace = m.vodPageProbeTerminal
+    m.vodPageProbeTerminal = invalid
+    if trace <> invalid
+        trace.response = CatalogPageProbeCode(ticket.page)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
+    end if
     cacheKey = ticket.cacheKey
     retryingPartial = m.vodRetryInFlight = true
     admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), ticket.page, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
@@ -1267,6 +1320,12 @@ end sub
 sub OnVodPageError(event as Object)
     ticket = TakeVodPageOwner(event)
     if ticket = invalid then return
+    trace = m.vodPageProbeTerminal
+    m.vodPageProbeTerminal = invalid
+    if trace <> invalid
+        trace.response = CatalogPageProbeCode(ticket.page)
+        print "XPR page probe ";CatalogPageProbeSummary(trace)
+    end if
     if Api_LicenseGone(event.GetData()) then return
     FinishVodPageFailure(event.GetData())
 end sub

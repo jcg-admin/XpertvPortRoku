@@ -45,7 +45,10 @@ function RunCatalogChecks() as Boolean
     nextTransport=nextOwner.CallFunc("GetTransportForFixture")
     nextTransport.rawResp=FormatJson({assetList:[{contentId:"current"}],totalSize:1})
     check_value("Current transport publishes exactly once",true,m.items.Count()=1 and m.items[0].contentId="current" and m.vodPageRequestOwner=invalid)
-    if IncludeWireCases() then CheckCatalogWire()
+    if IncludeWireCases()
+        CheckCatalogWire()
+        CheckCatalogPageProbe()
+    end if
     print "FAILURES=";m.failures
     return m.failures=0
 end function
@@ -127,4 +130,33 @@ sub CheckCatalogWire()
     transport.rawResp=FormatJson({assetList:[{contentId:"removed"}],totalSize:1})
     check_value("Scope retirement fails closed without preserving obsolete rows",true,m.items.Count()=0 and m.fixtureErrorDetail="context_changed" and m.vodPageRequestOwner=invalid)
     m.top.fixtureCatalogContext="" : m.top.fixtureCatalogScope=""
+end sub
+
+sub CheckCatalogPageProbe()
+    for each sample in [{page:invalid,kind:"_",argument:"N?"},{page:1&,kind:"L1"},{page:"https://SECRET.example/token",kind:"S?"},{page:"12345678901234567890",kind:"S?"}]
+        PrepareSceneCatalog(0,"deferred")
+        LoadVodPage(1)
+        owner=m.vodPageRequestOwner
+        task=owner.CallFunc("GetTransportForFixture")
+        check_value("Probe child observes configure and stored integer page",true,owner.probeConfigure=10001 and owner.probeStored=10001)
+        if sample.page=invalid
+            m.vodPageRequestBinding.ticket.Delete("page")
+        else
+            m.vodPageRequestBinding.ticket.page=sample.page
+        end if
+        task.rawResp=FormatJson({assetList:[{contentId:"SECRET-ROW"}],totalSize:1})
+        trace=m.vodPageProbeFailure
+        argument=sample.kind
+        if sample.argument<>invalid then argument=sample.argument
+        check_value("Probe identifies first divergent boundary without admitting malformed page",true,m.fixtureErrorDetail="context_changed" and m.vodPageIdentityMismatch="identity_page-type" and m.items.Count()=0 and trace="L:I1 i:I1 W:I1 F:I1 B:I1 A:I1 G:"+sample.kind+" g:"+sample.kind+" T:"+sample.kind+" M:"+argument)
+        check_value("Probe strips payload and private values",true,Instr(1,trace,"SECRET")=0 and Instr(1,trace,"123456")=0 and Len(trace)<100)
+    end for
+    PrepareSceneCatalog(1,"deferred")
+    LoadVodPage(1)
+    owner=m.vodPageRequestOwner
+    task=owner.CallFunc("GetTransportForFixture")
+    task.rawResp=FormatJson({assetList:[{contentId:"fresh"}],totalSize:1})
+    check_value("Fresh owner cannot inherit failed diagnostics",true,m.vodPageProbeFailure=invalid and m.items.Count()=1 and m.items[0].contentId="fresh")
+    check_value("Probe bounds numeric values and never renders textual data",true,CatalogPageProbeText(CatalogPageProbeCode(2147483648&))="L?" and CatalogPageProbeText(CatalogPageProbeCode("123"))="S?" and CatalogPageProbeText(CatalogPageProbeCode({token:"SECRET"}))="O?")
+    check_value("Probe summary cannot reproduce arbitrary fields", "L:-",CatalogPageProbeSummary({load:"SECRET",unknown:"SECRET"},true))
 end sub

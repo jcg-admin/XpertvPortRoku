@@ -10,6 +10,7 @@ const read=path=>readFileSync(join(source,path),"utf8");
 const home=read("components/HomeScreen/HomeScreen.brs");
 const transport=read("components/CatalogScreen/CatalogScreen.brs");
 const adapter=read("components/HomeScreen/VodPageRequestOwnerAdapter.brs");
+const probe=read("source/VodCatalogPageProbe.brs");
 assert.doesNotMatch(home,/Api_OpTask\("filter"/);
 assert.match(adapter,/CreateChild\("CatalogScreen"\)/);
 assert.match(adapter,/CallFunc\("RetireCatalogPageRequest",completed\)/);
@@ -33,7 +34,7 @@ try{
  verify(script,phase==="diagnostic-red"?11:phase==="stage-red"?32:36,phase==="diagnostic-red"?12:phase==="stage-red"?4:0);
  if(phase!=="diagnostic-red") {
 
- writeFileSync(script,[transport,...checks,fixture("CatalogScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
+ writeFileSync(script,[probe,transport,...checks,fixture("CatalogScreenOwnerFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,19);
  const bound=transport.replace(/(not |if )CatalogPageContextCurrent\(/g,"$1m.CatalogPageContextCurrent(")
  .replace(/= (CurrentWatchScope|CurrentPortalCatalogContext)\(/g,"= m.$1(")
@@ -42,7 +43,7 @@ try{
  .replace(/not TakeCatalogPageTransport\(/g,"not m.TakeCatalogPageTransport(");
  const common=fixture("CatalogScreenOwnerFixture.brs").split("function PageTicket")[0];
  const util=read("source/ChannelUtilities.brs");
- writeFileSync(script,[bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,
+ writeFileSync(script,[probe,bound,adapter,...["TakeVodPageOwner","RetireVodPageOwner","LoadVodPage","CurrentVodPageIdentity","VodPageIdentityMatches"].map(n=>routine(home,n)),...checks,routine(util,"SafeStr"),common,
  `function IncludeStageCases() as Boolean\nreturn true\nend function`,fixture("CatalogScreenBridgeFixture.brs"),fixture("check_value.brs")].join("\n"));
  verify(script,phase==="stage-red"?11:18,phase==="stage-red"?7:0);
  if(phase==="green" || phase==="wire") {
@@ -57,7 +58,7 @@ try{
    .replace("</component>",'<script type="text/brightscript" uri="pkg:/components/FixtureCommon.brs"/><script type="text/brightscript" uri="pkg:/components/CatalogScreen.brs"/></component>');
  writeComponent("CatalogScreen.xml",testXml);
  writeComponent("CatalogScreen.brs",transport+'\nfunction GetTransportForFixture() as Dynamic\nreturn m.transportTask\nend function');
- const commonReal=[...checks,`function IncludeWireCases() as Boolean
+ const commonReal=[probe,...checks,`function IncludeWireCases() as Boolean
  return ${phase==="wire"}
 end function
 function CurrentPortalCatalogContext() as Dynamic
@@ -107,10 +108,10 @@ end sub`);
  home=scene.CreateChild("HomeProbe")
  home.CallFunc("RunCatalogChecks")
 end sub`);
- verify(main,phase==="wire"?21:11);
+ verify(main,phase==="wire"?36:11);
  // Reuse identical scene journey with a valid persisted scope/cache identity.
  writeComponent("FixtureCommon.brs",commonReal.replace("return invalid\nend function\nfunction Api_OpTask","return \"v1:"+"a".repeat(64)+"\"\nend function\nfunction Api_OpTask"));
- verify(main,phase==="wire"?21:11);
+ verify(main,phase==="wire"?36:11);
  }
  }
 } finally {rmSync(root,{recursive:true,force:true});}

@@ -1,4 +1,6 @@
 function CreateVodPageRequestOwner(ticket as Object) as Dynamic
+    trace = m.vodPageProbe
+    if trace <> invalid then trace.create = CatalogPageProbeCode(ticket.page,ticket.DoesExist("page"))
     if m.vodPageRetirementPending <> invalid
         ReleaseVodPageRequestOwner(m.vodPageRetirementPending)
         if m.vodPageRetirementPending <> invalid then return invalid
@@ -11,7 +13,13 @@ function CreateVodPageRequestOwner(ticket as Object) as Dynamic
     ticket.generation = m.vodPageRequestGeneration
     ' El transporte recibe sólo su contrato; los índices pertenecen a Home.
     transport = {sectionId:ticket.sectionId,columnId:ticket.columnId,tag:ticket.tag,page:ticket.page,scope:ticket.scope,catalogContext:ticket.catalogContext,generation:ticket.generation,cacheKey:ticket.cacheKey}
-    if owner.CallFunc("ConfigureCatalogPageRequest",transport) <> true
+    if trace <> invalid then trace.wire = CatalogPageProbeCode(transport.page,transport.DoesExist("page"))
+    configured = owner.CallFunc("ConfigureCatalogPageRequest",transport)
+    if trace <> invalid
+        trace.configure = owner.probeConfigure
+        trace.stored = owner.probeStored
+    end if
+    if configured <> true
         m.top.RemoveChild(owner)
         return invalid
     end if
@@ -38,9 +46,19 @@ end sub
 function CurrentVodPageTicket() as Dynamic
     owner = m.vodPageRequestOwner
     bound = m.vodPageRequestBinding
-    if owner = invalid or bound = invalid or not owner.IsSameNode(bound.owner) then return invalid
-    if bound.ticket.generation <> m.vodPageRequestGeneration then return invalid
+    if owner = invalid or bound = invalid then return invalid
+    trace = m.vodPageProbe
+    ownerMatches = owner.IsSameNode(bound.owner)
+    if trace <> invalid then trace.bindingOwner = ownerMatches
+    if not ownerMatches then return invalid
+    generationMismatch = bound.ticket.generation <> m.vodPageRequestGeneration
+    if trace <> invalid then trace.generation = not generationMismatch
+    if generationMismatch then return invalid
+    if trace <> invalid
+        if Type(bound.ticket) = "roAssociativeArray" then trace.getIn = CatalogPageProbeCode(bound.ticket.page,bound.ticket.DoesExist("page"))
+    end if
     ticket = {}
     ticket.Append(bound.ticket)
+    if trace <> invalid then trace.getOut = CatalogPageProbeCode(ticket.page,ticket.DoesExist("page"))
     return ticket
 end function

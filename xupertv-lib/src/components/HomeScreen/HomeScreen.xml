@@ -17,6 +17,7 @@
     <function name="ClearTemporaryCatalogCache" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VodCatalogPageProbe.brs" />
   <script type="text/brightscript" uri="pkg:/source/ClockDisplay.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/DebugStatusPresentation.brs" />
