@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green","storage-artwork-red","storage-artwork-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green","series-pair","scope","descriptor","legacy-restrictions","restriction-contract","confirmed-live","confirmed-storage-red","confirmed-storage-green","owner-red","owner-green","artwork-restart-red","artwork-restart-green","history-filter-red","history-filter-green","read-recovery-red","read-recovery-green","storage-artwork-red","storage-artwork-green","storage-artwork-conflict-red"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -31,6 +31,7 @@ assert.equal(history.split(registry).length,3);
 const code = [
   restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),readFileSync(join(source,home),"utf8")),
   ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
+  `function IncludeArtworkConflictCase() as Boolean\nreturn ${phase==="storage-artwork-green" || phase==="storage-artwork-conflict-red"}\nend function`,
   `function IncludeStorageArtworkCase() as Boolean\nreturn ${phase.startsWith("storage-artwork-")}\nend function`,
   `function IncludeHistoryReadRecoveryCase() as Boolean\nreturn ${phase.startsWith("read-recovery-")}\nend function`,
   `function IncludeHistoryFilter() as Boolean\nreturn ${phase.startsWith("history-filter-")}\nend function`,
@@ -83,9 +84,9 @@ try {
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   if(phase.startsWith("storage-artwork-")) {
-    assert.equal(marks.length,21);
+    assert.equal(marks.length,phase==="storage-artwork-red"?21:25);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
-    assert.deepEqual(failed,phase.endsWith("-red") ? ["Movie revisit retains the previous public cover","Confirmed Live revisit retains the previous public logo"] : []);
+    assert.deepEqual(failed,phase === "storage-artwork-red" ? ["Movie revisit retains the previous public cover","Confirmed Live revisit retains the previous public logo"] : phase === "storage-artwork-conflict-red" ? ["Protected matching legacy identity blocks artwork inheritance","Contradictory matching context blocks artwork inheritance"] : []);
   } else if(phase.startsWith("read-recovery-")) {
     assert.equal(marks.length,17);
     const failed=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
