@@ -175,5 +175,62 @@ sub Main()
     check_value("Retired hydration cannot restore navigation or alter playback",true,m.player.episodeNavigation.nextId=invalid and m.player.vodContentId="second")
     m.testScope="v1:"+String(64,"b")
     check_value("Another local context cannot read history or resume",true,HistoryItems().Count()=0 and ResolveExplicitVodResume(resume,"second","season")=0)
+    if IncludeBoundaryJourney() then CheckBoundaryJourney(resume)
     print "FAILURES=";m.failures
+end sub
+
+function JourneyScene() as Object
+    return m.scene
+end function
+
+function JourneySeasonDialog() as Object
+    return {serial:-1,IsSameNode:SameTask,ObserveField:ObserveTask,UnobserveField:UnobserveTask,close:false,wasClosed:false}
+end function
+
+function VodNextEpisodeMode() as String
+    return "ask"
+end function
+
+sub CheckBoundaryJourney(resume as Object)
+    ' Las mismas filas y bytes del recorrido anterior se vuelven a abrir.
+    m.testScope=resume.scope
+    m.NAV=[{id:"history"}] : m.navIdx=0 : m.region="grid"
+    m.seriesMode=false : m.player.visible=false
+    m.vodDetailItem=invalid : m.vodDetailMode=""
+    m.items=HistoryItems() : m.gridIdx=0
+    m.top.GetScene=JourneyScene : m.top.scene={dialog:invalid}
+    Select_()
+    if m.vodDetailRequestOwner <> invalid then OnVodDetailResp(Reply(m.vodDetailRequestOwner,{assetData:{contentId:"second",name:"Second"}}))
+    StartVodDetailPlayback("resume",resume)
+    owner=m.vodResumeSeasonRequest.owner
+    data={assetData:{contentId:"season",seasonNumber:1,simpleProgramList:[{contentId:"first",episodeNumber:1},{contentId:"second",episodeNumber:2}],sameSeasonSeriesList:[{contentId:"season",seasonNumber:1},{contentId:"season-two",seasonNumber:2}]}}
+    OnVodResumeSeasonResponse(Reply(owner,data))
+    check_value("Reopened last episode admits consecutive season without autoplay",true,m.player.vodContentId="second" and m.player.episodeNavigation.nextPending=true and m.player.episodeNavigation.nextSeriesId="season-two")
+    ArrangeRenderer()
+    m.vodWatchProgressLastWrite=invalid
+    ConfirmSamples(70)
+    request={epoch:m.player.episodeNavigation.epoch,contentId:"second",seriesId:"season",targetId:"",targetSeriesId:"season-two",pending:true,direction:"next"}
+    wrong={epoch:request.epoch,contentId:"second",seriesId:"season",targetId:"",targetSeriesId:"foreign",pending:true,direction:"next"}
+    check_value("Unrelated season cannot dispatch a boundary request",true,not ApplyVodEpisodeNavigation(wrong,false) and m.vodEpisodeSeasonRequest=invalid)
+    check_value("Boundary requires explicit selection of admitted season",true,ApplyVodEpisodeNavigation(request,false) and m.vodEpisodeSeasonRequest<>invalid and m.compositeRequests.Peek().args.contentId="season-two" and m.player.vodContentId="second")
+    boundary=m.vodEpisodeSeasonRequest.task
+    foreign={serial:boundary.serial+999,IsSameNode:SameTask}
+    payload={assetData:{contentId:"season-two",seasonNumber:2,simpleProgramList:[{contentId:"next-chapter",episodeNumber:1,seriesContentId:"season-two"}]}}
+    OnVodEpisodeSeasonResponse(Reply(foreign,payload))
+    check_value("Foreign owner cannot consume an outstanding boundary request",true,m.vodEpisodeSeasonRequest.task.IsSameNode(boundary) and boundary.control="RUN" and m.player.vodContentId="second")
+    OnVodEpisodeSeasonResponse(Reply(boundary,{assetData:{contentId:"wrong",seasonNumber:2,simpleProgramList:[{contentId:"next-chapter",episodeNumber:1}]}}))
+    check_value("Contradictory season retires without changing current playback",true,m.vodEpisodeSeasonRequest=invalid and boundary.control="STOP" and m.player.vodContentId="second" and ReadVodWatchPosition("second","season")=71)
+    m.top.scene.dialog=invalid
+    ApplyVodEpisodeNavigation(request,false)
+    nextOwner=m.vodEpisodeSeasonRequest.task
+    OnVodEpisodeSeasonResponse(Reply(boundary,payload))
+    OnVodEpisodeSeasonResponse(Reply(nextOwner,payload))
+    check_value("Valid retry starts exact next season and retires transport",true,nextOwner.control="STOP" and m.player.vodContentId="next-chapter" and m.player.vodSeriesContentId="season-two" and m.vodEpisodeSeasonRequest=invalid)
+    check_value("Boundary transition persists confirmed predecessor progress",72,ReadVodWatchPosition("second","season"))
+    ' Una lectura nueva del registro verifica ambas identidades de temporada.
+    raw={watchProgress:m.registry.data.watchProgress,historyScopedV1:m.registry.data.historyScopedV1}
+    m.registry={data:raw,Exists:JourneyExists,Read:JourneyRead,Write:JourneyWrite,Flush:JourneyFlush,Delete:JourneyDelete}
+    m.historyStorageRecovery=invalid
+    rows=HistoryItems()
+    check_value("A new history read retains predecessor and successor season identities",true,rows.Count()=3 and rows[0].contentId="next-chapter" and rows[0]._historySeriesContentId="season-two" and rows[1].contentId="second" and rows[1]._historySeriesContentId="season")
 end sub
