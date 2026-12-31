@@ -17,7 +17,7 @@ const code=[
   restrictionShape(read("source/ProtocolAndParentalControls.brs"),home,true),
   ...["ApplyVodSeasonData","IsAvailableVodSeasonRow","HasPlayableEpisodeId","IsLocked"].map(n=>routine(home,n)),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
-  routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),
+  routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope"),
   read("source/VodSeasonPresentation.brs"),
   read("source/VodCatalogPageData.brs"),
   ...["SeasonRowScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))

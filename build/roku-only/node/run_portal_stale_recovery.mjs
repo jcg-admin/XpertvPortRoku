@@ -15,7 +15,7 @@ const extract = (body, name) =>
 const bodies = [extract(scene, "OnSessionStale"), extract(scene, "OnRenewActive"), extract(scene, "OnRenewError"), retry];
 if (scene.includes("sub RetireOwnedPlaybackContext(")) bodies.push(extract(scene,"RetireOwnedPlaybackContext"));
 assert.ok(bodies.every(Boolean));
-if (scene.includes("BuildVerifiedWatchScope(")) bodies.push(readFileSync(join(sceneSourceRoot(sceneFile),"source/WatchPersistenceContext.brs"),"utf8"));
+if (scene.includes("BuildVerifiedWatchScope(")) bodies.push(readFileSync(join(sceneSourceRoot(sceneFile),"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8"));
 const root = mkdtempSync(join(tmpdir(), "xpr-portal-stale-recovery-"));
 try {
   const script = join(root, "Test.brs");

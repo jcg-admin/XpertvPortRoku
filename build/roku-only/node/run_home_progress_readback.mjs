@@ -16,7 +16,7 @@ try {
   writeFileSync(path,[
     ...routines("components/HomeScreen/HomeContinueWatching.brs",["RemoveHomeWatchProgress"]).map(code=>code.replace('CreateObject("roRegistrySection", "jglcustoms")',"Registry()")),
     ...routines("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
-    ...routines("source/WatchPersistenceContext.brs",["IsWatchScope"]),
+    ...routines("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
     ...["HomeProgressReadbackFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))
   ].join("\n"));
   const result=runDirectedBrs(brs,["-r",root,path],{encoding:"utf8",timeout:15000});

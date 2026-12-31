@@ -18,9 +18,9 @@ function routine(name, optional = false, text = home) {
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "IsHomeShelf", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId", "HasValidCatalogIdentity"].map(name => routine(name));
 code.push('function CurrentWatchScope() as Dynamic\nif m.fixtureNoWatchScope = true then return invalid\nif m.testScope <> invalid then return m.testScope\nreturn "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"\nend function');
-code.push(routine("IsWatchScope",false,read("source/WatchPersistenceContext.brs")));
+code.push(routine("IsWatchScope",false,read("source/WatchPersistence/WatchPersistenceContext.brs")));
 code.push('function CurrentPortalCatalogContext() as Dynamic\nif m.fixturePortalUnavailable = true then return invalid\nif m.fixturePortalContext <> invalid then return m.fixturePortalContext\nreturn "provider-fixture"\nend function');
-if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),routine("WatchContextId",false,read("source/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(read("components/HomeScreen/LiveFavorites.brs"),restrictionShape(read("source/ProtocolAndParentalControls.brs"),home),routine("WatchContextId",false,read("source/WatchPersistence/WatchPersistenceContext.brs")),routine("VodCacheArtwork",false,read("components/HomeScreen/VodMetadataCache.brs")));
 const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
 const xml = read("components/HomeScreen/HomeScreen.xml");
 const registered = xml.includes(`uri="pkg:/${viewModule}"`);

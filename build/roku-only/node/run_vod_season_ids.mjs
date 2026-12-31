@@ -43,7 +43,7 @@ const code = [
   read("components/HomeScreen/VodMetadataCache.brs"),
   helper(read("source/PortalService/PortalSessionState.brs"),"CurrentPortalCatalogContext"),
   `function IncludeMetadataProvider() as Boolean\nreturn ${mode === "metadata-cache" || mode === "metadata-cache-provider-red"}\nend function`,
-  ...["IsWatchScope","WatchContextId"].map(name => helper(read("source/WatchPersistenceContext.brs"),name)),
+  ...["IsWatchScope","WatchContextId"].map(name => helper(read("source/WatchPersistence/WatchPersistenceContext.brs"),name)),
   ...["VodRawValue","VodTextValue", "ChooseVodSynopsis", "VodSynopsisText"].map(name => helper(read("source/VodMetadataPresentation.brs"),name)),
   helper(read("source/ChannelUtilities.brs"),"SafeStr"),
   ...["VodSeasonIdsFixture.brs","check_value.brs"].map(name =>

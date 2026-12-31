@@ -7,7 +7,7 @@ export function liveCatalogCacheFunctions(source, blocks) {
         ["components/HomeScreen/HomeScreen.brs", ["ReadLiveCatalogCacheEntry", "RememberLiveCatalogCacheEntry", "StoreCatalogCacheEntry","HasPlayableEpisodeId"]],
         ["components/HomeScreen/VodMetadataCache.brs", ["VodCacheMetadataRow","VodCacheMetadataScalar","VodCacheArtwork"]],
         ["source/ProtocolAndParentalControls.brs", ["HasVodSeasonRestrictionShape"]],
-        ["source/WatchPersistenceContext.brs", ["IsWatchScope"]],
+        ["source/WatchPersistence/WatchPersistenceContext.brs", ["IsWatchScope"]],
         ["source/ChannelUtilities.brs", ["SafeStr"]]
     ];
     if (blocks.join("\n").includes("ResolveLiveCatalogAdmission(")) {

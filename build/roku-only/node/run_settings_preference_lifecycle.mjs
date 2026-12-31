@@ -23,7 +23,7 @@ try {
   const program = join(work,"probe.brs");
   const fixture = name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
   const base = [...names.map(name=>routine(screen,name)),routine(read("source/ChannelUtilities.brs"),"SafeStr"),
-    routine(read("source/VisualTheme.brs"),"Tern"),routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope")];
+    routine(read("source/VisualTheme.brs"),"Tern"),routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope")];
   function runFixture(parts) {
     writeFileSync(program,[...parts,fixture("check_value.brs")].join("\n"));
     const result=runDirectedBrs(brs,["-r",work,program],{encoding:"utf8",timeout:15000});

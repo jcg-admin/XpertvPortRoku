@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
-const context=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const context=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const utils=readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8");
 const routine=(body,name)=>body.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 const names=["LastLiveLoad","SavePendingLive",...["ReadLastLiveRows","ProjectLastLiveRecord","LastLiveRegistryMatches","RestoreLastLiveRegistry"].filter(n=>routine(home,n))];

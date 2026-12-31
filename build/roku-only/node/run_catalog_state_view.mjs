@@ -44,7 +44,7 @@ if (available && existsSync(join(source, favoritePath))) {
     [home, ["IsSeries", "IsLocked", "IsAvailableVodSeasonRow"]],
     [read(favoritePath), ["VodFavoriteKey", "VodFavoriteKind", "VodFavoriteLabel"]],
     [read("components/HomeScreen/LiveFavorites.brs"), ["LiveFavoriteRestrictionAllowed"]],
-    [read("source/WatchPersistenceContext.brs"), ["IsWatchScope"]],
+    [read("source/WatchPersistence/WatchPersistenceContext.brs"), ["IsWatchScope"]],
     [read("components/HomeScreen/HistoryDescriptor.brs"), ["HistoryDescriptorText"]],
     [read("components/HomeScreen/HomeContinueWatching.brs"), ["HomeHistoryVodContentId"]],
     [(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")), ["IsWatchProgressId"]]

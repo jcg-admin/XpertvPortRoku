@@ -76,7 +76,8 @@ de la sesión antes de authDone. El dato userId corresponde al contrato
 técnico observado, no a una cuenta administrada por XPR. La validez
 local por sí sola no prueba aceptación remota ni audibilidad.
 
-WatchPersistenceContext separa la sesión temporal de la huella opaca
+``source/WatchPersistence/WatchPersistenceContext.brs`` (junto a
+``WatchProgressStore.brs``) separa la sesión temporal de la huella opaca
 del contexto local determinado por el proveedor. CurrentWatchScope
 exige sesión técnica válida y marcador verificable; conserva el vínculo
 histórico sólo hasta una migración confirmada. Una restauración incierta

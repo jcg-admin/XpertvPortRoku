@@ -22,7 +22,7 @@ const parts=[
     routine(home,"RetireVodRetainedPauseTimer"),
     ...["OnControlChanged","QueueVodPausedSourceChoice","ResumeDeferredVodSourceChoice","SetVodPlaybackState"].map(name=>routine(player,name)),
     read("components/VideoPlayer/vod/VodRetainedPause.brs"),
-    routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),progress,
+    routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope"),progress,
     ...["CompositeVodJourneyFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8")),
 ];
 const temp=mkdtempSync(join(tmpdir(),"xpr-composite-vod-"));

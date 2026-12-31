@@ -16,12 +16,12 @@ const routine=(body,name)=>{
 const append=routine(read("components/HomeScreen/SearchCatalog.brs"),"AppendSearchRows");
 const searchSupport=[];
 if(append.includes("HasPlayableEpisodeId(")) searchSupport.push(routine(home,"HasPlayableEpisodeId"));
-if(append.includes("WatchContextId(")) searchSupport.push(routine(read("source/WatchPersistenceContext.brs"),"WatchContextId"));
+if(append.includes("WatchContextId(")) searchSupport.push(routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"WatchContextId"));
 const code=[
   restrictionShape(read("source/ProtocolAndParentalControls.brs"),home,true),
   routine(home,"IsLocked"),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
-  routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"),
+  routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope"),
   read("source/VodCatalogPageData.brs"),
   append, ...searchSupport,
   ...["CatalogRowScopeFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))

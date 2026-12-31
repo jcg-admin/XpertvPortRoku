@@ -108,10 +108,10 @@ brs_cli=$tools/brs/node_modules/brs/bin/cli.js
 printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 # Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
 portal_source=$work/portal
-mkdir -p "$portal_source/components/MainScene" "$portal_source/source/PortalService"
+mkdir -p "$portal_source/components/MainScene" "$portal_source/source/PortalService" "$portal_source/source/WatchPersistence"
 for member in components/MainScene/MainScene.brs components/MainScene/PortalRetrySchedule.brs \
     source/ChannelUtilities.brs source/PortalService/PortalSessionState.brs source/AppTitleVersionLabel.brs \
-    components/MainScene/SceneOverlayNavigation.brs source/WatchPersistenceContext.brs manifest; do
+    components/MainScene/SceneOverlayNavigation.brs source/WatchPersistence/WatchPersistenceContext.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green

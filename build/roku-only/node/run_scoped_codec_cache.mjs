@@ -19,7 +19,7 @@ const parts=[...["VodCodecKey","VodContentVersion","VodCodecForItem","VodCodecFo
     routine(read("source/ChannelUtilities.brs"),"SafeStr"),
     ...["ScopedCodecCacheTests.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))];
 for (const name of ["VodCodecScopePrefix","EnsureVodCodecCache"]) if (home.includes(`function ${name}(`) || home.includes(`sub ${name}(`)) parts.push(routine(home,name));
-parts.push(routine(read("source/WatchPersistenceContext.brs"),"IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"));
+parts.push(routine(read("source/WatchPersistence/WatchPersistenceContext.brs"),"IsWatchScope"), readFileSync(new URL("codec_scope_fixture.brs",import.meta.url),"utf8"));
 const work=mkdtempSync(join(tmpdir(),"xpr-scoped-codec-"));
 try {
     const entry=join(work,"Probe.brs");

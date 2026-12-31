@@ -50,6 +50,13 @@ VISUAL_OWNERS = {
     for name in VISUAL_COMPONENTS
 }
 
+WATCH_CONTEXT = "source/WatchPersistence/WatchPersistenceContext.brs"
+WATCH_STORE = "source/WatchPersistence/WatchProgressStore.brs"
+WATCH_CONSUMERS = {
+    WATCH_CONTEXT: {"MainScene", "LibraryRoot", "HomeScreen", "SettingsScreen", "VideoPlayer"},
+    WATCH_STORE: {"HomeScreen", "VideoPlayer"},
+}
+
 # Excepción de fuentes existente, sólo para el recurso visual de arranque.
 # Validar su procedencia no prueba que libpkg/pkg se resuelvan en Roku físico.
 
@@ -143,6 +150,16 @@ def verify_component_boundaries(revision):
                         and (owner != LIB_ROOT or path not in (script, declaration))):
                     raise ValueError(f"Misplaced or duplicate {name} component")
 
+    watch_names = {path.rsplit("/", 1)[-1].casefold() for path in WATCH_CONSUMERS}
+    for owner, table in tables.items():
+        for name in table:
+            if (name.rsplit("/", 1)[-1].casefold() in watch_names
+                    and (owner != LIB_ROOT or name not in WATCH_CONSUMERS)):
+                raise ValueError(f"Misplaced or duplicate WatchPersistence member: {name}")
+    if any(not regular(tables[LIB_ROOT], name) for name in WATCH_CONSUMERS):
+        raise ValueError("Missing global WatchPersistence member")
+    watch_consumers = {name: set() for name in WATCH_CONSUMERS}
+
     consumers = {FACTORY: [], BRIDGE_TASK + ".brs": [], CATALOG_VIEW + ".brs": [],
                  **{name: [] for name in PORTAL_PRIVATE}, **{name: [] for name in VISUAL_OWNERS},
                  **{name: [] for name in SETTINGS_PRIVATE}, **{name: [] for name in SCENE_PRIVATE}}
@@ -186,6 +203,8 @@ def verify_component_boundaries(revision):
                     counts["pkg_scripts"] += 1
                     if member in consumers:
                         consumers[member].append((owner, name))
+                    if member in watch_consumers:
+                        watch_consumers[member].add((owner, component_name))
                 for key, uri in child.attrib.items():
                     if child.tag == "script" and key == "uri":
                         continue
@@ -227,8 +246,12 @@ def verify_component_boundaries(revision):
     for private_member in PORTAL_PRIVATE:
         if consumers[private_member] != [(LIB_ROOT, PORTAL_TASK_XML)]:
             raise ValueError(f"Invalid PortalService private script consumer: {private_member}")
+    for member, expected in WATCH_CONSUMERS.items():
+        if watch_consumers[member] != {(LIB_ROOT, component) for component in expected}:
+            raise ValueError(f"Invalid WatchPersistence script consumers: {member}")
     return {
         "main_scene_boundary": "PASS",
+        "watch_persistence_boundary": "PASS",
         "settings_boundary": "PASS",
         "visual_component_boundary": "PASS",
         "portal_service_boundary": "PASS",

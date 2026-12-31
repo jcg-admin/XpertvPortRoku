@@ -7,7 +7,7 @@ import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"] = process.argv.slice(2);
 assert.ok(["red","rollback-red","guard-red","marker-save-red","readback-red","readback-green","snapshot-red","snapshot-green","green"].includes(phase));
-const actual=readFileSync(join(source,"source/WatchPersistenceContext.brs"),"utf8");
+const actual=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const pairs=["watch-v1:8:provider13:technical-one","watch-v1:8:provider13:technical-two",
   "watch-local-v1:8:provider","watch-local-v1:5:other","watch-local-v1:6:masnew"];
 const hash=pair=>"v1:"+createHash("sha256").update(pair).digest("hex");
