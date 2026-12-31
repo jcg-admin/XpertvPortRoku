@@ -50,12 +50,30 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));
 try {
   parts.push(...liveCatalogCacheFunctions(source,parts));
   parts.push(...catalogRowContextSupport(source,parts));
-  const script=join(dir,"probe.brs");writeFileSync(script,parts.join("\n"));addLivePreviewOwnerFixture(script);
-  const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
-  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
-  process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,mode==="overview-options-red"?1:overviewOptions?8:mode==="legacy-descriptor-red"?1:legacy?7:removal?20:overviewReturn?3:21);
-  if(mode==="overview-options-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,3);
-  else if(mode==="legacy-descriptor-red") assert.equal(result.stdout.match(/^FAIL /gm)?.length,6);
-  else assert.doesNotMatch(result.stdout,/^FAIL /m);
+  // Cada escenario independiente conserva su propio plazo y el total original.
+  // Los recorridos que modifican estado (reanudación y eliminación sucesiva)
+  // se ejecutan completos dentro de un mismo proceso, sin reintentos.
+  const shards = mode === "green"
+    ? [{continuation:true,rejections:false,expected:11},{continuation:false,rejections:false,expected:10}]
+    : removal
+      ? [{continuation:false,rejections:true,expected:10},{continuation:false,rejections:false,expected:10}]
+      : [{continuation:true,rejections:true,expected:mode==="overview-options-red"?1:overviewOptions?8:mode==="legacy-descriptor-red"?1:legacy?7:overviewReturn?3:21}];
+  let output="";
+  for (const shard of shards) {
+    const script=join(dir,"probe.brs");
+    const shardFunctions = [
+      `function IncludeContinueJourney() as Boolean\nreturn ${shard.continuation}\nend function`,
+      `function IncludeRemovalRejections() as Boolean\nreturn ${shard.rejections}\nend function`
+    ];
+    writeFileSync(script,[...parts,...shardFunctions].join("\n"));
+    addLivePreviewOwnerFixture(script);
+    const result=runDirectedBrs(brs,["-r",dir,script],{encoding:"utf8",timeout:15000});
+    assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+    process.stdout.write(result.stdout);
+    assert.equal(result.stdout.match(/^PASS /gm)?.length,shard.expected);
+    output += result.stdout;
+  }
+  if(mode==="overview-options-red") assert.equal(output.match(/^FAIL /gm)?.length,3);
+  else if(mode==="legacy-descriptor-red") assert.equal(output.match(/^FAIL /gm)?.length,6);
+  else assert.doesNotMatch(output,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}
