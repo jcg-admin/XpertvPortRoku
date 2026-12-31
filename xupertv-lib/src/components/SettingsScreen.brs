@@ -482,6 +482,14 @@ function RecoverScopedRemoval(reg as Object, scope as String) as Boolean
     return true
 end function
 
+function UnchangedScopedCollectionsMatch(reg as Object, plans as Object) as Boolean
+    for each plan in plans
+        if reg.Exists(plan.key) <> plan.existed then return false
+        if plan.existed and not ScopedRemovalMatches(reg,plan,plan.original) then return false
+    end for
+    return true
+end function
+
 function ClearScopedCollections(reg as Object, collections as Object, scope as Dynamic) as Boolean
     if reg = invalid or not IsWatchScope(scope) or CurrentWatchScope() <> scope then return false
     if not RecoverScopedRemoval(reg,scope) then return false
@@ -497,6 +505,11 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
         end if
     end for
     if CurrentWatchScope() <> scope then return false
+    ' Si no hay escritura, sólo confirmar la instantánea. No crear recuperación ficticia.
+    if plans.Count() = 0
+        if not UnchangedScopedCollectionsMatch(reg,unchanged) then return false
+        return CurrentWatchScope() = scope
+    end if
     m.settingsStorageRecovery = {scope:scope,plans:plans}
     accepted = true
     for each plan in plans
@@ -519,13 +532,7 @@ function ClearScopedCollections(reg as Object, collections as Object, scope as D
     if accepted
         ' Una colección que no requería escritura también pertenece al borrado.
         ' No confirmar si apareció un nuevo valor durante el intento.
-        for each plan in unchanged
-            if reg.Exists(plan.key) <> plan.existed
-                accepted = false
-            else if plan.existed and not ScopedRemovalMatches(reg,plan,plan.original)
-                accepted = false
-            end if
-        end for
+        accepted = UnchangedScopedCollectionsMatch(reg,unchanged)
     end if
     if accepted then accepted = CurrentWatchScope() = scope
     if not accepted
