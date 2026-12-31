@@ -27,5 +27,5 @@ try{
  const result=runDirectedBrs(brs,["-r",lab,entry],{encoding:"utf8",timeout:15000});
  assert.ifError(result.error); assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
  console.log(result.stdout);
- assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(24).fill("PASS"));
+ assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(26).fill("PASS"));
 }finally{rmSync(lab,{recursive:true,force:true});}

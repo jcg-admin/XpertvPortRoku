@@ -33,6 +33,8 @@ sub Main()
     m.navIdx = 1
     m.catTask = OwnedTask("columns")
     m.itemTask = OwnedTask("items")
+    m.vodPageRequestOwner = OwnedTask("page")
+    page = m.vodPageRequestOwner
     m.searchTask = OwnedTask("search")
     m.searchDlg = OwnedTask("dialog")
     m.codecProbeTask = OwnedTask("codec")
@@ -63,8 +65,8 @@ sub Main()
     m.favs = {legacy:true}
     m.registryAccesses = 0
     RetireCatalogContext()
-    check_value("All exact catalog task owners revoked and stopped", true, m.catTask = invalid and m.itemTask = invalid and m.searchTask = invalid and columns.control="STOP" and items.control="STOP" and search.control="STOP")
-    check_value("Both observations are detached per catalog task", true, columns.removed.Count()=2 and items.removed.Count()=2 and search.removed.Count()=2)
+    check_value("All exact catalog task owners revoked and stopped", true, m.catTask = invalid and m.itemTask = invalid and m.searchTask = invalid and m.vodPageRequestOwner=invalid and page.control="STOP" and columns.control="STOP" and items.control="STOP" and search.control="STOP")
+    check_value("Both observations are detached per catalog task", true, columns.removed.Count()=2 and items.removed.Count()=2 and search.removed.Count()=2 and page.removed.Count()=2)
     check_value("Search dialog callback owner retired", true, m.searchDlg=invalid and dialog.removed.Count()=3 and dialog.close=true and m.searchQuery="" and m.lastSearch=invalid)
     check_value("Grid codec owners and timer retired", true, m.codecProbeTask=invalid and m.codecResultOwner=invalid and m.codecProbeTimer=invalid and codec.control="STOP" and timer.control="stop")
     check_value("Previous account catalog caches and rows cleared", true, m.catCache.Count()=0 and m.itemCache.Count()=0 and m.catCacheOrder.Count()=0 and m.itemCacheOrder.Count()=0 and m.vodPageCache=invalid and m.vodPageCacheOrder.Count()=0 and m.items.Count()=0 and m.rawItems.Count()=0 and m.categories.Count()=0)

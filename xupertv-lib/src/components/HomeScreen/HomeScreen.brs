@@ -92,6 +92,7 @@ sub init()
     m.errorDetail = ""
     m.catTask     = invalid
     m.itemTask    = invalid
+    m.vodPageRequestOwner = invalid
     m.started = false
     m.startupActive = false
     m.startupRecord = invalid
@@ -922,7 +923,7 @@ sub MarkVodCacheRetry(key as Dynamic, page as Dynamic)
 end sub
 
 function RestoreVodPageCache(now as Integer) as Boolean
-    if m.itemTask <> invalid or m.vodPageCache = invalid then return false
+    if m.itemTask <> invalid or m.vodPageRequestOwner <> invalid or m.vodPageCache = invalid then return false
     key = CurrentVodPageCacheKey()
     if key = invalid then return false
     entry = m.vodPageCache[key]
@@ -975,53 +976,78 @@ function RestoreVodPageCache(now as Integer) as Boolean
     return true
 end function
 
+function CurrentVodPageIdentity(page as Dynamic) as Dynamic
+    if Type(page) <> "Integer" and Type(page) <> "roInt" then return invalid
+    if page < 1 then return invalid
+    if m.NAV = invalid or m.categories = invalid then return invalid
+    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() or m.catIdx < 0 or m.catIdx >= m.categories.Count() then return invalid
+    nav = m.NAV[m.navIdx]
+    cat = m.categories[m.catIdx]
+    if nav.id = "favs" or not IsVodSection(nav.id) or m.seriesMode = true then return invalid
+    if nav.id = "home" and IsHomeShelf("local") then return invalid
+    catalogContext = CurrentPortalCatalogContext()
+    if catalogContext = invalid then return invalid
+    if Type(cat.tag) <> "String" and Type(cat.tag) <> "roString" then return invalid
+    return {sectionId:nav.id,columnId:nav.vodCol,tag:cat.tag,page:page,scope:CurrentWatchScope(),catalogContext:catalogContext,cacheKey:CurrentVodPageCacheKey()}
+end function
+function VodPageIdentityMatches(ticket as Dynamic, page as Dynamic) as Boolean
+    if ticket = invalid then return false
+    current = CurrentVodPageIdentity(page)
+    if current = invalid then return false
+    return ticket.sectionId = current.sectionId and ticket.columnId = current.columnId and ticket.tag = current.tag and ticket.page = current.page and ticket.scope = current.scope and ticket.catalogContext = current.catalogContext and ticket.cacheKey = current.cacheKey
+end function
+sub RetireVodPageOwner(completed = false as Boolean)
+    owner = m.vodPageRequestOwner
+    m.vodPageRequestOwner = invalid
+    if owner = invalid then return
+    owner.UnobserveField("rawResp")
+    owner.UnobserveField("error")
+    ReleaseVodPageRequestOwner(owner,completed)
+end sub
+function TakeVodPageOwner(event as Object) as Dynamic
+    owner = m.vodPageRequestOwner
+    if not m.vodLoadingMore or owner = invalid then return invalid
+    sender = event.GetRoSGNode()
+    if sender = invalid or not owner.IsSameNode(sender) then return invalid
+    ticket = CurrentVodPageTicket()
+    RetireVodPageOwner(true)
+    if not VodPageIdentityMatches(ticket,m.pendingVodPage)
+        FinishVodPageFailure("context_changed")
+        return invalid
+    end if
+    return ticket
+end function
 sub LoadVodPage(page as Integer)
     if m.NAV[m.navIdx].id = "favs" then return
     if m.NAV[m.navIdx].id = "home" and IsHomeShelf("local") then return
+    active = CurrentVodPageTicket()
+    if m.vodLoadingMore and VodPageIdentityMatches(active,page) then return
+    RetireVodPageOwner()
     m.pendingVodPage = page
     m.vodLoadingMore = true
-    nav = m.NAV[m.navIdx]
-    cat = m.categories[m.catIdx]
-    previousTask = m.itemTask
-    m.itemTask = invalid
-    if previousTask <> invalid
-        previousTask.UnobserveField("rawResp")
-        previousTask.UnobserveField("error")
-        previousTask.control = "STOP"
-    end if
-    m.vodPageRequestKey = CurrentVodPageCacheKey()
-    m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
-    if m.itemTask = invalid
+    ticket = CurrentVodPageIdentity(page)
+    if ticket = invalid
         FinishVodPageFailure("operation_unavailable")
         return
     end if
-    pageTask = m.itemTask
-    responseObserved = pageTask.ObserveField("rawResp", "OnVodPageResp")
-    errorObserved = pageTask.ObserveField("error", "OnVodPageError")
-    if responseObserved <> true or errorObserved <> true
-        m.itemTask = invalid
-        pageTask.UnobserveField("rawResp")
-        pageTask.UnobserveField("error")
-        pageTask.control = "STOP"
+    owner = CreateVodPageRequestOwner(ticket)
+    if owner = invalid
         FinishVodPageFailure("operation_unavailable")
         return
     end if
-    pageTask.control = "RUN"
+    m.vodPageRequestOwner = owner
+    responseObserved = owner.ObserveField("rawResp","OnVodPageResp")
+    errorObserved = owner.ObserveField("error","OnVodPageError")
+    if responseObserved <> true or errorObserved <> true or owner.CallFunc("StartCatalogPageRequest") <> true
+        RetireVodPageOwner()
+        FinishVodPageFailure("operation_unavailable")
+        return
+    end if
 end sub
 sub OnVodPageResp(event as Object)
-    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
-    if not IsVodSection(m.NAV[m.navIdx].id) then return
-    cacheKey = m.vodPageRequestKey
-    contextChanged = cacheKey <> invalid and cacheKey <> CurrentVodPageCacheKey()
-    m.vodPageRequestKey = invalid
-    finishedTask = m.itemTask
-    m.itemTask = invalid
-    finishedTask.UnobserveField("rawResp")
-    finishedTask.UnobserveField("error")
-    if contextChanged
-        FinishVodPageFailure("context_changed")
-        return
-    end if
+    ticket = TakeVodPageOwner(event)
+    if ticket = invalid then return
+    cacheKey = ticket.cacheKey
     retryingPartial = m.vodRetryInFlight = true
     admission = ResolveVodPageAdmission(Api_ParseOp(event.GetData()), m.pendingVodPage, m.rawItems, m.vodTotal, retryingPartial, m.NAV[m.navIdx].id = "home")
     if admission.state = "invalid"
@@ -1064,26 +1090,14 @@ sub OnVodPageResp(event as Object)
     end if
 end sub
 sub OnVodPageError(event as Object)
-    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
-    if not IsVodSection(m.NAV[m.navIdx].id) then return
-    contextChanged = m.vodPageRequestKey <> invalid and m.vodPageRequestKey <> CurrentVodPageCacheKey()
-    m.vodPageRequestKey = invalid
-    finishedTask = m.itemTask
-    m.itemTask = invalid
-    finishedTask.UnobserveField("rawResp")
-    finishedTask.UnobserveField("error")
-    if contextChanged
-        FinishVodPageFailure("context_changed")
-        return
-    end if
+    ticket = TakeVodPageOwner(event)
+    if ticket = invalid then return
     if Api_LicenseGone(event.GetData()) then return
     FinishVodPageFailure(event.GetData())
 end sub
 sub FinishVodPageFailure(detail as Dynamic)
-    m.vodPageRequestKey = invalid
     m.vodLoadingMore = false
     m.vodRetryInFlight = false
-    m.itemTask = invalid
     if detail = "context_changed"
         ' Un resultado del ámbito retirado no autoriza conservar sus filas o cursor.
         m.vodCacheActiveKey = invalid
@@ -1118,7 +1132,7 @@ function RetryFailedVodPage() as Boolean
     if m.vodLoadingMore then return true
     m.vodRetryInFlight = true
     LoadVodPage(m.vodFailedPage)
-    if m.gridState = "empty" and m.vodLoadingMore = true and m.itemTask <> invalid
+    if m.gridState = "empty" and m.vodLoadingMore = true and m.vodPageRequestOwner <> invalid
         m.gridState = "loading"
         RenderGrid()
     else
@@ -1153,8 +1167,8 @@ sub MaybeLoadMoreVod()
 end sub
 sub LoadItemsForCurrentCategory(allowReuse = true as Boolean)
     m.liveItemsPartial = false
-    if allowReuse and m.itemTask <> invalid and m.vodPageRequestKey <> invalid
-        if m.vodPageRequestKey = CurrentVodPageCacheKey() then return
+    if allowReuse and m.vodPageRequestOwner <> invalid
+        if VodPageIdentityMatches(CurrentVodPageTicket(),m.pendingVodPage) then return
     end if
     RetireCatalogItemTask()
     m.vodCacheActiveKey = invalid
@@ -3353,12 +3367,12 @@ sub CycleVodFilter()
     VodFilterPref_Save(m.vodFilter)
     m.vodAutoFetchCount = 0
     firstPageUnresolved = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.pendingVodPage = 1 and m.rawItems.Count() = 0
-    firstPagePending = firstPageUnresolved and m.vodLoadingMore = true and m.itemTask <> invalid
+    firstPagePending = firstPageUnresolved and m.vodLoadingMore = true and m.vodPageRequestOwner <> invalid
     firstPageError = firstPageUnresolved and m.vodPage = 0 and m.gridState = "error"
     searchPending = m.NAV[m.navIdx].id = "search" and m.searchTask <> invalid and m.gridState = "loading"
     searchError = m.NAV[m.navIdx].id = "search" and m.gridState = "error" and m.gridErrorScope = "search"
     ApplyVodFilter(true)
-    retryPending = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.vodRetryInFlight = true and m.vodLoadingMore = true and m.itemTask <> invalid
+    retryPending = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.vodRetryInFlight = true and m.vodLoadingMore = true and m.vodPageRequestOwner <> invalid
     if firstPagePending or searchPending or (retryPending and m.items.Count() = 0) then m.gridState = "loading"
     if firstPageError or searchError then m.gridState = "error"
     ShowUiNotice("Filtro: " + VodFilterLabel() + " (" + m.items.Count().ToStr() + " títulos)")
@@ -4713,6 +4727,8 @@ function IsSeries(it as Object) as Boolean
     return SafeStr(it._searchResultKind) = "seriesList"
 end function
 sub OpenSeries(it as Object)
+    if m.vodPageRequestOwner <> invalid then RetireCatalogItemTask()
+    m.vodLoadingMore = false
     m.savedGrid = { items: m.items, rawItems: m.rawItems, gridIdx: m.gridIdx, rowOffset: m.rowOffset, title: m.sectionTitle.text }
     m.seriesContentId = SafeStr(it.contentId)
     m.seriesPoster    = FirstImageUrl(it)
@@ -5788,10 +5804,13 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
-    if m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
-        MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
+    if m.vodPageRequestOwner <> invalid
+        ticket = CurrentVodPageTicket()
+        if m.vodPageCache <> invalid and ticket <> invalid and m.vodLoadingMore = true
+            if ticket.cacheKey <> invalid then MarkVodCacheRetry(ticket.cacheKey, m.pendingVodPage)
+        end if
+        RetireVodPageOwner()
     end if
-    m.vodPageRequestKey = invalid
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     previousTask = m.itemTask
@@ -6084,8 +6103,9 @@ sub ChooseCat(i as Integer)
         m.homeFavoriteKind = ""
     end if
     if i <> m.catIdx and m.homeContinueDialog <> invalid then RetireHomeContinueDialog()
-    if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestKey <> invalid and m.itemTask <> invalid and m.vodLoadingMore = true
-        MarkVodCacheRetry(m.vodPageRequestKey, m.pendingVodPage)
+    if i <> m.catIdx and m.vodPageCache <> invalid and m.vodPageRequestOwner <> invalid and m.vodLoadingMore = true
+        ticket = CurrentVodPageTicket()
+        if ticket <> invalid and ticket.cacheKey <> invalid then MarkVodCacheRetry(ticket.cacheKey, m.pendingVodPage)
     end if
     cat = m.categories[i]
     if m.NAV[m.navIdx].id = "favs" and cat.favoriteKind <> invalid and i <> m.catIdx
