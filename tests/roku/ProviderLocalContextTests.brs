@@ -30,6 +30,10 @@ function MigrationWrite(key as String, value as String) as Boolean
         m.failKey = ""
         return false
     end if
+    if m.lieWriteKey = key
+        m.lieWriteKey = ""
+        return true
+    end if
     m.data[key] = value
     return true
 end function
@@ -38,6 +42,10 @@ function MigrationFlush() as Boolean
     for each attempt in m.failFlushAttempts
         if m.flushCalls = attempt then return false
     end for
+    if m.flushReplaceKey <> invalid and m.flushReplaceKey <> ""
+        m.data[m.flushReplaceKey] = m.flushReplaceValue
+        m.flushReplaceKey = ""
+    end if
     m.durable = FormatJson(m.data)
     return true
 end function
@@ -67,6 +75,9 @@ sub ResetMigrationAttempt(history as Object,favorites as Object,live as Object,p
     m.registry.failKey = ""
     m.registry.failWriteAttempts = []
     m.registry.failFlushAttempts = []
+    m.registry.lieWriteKey = ""
+    m.registry.flushReplaceKey = ""
+    m.registry.flushReplaceValue = ""
     m.registry.durable = FormatJson(m.registry.data)
 end sub
 sub Main()
@@ -268,6 +279,30 @@ sub Main()
         m.rejectSessionSave = false
         RetryCachedWatchMigration()
         check_value("Fresh runtime settles marker without repeating data writes",true,m.session.watchMigrationScope=invalid and CurrentWatchScope()=first and m.registry.writeCalls=4)
+    end if
+    if CheckMigrationReadback()
+        ResetMigrationAttempt(history,favorites,live,progress)
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        m.session = {portalCode:"provider",userId:"technical-one",watchScope:oldScope}
+        before = m.registry.durable
+        m.registry.lieWriteKey = "historyScopedV1"
+        pending = MigrateLegacyWatchContext("provider",first)
+        check_value("Unobserved migration write retains predecessor",oldScope,pending)
+        check_value("Unobserved migration write restores all original bytes",true,m.registry.durable=before and FormatJson(m.registry.data)=before)
+        check_value("Confirmed rollback releases guard",oldScope,CurrentWatchScope())
+
+        ResetMigrationAttempt(history,favorites,live,progress)
+        m.global = {HasField:MigrationGlobalHasField,SetField:MigrationGlobalSetField,AddFields:MigrationGlobalAddFields}
+        foreign = FormatJson([{scope:otherScope,contentId:"foreign",position:10}])
+        m.registry.flushReplaceKey = "watchProgress"
+        m.registry.flushReplaceValue = foreign
+        pending = MigrateLegacyWatchContext("provider",first)
+        check_value("Post-flush replacement retains predecessor",oldScope,pending)
+        check_value("Post-flush replacement is never overwritten",foreign,m.registry.data.watchProgress)
+        check_value("Post-flush conflict prevents scope access",invalid,CurrentWatchScope())
+        beforeCalls = m.registry.writeCalls
+        MigrateLegacyWatchContext("provider",first)
+        check_value("Uncertain migration cannot write again",beforeCalls,m.registry.writeCalls)
     end if
     print "FAILURES="; m.failures
 end sub

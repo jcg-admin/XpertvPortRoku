@@ -208,6 +208,32 @@ function PendingLegacyWatchMigrationScope(provider as String, nextScope as Dynam
     return previous
 end function
 
+function WatchMigrationMatches(reg as Object, key as String, expected as String) as Boolean
+    if not reg.Exists(key) then return false
+    return reg.Read(key) = expected
+end function
+
+function RestoreWatchMigration(reg as Object, attempted as Object) as Boolean
+    restored = true
+    for each plan in attempted
+        if not WatchMigrationMatches(reg, plan.key, plan.raw)
+            ' No sobrescribir datos que otro propietario modificó.
+            if not WatchMigrationMatches(reg, plan.key, plan.encoded)
+                restored = false
+            else
+                if not reg.Write(plan.key, plan.raw) then restored = false
+                if not WatchMigrationMatches(reg, plan.key, plan.raw) then restored = false
+            end if
+        end if
+    end for
+    if not restored then return false
+    if not reg.Flush() then return false
+    for each plan in attempted
+        if not WatchMigrationMatches(reg, plan.key, plan.raw) then return false
+    end for
+    return true
+end function
+
 function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, holdGuard=false as Boolean) as Dynamic
     previous = PendingLegacyWatchMigrationScope(provider, nextScope)
     if previous = invalid then return invalid
@@ -237,25 +263,37 @@ function MigrateLegacyWatchContext(provider as String, nextScope as Dynamic, hol
     if not ReserveWatchStorageGuard() then return previous
     attempted = []
     saved = true
+    conflict = false
     for each plan in plans
-        if not saved then exit for
+        ' Revalidar la representación antes de escribir: puede haber cambiado
+        ' desde que se preparó el plan de migración.
+        if not WatchMigrationMatches(reg, plan.key, plan.raw)
+            conflict = true
+            saved = false
+            exit for
+        end if
         attempted.Push(plan)
-        saved = reg.Write(plan.key,plan.encoded)
+        saved = reg.Write(plan.key, plan.encoded)
+        if saved then saved = WatchMigrationMatches(reg, plan.key, plan.encoded)
+        if not saved then exit for
     end for
     if saved then saved = reg.Flush()
+    if saved
+        for each plan in plans
+            if not WatchMigrationMatches(reg, plan.key, plan.encoded)
+                saved = false
+                conflict = true
+            end if
+        end for
+    end if
     if saved
         if not holdGuard then ReleaseWatchStorageGuard()
         return invalid
     end if
-    ' No confirmar cambios parciales: restaurar las representaciones originales.
-    restored = true
-    for each plan in attempted
-        if not reg.Write(plan.key,plan.raw) then restored = false
-    end for
-    if restored then restored = reg.Flush()
-    ' No confirmar una restauración parcial. Conservar la vinculación pendiente
-    ' para otra inicialización, sin reintentos ni acceso al registro incierto.
-    if restored then ReleaseWatchStorageGuard()
+    ' Sólo restaurar valores propios verificados. Un conflicto conserva la
+    ' exclusión compartida hasta una nueva inicialización.
+    restored = RestoreWatchMigration(reg, attempted)
+    if restored and not conflict then ReleaseWatchStorageGuard()
     return previous
 end function
 
