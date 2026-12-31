@@ -186,6 +186,24 @@ class TechnicalBuildTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "previously committed source version"):
                     verify_revision(merged, previous, "2.0.77")
 
+                # La referencia anterior no puede ocultar un retroceso más antiguo.
+                local_git("switch", "-qc", "post-regression", previous)
+                commit_version(79)
+                stale_previous = commit_version(76)
+                candidate = commit_version(77)
+                with self.subTest(history="prior rollback"):
+                    with self.assertRaisesRegex(ValueError, "previously committed source version"):
+                        verify_revision(candidate, stale_previous, "2.0.77")
+                recovered = commit_version(80)
+                self.assertEqual(verify_revision(recovered, stale_previous, "2.0.80")["version"], "2.0.80")
+
+                local_git("switch", "-qc", "anchor-regression", previous)
+                stale_previous = commit_version(73)
+                candidate = commit_version(74)
+                with self.subTest(history="anchor included"):
+                    with self.assertRaisesRegex(ValueError, "previously committed source version"):
+                        verify_revision(candidate, stale_previous, "2.0.74")
+
     def test_public_lane_and_short_revision_are_rejected_before_build(self):
         with patch.dict(os.environ, {"XPR_EXECUTION_LANE": "public"}):
             with self.assertRaisesRegex(ValueError, "private technical"):
