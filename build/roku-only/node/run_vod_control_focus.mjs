@@ -5,7 +5,7 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync,existsSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","geometry-red"].includes(phase));
+assert.ok(["green","geometry-red","first-ok-red"].includes(phase));
 const folder=join(source,"components/VideoPlayer");
 const player=readFileSync(join(folder,"VideoPlayer.brs"),"utf8");
 const path=join(folder,"VodControlFocus.brs");
@@ -33,5 +33,5 @@ try {
       }
     }
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","PASS","FAIL",...Array(12).fill("PASS")]:Array(16).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(18).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}

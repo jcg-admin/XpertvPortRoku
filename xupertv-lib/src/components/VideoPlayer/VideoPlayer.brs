@@ -3270,6 +3270,14 @@ function HandleMenuKey(key as String) as Boolean
         ClosePlayerMenu()
         return true
     end if
+    ' Play/Pausa físico conserva su contrato aunque haya un submenú abierto.
+    if key = "play" and m.osdMode = "vod"
+        pending = m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
+        TogglePlaybackPause(m.video, m.osdMode, pending, false)
+        RenderPlayerMenu()
+        return true
+    end if
+    if key = "play" then return true
     previousEpisodeAction = invalid
     if key = "OK" and m.menuSubMode = "" and m.menuRows <> invalid and m.menuCursor >= 0 and m.menuCursor < m.menuRows.Count()
         previousRow = m.menuRows[m.menuCursor]
@@ -3376,13 +3384,6 @@ function HandleMenuKey(key as String) as Boolean
     else if key = "right"
         QuickCycleRow(curRow.id, 1)
         RenderPlayerMenu()
-        return true
-    else if key = "play"
-        if m.osdMode = "vod"
-            pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
-            TogglePlaybackPause(m.video, m.osdMode, pending, false)
-            RenderPlayerMenu()
-        end if
         return true
     else if key = "OK"
         if curRow.id = "playpause"

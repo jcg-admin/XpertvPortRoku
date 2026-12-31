@@ -31,6 +31,8 @@ sub Main()
     m.vodSourceInstalled = true
     m.menuOpen = false
     check_value("Ordinary left before focus preserves existing physical route", false, HandleVodControlKey("left"))
+    check_value("First OK reveals rail without commanding playback or opening menu", true, HandleVodControlKey("OK") and m.top.nodes.vodControlHighlight.visible and m.top.transport = "" and m.menus = 0)
+    HandleVodControlKey("back")
     check_value("Up reveals and focuses pause control", true, HandleVodControlKey("up") and m.top.nodes.vodControlHighlight.visible = true and m.top.nodes.vodControlHighlight.translation[0] = 888 and m.top.nodes.vodControlHighlight.frameWidth = 280 and m.top.nodes.vodControlHighlight.frameHeight = 58)
     check_value("OK publishes existing pause transport", true, HandleVodControlKey("OK") and m.top.transport = "playpause")
     check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1176 and m.top.nodes.vodControlHighlight.frameWidth = 408)
@@ -60,7 +62,8 @@ sub Main()
     timer = {id:1,IsSameNode:TimerSame}
     m.osdTimer = timer
     HideOSD({node:timer,GetRoSGNode:TimerEventNode})
-    check_value("Inactivity retires rail focus", true, not m.top.nodes.vodControlHighlight.visible and not HandleVodControlKey("OK"))
+    check_value("Inactivity retires rail focus", true, not m.top.nodes.vodControlHighlight.visible and not m.osd.visible)
+    check_value("OK after inactivity reveals rail again without action", true, HandleVodControlKey("OK") and m.top.nodes.vodControlHighlight.visible and m.top.transport = "seekfwd" and m.menus = 1)
     m.video.state = "finished"
     check_value("Finished title cannot expose active rail", false, HandleVodControlKey("up"))
     print "FAILURES=";m.failures

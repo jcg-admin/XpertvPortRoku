@@ -16,7 +16,7 @@ function HandleVodControlKey(key as String) as Boolean
     if m.vodControlHighlight = invalid then return false
     active = m.osd.visible = true and m.vodControlHighlight.visible = true and m.vodControlIndex <> invalid
     if not active
-        if key <> "up" and key <> "down" then return false
+        if key <> "up" and key <> "down" and key <> "OK" then return false
         m.vodControlIndex = 1
     else if key = "left"
         if m.vodControlIndex > 0 then m.vodControlIndex--

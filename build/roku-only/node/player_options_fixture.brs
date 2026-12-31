@@ -73,6 +73,16 @@ sub CheckMenuPauseAdmission()
     m.video.state = "paused"
     handled = HandleMenuKey("OK")
     check_value("Menu pause row resumes an owned paused renderer", true, handled and m.video.control = "resume")
+    m.menuSubMode = "audio"
+    m.video.state = "playing" : m.video.control = "resume"
+    handled = HandleMenuKey("play")
+    check_value("Physical Play pauses owned VOD while audio submenu remains open", true, handled and m.video.control = "pause" and m.menuSubMode = "audio")
+    m.video.state = "paused" : m.video.control = "pause"
+    handled = HandleMenuKey("play")
+    check_value("Physical Play resumes owned VOD from audio submenu", true, handled and m.video.control = "resume" and m.menuSubMode = "audio")
+    m.video.state = "finished" : m.video.control = "stop"
+    handled = HandleMenuKey("play")
+    check_value("Submenu Play cannot command retired video", true, handled and m.video.control = "stop")
 end sub
 
 sub CheckTrackPanelFocus()
