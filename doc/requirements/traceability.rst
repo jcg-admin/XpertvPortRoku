@@ -3348,3 +3348,33 @@ de SearchScreen. Pública local 542/14 suites y contrato
 RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
 Admisión NOT_GRANTED; instalación, cualificación física
 y promoción NOT_RUN. CI hospedada exacta no acreditada.
+
+Verificación de cortes LAB-0038 y LAB-0039
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0038 2.0.81, bb06801c, pública local
+542 pruebas/14 suites y contrato histórico 121/121
+separado PASS, doble construcción PASS, Roku integral
+PASS 234 fases/5877 marcadores, replay histórico
+362/362 separado.
+
+LIVE-01 y QUAL-01: LAB-0039 2.0.82, 2fc89b89, propiedad
+de navegación y retorno LiveScreen, rechazo de identidad
+ambigua y conservación de fallback vacío. Pública local
+544 pruebas/14 suites y contrato histórico 121/121
+separado PASS, doble construcción PASS, Roku integral
+PASS 235 fases/5921 marcadores, replay histórico
+362/362 separado. No sumar poblaciones.
+
+CAT-02, SER-01 y QUAL-01: LAB-0040 2.0.83, 0940a60d,
+propiedad del transporte detalle VOD y temporadas en
+VodDetailScreen, retiro definitivo de propietario
+rechazado; corrección de dobles históricos de navegación
+sin alterar expectativas. Pública local 546 pruebas/14
+suites y contrato histórico 121/121 separado PASS.
+Construcción y QA Roku integral exactas en ejecución.
+
+RTM VISTA PREVIA, H01–H38, 27 etiquetas y 19 claves intactos.
+Admisión NOT_GRANTED; instalación, cualificación física
+y promoción NOT_RUN. No se acredita CI hospedada exacta
+ni aceptación funcional; fallos históricos preservados.
