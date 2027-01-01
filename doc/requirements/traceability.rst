@@ -4320,3 +4320,29 @@ bd0f5d29/07a240f4 CI Roku local, entrada11/11 PASS.
 ZIP y físico pendientes. No atribuir cambios al
 ZIP 2.0.100 ni sumar poblaciones. RTM VISTA PREVIA;
 P0 abierto, sin aceptación ni promoción.
+
+Retención LAB-0058 y verificación de banda de pistas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+QUAL-01: LAB-0058 2.0.101, fuente 188afe8a, doble
+build privado PASS, SHA
+``5d693cae4f99e82927b2a66791612c8b029183a7cdcfd47129539ec159f6ac33``,
+pública local PASS; Roku integral FAIL badge-green
+por arnés de cuatro filas en banda de tres. HOLD/no
+entregar. 0f8bacdb sólo arnés: Down desplaza ventana,
+preserva negativos y no aplica pista, RED16P/1F
+GREEN17/17. No sustituir FAIL original.
+
+UX-02/05, SET-01 y CAT-01: rail Home visible en
+Ajustes (2f35079b, 46/46), ficha VOD normal
+(d794dba1, 9/9) con selección/retorno y retiro antes
+de navegar; video nativo retenido conserva excepción
+y coordenadas. 188afe8a control CI de ficha.
+Referencias oficiales Roku de foco, Video y teclado
+consultadas, no acreditar aspecto físico ni lectura
+del documento privado de Dirección.
+
+LAB-0059 2.0.102, 0c256076, campañas completas en
+curso y construcción pendiente. P0 físico abierto,
+RTM VISTA PREVIA y aceptación no otorgada; no
+modificar artefactos ni fallas históricas.

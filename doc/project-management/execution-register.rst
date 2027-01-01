@@ -2815,3 +2815,43 @@ sin cruce de contexto; Video/SceneGraph y Persistence
 revalidan siguiente, dock/rail e Historial por separado.
 RTM VISTA PREVIA, prioridades y claves conservadas,
 sin aceptación física, publicación ni promoción.
+
+Retención LAB-0058 y disposición del candidato sucesor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0058, versión 2.0.101, corte exacto
+``188afe8ab07616d14016b6f0cc2812189bfa5eba``, doble
+construcción privada PASS, SHA-256 ZIP
+``5d693cae4f99e82927b2a66791612c8b029183a7cdcfd47129539ec159f6ac33``.
+Verificación pública local PASS, campaña Roku integral
+FAIL en run_player_options badge-green: el arnés esperaba
+cuatro filas simultáneas en una banda de tres. HOLD/no
+entregar; preservar artefacto, recibos y FAIL histórico.
+
+0f8bacdb corrige sólo el arnés mediante navegación Down
+real para revelar fila no disponible al desplazar ventana,
+conserva comprobación inicial y pendiente/confirmada,
+rechaza indicador activo falso y verifica que no se
+aplica pista. RED 16 PASS/1 FAIL, GREEN17/17;
+no modifica fuente productiva ni debilita el contrato.
+
+El corte retenido incluye 2f35079b, Ajustes conserva
+rail Home y refluye panel en viewport de contenido
+(46/46 dirigidos), y d794dba1, ficha VOD normal
+uniforme con rail, retorno de foco y retiro antes de
+navegar (9/9 dirigidos). El video nativo retenido y
+sus coordenadas conservan excepción; no imponer rail
+sobre video ni alterar selección vigente. 188afe8a
+incorpora control de ficha al carril Roku. Son pruebas
+locales separadas, no inspección visual física. Se
+consultaron las referencias oficiales Roku de foco,
+Video y teclado para orientar estos contratos;
+no se acredita lectura del documento privado de
+Dirección en esta ejecución.
+
+LAB-0059 2.0.102, nuevo corte
+``0c256076afbcce6eb465dc07de24ad89ec018101``, campañas
+pública y Roku integral exactas en curso, construcción
+pendiente al registrar. P0 físico abierto, RTM VISTA
+PREVIA, admisión/aceptación no otorgadas; no trasladar
+resultados ni alterar LAB-0058 o fallas anteriores.
