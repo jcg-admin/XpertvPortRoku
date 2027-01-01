@@ -4275,6 +4275,11 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.content.visible = true
     m.rail.visible = true
     if restoreFocus then m.top.SetFocus(true)
+    if m.vodRelatedGridFocusPending <> invalid
+        relatedKey = m.vodRelatedGridFocusPending
+        m.vodRelatedGridFocusPending = invalid
+        if restoreFocus and relatedKey = CurrentVodPageCacheKey() then RenderGrid()
+    end if
     if restoreFocus and m.homeOverviewReturn <> invalid
         if RestoreHomeOverview() then return
     end if
@@ -4502,6 +4507,13 @@ sub RenderVodPlayableDetail(g as Object)
         resume = MovieDetailResume(item)
     end if
     m.vodMovieResumeOffer = resume
+    relatedRows = invalid
+    if m.vodDetailMode = "movie" and (m.vodCacheActiveKey <> invalid or m.vodDetailRegion = "related")
+        relatedRows = CurrentVodRelatedMovies()
+        if m.vodDetailRegion = "related"
+            if RelatedMovieFocusIndex(relatedRows) < 0 then ReturnFromRelatedMovieFocus()
+        end if
+    end if
     if m.vodDetailRegion = "favorite" and CurrentVodDetailFavorite() = invalid
         m.vodDetailRegion = "play"
         if resume <> invalid then m.vodDetailRegion = "restart"
@@ -4588,6 +4600,7 @@ sub RenderVodPlayableDetail(g as Object)
         if m.vodDetailRailFocused = true then hint.text = "→ Volver a la ficha · OK Elegir sección"
     end if
     m.vodResumeHint = hint
+    if relatedRows <> invalid then RenderRelatedMovieStrip(g, relatedRows)
 end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
@@ -5181,6 +5194,11 @@ function HandleVodDetailKey(key as String) as Boolean
         return true
     end if
     if m.vodDetailRailFocused <> true
+        if m.vodDetailMode = "movie" and (m.vodCacheActiveKey <> invalid or m.vodDetailRegion = "related")
+            if m.vodDetailRegion = "related" or key = "down"
+                if HandleRelatedMovieKey(key) then return true
+            end if
+        end if
         if m.vodDetailMode = "series" and m.vodDetailRegion = "series_resume"
             if key = "OK"
                 ApplySeriesResumeAction()

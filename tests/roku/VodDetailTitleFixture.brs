@@ -1,5 +1,10 @@
 sub Main()
     m.failures = 0
+    if IncludeRelatedMovies()
+        CheckRelatedMovies()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeTechnicalSeasonLabels()
         CheckTechnicalSeasonLabels()
         print "FAILURES=";m.failures
@@ -1135,3 +1140,138 @@ sub CheckSeriesResumeAction()
     RenderVodDetail()
     check_value("Protected saved episodes do not offer a resume action",invalid,FixtureMovieNode("vodSeriesResumeAction"))
 end sub
+
+
+sub CheckRelatedMovies()
+    scope=CurrentWatchScope()
+    m.fixtureFavoriteContext="related-provider"
+    m.vodDetailMode="movie" : m.vodDetailRegion="play"
+    m.vodDetailLoading=false : m.vodErrorActive=false
+    m.vodDetailContextRetired=false : m.vodSynopsisExpanded=false
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.content={visible:false} : m.rail={visible:true}
+    m.watchRegistry={raw:"[]",reads:0,Exists:WatchExists,Read:WatchRead}
+    m.NAV=[{id:"vod",vodCol:76177}]
+    m.navIdx=0 : m.catIdx=0 : m.categories=[{tag:"all",name:"Todos"}]
+    m.gridState="ready" : m.gridIdx=0 : m.rowOffset=0
+    root={contentId:"root",name:"Current film",programType:"movie",genres:"Drama, Action",resolution:String(60,"R")}
+    action={contentId:"action",name:"Action film",programType:"movie",genre:"Acción"}
+    drama={contentId:"drama",name:"Drama film",programType:"movie",genres:["Drama"]}
+    unrelated={contentId:"other",name:"Other",programType:"movie",genre:"Comedy"}
+    locked={contentId:"locked",name:"Locked",programType:"movie",genre:"Drama",isLock:true}
+    category={contentId:"category",name:"Category only",programType:"movie",categoryName:"Drama"}
+    ambiguous={contentId:"duplicate",name:"Duplicate",programType:"movie",genre:"Drama"}
+    series={contentId:"series",name:"Series",programType:"teleplay",genre:"Drama"}
+    foreign={contentId:"foreign",name:"Foreign",programType:"movie",genre:"Drama",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+    m.rawItems=[root,action,drama,unrelated,locked,category,ambiguous,{contentId:"duplicate",name:"Duplicate again",programType:"movie",genre:"Drama"},series,foreign]
+    m.items=m.rawItems
+    m.vodDetailItem=root
+    m.vodPageCache={}
+    key=FormatJson([scope,m.fixtureFavoriteContext,"vod",76177,"all"])
+    m.vodPageCache[key]={key:key,storedAt:CreateObject("roDateTime").AsSeconds(),rowsJson:FormatJson(m.rawItems)}
+    m.vodCacheActiveKey=key
+    m.playRequests=0 : m.relatedOpens=0 : m.closeRequests=0
+    RenderVodDetail()
+    heading=FixtureMovieNode("vodRelatedHeading")
+    first=FixtureMovieNode("vodRelatedCard0")
+    second=FixtureMovieNode("vodRelatedCard1")
+    present=heading<>invalid and first<>invalid and second<>invalid
+    labels=false
+    if present then labels=heading.text="Del mismo género · catálogo cargado" and first.text="Action film" and second.text="Drama film" and FixtureMovieNode("vodRelatedCard2")=invalid
+    check_value("Only explicitly related public unique loaded films appear",true,labels)
+    bounds=false
+    if present then bounds=first.translation[0]>=936 and first.translation[1]>=572 and second.translation[0]+second.width<=1768 and second.translation[1]+second.height<=1000
+    check_value("Related cards remain below panorama away from left actions",true,bounds)
+    overlap=false : badgeExtendsRight=false
+    if heading<>invalid
+        for each child in m.vodDetailOverlay.children
+            if child.translation<>invalid and child.width<>invalid and child.height<>invalid
+                if child.translation[1]=639 or child.translation[1]=640
+                    if child.translation[0]+child.width>936 then badgeExtendsRight=true
+                    if child.translation[0]<heading.translation[0]+heading.width and child.translation[0]+child.width>heading.translation[0] and child.translation[1]<heading.translation[1]+heading.height and child.translation[1]+child.height>heading.translation[1] then overlap=true
+                end if
+            end if
+        end for
+    end if
+    check_value("Related heading stays below the widest real technical badges",true,badgeExtendsRight and not overlap)
+    HandleVodDetailKey("down")
+    entered=m.vodDetailRegion="related"
+    check_value("Down enters related without playback",true,entered and m.playRequests=0)
+    if entered then HandleVodDetailKey("right")
+    check_value("Right moves actual related focus without playback",true,entered and FixtureMovieNode("vodRelatedFocus1")<>invalid and m.playRequests=0)
+    if entered then HandleVodDetailKey("back")
+    check_value("Back returns to the originating action without closing detail",true,entered and m.vodDetailRegion="play" and m.closeRequests=0)
+    HandleVodDetailKey("down")
+    if m.vodDetailRegion="related" then HandleVodDetailKey("OK")
+    check_value("OK opens the exact related movie and restores its catalog focus",true,m.relatedOpens=1 and m.relatedOpenedId="action" and m.gridIdx=1 and m.playRequests=0)
+    HandleVodDetailKey("back")
+    check_value("Real detail close restores the selected catalog grid",true,m.vodDetailMode="" and m.content.visible and m.rail.visible and m.relatedGridRenderedIndex=1 and m.vodRelatedGridFocusPending=invalid)
+    m.vodDetailMode="movie" : m.vodDetailContextRetired=false
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.vodDetailItem=root : m.gridIdx=0 : m.vodDetailRegion="play"
+    RenderVodDetail()
+    HandleVodDetailKey("down")
+    m.fixtureFavoriteContext="replacement-provider"
+    if m.vodDetailRegion="related" then HandleVodDetailKey("OK")
+    check_value("A retired technical owner cannot open a related movie",1,m.relatedOpens)
+    RenderVodDetail()
+    check_value("Retired context hides the related strip",invalid,FixtureMovieNode("vodRelatedHeading"))
+    m.fixtureFavoriteContext="related-provider"
+    m.vodDetailRegion="play" : m.vodRetainedDetail={phase:"paused",previewRect:[936,104,832,468]}
+    RenderVodDetail()
+    check_value("Retained mini playback never presents related controls",invalid,FixtureMovieNode("vodRelatedHeading"))
+    m.vodRetainedDetail=invalid
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.rawItems=[root,{contentId:"action",name:"Action film",programType:"movie",genre:"Acción",isLock:true},drama]
+    RenderVodDetail()
+    remaining=FixtureMovieNode("vodRelatedCard0")
+    check_value("Retired raw restriction cannot survive in a visible candidate",true,remaining<>invalid and remaining.text="Drama film" and FixtureMovieNode("vodRelatedCard1")=invalid)
+    m.vodCacheActiveKey=invalid
+    RenderVodDetail()
+    check_value("Missing confirmed catalog owner hides the related strip",invalid,FixtureMovieNode("vodRelatedHeading"))
+end sub
+
+sub OpenVodDetail(item as Object)
+    m.relatedOpens++
+    m.relatedOpenedId=item.contentId
+    m.vodDetailItem=item
+end sub
+function GRID_COLS() as Integer
+    return 6
+end function
+function VisRows() as Integer
+    return 2
+end function
+
+sub RetireVodResumeSeason()
+end sub
+sub ClosePlayer(restoreFocus=true as Boolean)
+end sub
+sub RetireEpisodePosterArtwork()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailTask()
+end sub
+function RestoreHomeOverview() as Boolean
+    return false
+end function
+sub LoadHomeContinueShelf()
+end sub
+sub LoadHomeRecentShelf()
+end sub
+sub RenderGrid()
+    m.relatedGridRenderedIndex=m.gridIdx
+end sub
+
+function Hardware_CodecFromMetadata(data as Dynamic) as String
+    return "H.265/HEVC"
+end function
+function Hardware_CodecSupported(info as Dynamic, codec as String) as Boolean
+    return false
+end function
+function VodAudioForItem(item as Object,data as Dynamic) as String
+    return String(60,"A")
+end function
