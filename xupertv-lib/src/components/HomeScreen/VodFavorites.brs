@@ -176,3 +176,82 @@ function IsVodFavoriteArtwork(value as Dynamic) as Boolean
     end for
     return true
 end function
+
+function CurrentVodDetailFavorite() as Dynamic
+    if m.vodDetailMode <> "movie" and m.vodDetailMode <> "series" then return invalid
+    if m.vodDetailLoading = true or m.vodDetailContextRetired = true or m.vodErrorActive = true then return invalid
+    if m.vodDetailPinGrant <> invalid or m.vodRetainedDetail <> invalid or m.vodSeasonRequest <> invalid then return invalid
+    if m.top.visible <> true or m.vodDetailOverlay = invalid or m.vodDetailOverlay.visible <> true then return invalid
+    scope = CurrentWatchScope()
+    context = CurrentPortalCatalogContext()
+    origin = m.vodDetailViewContext
+    if not IsWatchScope(scope) or m.favoritesPersistenceSuspended = true or m.favoritesScope <> scope then return invalid
+    if Type(origin) <> "roAssociativeArray" or context = invalid then return invalid
+    if origin.scope <> scope or origin.catalogContext <> context then return invalid
+    if m.categories <> invalid and m.catIdx <> invalid
+        if m.catIdx >= 0 and m.catIdx < m.categories.Count()
+            if IsCatAdult(m.categories[m.catIdx]) then return invalid
+        end if
+    end if
+    item = m.vodDetailItem
+    if m.vodDetailMode = "series" then item = m.vodDetailSeries
+    if Type(item) <> "roAssociativeArray" then return invalid
+    if Type(m.vodDetailData) = "roAssociativeArray"
+        if not LiveFavoriteRestrictionAllowed(m.vodDetailData) then return invalid
+    end if
+    if VodFavoriteKind(item) <> m.vodDetailMode then return invalid
+    key = VodFavoriteKey(item)
+    if key = "" then return invalid
+    action = "Agregar a Favoritos"
+    if m.vodFavs <> invalid and m.vodFavs[key] <> invalid then action = "Quitar de Favoritos"
+    return {item:item,key:key,scope:scope,context:context,label:action}
+end function
+
+function RenderVodDetailFavorite(g as Object,x as Integer,y as Integer,w as Integer,h as Integer) as Boolean
+    owner = CurrentVodDetailFavorite()
+    if owner = invalid then return false
+    focused = m.vodDetailRegion = "favorite" and m.vodDetailRailFocused <> true
+    surface = g.CreateChild("Rectangle")
+    surface.translation = [x,y] : surface.width = w : surface.height = h
+    surface.color = Tern(focused,THEME_ACCENT(),"0x101F38E8")
+    if focused
+        frame = g.CreateChild("FocusFrame")
+        frame.translation = surface.translation : frame.frameWidth = w : frame.frameHeight = h
+    end if
+    label = g.CreateChild("Label")
+    label.id = "vodDetailFavoriteLabel"
+    label.translation = surface.translation : label.width = w : label.height = h
+    label.text = owner.label : label.font = ThemeFont(22,true) : label.color = THEME_TEXT()
+    label.horizAlign = "center" : label.vertAlign = "center"
+    failure = m.vodDetailFavoriteFailure
+    if failure <> invalid and failure.key = owner.key and failure.scope = owner.scope and failure.context = owner.context
+        notice = g.CreateChild("Label")
+        notice.translation = [x+w+16,y] : notice.width = 420 : notice.height = h
+        notice.text = "No se pudo guardar. OK para reintentar."
+        notice.font = ThemeFont(16,false) : notice.color = THEME_MUTED()
+        notice.wrap = true : notice.vertAlign = "center"
+    end if
+    return true
+end function
+
+sub ApplyVodDetailFavorite()
+    owner = CurrentVodDetailFavorite()
+    if owner = invalid
+        m.vodDetailRegion = Tern(m.vodDetailMode = "series","seasons","play")
+        RenderVodDetail()
+        return
+    end if
+    outcome = ToggleVodFavorite(owner.item)
+    m.vodDetailFavoriteFailure = invalid
+    if outcome = "error"
+        m.vodDetailFavoriteFailure = {key:owner.key,scope:owner.scope,context:owner.context}
+    else
+        m.tileGridSignature = ""
+        if m.NAV <> invalid
+            if IsVodFavoriteShelf() then LoadFavoriteShelf()
+            if IsHomeShelf("favorites") then LoadHomeFavoriteShelf()
+        end if
+        RefreshFavCategoryLabel()
+    end if
+    RenderVodDetail()
+end sub

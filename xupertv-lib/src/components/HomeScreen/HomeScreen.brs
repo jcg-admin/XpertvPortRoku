@@ -4506,13 +4506,19 @@ sub RenderVodPlayableDetail(g as Object)
     play.text = "Reproducir" : play.font = ThemeFont(24, true) : play.color = "0xFFFFFFFF"
     if m.vodRetainedDetail <> invalid or resume <> invalid then play.text = "Continuar"
     play.horizAlign = "center" : play.vertAlign = "center"
+    favoriteShown = false
+    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,920,820,380,72)
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
     if resume <> invalid then hint.text = "OK Elegir continuar o reiniciar · Atrás Regresar"
     if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
+    if favoriteShown
+        hint.text += " · → Favoritos"
+        if m.vodDetailRegion = "favorite" then hint.text = "OK Confirmar · ← Reproducir · Atrás Regresar"
+    end if
     if m.rail <> invalid and m.rail.visible = true and m.vodRetainedDetail = invalid
-        hint.text = "← Menú · " + hint.text
+        if m.vodDetailRegion <> "favorite" then hint.text = "← Menú · " + hint.text
         if m.vodDetailRailFocused = true then hint.text = "→ Volver a la ficha · OK Elegir sección"
     end if
     m.vodResumeHint = hint
@@ -4549,9 +4555,15 @@ sub RenderVodSeriesDetail(g as Object)
         readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
     end if
     AddVodTechnicalTags(g, item, data, 410, 420)
+    favoriteShown = false
+    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,380,48)
     seasonsTitle = g.CreateChild("Label")
-    seasonsTitle.translation = [104, 520] : seasonsTitle.width = 330 : seasonsTitle.height = 40
+    seasonsTitle.translation = [104, 520] : seasonsTitle.width = 600 : seasonsTitle.height = 40
     seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_ACCENT_LT()
+    if favoriteShown
+        seasonsTitle.text += " · ↑ Favoritos"
+        if m.vodDetailRegion = "favorite" then seasonsTitle.text = "TEMPORADAS · ↓ Volver"
+    end if
     episodesTitle = g.CreateChild("Label")
     episodesTitle.translation = [104, 632] : episodesTitle.width = 1606 : episodesTitle.height = 40
     episodesTitle.text = "EPISODIOS" : episodesTitle.font = ThemeFont(20, true) : episodesTitle.color = THEME_ACCENT_LT()
@@ -5070,6 +5082,32 @@ function HandleVodDetailKey(key as String) as Boolean
         ' ScrollableText es el dueño nativo del desplazamiento.
         if key = "up" or key = "down" then return false
         return true
+    end if
+    if m.vodDetailRailFocused <> true
+        if m.vodDetailRegion = "favorite"
+            if key = "OK"
+                if m.favoritesScope <> invalid
+                    ApplyVodDetailFavorite()
+                else
+                    m.vodDetailRegion = Tern(m.vodDetailMode = "series","seasons","play")
+                    RenderVodDetail()
+                end if
+            else if (key = "left" and m.vodDetailMode = "movie") or (key = "down" and m.vodDetailMode = "series")
+                m.vodDetailRegion = Tern(m.vodDetailMode = "series","seasons","play")
+                RenderVodDetail()
+            else if key = "back"
+                CloseVodDetail()
+            end if
+            return true
+        end if
+        seekFavorite = (m.vodDetailMode = "movie" and m.vodDetailRegion = "play" and key = "right") or (m.vodDetailMode = "series" and m.vodDetailRegion = "seasons" and key = "up")
+        if seekFavorite and m.favoritesScope <> invalid
+            if CurrentVodDetailFavorite() <> invalid
+                m.vodDetailRegion = "favorite"
+                RenderVodDetail()
+                return true
+            end if
+        end if
     end if
     if m.rail <> invalid and m.rail.visible = true and m.NAV <> invalid and m.vodRetainedDetail = invalid
         if m.vodDetailRailFocused = true
