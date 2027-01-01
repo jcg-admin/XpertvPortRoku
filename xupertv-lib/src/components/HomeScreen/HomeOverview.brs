@@ -212,6 +212,31 @@ sub MoveHomeOverview(direction as String)
     RenderGrid()
 end sub
 
+function HomeOverviewHeroArtwork(item as Object, scope as String) as Object
+    ' Reutilizar sólo una ficha ya admitida; no iniciar transporte ni
+    ' confundir la identidad de un episodio con la de otra temporada.
+    if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return item
+    context = CurrentPortalCatalogContext()
+    if context = invalid or m.vodMetadataScope <> scope or m.vodMetadataCache = invalid then return item
+    kind = VodFavoriteKind(item)
+    if kind = "" or item._historySeriesMode = true then return item
+    contentId = HomeHistoryVodContentId(item)
+    itemType = Tern(kind = "series","0","1")
+    if kind = "movie" and (SafeStr(item.type) = "0" or SafeStr(item.type) = "1") then itemType = SafeStr(item.type)
+    key = VodMetadataCacheKey("detail",item,contentId,itemType)
+    if key = invalid then return item
+    detail = ReadVodMetadataCache(key)
+    if Type(detail) <> "roAssociativeArray" then return item
+    if HomeHistoryVodContentId(detail) <> contentId or not IsAvailableVodSeasonRow(detail) then return item
+    if scope <> CurrentWatchScope() or context <> CurrentPortalCatalogContext() then return item
+    for each uri in ImageUrlsForItem(VodPanoramicSources(detail))
+        if IsVodFavoriteArtwork(uri) and IsSafeArtworkHost(UrlHost(uri))
+            return {name:item.name,posterUrl:uri}
+        end if
+    end for
+    return item
+end function
+
 sub RenderHomeOverviewHero(group as Object, label as String, item as Object, cardStep as Integer)
     ' Banda editorial, no un segundo elemento navegable. El foco y OK
     ' siguen perteneciendo únicamente a las tarjetas reales de las filas.
@@ -258,7 +283,9 @@ sub RenderHomeOverview()
     end for
     cardStep = TILE_W()+GRID_GAP()
     if m.railExtraContentWidth <> invalid then cardStep += Int(m.railExtraContentWidth/(GRID_COLS()-1))
-    stamp = FormatJson([owner.scope,cardStep,viewport])
+    heroArtwork = invalid
+    if viewport.Count() > 0 and viewport[0].cards.Count() > 0 then heroArtwork = HomeOverviewHeroArtwork(viewport[0].cards[0].artworkItem,owner.scope)
+    stamp = FormatJson([owner.scope,cardStep,viewport,FormatJson(heroArtwork)])
     if m.homeOverviewRenderStamp = stamp and m.homeOverviewRendered <> invalid
         for each visual in m.homeOverviewRendered
             visual.frame.visible = m.region = "grid" and visual.row = owner.rowIndex and visual.card = owner.cardIndex
@@ -277,7 +304,7 @@ sub RenderHomeOverview()
         group.translation = [0,rowOrigin]
         rowTop = 190
         if projected.index = owner.topRow and projected.cards.Count() > 0
-            RenderHomeOverviewHero(group, projected.label, projected.cards[0].artworkItem, cardStep)
+            RenderHomeOverviewHero(group, projected.label, heroArtwork, cardStep)
         else
             group.translation = [0,rowOrigin+rowTop]
             rowTop = 0

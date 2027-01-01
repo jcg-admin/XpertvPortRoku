@@ -966,7 +966,57 @@ sub ExerciseHomeOverview()
     check_value("Retired overview scope never opens prior content",true,valid)
     if CheckOverviewHero()
         check_value("Empty replacement scope removes previous hero and focus",true,m.gridArea.children.Count()=0 and m.region="cats")
+        ExerciseOverviewPanorama()
     end if
+end sub
+
+function CurrentOverviewHeroArtwork() as Dynamic
+    if m.gridArea.children.Count() = 0 then return invalid
+    for each visual in m.gridArea.children[0].children
+        if visual.id="homeOverviewHeroArtwork" then return visual.fixturePosterUrl
+    end for
+    return invalid
+end function
+
+sub ExerciseOverviewPanorama()
+    scope="v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    other="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    m.scope=scope : m.region="grid" : m.homeOverview=invalid
+    portrait="https://fixture.invalid/portrait.png"
+    panorama="https://fixture.invalid/panorama.png"
+    m.fixtureHistory=[{_historyScope:scope,_historyKind:"vod",contentId:"film",name:"Film",posterUrl:portrait}]
+    m.fixtureProgress=[{scope:scope,contentId:"film",seriesId:"",position:12}]
+    LoadCategoriesForSection()
+    item=m.homeOverview.rows[0].cards[0].item
+    key=VodMetadataCacheKey("detail",item,"film","1")
+    now=CreateObject("roDateTime").AsSeconds()
+    detail={contentId:"film",backdropUrl:panorama,posterUrl:portrait}
+    m.vodMetadataCache=[{scope:scope,key:key,at:now,data:FormatJson(detail)}]
+    RenderGrid()
+    check_value("Hero uses an explicit panoramic field from the exact fresh detail",panorama,CurrentOverviewHeroArtwork())
+    check_value("Panorama never alters the navigable card or saved history",true,item.posterUrl=portrait and m.fixtureHistory[0].posterUrl=portrait and m.tunes=1)
+    m.vodMetadataCache[0].scope=other
+    RenderGrid()
+    check_value("Foreign detail cache falls back to its own portrait",portrait,CurrentOverviewHeroArtwork())
+    m.vodMetadataCache[0].scope=scope
+    m.vodMetadataCache[0].at=now-121
+    RenderGrid()
+    check_value("Expired hero panorama returns to its own portrait",portrait,CurrentOverviewHeroArtwork())
+    m.vodMetadataCache[0].at=now
+    detail.contentId="different"
+    m.vodMetadataCache[0].data=FormatJson(detail)
+    RenderGrid()
+    check_value("Contradictory detail identity cannot supply the hero",portrait,CurrentOverviewHeroArtwork())
+    detail.contentId="film"
+    detail.backdropUrl=panorama+"?sig=synthetic"
+    m.vodMetadataCache[0].data=FormatJson(detail)
+    RenderGrid()
+    check_value("Signed panorama is not reused as homepage artwork",portrait,CurrentOverviewHeroArtwork())
+    detail.backdropUrl=panorama
+    detail.restricted=true
+    m.vodMetadataCache[0].data=FormatJson(detail)
+    RenderGrid()
+    check_value("Protected detail cannot supply homepage art",portrait,CurrentOverviewHeroArtwork())
 end sub
 
 sub ExerciseOverviewReads()
