@@ -4800,3 +4800,12 @@ y el replay histórico separado 362/362. La revisión técnica no equivale
 a cualificación física ni autorización de instalación o promoción.
 Mantener PHYSICAL_QUALIFICATION_PENDING para la experiencia real.
 El corte posterior no modifica el artefacto anterior.
+
+Verificación técnica del corte intermedio
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0065 / 2.0.108, corte 3efc94fbea42263d29e0ab485d855b650515dc99:
+pública PASS, Roku local PASS (316 fases), replay 362/362 separado y
+doble construcción privada idéntica. El SHA-256 del ZIP es
+0d07b671f629401230dc0fadc4dd472f9a25a02e8c6741727140263c105d2477.
+La cualificación física continúa pendiente; no se concede aceptación.

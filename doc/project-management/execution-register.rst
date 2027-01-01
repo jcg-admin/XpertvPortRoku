@@ -3158,6 +3158,19 @@ Entrega técnica de LAB-0064
 Dirección recibió el candidato técnico 2.0.107 del corte 7e465161.
 Se verificaron el ZIP y recibo reproducibles, la biblioteca embebida y
 los controles locales; la evidencia se conserva en custodia privada.
-Git y la CI hospedada no se publicaron. La instalación, cualificación
+No se publicó el código en Git ni se ejecutó la CI hospedada. La instalación, cualificación
 física, aceptación y promoción siguen separadas. El siguiente corte
 continúa pistas, Historial, Ajustes y gobernanza sin alterar el anterior.
+
+Construcción técnica de LAB-0065
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte 3efc94fbea42263d29e0ab485d855b650515dc99 produjo la versión
+2.0.108 del Modelo B en dos construcciones privadas idénticas. La
+campaña pública y la campaña Roku local pasaron; 316 fases y replay
+histórico 362/362 son poblaciones distintas. El SHA-256 del ZIP es
+0d07b671f629401230dc0fadc4dd472f9a25a02e8c6741727140263c105d2477.
+
+No hubo publicación Git, instalación, aceptación física ni liberación.
+El siguiente corte conserva estos resultados y agrega el control de
+acciones manuales de pistas ante un contexto técnico retirado.
