@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {runDirectedBrs} from "./directed_brs.mjs";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["red","green","reset-red","reset-green"].includes(phase));
+assert.ok(["red","green","reset-red","reset-green","read-red"].includes(phase));
 const original=readPortalSource(source, "PortalSessionState.brs");
 const routine=(name,required=true)=>{
   const match=original.match(new RegExp("^(function|sub) "+name+"\\([^\\n]*[\\s\\S]*?^end \\1","m"));
@@ -15,6 +15,7 @@ const routine=(name,required=true)=>{
 };
 const names=["q9","v4a23","v4a25"];
 const checkReset=phase.startsWith("reset-");
+const checkReadRevocation=["green","reset-green","read-red"].includes(phase);
 if(checkReset) names.push("v4a24");
 const helpers=["IsPortalSessionStorageFlag","PortalSessionStorageUnavailable","ReservePortalSessionGuard","ReleasePortalSessionGuard","PersistPortalSession","RestorePortalSessionRecord","ResetPortalSessionRecords","RestorePortalResetRecords","ReadPortalSessionResetRecords"];
 const code=[...names.map(name=>routine(name)),...helpers.map(name=>routine(name,false))].join("\n")
@@ -26,6 +27,7 @@ try {
   const checked=/^function v4a23\(/m.test(original);
   writeFileSync(script,[code,
     "function FixtureCheckedSessionWrite() as Boolean\nreturn "+checked+"\nend function",
+    "function CheckReadRevocation() as Boolean\nreturn "+checkReadRevocation+"\nend function",
     "function CheckTechnicalResetCases() as Boolean\nreturn "+checkReset+"\nend function",
     "function FixtureCheckedTechnicalReset() as Boolean\nreturn "+(/^function v4a24\(/m.test(original))+"\nend function",
     fixture("PortalSessionStorageTests.brs"),fixture("check_value.brs")].join("\n"));
@@ -34,7 +36,7 @@ try {
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const marks=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(marks.length,(checked?18:15)+(checkReset?(/^function v4a24\(/m.test(original)?11:8):0));
+  assert.equal(marks.length,(checked?18:15)+(checkReadRevocation?3:0)+(checkReset?(/^function v4a24\(/m.test(original)?11:8):0));
   const failed=marks.filter(([,state])=>state==="FAIL").map(([, ,row])=>JSON.parse(row).label);
   const resetFailures=[
     "Rejected second delete restores both technical records",
@@ -45,7 +47,7 @@ try {
     "Rejected technical reset reservation cannot mutate records",
     "Already absent technical record reset is idempotent",
   ];
-  assert.deepEqual(failed,phase==="reset-red"?resetFailures:phase==="red"?[
+  assert.deepEqual(failed,phase==="read-red"?["Read revoked during registry access cannot expose old technical identity"]:phase==="reset-red"?resetFailures:phase==="red"?[
     "Rejected write retains original durable record",
     "Rejected initial flush restores exact prior readback",
     "Confirmed restoration leaves previous technical session readable",

@@ -5,7 +5,11 @@ function FixtureSessionExists(key as String) as Boolean
     return m.data.DoesExist(key)
 end function
 function FixtureSessionRead(key as String) as String
-    return m.data[key]
+    value = m.data[key]
+    if m.revokeOnRead = true
+        m.sharedGuard.xprPortalSessionStorageUnavailable = true
+    end if
+    return value
 end function
 function FixtureSessionWrite(key as String,value as String) as Boolean
     m.writes++
@@ -129,6 +133,17 @@ sub Main()
     if FixtureCheckedSessionWrite()
         m.registry=invalid
         check_value("Unavailable registry returns unsuccessful write",false,SaveSyntheticSession())
+    end if
+    if CheckReadRevocation()
+        ResetSessionStorage()
+        m.registry.sharedGuard = m.global
+        m.registry.revokeOnRead = true
+        check_value("Read revoked during registry access cannot expose old technical identity",invalid,v4a25().userId)
+        check_value("Revoked read leaves shared exclusion intact",true,m.global.xprPortalSessionStorageUnavailable=true and m.registry.writes=0 and m.registry.flushes=0)
+        ResetSessionStorage()
+        m.registry.sharedGuard = m.global
+        m.registry.revokeOnRead = false
+        check_value("Stable read still returns the existing technical identity","synthetic-old",v4a25().userId)
     end if
     if CheckTechnicalResetCases() then CheckTechnicalReset()
     print "FAILURES=";m.failures
