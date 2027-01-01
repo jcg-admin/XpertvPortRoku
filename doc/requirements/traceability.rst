@@ -4360,3 +4360,59 @@ Físico NOT_RUN, aceptación/admisión NOT_GRANTED,
 sin publicación Git acreditada por dry-run no
 autenticado. P0 físico abierto, RTM VISTA PREVIA;
 preservar LAB-0058 HOLD y su FAIL original.
+
+Trazabilidad del rediseño aprobado y verificación pendiente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección aprueba implementar el alcance de las once imágenes de esta
+ejecución; no concede cualificación física. Sobre e33ae65e se mantienen
+las etiquetas y claves canónicas, prioridades y denominadores RTM. Las
+imágenes y datos del proveedor no forman parte de este registro público.
+
+* VID-01–04, RES-01/02 y UX-02/04/05 (H12–H14):
+  4d7ebaee liga rebuffering al seek dueño sin prolongar plazo,
+  18/18 dirigidos; 5a6a61c3 conserva último progreso confirmado al
+  pausar/detener, 55/55. Verificar +/-15, llegada efectiva, avance,
+  recuperación, pausa y reapertura físicos; no confirmar destino
+  solicitado ni descartar error prematuro sólo por CI.
+* AUD-01/02, SUB-02 y H15/H18: 38beda34 confirma identidad numérica
+  compatible de pista, 17/17; 012af94c/d44833c4 superficie de controles
+  y delegación a menú dueño. Distinguir pista solicitada, efectiva
+  y audible, subtítulos visibles, calidad y foco.
+* SER-01/02, VID-05, RES-01 (H21): a17b6588/9fee146f tarjetas con
+  progreso confirmado, Visto por finalización registrada y barra
+  por duración válida, 5/5. Verificar identidad, temporada, episodio,
+  anterior/siguiente y reapertura.
+* CAT-01, UX-04/05, RES-01: 17dcd90f panorama propio y degradado,
+  indicador de película, diálogo Continuar/Reiniciar existente y
+  mini sin alteración de apertura, 7/7. Recomendaciones pendientes
+  de contrato real; verificar geometría física y continuidad.
+* SET-01/02, UX-02/05: 11264928 ordena categorías y acciones
+  efectivas, 52/52. Comprobar preferencias, foco, diagnóstico y retorno.
+* CAT-02/03, SEC-01 y UX-02 (H22/H29): 46520ba1/75da4967 estados
+  y controles de búsqueda, 13/13. P0 abierta: resultados reales,
+  consulta, filtro, cancelación, contexto y selección físicos.
+* HOME-01, LIVE-01, RES-01, SEC-01 y SET-02 (H23/H30/H33):
+  Inicio/Historial siguen en alcance integral; no se acredita nueva
+  composición completa ni portada física por cambios de tarjeta o ficha.
+  Sólo información real con ámbito técnico válido.
+
+Poblaciones independientes. cf94ab72 incorpora cuatro controles al
+carril local, no acredita CI hospedada ni el resultado integral de otro
+corte. LAB-0059 inmutable, FAIL histórico LAB-0058 conservado. P0 físico
+abierto, RTM VISTA PREVIA, aceptación no otorgada.
+Responsables, controles y procedencia:
+:doc:`../project-management/execution-register`.
+
+Nueva observación física LAB-0059 / 2.0.102
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta buscar sin funcionar y ausencia de Agregar a
+Favoritos en fichas de película/serie; portada de serie repetida y
+controles antiguos. Catálogo y canales favoritos visibles. Se conserva
+P0 CAT-02/03 abierto, sin aceptación física global. CAT-01, HOME-01,
+RES-01 y SEC-01: exigir acción visible Agregar/Quitar en las fichas,
+persistencia por ámbito, restauración y restricciones; comprobar que
+no sólo se modifica un indicador. SER-01/02 y VID-05: comprobar imagen
+del capítulo y control efectivo en siguiente corte. No atribuir estas
+observaciones a cambios posteriores ni alterar el laboratorio.
