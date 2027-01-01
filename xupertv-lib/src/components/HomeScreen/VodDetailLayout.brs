@@ -183,11 +183,24 @@ function MovieDetailResume(item as Object) as Dynamic
     records = ReadVodWatchSnapshot()
     position = FindVodWatchPosition(records,contentId,seriesId)
     if position = invalid or scope <> CurrentWatchScope() then return invalid
-    result = {position:position}
+    result = {mode:"resume",position:position,scope:scope,contentId:contentId,seriesId:"",catalogContext:CurrentPortalCatalogContext()}
     for each record in records
         if record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
             if record.duration <> invalid and record.duration >= position then result.duration = record.duration
         end if
     end for
     return result
+end function
+
+function ValidateMovieDetailResume(offer as Dynamic) as Boolean
+    if offer = invalid or offer.mode <> "resume" or m.vodDetailMode <> "movie" or m.vodDetailContextRetired = true then return false
+    if m.vodDetailLoading or m.vodErrorActive or m.vodRetainedDetail <> invalid then return false
+    if m.top = invalid or m.top.visible <> true then return false
+    if m.vodDetailOverlay = invalid or m.vodDetailOverlay.visible <> true then return false
+    origin = m.vodDetailViewContext
+    if origin = invalid or offer.catalogContext = invalid then return false
+    if origin.scope <> offer.scope or origin.catalogContext <> offer.catalogContext then return false
+    current = MovieDetailResume(m.vodDetailItem)
+    if current = invalid then return false
+    return current.scope = offer.scope and current.catalogContext = offer.catalogContext and current.contentId = offer.contentId and current.seriesId = offer.seriesId and current.position = offer.position
 end function

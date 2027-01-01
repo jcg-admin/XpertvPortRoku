@@ -4048,6 +4048,8 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     m.vodDetailItem = item
+    m.vodMovieResumeOffer = invalid
+    m.vodMovieResumeFocusInitialized = false
     m.vodDetailRailFocused = false
     ' Una ficha conserva su procedencia aun cuando su transporte termine.
     m.vodDetailViewContext = {scope:scope,catalogContext:catalogContext}
@@ -4284,6 +4286,7 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     end if
 end sub
 sub RenderVodDetail()
+    m.vodMovieResumeOffer = invalid
     if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     g = m.vodDetailOverlay
     miniRect = invalid
@@ -4497,7 +4500,13 @@ sub RenderVodPlayableDetail(g as Object)
     if m.vodDetailMode = "movie" and m.vodRetainedDetail = invalid and not m.vodDetailLoading and not m.vodErrorActive
         resume = MovieDetailResume(item)
     end if
+    m.vodMovieResumeOffer = resume
+    if resume = invalid and m.vodDetailRegion = "restart" then m.vodDetailRegion = "play"
     if resume <> invalid
+        if m.vodMovieResumeFocusInitialized <> true
+            m.vodMovieResumeFocusInitialized = true
+            if m.vodDetailRegion = "play" and VodResumePreference() = "start" then m.vodDetailRegion = "restart"
+        end if
         minutes% = Int(resume.position/60)
         seconds% = resume.position mod 60
         resumeLabel = g.CreateChild("Label")
@@ -4509,7 +4518,7 @@ sub RenderVodPlayableDetail(g as Object)
             totalSeconds%=resume.duration mod 60
             resumeLabel.text += " / " + Str(totalMinutes%).Trim() + " min " + Str(totalSeconds%).Trim() + " s"
         end if
-        resumeLabel.text += " · OK Elegir continuar o reiniciar"
+
         resumeLabel.wrap = true : resumeLabel.maxLines = 2
         resumeLabel.font = ThemeFont(20,true) : resumeLabel.color = THEME_ACCENT_LT()
         if resume.duration <> invalid and resume.duration > 0
@@ -4536,15 +4545,34 @@ sub RenderVodPlayableDetail(g as Object)
     play = g.CreateChild("Label")
     play.translation = [textX+104, 820] : play.width = 210 : play.height = 72
     play.text = "Reproducir" : play.font = ThemeFont(24, true) : play.color = "0xFFFFFFFF"
-    if m.vodRetainedDetail <> invalid or resume <> invalid then play.text = "Continuar"
+    if m.vodRetainedDetail <> invalid then play.text = "Continuar"
+    if resume <> invalid
+        play.text = "Continuar viendo" : play.font = ThemeFont(20,true)
+    end if
     play.horizAlign = "center" : play.vertAlign = "center"
+    favoriteX = textX+360
+    if resume <> invalid
+        restartBg = g.CreateChild("Rectangle")
+        restartBg.translation = [textX+360,820] : restartBg.width = 340 : restartBg.height = 72
+        restartBg.color = Tern(m.vodDetailRegion = "restart" and m.vodDetailRailFocused <> true, THEME_ACCENT(), "0x101F38E8")
+        if m.vodDetailRegion = "restart" and m.vodDetailRailFocused <> true
+            restartRing = g.CreateChild("FocusFrame")
+            restartRing.translation = [textX+360,820] : restartRing.frameWidth = 340 : restartRing.frameHeight = 72
+        end if
+        restart = g.CreateChild("Label")
+        restart.id = "vodMovieRestartAction"
+        restart.translation = [textX+370,820] : restart.width = 320 : restart.height = 72
+        restart.text = "Reproducir desde el principio" : restart.font = ThemeFont(20,true) : restart.color = THEME_TEXT()
+        restart.wrap = true : restart.maxLines = 2 : restart.horizAlign = "center" : restart.vertAlign = "center"
+        favoriteX = textX+720
+    end if
     favoriteShown = false
-    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,textX+360,820,72,72)
+    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,favoriteX,820,72,72)
     hint = g.CreateChild("Label")
     hint.translation = [textX, 922] : hint.width = hintWidth : hint.height = 34
     if leftInformation then hint.wrap = true : hint.maxLines = 2 : hint.height = 52
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
-    if resume <> invalid then hint.text = "OK Elegir continuar o reiniciar · Atrás Regresar"
+    if resume <> invalid then hint.text = "← → Elegir acción · OK Confirmar · Atrás Regresar"
     if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
     if favoriteShown
         hint.text += " · → Favoritos"
@@ -4932,9 +4960,13 @@ sub OnVodResumeChoice(event as Object)
     end if
     m.top.SetFocus(true)
 end sub
-sub PlayVodDetail()
+sub PlayVodDetail(choice = "choose" as String, selectedResume = invalid as Dynamic)
     if m.vodDetailLoading = true then return
     if m.vodDetailContextRetired = true then return
+    if choice <> "choose"
+        if choice <> "start" and choice <> "resume" then return
+        if not ValidateMovieDetailResume(selectedResume) then return
+    end if
     origin = m.vodDetailViewContext
     if origin <> invalid
         if origin.catalogContext = invalid or origin.scope <> CurrentWatchScope() or origin.catalogContext <> CurrentPortalCatalogContext()
@@ -4957,21 +4989,32 @@ sub PlayVodDetail()
         dlg.buttons = ["Buscar variante compatible", "Cancelar"]
         RetireVodDetailWarning()
         m.vodDetailWarning = dlg
+        if choice <> "choose" then m.vodResumeChoice = {mode:"movieDirect",choice:choice,selection:selectedResume}
         dlg.ObserveField("buttonSelected", "OnVodDetailWarning")
         dlg.ObserveField("wasClosed", "OnVodDetailWarning")
         m.top.GetScene().dialog = dlg
         return
     end if
-    StartVodDetailPlayback("choose")
+    StartVodDetailPlayback(choice,selectedResume)
 end sub
 sub OnVodDetailWarning(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.vodDetailWarning = invalid then return
     if not dlg.IsSameNode(m.vodDetailWarning) then return
     accepted = (event.GetField() = "buttonSelected" and event.GetData() = 0)
+    request = m.vodResumeChoice
+    if request <> invalid and request.mode = "movieDirect" and accepted
+        scene = m.top.GetScene()
+        if scene = invalid or scene.dialog = invalid then accepted = false
+        if accepted then accepted = scene.dialog.IsSameNode(dlg)
+    end if
     RetireVodDetailWarning()
     if accepted
-        StartVodDetailPlayback("choose")
+        if request <> invalid and request.mode = "movieDirect"
+            if ValidateMovieDetailResume(request.selection) then StartVodDetailPlayback(request.choice,request.selection)
+        else
+            StartVodDetailPlayback("choose")
+        end if
     else
         m.top.SetFocus(true)
     end if
@@ -5125,13 +5168,25 @@ function HandleVodDetailKey(key as String) as Boolean
                 end if
             else if (key = "left" and m.vodDetailMode = "movie") or (key = "down" and m.vodDetailMode = "series")
                 m.vodDetailRegion = Tern(m.vodDetailMode = "series","seasons","play")
+                if m.vodDetailMode = "movie" and m.vodMovieResumeOffer <> invalid then m.vodDetailRegion = "restart"
                 RenderVodDetail()
             else if key = "back"
                 CloseVodDetail()
             end if
             return true
         end if
-        seekFavorite = (m.vodDetailMode = "movie" and m.vodDetailRegion = "play" and key = "right") or (m.vodDetailMode = "series" and m.vodDetailRegion = "seasons" and key = "up")
+        if m.vodDetailMode = "movie" and m.vodMovieResumeOffer <> invalid
+            if m.vodDetailRegion = "play" and key = "right"
+                m.vodDetailRegion = "restart"
+                RenderVodDetail()
+                return true
+            else if m.vodDetailRegion = "restart" and key = "left"
+                m.vodDetailRegion = "play"
+                RenderVodDetail()
+                return true
+            end if
+        end if
+        seekFavorite = (m.vodDetailMode = "movie" and (m.vodDetailRegion = "play" or m.vodDetailRegion = "restart") and key = "right") or (m.vodDetailMode = "series" and m.vodDetailRegion = "seasons" and key = "up")
         if seekFavorite and m.favoritesScope <> invalid
             favoriteOwner = CurrentVodDetailFavorite()
             if favoriteOwner <> invalid
@@ -5190,7 +5245,18 @@ function HandleVodDetailKey(key as String) as Boolean
     end if
     if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
         if key = "OK" or key = "play"
-            PlayVodDetail()
+            if m.vodDetailMode = "movie" and (m.vodMovieResumeOffer <> invalid or m.vodDetailRegion = "restart")
+                offer = m.vodMovieResumeOffer
+                if ValidateMovieDetailResume(offer)
+                    choice = "resume"
+                    if m.vodDetailRegion = "restart" then choice = "start"
+                    PlayVodDetail(choice,offer)
+                else
+                    RenderVodDetail()
+                end if
+            else
+                PlayVodDetail()
+            end if
         else if key = "back"
             if m.vodDetailMode = "episode" then ReturnToVodSeriesDetail() else CloseVodDetail()
         end if

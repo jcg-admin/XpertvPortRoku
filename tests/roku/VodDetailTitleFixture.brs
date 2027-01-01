@@ -300,8 +300,13 @@ end sub
 sub SynopsisFixtureFocus(value as Boolean)
     if value then m.focusCount += 1
 end sub
-sub PlayVodDetail()
+function VodResumePreference() as String
+    if m.fixtureResumePreference = "start" then return "start"
+    return "resume"
+end function
+sub PlayVodDetail(choice = "choose" as String, selection = invalid as Dynamic)
     m.playRequests += 1
+    m.fixturePlayChoice=choice : m.fixturePlaySelection=selection
 end sub
 sub CloseVodDetail()
     m.closeRequests += 1
@@ -783,6 +788,11 @@ sub CheckCinematicMovie()
     m.vodDetailData={contentId:"foreign",year:"1999",backdropUrl:"https://fixture.invalid/other.jpg"}
     m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     m.vodDetailLoading=false : m.vodErrorActive=false
+    m.vodDetailContextRetired=false : m.vodSynopsisExpanded=false
+    m.fixtureFavoriteContext="provider"
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.playRequests=0
+    m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
     m.watchRegistry={raw:FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90,duration:180}]),reads:0,Exists:WatchExists,Read:WatchRead}
     RenderVodDetail()
     artwork=invalid
@@ -798,6 +808,35 @@ sub CheckCinematicMovie()
     check_value("Confirmed local position and duration render progress without autoplay",true,progress<>invalid and progress.width=380)
     label=FixtureMovieNode("vodMovieResumeLabel")
     check_value("Confirmed movie exposes continue and restart choice",true,label<>invalid and Instr(1,label.text,"Continuar")>0 and Instr(1,label.text,"3 min")>0)
+    restart=FixtureMovieNode("vodMovieRestartAction")
+    check_value("Confirmed movie renders separate restart action",true,restart<>invalid and restart.text="Reproducir desde el principio")
+    HandleVodDetailKey("OK")
+    check_value("Play focus dispatches explicit resume with effective owned position",true,m.fixturePlayChoice="resume" and m.fixturePlaySelection<>invalid and m.fixturePlaySelection.position=90 and ResolveExplicitVodResume(m.fixturePlaySelection,"movie","")=90)
+    HandleVodDetailKey("right")
+    check_value("Right selects restart without dispatch",true,m.vodDetailRegion="restart" and m.playRequests=1)
+    HandleVodDetailKey("OK")
+    check_value("Restart dispatches explicit start",true,m.fixturePlayChoice="start" and m.playRequests=2)
+    m.watchRegistry.raw=FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:100,duration:180}])
+    HandleVodDetailKey("OK")
+    check_value("Changed progress invalidates the rendered action without dispatch",2,m.playRequests)
+    m.fixtureFavoriteContext="foreign"
+    HandleVodDetailKey("OK")
+    check_value("Changed technical context cannot dispatch restart",2,m.playRequests)
+    m.fixtureFavoriteContext="provider"
+    m.vodDetailRegion="play"
+    RenderVodDetail()
+    m.top.visible=false
+    HandleVodDetailKey("OK")
+    check_value("Hidden host cannot activate the displayed movie action",2,m.playRequests)
+    m.top.visible=true
+    m.fixtureResumePreference="start"
+    m.vodMovieResumeFocusInitialized=false : m.vodDetailRegion="play"
+    RenderVodDetail()
+    check_value("Initial explicit preference selects restart", "restart",m.vodDetailRegion)
+    HandleVodDetailKey("left")
+    RenderVodDetail()
+    check_value("Rerender preserves manual choice over default preference", "play",m.vodDetailRegion)
+    m.fixtureResumePreference="resume"
     m.watchRegistry.raw=FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90},{scope:scope,contentId:"movie",seriesId:"",position:91}])
     RenderVodDetail()
     check_value("Contradictory progress never displays continue or progress bar",true,FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodMovieResumeLabel")=invalid)
