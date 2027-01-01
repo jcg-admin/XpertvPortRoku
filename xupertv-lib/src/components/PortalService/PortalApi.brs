@@ -71,7 +71,7 @@ function Api_ReadReturnCode(outer as Dynamic) as Dynamic
     if Type(outer) <> "roAssociativeArray" then return invalid
     resultType = LCase(Type(outer.returnCode))
     ' La recuperación sólo acepta los códigos de aplicación del contrato.
-    if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
+    if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "rointeger" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
     rc = SafeStr(outer.returnCode)
     if rc.Trim() = "" then return invalid
     return rc
