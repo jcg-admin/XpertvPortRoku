@@ -232,7 +232,25 @@ sub CheckSeparateTrackBadges()
     unavailableY = PanelLabelY(nodes,"Sin audio",false)
     offY = PanelLabelY(nodes,"Apagados",true)
     check_value("Confirmed native language has separate right-side active badge", true, spanishY >= 0 and BadgeAt(nodes,"ACTIVA",900,spanishY,false) and BadgeAt(nodes,"Español",900,spanishY,false))
-    check_value("Pending and unavailable states receive distinct badges", true, pendingY >= 0 and unavailableY >= 0 and BadgeAt(nodes,"CARGANDO",900,pendingY,false) and BadgeAt(nodes,"NO DISP.",900,unavailableY,false) and not BadgeAt(nodes,"ACTIVA",900,pendingY,false))
+    ' La banda sólo dibuja tres filas. La última debe aparecer al navegar,
+    ' no como una cuarta o quinta fila fuera de la ventana visible.
+    pendingVisible = pendingY >= 0 and unavailableY = -1 and BadgeAt(nodes,"CARGANDO",900,pendingY,false) and not BadgeAt(nodes,"ACTIVA",900,pendingY,false)
+    for index = 1 to 4
+        HandleMenuKey("down")
+    end for
+    m.playerMenu.children = []
+    RenderTrackPanel()
+    scrolled = m.playerMenu.children
+    pendingScrolledY = PanelLabelY(scrolled,"Actualizando",false)
+    unavailableScrolledY = PanelLabelY(scrolled,"Sin audio",false)
+    defaultScrolledY = PanelLabelY(scrolled,"Por defecto",false)
+    unavailableFocused = false
+    for each child in scrolled
+        if child.kind = "FocusFrame" and child.translation[0] < 900 and child.translation[1] = unavailableScrolledY - 4 then unavailableFocused = true
+    end for
+    scrolledVisible = m.menuSubCursor = 4 and unavailableFocused and PanelLabelY(scrolled,"Español",false) = -1 and pendingScrolledY >= 0 and unavailableScrolledY >= 0 and BadgeAt(scrolled,"CARGANDO",900,pendingScrolledY,false) and BadgeAt(scrolled,"NO DISP.",900,unavailableScrolledY,false) and not BadgeAt(scrolled,"ACTIVA",900,pendingScrolledY,false) and not BadgeAt(scrolled,"ACTIVA",900,unavailableScrolledY,false) and defaultScrolledY >= 0 and not BadgeAt(scrolled,"ACTIVA",900,defaultScrolledY,false)
+    check_value("Pending and unavailable states receive distinct badges", true, pendingVisible and scrolledVisible and m.appliedMode = "")
+    m.menuSubCursor = 0
     check_value("Off state has its own badge in the caption column", true, offY >= 0 and BadgeAt(nodes,"APAGADOS",900,offY,true))
     languageLabel = invalid : activeBadge = invalid
     for each child in nodes
