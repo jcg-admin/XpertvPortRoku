@@ -323,6 +323,7 @@ run_directed run_vod_season_ids metadata-cache
 run_directed run_vod_season_ids detail-inflight-green
 run_directed run_vod_detail_title green
 run_directed run_vod_detail_title episode-cards
+run_directed run_vod_detail_title detail-rail
 "$node" build/roku-only/run_vod_detail_owner_probe.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" direct-admission
 run_directed run_history_list_identity series-pair

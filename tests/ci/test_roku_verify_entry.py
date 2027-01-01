@@ -202,6 +202,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "detail-inflight-green"),
     ("run_vod_detail_title.mjs", "green"),
     ("run_vod_detail_title.mjs", "episode-cards"),
+    ("run_vod_detail_title.mjs", "detail-rail"),
     ("run_vod_detail_owner_probe.mjs", "direct-admission"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
