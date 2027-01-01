@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
-assert.equal(phase, "green");
+assert.ok(["green","retired-red"].includes(phase));
 const store = readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8")
   .replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FakeWatchRegistry()");
 const context = readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
@@ -22,5 +22,10 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.match(result.stdout,/^FAILURES= 0\s*$/m);
+  const failures=[...result.stdout.matchAll(/^FAIL (\{.*\})$/gm)].map(row=>JSON.parse(row[1]).label);
+  assert.deepEqual(failures,phase==="retired-red"?[
+    "Snapshot discarded when registry read retires context",
+    "Resume request cannot inherit successor record with identical title and position"
+  ]:[]);
+  assert.match(result.stdout,phase==="retired-red"?/^FAILURES= 2\s*$/m:/^FAILURES= 0\s*$/m);
 } finally { rmSync(work,{recursive:true,force:true}); }

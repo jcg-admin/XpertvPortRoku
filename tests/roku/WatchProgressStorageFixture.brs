@@ -1,4 +1,8 @@
 function CurrentWatchScope() as Dynamic
+    m.registry.scopeReads++
+    if m.registry.mode = "scope-before-snapshot" and m.registry.scopeReads = 2
+        m.registry.scope = m.registry.otherScope
+    end if
     return m.registry.scope
 end function
 function FakeWatchRegistry() as Object
@@ -14,6 +18,7 @@ end function
 function RegistryRead(key as String) as String
     m.reads++
     if m.mode = "before-write" and m.reads = 2 then m.raw = "foreign"
+    if m.mode = "scope-read" then m.scope = m.otherScope
     return m.raw
 end function
 function RegistryWrite(key as String, raw as String) as Boolean
@@ -45,7 +50,7 @@ end function
 function NewProgressRegistry(mode as String, exists as Boolean, prior as String) as Object
     scope = "v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     other = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-    return {mode:mode,scope:scope,otherScope:other,present:exists,raw:prior,reads:0,writes:0,deletes:0,flushes:0,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush}
+    return {mode:mode,scope:scope,otherScope:other,present:exists,raw:prior,reads:0,scopeReads:0,writes:0,deletes:0,flushes:0,Exists:RegistryExists,Read:RegistryRead,Write:RegistryWrite,Delete:RegistryDelete,Flush:RegistryFlush}
 end function
 sub Main()
     m.failures = 0
@@ -78,5 +83,21 @@ sub Main()
             check_value(mode+" restores without guard",false,m.guard)
         end if
     end for
+    m.registry = NewProgressRegistry("normal",true,prior)
+    rows = ReadVodWatchSnapshot()
+    check_value("Stable snapshot returns its exact scoped record",true,rows.Count()=1 and rows[0].contentId="old")
+    m.registry = NewProgressRegistry("scope-read",true,prior)
+    rows = ReadVodWatchSnapshot()
+    check_value("Snapshot discarded when registry read retires context",0,rows.Count())
+    check_value("Retired snapshot never mutates storage",true,m.registry.raw=prior and m.registry.writes=0)
+    m.registry = NewProgressRegistry("scope-before-snapshot",true,prior)
+    foreignRow = {scope:m.registry.otherScope,contentId:"old",seriesId:"",position:10}
+    m.registry.raw = FormatJson([foreignRow])
+    request = {mode:"resume",scope:m.registry.scope,contentId:"old",seriesId:"",position:10}
+    check_value("Resume request cannot inherit successor record with identical title and position",0,ResolveExplicitVodResume(request,"old",""))
+    check_value("Rejected resume leaves successor record unchanged",true,ParseJson(m.registry.raw)[0].scope=m.registry.otherScope and m.registry.writes=0)
+    m.registry = NewProgressRegistry("normal",true,prior)
+    request.scope=m.registry.scope
+    check_value("Stable resume retains exact effective position",10,ResolveExplicitVodResume(request,"old",""))
     print "FAILURES=";m.failures
 end sub

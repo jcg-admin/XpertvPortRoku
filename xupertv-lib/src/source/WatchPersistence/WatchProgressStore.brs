@@ -178,6 +178,8 @@ function ReadVodWatchSnapshot() as Object
     for each record in ReadVodWatchRecords(reg)
         if IsWatchProgressRecord(record) and record.scope = scope then out.Push(ProjectWatchRecord(record))
     end for
+    ' La lectura no concede acceso si su dueño cambió durante la operación.
+    if scope <> CurrentWatchScope() then return []
     return out
 end function
 
@@ -211,6 +213,8 @@ function ResolveExplicitVodResume(request as Dynamic, contentId as String, serie
     if request.mode <> "resume" or request.contentId <> contentId or request.seriesId <> seriesId then return 0
     if request.scope = invalid or request.scope <> CurrentWatchScope() then return 0
     position = ReadVodWatchPosition(contentId, seriesId)
+    ' Un título y una posición iguales en otro contexto no son el mismo permiso.
+    if request.scope <> CurrentWatchScope() then return 0
     if position = invalid or position <> request.position then return 0
     return position
 end function
