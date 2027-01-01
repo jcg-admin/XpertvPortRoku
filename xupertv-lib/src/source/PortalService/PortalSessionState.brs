@@ -190,6 +190,9 @@ function v4a25() as Object
     if reg = invalid then return {}
     if not reg.Exists(q9([196,182,196,196,186,192,191],81)) then return {}
     s = ParseJSON(reg.Read(q9([140,126,140,140,130,136,135],25)))
+    ' Otro consumidor puede reservar la exclusión durante la lectura.
+    ' No admitir credenciales que dejaron de estar disponibles.
+    if PortalSessionStorageUnavailable() then return {}
     if Type(s) <> "roAssociativeArray" then return {}
     return s
 end function
