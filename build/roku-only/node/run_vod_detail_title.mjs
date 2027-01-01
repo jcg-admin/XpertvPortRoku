@@ -12,7 +12,8 @@ const compactCards = mode==="episode-compact";
 const progressCards = mode === "episode-progress";
 const cards = mode === "episode-cards";
 const rail = mode === "detail-rail";
-const related = mode === "related-movies";
+const related = mode === "related-movies" || mode === "related-malformed-type" || mode === "related-malformed-parent";
+const malformedField = mode === "related-malformed-type" ? "programType" : mode === "related-malformed-parent" ? "seriesContentId" : related ? "both" : "";
 const cinematic = mode === "cinematic-movie";
 const red = mode === "episode-number-red";
 const seasonRed = mode === "season-viewport-red";
@@ -65,7 +66,7 @@ try {
     pick(themed,"TextW"),pick(themed,"ThemeScaledSize"),
     read("components/HomeScreen/VodRelatedMovies.brs")
   ] : [];
-  writeFileSync(entry, [...helpers, ...favoriteHelpers, ...relatedHelpers, `function IncludeRelatedMovies() as Boolean\nreturn ${related}\nend function`, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, ...favoriteHelpers, ...relatedHelpers, `function FixtureRelatedMalformedField() as String\nreturn "${malformedField}"\nend function`, `function IncludeRelatedMovies() as Boolean\nreturn ${related}\nend function`, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function (THEME_|RAIL_W_)/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
