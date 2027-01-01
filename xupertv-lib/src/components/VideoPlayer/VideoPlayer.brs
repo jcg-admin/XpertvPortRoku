@@ -2249,6 +2249,7 @@ sub OnPosition(event as Object)
             now = CreateObject("roDateTime").AsSeconds()
             arrived = false
             if Abs(posn - pending.target) <= 2
+                if pending.target = pending.origin and posn = pending.origin then arrived = true
                 if pending.target > pending.origin and posn > pending.origin then arrived = true
                 if pending.target < pending.origin and posn < pending.origin then arrived = true
             end if
@@ -2338,7 +2339,11 @@ sub OnPosition(event as Object)
                     nearTarget = Abs(posn - m.vodRebufferSeekTarget) <= 2
                     origin = m.vodRebufferPosition
                     if origin <> invalid
-                        if m.vodRebufferSeekTarget < origin
+                        if m.vodRebufferSeekTarget = origin
+                            ' Una inversión del seek puede volver al origen.
+                            ' Conservar sólo la llegada exacta como referencia.
+                            nearTarget = posn = origin
+                        else if m.vodRebufferSeekTarget < origin
                             nearTarget = nearTarget and posn < origin
                         else
                             nearTarget = nearTarget and posn > origin
