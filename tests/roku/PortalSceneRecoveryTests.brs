@@ -106,7 +106,10 @@ sub Main()
     Api_ParseOp("{""returnCode"":""fixture_expired""}", status)
     check_value("Explicit expiry still signals during generic cooldown", true, scene.sessionStale and status.renewing and m.registry.writes = 1)
     result = Api_ParseOp("{""returnCode"":0,""data"":{""items"":[1]}}", {})
-    check_value("Successful response still returns data", "[1]", FormatJson(result.items))
+    successItems = invalid
+    if result <> invalid then successItems = result.items
+    check_value("Successful response still returns data", "[1]", FormatJson(successItems))
+    if m.checkBoxedCode then CheckBoxedReturnCodes(scene)
     if m.checkShape
         samples = ["{""data"":{}}", "{""returnCode"":true}", "{""returnCode"":{}}"]
         if m.checkBlankCodes
@@ -305,4 +308,33 @@ sub CheckCooldownInitialRollback(refused as String)
     check_value("Unconfirmed rollback readback never signals or flushes",true,not status.renewing and not m.top.scene.sessionStale and m.registry.flushes=0)
     Api_ParseOp("{""returnCode"":""fixture_expired""}",status)
     check_value("Explicit expiry remains independent of failed rollback",true,status.renewing and m.top.scene.sessionStale and m.registry.flushes=0)
+end sub
+
+
+function FixtureReturnCodeType(value as Dynamic) as String
+    kind = LCase(Type(value))
+    ' Sólo valores enteros reales representan la variante de Type del Roku.
+    ' El intérprete local no expone ese alias.
+    if kind = "integer" or kind = "roint" then return "roInteger"
+    return Type(value)
+end function
+
+sub CheckBoxedReturnCodes(scene as Object)
+    boxed = CreateObject("roInt")
+    boxed.SetInt(0)
+    check_value("Boxed zero remains success code", "0", Api_ReadReturnCode({returnCode:boxed}))
+    boxed.SetInt(17)
+    check_value("Boxed nonzero remains exact error code", "17", Api_ReadReturnCode({returnCode:boxed}))
+    m.registry.timestamp=invalid : m.registry.writes=0
+    scene.sessionStale=false
+    status={renewing:false}
+    result=Api_ParseOp("{""returnCode"":0,""data"":{""resourceList"":[{""id"":""fixture""}]}}",status)
+    check_value("Numeric success envelope returns catalog payload without renewal",true,result<>invalid and not status.renewing and not scene.sessionStale and m.registry.writes=0)
+    result=Api_ParseOp("{""returnCode"":17,""data"":{}}",status)
+    check_value("Numeric error envelope preserves owned recovery semantics",true,result=invalid and status.renewing and scene.sessionStale and m.registry.writes=1)
+    result=Api_ParseOp("{""returnCode"":17}",status)
+    check_value("Repeated numeric error cannot consume cooldown twice",true,result=invalid and m.registry.writes=1)
+    for each value in [true,0.5,[],{}]
+        check_value("Unrelated shapes remain rejected",invalid,Api_ReadReturnCode({returnCode:value}))
+    end for
 end sub
