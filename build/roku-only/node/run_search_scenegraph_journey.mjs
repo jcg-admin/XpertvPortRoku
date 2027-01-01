@@ -53,6 +53,12 @@ end function
 function FixtureResponse(mode as String) as String
  data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Movie"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Series"}]}}
  if mode="partial" then data.seriesResult={seriesList:"malformed"}
+ if mode="numeric"
+    data={resourceResult:{resourceList:[{contentId:42,name:"Numeric movie"}]},seriesResult:{seriesList:[{contentId:2147483649&,name:"Numeric series"}]}}
+    return FormatJson({returnCode:0,data:data})
+ end if
+ if mode="empty" then data={resourceResult:{resourceList:[]}}
+ if mode="missing" then data={}
  return FormatJson({returnCode:"0",data:data})
 end function
 `;
@@ -83,7 +89,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -94,7 +100,7 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,6,result.stdout);
+ assert.equal(rows.length,9,result.stdout);
  for(const row of rows){
    assert.equal(row.failed,undefined);
    assert.equal(row.dialogRetired,true,row.mode);
@@ -104,7 +110,11 @@ end sub
    assert.equal(row.initialAction,true,row.mode);
    assert.equal(row.editAccessible,true,row.mode);
    assert.equal(row.controlGeometry,true,row.mode);
-   if(row.mode==="valid"){
+   if(row.mode==="numeric"){
+     assert.equal(row.state,"ready");assert.equal(row.page,1);
+     assert.deepEqual(row.renderedIds,[42,2147483649]);
+     assert.equal(row.failedPage,false);assert.equal(row.partial,false);
+   }else if(row.mode==="valid"){
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
@@ -113,10 +123,14 @@ end sub
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
    }else{
      assert.deepEqual(row.renderedIds,[]);
-     assert.equal(row.state,row.mode==="error"?"error":row.mode==="retired"?"loading":"empty");
+     assert.equal(row.state,["error","missing"].includes(row.mode)?"error":row.mode==="retired"?"loading":"empty");
    }
    assert.equal(row.allocated,!["cancel","stale-dialog"].includes(row.mode));
    if(row.mode==="retired") assert.equal(row.stopped,true);
    console.log("PASS SceneGraph search "+row.mode);
  }
+ const expectedHints={error:"OK para reintentar la búsqueda",missing:"OK para reintentar la búsqueda",empty:"Edita la búsqueda o cambia el filtro",retired:"Buscando títulos…"};
+ const hints=rows.filter(row=>expectedHints[row.mode]).map(row=>({mode:row.mode,actual:row.controlHint,expected:expectedHints[row.mode]}));
+ for(const hint of hints) console.log(`${hint.actual===hint.expected?"PASS":"FAIL"} Search control state ${hint.mode}`);
+ assert.deepEqual(hints.map(row=>row.actual),hints.map(row=>row.expected));
 }finally{rmSync(root,{recursive:true,force:true});}
