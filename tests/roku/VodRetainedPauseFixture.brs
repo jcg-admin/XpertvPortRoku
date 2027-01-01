@@ -1,6 +1,9 @@
 function CurrentWatchScope() as Dynamic
     return m.fixtureScope
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureCatalogContext
+end function
 function SameRenderer(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -10,6 +13,8 @@ end function
 sub ArrangeRetainedPause()
     m.fixtureScope = "account-a"
     m.vodWatchAttemptScope = m.fixtureScope
+    m.fixtureCatalogContext="provider-a"
+    m.vodPlaybackCatalogContext=m.fixtureCatalogContext
     m.top = {vodContentId:"episode",vodSeriesContentId:"season",vodRetainedPauseStatus:"idle"}
     m.video = Renderer("current")
     m.osdMode = "vod"
@@ -82,5 +87,27 @@ sub Main()
     m.top.visible = true
     check_value("Explicit resume changes control without replacing content", true, ResumeVodRetainedPause("episode","season") and m.video.control = "resume" and m.video.id = "current" and m.video.content <> invalid and m.top.vodRetainedPauseStatus = "idle")
     check_value("Repeated resume cannot reuse retired pause", false, ResumeVodRetainedPause("episode","season"))
+    ArrangeRetainedPause()
+    m.fixtureScope=invalid : m.vodWatchAttemptScope=invalid
+    admitted=RequestVodRetainedPause("episode","season")
+    m.video.state="paused" : m.top.visible=true
+    ApplyVodRetainedPauseNotice(m.video,"paused",4)
+    resumed=ResumeVodRetainedPause("episode","season")
+    check_value("Direct technical context retains exact renderer without local scope",true,admitted and resumed and m.video.content<>invalid and m.video.control="resume")
+    ArrangeRetainedPause()
+    RequestVodRetainedPause("episode","season")
+    m.fixtureCatalogContext="provider-b"
+    m.video.state="paused"
+    ApplyVodRetainedPauseNotice(m.video,"paused",4)
+    check_value("Same scope replacement revokes pending pause",true,m.top.vodRetainedPauseStatus="idle" and not CanPresentVodRetainedPause("episode","season"))
+    ArrangeRetainedPause()
+    RequestVodRetainedPause("episode","season")
+    m.video.state="paused" : m.top.visible=true
+    ApplyVodRetainedPauseNotice(m.video,"paused",4)
+    m.fixtureCatalogContext="provider-b"
+    check_value("Same scope replacement denies resume",false,ResumeVodRetainedPause("episode","season"))
+    ArrangeRetainedPause()
+    m.vodPlaybackCatalogContext=invalid
+    check_value("No playback technical context denies retained pause",false,RequestVodRetainedPause("episode","season"))
     print "FAILURES=";m.failures
 end sub

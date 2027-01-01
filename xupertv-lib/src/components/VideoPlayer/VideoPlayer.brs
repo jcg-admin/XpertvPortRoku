@@ -267,6 +267,7 @@ sub OnVodContentSet(event as Object)
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
     if m.vodNextEpisodeProjectionEnabled = true then ClearVodNearEndNotice()
     m.vodWatchAttemptScope = CurrentWatchScope()
+    m.vodPlaybackCatalogContext = CurrentPortalCatalogContext()
     m.vodManualSeek = invalid
     m.vodPostSeekSample = invalid
     m.vodPauseIntent = invalid
@@ -1093,6 +1094,7 @@ sub OnChannelCodeSet(event as Object)
     m.vodPauseIntent = invalid
     m.vodDeferredSourceChoice = invalid
     m.vodWatchAttemptScope = invalid
+    m.vodPlaybackCatalogContext = invalid
     if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
     ClosePlayerMenu()
     ResetSubContent()
@@ -2473,6 +2475,7 @@ sub OnControlChanged(event as Object)
         m.vodPauseIntent = invalid
         m.vodDeferredSourceChoice = invalid
         m.vodWatchAttemptScope = invalid
+        m.vodPlaybackCatalogContext = invalid
         if m.vodRetainedPause <> invalid then CancelVodRetainedPause()
         if m.vodSeekBubble <> invalid then ClearVodSeekIntent()
         if m.vodWatchProgressConfirmed <> invalid then FinalizeVodWatchProgress("stop", CreateObject("roDateTime").AsSeconds())

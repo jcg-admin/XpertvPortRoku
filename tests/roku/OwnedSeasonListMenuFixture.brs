@@ -1,6 +1,9 @@
 function CurrentWatchScope() as Dynamic
     return "local"
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return "provider-a"
+end function
 function SameMenuRenderer(other as Object) as Boolean
     return m.identity = other.identity
 end function
@@ -25,6 +28,7 @@ sub ArrangeMenu()
     m.screenModeIdx = 0 : m.subSizeIdx = 0 : m.subOffset = 2.0
     m.video = {state:"playing",identity:1,IsSameNode:SameMenuRenderer,content:{},playbackNoticeEpoch:4}
     m.vodSourceInstalled = true : m.vodWatchAttemptScope = "local" : m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodPlaybackCatalogContext="provider-a"
     m.videoStateHasNoticeEpoch = true : m.rendererVodTitle = "episode" : m.rendererVodSeries = "season"
     m.vodGen = 2 : m.audioMenuPlaybackSerial = 3
     m.vodRetainedPause = invalid : m.playingBridge = false

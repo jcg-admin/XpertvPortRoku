@@ -1,6 +1,8 @@
 function RetainedVodPauseOwnerMatches(owner as Dynamic) as Boolean
     if owner = invalid or m.video = invalid then return false
-    if m.vodWatchAttemptScope = invalid or m.vodWatchAttemptScope <> CurrentWatchScope() then return false
+    if owner.scope <> m.vodWatchAttemptScope or m.vodWatchAttemptScope <> CurrentWatchScope() then return false
+    if m.vodPlaybackCatalogContext = invalid or owner.catalogContext <> m.vodPlaybackCatalogContext then return false
+    if CurrentPortalCatalogContext() <> owner.catalogContext then return false
     if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.vodPlaybackState <> "PLAYBACK_PLAYING" then return false
     if m.video.content = invalid or m.videoStateHasNoticeEpoch <> true then return false
     if m.playingBridge = true or m.bridgeUsed = true or m.bridgeTask <> invalid or m.tsProxyTask <> invalid then return false
@@ -17,7 +19,7 @@ function CanRequestRetainedSeasonList(contentId as String, seriesId as String) a
     if m.vodRetainedPause <> invalid or m.top.displayMode <> "fullscreen" then return false
     epoch = m.video.playbackNoticeEpoch
     if Type(epoch) <> "Integer" and Type(epoch) <> "roInt" then return false
-    owner = {renderer:m.video,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,epoch:epoch,contentId:contentId,seriesId:seriesId}
+    owner = {renderer:m.video,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,epoch:epoch,contentId:contentId,seriesId:seriesId,scope:m.vodWatchAttemptScope,catalogContext:m.vodPlaybackCatalogContext}
     return RetainedVodPauseOwnerMatches(owner)
 end function
 
@@ -30,7 +32,7 @@ function RequestVodRetainedPause(contentId as String, seriesId as String, episod
     end if
     epoch = m.video.playbackNoticeEpoch
     if Type(epoch) <> "Integer" and Type(epoch) <> "roInt" then return false
-    owner = {renderer:m.video, generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, epoch:epoch, contentId:contentId, seriesId:seriesId}
+    owner = {renderer:m.video, generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, epoch:epoch, contentId:contentId, seriesId:seriesId, scope:m.vodWatchAttemptScope, catalogContext:m.vodPlaybackCatalogContext}
     if not RetainedVodPauseOwnerMatches(owner) then return false
     if m.vodRetainedPause <> invalid
         if RetainedVodPauseOwnerMatches(m.vodRetainedPause) then return true
