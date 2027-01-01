@@ -38,3 +38,31 @@ Fuentes PlantUML pendientes de render: ``diagrams/continuous-execution.puml``.
 
 El backlog no despachado, las dependencias y las correspondencias de rutas
 se controlan en :doc:`worker-activity-control`.
+
+Despacho concurrente posterior a LAB-0063
+---------------------------------------
+
+La coordinación utiliza los perfiles de ``.agents/roles/`` y el backlog
+existente. El corte de LAB-0063 no se modifica: las tareas siguientes
+parten de su OID y usan árboles de trabajo separados. Registrar propietario
+de archivo, criterio, dependencia, evidencia y revisor antes de integrar.
+
+* Catalog/Search: SearchCatalog y contratos de pantalla; demostrar
+  entrada, consulta parcial y acentos, respuesta y ficha con aislamiento.
+* Media: navegación automática/manual de episodios; cubrir temporada aún
+  no cargada, cancelación y fin sin sesiones duplicadas.
+* Audio/Subtitle: selección y persistencia de pistas; verificar tipos
+  efectivos del índice y rechazo de propietarios obsoletos.
+* Architecture/SceneGraph: continuidad ficha–reproductor–ficha; preservar
+  sesión cuando corresponda y retirar la sesión al cambiar contexto.
+* Portal/Security: cambio de proveedor y recuperación técnica sin mezclar
+  datos ni convertir una sesión temporal en identidad persistente.
+* Quality: revisar cambios de los frentes en un corte integrado distinto;
+  separar pruebas locales, CI hospedada y cualificación física.
+* Build/DevOps: mantener Git Gate, reproducibilidad y controles de
+  publicación. No cambiar referencias protegidas ni publicar sin el carril
+  autorizado. Documentación actualiza los enlaces y evidencias existentes.
+
+El siguiente despacho se determina por riesgo y dependencia, no por el
+número de pruebas o laboratorios. Véase :doc:`governance` para los estados
+y la política de aceptación.

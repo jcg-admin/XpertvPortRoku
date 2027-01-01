@@ -4527,7 +4527,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - UX/UI / Software Architect
      - HomeScreen/HomeScreen.brs; VodDetailLayout.brs; source/VodMetadataPresentation.brs
      - Parcial, implementación local
-     - run_vod_detail_title cinematic-movie; run_vod_favorites detail-favorites
+     - run_vod_detail_title cinematic-movie; run_vod_detail_title detail-favorites
      - 8a8f4392: cine 26/26; 0c45e952: foco de favorito 16/16
      - No hay relación de títulos acreditada para recomendados; verificar mini y composición en Roku
      - Información izquierda, arte/video derecho, título y metadatos reales, sinopsis, acciones y retorno coherentes.
