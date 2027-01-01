@@ -304,6 +304,8 @@ printf '%s\n' 'Directed Roku first-page partial recovery'
     "$work_native/source/components/HomeScreen/HomeScreen.brs" openable-id-green
 "$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" admission-boundary-green
+"$node" build/roku-only/node/run_search_result_owner.mjs "$brs_cli" \
+    "$work_native/source/components/HomeScreen/HomeScreen.brs" search-envelope-green
 run_directed run_catalog_poster_shape episode-art-green
 run_directed run_catalog_poster_shape nested-art-green
 "$node" build/roku-only/node/run_vod_badge_layout.mjs "$brs_cli" bounded-green

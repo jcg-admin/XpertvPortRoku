@@ -184,6 +184,7 @@ RUNNERS = (
     ("run_search_result_owner.mjs", "partial-group-green"),
     ("run_search_result_owner.mjs", "openable-id-green"),
     ("run_search_result_owner.mjs", "admission-boundary-green"),
+    ("run_search_result_owner.mjs", "search-envelope-green"),
     ("run_catalog_poster_shape.mjs", "episode-art-green"),
     ("run_catalog_poster_shape.mjs", "nested-art-green"),
     ("run_vod_badge_layout.mjs", "bounded-green"),
