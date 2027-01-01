@@ -5,7 +5,7 @@ Coordinación de agentes
 =======================
 
 :Estado: Coordinación con roles activos y expedientes históricos separados.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base histórica de organización: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
 Dirección conserva las decisiones reservadas. Coordinación asigna frentes
@@ -36,8 +36,13 @@ LE-01, LE-02 y LE-03 exigen continuar tareas independientes y preservar avances.
 
 Fuentes PlantUML pendientes de render: ``diagrams/continuous-execution.puml``.
 
-El backlog no despachado, las dependencias y las correspondencias de rutas
-se controlan en :doc:`worker-activity-control`.
+Las actividades no despachadas, dependencias y correspondencias de rutas
+de los Assignments históricos se conservan en :doc:`worker-activity-control`.
+El backlog vigente se mantiene en
+`modular-refinement.json <planning/backlog/modular-refinement.json>`_;
+consulta :doc:`execution-register` para los despachos y resultados por corte.
+Las reservas de archivos se registran conforme al contrato de asignación
+vigente de ``.agents/roles/README.md`` y :doc:`governance`.
 
 Despacho concurrente posterior a LAB-0063
 -----------------------------------------

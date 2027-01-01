@@ -5,13 +5,22 @@ Control de los Workers
 ========================
 
 :Versión: 1.0.0
-:Estado: registro de Coordinación; actividades identificadas, no despachadas.
+:Estado: instantánea histórica de Coordinación; actividades identificadas,
+         no despachadas en el corte registrado.
 :Responsabilidad: controlar recepción, dependencias y concurrencia sin modificar Assignment.
 
 Fuente estructurada: ``research/runs/coord-activity-control/worker-control.json``.
-La revisión activa sigue siendo coord-0031. No se observa ejecución remota de
-los Workers. Una incorporación candidata no equivale a integración activa.
-Las fronteras siguientes son backlog de Coordinación, no instrucciones.
+En esta instantánea la revisión activa era coord-0031 y no se observaba
+ejecución remota de los Workers. Una incorporación candidata no equivalía
+a integración activa. Las fronteras siguientes conservan el backlog de
+aquel corte; no son instrucciones ni restricciones del despacho vigente.
+
+Consulta :doc:`agent-coordination` y :doc:`governance` para la asignación
+actual por roles y ownership. El backlog operativo se mantiene en
+`modular-refinement.json <planning/backlog/modular-refinement.json>`_ y
+los despachos y resultados por corte en :doc:`execution-register`.
+Esta instantánea no sustituye dichos registros ni modifica los
+Assignments originales.
 
 XPR-WORKER-01
 -------------
@@ -121,8 +130,8 @@ Assignment ``XPR-W03-A0001``; unidades Q01, Q02, Q03.
      - Cualificación de herramientas y render reproducible
      - Dependencias X02; no instalar sin autoridad
 
-Coordinación y concurrencia
-----------------------------
+Coordinación y concurrencia en el corte histórico
+-------------------------------------------------
 
 * Cada Worker conserva su padre local y su Ownership original. Las nuevas
   rutas documentales se registran como correspondencias, no como una
@@ -134,5 +143,5 @@ Coordinación y concurrencia
   de significado o de código no se resuelve con sustitución silenciosa.
 * Las autoridades compartidas, los índices, los diagramas transversales y
   la política BLD07 se reservan a Coordinación y a Dirección según alcance.
-* No se envían instrucciones en esta etapa. La espera de una adjudicación
-  no paraliza otras actividades independientes.
+* En esa etapa no se enviaban instrucciones. La espera de una adjudicación
+  no paralizaba otras actividades independientes.
