@@ -2330,7 +2330,7 @@ function RestoreConfirmedHistoryStorage(reg as Object, scope as String) as Boole
 end function
 
 sub RenderRail()
-    railOn = (m.region = "nav")
+    railOn = (m.region = "nav" and (m.vodDetailMode = invalid or m.vodDetailMode = "")) or m.vodDetailRailFocused = true
     w = RAIL_W_EXPANDED()
     if m.railLayoutWidth <> w
         m.railLayoutWidth = w
@@ -4047,6 +4047,7 @@ sub OpenVodDetail(item as Object, titlePinOwner = invalid as Dynamic)
     m.vodSeasonRequest = invalid
     m.vodEpisodeParentId = ""
     m.vodDetailItem = item
+    m.vodDetailRailFocused = false
     ' Una ficha conserva su procedencia aun cuando su transporte termine.
     m.vodDetailViewContext = {scope:scope,catalogContext:catalogContext}
     m.vodDetailContextRetired = false
@@ -4258,10 +4259,14 @@ sub CloseVodDetail(restoreFocus = true as Boolean)
     m.vodEpisodeParentId = ""
     RetireVodDetailProbe()
     m.vodDetailMode = ""
+    if m.vodDetailRailFocused = true then m.navCursor = m.navIdx
+    m.vodDetailRailFocused = false
     m.vodDetailViewContext = invalid
     m.vodDetailContextRetired = true
     m.vodResumeHint = invalid
     m.vodDetailOverlay.visible = false
+    m.vodDetailOverlay.translation = [0,0]
+    m.vodDetailOverlay.scale = [1,1]
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
     m.seriesMode = false
     m.seriesContentId = ""
@@ -4283,6 +4288,21 @@ sub RenderVodDetail()
     miniRect = invalid
     if m.vodRetainedDetail <> invalid
         if m.vodRetainedDetail.phase = "paused" then miniRect = m.vodRetainedDetail.previewRect
+    end if
+    if m.rail <> invalid
+        showRail = m.vodDetailMode <> "" and m.vodRetainedDetail = invalid and miniRect = invalid and (m.player = invalid or not m.player.visible)
+        m.rail.visible = showRail
+        if showRail
+            ' Conservar proporciones del lienzo interno de ficha dentro de
+            ' los 1620 px disponibles, sin recortar ni mover Video nativo.
+            g.translation = [300,84]
+            g.scale = [0.84375,0.84375]
+        else
+            g.translation = [0,0]
+            g.scale = [1,1]
+            m.vodDetailRailFocused = false
+        end if
+        if m.navBgs <> invalid then RenderRail()
     end if
     if m.player <> invalid and m.player.visible and miniRect = invalid
         RetireVodDetailPoster()
@@ -4444,8 +4464,8 @@ sub RenderVodPlayableDetail(g as Object)
     end if
     playBg = g.CreateChild("Rectangle")
     playBg.translation = [560, 820] : playBg.width = 340 : playBg.height = 72
-    playBg.color = Tern(m.vodDetailRegion = "play", THEME_ACCENT(), "0x101F38E8")
-    if m.vodDetailRegion = "play"
+    playBg.color = Tern(m.vodDetailRegion = "play" and m.vodDetailRailFocused <> true, THEME_ACCENT(), "0x101F38E8")
+    if m.vodDetailRegion = "play" and m.vodDetailRailFocused <> true
         playRing = g.CreateChild("FocusFrame")
         playRing.translation = [560, 820] : playRing.frameWidth = 340 : playRing.frameHeight = 72
     end if
@@ -4462,6 +4482,10 @@ sub RenderVodPlayableDetail(g as Object)
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
     if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
+    if m.rail <> invalid and m.rail.visible = true and m.vodRetainedDetail = invalid
+        hint.text = "← Menú · " + hint.text
+        if m.vodDetailRailFocused = true then hint.text = "→ Volver a la ficha · OK Elegir sección"
+    end if
     m.vodResumeHint = hint
 end sub
 sub RenderVodSeriesDetail(g as Object)
@@ -4529,7 +4553,7 @@ sub RenderVodSeriesDetail(g as Object)
     end for
     for i = firstSeason to lastSeason
         x = 104 + (i - firstSeason) * 322
-        focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
+        focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx and m.vodDetailRailFocused <> true)
         row = g.CreateChild("Rectangle")
         row.translation = [x, 570] : row.width = 310 : row.height = 50
         row.color = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x174D76E8", "0x101F38DC"))
@@ -4601,7 +4625,7 @@ sub RenderVodSeriesDetail(g as Object)
         ep = eps[i]
         card = VodEpisodeCardGeometry(i-firstEp)
         x = card.x : y = card.y
-        focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
+        focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx and m.vodDetailRailFocused <> true)
         row = g.CreateChild("Rectangle")
         row.translation = [x,y] : row.width = card.width : row.height = card.height
         row.color = Tern(focused, THEME_ACCENT(), "0x101F38DC")
@@ -4671,6 +4695,10 @@ sub RenderVodSeriesDetail(g as Object)
             hint.text = "← → Episodios · ↑ Temporadas · OK Abrir ficha"
         else
             hint.text = "← → Temporadas · ↓ u OK Ver episodios"
+        end if
+        if m.rail <> invalid and m.rail.visible = true and m.vodRetainedDetail = invalid
+            hint.text += " · ← al inicio: Menú"
+            if m.vodDetailRailFocused = true then hint.text = "→ Volver a temporadas y episodios · OK Elegir sección"
         end if
     end if
     if m.episodeArtworkOwners <> invalid then FinishEpisodeArtworkBatch()
@@ -5003,6 +5031,45 @@ function HandleVodDetailKey(key as String) as Boolean
         ' ScrollableText es el dueño nativo del desplazamiento.
         if key = "up" or key = "down" then return false
         return true
+    end if
+    if m.rail <> invalid and m.rail.visible = true and m.NAV <> invalid and m.vodRetainedDetail = invalid
+        if m.vodDetailRailFocused = true
+            if key = "up" or key = "down"
+                directionStep = Tern(key = "up",-1,1)
+                nextIndex = m.navCursor + directionStep
+                if nextIndex >= 0 and nextIndex < m.NAV.Count()
+                    m.navCursor = nextIndex
+                    RenderRail()
+                end if
+            else if key = "right" or key = "back"
+                m.vodDetailRailFocused = false
+                m.navCursor = m.navIdx
+                RenderVodDetail()
+            else if key = "OK"
+                target = m.navCursor
+                m.vodDetailRailFocused = false
+                CloseVodDetail()
+                m.region = "nav"
+                m.navCursor = target
+                RenderRail()
+                if target <> m.navIdx
+                    EnterContent()
+                else
+                    RenderGrid()
+                end if
+            end if
+            return true
+        end if
+        leftEdge = m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
+        if m.vodDetailMode = "series"
+            leftEdge = (m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx = 0) or (m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx = 0)
+        end if
+        if key = "left" and leftEdge
+            m.vodDetailRailFocused = true
+            m.navCursor = m.navIdx
+            RenderVodDetail()
+            return true
+        end if
     end if
     if key = "options"
         if m.vodSynopsisText <> invalid and m.vodSynopsisText <> "" and not m.vodDetailLoading and m.vodSeasonRequest = invalid
@@ -7970,6 +8037,8 @@ sub RetirePlaybackContext()
     RetireVodDetailPoster()
     m.vodSeasonRequest = invalid
     m.vodDetailMode = ""
+    if m.vodDetailRailFocused = true then m.navCursor = m.navIdx
+    m.vodDetailRailFocused = false
     m.vodDetailViewContext = invalid
     m.vodDetailContextRetired = true
     m.vodDetailItem = invalid

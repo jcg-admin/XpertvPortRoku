@@ -1,5 +1,10 @@
 sub Main()
     m.failures = 0
+    if IncludeDetailRail()
+        CheckDetailRailJourney()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeEpisodeCards()
         CheckHorizontalEpisodeCards()
         print "FAILURES=";m.failures
@@ -654,4 +659,64 @@ sub CheckSeasonOptionLabels()
     end for
     check_value("Repeated ID alone does not invent another option","Temporada 1,Temporada 1,Temporada 2",labels.Join(","))
 
+end sub
+
+function FindDetailRailNode(id as String) as Object
+    if m.nodes[id]=invalid then m.nodes[id]={}
+    return m.nodes[id]
+end function
+sub RefreshFavCategoryLabel()
+end sub
+sub EnterContent()
+    m.railDispatches++
+    m.railDispatchedIndex=m.navCursor
+    m.railDispatchedRegion=m.region
+end sub
+sub CheckDetailRailJourney()
+    m.NAV=[{id:"vod"},{id:"home"},{id:"search"}]
+    m.navIdx=0 : m.navCursor=0 : m.region="grid"
+    m.top={FindNode:FindDetailRailNode,nodes:{},SetFocus:SynopsisFixtureFocus,focusCount:0}
+    m.rail={visible:false} : m.content={visible:false}
+    m.brandGroup={} : m.navRows=[] : m.navBgs=[] : m.navFocus=[] : m.navIcons=[] : m.navLabels=[]
+    for i=0 to m.NAV.Count()-1
+        m.navRows.Push({}) : m.navBgs.Push({}) : m.navFocus.Push({}) : m.navIcons.Push({}) : m.navLabels.Push({})
+    end for
+    m.playRequests=0 : m.closeRequests=0 : m.railDispatches=0
+    m.vodDetailMode="movie" : m.vodDetailRegion="play"
+    m.vodDetailItem={contentId:"title",name:"Movie"} : m.vodDetailData=invalid
+    m.vodDetailLoading=false : m.vodErrorActive=false
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.player={visible:false}
+    RenderVodDetail()
+    g=m.vodDetailOverlay
+    check_value("Normal detail exposes fixed main rail and scaled FHD viewport",true,m.rail.visible=true and g.translation<>invalid and g.scale<>invalid)
+    if g.scale<>invalid and g.translation<>invalid
+        check_value("Detail viewport stays within FHD without stretching",true,g.scale[0]=g.scale[1] and g.translation[0]>=300 and g.translation[0]+1920*g.scale[0]<=1920 and g.translation[1]+1080*g.scale[1]<=1080)
+    else
+        check_value("Detail viewport stays within FHD without stretching",true,false)
+    end if
+    HandleVodDetailKey("left")
+    check_value("Left enters the main navigation rail without starting playback",true,m.vodDetailRailFocused=true and m.navCursor=0 and m.playRequests=0)
+    detailFrames=0
+    for each child in g.children
+        if child.kind="FocusFrame" then detailFrames++
+    end for
+    check_value("Navigation owns the only focus frame",true,m.top.nodes.navFrame0.visible=true and detailFrames=0)
+    HandleVodDetailKey("down")
+    check_value("Down changes only navigation selection while detail remains",true,m.navCursor=1 and m.vodDetailMode="movie" and m.playRequests=0 and m.railDispatches=0)
+    HandleVodDetailKey("right")
+    check_value("Right restores exact movie play focus without dispatch",true,m.vodDetailRailFocused<>true and m.vodDetailRegion="play" and m.navCursor=0 and m.railDispatches=0)
+    detailFrames=0
+    for each child in g.children
+        if child.kind="FocusFrame" then detailFrames++
+    end for
+    check_value("Returning to detail restores its own frame and retires rail focus",true,m.top.nodes.navFrame0.visible=false and detailFrames=1)
+    HandleVodDetailKey("left")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    check_value("OK on rail retires detail and dispatches selected principal navigation",true,m.closeRequests=1 and m.railDispatches=1 and m.railDispatchedIndex=1 and m.railDispatchedRegion="nav" and m.playRequests=0)
+    m.vodRetainedDetail={phase:"paused",previewRect:[104,92,400,225]}
+    m.player.visible=true
+    RenderVodDetail()
+    check_value("Retained native mini viewport keeps its original coordinates",true,m.rail.visible=false and FormatJson(g.translation)="[0,0]" and FormatJson(g.scale)="[1,1]")
 end sub
