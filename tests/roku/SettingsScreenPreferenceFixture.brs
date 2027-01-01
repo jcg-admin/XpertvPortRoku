@@ -2,7 +2,14 @@ function FakeScreenRegistry() as Dynamic
     return m.registry
 end function
 function ScreenRead(key as String) as Dynamic
-    return m.values[key]
+    value = m.values[key]
+    if key = "screen_mode" and m.replaceVerifiedMode = true and value = "1"
+        ' Simula otro escritor después de comprobar el guardado, antes
+        ' de proyectar la lectura final que se muestra en Ajustes.
+        m.values[key] = "3"
+        m.replaceVerifiedMode = false
+    end if
+    return value
 end function
 function ScreenExists(key as String) as Boolean
     return m.values.DoesExist(key)
@@ -86,5 +93,10 @@ sub Main()
     m.registry.rejectWrite = false
     QuickCycleRow("screen",1)
     check_value("Player cycle persists and applies same shared geometry",true,ScreenModePreference() = 3 and m.video.width = 2880)
+    m.categoryIdx=2 : m.idx=10 : m.top.visible=true
+    m.registry.values.screen_mode="0" : m.registry.replaceVerifiedMode=true
+    ActivateScreenModeSetting()
+    check_value("Later confirmed format is rendered without overwriting its owner",true,m.registry.values.screen_mode="3" and Instr(1,m.labels[10].text,"Zoom Máximo")>0)
+    check_value("A replaced final readback never claims the requested format was saved",true,Instr(1,m.status.text,"No se pudo confirmar")>0)
     print "FAILURES=";m.failures
 end sub

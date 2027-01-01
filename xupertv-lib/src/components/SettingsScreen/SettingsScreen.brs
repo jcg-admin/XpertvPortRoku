@@ -766,14 +766,16 @@ end function
 sub ActivateScreenModeSetting()
     if m.top.visible <> true or m.categoryIdx <> 2 or m.idx <> 10 then return
     target = (ScreenModePreference() + 1) mod ScreenFormats().Count()
-    if SaveScreenModePreference(target)
+    saved = SaveScreenModePreference(target)
+    actual = ScreenModePreference()
+    m.labels[10].text = SettingsScreenModeLabel(actual)
+    if saved and actual = target
         m.status.color = "0xA4DEFFFF"
         m.status.text = "Formato guardado para reproducción a pantalla completa."
     else
         m.status.color = "0xFF5A6EFF"
         m.status.text = "No se pudo confirmar el formato de pantalla."
     end if
-    m.labels[10].text = SettingsScreenModeLabel(ScreenModePreference())
 end sub
 
 function SettingsVodQualityLabel(mode as String) as String
