@@ -121,7 +121,7 @@ ni se adjudica calidad física por pruebas de fuente.
 Composición vigente de Inicio, fichas y Ajustes
 -----------------------------------------------
 
-El corte de fuente `cef94937` organiza la presentación dentro de la
+El corte de fuente ``8956b9d5`` organiza la presentación dentro de la
 biblioteca local del Modelo B; la app anfitriona conserva el arranque y
 la activación de la biblioteca, no implementa otro catálogo ni Video.
 Las coordenadas indicadas describen el lienzo lógico FHD, no la
@@ -170,3 +170,50 @@ composición y legibilidad nativas, el retorno de foco con el mando,
 las imágenes realmente entregadas, la búsqueda con resultados reales
 y la disponibilidad de recomendaciones. No se adjudica aceptación
 física a partir de esta descripción.
+
+
+Fronteras de presentación y datos
+--------------------------------
+
+La presentación vigente del corte ``8956b9d5`` no adquiere propiedad
+sobre la sesión ni sobre los datos del proveedor. Home conserva foco,
+colecciones y solicitudes; VideoPlayer conserva renderer y reproducción.
+La prueba de una solicitud o de un nodo visible no confirma que el
+proveedor haya entregado contenido, ni que éste se reproduzca.
+
+* La portada panorámica de ficha se resuelve mediante
+  ``VodPanoramicSources`` y ``RenderVodCinematicBackdrop`` en
+  `VodDetailLayout.brs <../../xupertv-lib/src/components/HomeScreen/VodDetailLayout.brs>`_.
+  Sólo se admiten campos explícitos y hosts de arte permitidos. Una
+  portada vertical conserva proporción; la ausencia de arte no obliga
+  a estirar una imagen, inventar miniaturas ni repetir arte de serie
+  como propio de cada episodio. No se presume una URL accesible por
+  el mero hecho de aparecer en metadatos.
+* `HistoryArtworkHydration.brs <../../xupertv-lib/src/components/HomeScreen/HistoryArtworkHydration.brs>`_
+  proyecta arte de Live sobre una copia visual del registro admitido.
+  Requiere contexto y ámbito vigentes, categoría y canal inequívocos,
+  restricciones válidas y una URI admisible. Para Inicio puede usar
+  una caché vigente sin iniciar otra solicitud; no reescribe historial,
+  favoritos ni identidades de navegación. La consulta firmada se
+  conserva sólo en memoria; no se convierte en una clave persistente.
+* El diálogo de búsqueda usa ``StandardKeyboardDialog`` del SDK cuando
+  puede crearlo, con ``KeyboardDialog`` como alternativa de compatibilidad.
+  ``OnSearchText`` registra el texto del dueño vigente, pero no lanza
+  consultas por tecla. ``OnSearchClosed`` requiere decisión explícita,
+  contexto vigente y texto no vacío antes de entregar la búsqueda.
+  La alternativa desde historial se muestra sólo si existen términos
+  admitidos; no afirma popularidad ni sugerencias remotas.
+  `SearchCatalog.brs <../../xupertv-lib/src/components/HomeScreen/SearchCatalog.brs>`_
+  separa página válida, resultado parcial, vacío confirmado y error;
+  la normalización excepcional no sustituye el texto escrito ni
+  se aplica como recuperación indiscriminada de errores.
+
+La evolución objetivo es una presentación coherente de todas las
+pantallas, con arte y recomendaciones sólo cuando haya fuente admitida,
+retorno de foco y composición física HD/FHD. Los controles dirigidos
+``run_history_artwork_hydration.mjs``, ``run_episode_artwork_state.mjs``
+y ``run_search_scenegraph_journey.mjs`` caracterizan recorridos y
+propiedad con dobles; no verifican acceso al proveedor real, rendimiento
+ni resolución física. No se atribuye a los ejemplos externos ninguna
+implementación adicional: la lista de referencias ``.sources.md`` no
+pudo recuperarse (HTTP 403), por lo que no se acredita su lectura íntegra.

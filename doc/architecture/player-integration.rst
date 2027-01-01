@@ -173,9 +173,12 @@ cualificación física ni promoción institucional.
 Contrato vigente de controles y Video retenido
 ----------------------------------------------
 
-El corte `cef94937` conserva una sola sesión nativa bajo el propietario
+El corte ``8956b9d5`` conserva una sola sesión nativa bajo el propietario
 de VideoPlayer en la biblioteca local del Modelo B. La app anfitriona
-no mantiene un segundo renderer. Las secciones precedentes son
+no mantiene un segundo renderer. ``BootstrapScene`` carga
+``pkg:/lib/xupertv-lib.zip`` y activa ``XuperTVLib:LibraryRoot``;
+la sesión de Video pertenece a la biblioteca, no al cargador. Las
+secciones precedentes son
 evidencia histórica de incrementos, no la especificación completa del
 producto actual.
 
@@ -250,3 +253,55 @@ Verificación dirigida: ``run_vod_control_focus.mjs``,
 Son pruebas de fuente sobre callbacks y dobles de transporte; se
 requieren adicionalmente aceptación física de composición, manejo de
 mando, seek observado, reproducción, continuidad y pistas efectivas.
+
+
+Propiedad del reloj, búfer y pistas externas
+-------------------------------------------
+
+En ``8956b9d5`` la barra de progreso es una proyección del reloj
+admitido del Video. El estado de carga y recuperación es independiente:
+no se proyecta un porcentaje de búfer inferido de la posición ni de la
+duración. La representación de búfer cuantitativo queda condicionada a
+una magnitud real y verificable que entregue el renderer vigente. No se
+promete lectura de bytes descargados, rangos ni tiempo de reserva por
+el mero estado ``buffering``.
+
+* ``UpdateVodProgress`` valida posición numérica, fuente instalada y
+  estado no terminal. Muestra ``--:--`` si falta una magnitud admitida;
+  el restante se calcula desde posición y duración, no desde el búfer.
+  ``SyncVodDurationFromVideo`` sólo adopta una duración positiva del
+  Video instalado en playing/paused y descarta la duración previa no
+  confirmada. Estos datos no garantizan decodificación física.
+* La burbuja de seek permanece separada del reloj. Su retiro por llegada
+  requiere generación e intento actuales, posición dentro de dos
+  segundos del objetivo y movimiento en la dirección solicitada.
+  Decidir persistencia o recuperación no es lo mismo que retirar la
+  burbuja: los controles de ``OnPosition`` comprueban llegada,
+  avance posterior, plazos y propietario antes de acreditar continuidad.
+  Una orden enviada o un callback durante buffering no acredita avance
+  real ni renueva por sí solo la recuperación.
+* `CaptionTrackSelection.brs <../../xupertv-lib/src/components/VideoPlayer/subtitles/CaptionTrackSelection.brs>`_
+  distingue pista nativa, externa SRT y apagado. Una selección externa
+  exige índice entero válido y coincidencia de la URI con el inventario
+  del título vigente. Una pista nativa requiere identificador único en
+  el inventario actual. Ninguna solicitud basta para afirmar visibilidad.
+* `ApplicationSubtitles.brs <../../xupertv-lib/src/components/VideoPlayer/subtitles/ApplicationSubtitles.brs>`_
+  retira el observador de la tarea anterior y solicita STOP; el resultado
+  sólo puede proceder del nodo dueño, y se rechazan estados terminales
+  y resultados no admitidos. Distingue descarga pendiente, cues listas,
+  vacío, fallo de red o acceso y otros errores. El caché temporal usa URI
+  exacta sensible a mayúsculas, caducidad de 120 segundos y límites
+  lógicos (cuatro entradas, 8192 cues y 262144 unidades de texto).
+  No son mediciones de memoria física. El cambio de título retira esa
+  selección y limpia el caché; una etiqueta de idioma no sustituye la
+  identidad de pista. Las preferencias duraderas no guardan URI.
+
+El diseño objetivo conserva las fronteras de propiedad, sin introducir
+otro reproductor ni depender de Bridge para fuentes compatibles. Las
+pruebas ``run_vod_seek_intent.mjs``, ``run_caption_seek_clock.mjs``,
+``run_subtitle_lifecycle.mjs`` y ``run_buffer_notice.mjs`` caracterizan
+estado y callbacks de funciones reales con dobles. La llegada física del
+seek, continuidad audible, visibilidad, tamaño/retardo y sincronía de
+subtítulos, cantidad efectiva de búfer y recuperación en red y dispositivo
+siguen pendientes de cualificación independiente. No se alteran los
+registros históricos precedentes ni se concede otra admisión de laboratorio.
