@@ -126,5 +126,27 @@ sub Main()
         m.top.action="" : m.confirmDlg={owner:"confirm"}
         check_value("Left cannot close Settings over the owning confirmation",true,not onKeyEvent("left",true) and m.top.action="")
     end if
+    if IncludePlaybackOrderTests()
+        m.confirmDlg=invalid
+        m.labels.Push({visible:true}) : m.labels.Push({visible:true}) : m.labels.Push({visible:true})
+        m.bgs.Push({}) : m.bgs.Push({}) : m.bgs.Push({})
+        m.actionFrames.Push({}) : m.actionFrames.Push({}) : m.actionFrames.Push({})
+        m.categoryIdx=0 : m.settingsInActions=false : m.settingsActionFocus=invalid
+        HighlightSettings()
+        onKeyEvent("right",true)
+        check_value("Playback starts with the actual resume preference",true,m.idx=12 and m.actionFrames[12].visible)
+        onKeyEvent("down",true)
+        check_value("Playback moves next to actual next episode mode",true,m.idx=4 and m.actionFrames[4].visible)
+        onKeyEvent("down",true)
+        check_value("Playback then reaches initial quality",true,m.idx=11 and m.actionFrames[11].visible)
+        onKeyEvent("down",true)
+        check_value("Playback ends at seek interval",true,m.idx=6 and m.actionFrames[6].visible)
+        onKeyEvent("down",true)
+        check_value("Down at final playback row stays within category",6,m.idx)
+        onKeyEvent("up",true)
+        onKeyEvent("left",true)
+        onKeyEvent("right",true)
+        check_value("Returning to Playback preserves the exact action identity",true,m.idx=11 and m.actionFrames[11].visible)
+    end if
     print "FAILURES=";m.failures
 end sub

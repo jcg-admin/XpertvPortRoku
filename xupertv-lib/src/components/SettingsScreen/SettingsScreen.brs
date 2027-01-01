@@ -167,7 +167,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return true
     end if
     if key = "right" or key = "OK"
-        first = NextVisibleSettingsOption(m.labels, -1, 1)
+        first = NextVisibleSettingsOption(m.labels, -1, 1, m.categoryIdx)
         if m.settingsActionFocus <> invalid
             remembered = m.settingsActionFocus[m.categoryIdx.ToStr()]
             if remembered <> invalid and remembered >= 0 and remembered < m.labels.Count()
@@ -192,7 +192,7 @@ function HandleSettingsActionKey(key as String, press as Boolean) as Boolean
     if key = "up" or key = "down"
         delta = 1
         if key = "up" then delta = -1
-        nextIndex = NextVisibleSettingsOption(m.labels, m.idx, delta)
+        nextIndex = NextVisibleSettingsOption(m.labels, m.idx, delta, m.categoryIdx)
         if nextIndex <> m.idx
             m.idx = nextIndex
             HighlightSettings()
