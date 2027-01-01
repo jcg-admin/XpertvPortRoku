@@ -4741,7 +4741,7 @@ visibles, continuidad física, mando y equivalencia visual requieren Roku
 identificado. Los estados de LAB previos no cambian.
 
 Resultado de control y corrección de la carga de ficha
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 LAB-0063 / 2.0.106, corte 3d92a8fd: pública PASS, pero Roku local
 FAILED en tres aserciones de run_vod_detail_loading. El oráculo
