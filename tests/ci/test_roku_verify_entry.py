@@ -123,6 +123,7 @@ RUNNERS = (
     ("run_vod_watchdog.mjs", "seek-before-buffer-green"),
     ("run_finite_seek.mjs", "observed-green"),
     ("run_playback_status_projection.mjs", "rebuffer-green"),
+    ("run_playback_status_projection.mjs", "percentage-green"),
     ("run_video_position_owner.mjs", "persist-owner"),
     ("run_vod_watch_progress.mjs", "green"),
     ("run_vod_duration_owner.mjs", "green"),
