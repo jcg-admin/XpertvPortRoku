@@ -947,6 +947,11 @@ sub ExerciseHomeOverview()
         heroValid=false
         if heroTitle<>invalid then heroValid=heroTitle.text=SafeStr(m.homeOverview.rows[m.homeOverview.topRow].cards[0].item.name)
         check_value("Scrolling updates hero to the current visible row without tuning",true,heroValid and m.tunes=0)
+        noAction=true
+        for each visual in m.gridArea.children[0].children
+            if visual.id="homeOverviewHeroAction" then noAction=false
+        end for
+        check_value("Scrolled editorial hero exposes no unreachable action",true,noAction)
     end if
     HandleRemoteKey("OK")
     check_value("Explicit overview Live selection enters existing native shelf only once",true,m.tunes=1 and m.player.visible and IsHomeShelf("recent-live") and m.homeOverviewReturn<>invalid)
@@ -956,9 +961,35 @@ sub ExerciseHomeOverview()
     for i=1 to 4
         HandleRemoteKey("up")
     end for
+    if CheckOverviewHero()
+        heroAction=invalid
+        for each node in m.gridArea.children[0].children
+            if node.id="homeOverviewHeroAction" then heroAction=node
+        end for
+        check_value("Top hero has a real information action",true,heroAction<>invalid and heroAction.text="Ver información")
+        HandleRemoteKey("up")
+        check_value("Up enters hero action with exactly one visible focus",true,m.homeOverviewHeroFocused=true and OverviewVisibleFrameCount(m.gridArea)=1 and m.tunes=1)
+        if m.homeOverviewHeroFocused=true
+            HandleRemoteKey("down")
+            check_value("Down returns to the same first-row card",true,m.homeOverviewHeroFocused<>true and m.homeOverview.cardIndex=0 and OverviewVisibleFrameCount(m.gridArea)=1)
+            HandleRemoteKey("up")
+            m.opened=invalid
+            HandleRemoteKey("OK")
+            check_value("Hero opens precise real VOD detail without tuning",true,m.opened<>invalid and m.opened.contentId="chapter" and m.tunes=1)
+            m.vodDetailMode=""
+            check_value("Returning from hero restores its action, not a different card",true,RestoreHomeOverview() and m.homeOverviewHeroFocused=true and OverviewVisibleFrameCount(m.gridArea)=1)
+            HandleRemoteKey("down")
+        else
+            check_value("Down returns to the same first-row card",true,false)
+            check_value("Hero opens precise real VOD detail without tuning",true,false)
+            check_value("Returning from hero restores its action, not a different card",true,false)
+            if m.region="cats" then HandleRemoteKey("down")
+        end if
+    end if
     HandleRemoteKey("right")
     selectedKey=m.homeOverview.selections.continue
     HandleRemoteKey("up")
+    if CheckOverviewHero() and m.homeOverviewHeroFocused=true then HandleRemoteKey("up")
     check_value("Overview Up leaves the first row for its category controls",true,m.region="cats" and m.homeOverview.cardIndex=1)
     HandleRemoteKey("down")
     check_value("Category return restores the same selected card and logical index",true,m.region="grid" and m.homeOverview.cardIndex=1 and m.gridIdx=1 and m.homeOverview.selections.continue=selectedKey)
@@ -972,6 +1003,10 @@ sub ExerciseHomeOverview()
     end if
     valid=false
     if overview
+        if CheckOverviewHero()
+            HandleRemoteKey("up")
+            check_value("Hero scope guard starts with a visible action",true,m.homeOverviewHeroFocused=true and OverviewVisibleFrameCount(m.gridArea)=1)
+        end if
         m.scope=other
         m.opened=invalid
         OpenItem(m.gridIdx)
@@ -979,7 +1014,7 @@ sub ExerciseHomeOverview()
     end if
     check_value("Retired overview scope never opens prior content",true,valid)
     if CheckOverviewHero()
-        check_value("Empty replacement scope removes previous hero and focus",true,m.gridArea.children.Count()=0 and m.region="cats")
+        check_value("Empty replacement scope removes previous hero and focus",true,m.gridArea.children.Count()=0 and m.region="cats" and m.homeOverviewHeroFocused<>true)
         ExerciseOverviewPanorama()
     end if
 end sub
