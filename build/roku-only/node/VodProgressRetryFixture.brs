@@ -174,6 +174,23 @@ sub CharacterizeProgressRetry()
     StartVodPlayback(m.lastVodPlaybackItem, true, "series-owned")
     ApplyFixtureOpen()
     check_value("STOP during a waiting retry cancels its position on the next normal opening", true, QueuedFixtureResume() = 0 and m.vodRetryProgress = invalid)
+    if CheckEpisodeTransition()
+        NewProgressFixture()
+        m.player.state = "playing"
+        StartVodPlayback({contentId:"episode-next",name:"Next"}, true, "series-owned")
+        ApplyFixtureOpen()
+        check_value("Successor revokes previous source before Portal resolves", true, m.player.state = "loading" and m.vodSourceInstalled = false and m.vodIgnoreTerminal = true and m.video.content = invalid)
+        m.video.state = "stopped"
+        OnVideoState(VodPortalNotice(m.video,"stopped"))
+        if m.player.state = "stopped" then OnPlayerState(VodPortalNotice(m.player,"stopped"))
+        check_value("Old stopped notice cannot return successor to detail", true, m.player.visible and not m.vodDetailOverlay.visible and m.player.state = "loading" and m.licTask <> invalid)
+        check_value("Only successor episode license remains pending", true, m.requested[1].operation = "playVodEp" and m.requested[1].contentId = "episode-next" and m.requested[1].seriesContentId = "series-owned" and m.licTask.generation = m.vodGen and QueuedFixtureResume() = 0)
+        m.vodSourceInstalled = true
+        m.video.state = "playing"
+        m.video.content = {}
+        OnVideoState(VodPortalNotice(m.video,"playing"))
+        check_value("Installed successor enters playing without inherited seek", true, m.player.visible and m.player.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING" and QueuedFixtureResume() = 0)
+    end if
     if CheckVodProbeStop()
         NewProgressFixture()
         m.vodPlaybackState = "PLAYBACK_LOADING"

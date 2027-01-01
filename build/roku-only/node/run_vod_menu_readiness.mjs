@@ -13,7 +13,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green", "quality-compat-red", "quality-compat-green", "quality-summary-red", "quality-summary-green", "quality-owner-red", "quality-owner-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "episode-transition", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green", "quality-compat-red", "quality-compat-green", "quality-summary-red", "quality-summary-green", "quality-owner-red", "quality-owner-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
@@ -63,7 +63,7 @@ const sameRetry = phase === "same-retry";
 const manual = ["manual-red", "manual"].includes(phase);
 const bounded = ["bounded-red", "bounded", "manual-red", "manual"].includes(phase);
 const probeStop = phase === "probe-stop";
-const progress = probeStop || ["progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual"].includes(phase);
+const progress = probeStop || ["episode-transition", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual"].includes(phase);
 if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
@@ -106,6 +106,7 @@ if (progress) {
     else if (name === "BindVodRetrySeek") parts.push("sub BindVodRetrySeek(isLive as Boolean)\nend sub");
   }
 } else parts.push("sub CharacterizeProgressRetry()\nend sub");
+parts.push(`function CheckEpisodeTransition() as Boolean\nreturn ${phase === "episode-transition"}\nend function`);
 parts.push(`function CheckVodProgressRetry() as Boolean\nreturn ${progress}\nend function`);
 parts.push(`function CheckBoundedVodRetry() as Boolean\nreturn ${bounded}\nend function`);
 if (!bounded) parts.push("sub CharacterizeBoundedRetry()\nend sub");
@@ -143,6 +144,7 @@ try {
     ...(recovery ? Array(6).fill("PASS") : []),
     ...(sameRetry ? Array(10).fill("PASS") : []),
     ...(progress ? [...Array(3).fill(phase === "progress-red" ? "FAIL" : "PASS"), ...Array(9).fill("PASS")] : []),
+    ...(phase === "episode-transition" ? Array(4).fill("PASS") : []),
     ...(probeStop ? Array(3).fill("PASS") : []),
     ...(bounded ? [...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS"),
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
