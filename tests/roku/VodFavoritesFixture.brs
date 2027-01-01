@@ -808,9 +808,23 @@ sub ExerciseHomeOverview()
         if heroTitle<>invalid then heroValid=heroTitle.text="Chapter"
         check_value("Home hero presents the first actual continuing title",true,heroValid)
         heroValid=false
-        if heroArtwork<>invalid then heroValid=heroArtwork.width=400 and heroArtwork.height=160
-        check_value("Home hero uses panorama artwork within the presentation band",true,heroValid)
-        check_value("Home hero reserves its band before actionable rows",true,m.gridArea.children[1].translation[1]>=468 and OverviewVisibleFrameCount(m.gridArea)=1)
+        if heroArtwork<>invalid then heroValid=heroArtwork.width=368 and heroArtwork.height=207 and heroArtwork.width*9=heroArtwork.height*16
+        check_value("Home hero uses exact 16:9 artwork within the presentation band",true,heroValid)
+        check_value("Home hero reserves its band before actionable rows",true,m.gridArea.children[1].translation[1]>=515 and OverviewVisibleFrameCount(m.gridArea)=1)
+        bottom=0
+        for each group in m.gridArea.children
+            for each tile in group.children
+                if tile.kind="Group"
+                    for each node in tile.children
+                        if node.kind="FocusFrame"
+                            extent=group.translation[1]+tile.translation[1]+node.translation[1]+node.frameHeight
+                            if extent>bottom then bottom=extent
+                        end if
+                    end for
+                end if
+            end for
+        end for
+        check_value("Both visible rows including focus remain above the logical safe edge",true,bottom>0 and 250+bottom<=1040)
         bars=[]
         for each group in m.gridArea.children
             for each tile in group.children

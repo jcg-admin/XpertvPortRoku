@@ -237,17 +237,22 @@ function HomeOverviewHeroArtwork(item as Object, scope as String) as Object
     return item
 end function
 
+function HomeOverviewHeroHeight() as Integer
+    ' Reservar 10 px arriba y abajo de una panorámica 16:9 de 368×207.
+    return 227
+end function
+
 sub RenderHomeOverviewHero(group as Object, label as String, item as Object, cardStep as Integer)
     ' Banda editorial, no un segundo elemento navegable. El foco y OK
     ' siguen perteneciendo únicamente a las tarjetas reales de las filas.
     surface = group.CreateChild("Rectangle")
     surface.width = (GRID_COLS()-1)*cardStep+TILE_W()
-    surface.height = 180
+    surface.height = HomeOverviewHeroHeight()
     surface.color = THEME_SURFACE()
     artwork = group.CreateChild("Poster")
     artwork.id = "homeOverviewHeroArtwork"
-    artwork.translation = [surface.width-410,10]
-    SetupGridPoster(artwork,item,400,160,"scaleToFit")
+    artwork.translation = [surface.width-378,10]
+    SetupGridPoster(artwork,item,368,207,"scaleToFit")
     eyebrow = group.CreateChild("Label")
     eyebrow.text = label
     eyebrow.translation = [24,12] : eyebrow.width = surface.width-460 : eyebrow.height = 30
@@ -255,12 +260,13 @@ sub RenderHomeOverviewHero(group as Object, label as String, item as Object, car
     title = group.CreateChild("Label")
     title.id = "homeOverviewHeroTitle"
     title.text = SafeStr(item.name)
-    title.translation = [24,45] : title.width = surface.width-460 : title.height = 54
+    title.translation = [24,45] : title.width = surface.width-460 : title.height = 92
+    title.wrap = true : title.maxLines = 2
     title.font = ThemeFont(36,true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     hint = group.CreateChild("Label")
     hint.text = "Explora tus tarjetas"
-    hint.translation = [24,120] : hint.width = surface.width-460 : hint.height = 30
+    hint.translation = [24,150] : hint.width = surface.width-460 : hint.height = 30
     hint.font = ThemeFont(22,false) : hint.color = THEME_TEXT()
 end sub
 
@@ -302,7 +308,7 @@ sub RenderHomeOverview()
         group = m.gridArea.CreateChild("Group")
         rowOrigin = (projected.index-owner.topRow)*rowStep
         group.translation = [0,rowOrigin]
-        rowTop = 190
+        rowTop = HomeOverviewHeroHeight()+10
         if projected.index = owner.topRow and projected.cards.Count() > 0
             RenderHomeOverviewHero(group, projected.label, heroArtwork, cardStep)
         else
