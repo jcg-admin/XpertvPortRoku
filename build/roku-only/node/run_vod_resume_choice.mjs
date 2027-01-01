@@ -7,6 +7,8 @@ const [source,brs,phase="green"]=process.argv.slice(2);
 const module=(readFileSync(join(source,"components/VideoPlayer/vod/VodWatchProgress.brs"),"utf8")+"\n"+readFileSync(join(source,"source/WatchPersistence/WatchProgressStore.brs"),"utf8"));
 const routine=module.match(/^function ResolveExplicitVodResume\([^\n]*\n[\s\S]*?^end function/m)?.[0];
 assert.ok(routine,"Missing explicit resume contract");
+const integer=module.match(/^function IsWatchInteger\([^\n]*\n[\s\S]*?^end function/m)?.[0];
+if (routine.includes("IsWatchInteger(")) assert.ok(integer,"Missing integer validation contract");
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const homeRoutines=["StartVodDetailPlayback","IsHomeShelf","OfferVodResumeChoice","OnVodResumeChoice","RetireVodDetailWarning"].map(name=>{
   const method=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
@@ -27,7 +29,7 @@ const preference = home.includes("VodResumePreference()") ? readFileSync(join(so
 const temp=mkdtempSync(join(tmpdir(),"xpr-resume-choice-"));
 try {
   const file=join(temp,"probe.brs");
-  writeFileSync(file,[routine,...homeRoutines,preference,...["VodResumeChoiceFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
+  writeFileSync(file,[...(integer?[integer]:[]),routine,...homeRoutines,preference,...["VodResumeChoiceFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))].join("\n"));
   const result=runDirectedBrs(brs,["-r",temp,file],{encoding:"utf8",timeout:15000});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
