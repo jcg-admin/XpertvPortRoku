@@ -889,6 +889,23 @@ sub CheckCinematicMovie()
     m.vodRetainedDetail=invalid
     RenderVodDetail()
     check_value("Ordinary episode retains the original information column",560,FixtureMovieNode("vodDetailTitle").translation[0])
+    m.vodDetailLoading=true
+    for each mode in ["movie","series","episode"]
+        m.vodDetailMode=mode
+        if mode="series" then m.vodDetailSeries={contentId:"series",name:"Series"}
+        RenderVodDetail()
+        indicator=invalid : loadingLabel=invalid
+        for each visual in m.vodDetailOverlay.children
+            if visual.kind="LoadingIndicator" then indicator=visual
+            if visual.text="Cargando información..." then loadingLabel=visual
+        end for
+        centered=false
+        if indicator<>invalid and loadingLabel<>invalid
+            centered=indicator.translation[0]+indicator.centerWidth/2=960 and loadingLabel.translation[0]+loadingLabel.width/2=960 and loadingLabel.horizAlign="center"
+            centered=centered and indicator.translation[1]+indicator.centerHeight<=loadingLabel.translation[1] and loadingLabel.translation[1]+loadingLabel.height<=820
+        end if
+        check_value("Loading is centered within unoccupied detail area: "+mode,true,centered)
+    end for
 end sub
 
 sub CheckTechnicalSeasonLabels()
@@ -1021,6 +1038,17 @@ sub CheckDetailFavorites()
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
     check_value("A retired provider cannot mutate favorites",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailIcon()="")
     m.fixtureFavoriteContext="provider-config"
+    m.vodDetailRegion="play"
+    RenderVodDetail()
+    HandleVodDetailKey("right")
+    m.fixtureFavoriteContext="different-provider"
+    RenderVodDetail()
+    visiblePlayFocus=false
+    for each visual in m.vodDetailOverlay.children
+        if visual.kind="FocusFrame" and visual.translation[1]=820 and visual.frameWidth=340 then visiblePlayFocus=true
+    end for
+    check_value("Retired favorite restores a visible playback action without dispatch",true,m.vodDetailRegion="play" and visiblePlayFocus and m.playRequests=0)
+    m.fixtureFavoriteContext="provider-config"
     m.vodDetailItem={contentId:"protected",name:"Protected",isLock:true}
     m.vodDetailRegion="play" : m.adultUnlocked=true
     RenderVodDetail()
@@ -1093,6 +1121,15 @@ sub CheckSeriesResumeAction()
     if m.vodDetailRegion="series_resume" then HandleVodDetailKey("OK")
     check_value("Changed provider cannot play a previously offered episode",true,m.playRequests=1 and m.vodDetailMode="series")
     m.fixtureFavoriteContext="provider" : m.vodDetailRegion="seasons"
+    RenderVodDetail()
+    HandleVodDetailKey("up")
+    m.watchRegistry.raw="[]"
+    RenderVodDetail()
+    seasonFocus=false
+    for each visual in m.vodDetailOverlay.children
+        if visual.kind="FocusFrame" and visual.translation[1]=570 then seasonFocus=true
+    end for
+    check_value("Retired series resume restores its visible season focus on redraw",true,m.vodDetailRegion="seasons" and seasonFocus and FixtureMovieNode("vodSeriesResumeAction")=invalid and m.playRequests=1)
     m.vodDetailSeasons[1].episodes[0].isLock=true
     m.vodDetailSeasons[0].episodes[0].isLock=true
     RenderVodDetail()

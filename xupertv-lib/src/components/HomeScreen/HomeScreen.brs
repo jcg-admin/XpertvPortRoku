@@ -4375,12 +4375,14 @@ sub RenderVodDetail()
         RenderVodErrorPanel(g)
     else if m.vodDetailLoading
         indicator = g.CreateChild("LoadingIndicator")
-        indicator.translation = [122, 745]
-        indicator.spinnerSize = 48 : indicator.centerWidth = 48 : indicator.centerHeight = 48
+        ' Banda libre de acciones: centrar en el lienzo de ficha, que
+        ' conserva su escala lógica al coexistir con el menú principal.
+        indicator.translation = [160, 710]
+        indicator.spinnerSize = 48 : indicator.centerWidth = 1600 : indicator.centerHeight = 48
         indicator.control = "start"
         loading = g.CreateChild("Label")
-        loading.translation = [202, 745] : loading.width = 330 : loading.height = 48
-        loading.vertAlign = "center"
+        loading.translation = [160, 762] : loading.width = 1600 : loading.height = 44
+        loading.horizAlign = "center" : loading.vertAlign = "center"
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub
@@ -4499,6 +4501,10 @@ sub RenderVodPlayableDetail(g as Object)
         resume = MovieDetailResume(item)
     end if
     m.vodMovieResumeOffer = resume
+    if m.vodDetailRegion = "favorite" and CurrentVodDetailFavorite() = invalid
+        m.vodDetailRegion = "play"
+        if resume <> invalid then m.vodDetailRegion = "restart"
+    end if
     if resume = invalid and m.vodDetailRegion = "restart" then m.vodDetailRegion = "play"
     if resume <> invalid
         if m.vodMovieResumeFocusInitialized <> true
@@ -4614,6 +4620,7 @@ sub RenderVodSeriesDetail(g as Object)
         readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
     end if
     AddVodTechnicalTags(g, item, data, 410, 420)
+    if m.vodDetailRegion = "favorite" and CurrentVodDetailFavorite() = invalid then m.vodDetailRegion = "seasons"
     favoriteShown = false
     if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,48,48)
     watchRecords = []
@@ -4627,6 +4634,7 @@ sub RenderVodSeriesDetail(g as Object)
         end for
         m.vodSeriesResumeAction = CurrentSeriesResumeAction(watchRecords)
     end if
+    if m.vodSeriesResumeAction = invalid and m.vodDetailRegion = "series_resume" then m.vodDetailRegion = "seasons"
     if m.vodSeriesResumeAction <> invalid
         actionX = layout.textX
         if favoriteShown then actionX += 66
