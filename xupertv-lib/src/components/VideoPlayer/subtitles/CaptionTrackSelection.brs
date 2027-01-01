@@ -139,13 +139,18 @@ sub ApplySubChoice(it as Object)
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
+    selectedIndex = it.idx
     if m.osdMode = "vod" and it.kind = "srt"
         ' Una fila de otro título no es dueña de la pista ni del Video actual.
-        idxType = Type(it.idx)
-        if idxType <> "Integer" and idxType <> "roInt" and idxType <> "LongInteger" and idxType <> "roLongInteger" then return
+        idxType = LCase(Type(it.idx))
+        if idxType <> "integer" and idxType <> "roint" and idxType <> "rointeger" and idxType <> "longinteger" and idxType <> "rolonginteger" then return
         if Type(m.vodSubs) <> "roArray" then return
-        if it.idx < 0 or it.idx >= m.vodSubs.Count() then return
-        current = m.vodSubs[it.idx]
+        numericIndex# = it.idx
+        if not (numericIndex# >= 0# and numericIndex# < m.vodSubs.Count()) then return
+        canonicalIndex% = numericIndex#
+        if canonicalIndex% <> numericIndex# then return
+        selectedIndex = canonicalIndex%
+        current = m.vodSubs[selectedIndex]
         if Type(current) <> "roAssociativeArray" then return
         urlType = Type(current.url)
         if urlType <> "String" and urlType <> "roString" then return
@@ -168,7 +173,7 @@ sub ApplySubChoice(it as Object)
         m.nativeSubTrack = ""
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
-        m.subLangIdx = it.idx
+        m.subLangIdx = selectedIndex
         FlashAV("Cargando subtítulos: " + SafeStr(it.label))
         LoadSub(SafeStr(it.url))
     else if it.kind = "native" and CaptionFieldText(it.trackId) <> ""
