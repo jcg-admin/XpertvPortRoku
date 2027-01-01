@@ -114,6 +114,9 @@ function Probe() as Boolean
     req.rawResp=FormatJson({returnCode:0,data:{assetData:{contentId:"synthetic-title"}}})
     PlayVodDetail()
     check_value("Stable direct provider without local scope plays without history write",true,m.player.visible and m.player.vodContentId="synthetic-title" and m.registry.writes=0)
+    if IncludeRetainedTechnicalContext()
+        check_value("Direct playback captures technical context independently of persistence scope",true,m.vodPlaybackScope=invalid and m.vodPlaybackCatalogContext=m.top.fixtureProvider)
+    end if
     print "FAILURES=";m.failures
     return m.failures=0
 end function

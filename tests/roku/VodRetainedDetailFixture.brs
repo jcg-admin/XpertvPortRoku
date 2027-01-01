@@ -1,6 +1,9 @@
 function CurrentWatchScope() as Dynamic
     return m.fixtureScope
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureCatalogContext
+end function
 function FixtureTimer() as Object
     return {id:"timer",control:"",ObserveField:ObserveTimer,UnobserveField:UnobserveTimer,IsSameNode:SameNode}
 end function
@@ -87,6 +90,9 @@ end sub
 sub ArrangeDetail()
     m.fixtureScope = "account-a"
     m.vodPlaybackScope = m.fixtureScope
+    m.fixtureCatalogContext="provider-a"
+    m.vodPlaybackCatalogContext=m.fixtureCatalogContext
+    m.vodDetailViewContext={scope:m.fixtureScope,catalogContext:m.fixtureCatalogContext}
     m.player = {id:"player",visible:true,control:"",vodContentId:"episode",vodSeriesContentId:"season",CallFunc:PlayerCall,IsSameNode:SameNode,admit:true,requests:0,resumes:0,commits:0,vodRetainedPauseStatus:"idle"}
     m.player.displayMode = "fullscreen"
     m.player.restores = 0
@@ -193,5 +199,27 @@ sub Main()
     ConfirmDetail()
     HandleRemoteKey("back")
     check_value("Back from mini goes to owning detail route", true, m.returnedToSeries and m.player.resumes = 0)
+    ArrangeDetail()
+    m.fixtureScope=invalid : m.vodPlaybackScope=invalid : m.vodDetailViewContext.scope=invalid
+    m.player.miniAdmit=true
+    HandleRemoteKey("back")
+    pending = m.vodRetainedDetail<>invalid and m.player.requests=1 and m.player.control<>"stop"
+    if pending then ConfirmDetail()
+    if m.vodRetainedDetail<>invalid then HandleRemoteKey("OK")
+    check_value("Direct technical context returns and resumes without local scope",true,pending and m.player.resumes=1 and m.newStarts=0 and m.player.restores=1)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    m.fixtureCatalogContext="provider-b"
+    ConfirmDetail()
+    check_value("Same scope and title cannot display a retired technical-context pause",true,m.vodRetainedDetail=invalid and m.player.control="stop" and not m.player.visible)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.fixtureCatalogContext="provider-b"
+    check_value("Same scope and title cannot resume after technical-context replacement",true,not ResumeRetainedVodDetail() and m.player.resumes=0 and m.player.control="stop")
+    ArrangeDetail()
+    m.vodPlaybackCatalogContext=invalid
+    HandleRemoteKey("back")
+    check_value("Missing playback context cannot request retention",true,m.player.requests=0 and m.player.control="stop")
     print "FAILURES=";m.failures
 end sub

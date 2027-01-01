@@ -2,6 +2,9 @@
 function CurrentWatchScope() as Dynamic
     return m.fixtureScope
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureCatalogContext
+end function
 function FixtureReturnNow() as Integer
     return 103
 end function
@@ -109,6 +112,8 @@ end sub
 sub ArrangeJourney()
     m.fixtureScope = "v1:" + String(64,"a")
     m.vodWatchAttemptScope = m.fixtureScope
+    m.fixtureCatalogContext="provider-a"
+    m.vodPlaybackCatalogContext=m.fixtureCatalogContext
     m.vodPlaybackScope = m.fixtureScope
     m.registry = {raw:"",writes:0,Exists:ProgressExists,Read:ProgressRead,Write:ProgressWrite,Flush:ProgressFlush}
     m.top = {visible:true,vodContentId:"episode",vodSeriesContentId:"season",vodRetainedPauseStatus:"idle",displayMode:"fullscreen",SetFocus:SetFocus}

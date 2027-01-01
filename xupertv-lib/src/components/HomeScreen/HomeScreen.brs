@@ -5641,6 +5641,10 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     RetireVodDetailPoster()
     m.vodRetrySnapshot = invalid
     m.vodPlaybackScope = CurrentWatchScope()
+    m.vodPlaybackCatalogContext = invalid
+    if m.vodDetailViewContext <> invalid
+        if m.vodDetailViewContext.scope = m.vodPlaybackScope then m.vodPlaybackCatalogContext = m.vodDetailViewContext.catalogContext
+    end if
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode
     m.lastVodPlaybackSeriesId = seriesId
@@ -6025,6 +6029,7 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     m.player.menuActionOwnerEpoch++
     m.player.liveNavigationAvailable = false
     m.vodPlaybackScope = invalid
+    m.vodPlaybackCatalogContext = invalid
     if m.vodRetainedDetail <> invalid
         m.vodRetainedDetail = invalid
         RetireVodRetainedPauseTimer()
@@ -7878,7 +7883,14 @@ end function
 ' La ficha sólo recupera control cuando Video confirma la pausa de su dueño.
 function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     if owner = invalid or m.vodDetailItem = invalid then return false
-    if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return false
+    ' Retener un renderer no exige persistencia local. Sí exige el mismo
+    ' intento, ámbito observado y contexto técnico de la ficha original.
+    if owner.scope <> m.vodPlaybackScope or m.vodPlaybackScope <> CurrentWatchScope() then return false
+    if m.vodPlaybackCatalogContext = invalid or owner.catalogContext <> m.vodPlaybackCatalogContext then return false
+    if CurrentPortalCatalogContext() <> owner.catalogContext then return false
+    origin = m.vodDetailViewContext
+    if origin = invalid or origin.scope <> owner.scope or origin.catalogContext <> owner.catalogContext then return false
+    if m.vodDetailContextRetired = true then return false
     if m.vodDetailMode <> "movie" and m.vodDetailMode <> "episode" then return false
     if m.vodDetailMode <> owner.mode then return false
     detailSeries = ""
@@ -7898,7 +7910,7 @@ function TryReturnVodDetailPaused(episodeList = invalid as Dynamic) as Boolean
     title = SafeStr(m.lastVodPlaybackItem.contentId)
     series = ""
     if m.lastVodPlaybackSeriesMode then series = SafeStr(m.lastVodPlaybackSeriesId)
-    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending",episodeList:episodeList}
+    owner = {contentId:title,seriesId:series,mode:m.vodDetailMode,phase:"pending",episodeList:episodeList,scope:m.vodPlaybackScope,catalogContext:m.vodPlaybackCatalogContext}
     if title = "" or not RetainedVodDetailMatches(owner) then return false
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return false
@@ -8201,6 +8213,7 @@ sub RetirePlaybackContext()
     RetireCatalogContext()
     RetirePinContext()
     m.vodPlaybackScope = invalid
+    m.vodPlaybackCatalogContext = invalid
     if m.player <> invalid then m.player.episodeNavigation = {}
     RetireVodDetailWarning()
     RetireCodecWarning()

@@ -5,6 +5,9 @@ end function
 function CurrentWatchScope() as Dynamic
     return m.fixtureScope
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureCatalogContext
+end function
 function SameRenderer(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -22,6 +25,8 @@ end sub
 sub ArrangeLifecycle()
     m.fixtureScope = "context-a"
     m.vodWatchAttemptScope = m.fixtureScope
+    m.fixtureCatalogContext="provider-a"
+    m.vodPlaybackCatalogContext=m.fixtureCatalogContext
     m.top = {visible:true,vodContentId:"episode",vodSeriesContentId:"series",vodRetainedPauseStatus:"idle",displayMode:"fullscreen"}
     m.video = Renderer("original")
     m.osdMode = "vod"
