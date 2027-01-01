@@ -123,18 +123,18 @@ sub RenderRelatedMovieStrip(g as Object, rows as Object)
     if rows.Count() = 0 then return
     heading = g.CreateChild("Label")
     heading.id = "vodRelatedHeading"
-    heading.translation = [936,610] : heading.width = 832 : heading.height = 40
+    heading.translation = [936,690] : heading.width = 832 : heading.height = 40
     heading.text = "Del mismo género · catálogo cargado"
     heading.font = ThemeFont(20,true) : heading.color = THEME_ACCENT_LT()
     for i = 0 to rows.Count()-1
         x = 936 + i*280
         selected = m.vodDetailRegion = "related" and focusedIndex = i and m.vodDetailRailFocused <> true
         bg = g.CreateChild("Rectangle")
-        bg.translation = [x,662] : bg.width = 272 : bg.height = 172
+        bg.translation = [x,742] : bg.width = 272 : bg.height = 172
         bg.color = Tern(selected,"0x174D76FF","0x101F38FF")
         label = g.CreateChild("Label")
         label.id = "vodRelatedCard"+i.ToStr()
-        label.translation = [x+16,674] : label.width = 240 : label.height = 148
+        label.translation = [x+16,754] : label.width = 240 : label.height = 148
         label.text = rows[i].title
         label.wrap = true : label.maxLines = 4
         label.horizAlign = "center" : label.vertAlign = "center"
@@ -146,7 +146,7 @@ sub RenderRelatedMovieStrip(g as Object, rows as Object)
         end if
     end for
     prompt = g.CreateChild("Label")
-    prompt.translation = [936,850] : prompt.width = 832 : prompt.height = 48
+    prompt.translation = [936,930] : prompt.width = 832 : prompt.height = 48
     prompt.font = ThemeFont(18,false) : prompt.color = THEME_MUTED()
     prompt.text = "↓ Ver películas del mismo género"
     if m.vodDetailRegion = "related" then prompt.text = "← → Elegir · OK Abrir ficha · ↑ Atrás Volver"
