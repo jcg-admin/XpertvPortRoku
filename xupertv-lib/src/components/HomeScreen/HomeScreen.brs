@@ -3338,6 +3338,16 @@ sub MakeTileGrid(isPoster as Boolean)
     navId = m.NAV[m.navIdx].id
     sig = navId + "|" + m.catIdx.ToStr() + "|" + SafeStr(m.vodFilter) + "|" + m.seriesMode.ToStr() + "|" + m.seriesContentId + "|" + m.rowOffset.ToStr() + "|" + m.items.Count().ToStr() + "|" + isPoster.ToStr()
     sig += "|" + tileH.ToStr() + "|" + stepX.ToStr() + "|" + inset.ToStr()
+    if navId = "search"
+        ' La tarjeta visible debe pertenecer al resultado que OK abre,
+        ' incluso cuando los filtros conservan la misma cantidad de filas.
+        visibleSearchRows = []
+        for i = firstIdx to lastIdx
+            result = m.items[i]
+            visibleSearchRows.Push([result._searchResultKind,SafeStr(result.contentId)])
+        end for
+        sig += "|" + FormatJson([m.searchQuery,m.searchTypeFilter,visibleSearchRows])
+    end if
     if m.renderedTiles <> invalid and m.renderedTiles.Count() > 0 and m.tileGridSignature = sig
         for each rt in m.renderedTiles
             focused = (m.region = "grid") and (rt.idx = m.gridIdx)

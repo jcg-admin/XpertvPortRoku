@@ -107,6 +107,7 @@ sub Main()
     check_value("Right to favorite outlines only the star cell",true,valid)
     check_value("Presentation cannot retune or move active channel",1,m.gridIdx)
     if IncludeSafeGridLayout() then CheckSafePosterGrid()
+    if IncludeSearchTileIdentity() then CheckSearchTileIdentity()
     print "FAILURES=";m.failures
 end sub
 
@@ -139,4 +140,24 @@ sub CheckSafePosterGrid()
     m.rowOffset = 1 : m.gridIdx = 14
     MakeTileGrid(true)
     check_value("Scrolling retains exact row offset and selected identity",true,m.renderedTiles[0].idx = 5 and m.renderedTiles[9].idx = 14 and m.renderedTiles[9].key = "14" and VisibleFrames(m.gridArea).Count() = 1)
+end sub
+
+sub CheckSearchTileIdentity()
+    m.NAV=[{id:"search"}] : m.navIdx=0 : m.region="grid"
+    m.gridIdx=0 : m.rowOffset=0
+    m.gridArea=NewVisual("Group") : m.gridArea.translation=[40,250]
+    m.railLayoutWidth=300 : m.railExtraContentWidth=0
+    m.tileGridSignature="" : m.searchQuery="synthetic"
+    m.searchTypeFilter="movies"
+    m.items=[{contentId:"one",name:"Movie",_searchResultKind:"resourceList"}]
+    MakeTileGrid(true)
+    before=m.renderedTiles[0].nameLbl
+    m.searchTypeFilter="series"
+    m.items=[{contentId:"one",name:"Series",_searchResultKind:"seriesList"}]
+    MakeTileGrid(true)
+    check_value("Same-count search filter replacement rebuilds the correct visible title",true,m.renderedTiles[0].nameLbl.text="Series" and before.text="Movie")
+    m.items=[{contentId:"second",name:"Next series",_searchResultKind:"seriesList"}]
+    MakeTileGrid(true)
+    check_value("Equal count search replacement changes visible identity and title",true,m.renderedTiles[0].key="second" and m.renderedTiles[0].nameLbl.text="Next series")
+    check_value("Search replacement retains rectangular focus at the selected index",1,VisibleFrames(m.gridArea).Count())
 end sub
