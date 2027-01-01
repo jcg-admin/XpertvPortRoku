@@ -32,10 +32,15 @@ const code=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParenta
    ...(existsSync(extra)?[readFileSync(extra,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureRegistry()")]:[]),
    ...((homeShelf||recentLive||overview)?[routine(home,"ApplyVodFilter"),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8")]:[]),
    ...["VodFavoritesFixture.brs","check_value.brs"].map(n=>{let fixture=readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8");if(homeShelf||recentLive||overview)fixture=fixture.replace(/^sub ApplyVodFilter\([^\n]*\)[\s\S]*?^end sub/m,"");return fixture;})];
-if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),routine(scope,"WatchContextId"));
+if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"));
 const overviewPath=join(source,"components/HomeScreen/HomeOverview.brs");
 if(existsSync(overviewPath)) {
   code.push(readFileSync(overviewPath,"utf8"));
+  const metadata=readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8");
+  code.push(...["VodMetadataCacheKey","VodMetadataCacheContextPrefix","VodMetadataCacheContextMatches","ReadVodMetadataCache"].map(n=>routine(metadata,n)));
+  code.push(...["VodContentVersion","HasPlayableEpisodeId"].map(n=>routine(home,n)));
+  code.push(routine(scope,"WatchContextId"));
+  code.push(routine(readFileSync(join(source,"components/HomeScreen/VodDetailLayout.brs"),"utf8"),"VodPanoramicSources"));
   if(readFileSync(overviewPath,"utf8").includes("HomeOverviewLiveArtwork(")){
     const hydration=readFileSync(join(source,"components/HomeScreen/HistoryArtworkHydration.brs"),"utf8");
     const artwork=readFileSync(join(source,"components/HomeScreen/CatalogPosterArtwork.brs"),"utf8");
@@ -91,7 +96,7 @@ if(phase.startsWith("storage-owner-")) {
    assert.deepEqual(marks,phase.endsWith("-red")?["PASS","FAIL","PASS","FAIL","FAIL"]:Array(5).fill("PASS"));
 } else if(overview) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(34).fill("PASS"));
+   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(41).fill("PASS"));
 } else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));
