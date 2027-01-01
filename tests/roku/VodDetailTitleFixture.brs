@@ -5,6 +5,11 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if IncludeCinematicMovie()
+        CheckCinematicMovie()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeDetailRail()
         CheckDetailRailJourney()
         print "FAILURES=";m.failures
@@ -753,4 +758,41 @@ sub CheckEpisodeProgressCards()
     check_value("Confirmed duration renders full and one-quarter bars",true,valid)
     check_value("Legacy durationless and ambiguous progress have no fabricated track",2,tracks)
     check_value("All five cards share one scoped progress snapshot",1,m.watchRegistry.reads)
+end sub
+
+function FixtureMovieNode(id as String) as Dynamic
+    for each child in m.vodDetailOverlay.children
+        if child.id=id then return child
+    end for
+    return invalid
+end function
+sub CheckCinematicMovie()
+    scope=CurrentWatchScope()
+    m.vodDetailMode="movie" : m.vodDetailRegion="play"
+    m.vodDetailItem={contentId:"movie",name:"Film",backdropUrl:"https://fixture.invalid/wide.jpg"}
+    m.vodDetailData={contentId:"foreign",backdropUrl:"https://fixture.invalid/other.jpg"}
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.vodDetailLoading=false : m.vodErrorActive=false
+    m.watchRegistry={raw:FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90,duration:180}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    RenderVodDetail()
+    backdrop=FixtureMovieNode("vodCinematicBackdrop")
+    check_value("Backdrop uses selected explicit panorama rather than foreign detail",true,backdrop<>invalid and backdrop.uri="https://fixture.invalid/wide.jpg" and backdrop.width=1920 and backdrop.height=1080)
+    shade=FixtureMovieNode("vodCinematicShade")
+    check_value("Cinematic image has dark readability overlay",true,shade<>invalid and shade.width=1920 and shade.height=1080)
+    progress=FixtureMovieNode("vodMovieProgress")
+    check_value("Confirmed local position and duration render progress without autoplay",true,progress<>invalid and progress.width=400)
+    label=FixtureMovieNode("vodMovieResumeLabel")
+    check_value("Confirmed movie exposes continue and restart choice",true,label<>invalid and Instr(1,label.text,"Continuar")>0)
+    m.watchRegistry.raw=FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90},{scope:scope,contentId:"movie",seriesId:"",position:91}])
+    RenderVodDetail()
+    check_value("Contradictory progress never displays continue or progress bar",true,FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodMovieResumeLabel")=invalid)
+    m.vodDetailItem.Delete("backdropUrl")
+    m.vodDetailItem.posterUrl="https://fixture.invalid/portrait.jpg"
+    RenderVodDetail()
+    check_value("Portrait is not fabricated into panoramic background",invalid,FixtureMovieNode("vodCinematicBackdrop"))
+    m.vodRetainedDetail={phase:"paused",previewRect:[104,92,400,225]}
+    m.vodDetailItem.backdropUrl="https://fixture.invalid/wide.jpg"
+    RenderVodDetail()
+    check_value("Retained mini preserves aperture without backdrop or durable choice",true,FixtureMovieNode("vodCinematicBackdrop")=invalid and FixtureMovieNode("vodMovieProgress")=invalid)
+    m.vodRetainedDetail=invalid
 end sub

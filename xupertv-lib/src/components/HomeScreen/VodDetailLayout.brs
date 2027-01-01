@@ -120,3 +120,68 @@ function VodEpisodeWatchPresentation(records as Object, contentId as String, ser
     end if
     return presentation
 end function
+
+function RenderVodCinematicBackdrop(g as Object, layout as Object) as Boolean
+    ' No estirar portadas ni recuperar arte de una ficha ajena.
+    backdrop = ""
+    for each source in [layout.item,layout.detail]
+        for each uri in ImageUrlsForItem(VodPanoramicSources(source))
+            if Len(uri) <= 2048
+                safe = true
+                for each bad in ["@","#"," ","\",Chr(9),Chr(10),Chr(13)]
+                    if Instr(1,uri,bad) > 0 then safe = false
+                end for
+                if safe and IsSafeArtworkHost(UrlHost(uri)) then backdrop = uri : exit for
+            end if
+        end for
+        if backdrop <> "" then exit for
+    end for
+    if backdrop = "" then return false
+    poster = g.CreateChild("Poster")
+    if poster = invalid then return false
+    poster.id = "vodCinematicBackdrop"
+    poster.translation = [0,0]
+    poster.width = 1920 : poster.height = 1080
+    poster.loadWidth = 1280 : poster.loadHeight = 720
+    poster.loadDisplayMode = "scaleToZoom"
+    poster.uri = backdrop
+    ' Fondo decorativo sin observadores ni persistencia; el color de base
+    ' conserva legibilidad cuando la imagen aún no está disponible.
+    shade = g.CreateChild("Rectangle")
+    shade.id = "vodCinematicShade"
+    shade.width = 1920 : shade.height = 1080
+    shade.color = "0x081321AB"
+    colors = ["0x101F3800","0x101F3818","0x101F3830","0x101F3848","0x101F3860","0x101F3878","0x101F3890","0x101F38A8"]
+    for i = 0 to colors.Count()-1
+        band = g.CreateChild("Rectangle")
+        band.translation = [480+i*180,0]
+        band.width = 180 : band.height = 1080
+        band.color = colors[i]
+    end for
+    return true
+end function
+
+function MovieDetailResume(item as Object) as Dynamic
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) or item = invalid then return invalid
+    if m.vodDetailViewContext <> invalid and m.vodDetailViewContext.scope <> scope then return invalid
+    for each field in ["_historyScope","_homeContinueScope"]
+        if item[field] <> invalid and item[field] <> scope then return invalid
+    end for
+    contentId = SafeStr(item.contentId)
+    ' Las fichas históricas de episodios conservan su diálogo existente;
+    ' este indicador de película no altera su identidad de temporada.
+    if item._historySeriesMode = true then return invalid
+    seriesId = ""
+    if not IsWatchProgressId(contentId,false) or not IsWatchProgressId(seriesId,true) then return invalid
+    records = ReadVodWatchSnapshot()
+    position = FindVodWatchPosition(records,contentId,seriesId)
+    if position = invalid or scope <> CurrentWatchScope() then return invalid
+    result = {position:position}
+    for each record in records
+        if record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
+            if record.duration <> invalid and record.duration >= position then result.duration = record.duration
+        end if
+    end for
+    return result
+end function

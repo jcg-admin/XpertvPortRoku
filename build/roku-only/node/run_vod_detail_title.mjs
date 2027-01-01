@@ -8,6 +8,7 @@ const [source, brs, mode] = process.argv.slice(2);
 const progressCards = mode === "episode-progress";
 const cards = mode === "episode-cards";
 const rail = mode === "detail-rail";
+const cinematic = mode === "cinematic-movie";
 const red = mode === "episode-number-red";
 const seasonRed = mode === "season-viewport-red";
 assert.ok(source && brs);
@@ -35,8 +36,9 @@ try {
   const safeStr = read("source/ChannelUtilities.brs").match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)[0];
   const tern = themed.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0];
   const artworkUrls = read("components/HomeScreen/CatalogPosterArtwork.brs").match(/^function ImageUrlsForItem\([^\n]*\)[\s\S]*?^end function/m)[0];
+  const artworkSafety = ["UrlHost","IsSafeArtworkHost"].map(name=>read("components/HomeScreen/CatalogPosterArtwork.brs").match(new RegExp("^function "+name+"\\([^\\n]*\\)[\\s\\S]*?^end function","m"))[0]);
   const scopeCheck = read("source/WatchPersistence/WatchPersistenceContext.brs").match(/^function IsWatchScope\([^\n]*\)[\s\S]*?^end function/m)[0];
-  writeFileSync(entry, [...helpers, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function (THEME_|RAIL_W_)/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -45,11 +47,12 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
+  if(cinematic) assert.deepEqual(outcomes,Array(7).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));
   else if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
   else assert.deepEqual(outcomes, Array(cards ? 22 : 51).fill("PASS"));
-  if (!red && !seasonRed && !cards && !rail && !progressCards) {
+  if (!red && !seasonRed && !cards && !rail && !progressCards && !cinematic) {
     // Emulate only storage boxing with the real roInt wrapper supported by
     // BRS. The actual Roku roInteger type is unavailable in this interpreter.
     const sourceText=readFileSync(entry,"utf8");
