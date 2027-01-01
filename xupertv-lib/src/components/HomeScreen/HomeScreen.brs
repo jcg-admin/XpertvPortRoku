@@ -4375,12 +4375,14 @@ sub RenderVodDetail()
         RenderVodErrorPanel(g)
     else if m.vodDetailLoading
         indicator = g.CreateChild("LoadingIndicator")
-        indicator.translation = [122, 745]
-        indicator.spinnerSize = 48 : indicator.centerWidth = 48 : indicator.centerHeight = 48
+        ' Banda libre de acciones: centrar en el lienzo de ficha, que
+        ' conserva su escala lógica al coexistir con el menú principal.
+        indicator.translation = [160, 710]
+        indicator.spinnerSize = 48 : indicator.centerWidth = 1600 : indicator.centerHeight = 48
         indicator.control = "start"
         loading = g.CreateChild("Label")
-        loading.translation = [202, 745] : loading.width = 330 : loading.height = 48
-        loading.vertAlign = "center"
+        loading.translation = [160, 762] : loading.width = 1600 : loading.height = 44
+        loading.horizAlign = "center" : loading.vertAlign = "center"
         loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
     end if
 end sub

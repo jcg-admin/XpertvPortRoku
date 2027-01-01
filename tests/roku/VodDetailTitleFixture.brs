@@ -889,6 +889,23 @@ sub CheckCinematicMovie()
     m.vodRetainedDetail=invalid
     RenderVodDetail()
     check_value("Ordinary episode retains the original information column",560,FixtureMovieNode("vodDetailTitle").translation[0])
+    m.vodDetailLoading=true
+    for each mode in ["movie","series","episode"]
+        m.vodDetailMode=mode
+        if mode="series" then m.vodDetailSeries={contentId:"series",name:"Series"}
+        RenderVodDetail()
+        indicator=invalid : loadingLabel=invalid
+        for each visual in m.vodDetailOverlay.children
+            if visual.kind="LoadingIndicator" then indicator=visual
+            if visual.text="Cargando información..." then loadingLabel=visual
+        end for
+        centered=false
+        if indicator<>invalid and loadingLabel<>invalid
+            centered=indicator.translation[0]+indicator.centerWidth/2=960 and loadingLabel.translation[0]+loadingLabel.width/2=960 and loadingLabel.horizAlign="center"
+            centered=centered and indicator.translation[1]+indicator.centerHeight<=loadingLabel.translation[1] and loadingLabel.translation[1]+loadingLabel.height<=820
+        end if
+        check_value("Loading is centered within unoccupied detail area: "+mode,true,centered)
+    end for
 end sub
 
 sub CheckTechnicalSeasonLabels()
