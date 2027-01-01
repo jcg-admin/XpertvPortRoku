@@ -12,6 +12,7 @@ const compactCards = mode==="episode-compact";
 const progressCards = mode === "episode-progress";
 const cards = mode === "episode-cards";
 const rail = mode === "detail-rail";
+const related = mode === "related-movies";
 const cinematic = mode === "cinematic-movie";
 const red = mode === "episode-number-red";
 const seasonRed = mode === "season-viewport-red";
@@ -53,7 +54,7 @@ try {
     pick(read("components/HomeScreen/HistoryDescriptor.brs"),"HistoryDescriptorText"),
     pick(read("components/HomeScreen/VodMetadataCache.brs"),"VodCacheArtwork")
   ].filter(Boolean);
-  writeFileSync(entry, [...helpers, ...favoriteHelpers, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  writeFileSync(entry, [...helpers, ...favoriteHelpers, `function IncludeRelatedMovies() as Boolean\nreturn ${related}\nend function`, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function (THEME_|RAIL_W_)/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -61,7 +62,8 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
+  if(related) assert.deepEqual(outcomes,Array(9).fill("PASS"));
+  else if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
   else if(seriesResume) assert.deepEqual(outcomes,Array(6).fill("PASS"));
   else if(compactCards) assert.deepEqual(outcomes,Array(4).fill("PASS"));
   else if(favoriteDetail) assert.deepEqual(outcomes,Array(16).fill("PASS"));
@@ -71,7 +73,7 @@ try {
   else if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
   else assert.deepEqual(outcomes, Array(cards ? 22 : 51).fill("PASS"));
-  if (!red && !seasonRed && !cards && !rail && !progressCards && !favoriteDetail && !compactCards && !seriesResume && !cinematic && !technicalSeason) {
+  if (!related && !red && !seasonRed && !cards && !rail && !progressCards && !favoriteDetail && !compactCards && !seriesResume && !cinematic && !technicalSeason) {
     // Emulate only storage boxing with the real roInt wrapper supported by
     // BRS. The actual Roku roInteger type is unavailable in this interpreter.
     const sourceText=readFileSync(entry,"utf8");
