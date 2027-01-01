@@ -98,6 +98,12 @@ function SearchPageNotice() as String
         return "Cargando más resultados…"
     end if
     if m.searchPageFailed = true then return "Resultados parciales · Reintenta cargar más"
+    if m.gridState = "error" and SafeStr(m.lastSearch).Trim() <> ""
+        return "No se pudieron cargar los resultados · OK para reintentar"
+    end if
+    if m.gridState = "empty" and SafeStr(m.searchQuery).Trim() = "" and SafeStr(m.uiNotice) = ""
+        return "Selecciona Buscar títulos para empezar"
+    end if
     if m.items.Count() = 0 and m.rawItems <> invalid and m.rawItems.Count() > 0
         if m.searchTypeFilter = "movies" or m.searchTypeFilter = "series"
             if m.searchExhausted <> true and m.searchPage <> invalid and m.searchPage > 0
@@ -177,6 +183,9 @@ function ResolveSearchPageAdmission(data as Dynamic, page as Integer, previousRo
     ' Contrato de admisión de los dos grupos de búsqueda. El resultado describe
     ' datos y avance; el llamador conserva tarea, selección, filtro y reintento.
     if Type(data) <> "roAssociativeArray"
+        return {state:"invalid", detail:"invalid_response"}
+    end if
+    if not data.DoesExist("resourceResult") and not data.DoesExist("seriesResult")
         return {state:"invalid", detail:"invalid_response"}
     end if
     items = []
