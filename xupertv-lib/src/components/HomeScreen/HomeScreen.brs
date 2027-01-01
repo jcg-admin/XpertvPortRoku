@@ -4357,12 +4357,18 @@ sub RenderVodDetail()
     else
         bg = g.CreateChild("Rectangle")
         bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
-        cardBorder = g.CreateChild("Poster")
-        cardBorder.uri = "pkg:/images/ui/card_white.9.png"
-        cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
-        card = g.CreateChild("Poster")
-        card.uri = "pkg:/images/ui/card_white.9.png"
-        card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+        cinematic = false
+        if m.vodDetailMode = "movie" and m.vodDetailItem <> invalid
+            cinematic = RenderVodCinematicBackdrop(g, ResolveVodDetailLayout(m.vodDetailItem,m.vodDetailData,false))
+        end if
+        if not cinematic
+            cardBorder = g.CreateChild("Poster")
+            cardBorder.uri = "pkg:/images/ui/card_white.9.png"
+            cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
+            card = g.CreateChild("Poster")
+            card.uri = "pkg:/images/ui/card_white.9.png"
+            card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x101F38EB"
+        end if
     end if
     if m.vodDetailMode = "series"
         RenderVodSeriesDetail(g)
@@ -4462,6 +4468,28 @@ sub RenderVodPlayableDetail(g as Object)
         info.translation = [560, 650] : info.width = 1000 : info.height = 42
         info.text = episodeLine : info.font = ThemeFont(20, true) : info.color = THEME_MUTED()
     end if
+    resume = invalid
+    if m.vodDetailMode = "movie" and m.vodRetainedDetail = invalid and not m.vodDetailLoading and not m.vodErrorActive
+        resume = MovieDetailResume(item)
+    end if
+    if resume <> invalid
+        minutes% = Int(resume.position/60)
+        seconds% = resume.position mod 60
+        resumeLabel = g.CreateChild("Label")
+        resumeLabel.id = "vodMovieResumeLabel"
+        resumeLabel.translation = [560,700] : resumeLabel.width = 1100 : resumeLabel.height = 50
+        resumeLabel.text = "Continuar desde " + Str(minutes%).Trim() + " min " + Str(seconds%).Trim() + " s · OK Elegir continuar o reiniciar"
+        resumeLabel.font = ThemeFont(20,true) : resumeLabel.color = THEME_ACCENT_LT()
+        if resume.duration <> invalid and resume.duration > 0
+            track = g.CreateChild("Rectangle")
+            track.translation = [560,766] : track.width = 800 : track.height = 8
+            track.color = "0xCBD5E155"
+            progress = g.CreateChild("Rectangle")
+            progress.id = "vodMovieProgress"
+            progress.translation = [560,766] : progress.width = Int(800*resume.position/resume.duration) : progress.height = 8
+            progress.color = THEME_ACCENT()
+        end if
+    end if
     playBg = g.CreateChild("Rectangle")
     playBg.translation = [560, 820] : playBg.width = 340 : playBg.height = 72
     playBg.color = Tern(m.vodDetailRegion = "play" and m.vodDetailRailFocused <> true, THEME_ACCENT(), "0x101F38E8")
@@ -4476,11 +4504,12 @@ sub RenderVodPlayableDetail(g as Object)
     play = g.CreateChild("Label")
     play.translation = [664, 820] : play.width = 210 : play.height = 72
     play.text = "Reproducir" : play.font = ThemeFont(24, true) : play.color = "0xFFFFFFFF"
-    if m.vodRetainedDetail <> invalid then play.text = "Continuar"
+    if m.vodRetainedDetail <> invalid or resume <> invalid then play.text = "Continuar"
     play.horizAlign = "center" : play.vertAlign = "center"
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
+    if resume <> invalid then hint.text = "OK Elegir continuar o reiniciar · Atrás Regresar"
     if m.vodRetainedDetail <> invalid then hint.text = "En pausa · OK Continuar · Atrás Regresar"
     if m.rail <> invalid and m.rail.visible = true and m.vodRetainedDetail = invalid
         hint.text = "← Menú · " + hint.text
