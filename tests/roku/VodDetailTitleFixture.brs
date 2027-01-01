@@ -793,7 +793,7 @@ sub CheckCinematicMovie()
     end for
     check_value("Movie owns a right 16:9 panorama without duplicate full backdrop",true,artwork<>invalid and artwork.width=832 and artwork.height=468 and m.artworkItem.backdropUrl="https://fixture.invalid/wide.jpg" and FixtureMovieNode("vodCinematicBackdrop")=invalid)
     title=FixtureMovieNode("vodDetailTitle") : meta=FixtureMovieNode("vodDetailMetadata")
-    check_value("Movie information uses owned left column and actual metadata",true,title.translation[0]=104 and title.translation[0]+title.width<936 and meta.translation[0]=104 and Instr(1,meta.text,"2024")>0 and Instr(1,meta.text,"Drama")>0 and Instr(1,meta.text,"180")>0 and Instr(1,meta.text,"1999")=0)
+    check_value("Movie information uses owned left column and actual metadata",true,title.translation[0]=104 and title.translation[0]+title.width<936 and meta.translation[0]=104 and Instr(1,meta.text,"2024")>0 and Instr(1,meta.text,"Drama")>0 and Instr(1,meta.text,"180")=0 and Instr(1,meta.text,"1999")=0)
     progress=FixtureMovieNode("vodMovieProgress")
     check_value("Confirmed local position and duration render progress without autoplay",true,progress<>invalid and progress.width=380)
     label=FixtureMovieNode("vodMovieResumeLabel")
@@ -815,7 +815,21 @@ sub CheckCinematicMovie()
         end if
     end for
     check_value("Retained right mini preserves aperture without backdrop or durable choice",true,not overlap and FixtureMovieNode("vodCinematicBackdrop")=invalid and FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodDetailTitle").translation[0]=104)
+    m.vodDetailMode="episode"
+    m.vodDetailItem={contentId:"episode",name:"Episode",episodeNumber:2,seasonNumber:1}
+    m.vodDetailSeasons=[] : m.vodDetailSeasonIdx=0
+    m.vodDetailData=invalid
+    RenderVodDetail()
+    overlap=false
+    for each child in m.vodDetailOverlay.children
+        if child.translation<>invalid and child.width<>invalid and child.height<>invalid
+            if child.translation[0]<1768 and child.translation[0]+child.width>936 and child.translation[1]<572 and child.translation[1]+child.height>104 then overlap=true
+        end if
+    end for
+    check_value("Retained episode uses left information without overlapping right preview",true,not overlap and FixtureMovieNode("vodDetailTitle").translation[0]=104 and FixtureMovieNode("vodDetailSynopsis").translation[0]=104)
     m.vodRetainedDetail=invalid
+    RenderVodDetail()
+    check_value("Ordinary episode retains the original information column",560,FixtureMovieNode("vodDetailTitle").translation[0])
 end sub
 
 sub CheckTechnicalSeasonLabels()

@@ -3955,7 +3955,7 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     end if
     x = AddVodTag(root, resolution, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
     x = AddVodTag(root, audio, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
-    x = AddVodTag(root, duration, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
+    if m.vodDetailMode <> "movie" then x = AddVodTag(root, duration, x, y, "0x1A2033E8", "0xE8EAF0FF", 230)
 end sub
 function EpisodeSeasonKey(ep as Object) as String
     return VodTextValue(ep, invalid, ["seasonNumber", "season", "seasonNum", "seasonNo", "seriesNo"])
@@ -4407,7 +4407,7 @@ sub RenderVodPlayableDetail(g as Object)
     if m.vodRetainedDetail <> invalid then miniRect = m.vodRetainedDetail.previewRect
     leftInformation = m.vodDetailMode = "movie"
     if miniRect <> invalid
-        if miniRect[0] < 900 then leftInformation = false
+        leftInformation = miniRect[0] >= 900
     end if
     textX=560 : textWidth=1190 : technicalY=552 : resumeWidth=1100 : progressWidth=800 : hintWidth=900
     if leftInformation
@@ -4455,11 +4455,6 @@ sub RenderVodPlayableDetail(g as Object)
     meta.text = VodSecondaryLine(item, data)
     if leftInformation
         meta.wrap = true : meta.maxLines = 2 : meta.height = 48
-        durationText=VodTextValue(data,item,["duration","timeLen","totalTime","playTime","length"])
-        if durationText <> ""
-            if meta.text <> "" then meta.text += "  ·  "
-            meta.text += "Duración: "+durationText
-        end if
     end if
     meta.font = ThemeFont(19, false) : meta.color = THEME_ACCENT_LT()
     synopsis = g.CreateChild("Label")
@@ -4487,7 +4482,8 @@ sub RenderVodPlayableDetail(g as Object)
             episodeLine = episodeLine + "Episodio " + ep
         end if
         info = g.CreateChild("Label")
-        info.translation = [560, 650] : info.width = 1000 : info.height = 42
+        info.translation = [textX, 650] : info.width = textWidth : info.height = 42
+        if leftInformation then info.translation = [textX, 700]
         info.text = episodeLine : info.font = ThemeFont(20, true) : info.color = THEME_MUTED()
     end if
     resume = invalid
