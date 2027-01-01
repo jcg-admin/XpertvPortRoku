@@ -191,6 +191,33 @@ sub MoveHomeOverview(direction as String)
     RenderGrid()
 end sub
 
+sub RenderHomeOverviewHero(group as Object, label as String, item as Object, cardStep as Integer)
+    ' Banda editorial, no un segundo elemento navegable. El foco y OK
+    ' siguen perteneciendo únicamente a las tarjetas reales de las filas.
+    surface = group.CreateChild("Rectangle")
+    surface.width = (GRID_COLS()-1)*cardStep+TILE_W()
+    surface.height = 180
+    surface.color = THEME_SURFACE()
+    artwork = group.CreateChild("Poster")
+    artwork.id = "homeOverviewHeroArtwork"
+    artwork.translation = [surface.width-410,10]
+    SetupGridPoster(artwork,item,400,160,"scaleToFit")
+    eyebrow = group.CreateChild("Label")
+    eyebrow.text = label
+    eyebrow.translation = [24,12] : eyebrow.width = surface.width-460 : eyebrow.height = 30
+    eyebrow.font = ThemeFont(20,true) : eyebrow.color = THEME_ACCENT_LT()
+    title = group.CreateChild("Label")
+    title.id = "homeOverviewHeroTitle"
+    title.text = SafeStr(item.name)
+    title.translation = [24,45] : title.width = surface.width-460 : title.height = 54
+    title.font = ThemeFont(36,true) : title.color = THEME_TEXT()
+    title.ellipsisText = "..."
+    hint = group.CreateChild("Label")
+    hint.text = "Explora tus tarjetas"
+    hint.translation = [24,120] : hint.width = surface.width-460 : hint.height = 30
+    hint.font = ThemeFont(22,false) : hint.color = THEME_TEXT()
+end sub
+
 sub RenderHomeOverview()
     owner = m.homeOverview
     if owner = invalid or owner.scope <> CurrentWatchScope() then ClearGridArea() : return
@@ -225,17 +252,26 @@ sub RenderHomeOverview()
     rowStep = cardHeight+66
     for each projected in viewport
         group = m.gridArea.CreateChild("Group")
-        group.translation = [0,(projected.index-owner.topRow)*rowStep]
+        rowOrigin = (projected.index-owner.topRow)*rowStep
+        group.translation = [0,rowOrigin]
+        rowTop = 190
+        if projected.index = owner.topRow and projected.cards.Count() > 0
+            RenderHomeOverviewHero(group, projected.label, projected.cards[0].card.item, cardStep)
+        else
+            group.translation = [0,rowOrigin+rowTop]
+            rowTop = 0
+        end if
         heading = group.CreateChild("Label")
         heading.text = projected.label
         heading.font = ThemeFont(25,true)
         heading.color = THEME_TEXT()
         heading.width = 1200 : heading.height = 34
+        heading.translation = [0,rowTop]
         column = 0
         for each entry in projected.cards
             item = entry.card.item
             tile = group.CreateChild("Group")
-            tile.translation = [column*cardStep,44]
+            tile.translation = [column*cardStep,rowTop+44]
             surface = tile.CreateChild("Rectangle")
             surface.width = TILE_W() : surface.height = cardHeight
             surface.color = THEME_SURFACE()
