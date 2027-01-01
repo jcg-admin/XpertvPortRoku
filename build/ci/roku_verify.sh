@@ -134,6 +134,7 @@ run_directed() {
 # Las vistas auxiliares conservan el dueño sin recargar Home por avisos retirados.
 run_directed run_scene_overlay_navigation green
 run_directed run_scene_overlay_navigation reset-green
+run_directed run_scene_overlay_navigation settings-green
 run_directed run_scene_overlay_resume green
 run_directed run_scene_context_diagnostic green
 run_directed run_catalog_overlay_focus green
@@ -155,6 +156,7 @@ run_directed run_debug_screen_interaction reset-green
 run_directed run_home_header_geometry green
 run_directed run_catalog_rail_compact green
 run_directed run_catalog_rail_compact shelf-green
+run_directed run_catalog_rail_compact settings-green
 run_directed run_catalog_rectangular_focus green
 run_directed run_catalog_rectangular_focus search-identity
 run_directed run_grid_direction after

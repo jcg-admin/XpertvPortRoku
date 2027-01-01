@@ -3001,3 +3001,34 @@ que sólo cambie el indicador. Series/Detail/Video revalidan arte de
 capítulo, proporciones y controles sobre el siguiente corte exacto.
 Registrar los resultados físicos de Dirección separadamente, sin
 publicar imágenes ni datos del proveedor.
+
+
+Correcciones locales posteriores a LAB-0059
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* CAT-02/03: 737ed102 normaliza únicamente índices enteros válidos del
+  evento de confirmación de búsqueda. El doble SceneGraph reproduce el
+  índice encapsulado y rechaza valores malformados (15/15); la causa
+  observada en el doble no se declara causa física única. La respuesta
+  real del proveedor y la pantalla en Roku quedan pendientes.
+* CAT-01, HOME-01 y SEC-01: 565e877a ofrece Agregar/Quitar de Favoritos
+  en ficha de película (derecha desde Reproducir) y serie (arriba desde
+  Temporadas), con identidad, restricciones y confirmación de escritura
+  existentes. RED 3 PASS/9 FAIL, GREEN 12/12 y vecinos 237/237.
+* SER-01/02: 5794bb4d oculta sufijos técnicos de episodio sólo cuando
+  temporada y número están corroborados; no modifica identificadores ni
+  títulos descriptivos. GREEN 11/11; vecinos 145/145.
+* HOME-01/RES-01: e400845d recupera arte Live únicamente desde caché
+  vigente del mismo ámbito, sin guardar URL firmadas. RED 25 PASS/1 FAIL,
+  GREEN 32/32; sin caché válida se conserva el estado Sin portada.
+* SET-01/UX-02: 2c7557eb refleja Ajustes en el rail mientras el
+  panel está abierto y restaura la selección anterior al salir. RED 2
+  PASS/3 FAIL; dos controles nuevos 5/5 y vecinos 38/38.
+
+El lote físico adicional muestra búsqueda y controles sobre el video,
+favoritos de canales, ajustes e historial sin algunas portadas. Las
+capturas permanecen en custodia privada. Una captura negra del área de
+video no demuestra por sí sola la ausencia de reproducción. Pendientes:
+búsqueda y selección reales, acción de favoritos y persistencia, arte
+en frío, foco con mando, audio/subtítulos y continuidad de reproducción
+en Roku. No se modifica LAB-0059 ni se declara aceptación física.
