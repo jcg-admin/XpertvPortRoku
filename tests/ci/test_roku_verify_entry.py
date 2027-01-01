@@ -51,6 +51,7 @@ RUNNERS = (
     ("run_catalog_rail_compact.mjs", "green"),
     ("run_catalog_rail_compact.mjs", "shelf-green"),
     ("run_catalog_rectangular_focus.mjs", "green"),
+    ("run_catalog_rectangular_focus.mjs", "search-identity"),
     ("run_grid_direction.mjs", "after"),
     ("run_grid_direction.mjs", "embedded-preview"),
     ("run_live_catalog_layout.mjs", "green"),
