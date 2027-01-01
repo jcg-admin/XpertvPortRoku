@@ -69,6 +69,7 @@ sub Main()
     check_value("Owned successful completion becomes ready with actual overlay text", true, choices[2].pending = false and choices[2].active = true and m.subGroup.visible and m.subLabel.text = "Texto segundo")
     check_value("Refresh reflects ready selection without changing playback position", true, m.menuRefreshes = 2 and m.video.position = 1.5 and m.notice = "Subtítulos preparados")
     if CheckTerminalCaptionOwnership() then CheckTerminalSubtitles()
+    if CheckBoxedSubtitleIndex() then CheckSubtitleIndexRepresentations()
     print "FAILURES=";m.failures
 end sub
 
@@ -157,4 +158,25 @@ sub CheckRendererTerminalSubtitles(selected as Object)
     check_value("Same title recovery retains cues without projecting old clock", true, m.srtTask = invalid and m.subCache.Count() = 1 and m.subCues.Count() = 1 and not m.subGroup.visible)
     m.vodIgnoreTerminal = false
     m.vodSourceInstalled = true
+end sub
+
+sub CheckSubtitleIndexRepresentations()
+    m.vodPlaybackState="PLAYBACK_PLAYING"
+    m.video.state="playing"
+    m.video.position=1.5
+    m.vodSubs=[{lang:"es",url:"https://synthetic.invalid/one.srt"},{lang:"en",url:"https://synthetic.invalid/two.srt"}]
+    m.nextTask={identity:"boxed",ObserveField:ObserveFixture,UnobserveField:UnobserveFixture,IsSameNode:SameFixture,resultCode:"ready"}
+    boxed=CreateObject("roInt"):boxed.SetInt(1)
+    ApplySubChoice({kind:"srt",idx:boxed,url:m.vodSubs[1].url,label:"English"})
+    check_value("Boxed SRT index selects the current resource",true,m.srtTask<>invalid and m.srtTask.identity="boxed" and m.subLangIdx=1 and Type(m.subLangIdx)="Integer")
+    for each bad in [-1,2,"1",1.0,true,{}]
+        ApplySubChoice({kind:"srt",idx:bad,url:m.vodSubs[1].url,label:"Invalid"})
+    end for
+    check_value("Malformed and out-of-range SRT indices preserve owned task",true,m.srtTask<>invalid and m.srtTask.identity="boxed" and m.subLangIdx=1)
+    ApplySubChoice({kind:"srt",idx:boxed,url:m.vodSubs[0].url,label:"Stale"})
+    check_value("Boxed stale resource cannot replace current SRT",true,m.srtTask<>invalid and m.srtTask.identity="boxed" and m.video.position=1.5)
+    longIndex=0&
+    m.nextTask={identity:"long",ObserveField:ObserveFixture,UnobserveField:UnobserveFixture,IsSameNode:SameFixture,resultCode:"ready"}
+    ApplySubChoice({kind:"srt",idx:longIndex,url:m.vodSubs[0].url,label:"Spanish"})
+    check_value("Existing bounded LongInteger SRT index remains valid",true,m.srtTask<>invalid and m.srtTask.identity="long" and m.subLangIdx=0)
 end sub

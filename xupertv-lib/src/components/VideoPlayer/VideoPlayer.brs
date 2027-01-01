@@ -3139,12 +3139,17 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
         if effectiveId <> requested then prefix = "Audio solicitado: "
         FlashAV(prefix + SafeStr(it.label))
     else if it.kind = "tsidx" and it.idx <> invalid and m.tsSelectable = true
+        selectedIndex = it.idx
         if m.osdMode = "vod"
-            idxType = Type(it.idx)
-            if idxType <> "Integer" and idxType <> "roInt" then return
+            idxType = LCase(Type(it.idx))
+            if idxType <> "integer" and idxType <> "roint" and idxType <> "rointeger" then return
             if Type(m.tsAudioTracks) <> "roArray" then return
-            if it.idx < 0 or it.idx >= m.tsAudioTracks.Count() then return
-            chosenTrack = m.tsAudioTracks[it.idx]
+            numericIndex# = it.idx
+            if not (numericIndex# >= 0# and numericIndex# < m.tsAudioTracks.Count()) then return
+            canonicalIndex% = numericIndex#
+            if canonicalIndex% <> numericIndex# then return
+            selectedIndex = canonicalIndex%
+            chosenTrack = m.tsAudioTracks[selectedIndex]
             if Type(chosenTrack) <> "roAssociativeArray" then return
             chosenPid = NativeAudioFieldText(chosenTrack.pid)
             if chosenPid <> ""
@@ -3157,20 +3162,20 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
                 if matches <> 1 then return
             end if
             if m.video <> invalid and m.video.state = "paused" and not resumeApproved
-                pid = SafeStr(m.tsAudioTracks[it.idx].pid)
+                pid = SafeStr(m.tsAudioTracks[selectedIndex].pid)
                 if pid = ""
                     FlashAV("Cambio no disponible en pausa")
                     return
                 end if
-                item = {kind:"tsidx",idx:it.idx,label:it.label}
-                if not QueueVodPausedSourceChoice("tsidx", it.idx, {item:item,pid:pid}) then FlashAV("Cambio no disponible en pausa")
+                item = {kind:"tsidx",idx:selectedIndex,label:it.label}
+                if not QueueVodPausedSourceChoice("tsidx", selectedIndex, {item:item,pid:pid}) then FlashAV("Cambio no disponible en pausa")
                 return
             end if
             m.vodDeferredSourceChoice = invalid
             m.nativeAudioPreference = invalid
         end if
         m.manualAudioSet = true
-        m.vodTargetAudioIdx = it.idx
+        m.vodTargetAudioIdx = selectedIndex
         resumePos = CurPos()
         if m.vodManualSeek <> invalid or m.vodRetrySeek <> invalid or m.vodStartupSeekAnchor <> invalid or m.vodPostSeekSample <> invalid then resumePos = VodSourceSwitchPosition()
         m.pendingVodSeek = 0

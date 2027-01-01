@@ -79,6 +79,7 @@ sub Main()
         end for
     end for
     CheckTsInventory()
+    if CheckBoxedTsIndex() then CheckTsIndexRepresentations()
     if CheckSameLanguageChoices() then CheckEqualLanguageInventory()
     if CheckProvisionalInventory() then CheckEmptyInventoryRetainsRows()
     if CheckLiveNativeInventory() then CheckLiveNativeAudioInventory()
@@ -222,4 +223,15 @@ sub CheckRetiredAudioInventory()
     AutoSelectSpanishAudio()
     rows=GetAudioChoices()
     check_value("Current renderer remains selectable and requests English",true,m.video.audioTrack="eng" and ActiveInventoryId(rows)="spa")
+end sub
+
+sub CheckTsIndexRepresentations()
+    boxed=CreateObject("roInt"):boxed.SetInt(2)
+    before=m.routeWrites
+    ApplyAudioChoice({kind:"tsidx",idx:boxed,label:"English"})
+    check_value("Boxed TS index changes route with confirmed resume minute",true,m.routeWrites=before+1 and m.vodTargetAudioIdx=2 and Type(m.vodTargetAudioIdx)="Integer" and m.pendingVodSeek=90)
+    for each bad in [-1,7,"2",2.0,true,{},2&]
+        ApplyAudioChoice({kind:"tsidx",idx:bad,label:"Invalid"})
+    end for
+    check_value("Malformed TS index cannot alter selected route",true,m.routeWrites=before+1 and m.vodTargetAudioIdx=2 and m.pendingVodSeek=90)
 end sub
