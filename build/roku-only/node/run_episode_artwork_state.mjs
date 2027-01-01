@@ -21,6 +21,7 @@ const code=[
   routine(read("source/VodSeasonPresentation.brs"),"AdmitVodEpisodes"),
   ...["RenderVodDetail","RenderVodSeriesDetail","CloseVodDetail","EpisodeNumberText","HasPlayableEpisodeId"].map(n=>routine(home,n)),
   ...["VodPanoramicSources","ResolveVodDetailLayout","ResolveVodEpisodeCardViewport","VodEpisodeCardGeometry"].map(n=>routine(geometry,n)),
+  ...(geometry.includes("function VodEpisodeWatchPresentation(") ? [routine(geometry,"VodEpisodeWatchPresentation")] : []),
   read("source/VodMetadataPresentation.brs"),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
   routine(theme,"Tern"),

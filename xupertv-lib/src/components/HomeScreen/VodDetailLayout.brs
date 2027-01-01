@@ -95,3 +95,28 @@ function VodEpisodeCardGeometry(slot as Integer) as Object
     ' Cinco tarjetas de 308×270, separación 16 y arte 16:9 exacto.
     return {x:104+slot*324,y:676,width:308,height:270,artWidth:288,artHeight:162}
 end function
+
+function VodEpisodeWatchPresentation(records as Object, contentId as String, seriesId as String) as Dynamic
+    if records.Count() = 0 then return invalid
+    if not IsWatchProgressId(contentId,false) or not IsWatchProgressId(seriesId,false) then return invalid
+    scope = CurrentWatchScope()
+    if not IsWatchScope(scope) then return invalid
+    selected = invalid
+    for each record in records
+        if IsWatchProgressRecord(record)
+            if record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
+                if selected <> invalid then return invalid
+                selected = record
+            end if
+        end if
+    end for
+    if selected = invalid or CurrentWatchScope() <> scope then return invalid
+    presentation = {label:"Continuar viendo",fraction:invalid}
+    if selected.completed = true then presentation.label = "Visto"
+    if selected.duration <> invalid
+        position# = selected.position
+        duration# = selected.duration
+        presentation.fraction = position# / duration#
+    end if
+    return presentation
+end function
