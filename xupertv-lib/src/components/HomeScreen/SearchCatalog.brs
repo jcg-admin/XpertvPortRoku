@@ -157,7 +157,15 @@ sub OnSearchResp(event as Object)
     page = m.searchPendingPage
     if page = invalid then page = 1
     m.searchPendingPage = invalid
-    admission = ResolveSearchPageAdmission(Api_ParseOp(event.GetData()), page, m.rawItems, m.searchPartialPageAdvanced = true)
+    data = Api_ParseOp(event.GetData())
+    ' La lectura del sobre puede notificar renovación del Portal.
+    ' Una respuesta no tiene autoridad después de cambiar su contexto.
+    if m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search" then return
+    if SearchViewContextChanged()
+        ClearRetiredSearchView()
+        return
+    end if
+    admission = ResolveSearchPageAdmission(data, page, m.rawItems, m.searchPartialPageAdvanced = true)
     if admission.state = "invalid"
         FinishSearchPageFailure(page, admission.detail)
         return
