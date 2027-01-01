@@ -482,3 +482,34 @@ sub CheckHistoryArtworkOwnedEnvelope()
         if accepted then check_value("Owned envelope signed artwork stays transient "+mode,invalid,ProjectHistoryDescriptor(m.rawItems[0],"vod",m.scope).posterUrl)
     end for
 end sub
+
+sub CheckHistoryArtworkOuterPresentation()
+    outerUri="https://fixture.invalid/outer.jpg?sig=synthetic"
+    innerUri="https://fixture.invalid/inner.jpg?sig=synthetic"
+    for each mode in ["movie","episode","inner-priority","outer-no-id","outer-no-parent","wrong-parent","foreign","unsafe"]
+        episode=mode="episode" or mode="outer-no-parent" or mode="wrong-parent"
+        VodHistorySetup(episode)
+        StartHistoryArtworkHydration()
+        response={contentId:"title",posterUrl:outerUri,assetData:{contentId:"title"}}
+        if episode
+            response.seasonId="parent"
+            response.assetData.seriesContentId="parent"
+        end if
+        if mode="inner-priority" then response.assetData.posterUrl=innerUri
+        if mode="outer-no-id" then response.Delete("contentId")
+        if mode="outer-no-parent" then response.Delete("seasonId")
+        if mode="wrong-parent" then response.seasonId="other"
+        if mode="foreign" then response._historyScope="v1:"+String(64,"b")
+        if mode="unsafe" then response.posterUrl="https://fixture.invalid/video.m3u8?sig=synthetic"
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],response))
+        expected=invalid
+        if mode="movie" or mode="episode" then expected=outerUri
+        if mode="inner-priority" then expected=innerUri
+        check_value("Exact outer artwork presentation "+mode,expected,m.rawItems[0].posterUrl)
+        if expected<>invalid
+            check_value("Outer artwork stays out of persisted descriptor "+mode,invalid,ProjectHistoryDescriptor(m.rawItems[0],"vod",m.scope).posterUrl)
+            RetireHistoryArtwork()
+            check_value("Owner retirement removes only hydrated artwork "+mode,invalid,m.rawItems[0].posterUrl)
+        end if
+    end for
+end sub

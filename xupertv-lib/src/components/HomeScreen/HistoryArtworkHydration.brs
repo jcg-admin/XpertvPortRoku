@@ -166,6 +166,7 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
     if CurrentWatchScope() <> scope or Type(data) <> "roAssociativeArray" then return invalid
     identityVerified = false
     parentVerified = false
+    outerArtwork = invalid
     if Type(data.assetData) = "roAssociativeArray"
         if data.contentId <> invalid
             if HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
@@ -184,6 +185,11 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
                 if data.assetData[field] <> invalid and HistoryDescriptorId(data.assetData[field]) <> outerParent then return invalid
             end if
         end for
+        ' El arte del sobre sólo pertenece al título si el propio sobre
+        ' acredita su identidad y, para episodios, su padre exacto.
+        if identityVerified and (not target.episode or parentVerified)
+            outerArtwork = HistoryArtworkSafeUri(data)
+        end if
         data = data.assetData
     else if data.assetData <> invalid
         return invalid
@@ -212,7 +218,9 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
         end for
         if not parentVerified then return invalid
     end if
-    return HistoryArtworkSafeUri(data)
+    artwork = HistoryArtworkSafeUri(data)
+    if artwork <> invalid then return artwork
+    return outerArtwork
 end function
 
 function HistoryArtworkViewCurrent(owner as Object) as Boolean
