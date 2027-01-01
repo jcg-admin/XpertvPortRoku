@@ -62,6 +62,20 @@ class TelevisionDesignSystemTest(unittest.TestCase):
         self.assertGreater(selected[2], selected[0])
         self.assertGreaterEqual(contrast(selected, rgb(self.tokens["THEME_BG"])), 4.5)
 
+    def test_favorite_svg_state_is_legible_over_focus_and_selected_surface(self):
+        outline = ElementTree.parse(MASTERS / "star_outline.svg").getroot()[0]
+        filled = ElementTree.parse(MASTERS / "star_gold.svg").getroot()[0]
+        self.assertEqual(outline.get("fill"), "none")
+        self.assertEqual(outline.get("stroke"), "#" + self.tokens["THEME_TEXT"][:6])
+        self.assertEqual(filled.get("fill"), "#" + self.tokens["THEME_GOLD"][:6])
+        for color in (outline.get("stroke"), filled.get("fill")):
+            self.assertGreaterEqual(
+                contrast(rgb(color[1:]), rgb(self.tokens["THEME_ACCENT"])), 3)
+        surface = self.tokens["ThemeSecondarySurfaceColor"]
+        alpha = int(surface[6:], 16) / 255
+        backdrop = tuple(value * alpha + (1 - alpha) for value in rgb(surface))
+        self.assertGreaterEqual(contrast(rgb(filled.get("fill")[1:]), backdrop), 3)
+
     def test_icon_source_and_runtime_derivatives(self):
         for name in ICONS:
             with self.subTest(icon=name):

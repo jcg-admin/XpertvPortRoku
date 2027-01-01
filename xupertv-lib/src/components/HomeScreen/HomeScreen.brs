@@ -2901,15 +2901,13 @@ sub RenderFullLivePanel()
             if favCellFocused
                 favBg.color = Tern(chFav, THEME_GOLD(), THEME_ACCENT())
             else if chFav
-                favBg.color = "0x2E2410EB"
+                favBg.color = ThemeSecondarySurfaceColor()
             else
                 favBg.color = "0x101F38EB"
             end if
             favIcon = row.CreateChild("Poster")
             if favCellFocused and chFav
                 favIcon.uri = "pkg:/images/ui/star_dark.png"
-            else if favCellFocused
-                favIcon.uri = "pkg:/images/ui/star_white.png"
             else if chFav
                 favIcon.uri = "pkg:/images/ui/star_gold.png"
             else
