@@ -13,7 +13,7 @@ const progressCards = mode === "episode-progress";
 const cards = mode === "episode-cards";
 const rail = mode === "detail-rail";
 const related = mode === "related-movies" || mode === "related-malformed-type" || mode === "related-malformed-parent";
-const malformedField = mode === "related-malformed-type" ? "programType" : mode === "related-malformed-parent" ? "seriesContentId" : "";
+const malformedField = mode === "related-malformed-type" ? "programType" : mode === "related-malformed-parent" ? "seriesContentId" : related ? "both" : "";
 const cinematic = mode === "cinematic-movie";
 const red = mode === "episode-number-red";
 const seasonRed = mode === "season-viewport-red";

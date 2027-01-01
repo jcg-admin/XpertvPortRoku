@@ -1167,14 +1167,20 @@ sub CheckRelatedMovies()
     foreign={contentId:"foreign",name:"Foreign",programType:"movie",genre:"Drama",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
     m.rawItems=[root,action,drama,unrelated,locked,category,ambiguous,{contentId:"duplicate",name:"Duplicate again",programType:"movie",genre:"Drama"},series,foreign]
     malformedField=FixtureRelatedMalformedField()
-    if malformedField<>""
-        objectRow={contentId:"malformed-object",name:"Invalid object movie",programType:"movie",genre:"Drama"}
-        objectRow[malformedField]={value:"movie"}
-        arrayRow={contentId:"malformed-array",name:"Invalid array movie",programType:"movie",genre:"Drama"}
-        arrayRow[malformedField]=["movie"]
+    malformedFields=[]
+    if malformedField="both"
+        malformedFields=["programType","seriesContentId"]
+    else if malformedField<>""
+        malformedFields=[malformedField]
+    end if
+    for each field in malformedFields
+        objectRow={contentId:"malformed-object-"+field,name:"Invalid object movie",programType:"movie",genre:"Drama"}
+        objectRow[field]={value:"movie"}
+        arrayRow={contentId:"malformed-array-"+field,name:"Invalid array movie",programType:"movie",genre:"Drama"}
+        arrayRow[field]=["movie"]
         m.rawItems.Push(objectRow)
         m.rawItems.Push(arrayRow)
-    end if
+    end for
     m.items=m.rawItems
     m.vodDetailItem=root
     m.vodPageCache={}

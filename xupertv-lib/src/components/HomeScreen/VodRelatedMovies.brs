@@ -22,8 +22,14 @@ end function
 function RelatedMoviePublic(row as Dynamic) as Boolean
     if Type(row) <> "roAssociativeArray" then return false
     if not HasVodSeasonRestrictionShape(row) or IsLocked(row) or not CatalogRowLocalScopeAllowed(row) then return false
-    if LCase(SafeStr(row.programType).Trim()) <> "movie" then return false
-    if row.seriesContentId <> invalid and SafeStr(row.seriesContentId) <> "" then return false
+    kind = LCase(Type(row.programType))
+    if kind <> "string" and kind <> "rostring" then return false
+    if LCase(row.programType.Trim()) <> "movie" then return false
+    if row.seriesContentId <> invalid
+        parentKind = LCase(Type(row.seriesContentId))
+        if parentKind <> "string" and parentKind <> "rostring" then return false
+        if row.seriesContentId <> "" then return false
+    end if
     if row._historySeriesMode = true or row._searchResultKind = "seriesList" then return false
     return VodCacheFocusId(row) <> ""
 end function
