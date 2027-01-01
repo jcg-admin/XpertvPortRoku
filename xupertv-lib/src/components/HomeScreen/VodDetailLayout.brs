@@ -57,24 +57,30 @@ function ResolveVodDetailLayout(item as Dynamic, detail as Dynamic, seriesMode a
 end function
 
 sub RenderVodDetailArtwork(g as Object, layout as Object)
+    artX=104 : artY=92
+    if layout.x <> invalid then artX=layout.x
+    if layout.y <> invalid then artY=layout.y
     border = g.CreateChild("Rectangle")
-    border.translation = [100, 88]
+    border.translation = [artX-4,artY-4]
     border.width = layout.width + 8
     border.height = layout.height + 8
     border.color = "0x39BBFFFF"
     surface = g.CreateChild("Rectangle")
-    surface.translation = [104, 92]
+    surface.translation = [artX,artY]
     surface.width = layout.width
     surface.height = layout.height
     surface.color = "0x081321FF"
     if m.vodDetailPoster <> invalid
         retained = ReattachVodDetailPoster(g,layout)
-        if retained <> invalid then return
+        if retained <> invalid
+            retained.translation = [artX,artY]
+            return
+        end if
         RetireVodDetailPoster()
     end if
     poster = g.CreateChild("Poster")
     if poster = invalid then return
-    poster.translation = [104, 92]
+    poster.translation = [artX,artY]
     SetupVodDetailPoster(poster, layout.item, layout.detail, layout.width, layout.height)
     if m.vodDetailPoster <> invalid then m.vodDetailPosterKey = VodDetailArtworkReuseKey(layout)
 end sub
