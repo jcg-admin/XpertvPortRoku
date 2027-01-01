@@ -4508,7 +4508,7 @@ sub RenderVodPlayableDetail(g as Object)
     if m.vodRetainedDetail <> invalid or resume <> invalid then play.text = "Continuar"
     play.horizAlign = "center" : play.vertAlign = "center"
     favoriteShown = false
-    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,920,820,380,72)
+    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,920,820,72,72)
     hint = g.CreateChild("Label")
     hint.translation = [560, 922] : hint.width = 900 : hint.height = 34
     hint.text = "OK Reproducir  ·  Atrás Regresar" : hint.font = ThemeFont(16, false) : hint.color = THEME_MUTED()
@@ -4557,7 +4557,7 @@ sub RenderVodSeriesDetail(g as Object)
     end if
     AddVodTechnicalTags(g, item, data, 410, 420)
     favoriteShown = false
-    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,380,48)
+    if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,48,48)
     seasonsTitle = g.CreateChild("Label")
     seasonsTitle.translation = [104, 520] : seasonsTitle.width = 600 : seasonsTitle.height = 40
     seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_ACCENT_LT()
@@ -5103,9 +5103,11 @@ function HandleVodDetailKey(key as String) as Boolean
         end if
         seekFavorite = (m.vodDetailMode = "movie" and m.vodDetailRegion = "play" and key = "right") or (m.vodDetailMode = "series" and m.vodDetailRegion = "seasons" and key = "up")
         if seekFavorite and m.favoritesScope <> invalid
-            if CurrentVodDetailFavorite() <> invalid
+            favoriteOwner = CurrentVodDetailFavorite()
+            if favoriteOwner <> invalid
                 m.vodDetailRegion = "favorite"
                 RenderVodDetail()
+                AnnounceVodDetailFavorite(favoriteOwner.label)
                 return true
             end if
         end if
