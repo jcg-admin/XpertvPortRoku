@@ -33,6 +33,8 @@ sub ArrangeLifecycle()
     m.vodGen = 2
     m.audioMenuPlaybackSerial = 3
     m.vodRetainedPause = invalid
+    m.vodPauseIntent = invalid
+    m.top.state = "playing"
     m.videoFrame = {clippingRect:[0,0,1920,1080]}
     m.playerBg = {translation:[0,0],width:1920,height:1080}
     m.osd = {visible:true}
@@ -54,11 +56,11 @@ sub Main()
     ApplyVodRetainedPauseNotice(m.video,"paused",3)
     check_value("Same renderer wrong epoch still cannot enter mini", true, PresentVodRetainedViewport("episode","series") = invalid and m.top.displayMode = "fullscreen")
     ApplyVodRetainedPauseNotice(m.video,"paused",4)
-    check_value("Exact confirmed owner enters mini with untouched content and time", true, PresentVodRetainedViewport("episode","series") <> invalid and m.video.width = 400 and m.video.height = 225 and m.video.position = 81 and m.video.content.identity = "original")
+    check_value("Exact confirmed owner enters mini with untouched content and time", true, PresentVodRetainedViewport("episode","series") <> invalid and m.video.width = 832 and m.video.height = 468 and m.video.position = 81 and m.video.content.identity = "original")
     m.video.currentAudioTrack = "synthetic-other-track"
     check_value("Track metadata alone does not invalidate same owned paused source", true, CanPresentVodRetainedPause("episode","series") and m.video.control = "pause")
     OnDisplayMode({mode:"fullscreen",GetData:ModeData})
-    check_value("Late fullscreen notice cannot resize current mini", 400,m.video.width)
+    check_value("Late fullscreen notice cannot resize current mini", 832,m.video.width)
     check_value("Wrong series cannot restore a legitimate mini", false, RestoreVodRetainedViewport("episode","other"))
     check_value("Restore changes dimensions but not transport or track", true, RestoreVodRetainedViewport("episode","series") and m.video.width = 1766 and m.video.height = 994 and m.video.control = "pause" and m.video.currentAudioTrack = "synthetic-other-track")
     check_value("Resume consumes same owner after restore, preserves position", true, ResumeVodRetainedPause("episode","series") and m.video.control = "resume" and m.video.position = 81 and m.video.content.identity = "original")
@@ -96,5 +98,24 @@ sub Main()
     OnDisplayMode({mode:"fullscreen",GetData:ModeData})
     ApplyVodRetainedPauseNotice(m.video,"paused",4)
     check_value("Close revocation and late pause cannot recreate mini", true, m.video.width = 1766 and PresentVodRetainedViewport("episode","series") = invalid and m.top.vodRetainedPauseStatus = "idle")
+    ArrangeLifecycle()
+    m.video.state = "paused"
+    m.top.state = "paused"
+    m.video.control = "fixture-manual-pause"
+    m.video.currentAudioTrack = "track-spa"
+    m.video.subtitleTrack = "track-en"
+    check_value("Already manually paused owner may return directly to detail without another pause command", true, RequestVodRetainedPause("episode","series") and m.top.vodRetainedPauseStatus = "paused" and m.video.control = "fixture-manual-pause")
+    check_value("Manual pause round trip retains exact source, position and tracks", true, PresentVodRetainedViewport("episode","series") <> invalid and RestoreVodRetainedViewport("episode","series") and ResumeVodRetainedPause("episode","series") and m.video.control = "resume" and m.video.content.identity = "original" and m.video.position = 81 and m.video.currentAudioTrack = "track-spa" and m.video.subtitleTrack = "track-en")
+    ArrangeLifecycle()
+    m.video.state = "paused"
+    m.top.state = "paused"
+    m.vodPauseIntent = {expected:"playing"}
+    check_value("Outstanding explicit resume rejects stale paused preview", true, not RequestVodRetainedPause("episode","series") and PresentVodRetainedViewport("episode","series") = invalid and m.top.vodRetainedPauseStatus = "idle")
+    m.vodPauseIntent = invalid
+    m.top.state = "playing"
+    check_value("Unprojected pause cannot confirm retention", true, not RequestVodRetainedPause("episode","series") and PresentVodRetainedViewport("episode","series") = invalid)
+    m.top.state = "paused"
+    m.videoStateHasNoticeEpoch = false
+    check_value("Manual pause without contextual ownership cannot present", true, not RequestVodRetainedPause("episode","series") and PresentVodRetainedViewport("episode","series") = invalid)
     print "FAILURES=";m.failures
 end sub

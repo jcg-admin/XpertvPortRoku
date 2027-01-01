@@ -33,6 +33,6 @@ try {
     assert.ifError(result.error); assert.equal(result.status,0,result.stderr);
     assert.equal(result.stderr,"");
     console.log(result.stdout);
-    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(16).fill("PASS"));
+    assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(21).fill("PASS"));
     assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(temp,{recursive:true,force:true});}

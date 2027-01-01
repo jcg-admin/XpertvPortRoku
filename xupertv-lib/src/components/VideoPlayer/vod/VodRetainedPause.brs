@@ -36,6 +36,16 @@ function RequestVodRetainedPause(contentId as String, seriesId as String, episod
         if RetainedVodPauseOwnerMatches(m.vodRetainedPause) then return true
         CancelVodRetainedPause()
     end if
+    if m.video.state = "paused"
+        ' La pausa ya proyectada del mismo renderer no necesita otro comando.
+        if m.top.state <> "paused" then return false
+        if m.vodPauseIntent <> invalid
+            if m.vodPauseIntent.expected = "playing" then return false
+        end if
+        m.vodRetainedPause = owner
+        m.top.vodRetainedPauseStatus = "paused"
+        return true
+    end if
     if m.video.state <> "playing" then return false
     m.vodRetainedPause = owner
     m.top.vodRetainedPauseStatus = "pending"

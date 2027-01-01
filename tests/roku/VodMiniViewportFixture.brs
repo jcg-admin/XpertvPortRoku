@@ -35,26 +35,26 @@ sub Main()
     rejected = PresentVodRetainedViewport("other","")
     check_value("Wrong title cannot change the viewport", true,rejected = invalid and m.top.displayMode = "fullscreen")
     rect = PresentVodRetainedViewport("movie","")
-    check_value("Confirmed same Video receives a native 16:9 mini viewport", true,rect <> invalid and m.top.displayMode = "vod-mini" and m.video.width = 400 and m.video.height = 225 and m.video.translation[0] = 104 and m.video.translation[1] = 92 and m.videoFrame.clippingRect[2] = 400)
+    check_value("Confirmed same Video receives a native 16:9 mini viewport", true,rect <> invalid and m.top.displayMode = "vod-mini" and m.video.width = 832 and m.video.height = 468 and m.video.translation[0] = 936 and m.video.translation[1] = 104 and m.videoFrame.clippingRect[2] = 832 and m.playerBg.width = 832 and m.playerBg.height = 468 and rect[0] = 936 and rect[1] = 104 and rect[2] = 832 and rect[3] = 468)
     check_value("Presenting mini does not touch source, position, or transport", true,m.video.content.identity = "current" and m.video.position = 81 and m.video.control = "pause")
     check_value("Mini retains no fullscreen OSD or spinner", true, not m.osd.visible and not m.liveOsd.visible and not m.spinner.visible and not m.playbackStatus.visible)
     check_value("Mini retires fullscreen focus ownership", true, m.vodControlIndex = invalid and not m.vodControlHighlight.visible)
     OnDisplayMode({mode:"fullscreen",GetData:ModeData})
-    check_value("Late fullscreen notice cannot move mini", 400,m.video.width)
+    check_value("Late fullscreen notice cannot move mini", 832,m.video.width)
     check_value("Restore recovers configured fullscreen zoom before resume", true,RestoreVodRetainedViewport("movie","") and m.top.displayMode = "fullscreen" and m.video.width = 1766 and m.video.height = 994 and m.videoFrame.clippingRect[2] = 1920 and m.video.control = "pause")
     OnDisplayMode({mode:"vod-mini",GetData:ModeData})
     check_value("Late mini notice cannot move restored renderer",1766,m.video.width)
     m.admitted = false
     check_value("Revoked owner cannot create a mini preview", true, PresentVodRetainedViewport("movie","") = invalid and m.top.displayMode = "fullscreen")
     detail = {children:[],CreateChild:CreateSurface}
-    RenderVodMiniBackdrop(detail,[104,92,400,225])
+    RenderVodMiniBackdrop(detail,rect)
     opaqueArea = 0
     clear = true
     for each n in detail.children
         x = n.translation[0] : y = n.translation[1]
         opaqueArea += n.width * n.height
-        if x < 504 and x+n.width > 104 and y < 317 and y+n.height > 92 then clear = false
+        if x < 1768 and x+n.width > 936 and y < 572 and y+n.height > 104 then clear = false
     end for
-    check_value("Detail aperture does not cover paused native viewport", true, detail.children.Count() = 4 and clear and opaqueArea = 1920*1080-400*225)
+    check_value("Detail aperture does not cover paused native viewport", true, detail.children.Count() = 4 and clear and opaqueArea = 1920*1080-832*468)
     print "FAILURES=";m.failures
 end sub
