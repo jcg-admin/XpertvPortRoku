@@ -66,7 +66,7 @@ try {
   else if(compactCards) assert.deepEqual(outcomes,Array(4).fill("PASS"));
   else if(favoriteDetail) assert.deepEqual(outcomes,Array(15).fill("PASS"));
   else if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
-  else if(cinematic) assert.deepEqual(outcomes,Array(14).fill("PASS"));
+  else if(cinematic) assert.deepEqual(outcomes,Array(23).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));
   else if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
