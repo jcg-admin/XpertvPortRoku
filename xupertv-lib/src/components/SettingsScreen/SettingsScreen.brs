@@ -412,7 +412,15 @@ sub OnConfirmChoice(event as Object)
     if scene <> invalid and scene.dialog <> invalid then accepted = scene.dialog.IsSameNode(dlg) and dlg.wasClosed <> true and event.GetData() = 1
     CloseConfirm(dlg)
     if m.top.visible <> true or not accepted then return
-    if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return
+    if not IsWatchScope(scope) or scope <> CurrentWatchScope()
+        ' La confirmación se consumió: explicar la cancelación sin revelar
+        ' el contexto anterior ni alterar los datos del contexto nuevo.
+        if m.confirmDlg = invalid and m.pinDlg = invalid and m.status <> invalid
+            m.status.color = "0xFFC83DFF"
+            m.status.text = "El contexto local cambió o no está disponible. No se eliminaron datos."
+        end if
+        return
+    end if
     if action = "favorites"
         ClearLocalFavorites()
     else if action = "history"
