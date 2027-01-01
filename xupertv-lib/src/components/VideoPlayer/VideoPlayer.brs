@@ -3112,6 +3112,9 @@ sub ApplyAudioChoice(it as Object, resumeApproved = false as Boolean, dispatch =
     if it = invalid or it.kind = "pending" or it.kind = "variant" then return
     if (it.kind = "native" or it.kind = "tsidx") and NativeAudioSelectionRetired(m.video) then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
+        if m.vodPlaybackCatalogContext <> invalid
+            if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+        end if
         ' Las pistas están ligadas al Video que ya recibió contenido.
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return

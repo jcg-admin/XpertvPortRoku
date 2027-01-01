@@ -19,12 +19,12 @@ try {
  const fixture=readFileSync(new URL("../../../tests/roku/VodWatchTracksFixture.brs",import.meta.url),"utf8");
  const entry=join(root,"Probe.brs");
  writeFileSync(entry,[scope,store,read("components/VideoPlayer/vod/VodWatchProgress.brs"),
-   audio.replace(routine(audio,"AutoSelectSpanishAudio"),""),
+   audio.replace(routine(audio,"AutoSelectSpanishAudio"),""),routine(read("components/VideoPlayer/VideoPlayer.brs"),"ApplyAudioChoice"),
    caption,external.replace(routine(external,"OnVodOsdVisibilityChanged"),"").replace(routine(external,"SetLocalSubtitleOffset"),"").replace('CreateObject("roSGNode", "SubtitleTask")',"FixtureSubtitleTask()"),read("source/NativeAudioTracks.brs"),read("source/ChannelUtilities.brs"),
    fixture,readFileSync(new URL("../../../tests/roku/check_value.brs",import.meta.url),"utf8")].join("\n"));
  const result=runDirectedBrs(brs,["-r",root,entry],{encoding:"utf8",timeout:20000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
- console.log(result.stdout);assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length,45);
+ console.log(result.stdout);assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length,52);
  assert.ok(!result.stdout.includes("FAIL {"));
  assert.ok(result.stdout.includes("FAILURES= 0")||result.stdout.includes("FAILURES=0"));
 }finally{rmSync(root,{recursive:true,force:true});}

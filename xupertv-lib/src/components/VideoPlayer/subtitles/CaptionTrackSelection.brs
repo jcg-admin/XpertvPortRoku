@@ -135,15 +135,15 @@ end function
 sub ApplySubChoice(it as Object)
     if it = invalid or m.video = invalid then return
     if CaptionRendererRetired() then return
+    if m.osdMode = "vod" and m.vodPlaybackCatalogContext <> invalid
+        if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+    end if
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
     selectedIndex = it.idx
     if m.osdMode = "vod" and it.kind = "srt"
-        if m.vodPlaybackCatalogContext <> invalid
-            if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
-        end if
         ' Una fila de otro título no es dueña de la pista ni del Video actual.
         idxType = LCase(Type(it.idx))
         if idxType <> "integer" and idxType <> "roint" and idxType <> "rointeger" and idxType <> "longinteger" and idxType <> "rolonginteger" then return

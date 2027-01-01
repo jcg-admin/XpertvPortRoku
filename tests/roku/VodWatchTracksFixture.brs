@@ -265,6 +265,7 @@ sub Main()
     check_value("Revoked Off is not written",true,row.subtitleMode=invalid)
     CheckExternalWatchLanguage()
     CheckTechnicalTrackContext()
+    CheckRetiredManualTrackActions()
     Setup()
     url="https://fixture.invalid/retired-srt"
     ExternalRoster(url)
@@ -460,4 +461,58 @@ sub CheckTechnicalTrackContext()
     m.video.currentSubtitleTrack="en-cc"
     OnCaptionProjectionChanged(Notice("currentSubtitleTrack",3))
     check_value("Late effective native notice cannot confirm a retired request",true,m.nativeAudioPreference<>invalid and m.nativeAudioPreference.confirmed<>true and m.nativeCaptionPreference<>invalid and m.nativeCaptionPreference.confirmed<>true)
+end sub
+
+function CurPos() as Integer
+    return 31
+end function
+function VodSourceSwitchPosition() as Integer
+    return 31
+end function
+function QueueVodPausedSourceChoice(kind as String, index as Integer, choice as Object) as Boolean
+    m.routeWrites++
+    return true
+end function
+sub PlayVodUrlAt(index as Integer)
+    m.routeWrites++
+end sub
+sub CheckRetiredManualTrackActions()
+    Setup()
+    m.providerContext="provider-b"
+    ApplyAudioChoice({kind:"native",trackId:"eng-id",label:"English"})
+    check_value("Retired technical context rejects manual native audio",true,m.video.audioTrack="spa-id" and m.nativeAudioPreference=invalid and m.manualAudioSet=false)
+    Setup()
+    m.providerContext="provider-b"
+    ApplySubChoice({kind:"native",trackId:"en-cc",label:"English"})
+    check_value("Retired technical context rejects manual native CC",true,m.video.subtitleTrack="es-cc" and m.nativeCaptionPreference=invalid and m.nativeSubTrack="")
+    Setup()
+    m.providerContext="provider-b"
+    ApplySubChoice({kind:"off"})
+    check_value("Retired technical context cannot switch system CC Off",true,m.video.globalCaptionMode="On" and m.video.subtitleTrack="es-cc" and m.captionOffRequested=false)
+    Setup()
+    m.tsSelectable=true
+    m.tsAudioTracks=[{pid:101},{pid:102}]
+    m.vodTargetAudioIdx=0
+    m.vodUrlIdx=1
+    m.routeWrites=0
+    m.providerContext="provider-b"
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"English"})
+    check_value("Retired technical context cannot change TS route or seek",true,m.routeWrites=0 and m.vodTargetAudioIdx=0 and m.video.position=31)
+    Setup()
+    m.providerContext=invalid
+    ApplyAudioChoice({kind:"native",trackId:"eng-id",label:"English"})
+    ApplySubChoice({kind:"off"})
+    check_value("Previously owned renderer with unavailable context rejects manual actions",true,m.video.audioTrack="spa-id" and m.video.globalCaptionMode="On")
+    Setup()
+    m.vodWatchAttemptScope=invalid
+    ApplyAudioChoice({kind:"native",trackId:"eng-id",label:"English"})
+    ApplySubChoice({kind:"native",trackId:"en-cc",label:"English"})
+    check_value("Direct technical playback without local scope accepts manual tracks",true,m.video.audioTrack="eng-id" and m.video.subtitleTrack="en-cc" and m.video.position=31)
+    Setup()
+    m.osdMode="live"
+    m.acceptLiveVideoEvents=true
+    m.providerContext="provider-b"
+    ApplyAudioChoice({kind:"native",trackId:"eng-id",label:"English"})
+    ApplySubChoice({kind:"off"})
+    check_value("Live controls do not inherit VOD technical-context guard",true,m.video.audioTrack="eng-id" and m.video.globalCaptionMode="Off")
 end sub
