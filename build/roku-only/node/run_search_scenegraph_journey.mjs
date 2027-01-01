@@ -145,6 +145,14 @@ end function
     expected="PELÍCULA Ágil"
     if requests.Count()>0 then expected="pelicula agil"
     if mode="fold-same" then expected="movie"
+    if mode="fold-decomposed"
+       expected="PELÍCULA Ágil PINGÜINO"
+       if requests.Count()>0 then expected="pelicula agil pinguino"
+    end if
+    if mode="fold-enye"
+       expected="NIÑO ÁGIL"
+       if requests.Count()>0 then expected="niño agil"
+    end if
  end if
  expectedPage=1
  if mode="fold-page" and requests.Count()=2 then expectedPage=2
@@ -182,7 +190,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode","successor-during-decode"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","fold-decomposed","fold-enye","encrypted","boxed-envelope","bad-encrypted","context-during-decode","successor-during-decode"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     result=home.CallFunc("ExecuteSearch",scene,mode)
@@ -194,7 +202,7 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,31,result.stdout);
+ assert.equal(rows.length,33,result.stdout);
  for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
@@ -207,6 +215,8 @@ end sub
       const expected=[row.mode==="fold-same"?"movie":"PELÍCULA Ágil"];
       if(["fold-found","fold-empty","fold-page"].includes(row.mode)) expected.push("pelicula agil");
       if(row.mode==="fold-page") expected.push("pelicula agil");
+      if(row.mode==="fold-decomposed") expected.splice(0,expected.length,"PELÍCULA Ágil PINGÜINO","pelicula agil pinguino");
+      if(row.mode==="fold-enye") expected.splice(0,expected.length,"NIÑO ÁGIL","niño agil");
       assert.deepEqual(row.queries,expected,row.mode);
       assert.equal(row.query,expected[0]);
    }
@@ -221,7 +231,7 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="successor-during-decode"||row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+   }else if(row.mode==="successor-during-decode"||row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-decomposed"||row.mode==="fold-enye"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,row.mode==="fold-page"?2:1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);

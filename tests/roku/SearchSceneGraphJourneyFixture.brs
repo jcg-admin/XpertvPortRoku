@@ -60,6 +60,8 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     end if
     dlg.text = "movie"
     if mode = "accent-query" or (Left(mode,5)="fold-" and mode<>"fold-same") then dlg.text = "PELÍCULA Ágil"
+    if mode = "fold-decomposed" then dlg.text = "PELÍCULA Ágil PINGÜINO"
+    if mode = "fold-enye" then dlg.text = "NIÑO ÁGIL"
     if mode = "invalid-buttons"
         invalidButton=CreateObject("roInt")
         invalidButton.SetInt(-1)
