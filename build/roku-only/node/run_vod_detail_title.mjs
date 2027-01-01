@@ -74,7 +74,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  if(related) assert.deepEqual(outcomes,Array(13).fill("PASS"));
+  if(related) assert.deepEqual(outcomes,Array(14).fill("PASS"));
   else if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
   else if(seriesResume) assert.deepEqual(outcomes,Array(6).fill("PASS"));
   else if(compactCards) assert.deepEqual(outcomes,Array(4).fill("PASS"));

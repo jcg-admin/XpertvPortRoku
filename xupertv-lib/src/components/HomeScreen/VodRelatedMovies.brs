@@ -41,6 +41,27 @@ function RelatedMovieSharedGenre(sourceGenres as Object, candidateGenres as Obje
     return false
 end function
 
+function RelatedMovieIdentityIndex(rows as Object) as Object
+    indexes = {}
+    indexes.SetModeCaseSensitive()
+    for i = 0 to rows.Count()-1
+        id = VodCacheFocusId(rows[i])
+        if id <> ""
+            if indexes.DoesExist(id)
+                indexes[id] = -1
+            else
+                indexes[id] = i
+            end if
+        end if
+    end for
+    return indexes
+end function
+
+function UniqueRelatedMovieIndex(indexes as Object, id as String) as Integer
+    if not indexes.DoesExist(id) then return -1
+    return indexes[id]
+end function
+
 function CurrentVodRelatedMovies() as Object
     rows = []
     if m.vodDetailMode <> "movie" or m.vodDetailLoading <> false or m.vodErrorActive = true or m.vodRetainedDetail <> invalid then return rows
@@ -67,10 +88,15 @@ function CurrentVodRelatedMovies() as Object
     if m.items.Count() > 128 or m.rawItems.Count() > 128 then return rows
     root = m.vodDetailItem
     if not RelatedMoviePublic(root) then return rows
+    ' Indexar una vez: la comprobación de unicidad no repite un
+    ' recorrido completo del catálogo por cada tarjeta visible.
+    cacheIndexes = RelatedMovieIdentityIndex(cached)
+    rawIndexes = RelatedMovieIdentityIndex(m.rawItems)
+    visibleIndexes = RelatedMovieIdentityIndex(m.items)
     rootId = VodCacheFocusId(root)
-    cacheIndex = UniqueVodCacheFocusIndex(cached,rootId)
-    rawIndex = UniqueVodCacheFocusIndex(m.rawItems,rootId)
-    visibleIndex = UniqueVodCacheFocusIndex(m.items,rootId)
+    cacheIndex = UniqueRelatedMovieIndex(cacheIndexes,rootId)
+    rawIndex = UniqueRelatedMovieIndex(rawIndexes,rootId)
+    visibleIndex = UniqueRelatedMovieIndex(visibleIndexes,rootId)
     if cacheIndex < 0 or rawIndex < 0 or visibleIndex < 0 then return rows
     if not RelatedMoviePublic(cached[cacheIndex]) or not RelatedMoviePublic(m.rawItems[rawIndex]) or not RelatedMoviePublic(m.items[visibleIndex]) then return rows
     genres = RelatedMovieGenres(root)
@@ -83,9 +109,9 @@ function CurrentVodRelatedMovies() as Object
         item = m.items[i]
         if RelatedMoviePublic(item)
             id = VodCacheFocusId(item)
-            rawIndex = UniqueVodCacheFocusIndex(m.rawItems,id)
-            if id <> rootId and UniqueVodCacheFocusIndex(m.items,id) = i and rawIndex >= 0
-                cacheIndex = UniqueVodCacheFocusIndex(cached,id)
+            rawIndex = UniqueRelatedMovieIndex(rawIndexes,id)
+            if id <> rootId and UniqueRelatedMovieIndex(visibleIndexes,id) = i and rawIndex >= 0
+                cacheIndex = UniqueRelatedMovieIndex(cacheIndexes,id)
                 if cacheIndex >= 0 and RelatedMoviePublic(cached[cacheIndex]) and RelatedMoviePublic(m.rawItems[rawIndex])
                     candidate = RelatedMovieGenres(item)
                     approved = RelatedMovieGenres(cached[cacheIndex])

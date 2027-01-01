@@ -1246,6 +1246,15 @@ sub CheckRelatedMovies()
     m.vodCacheActiveKey=invalid
     RenderVodDetail()
     check_value("Missing confirmed catalog owner hides the related strip",invalid,FixtureMovieNode("vodRelatedHeading"))
+    m.vodCacheActiveKey=key
+    caseDistinct={contentId:"Action",name:"Distinct-case film",programType:"movie",genre:"Drama"}
+    m.rawItems=[root,action,caseDistinct,drama]
+    m.items=m.rawItems
+    m.vodPageCache[key].rowsJson=FormatJson(m.rawItems)
+    RenderVodDetail()
+    third=FixtureMovieNode("vodRelatedCard2")
+    distinct=FixtureMovieNode("vodRelatedCard1")
+    check_value("Exact identity indexes preserve different case and reject only duplicates",true,distinct<>invalid and distinct.text="Distinct-case film" and third<>invalid and third.text="Drama film")
 end sub
 
 sub OpenVodDetail(item as Object)
