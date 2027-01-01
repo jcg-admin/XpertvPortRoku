@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red", "snapshot-red", "catalog-cancel", "button-index-green", "dialog-setup-red", "dialog-setup-green"].includes(phase));
 const app = readFileSync(source, "utf8");
@@ -15,6 +15,7 @@ const code = symbols.map((name) => {
   assert.ok(match, name);
   return match[0].replace('CreateObject("roSGNode", "KeyboardDialog")', "CreateFixtureSearchDialog()");
 });
+if (code.join("\n").includes("NonnegativeVodCatalogInteger(")) code.push(readFileSync(join(dirname(source),"../../source/VodCatalogPageNumber.brs"),"utf8"));
 // Las preimágenes históricas todavía no tienen el retiro de catálogo.
 const retireCatalog = app.match(/^sub RetireCatalogItemTask\([^\n]*\)[\s\S]*?^end sub/im);
 if (retireCatalog) code.push(retireCatalog[0]);

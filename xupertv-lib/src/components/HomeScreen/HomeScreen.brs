@@ -6591,7 +6591,7 @@ sub OnSearchButton(event as Object)
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
     if m.searchDecision <> invalid and m.searchDecision <> "" then return
-    idx = event.GetData()
+    idx = NonnegativeVodCatalogInteger(event.GetData())
     if idx = 2
         if m.searchHasHistoryButton <> true then return
         m.searchHistoryRequested = true

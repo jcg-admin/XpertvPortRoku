@@ -29,7 +29,21 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     dlg = m.searchDlg
     if dlg = invalid then return {failed:"keyboard not created"}
     dlg.text = "movie"
-    if mode = "cancel"
+    if mode = "invalid-buttons"
+        invalidButton=CreateObject("roInt")
+        invalidButton.SetInt(-1)
+        OnSearchButton(SearchButtonEvent(dlg,invalidButton))
+        OnSearchButton(SearchButtonEvent(dlg,false))
+        OnSearchButton(SearchButtonEvent(dlg,"0"))
+        OnSearchButton(SearchButtonEvent(dlg,0!))
+        OnSearchButton(SearchButtonEvent(dlg,{}))
+        if m.searchDecision<>"" or m.searchDlg=invalid then return {mode:mode,failed:"Invalid button accepted",allocated:m.global.fixtureTask<>invalid,dialogRetired:m.searchDlg=invalid}
+        dlg.buttonSelected=1
+    else if mode = "boxed"
+        boxed=CreateObject("roInt")
+        boxed.SetInt(0)
+        OnSearchButton(SearchButtonEvent(dlg,boxed))
+    else if mode = "cancel"
         dlg.buttonSelected = 1
     else if mode = "stale-dialog"
         scene.dialog = CreateObject("roSGNode","FixtureKeyboard")
@@ -68,7 +82,7 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         controlGeometry=controlGeometry and count=2
     end if
     editAccessible = true
-    if mode="cancel" or mode="stale-dialog"
+    if mode="cancel" or mode="stale-dialog" or mode="invalid-buttons"
         editAccessible = m.region = "search_entry" and HandleSearchTypeKey("OK") and m.searchDlg<>invalid
         if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
     else if mode="valid"
@@ -122,4 +136,15 @@ function Api_LicenseGone(detail as Dynamic) as Boolean
 end function
 function GRID_COLS() as Integer
     return 5
+end function
+
+
+function SearchButtonEvent(dialog as Object, value as Dynamic) as Object
+    return {node:dialog,value:value,GetRoSGNode:SearchButtonEventNode,GetData:SearchButtonEventData}
+end function
+function SearchButtonEventNode() as Object
+    return m.node
+end function
+function SearchButtonEventData() as Dynamic
+    return m.value
 end function

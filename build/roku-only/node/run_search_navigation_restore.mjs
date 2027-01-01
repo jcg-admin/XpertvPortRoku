@@ -37,6 +37,7 @@ parts.push(`function IncludeTechnicalDialogBinding() as Boolean\nreturn ${explic
 parts.push(`function IncludeWriteOnlyKeyboard() as Boolean\nreturn ${writesOnly}\nend function`);
 parts.push(`function IncludeExplicitKeyboard() as Boolean\nreturn ${explicitKeyboard}\nend function`);
 parts.push(`function IncludeInflightSearch() as Boolean\nreturn ${inflight}\nend function`);
+if(inflight && home.includes("NonnegativeVodCatalogInteger(event.GetData())")) parts.push(readFileSync(join(source,"source/VodCatalogPageNumber.brs"),"utf8"));
 if(inflight) parts.push(readFileSync(join(source,"source/CatalogViewport.brs"),"utf8").match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 for(const name of ["SearchNavigationRestoreFixture.brs","check_value.brs"]){
  let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");
