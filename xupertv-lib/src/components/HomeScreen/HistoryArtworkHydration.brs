@@ -131,7 +131,18 @@ function HistoryVodArtworkRowMissing(row as Dynamic, scope as String) as Boolean
     count = 0
     for each other in m.rawItems
         if Type(other) = "roAssociativeArray" and other._historyScope = scope and other._historyKind = "vod"
-            if HistoryDescriptorId(other.contentId) = contentId then count++
+            if HistoryDescriptorId(other.contentId) = contentId
+                ' El registro conserva cada episodio por título y padre. Sólo
+                ' separar IDs repetidos si ambos padres son inequívocos;
+                ' una película o un padre ausente siguen siendo ambiguos.
+                distinctEpisode = false
+                if row._historySeriesMode = true and other._historySeriesMode = true
+                    parent = HistoryDescriptorId(row._historySeriesContentId)
+                    otherParent = HistoryDescriptorId(other._historySeriesContentId)
+                    distinctEpisode = parent <> invalid and otherParent <> invalid and parent <> otherParent
+                end if
+                if not distinctEpisode then count++
+            end if
         end if
     end for
     return count = 1
