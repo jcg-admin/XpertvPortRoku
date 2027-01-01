@@ -31,6 +31,7 @@ const overview=join(source,"components/HomeScreen/HomeOverview.brs");
 const favoriteSource=readFileSync(join(source,"components/HomeScreen/VodFavorites.brs"),"utf8");
 const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),...routines.map(name=>extract(home,name)),readFileSync(join(source,"source/CatalogSelection.brs"),"utf8"),
     ...(existsSync(projection) ? [readFileSync(projection,"utf8").replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()").replaceAll('CreateObject("roSGNode", "StandardMessageDialog")',"RemoveFixtureDialog()")] : []),
+    ...(/^function IsWatchInteger\(/m.test(watch)?[extract(watch,"IsWatchInteger")]:[]),
     ...["IsWatchProgressId","IsWatchProgressRecord","FindVodWatchPosition"].map(name=>extract(watch,name)),
     extract(scope,"IsWatchScope"),
     `function IncludeOverviewOptions() as Boolean\nreturn ${overviewOptions}\nend function`,
@@ -44,7 +45,7 @@ const parts=[restrictionShape(readFileSync(join(source,"source/ProtocolAndParent
     extract(readFileSync(join(source,"components/HomeScreen/CatalogPosterArtwork.brs"),"utf8"),"ImageUrlsForItem"),
     ...(storageFixture?[
         extract(readFileSync(join(source,"components/HomeScreen/LiveFavorites.brs"),"utf8"),"LiveFavoriteRestrictionAllowed")]:[]),
-    ...(storageFixture?["ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),
+    ...(storageFixture?[...(/^function WatchTrackLanguage\(/m.test(watch)?["WatchTrackLanguage","ProjectWatchRecord"]:[]),"ReadVodWatchRecords","ReadVodWatchSnapshot"].map(name=>extract(watch,name).replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"RemoveFixtureRegistry()")):[]),
     extract(readFileSync(join(source,"components/HomeScreen/VodMetadataCache.brs"),"utf8"),"VodCacheArtwork"),
     ...["HomeContinueWatchingFixture.brs","check_value.brs"].map(name=>{let fixture=readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8");fixture=fixture.replace(/^function VodCacheArtwork\([^\n]*\)[\s\S]*?^end function/m,"");if(overviewOptions)fixture=fixture.replace(/^function IsVodFilterContext\([^\n]*\)[\s\S]*?^end function/m,"");if(storageFixture)fixture=fixture.replace(/^function ReadVodWatchSnapshot\([^\n]*\)[\s\S]*?^end function/m,"");return fixture;})];
 const dir=mkdtempSync(join(tmpdir(),"xpr-home-watch-"));

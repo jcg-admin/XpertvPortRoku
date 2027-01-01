@@ -10,12 +10,14 @@ const routines=(file,names)=>names.map(name=>{
   assert.ok(match,name);
   return match[0];
 });
+const watchFile="source/WatchPersistence/WatchProgressStore.brs";
+const watchSource=readFileSync(join(source,watchFile),"utf8");
 const root=mkdtempSync(join(tmpdir(),"xpr-progress-readback-"));
 try {
   const path=join(root,"probe.brs");
   writeFileSync(path,[
     ...routines("components/HomeScreen/HomeContinueWatching.brs",["RemoveHomeWatchProgress"]).map(code=>code.replace('CreateObject("roRegistrySection", "jglcustoms")',"Registry()")),
-    ...routines("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
+    ...routines(watchFile,[...(/^function IsWatchInteger\(/m.test(watchSource)?["IsWatchInteger"]:[]),"IsWatchProgressId","IsWatchProgressRecord"]),
     ...routines("source/WatchPersistence/WatchPersistenceContext.brs",["IsWatchScope"]),
     ...["HomeProgressReadbackFixture.brs","check_value.brs"].map(name=>readFileSync(new URL("../../../tests/roku/"+name,import.meta.url),"utf8"))
   ].join("\n"));

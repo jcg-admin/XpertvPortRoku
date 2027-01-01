@@ -13,7 +13,7 @@ function routine(body,name) {
 const player=read("components/VideoPlayer/VideoPlayer.brs"), transport=read("components/VideoPlayer/PlaybackTransportControls.brs");
 const watch=(read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs"));
 const parts=[...["OnPosition","OnVideoState"].map(name=>routine(player,name)),
-  routine(transport,"SeekBy"), ...["IsWatchProgressId","IsWatchProgressRecord","WatchNativeDuration","SameWatchAttempt","ObserveVodWatchProgress"].map(name=>routine(watch,name)),
+  routine(transport,"SeekBy"), ...(/^function IsWatchInteger\(/m.test(watch)?[routine(watch,"IsWatchInteger")]:[]), ...["IsWatchProgressId","IsWatchProgressRecord","WatchNativeDuration","SameWatchAttempt","ObserveVodWatchProgress"].map(name=>routine(watch,name)),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
   `function CheckNearEndProjection() as Boolean\nreturn ${phase!=="red"}\nend function`];
 parts.push(`function CheckNearEndRebuffer() as Boolean\nreturn ${(phase.startsWith("rebuffer-") || phase === "caption-state-red")}\nend function`);

@@ -26,6 +26,8 @@ if (/^function ReadRawHistoryRows\(/m.test(readFileSync(join(source,home),"utf8"
 if (/^sub RefreshHistoryScope\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("RefreshHistoryScope");
 if (/^function ConfirmedHistoryStorageMatches\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("ConfirmedHistoryStorageMatches","RestoreConfirmedHistoryStorage");
 const history = extract(home, names).join("\n");
+const watchFile = "source/WatchPersistence/WatchProgressStore.brs";
+const watchSource = readFileSync(join(source,watchFile),"utf8");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
@@ -54,10 +56,10 @@ const code = [
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
   ...extract("components/HomeScreen/HomeScreen.brs",["HomeContinueWatchingRows","IsAvailableVodSeasonRow"]),
   readFileSync(join(source,"components/HomeScreen/HomeContinueWatching.brs"),"utf8"),
-  ...extract("source/WatchPersistence/WatchProgressStore.brs",["IsWatchProgressId","IsWatchProgressRecord"]),
+  ...extract(watchFile,[...(/^function IsWatchInteger\(/m.test(watchSource)?["IsWatchInteger"]:[]),"IsWatchProgressId","IsWatchProgressRecord"]),
   ...extract("components/HomeScreen/CatalogPosterArtwork.brs",["ImageUrlsForItem"]),
   ...((phase.startsWith("history-filter-") || phase.startsWith("overlay-history-")) ? [...extract(home,["ApplyVodFilter","IsVodFilterContext","IsVodSection"]),...extract("source/VisualTheme.brs",["Tern"])] : []),
-  ...((phase.startsWith("artwork-restart-") || phase.startsWith("storage-artwork-")) ? extract("source/WatchPersistence/WatchProgressStore.brs",["ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
+  ...((phase.startsWith("artwork-restart-") || phase.startsWith("storage-artwork-")) ? extract(watchFile,[...(/^function WatchTrackLanguage\(/m.test(watchSource)?["WatchTrackLanguage"]:[]),"ProjectWatchRecord","WriteVodWatchRecord","VodWatchStorageMatches","RestoreVodWatchStorage","ReadVodWatchRecords","ReadVodWatchSnapshot"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")) : []),
   ...(phase.startsWith("storage-artwork-") ? [
     ...extract(home,["ReadFavoriteGroups","FavSave","FavoriteStorageMatches","RecoverFavoriteStorage","PersistFavoriteStorage"]).map(r=>r.replaceAll(registry,"FixtureRegistry()")),
     ...extract("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId"]),
