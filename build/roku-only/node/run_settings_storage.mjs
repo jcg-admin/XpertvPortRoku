@@ -20,6 +20,7 @@ function routine(name) {
 }
 
 const parts = ["ClearLocalHistory", "ClearLocalFavorites", "OnConfirmChoice", "CloseConfirm"].map(routine);
+parts.push(`function IncludeScopedCancellationFeedback() as Boolean\nreturn ${phase==="green"}\nend function`);
 for (const name of ["DeleteLocalKeys", "PrepareScopedRemoval", "ClearScopedCollections", "ScopedRemovalMatches", "RecoverScopedRemoval", "UnchangedScopedCollectionsMatch"]) if (code.includes("function "+name+"(")) parts.push(routine(name));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-storage-"));
 try {
@@ -45,7 +46,7 @@ try {
         assert.equal(failures.length, expectedFailures);
         assert.match(result.stdout,new RegExp(`FAILURES= ${failures.length}\\s*$`));
     };
-    if (phase === "green" || phase === "red") run(fixture, 13, phase === "red" ? 8 : 0);
+    if (phase === "green" || phase === "red") run(fixture, phase === "green" ? 15 : 13, phase === "red" ? 8 : 0);
     if (phase === "green" || phase === "transaction-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + transaction, 17, phase === "transaction-red" ? 5 : 0);
     if (phase === "green" || phase === "boundary-red") run(fixture.replace("sub Main()", "sub LegacyMain()") + "\n" + readFileSync(new URL("../../../tests/roku/SettingsStorageRemovalBoundaryTests.brs",import.meta.url),"utf8"),5,0);
 } finally {

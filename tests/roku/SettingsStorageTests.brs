@@ -41,6 +41,17 @@ sub Main()
     m.scope = "account-b"
     OnConfirmChoice({node:m.confirmDlg,GetRoSGNode:FixtureNode,GetData:FixtureAccepted})
     check_value("Stale dialog cannot erase replacement account", true, m.fixture.writes=0 and m.top.action="" and m.confirmDlg=invalid)
+    if IncludeScopedCancellationFeedback()
+        check_value("Confirmed but stale destructive action explains no deletion",true,m.status.text="El contexto local cambió o no está disponible. No se eliminaron datos.")
+        ResetRegistryFixture("",true)
+        m.top.visible=true
+        m.confirmAction="favorites" : m.confirmScope="account-a"
+        m.confirmDlg={id:2,IsSameNode:FixtureSame,UnobserveField:FixtureUnobserve}
+        m.top.scene.dialog=m.confirmDlg
+        m.scope=invalid
+        OnConfirmChoice({node:m.confirmDlg,GetRoSGNode:FixtureNode,GetData:FixtureAccepted})
+        check_value("Unbound scope never reports success or hides cancellation feedback",true,m.fixture.writes=0 and m.top.action="" and m.confirmDlg=invalid and m.status.text="El contexto local cambió o no está disponible. No se eliminaron datos.")
+    end if
     print "FAILURES="; m.failures
 end sub
 sub ResetRegistryFixture(failedKey as String, flushSucceeds as Boolean)
