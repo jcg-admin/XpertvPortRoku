@@ -4558,12 +4558,44 @@ sub RenderVodSeriesDetail(g as Object)
     AddVodTechnicalTags(g, item, data, 410, 420)
     favoriteShown = false
     if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,48,48)
+    watchRecords = []
+    m.vodSeriesResumeAction = invalid
+    if not m.vodDetailLoading
+        for each group in m.vodDetailSeasons
+            if HasPlayableEpisodeId(group.seasonId)
+                watchRecords = ReadVodWatchSnapshot()
+                exit for
+            end if
+        end for
+        m.vodSeriesResumeAction = CurrentSeriesResumeAction(watchRecords)
+    end if
+    if m.vodSeriesResumeAction <> invalid
+        actionX = layout.textX
+        if favoriteShown then actionX += 66
+        actionBg = g.CreateChild("Rectangle")
+        actionBg.translation = [actionX,466] : actionBg.width = 310 : actionBg.height = 48
+        actionFocused = m.vodDetailRegion = "series_resume" and m.vodDetailRailFocused <> true
+        actionBg.color = Tern(actionFocused,THEME_ACCENT(),"0x101F38E8")
+        if actionFocused
+            actionRing = g.CreateChild("FocusFrame")
+            actionRing.translation = actionBg.translation : actionRing.frameWidth = 310 : actionRing.frameHeight = 48
+        end if
+        action = g.CreateChild("Label")
+        action.id = "vodSeriesResumeAction"
+        action.translation = actionBg.translation : action.width = 310 : action.height = 48
+        action.text = "Continuar episodio" : action.font = ThemeFont(22,true) : action.color = THEME_TEXT()
+        action.horizAlign = "center" : action.vertAlign = "center"
+    end if
     seasonsTitle = g.CreateChild("Label")
     seasonsTitle.translation = [104, 520] : seasonsTitle.width = 600 : seasonsTitle.height = 40
     seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_ACCENT_LT()
     if favoriteShown
         seasonsTitle.text += " · ↑ Favoritos"
         if m.vodDetailRegion = "favorite" then seasonsTitle.text = "TEMPORADAS · ↓ Volver"
+    end if
+    if m.vodSeriesResumeAction <> invalid
+        seasonsTitle.text = "TEMPORADAS · ↑ Acciones"
+        if m.vodDetailRegion = "series_resume" then seasonsTitle.text = "TEMPORADAS · ↓ Volver"
     end if
     episodesTitle = g.CreateChild("Label")
     episodesTitle.translation = [104, 632] : episodesTitle.width = 1606 : episodesTitle.height = 40
@@ -4652,12 +4684,8 @@ sub RenderVodSeriesDetail(g as Object)
     if m.vodDetailEpisodeIdx >= eps.Count() then m.vodDetailEpisodeIdx = 0
     viewport = ResolveVodEpisodeCardViewport(eps.Count(),m.vodDetailEpisodeIdx)
     firstEp = viewport.first : lastEp = viewport.last
-    watchRecords = []
     watchSeasonId = ""
-    if HasPlayableEpisodeId(season.seasonId)
-        watchSeasonId = SafeStr(season.seasonId)
-        watchRecords = ReadVodWatchSnapshot()
-    end if
+    if HasPlayableEpisodeId(season.seasonId) then watchSeasonId = SafeStr(season.seasonId)
     for i = firstEp to lastEp
         ep = eps[i]
         card = VodEpisodeCardGeometry(i-firstEp)
@@ -5071,6 +5099,29 @@ function HandleVodDetailKey(key as String) as Boolean
         return true
     end if
     if m.vodDetailRailFocused <> true
+        if m.vodDetailMode = "series" and m.vodDetailRegion = "series_resume"
+            if key = "OK"
+                ApplySeriesResumeAction()
+            else if key = "down"
+                m.vodDetailRegion = "seasons"
+                RenderVodDetail()
+            else if key = "left" and m.favoritesScope <> invalid
+                if CurrentVodDetailFavorite() <> invalid
+                    m.vodDetailRegion = "favorite"
+                    RenderVodDetail()
+                end if
+            else if key = "back"
+                CloseVodDetail()
+            end if
+            return true
+        end if
+        if m.vodDetailMode = "series" and m.vodSeriesResumeAction <> invalid
+            if (m.vodDetailRegion = "seasons" and key = "up") or (m.vodDetailRegion = "favorite" and key = "right")
+                m.vodDetailRegion = "series_resume"
+                RenderVodDetail()
+                return true
+            end if
+        end if
         if m.vodDetailRegion = "favorite"
             if key = "OK"
                 if m.favoritesScope <> invalid

@@ -20,7 +20,7 @@ const code=[
   `function IncludeArtworkChainLoad() as Boolean\nreturn ${phase === "art-chain-load"}\nend function`,
   routine(read("source/VodSeasonPresentation.brs"),"AdmitVodEpisodes"),
   ...["RenderVodDetail","RenderVodSeriesDetail","CloseVodDetail","EpisodeNumberText","HasPlayableEpisodeId"].map(n=>routine(home,n)),
-  ...["VodPanoramicSources","ResolveVodDetailLayout","ResolveVodEpisodeCardViewport","VodEpisodeCardGeometry","VodEpisodeOwnArtwork","VodEpisodeDurationLabel"].map(n=>routine(geometry,n)),
+  ...["VodPanoramicSources","ResolveVodDetailLayout","ResolveVodEpisodeCardViewport","VodEpisodeCardGeometry","VodEpisodeOwnArtwork","VodEpisodeDurationLabel","CurrentSeriesResumeAction"].map(n=>routine(geometry,n)),
   ...(geometry.includes("function VodEpisodeWatchPresentation(") ? [routine(geometry,"VodEpisodeWatchPresentation")] : []),
   read("source/VodMetadataPresentation.brs"),
   routine(read("source/ChannelUtilities.brs"),"SafeStr"),
