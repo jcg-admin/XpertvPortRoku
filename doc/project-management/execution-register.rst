@@ -3061,3 +3061,34 @@ sus contratos y revisiones independientes. Consultar la
 La construcción de un candidato no cierra la cualificación. Mantener
 los hallazgos físicos abiertos hasta repetir los recorridos con el
 corte y dispositivo identificados. Las capturas se conservan privadas.
+
+Despacho concurrente posterior a LAB-0062
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección recibe 2.0.105 como candidato técnico, no como aceptación.
+Se conserva su corte 23cbe27f y su evidencia. El siguiente incremento
+trabaja sobre los mismos requisitos y registros, sin autorización de
+instalación o publicación estable:
+
+* Catalog/Search: CAT-02/03, P0. Reproducir entrada, solicitud, contexto,
+  respuesta, clasificación, presentación y apertura; aislar sólo causas
+  demostrables. Conservar cancelación y diagnóstico sin secretos.
+* Roku Media: VID-01–05 y RES-01/02, P0. Corregir controles,
+  posición confirmada, búfer verificable y continuidad. No iniciar un
+  episodio sin identidad y propietario vigentes.
+* Audio/Subtitle: AUD-01/02 y SUB-02, P0. Revisar pistas nativas y SRT
+  externos; persistir sólo preferencias recuperables por identidad
+  estable, sin guardar URLs de acceso. Conservar autoridad del sistema.
+* UX/UI y Architecture: UX-02/04/05, SER-01/02, HOME-01 y SET-01/02.
+  Contrastar las diez referencias pantalla por pantalla; modificar
+  componentes reutilizables y contratos sin inventar datos.
+* Quality verifica independientemente fuentes, recorridos y controles
+  negativos. Build conserva G01/G02, versiones y admisiones separadas.
+* Project Management y Business Analysis mantienen la trazabilidad de
+  los 15 apartados en :doc:`../requirements/traceability` y los estados
+  existentes en `planning/backlog/modular-refinement.json`. Documentación
+  actualiza contratos y límites sin publicar capturas privadas.
+
+La búsqueda y la cualificación física no se cierran por compilación,
+pruebas sintéticas o construcción del ZIP. Registrar los bloqueos
+específicos sin detener los trabajos independientes.
