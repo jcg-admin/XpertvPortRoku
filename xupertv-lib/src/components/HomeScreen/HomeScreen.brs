@@ -5515,6 +5515,7 @@ sub OpenItem(idx as Integer)
         return
     end if
     if nav.id = "search" and m.searchViewScopeBound = true and SearchViewContextChanged()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"detail",result:"context_changed"})
         ClearRetiredSearchView()
         return
     end if
@@ -5541,6 +5542,11 @@ sub OpenItem(idx as Integer)
                 PinShowVerify()
             end if
             return
+        end if
+        if nav.id = "search"
+            kind = "movie"
+            if IsSeries(it) then kind = "series"
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"detail",result:"dispatched",kind:kind})
         end if
         OpenVodDetail(it)
         return
@@ -6702,7 +6708,10 @@ sub MaybeEnterPending()
 end sub
 sub ShowSearchDialog()
     scene = m.top.GetScene()
-    if scene = invalid then return
+    if scene = invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"scene_missing"})
+        return
+    end if
     oldDialog = m.searchDlg
     if oldDialog <> invalid
         if scene.dialog <> invalid and oldDialog.IsSameNode(scene.dialog) then return
@@ -6717,7 +6726,10 @@ sub ShowSearchDialog()
         oldDialog.UnobserveField("buttonSelected")
         oldDialog.UnobserveField("wasClosed")
     end if
-    if scene.dialog <> invalid then return
+    if scene.dialog <> invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"modal_busy"})
+        return
+    end if
     if m.searchViewScopeBound = true and SearchViewContextChanged()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
@@ -6728,6 +6740,7 @@ sub ShowSearchDialog()
     dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
     if dlg = invalid then dlg = CreateObject("roSGNode", "KeyboardDialog")
     if dlg = invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"allocation_failed"})
         ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
         return
     end if
@@ -6747,6 +6760,7 @@ sub ShowSearchDialog()
     buttonObserved = dlg.ObserveField("buttonSelected", "OnSearchButton")
     closeObserved = dlg.ObserveField("wasClosed", "OnSearchClosed")
     if buttonObserved <> true or closeObserved <> true
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"observer_failed"})
         dlg.UnobserveField("text")
         dlg.UnobserveField("buttonSelected")
         dlg.UnobserveField("wasClosed")
@@ -6756,6 +6770,7 @@ sub ShowSearchDialog()
         return
     end if
     if scope <> CurrentWatchScope() or catalogContext <> CurrentPortalCatalogContext()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"context_changed"})
         dlg.UnobserveField("text")
         dlg.UnobserveField("buttonSelected")
         dlg.UnobserveField("wasClosed")
@@ -6771,6 +6786,7 @@ sub ShowSearchDialog()
     m.searchDialogScopeBound = true
     scene.dialog = dlg
     if scene.dialog = invalid or not dlg.IsSameNode(scene.dialog)
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"presentation_failed"})
         m.searchDlg = invalid
         m.searchHasHistoryButton = false
         m.searchDialogScopeBound = false
@@ -6781,6 +6797,8 @@ sub ShowSearchDialog()
         dlg.UnobserveField("wasClosed")
         if scene.dialog = invalid then m.top.SetFocus(true)
         ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
+    else
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"keyboard",result:"presented"})
     end if
 end sub
 sub OnSearchText(event as Object)
@@ -6796,17 +6814,24 @@ sub OnSearchButton(event as Object)
     if m.searchDecision <> invalid and m.searchDecision <> "" then return
     idx = NonnegativeVodCatalogInteger(event.GetData())
     if idx = 2
-        if m.searchHasHistoryButton <> true then return
+        if m.searchHasHistoryButton <> true
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"confirmation",result:"invalid_button"})
+            return
+        end if
         m.searchHistoryRequested = true
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"confirmation",result:"history"})
         m.searchDecision = "history"
         m.searchCancel = false
     else if idx = 0
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"confirmation",result:"accepted"})
         m.searchDecision = "search"
         m.searchCancel = false
     else if idx = 1
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"confirmation",result:"cancelled"})
         m.searchDecision = "cancel"
         m.searchCancel = true
     else
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"confirmation",result:"invalid_button"})
         return
     end if
     dlg.close = true
@@ -6839,6 +6864,7 @@ sub OnSearchClosed(event as Object)
     if m.top.visible <> true then return
     m.top.SetFocus(true)
     if contextChanged
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"submission",result:"context_changed"})
         ShowUiNotice("La conexión cambió. Vuelve a buscar.")
         return
     end if
@@ -6846,7 +6872,14 @@ sub OnSearchClosed(event as Object)
         ShowHistorySearchSuggestions(target)
         return
     end if
-    if decision = "search" and not cancel and term <> invalid and Len(term.Trim()) > 0 then CommitSearchDialogTerm(term,target)
+    if decision = "search" and not cancel and term <> invalid and Len(term.Trim()) > 0
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"submission",result:"submitted"})
+        CommitSearchDialogTerm(term,target)
+    else if decision = "search" and not cancel
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"submission",result:"empty"})
+    else
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"submission",result:"cancelled"})
+    end if
 end sub
 
 sub CommitSearchDialogTerm(term as String, target as Dynamic, preserveType = false as Boolean)

@@ -31,7 +31,7 @@ const helpers=[
  ...collect("source/ProtocolAndParentalControls.brs",["HasVodSeasonRestrictionShape"]),
  ...collect("source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed","VodCatalogRowContextAllowed","IsMergeableVodRow","MergeVodPageRows"])
 ];
-const api=collect("components/PortalService/PortalApi.brs",["Api_ParseOp","Api_ReadReturnCode"]);
+const api=collect("components/PortalService/PortalApi.brs",["Api_ParseOp","Api_ReadReturnCode"]).map(code=>code.replace("ParseJSON(rawResp)","FixtureParseOuter(rawResp)"));
 const fixture=readFileSync(new URL("../../../tests/roku/SearchSceneGraphJourneyFixture.brs",import.meta.url),"utf8");
 const root=mkdtempSync(join(tmpdir(),"xpr-search-journey-"));
 try {
@@ -53,7 +53,9 @@ try {
  ];
  const provider=`
 function v4a21() as Object
- return {key:"fixture-key",kv:"fixture-version",base:"https://fixture.invalid/api",hosts:["fixture.invalid"],ops:{search:{path:"/search-fixture",tpl:"{"+Chr(34)+"query"+Chr(34)+":"+Chr(34)+"{{value}}"+Chr(34)+","+Chr(34)+"page"+Chr(34)+":{{page}}"+"}"}}}
+ version="fixture-version"
+ if m.global.HasField("fixtureContextChanged") and m.global.fixtureContextChanged then version="fixture-successor"
+ return {key:"fixture-key",kv:version,base:"https://fixture.invalid/api",hosts:["fixture.invalid"],ops:{search:{path:"/search-fixture",tpl:"{"+Chr(34)+"query"+Chr(34)+":"+Chr(34)+"{{value}}"+Chr(34)+","+Chr(34)+"page"+Chr(34)+":{{page}}"+"}"}}}
 end function
 function v4a25() as Object
  return {}
@@ -81,8 +83,26 @@ function FixturePortalTask() as Dynamic
  m.global.fixtureTask=task
  return task
 end function
+function FixtureParseOuter(raw as String) as Dynamic
+ outer=ParseJson(raw)
+ if m.global.fixtureMode="context-during-decode" then m.global.fixtureContextChanged=true
+ if m.global.fixtureMode="boxed-envelope" and Type(outer)="roAssociativeArray"
+    if Type(outer.data)="String"
+        boxed=CreateObject("roString")
+        boxed.SetString(outer.data)
+        outer.data=boxed
+    end if
+ end if
+ return outer
+end function
+function v4a05(encoded as String,key as String) as String
+ if encoded<>"synthetic-envelope" then return ""
+ return FormatJson({resourceResult:{resourceList:[{contentId:"movie-one",name:"Movie"}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Series"}]}})
+end function
 function FixtureResponse(mode as String) as String
  data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Película Ágil",cover:"https://fixture.invalid/movie.jpg"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Serie Ágil",cover:"https://fixture.invalid/series.jpg"}]}}
+ if mode="encrypted" or mode="boxed-envelope" then return FormatJson({returnCode:"0",data:"synthetic-envelope"})
+ if mode="bad-encrypted" then return FormatJson({returnCode:"0",data:"synthetic-bad"})
  if mode="partial" then data.seriesResult={seriesList:"malformed"}
  if mode="numeric"
     data={resourceResult:{resourceList:[{contentId:42,name:"Numeric movie"}]},seriesResult:{seriesList:[{contentId:2147483649&,name:"Numeric series"}]}}
@@ -156,10 +176,11 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
-    print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
+    result=home.CallFunc("ExecuteSearch",scene,mode)
+    print "RESULT " ; FormatJson(result)
  end for
 end sub
 `);
@@ -167,10 +188,11 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,26,result.stdout);
+ assert.equal(rows.length,30,result.stdout);
  for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
+   if(row.mode==="context-during-decode") assert.deepEqual(row.renderedIds,[],"Decode must not publish retired scope");
    if(row.mode.startsWith("fold-")) {
       const expected=[row.mode==="fold-same"?"movie":"PELÍCULA Ágil"];
       if(["fold-found","fold-empty","fold-page"].includes(row.mode)) expected.push("pelicula agil");
@@ -189,7 +211,7 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+   }else if(row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,row.mode==="fold-page"?2:1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
@@ -199,7 +221,7 @@ end sub
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
    }else{
      assert.deepEqual(row.renderedIds,[]);
-     assert.equal(row.state,["error","missing","fold-error"].includes(row.mode)?"error":["retired","fold-retired"].includes(row.mode)?"loading":"empty");
+     assert.equal(row.state,["error","missing","fold-error","bad-encrypted"].includes(row.mode)?"error":["retired","fold-retired"].includes(row.mode)?"loading":"empty");
    }
    assert.equal(row.allocated,!["cancel","stale-dialog","invalid-buttons"].includes(row.mode));
    if(["retired","fold-retired"].includes(row.mode)) assert.equal(row.stopped,true);
@@ -209,4 +231,20 @@ end sub
  const hints=rows.filter(row=>expectedHints[row.mode]).map(row=>({mode:row.mode,actual:row.controlHint,expected:expectedHints[row.mode]}));
  for(const hint of hints) console.log(`${hint.actual===hint.expected?"PASS":"FAIL"} Search control state ${hint.mode}`);
  assert.deepEqual(hints.map(row=>row.actual),hints.map(row=>row.expected));
+ const tracePrefix="XPR_SEARCH_TRACE ";
+ const traces=result.stdout.split("\n").filter(line=>line.startsWith(tracePrefix)).map(line=>JSON.parse(line.slice(tracePrefix.length)));
+ const allowedStages=new Set(["keyboard","confirmation","submission","request","portal","transport","decode","admission","classification","grid","detail"]);
+ const allowedResults=new Set(["scene_missing","modal_busy","allocation_failed","observer_failed","context_changed","presentation_failed","presented","invalid_button","accepted","cancelled","history","empty","submitted","context_unavailable","owner_unavailable","dispatched","config_unavailable","body_unavailable","route_unavailable","task_unavailable","task_prepared","started","response","error","invalid","partial","complete","alternate","published","retired_owner","successor_present","opened","restricted","object","not_object","admitted"]);
+ assert.ok(traces.length>0,"Search trace is required for diagnosis");
+ for(const trace of traces){
+   assert.ok(Object.keys(trace).every(key=>["stage","result","page","rawCount","visibleCount","resourceGroup","seriesGroup","movieCount","seriesCount","kind"].includes(key)));
+   assert.ok(allowedStages.has(trace.stage));assert.ok(allowedResults.has(trace.result));
+   for(const key of ["page","rawCount","visibleCount","movieCount","seriesCount"]) if(key in trace) assert.ok(Number.isInteger(trace[key])&&trace[key]>=0);
+   for(const key of ["resourceGroup","seriesGroup"]) if(key in trace) assert.equal(typeof trace[key],"boolean");
+   if("kind" in trace) assert.ok(["movie","series"].includes(trace.kind));
+ }
+ for(const [stage,status] of [["keyboard","presented"],["confirmation","accepted"],["submission","submitted"],["portal","task_prepared"],["transport","response"],["decode","object"],["decode","invalid"],["classification","admitted"],["admission","invalid"],["admission","partial"],["admission","complete"],["admission","context_changed"],["grid","published"]]){
+   assert.ok(traces.some(trace=>trace.stage===stage&&trace.result===status),stage+":"+status);
+ }
+ console.log("PASS Search trace contains only enumerated decisions and counts");
 }finally{rmSync(root,{recursive:true,force:true});}

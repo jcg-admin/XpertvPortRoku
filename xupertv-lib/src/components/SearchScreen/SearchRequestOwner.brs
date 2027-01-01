@@ -39,12 +39,14 @@ sub StartSearchTransport()
     if m.requestState <> "idle" or m.request = invalid then return
     m.requestState = "running"
     if not SearchTransportContextCurrent()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"context_changed"})
         m.requestState = "finished"
         m.top.error = "operation_unavailable"
         return
     end if
     task = Api_OpTask("search", {value:m.request.query,page:m.request.page})
     if task = invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"task_unavailable"})
         m.requestState = "finished"
         m.top.error = "operation_unavailable"
         return
@@ -53,15 +55,18 @@ sub StartSearchTransport()
     responseObserved = task.ObserveField("rawResp","OnSearchTransportResponse")
     errorObserved = task.ObserveField("error","OnSearchTransportError")
     if responseObserved <> true or errorObserved <> true
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"observer_failed"})
         RetireSearchTransport()
         m.top.error = "operation_unavailable"
         return
     end if
     if not SearchTransportContextCurrent()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"context_changed"})
         RetireSearchTransport()
         m.top.error = "operation_unavailable"
         return
     end if
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"started"})
     task.control = "RUN"
 end sub
 
@@ -100,8 +105,10 @@ end function
 sub OnSearchTransportResponse(event as Object)
     if not TakeSearchTransport(event) then return
     if SearchTransportContextCurrent()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"response"})
         m.top.rawResp = event.GetData()
     else
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"context_changed"})
         m.top.error = "operation_unavailable"
     end if
 end sub
@@ -109,8 +116,10 @@ end sub
 sub OnSearchTransportError(event as Object)
     if not TakeSearchTransport(event) then return
     if SearchTransportContextCurrent()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"error"})
         m.top.error = event.GetData()
     else
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"transport",result:"context_changed"})
         m.top.error = "operation_unavailable"
     end if
 end sub
