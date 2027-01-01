@@ -57,9 +57,96 @@ sub SaveVodWatchProgress(progress as Object, now as Integer, terminal as Boolean
         end if
         if not terminal and now - m.vodWatchProgressLastWrite < 15 then return
     end if
+    CaptureVodWatchTracks(progress)
     if WriteVodWatchRecord(progress)
         m.vodWatchProgressLastWrite = now
         m.vodWatchProgressWriteOwner = {scope:progress.scope, contentId:progress.contentId, seriesId:progress.seriesId}
+    end if
+end sub
+
+
+' La identidad sólo proviene del renderer directo y del contexto activo.
+function CurrentVodTrackOwner() as Dynamic
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true then return invalid
+    if m.video = invalid or m.top = invalid or m.video.content = invalid then return invalid
+    if m.bridgeTask <> invalid or m.playingBridge = true or m.bridgeUsed = true then return invalid
+    scope = m.vodWatchAttemptScope
+    if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return invalid
+    if not IsWatchProgressId(m.top.vodContentId,false) or not IsWatchProgressId(m.top.vodSeriesContentId,true) then return invalid
+    if m.rendererVodTitle <> m.top.vodContentId or m.rendererVodSeries <> m.top.vodSeriesContentId then return invalid
+    if m.vodGen = invalid or m.audioMenuPlaybackSerial = invalid then return invalid
+    return {scope:scope,contentId:m.top.vodContentId,seriesId:m.top.vodSeriesContentId,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial}
+end function
+
+function ReadOwnedVodTrackRecord(owner as Object) as Dynamic
+    if owner = invalid then return invalid
+    found = invalid
+    for each record in ReadVodWatchSnapshot()
+        if record.scope = owner.scope and record.contentId = owner.contentId and record.seriesId = owner.seriesId
+            if found <> invalid then return invalid
+            found = record
+        end if
+    end for
+    if not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return invalid
+    return found
+end function
+
+sub CaptureVodWatchTracks(progress as Object)
+    ' No reutilizar una selección de una muestra anterior al guardar de nuevo.
+    progress.Delete("audioLanguage")
+    progress.Delete("subtitleMode")
+    progress.Delete("subtitleLanguage")
+    owner = CurrentVodTrackOwner()
+    if not SameWatchAttempt(progress,owner) then return
+    audio = m.nativeAudioPreference
+    if audio <> invalid and audio.confirmed = true
+        if SameWatchAttempt(audio,owner) and m.currentAudioTrackHasNoticeEpoch = true and m.audioTracksHaveNoticeEpoch = true
+            if NativeAudioFieldText(m.video.audioTrack) = audio.trackId and NativeAudioFieldText(m.video.currentAudioTrack) = audio.trackId
+                tracks = m.video.availableAudioTracks
+                if Type(tracks) = "roArray"
+                    count = 0
+                    language = ""
+                    for each track in tracks
+                        if NativeAudioTrackId(track) = audio.trackId
+                            count += 1
+                            language = NativeAudioLanguageIdentity(track.Language)
+                        end if
+                    end for
+                    if count = 1 and language = audio.language and WatchTrackLanguage(language) <> invalid then progress.audioLanguage = language
+                end if
+            end if
+        end if
+    end if
+    if m.subLangIdx <> -1 then return
+    caption = m.nativeCaptionPreference
+    mode = m.video.globalCaptionMode
+    if mode = "Off"
+        manual = m.nativeCaptionManualOwner
+        if manual <> invalid and manual.kind = "off" and m.captionOffRequested = true
+            if SameWatchAttempt(manual,owner) and m.video.subtitleTrack = "" then progress.subtitleMode = "off"
+        end if
+    else if mode = "On" or mode = "Instant replay" or mode = "When mute"
+        if caption <> invalid and caption.confirmed = true
+            if SameWatchAttempt(caption,owner) and m.currentSubtitleTrackHasNoticeEpoch = true and m.availableSubtitleTracksHasNoticeEpoch = true
+                if CaptionFieldText(m.video.subtitleTrack) = caption.trackId and CaptionFieldText(m.video.currentSubtitleTrack) = caption.trackId
+                    tracks = m.video.availableSubtitleTracks
+                    if Type(tracks) = "roArray"
+                        count = 0
+                        language = ""
+                        for each track in tracks
+                            if CaptionTrackId(track) = caption.trackId
+                                count += 1
+                                language = NativeCaptionLanguageIdentity(track.Language)
+                            end if
+                        end for
+                        if count = 1 and language = caption.language and WatchTrackLanguage(language) <> invalid
+                            progress.subtitleMode = "language"
+                            progress.subtitleLanguage = language
+                        end if
+                    end if
+                end if
+            end if
+        end if
     end if
 end sub
 
