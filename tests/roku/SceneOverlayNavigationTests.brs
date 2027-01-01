@@ -36,12 +36,29 @@ sub RenewFixture()
     m.setupShows = 0
     m.wipes = 0
     m.rejectWipe = false
-    m.homeScreen = {halt:false, visible:true, focusCount:0, lastAction:"", SetFocus:RecordFocus, CallFunc:RecordHomeAction}
+    m.homeScreen = {settingsOverlayVisible:false, halt:false, visible:true, focusCount:0, lastAction:"", SetFocus:RecordFocus, CallFunc:RecordHomeAction}
     m.settingsScreen = {serial:1, visible:false, focusCount:0, SetFocus:RecordFocus, IsSameNode:SameOverlay}
     m.debugScreen = {serial:2, visible:false, focusCount:0, notice:"", SetFocus:RecordFocus, IsSameNode:SameOverlay, CallFunc:FixtureDebugCall}
 end sub
 sub Main()
     m.failures = 0
+    if CheckSettingsOverlayRail()
+        RenewFixture()
+        OnShowSettings({GetData:OverlayEvent,value:false})
+        check_value("False open keeps rail selection unchanged",false,m.homeScreen.settingsOverlayVisible)
+        OnShowSettings({GetData:OverlayEvent,value:true})
+        check_value("Owned open exposes Settings selection",true,m.homeScreen.settingsOverlayVisible and m.settingsScreen.visible)
+        OnSettingsAction(OverlayAction(m.debugScreen,"close"))
+        check_value("Foreign close retains Settings selection",true,m.homeScreen.settingsOverlayVisible and m.settingsScreen.visible)
+        OnSettingsAction(OverlayAction(m.settingsScreen,"close"))
+        check_value("Owned close clears Settings selection",true,not m.homeScreen.settingsOverlayVisible and not m.settingsScreen.visible)
+        RenewFixture()
+        OnShowDebug({GetData:OverlayEvent,value:true})
+        OnShowSettings({GetData:OverlayEvent,value:true})
+        check_value("Competing Debug prevents Settings selection",false,m.homeScreen.settingsOverlayVisible)
+        print "FAILURES=";m.failures
+        return
+    end if
     RenewFixture()
     OnShowSettings({GetData:OverlayEvent, value:false})
     check_value("False Settings signal has no navigation effects", true, not m.homeScreen.halt and not m.settingsScreen.visible)

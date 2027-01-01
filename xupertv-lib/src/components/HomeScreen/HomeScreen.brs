@@ -2330,7 +2330,8 @@ function RestoreConfirmedHistoryStorage(reg as Object, scope as String) as Boole
 end function
 
 sub RenderRail()
-    railOn = (m.region = "nav" and (m.vodDetailMode = invalid or m.vodDetailMode = "")) or m.vodDetailRailFocused = true
+    settingsVisible = m.top.settingsOverlayVisible = true
+    railOn = not settingsVisible and ((m.region = "nav" and (m.vodDetailMode = invalid or m.vodDetailMode = "")) or m.vodDetailRailFocused = true)
     w = RAIL_W_EXPANDED()
     if m.railLayoutWidth <> w
         m.railLayoutWidth = w
@@ -2356,7 +2357,7 @@ sub RenderRail()
     footer.width = rowWidth
     RefreshFavCategoryLabel()
     for i = 0 to m.NAV.Count() - 1
-        active  = (i = m.navIdx)
+        active = (settingsVisible and m.NAV[i].id = "settings") or (not settingsVisible and i = m.navIdx)
         focused = railOn and (i = m.navCursor)
         frame = m.top.FindNode("navFrame" + i.ToStr())
         if frame <> invalid
