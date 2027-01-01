@@ -176,7 +176,7 @@ sub OnSearchResp(event as Object)
     m.searchPage = admission.acceptedPage
     m.searchPageFailed = false
     ApplyVodFilter(not admission.replace)
-    RenderHeader() : RenderGrid()
+    RenderHeader() : RenderCategories() : RenderGrid()
 end sub
 
 function ResolveSearchPageAdmission(data as Dynamic, page as Integer, previousRows as Object, previousPartial as Boolean) as Object
@@ -269,6 +269,7 @@ sub FinishSearchPageFailure(page as Integer, detail as Dynamic)
         m.searchPageFailed = true
         RenderHeader()
     end if
+    RenderCategories()
 end sub
 
 function SearchRowKey(row as Object) as String
@@ -515,7 +516,7 @@ sub RenderSearchTypeTabs()
     selected = SearchTypeFilterIndex()
     cursor = m.searchTypeCursor
     if cursor = invalid then cursor = selected
-    m.searchScreen.CallFunc("PresentSearchControls", {hasQuery:hasQuery,selected:selected,cursor:cursor,region:m.region})
+    m.searchScreen.CallFunc("PresentSearchControls", {hasQuery:hasQuery,selected:selected,cursor:cursor,region:m.region,state:m.gridState})
 end sub
 
 function HandleSearchTypeKey(key as String) as Boolean

@@ -15,6 +15,14 @@ sub PresentSearchControls(model as Object)
     if hasQuery
         hint.translation = [902, 4] : hint.width = 598
         hint.text = "OK Aplicar · ↓ Resultados"
+        if model.state = "loading"
+            hint.text = "Buscando títulos…"
+        else if model.state = "error"
+            hint.text = "↓ y OK para reintentar"
+            if model.region = "grid" then hint.text = "OK para reintentar la búsqueda"
+        else if model.state = "empty"
+            hint.text = "Edita la búsqueda o cambia el filtro"
+        end if
     else
         hint.translation = [276, 4] : hint.width = 1180
         hint.text = "Escribe el nombre de una película o serie."
