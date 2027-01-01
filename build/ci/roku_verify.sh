@@ -411,6 +411,7 @@ run_directed run_subtitle_payload green
 run_directed run_caption_clock green
 run_directed run_caption_seek_clock green
 run_directed run_subtitle_selection green
+run_directed run_subtitle_selection index-alias-green
 run_directed run_subtitle_selection terminal-green
 run_directed run_subtitle_status allocation-green
 run_directed run_subtitle_status encoding-green
@@ -426,6 +427,7 @@ run_directed run_audio_tracks_owner roster-confirmation-green
 run_directed run_audio_tracks_owner override-green
 run_directed run_audio_language_preference green
 run_directed run_dynamic_audio_inventory green
+run_directed run_dynamic_audio_inventory index-alias-green
 run_directed run_dynamic_audio_inventory terminal-green
 run_directed run_vod_ts_audio_preference green
 run_directed run_native_audio_preference_entry green
