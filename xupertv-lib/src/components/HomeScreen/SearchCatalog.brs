@@ -140,6 +140,7 @@ sub LoadSearchPage(page as Integer)
     end if
     m.searchPendingPage = page
     m.searchPageFailed = false
+    if page = 1 and m.searchAlternateQuery <> invalid then print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"alternate"})
     wireQuery = m.searchQuery
     if m.searchAlternateQuery <> invalid then wireQuery = m.searchAlternateQuery
     m.searchTask = CreateSearchRequestOwner(wireQuery, page, m.searchViewScope, m.searchViewCatalogContext)
@@ -164,8 +165,17 @@ sub LoadSearchPage(page as Integer)
     if page > 1 or m.searchPartialPageAdvanced = true then RenderHeader()
 end sub
 sub OnSearchResp(event as Object)
-    if not TakeOwnedSearchTask(event) then return
+    generation = m.searchGeneration
+    bound = m.searchViewScopeBound
+    viewScope = m.searchViewScope
+    viewContext = m.searchViewCatalogContext
+    query = m.searchQuery
     page = m.searchPendingPage
+    if not TakeOwnedSearchTask(event) then return
+    if generation <> m.searchGeneration or m.searchTask <> invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"successor_present"})
+        return
+    end if
     if page = invalid then page = 1
     m.searchPendingPage = invalid
     data = Api_ParseOp(event.GetData())
@@ -175,7 +185,7 @@ sub OnSearchResp(event as Object)
     print "XPR_SEARCH_TRACE " + FormatJson({stage:"decode",result:decoded,page:page})
     ' La lectura del sobre puede notificar renovación del Portal.
     ' Una respuesta no tiene autoridad después de cambiar su contexto.
-    if m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search"
+    if generation <> m.searchGeneration or m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search" or bound <> m.searchViewScopeBound or viewScope <> m.searchViewScope or viewContext <> m.searchViewCatalogContext or query <> m.searchQuery
         print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"successor_present"})
         return
     end if
@@ -207,7 +217,6 @@ sub OnSearchResp(event as Object)
             alternate = LCase(alternate)
             if alternate <> m.searchQuery
                 m.searchAlternateQuery = alternate
-                print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"alternate"})
                 LoadSearchPage(1)
                 return
             end if

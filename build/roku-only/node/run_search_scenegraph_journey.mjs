@@ -86,6 +86,11 @@ end function
 function FixtureParseOuter(raw as String) as Dynamic
  outer=ParseJson(raw)
  if m.global.fixtureMode="context-during-decode" then m.global.fixtureContextChanged=true
+ if m.global.fixtureMode="successor-during-decode"
+    ' El sucesor se completa sincrónicamente antes de entregar el dato viejo.
+    m.global.fixtureMode="valid"
+    RunSearch("movie",true)
+ end if
  if m.global.fixtureMode="boxed-envelope" and Type(outer)="roAssociativeArray"
     if Type(outer.data)="String"
         boxed=CreateObject("roString")
@@ -101,6 +106,7 @@ function v4a05(encoded as String,key as String) as String
 end function
 function FixtureResponse(mode as String) as String
  data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Película Ágil",cover:"https://fixture.invalid/movie.jpg"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Serie Ágil",cover:"https://fixture.invalid/series.jpg"}]}}
+ if mode="successor-during-decode" then return FormatJson({returnCode:"0",data:{resourceResult:{resourceList:[{contentId:"retired-movie"}]},seriesResult:{seriesList:[{contentId:"retired-series"}]}}})
  if mode="encrypted" or mode="boxed-envelope" then return FormatJson({returnCode:"0",data:"synthetic-envelope"})
  if mode="bad-encrypted" then return FormatJson({returnCode:"0",data:"synthetic-bad"})
  if mode="partial" then data.seriesResult={seriesList:"malformed"}
@@ -176,7 +182,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode","successor-during-decode"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     result=home.CallFunc("ExecuteSearch",scene,mode)
@@ -188,11 +194,15 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,30,result.stdout);
+ assert.equal(rows.length,31,result.stdout);
  for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
    if(row.mode==="context-during-decode") assert.deepEqual(row.renderedIds,[],"Decode must not publish retired scope");
+   if(row.mode==="successor-during-decode"){
+     assert.deepEqual(row.queries,["movie","movie"],"Same query allocated a distinct owner");
+     assert.deepEqual(row.renderedIds,["movie-one","series-one"],"Completed successor remains authoritative");
+   }
    if(row.mode.startsWith("fold-")) {
       const expected=[row.mode==="fold-same"?"movie":"PELÍCULA Ágil"];
       if(["fold-found","fold-empty","fold-page"].includes(row.mode)) expected.push("pelicula agil");
@@ -211,7 +221,7 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+   }else if(row.mode==="successor-during-decode"||row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,row.mode==="fold-page"?2:1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
