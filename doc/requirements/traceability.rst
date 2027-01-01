@@ -4612,3 +4612,70 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - LAB62: fuente 23cbe27f; bundle SHA d53e617d…; CI local PASS
      - LAB63 aún no construido; publicación, CI hospedada y cualificación separadas
      - Entregar código y evidencias con genealogía íntegra, matriz actualizada y ZIP sólo tras controles aplicables; no promover ramas protegidas.
+
+Comparación visual individual de la directiva
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La comparación describe composición y contratos observables en código,
+no equivalencia de píxeles ni cualificación física. Las referencias son las
+diez imágenes privadas de Dirección; no se incluyen sus bytes.
+
+.. list-table:: Diferencias por pantalla sobre LAB-0062
+   :header-rows: 1
+   :widths: 15 23 23 28 22
+
+   * - Pantalla
+     - Resultado esperado
+     - Base implementada
+     - Brecha por comprobar o corregir
+     - Control de referencia
+   * - Inicio
+     - Hero panorámico y acceso a Continuar viendo, colecciones reales
+     - Banda editorial y tarjetas horizontales/verticales; arte en caché verificada
+     - Comparar proporción, acción de destacado, filas y recuperación de foco; no inventar relacionados.
+     - run_vod_favorites overview-green
+   * - Ficha de película
+     - Información/acciones izquierda, imagen o video 16:9 derecha, relacionados debajo
+     - Distribución 832×468 derecha y acciones visibles
+     - Falta fuente de relacionados vinculada al título; comprobar apertura y retorno del video.
+     - run_vod_detail_title cinematic-movie
+   * - Ficha de serie
+     - Información y continuar a la izquierda; panorama a la derecha
+     - Ficha y acción para episodio inequívoco de temporada cargada
+     - Validar composición y continuidad con temporada no cargada; no adivinar episodios.
+     - run_vod_detail_title series-resume
+   * - Selector de temporadas
+     - Selector horizontal con foco y selección distintos
+     - Selector horizontal existente con identidad de temporada
+     - Verificar desplazamiento, temporadas repetidas y foco al regresar.
+     - run_vod_detail_title episode-cards
+   * - Tarjetas y filas de episodios
+     - Tarjetas panorámicas propias o filas compactas sin imagen
+     - Arte propio o fila compacta, progreso y Visto cuando constan
+     - Validar duración, legibilidad y rechazo de arte heredado en Roku.
+     - run_vod_detail_title episode-compact
+   * - Reproductor integrado
+     - Entrada, reproducción y retorno sin reiniciar la sesión
+     - Retención nativa de sesión pausada; imagen cuando no hay sesión
+     - No acredita reproducción dentro de ficha desde cero; comprobar z-order y retorno físicos.
+     - run_vod_retained_detail green; run_vod_retained_pause green
+   * - Controles superpuestos
+     - Controles sobre video, tiempo, avance y búfer sólo si se mide
+     - OSD y seek con propietario; no hay rango temporal de búfer VOD acreditado
+     - Distinguir porcentaje de carga nativo y tramo de video; validar ±15 y foco físico.
+     - run_vod_control_focus green; run_vod_seek_intent green
+   * - Audio y subtítulos
+     - Dos columnas, pistas disponibles, foco distinto de selección
+     - Panel por pistas nativas/SRT y confirmación del estado
+     - SRT externo no tiene ID estable de archivo; comprobar idioma inequívoco y restauración real.
+     - run_vod_watch_tracks green; run_subtitle_selection green
+   * - Reanudación
+     - Título, posición/total, barra, continuar y reiniciar
+     - Acciones directas y progreso confirmado cuando hay duración
+     - Validar persistencia tras cerrar la aplicación, no usar seek solicitado como avance.
+     - run_vod_resume_choice green; run_vod_watch_progress green
+   * - Ajustes y transición automática
+     - Ajustes en dos columnas; siguiente automático sin pregunta, cancelable
+     - Valores separados y preferencia automática por defecto
+     - Verificar mando, valores persistidos y cancelación de cambio de temporada en físico.
+     - run_settings_visual green; run_vod_episode_navigation auto-immediate
