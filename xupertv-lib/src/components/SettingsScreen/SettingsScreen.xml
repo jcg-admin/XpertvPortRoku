@@ -28,19 +28,19 @@
   <script type="text/brightscript" uri="pkg:/source/SubtitlePresentationPreferences.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen/SettingsScreen.brs" />
   <children>
-    <Rectangle width="1920" height="1080" color="0x081321FF" />
-    <Rectangle translation="[72,70]" width="6" height="44" color="0x39BBFFFF" />
-    <Label text="Ajustes · XuperTV" translation="[96,60]" width="1500" height="66" color="0xE2E8F0FF" wrap="true">
+    <Rectangle translation="[300,0]" width="1620" height="1080" color="0x081321FF" />
+    <Rectangle translation="[324,70]" width="6" height="44" color="0x39BBFFFF" />
+    <Label text="Ajustes · XuperTV" translation="[348,60]" width="1476" height="66" color="0xE2E8F0FF" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="42" />
     </Label>
-    <Rectangle translation="[72,150]" width="450" height="744" color="0x101F38FF" />
-    <Rectangle translation="[544,150]" width="1304" height="744" color="0x101F38FF" />
-    <Rectangle id="categoryBg0" translation="[104,172]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame0" translation="[104,172]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Reproducción" translation="[126,172]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category0" vertAlign="center">
+    <Rectangle translation="[324,150]" width="260" height="744" color="0x101F38FF" />
+    <Rectangle translation="[596,150]" width="1252" height="744" color="0x101F38FF" />
+    <Rectangle id="categoryBg0" translation="[334,172]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame0" translation="[334,172]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Reproducción" translation="[350,172]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category0" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel0" translation="[574,180]" visible="true">
+    <Group id="categoryPanel0" translation="[610,180]" visible="true">
       <Label text="Reproducción" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -83,12 +83,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg1" translation="[104,256]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame1" translation="[104,256]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Audio y subtítulos" translation="[126,256]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category1" vertAlign="center">
+    <Rectangle id="categoryBg1" translation="[334,256]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame1" translation="[334,256]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Audio y subtítulos" translation="[350,256]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category1" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel1" translation="[574,180]" visible="false">
+    <Group id="categoryPanel1" translation="[610,180]" visible="false">
       <Label text="Audio y subtítulos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -122,12 +122,12 @@
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg2" translation="[104,340]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame2" translation="[104,340]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Pantalla" translation="[126,340]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category2" vertAlign="center">
+    <Rectangle id="categoryBg2" translation="[334,340]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame2" translation="[334,340]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Pantalla" translation="[350,340]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category2" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel2" translation="[574,180]" visible="false">
+    <Group id="categoryPanel2" translation="[610,180]" visible="false">
       <Label text="Pantalla" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -143,12 +143,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg3" translation="[104,424]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame3" translation="[104,424]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Red y diagnóstico" translation="[126,424]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category3" vertAlign="center">
+    <Rectangle id="categoryBg3" translation="[334,424]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame3" translation="[334,424]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Red y diagnóstico" translation="[350,424]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category3" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel3" translation="[574,180]" visible="false">
+    <Group id="categoryPanel3" translation="[610,180]" visible="false">
       <Label text="Red y diagnóstico" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -167,12 +167,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg4" translation="[104,508]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame4" translation="[104,508]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Almacenamiento" translation="[126,508]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category4" vertAlign="center">
+    <Rectangle id="categoryBg4" translation="[334,508]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame4" translation="[334,508]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Almacenamiento" translation="[350,508]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category4" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel4" translation="[574,180]" visible="false">
+    <Group id="categoryPanel4" translation="[610,180]" visible="false">
       <Label text="Almacenamiento" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -194,12 +194,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg5" translation="[104,592]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame5" translation="[104,592]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Historial y favoritos" translation="[126,592]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category5" vertAlign="center">
+    <Rectangle id="categoryBg5" translation="[334,592]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame5" translation="[334,592]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Historial y favoritos" translation="[350,592]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category5" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel5" translation="[574,180]" visible="false">
+    <Group id="categoryPanel5" translation="[610,180]" visible="false">
       <Label text="Historial y favoritos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -217,12 +217,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg6" translation="[104,676]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame6" translation="[104,676]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Control parental" translation="[126,676]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category6" vertAlign="center">
+    <Rectangle id="categoryBg6" translation="[334,676]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame6" translation="[334,676]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Control parental" translation="[350,676]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category6" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel6" translation="[574,180]" visible="false">
+    <Group id="categoryPanel6" translation="[610,180]" visible="false">
       <Label text="Control parental" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -235,12 +235,12 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
     </Group>
-    <Rectangle id="categoryBg7" translation="[104,760]" width="402" height="72" color="0x101F38FF" />
-    <FocusFrame id="categoryFrame7" translation="[104,760]" frameWidth="402" frameHeight="72" visible="false" />
-    <Label text="Información del sistema" translation="[126,760]" width="360" height="72" color="0xE2E8F0FF" wrap="true" id="category7" vertAlign="center">
+    <Rectangle id="categoryBg7" translation="[334,760]" width="240" height="72" color="0x101F38FF" />
+    <FocusFrame id="categoryFrame7" translation="[334,760]" frameWidth="240" frameHeight="72" visible="false" />
+    <Label text="Información del sistema" translation="[350,760]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category7" vertAlign="center">
       <Font role="font" uri="font:BoldSystemFontFile" size="24" />
     </Label>
-    <Group id="categoryPanel7" translation="[574,180]" visible="false">
+    <Group id="categoryPanel7" translation="[610,180]" visible="false">
       <Label text="Información del sistema" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:BoldSystemFontFile" size="34" />
       </Label>
@@ -248,10 +248,10 @@
         <Font role="font" uri="font:SystemFontFile" size="23" />
       </Label>
     </Group>
-    <Label id="status" translation="[574,900]" width="1200" height="48" color="0x94A3B8FF" wrap="true">
+    <Label id="status" translation="[610,900]" width="1200" height="48" color="0x94A3B8FF" wrap="true">
       <Font role="font" uri="font:SystemFontFile" size="22" />
     </Label>
-    <Label text="↑/↓ Categoría o acción · OK / → Seleccionar · ← / Atrás Regresar" translation="[104,952]" width="1164" height="60" color="0xA4DEFFFF" wrap="true">
+    <Label text="↑/↓ Categoría o acción · OK / → Seleccionar · ← / Atrás Regresar" translation="[334,952]" width="930" height="60" color="0xA4DEFFFF" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="22" />
     </Label>
     <AppIdentityLabel id="appVersion" translation="[1300,950]" width="524" horizAlign="right" color="0xA4DEFFB3" height="60">

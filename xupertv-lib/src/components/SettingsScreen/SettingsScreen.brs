@@ -151,7 +151,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         if key = "up" or key = "down" or key = "OK" then return HandleSettingsActionKey(key, press)
         return false
     end if
-    if key = "back"
+    if key = "back" or key = "left"
         m.top.action = "close"
         return true
     end if
