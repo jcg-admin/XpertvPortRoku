@@ -4481,7 +4481,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - Transversal
      - Software Architect / coordinación
      - xupertv-app/; xupertv-lib/; build/roku/
-     - Modelo B técnico
+     - PARTIALLY_IMPLEMENTED
      - bootstrap; BSC app/lib
      - LAB62: ZIP dual, 10+179 entradas; Gate PASS
      - Continuidad física y autonomía no acreditadas
@@ -4490,7 +4490,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Roku Catalog/Search
      - HomeScreen/SearchCatalog.brs; SearchScreen/; PortalService/PortalApi.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_search_scenegraph_journey green; run_search_result_owner; run_portal_scene_recovery
      - e161d55a: recorrido 36/36; vecinos 213/213 por separado; RED de sobre y sucesor tardío
      - Acceso real al proveedor, búsquedas parciales/acentos y selección en Roku pendientes
@@ -4499,7 +4499,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Roku Media
      - components/VideoPlayer/; PlaybackTransportControls.brs; VodControlFocus.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_playback_status_projection percentage-green; run_vod_seek_intent; run_vod_watchdog
      - fc79177b: porcentaje 30/30; 218 vecinos separados; seek-origen 24/24 en revisión
      - Sólo porcentaje de fase informado por Video, no tramo temporal de búfer; medición física pendiente
@@ -4508,7 +4508,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Roku Media / Audio
      - WatchPersistence/WatchProgressStore.brs; VideoPlayer/vod/VodWatchProgress.brs; HomeScreen/HomeContinueWatching.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_watch_tracks green; run_watch_progress_storage green; run_vod_resume_choice
      - 28001616: 35/35; ca1dc49a: 29/29; pruebas independientes de propietarios
      - Reapertura en dispositivo y posición efectiva pendientes; no usar posición solicitada como avance
@@ -4517,7 +4517,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Roku Media
      - HomeScreen/HomeScreen.brs; source/VodNextEpisodePreference.brs; VideoPlayer/vod/
-     - Parcial
+     - PARTIALLY_IMPLEMENTED
      - run_vod_episode_navigation auto-immediate; run_vod_menu_readiness episode-transition
      - LAB62: 33/33 automático y 25/25 transición simulada
      - Frontera física, cancelación y último episodio por verificar
@@ -4526,7 +4526,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1/P0 continuidad
      - UX/UI / Software Architect
      - HomeScreen/HomeScreen.brs; VodDetailLayout.brs; source/VodMetadataPresentation.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_detail_title cinematic-movie; run_vod_detail_title detail-favorites
      - 8a8f4392: cine 26/26; 0c45e952: foco de favorito 16/16
      - No hay relación de títulos acreditada para recomendados; verificar mini y composición en Roku
@@ -4535,7 +4535,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - UX/UI / Catalog
      - HomeScreen/HomeScreen.brs; VodDetailLayout.brs; source/VodSeasonPresentation.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_detail_title series-resume; episode-compact; technical-season-labels
      - 0c45e952: foco/reanudación 6/6; 8a8f4392: tarjetas 22/22
      - Comprobar foco, temporadas y arte realmente disponibles en Roku
@@ -4544,7 +4544,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Audio/Subtitle
      - VideoPlayer/audio/; VideoPlayer/subtitles/; WatchProgressStore.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_watch_tracks green; run_subtitle_selection; run_subtitle_lifecycle
      - 28001616: 35/35 y 178 vecinos; SRT restaura sólo idioma inequívoco con licencia vigente
      - Audibilidad, visibilidad y sincronía físicas pendientes; no guardar URL ni cambiar CC del sistema
@@ -4553,7 +4553,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1
      - UX/UI / Library
      - HomeScreen/VodFavorites.brs; HomeScreen/HomeScreen.brs; source/WatchPersistence/
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_favorites green; run_vod_detail_title detail-favorites
      - 0c45e952: foco 16/16; 28/28 en ciclo live_catalog_layout tras liberar el marco
      - Persistencia y estrella sin texto permanente se deben confirmar con mando físico
@@ -4562,7 +4562,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1
      - UX/UI / Catalog
      - HomeScreen/HomeOverview.brs; HomeScreen/HomeContinueWatching.brs
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_favorites overview-green; overview-focus; overview-single
      - 4e3c15c7: 49/49; panorama 368×207 y acción real con retorno; vecinos separados
      - Hero desplazado editorial; sin fuente de recomendaciones por título. Escala física pendiente
@@ -4571,7 +4571,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1
      - UX/UI / Roku
      - components/SettingsScreen/; source/VisualTheme.brs
-     - Parcial
+     - PARTIALLY_IMPLEMENTED
      - run_settings_visual green; run_settings_sidebar green
      - LAB62: 10/10 visual; navegación por modo independiente
      - Valores, foco, legibilidad y operaciones en Roku pendientes
@@ -4580,7 +4580,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1/P0 navegación
      - UX/UI / Architecture
      - source/VisualTheme.brs; components/FocusFrame/; build/roku/branding/icons/
-     - Parcial, implementación local
+     - PARTIALLY_IMPLEMENTED
      - run_vod_detail_title cinematic-movie; run_vod_favorites overview-green; run_live_catalog_layout green
      - 8a8f4392: cargas centradas 26/26; fa6ad7ae: liberación de foco 28/28
      - Comparación de píxeles, mando y escalado HD/FHD sólo en dispositivo
@@ -4589,7 +4589,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - Transversal
      - Architecture / Documentation
      - Referencias Roku indicadas por Dirección; doc/architecture/television-design-system.rst
-     - Acceso bloqueado
+     - BLOCKED
      - Se leyó la directiva pegada; no se pudieron leer las fuentes .sources.md
      - HTTP 403 al contenido de referencia; revisión de código propio y documentación SDK, no de ejemplos completos
      - Adjuntar fuentes de ejemplos y LoadingIndicator.brs.txt/.xml.txt para contrastar su implementación
@@ -4598,7 +4598,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Quality Engineering / Dirección
      - doc/requirements/traceability.rst; build/ci/roku_verify.sh
-     - Pendiente físico
+     - PHYSICAL_QUALIFICATION_PENDING
      - Pruebas dirigidas independientes; CI y construcción se registran en recibo del corte
      - QA sobre 3d0ac156: ocho fases dirigidas PASS; no sustituye el dispositivo
      - Búsqueda, reproducción, audio, subtítulos, episodios, retorno y foco físicos NOT_RUN
@@ -4607,7 +4607,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - Transversal
      - Project Manager / DevOps / Documentation
      - doc/project-management/execution-register.rst; planning/backlog/modular-refinement.json; build/ci/
-     - Incremento local, sin aceptación
+     - IN_PROGRESS
      - Git Gate G01/G02; fsck; CI pública, Roku y construcción del corte exacto
      - Commits de trabajo preservados; resultados finales por corte en recibo privado
      - Publicación Git, CI hospedada, instalación y aceptación se verifican por separado
@@ -4761,3 +4761,20 @@ Ajustes (dea1b268) usa una sola lectura efectiva para mostrar el formato
 y confirmar el guardado; si otro escritor cambió el valor, no declara
 guardado el destino anterior. RED 20/1, GREEN 21/21, vecinos separados.
 La revisión física permanece PHYSICAL_QUALIFICATION_PENDING.
+
+Evidencia del ciclo posterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Pistas (3b39e6a7 y 23ef9f58): vincular el propietario temporal al contexto
+  técnico vigente. Se rechazan avisos y tareas SRT retirados, sin persistir
+  ese contexto ni perder la preferencia de una nueva sesión autorizada.
+  RED del segundo borde 42/3; GREEN 45/45 y 129 vecinos.
+* Historial (c2c892a3): separar episodios con el mismo identificador sólo
+  si sus padres son explícitos y distintos. La respuesta debe coincidir
+  con el padre; si el proveedor no lo identifica, no asignar una portada
+  ajena. GREEN 9/9 y 232 vecinos separados.
+* Ajustes (bd6e714d): una confirmación consumida de un ámbito retirado
+  no borra datos y comunica la cancelación sin revelar identidades.
+* La revisión independiente y los controles de cada frente permanecen
+  separados de la validación física. Estos cambios son posteriores al
+  corte de LAB-0064 y no modifican su artefacto.
