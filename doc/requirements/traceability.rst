@@ -4778,3 +4778,11 @@ Evidencia del ciclo posterior
 * La revisión independiente y los controles de cada frente permanecen
   separados de la validación física. Estos cambios son posteriores al
   corte de LAB-0064 y no modifican su artefacto.
+
+Acciones manuales ante cambio de contexto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El cambio 2db8ac5d rechaza acciones manuales de audio y subtítulos VOD
+cuando el renderer pertenece a un contexto técnico retirado. Se conservan
+Live y el acceso directo sin ámbito local. RED 47/5, GREEN 52/52 y 200
+controles vecinos separados. No acredita audibilidad ni visibilidad física.
