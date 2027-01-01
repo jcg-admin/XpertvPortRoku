@@ -20,22 +20,33 @@ const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading",
 if(home.includes("VodNearEndWasCancelled(")) code.push(readFileSync(join(source,"components/HomeScreen/HomeVodNearEndNotice.brs"),"utf8"));
 const portal=readFileSync(join(source,"source/PortalService/PortalSessionState.brs"),"utf8");
 code.push(portal.match(/^function CurrentPortalCatalogContext\([^\n]*\)[\s\S]*?^end function/m)[0]);
-code.push(`function CheckRejectedAutomaticBoundary() as Boolean\nreturn ${phase==="green"}\nend function`, `function IncludeResumeBoundary() as Boolean\nreturn ${phase==="green" || phase==="resume-boundary-red"}\nend function`,
+code.push(`function CheckSeasonDecodeOwner() as Boolean\nreturn ${phase==="green"}\nend function`, `function CheckRejectedAutomaticBoundary() as Boolean\nreturn ${phase==="green"}\nend function`, `function IncludeResumeBoundary() as Boolean\nreturn ${phase==="green" || phase==="resume-boundary-red"}\nend function`,
   `function IncludeResumeSeasonCases() as Boolean\nreturn ${phase==="green" || phase==="resume-season-red" || phase==="resume-status-red"}\nend function`,
   `function IncludeResumeSeasonHydration() as Boolean\nreturn ${(phase==="green" || phase==="resume-status-red") && resume}\nend function`,
   `function IncludeProviderSeasonCases() as Boolean\nreturn ${phase==="green" || phase==="provider-season-red" || phase==="resume-status-red"}\nend function`,
   `function IncludeEpisodeModalCases() as Boolean\nreturn ${phase.startsWith("episode-modal-")}\nend function`,
   `function CheckNearEndCancel() as Boolean\nreturn ${phase.startsWith("near-end-")}\nend function`,
   `function CheckNearEndHome() as Boolean\nreturn ${phase==="near-end-green"}\nend function`);
+if (phase === "green") {
+  const portalApi = readFileSync(join(source,"components/PortalService/PortalApi.brs"),"utf8");
+  for (const symbol of ["Api_ParseOp","Api_PortalSignalOwner","Api_ReadReturnCode"]) {
+    const block = portalApi.match(new RegExp("^function "+symbol+"\\([^\\n]*\\)[\\s\\S]*?^end function","m"))?.[0];
+    assert.ok(block,symbol);
+    if (symbol === "Api_ParseOp") {
+      assert.equal(block.split("owner.sessionStale = true").length,2);
+      code.push(block.replace("function Api_ParseOp(","function ParseSeasonSignal(").replace("owner.sessionStale = true","PublishSeasonSignal(owner)"));
+    } else code.push(block);
+  }
+}
 const watch=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 code.push(watch.match(/^function WatchContextId\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
   // Los recorridos que comparten objeto y acciones consecutivas permanecen
   // juntos; los escenarios con inicialización independiente tienen su plazo.
-  const expected=phase==="auto-immediate"?33:phase==="episode-modal-green"?72:phase==="near-end-green"?81:phase==="green"?137:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
+  const expected=phase==="auto-immediate"?33:phase==="episode-modal-green"?72:phase==="near-end-green"?81:phase==="green"?140:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
   const groups=phase==="auto-immediate" ? [["player",expected]] : phase==="green"
-    ? [["season",35],["player",33],["resume",39],["boundary",30]]
+    ? [["season",38],["player",33],["resume",39],["boundary",30]]
     : [["all",expected]];
   let output="";
   for(const [group,count] of groups) {
