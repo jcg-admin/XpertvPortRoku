@@ -4946,8 +4946,6 @@ sub OnVodDetailWarning(event as Object)
 end sub
 sub RetireVodDetailWarning()
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
-    if m.vodNextEpisodeTimer <> invalid then RetireVodNextEpisodeTimer()
-    m.vodNextEpisodeChoice = invalid
     m.vodResumeChoice = invalid
     dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
@@ -5488,7 +5486,6 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, re
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
-    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if m.vodRetainedDetail <> invalid then ClosePlayer(false)
     if m.episodeArtworkOwners <> invalid then RetireEpisodePosterArtwork()
     RetireVodDetailPoster()
@@ -5872,7 +5869,6 @@ sub ClosePlayer(restoreFocus = true as Boolean)
     if m.vodNearEndPanel <> invalid then RetireHomeVodNearEndNotice()
     m.vodNearEndCancelled = invalid
     if m.vodEpisodeSeasonRequest <> invalid then RetireVodEpisodeSeasonRequest()
-    if m.vodNextEpisodeChoice <> invalid then RetireVodDetailWarning()
     if (not m.player.visible and m.vodRetainedDetail = invalid) or m.closingPlayer then return
     m.closingPlayer = true
     if m.player.menuActionOwnerEpoch = invalid then m.player.menuActionOwnerEpoch = 0
@@ -6837,131 +6833,14 @@ sub OnVodEpisodeAction(event as Object)
 end sub
 
 function OfferVodNextEpisode(request as Dynamic) as Boolean
-    mode = VodNextEpisodeMode()
-    if mode = "off" then return false
+    ' El recibo de finalización se consume por OnPlayerState; no pedir
+    ' confirmación ni introducir otro plazo de espera tras el fin natural.
+    if VodNextEpisodeMode() <> "auto" then return false
     if m.top.visible <> true or m.vodDetailWarning <> invalid then return false
-    if ResolveVodEpisodeNavigationTarget(request, true) = invalid then return false
     scene = m.top.GetScene()
     if scene = invalid or scene.dialog <> invalid then return false
-    dlg = CreateObject("roSGNode", "StandardMessageDialog")
-    if dlg = invalid then return false
-    m.vodDetailWarning = dlg
-    m.vodNextEpisodeChoice = {scope:m.vodPlaybackScope, request:request, mode:mode, seconds:10}
-    dlg.title = "Siguiente episodio"
-    dlg.message = ["Terminó este episodio. ¿Quieres reproducir el siguiente?"]
-    if request.pending = true then dlg.message = ["Terminó este episodio. ¿Quieres buscar capítulos de la siguiente temporada?"]
-    if mode = "auto" then dlg.message = [VodNextEpisodeCountdownText(10, request.pending = true)]
-    dlg.buttons = ["Cancelar", "Reproducir siguiente"]
-    if request.pending = true then dlg.buttons = ["Cancelar", "Cargar temporada"]
-    if not dlg.ObserveField("buttonSelected", "OnVodNextEpisodeChoice") or not dlg.ObserveField("wasClosed", "OnVodNextEpisodeChoice")
-        RetireVodDetailWarning()
-        return false
-    end if
-    scene.dialog = dlg
-    if mode = "auto"
-        if not ArmVodNextEpisodeTimer()
-            RetireVodDetailWarning()
-            return false
-        end if
-    end if
-    return true
+    return ApplyVodEpisodeNavigation(request, true)
 end function
-
-function VodNextEpisodeCountdownText(seconds as Integer, pending = false as Boolean) as String
-    suffix = " segundos."
-    if seconds = 1 then suffix = " segundo."
-    if pending then return "Se buscarán episodios de la siguiente temporada en " + seconds.ToStr() + suffix
-    return "El siguiente episodio comenzará en " + seconds.ToStr() + suffix
-end function
-
-function ArmVodNextEpisodeTimer() as Boolean
-    ' Una sola notificación por nodo; un aviso duplicado no acorta el plazo.
-    timer = CreateObject("roSGNode", "Timer")
-    if timer = invalid then return false
-    timer.duration = 1
-    timer.repeat = false
-    if not timer.ObserveField("fire", "OnVodNextEpisodeTimer") then return false
-    m.vodNextEpisodeTimer = timer
-    timer.control = "start"
-    return true
-end function
-
-sub RetireVodNextEpisodeTimer()
-    timer = m.vodNextEpisodeTimer
-    m.vodNextEpisodeTimer = invalid
-    if timer = invalid then return
-    timer.UnobserveField("fire")
-    timer.control = "stop"
-end sub
-
-sub OnVodNextEpisodeTimer(event as Object)
-    timer = event.GetRoSGNode()
-    if timer = invalid or m.vodNextEpisodeTimer = invalid then return
-    if not timer.IsSameNode(m.vodNextEpisodeTimer) then return
-    RetireVodNextEpisodeTimer()
-    choice = m.vodNextEpisodeChoice
-    dlg = m.vodDetailWarning
-    if choice = invalid or dlg = invalid then return
-    scene = m.top.GetScene()
-    visible = false
-    if scene <> invalid and scene.dialog <> invalid
-        visible = dlg.IsSameNode(scene.dialog) and dlg.wasClosed <> true and m.top.visible = true
-    end if
-    if not visible or choice.mode <> "auto" or VodNextEpisodeMode() <> "auto" or choice.scope = invalid or choice.scope <> CurrentWatchScope() or choice.scope <> m.vodPlaybackScope
-        FinishVodNextEpisodeChoice(choice, false)
-        return
-    end if
-    if ResolveVodEpisodeNavigationTarget(choice.request, true) = invalid
-        FinishVodNextEpisodeChoice(choice, false)
-        return
-    end if
-    choice.seconds -= 1
-    if choice.seconds <= 0
-        FinishVodNextEpisodeChoice(choice, true)
-        return
-    end if
-    dlg.message = [VodNextEpisodeCountdownText(choice.seconds, choice.request.pending = true)]
-    if not ArmVodNextEpisodeTimer() then FinishVodNextEpisodeChoice(choice, false)
-end sub
-
-sub OnVodNextEpisodeChoice(event as Object)
-    dlg = event.GetRoSGNode()
-    if dlg = invalid or m.vodDetailWarning = invalid then return
-    if not dlg.IsSameNode(m.vodDetailWarning) then return
-    field = event.GetField()
-    value = event.GetData()
-    if field = "wasClosed"
-        if value <> true then return
-    else if field = "buttonSelected"
-        if value <> 0 and value <> 1 then return
-    else
-        return
-    end if
-    scene = m.top.GetScene()
-    dialogOwned = false
-    if scene <> invalid and scene.dialog <> invalid then dialogOwned = dlg.IsSameNode(scene.dialog) and dlg.wasClosed <> true
-    choice = m.vodNextEpisodeChoice
-    accepted = field = "buttonSelected" and value = 1 and dialogOwned
-    FinishVodNextEpisodeChoice(choice, accepted)
-end sub
-
-sub FinishVodNextEpisodeChoice(choice as Dynamic, accepted as Boolean)
-    dialog = m.vodDetailWarning
-    RetireVodDetailWarning()
-    if choice = invalid or m.player = invalid or not m.player.visible then return
-    request = choice.request
-    if m.player.state <> "loading" or m.player.vodContentId <> request.contentId or m.player.vodSeriesContentId <> request.seriesId or m.vodEpisodeNavigationEpoch <> request.epoch then return
-    if m.top.visible = true and choice.scope <> invalid and choice.scope = CurrentWatchScope() and choice.scope = m.vodPlaybackScope and choice.mode = VodNextEpisodeMode()
-        if accepted
-            if request.pending = true and dialog <> invalid
-                scene = m.top.GetScene()
-                if scene <> invalid and scene.dialog <> invalid and dialog.IsSameNode(scene.dialog) then scene.dialog = invalid
-            end if
-            if ApplyVodEpisodeNavigation(request, true) then return
-        end if
-    end if
-    ClosePlayer()
-end sub
 
 function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Boolean) as Dynamic
     if m.vodPlaybackScope = invalid or m.vodPlaybackScope <> CurrentWatchScope() then return invalid
@@ -6997,7 +6876,7 @@ function ResolveVodEpisodeNavigationTarget(request as Dynamic, automatic as Bool
     seasons = m.vodDetailSeasons
     seasonIndex = m.vodDetailSeasonIdx
     if m.vodResumeSeasonSnapshot <> invalid
-        if automatic or not VodResumeSeasonCurrent(m.vodResumeSeasonSnapshot) then return invalid
+        if not VodResumeSeasonCurrent(m.vodResumeSeasonSnapshot) then return invalid
         seasons = [m.vodResumeSeasonSnapshot.season]
         seasonIndex = 0
         if m.vodResumeSeasonSnapshot.seasons <> invalid then seasons = m.vodResumeSeasonSnapshot.seasons : seasonIndex = m.vodResumeSeasonSnapshot.seasonIndex
@@ -7047,7 +6926,7 @@ function StartVodEpisodeSeasonRequest(request as Object, target as Object, autom
     titleId = ""
     resumeSerial = invalid
     if resume <> invalid
-        if automatic or not VodResumeSeasonCurrent(resume) then return false
+        if not VodResumeSeasonCurrent(resume) then return false
         titleId = resume.parent
         resumeSerial = resume.serial
     else

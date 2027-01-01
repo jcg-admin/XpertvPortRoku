@@ -1,10 +1,11 @@
 function VodNextEpisodeMode() as String
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     if reg = invalid then return "off"
-    if not reg.Exists("vodNextEpisodeOffer") then return "off"
+    ' La ausencia adopta el comportamiento vigente; el valor histórico
+    ' Preguntar se interpreta como automático sin escribir otro valor.
+    if not reg.Exists("vodNextEpisodeOffer") then return "auto"
     value = reg.Read("vodNextEpisodeOffer")
-    if value = "1" then return "ask"
-    if value = "2" then return "auto"
+    if value = "1" or value = "2" then return "auto"
     return "off"
 end function
 
@@ -13,14 +14,13 @@ function VodNextEpisodeOfferEnabled() as Boolean
 end function
 
 function SaveVodNextEpisodeMode(mode as String) as Boolean
-    if mode <> "off" and mode <> "ask" and mode <> "auto" then return false
+    if mode <> "off" and mode <> "auto" then return false
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     if reg = invalid then return false
     hadPrevious = reg.Exists("vodNextEpisodeOffer")
     previous = ""
     if hadPrevious then previous = reg.Read("vodNextEpisodeOffer")
     value = "0"
-    if mode = "ask" then value = "1"
     if mode = "auto" then value = "2"
     if not reg.Write("vodNextEpisodeOffer", value) then return false
     if reg.Flush() and reg.Exists("vodNextEpisodeOffer") and reg.Read("vodNextEpisodeOffer") = value then return true
@@ -36,7 +36,6 @@ end function
 
 function VodNextEpisodeOfferLabel() as String
     mode = VodNextEpisodeMode()
-    if mode = "ask" then return "Siguiente episodio: Preguntar · OK: Automático"
-    if mode = "auto" then return "Siguiente episodio: Automático (10 s) · OK: Desactivar"
-    return "Siguiente episodio: Desactivado · OK: Preguntar"
+    if mode = "auto" then return "Siguiente episodio: Automático · OK: Desactivar"
+    return "Siguiente episodio: Desactivado · OK: Automático"
 end function

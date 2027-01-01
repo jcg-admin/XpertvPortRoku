@@ -25,7 +25,9 @@ sub Main()
     m.registry = invalid
     check_value("Unavailable registry defaults off", false, VodNextEpisodeOfferEnabled())
     m.registry = {raw:invalid,reject:false,Exists:PreferenceExists,Read:PreferenceRead,Write:PreferenceWrite,Flush:PreferenceFlush,Delete:PreferenceDelete}
-    check_value("Absent key defaults off", false, VodNextEpisodeOfferEnabled())
+    check_value("Absent key defaults automatic without a write", true, VodNextEpisodeMode() = "auto" and m.registry.raw = invalid)
+    m.registry.raw = "1"
+    check_value("Legacy ask migrates in reading without rewriting", true, VodNextEpisodeMode() = "auto" and m.registry.raw = "1")
     m.registry.raw = "true"
     check_value("Unexpected preference value defaults off", false, VodNextEpisodeOfferEnabled())
     m.top = {visible:true}
@@ -33,16 +35,15 @@ sub Main()
     m.labels = [{},{},{},{},{}]
     m.status = {}
     ActivateSetting()
-    check_value("First explicit OK selects confirmation only", true, m.registry.raw = "1" and m.labels[4].text = "Siguiente episodio: Preguntar · OK: Automático")
+    check_value("First explicit OK enables automatic directly", true, m.registry.raw = "2" and m.labels[4].text = "Siguiente episodio: Automático · OK: Desactivar")
+    check_value("Persisted automatic value is enabled", true, VodNextEpisodeOfferEnabled())
     ActivateSetting()
-    check_value("Second explicit OK selects timed automatic", true, m.registry.raw = "2" and m.labels[4].text = "Siguiente episodio: Automático (10 s) · OK: Desactivar")
-    check_value("Persisted timed value is an enabled offer", true, VodNextEpisodeOfferEnabled())
-    ActivateSetting()
-    check_value("Third explicit OK disables both modes", true, m.registry.raw = "0" and not VodNextEpisodeOfferEnabled())
+    check_value("Second explicit OK disables automatic", true, m.registry.raw = "0" and not VodNextEpisodeOfferEnabled())
+    check_value("Explicitly disabled preference is not migrated", "off", VodNextEpisodeMode())
     m.registry.raw = "1"
     m.registry.rejectFlush = true
     ActivateSetting()
-    check_value("Failed flush must not leave automatic enabled", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia.")
+    check_value("Failed flush restores the prior persisted value", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia.")
     m.registry.rejectFlush = false
     m.registry.raw = "0"
     m.registry.reject = true
@@ -52,7 +53,7 @@ sub Main()
     m.registry.raw = "1"
     m.registry.ignoreWrite = true
     ActivateSetting()
-    check_value("Accepted but ineffective write cannot announce automatic playback", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia." and m.labels[4].text = "Siguiente episodio: Preguntar · OK: Automático")
+    check_value("Accepted but ineffective write cannot announce a changed mode", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia." and m.labels[4].text = "Siguiente episodio: Automático · OK: Desactivar")
     m.registry.ignoreWrite = false
     m.registry.raw = invalid
     m.registry.rejectFlush = true

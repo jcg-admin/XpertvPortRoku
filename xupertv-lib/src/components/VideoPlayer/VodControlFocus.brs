@@ -17,10 +17,11 @@ function VodControlEpisodeAction(direction as String) as Dynamic
         targetSeries = SafeStr(episode.nextSeriesId)
     end if
     if Type(target) <> "String" and Type(target) <> "roString" then return invalid
-    if target.Trim() = "" or target = episode.contentId then return invalid
+    if target.Trim() = "" then return invalid
     if direction = "previous" and episode.previousPending = true then return invalid
     if direction = "next" and episode.nextPending = true then return invalid
     if targetSeries = "" then targetSeries = episode.seriesId
+    if target = episode.contentId and targetSeries = episode.seriesId then return invalid
     return {epoch:episode.epoch,contentId:episode.contentId,seriesId:episode.seriesId,targetId:target,targetSeriesId:targetSeries,direction:direction}
 end function
 

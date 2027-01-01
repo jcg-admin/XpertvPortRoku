@@ -179,5 +179,15 @@ sub Main()
     lastAction = m.top.episodeAction
     HandleVodControlKey("OK")
     check_value("Disappearing focused episode cannot become a transport command", true, FormatJson(m.top.episodeAction)=FormatJson(lastAction) and m.vodControlIndex=2 and m.top.transport=beforeTransport)
+    m.top.episodeNavigation.nextId = "current"
+    m.top.episodeNavigation.nextSeriesId = "following-season"
+    HandleVodControlKey("right")
+    HandleVodControlKey("right")
+    check_value("Verified same child ID in another season keeps next control", true, m.top.nodes.vodNextEpisode.visible and m.vodControlIndex=4)
+    HandleVodControlKey("OK")
+    check_value("Cross-season next publishes exact distinct parent without restart prompt", true, m.top.episodeAction.targetId="current" and m.top.episodeAction.targetSeriesId="following-season" and not m.menuOpen)
+    m.top.episodeNavigation.nextSeriesId = "season"
+    HandleVodControlKey("up")
+    check_value("Identical child and parent never appears as next", false, m.top.nodes.vodNextEpisode.visible)
     print "FAILURES=";m.failures
 end sub

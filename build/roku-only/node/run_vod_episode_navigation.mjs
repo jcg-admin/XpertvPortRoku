@@ -5,14 +5,14 @@ import {existsSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const [source,brs,phase="green"]=process.argv.slice(2);
-assert.ok(["green","near-end-red","near-end-green","episode-modal-red","episode-modal-green","provider-season-red","resume-season-red","resume-status-red","resume-boundary-red"].includes(phase));
+assert.ok(["auto-immediate","green","near-end-red","near-end-green","episode-modal-red","episode-modal-green","provider-season-red","resume-season-red","resume-status-red","resume-boundary-red"].includes(phase));
 const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf8");
 const resumePath = join(source,"components/HomeScreen/VodResumeSeason.brs");
 const resumeModule = existsSync(resumePath) ? readFileSync(resumePath,"utf8") : "";
 const resume = (resumeModule || home).includes("sub StartVodResumeSeason(");
 const combined = home+"\n"+resumeModule;
 if (resumeModule) assert.match(readFileSync(join(source,"components/HomeScreen/HomeScreen.xml"),"utf8"),/pkg:\/components\/HomeScreen\/VodResumeSeason\.brs/);
-const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading",...(resumeModule.includes("function ResumeVodSeasonDirectory(") ? ["ResumeVodSeasonDirectory"] : [])] : []),...(resume ? ["RetireVodResumeSeasonRequest","RetireVodResumeSeason","VodResumeSeasonCurrent","StartVodResumeSeason","ResumeVodSeasonNumber","BuildVodResumeSeasonSnapshot","OnVodResumeSeasonResponse","OnVodResumeSeasonError"] : []),"BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function StartVodEpisodeSeasonRequest(") ? ["StartResolvedVodEpisode","StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest","OnVodEpisodeSeasonCancel","OnVodEpisodeSeasonResponse","OnVodEpisodeSeasonError","FinishVodEpisodeSeasonRequest"] : []),...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","OnVodNextEpisodeChoice","RetireVodDetailWarning"] : []),...(home.includes("sub OnVodNextEpisodeTimer(") ? ["ArmVodNextEpisodeTimer","RetireVodNextEpisodeTimer","OnVodNextEpisodeTimer","FinishVodNextEpisodeChoice","VodNextEpisodeCountdownText"] : [])].map(name=>{
+const code=[...(resumeModule ? ["VodResumePacketOwned","SettleVodResumeLoading",...(resumeModule.includes("function ResumeVodSeasonDirectory(") ? ["ResumeVodSeasonDirectory"] : [])] : []),...(resume ? ["RetireVodResumeSeasonRequest","RetireVodResumeSeason","VodResumeSeasonCurrent","StartVodResumeSeason","ResumeVodSeasonNumber","BuildVodResumeSeasonSnapshot","OnVodResumeSeasonResponse","OnVodResumeSeasonError"] : []),"BuildVodEpisodeNavigation","OnVodEpisodeAction","OnPlayerState","ApplyVodEpisodeNavigation",...(home.includes("function StartVodEpisodeSeasonRequest(") ? ["StartResolvedVodEpisode","StartVodEpisodeSeasonRequest","RetireVodEpisodeSeasonRequest","OnVodEpisodeSeasonCancel","OnVodEpisodeSeasonResponse","OnVodEpisodeSeasonError","FinishVodEpisodeSeasonRequest"] : []),...(home.includes("function OfferVodNextEpisode(") ? ["OfferVodNextEpisode","ResolveVodEpisodeNavigationTarget","RetireVodDetailWarning"] : []),...(home.includes("sub OnVodNextEpisodeTimer(") ? ["ArmVodNextEpisodeTimer","RetireVodNextEpisodeTimer","OnVodNextEpisodeTimer","FinishVodNextEpisodeChoice","VodNextEpisodeCountdownText"] : [])].map(name=>{
   const match=combined.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
   assert.ok(match,name);
   return match[0].replace('CreateObject("roSGNode", "StandardMessageDialog")', "FakeNextDialog()").replace('CreateObject("roSGNode", "Timer")', "FakeNextTimer()");
@@ -33,9 +33,9 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
   // Los recorridos que comparten objeto y acciones consecutivas permanecen
   // juntos; los escenarios con inicialización independiente tienen su plazo.
-  const expected=phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?145:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
-  const groups=phase==="green"
-    ? [["season",35],["player",49],["resume",39],["boundary",22]]
+  const expected=phase==="auto-immediate"?33:phase==="episode-modal-green"?72:phase==="near-end-green"?81:phase==="green"?133:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
+  const groups=phase==="auto-immediate" ? [["player",expected]] : phase==="green"
+    ? [["season",35],["player",33],["resume",39],["boundary",26]]
     : [["all",expected]];
   let output="";
   for(const [group,count] of groups) {
