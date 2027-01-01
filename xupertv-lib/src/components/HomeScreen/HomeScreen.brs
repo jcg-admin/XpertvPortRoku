@@ -7413,6 +7413,10 @@ function HandleRemoteKey(key as String) as Boolean
         return true
     end if
     if m.vodRetainedDetail <> invalid
+        if not RetainedVodContextCurrent(m.vodRetainedDetail)
+            CloseRetiredVodDetail()
+            return true
+        end if
         if m.vodRetainedDetail.phase = "pending" then return true
         if m.vodRetainedDetail.phase = "paused" then return HandleVodDetailKey(key)
     end if
@@ -7885,14 +7889,28 @@ function Min(a as Integer, b as Integer) as Integer
     return b
 end function
 
+function RetainedVodContextCurrent(owner as Object) as Boolean
+    ' El ámbito local puede no existir; el contexto técnico debe seguir vigente.
+    if owner.scope <> CurrentWatchScope() or owner.catalogContext = invalid then return false
+    return owner.catalogContext = CurrentPortalCatalogContext()
+end function
+
+sub CloseRetiredVodDetail()
+    ' Retirar la proyección antes de detener el renderer para que el cierre
+    ' normal no vuelva a dibujar ni confirme la ficha de otro contexto.
+    m.vodDetailContextRetired = true
+    m.vodDetailMode = ""
+    CloseVodDetail()
+end sub
+
 ' La ficha sólo recupera control cuando Video confirma la pausa de su dueño.
 function RetainedVodDetailMatches(owner as Dynamic) as Boolean
     if owner = invalid or m.vodDetailItem = invalid then return false
     ' Retener un renderer no exige persistencia local. Sí exige el mismo
     ' intento, ámbito observado y contexto técnico de la ficha original.
-    if owner.scope <> m.vodPlaybackScope or m.vodPlaybackScope <> CurrentWatchScope() then return false
+    if not RetainedVodContextCurrent(owner) then return false
+    if owner.scope <> m.vodPlaybackScope then return false
     if m.vodPlaybackCatalogContext = invalid or owner.catalogContext <> m.vodPlaybackCatalogContext then return false
-    if CurrentPortalCatalogContext() <> owner.catalogContext then return false
     origin = m.vodDetailViewContext
     if origin = invalid or origin.scope <> owner.scope or origin.catalogContext <> owner.catalogContext then return false
     if m.vodDetailContextRetired = true then return false
@@ -7953,6 +7971,10 @@ sub OnVodRetainedPauseTimeout(event as Object)
     if timer = invalid or m.vodRetainedPauseTimer = invalid then return
     if not timer.IsSameNode(m.vodRetainedPauseTimer) then return
     if m.vodRetainedDetail = invalid or m.vodRetainedDetail.phase <> "pending" then return
+    if not RetainedVodContextCurrent(m.vodRetainedDetail)
+        CloseRetiredVodDetail()
+        return
+    end if
     if m.vodRetainedDetail.episodeList <> invalid
         m.vodRetainedDetail = invalid
         RetireVodRetainedPauseTimer()
@@ -7969,6 +7991,10 @@ sub OnVodRetainedPauseStatus(event as Object)
     if owner = invalid then return
     status = event.GetData()
     if status <> m.player.vodRetainedPauseStatus then return
+    if not RetainedVodContextCurrent(owner)
+        CloseRetiredVodDetail()
+        return
+    end if
     if status = "paused" and owner.phase = "pending"
         if not RetainedVodDetailMatches(owner) or not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId)
             if owner.episodeList <> invalid
@@ -8010,6 +8036,10 @@ function ResumeRetainedVodDetail() as Boolean
     if m.vodRetainedEpisodeList <> invalid then RetireRetainedEpisodeList()
     owner = m.vodRetainedDetail
     if owner = invalid then return false
+    if not RetainedVodContextCurrent(owner)
+        CloseRetiredVodDetail()
+        return false
+    end if
     if owner.phase <> "paused" or not RetainedVodDetailMatches(owner)
         ClosePlayer(false)
         return false

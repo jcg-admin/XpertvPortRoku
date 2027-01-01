@@ -43,7 +43,7 @@ try {
             restrictionShape(readFileSync(join(source,"source/ProtocolAndParentalControls.brs"),"utf8"),home),
             ...catalogRowContextSupport(source,[]),
             routine(readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8"),"WatchContextId"),
-            ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","IsHomeShelf",
+            ...["OnVodEpisodeAction","TryReturnVodDetailPaused","RetainedVodDetailMatches","RetainedVodContextCurrent","CloseRetiredVodDetail","IsHomeShelf",
                 "OnVodRetainedPauseStatus","OnVodRetainedPauseTimeout","RetireVodRetainedPauseTimer",
                 "ResumeRetainedVodDetail","ClosePlayer","HasPlayableEpisodeId","IsAvailableVodSeasonRow",
                 "IsLocked","EpisodeNumberText"].map(name=>routine(home,name)

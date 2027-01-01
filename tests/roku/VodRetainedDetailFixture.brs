@@ -93,6 +93,7 @@ sub ArrangeDetail()
     m.fixtureCatalogContext="provider-a"
     m.vodPlaybackCatalogContext=m.fixtureCatalogContext
     m.vodDetailViewContext={scope:m.fixtureScope,catalogContext:m.fixtureCatalogContext}
+    m.vodDetailContextRetired=false
     m.player = {id:"player",visible:true,control:"",vodContentId:"episode",vodSeriesContentId:"season",CallFunc:PlayerCall,IsSameNode:SameNode,admit:true,requests:0,resumes:0,commits:0,vodRetainedPauseStatus:"idle"}
     m.player.displayMode = "fullscreen"
     m.player.restores = 0
@@ -103,7 +104,7 @@ sub ArrangeDetail()
     m.vodDetailItem = {contentId:"episode"}
     m.vodDetailMode = "episode"
     m.vodEpisodeParentId = "season"
-    m.vodDetailOverlay = {visible:false}
+    m.vodDetailOverlay = {visible:false,GetChildren:DetailChildren,RemoveChildren:RemoveDetailChildren}
     m.content = {visible:false}
     m.rail = {visible:false}
     m.liveCatOverlay = {}
@@ -221,5 +222,47 @@ sub Main()
     m.vodPlaybackCatalogContext=invalid
     HandleRemoteKey("back")
     check_value("Missing playback context cannot request retention",true,m.player.requests=0 and m.player.control="stop")
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    m.fixtureCatalogContext="provider-b"
+    ConfirmDetail()
+    check_value("Retired pause response also closes the obsolete detail",true,m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.content.visible and m.player.control="stop" and m.player.commits=0)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    m.fixtureCatalogContext="provider-b"
+    HandleRemoteKey("back")
+    check_value("Retired pending context closes detail before another key",true,m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.content.visible and m.player.control="stop" and m.player.commits=0)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.fixtureCatalogContext="provider-b"
+    HandleRemoteKey("left")
+    check_value("Retired paused context closes detail before navigation",true,m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.content.visible and m.player.control="stop" and m.player.commits=0)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    timer=m.vodRetainedPauseTimer
+    m.fixtureCatalogContext="provider-b"
+    OnVodRetainedPauseTimeout({node:timer,GetRoSGNode:EventNode})
+    check_value("Retired pause timeout does not restore an obsolete detail",true,m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.content.visible and m.player.control="stop" and m.player.commits=0)
+    ArrangeDetail()
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.fixtureCatalogContext="provider-b"
+    resumed=ResumeRetainedVodDetail()
+    check_value("Retired explicit resume closes obsolete detail without restart",true,not resumed and m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.player.resumes=0 and m.newStarts=0 and m.player.commits=0)
     print "FAILURES=";m.failures
+end sub
+
+function DetailChildren(count as Integer, start as Integer) as Object
+    return []
+end function
+sub RemoveDetailChildren(children as Object)
+end sub
+sub RetireVodDetailPoster()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailTask()
+end sub
+sub RetireVodDetailProbe()
 end sub
