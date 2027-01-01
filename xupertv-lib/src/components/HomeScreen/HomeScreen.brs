@@ -4146,7 +4146,7 @@ end function
 function HasPlayableEpisodeId(contentId as Dynamic) as Boolean
     identityType = LCase(Type(contentId))
     if identityType = "string" or identityType = "rostring" then return contentId.Trim() <> ""
-    return identityType = "integer" or identityType = "roint" or identityType = "longinteger" or identityType = "rolonginteger"
+    return identityType = "integer" or identityType = "roint" or identityType = "rointeger" or identityType = "longinteger" or identityType = "rolonginteger"
 end function
 
 sub LogVodDetailTrace(trace as Object, data as Dynamic)

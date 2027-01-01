@@ -418,6 +418,12 @@ function VodEpisodeDeclaredSeasonId(row as Object) as String
     value = row.seriesContentId
     kind = LCase(Type(value))
     if kind <> "string" and kind <> "rostring" and kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "longinteger" and kind <> "rolonginteger" then return ""
+    ' Desempaquetar sólo enteros de tipo conocido antes de convertir.
+    if kind = "roint" or kind = "rointeger"
+        value = value.GetInt()
+    else if kind = "rolonginteger"
+        value = value.GetLongInt()
+    end if
     id = value.ToStr()
     if id.Trim() = "" then return ""
     return id
