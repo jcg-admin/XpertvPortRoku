@@ -22,6 +22,8 @@ PORTAL_PREFLIGHTS = [
     "run_portal_scene_recovery.mjs boundary-green",
     "run_portal_scene_recovery.mjs signal-owner",
     "run_portal_scene_recovery.mjs cooldown-storage-green",
+    "run_portal_scene_recovery.mjs boxed-code-green",
+    "run_portal_scene_recovery.mjs boxed-code-native",
     "run_portal_retry_rearm.mjs access-green",
 ]
 RUNNERS = (
@@ -217,6 +219,7 @@ RUNNERS = (
     ("run_history_artwork_hydration.mjs", "vod-green"),
     ("run_history_artwork_hydration.mjs", "vod-type-green"),
     ("run_history_artwork_hydration.mjs", "envelope-green"),
+    ("run_history_artwork_hydration.mjs", "owned-envelope-green"),
     ("run_history_artwork_hydration.mjs", "queue-green"),
     ("run_history_artwork_hydration.mjs", "return-green"),
     ("run_catalog_state_view.mjs", "green"),
@@ -294,6 +297,7 @@ RUNNERS = (
     ("run_caption_roster.mjs", "retired-green"),
     ("run_caption_switch.mjs", "owner-green"),
     ("run_caption_dedup.mjs", "green"),
+    ("run_vod_menu_readiness.mjs", "episode-transition"),
     ("run_vod_menu_readiness.mjs", "caption-owner-green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
@@ -381,7 +385,7 @@ case "$1" in
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_portal_scene_recovery.mjs)
     [ "$#" -eq 4 ] && [ "$2" = "$EXPECTED_BRS" ] && [ -f "$3/fixture-staged" ] || exit 2
-    case "$4" in boundary-green|signal-owner|cooldown-storage-green) ;; *) exit 2 ;; esac
+    case "$4" in boundary-green|signal-owner|cooldown-storage-green|boxed-code-green|boxed-code-native) ;; *) exit 2 ;; esac
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_portal_setup_ownership.mjs|build/roku-only/node/run_portal_stale_recovery.mjs)

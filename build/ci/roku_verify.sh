@@ -121,7 +121,7 @@ printf '%s\n' 'Directed Roku Portal activation checks passed (separate library c
 printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
 "$node" build/roku-only/node/run_bundled_portal_resource.mjs "$brs_cli" "$work_native/portal/source/PortalService/PortalSessionState.brs" green
 "$node" build/roku-only/node/run_portal_activation_code.mjs "$brs_cli" "$work_native/portal" green
-for phase in boundary-green signal-owner cooldown-storage-green; do
+for phase in boundary-green signal-owner cooldown-storage-green boxed-code-green boxed-code-native; do
     "$node" build/roku-only/node/run_portal_scene_recovery.mjs "$brs_cli" "$work_native/source" "$phase"
 done
 "$node" build/roku-only/node/run_portal_retry_rearm.mjs "$brs_cli" "$work_native/portal/components/MainScene/PortalRetrySchedule.brs" access-green
@@ -340,6 +340,7 @@ run_directed run_history_artwork_hydration cold-green
 run_directed run_history_artwork_hydration vod-green
 run_directed run_history_artwork_hydration vod-type-green
 run_directed run_history_artwork_hydration envelope-green
+run_directed run_history_artwork_hydration owned-envelope-green
 run_directed run_history_artwork_hydration queue-green
 run_directed run_history_artwork_hydration return-green
 run_directed run_catalog_state_view green
@@ -427,6 +428,7 @@ run_directed run_caption_roster override-green
 run_directed run_caption_roster retired-green
 run_directed run_caption_switch owner-green
 run_directed run_caption_dedup green
+run_directed run_vod_menu_readiness episode-transition
 run_directed run_vod_menu_readiness caption-owner-green
 run_directed run_codec_identity green
 run_directed run_codec_identity malformed-green
