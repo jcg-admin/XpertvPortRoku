@@ -3446,7 +3446,10 @@ sub RenderPlayerMenu()
     end if
 
     scrim = m.playerMenu.CreateChild("Rectangle")
-    scrim.width = 1920 : scrim.height = Tern(m.osdMode = "vod", 790, 1080) : scrim.color = "0x08132199"
+    scrim.translation = [0,450]
+    scrim.width = 1920 : scrim.height = 340
+    ' Una superficie integrada con el reproductor, sin tarjetas flotantes.
+    scrim.color = "0x101F38F2"
 
     hasSub = (m.menuSubMode <> "")
     if m.menuSubMode <> "audio"
@@ -3466,38 +3469,23 @@ sub RenderPlayerMenu()
     GAP_X  = 24
     TOTAL_W = Tern(hasSub, MAIN_W + GAP_X + SUB_W, MAIN_W)
     PANEL_X = Int((1920 - TOTAL_W) / 2)
-    ROW_H = 66
-    ROW_STEP = 74
+    ROW_H = 50
+    ROW_STEP = 56
     mainVisible = m.menuRows.Count()
-    if mainVisible > 7 then mainVisible = 7
+    if mainVisible > 3 then mainVisible = 3
     firstMain = m.menuCursor - Int(mainVisible / 2)
     if firstMain < 0 then firstMain = 0
     maxFirstMain = m.menuRows.Count() - mainVisible
     if firstMain > maxFirstMain then firstMain = maxFirstMain
     lastMain = firstMain + mainVisible - 1
-    PANEL_H = 176 + mainVisible * ROW_STEP
-    if PANEL_H < 480 then PANEL_H = 480
-    PANEL_Y = Int((1080 - PANEL_H) / 2)
-    ' Reserva inferior para subtítulos; también limita el subpanel más alto.
-    if m.osdMode = "vod" then PANEL_Y = 64
-
-    panelBorder = m.playerMenu.CreateChild("Poster")
-    panelBorder.uri = "pkg:/images/ui/card_white.9.png"
-    panelBorder.translation = [PANEL_X - 2, PANEL_Y - 2]
-    panelBorder.width = MAIN_W + 4 : panelBorder.height = PANEL_H + 4
-    panelBorder.blendColor = "0xFFFFFF38"
-
-    panel = m.playerMenu.CreateChild("Poster")
-    panel.uri = "pkg:/images/ui/card_white.9.png"
-    panel.translation = [PANEL_X, PANEL_Y]
-    panel.width = MAIN_W : panel.height = PANEL_H
-    panel.blendColor = "0x101F38EE"
-
+    PANEL_H = 330
+    PANEL_Y = 450
+    ' Banda inferior fija; deja video superior y subtítulos desde y=790.
     accent = m.playerMenu.CreateChild("Rectangle")
-    accent.translation = [PANEL_X + 18, PANEL_Y + 28] : accent.width = 5 : accent.height = 68 : accent.color = THEME_ACCENT()
+    accent.translation = [PANEL_X + 18, PANEL_Y + 12] : accent.width = 5 : accent.height = 65 : accent.color = THEME_ACCENT()
 
     hdrTitle = m.playerMenu.CreateChild("Label")
-    hdrTitle.translation = [PANEL_X + 36, PANEL_Y + 26]
+    hdrTitle.translation = [PANEL_X + 36, PANEL_Y + 10]
     hdrTitle.width = MAIN_W - 72 : hdrTitle.height = 38
     hdrTitle.text = "MENÚ DE REPRODUCCIÓN"
     episode = m.top.episodeNavigation
@@ -3510,7 +3498,7 @@ sub RenderPlayerMenu()
     hdrTitle.color = THEME_ACCENT_LT()
 
     hdrSub = m.playerMenu.CreateChild("Label")
-    hdrSub.translation = [PANEL_X + 36, PANEL_Y + 66]
+    hdrSub.translation = [PANEL_X + 36, PANEL_Y + 48]
     hdrSub.width = MAIN_W - 72 : hdrSub.height = 32
     hdrSub.text = SafeStr(m.top.channelName)
     hdrSub.font = FormatMenuText("", 21, false)
@@ -3519,7 +3507,7 @@ sub RenderPlayerMenu()
 
     for i = firstMain to lastMain
         r = m.menuRows[i]
-        ry = PANEL_Y + 114 + (i - firstMain) * ROW_STEP
+        ry = PANEL_Y + 94 + (i - firstMain) * ROW_STEP
         foc = (i = m.menuCursor)
         rbg = m.playerMenu.CreateChild("Rectangle")
         rbg.translation = [PANEL_X + 26, ry]
@@ -3572,7 +3560,7 @@ sub RenderPlayerMenu()
             RememberSubtitleMenu()
         end if
         SUB_X = PANEL_X + MAIN_W + GAP_X
-        VISIBLE_SUB = 7
+        VISIBLE_SUB = 3
         if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1
         if m.menuSubCursor < 0 then m.menuSubCursor = 0
         startS = m.menuSubCursor - Int(VISIBLE_SUB / 2)
@@ -3583,21 +3571,12 @@ sub RenderPlayerMenu()
         lastS = startS + VISIBLE_SUB - 1
         if lastS >= m.menuSubItems.Count() then lastS = m.menuSubItems.Count() - 1
 
-        spanH = 148 + (lastS - startS + 1) * ROW_STEP
-        if spanH < PANEL_H then spanH = PANEL_H
+        spanH = PANEL_H
 
-        sBorder = m.playerMenu.CreateChild("Poster")
-        sBorder.uri = "pkg:/images/ui/card_white.9.png"
-        sBorder.translation = [SUB_X - 2, PANEL_Y - 2]
-        sBorder.width = SUB_W + 4 : sBorder.height = spanH + 4
-        sBorder.blendColor = "0xFFFFFF38"
-
-        spanel = m.playerMenu.CreateChild("Poster")
-        spanel.uri = "pkg:/images/ui/card_white.9.png"
-        spanel.translation = [SUB_X, PANEL_Y]
-        spanel.width = SUB_W : spanel.height = spanH
-        spanel.blendColor = "0x101F38F2"
-
+        divider = m.playerMenu.CreateChild("Rectangle")
+        divider.translation = [SUB_X - Int(GAP_X / 2), PANEL_Y + 26]
+        divider.width = 2 : divider.height = spanH - 52
+        divider.color = "0x39BBFF66"
         sacc = m.playerMenu.CreateChild("Rectangle")
         sacc.translation = [SUB_X + 16, PANEL_Y + 34] : sacc.width = 4 : sacc.height = 40 : sacc.color = THEME_ACCENT_LT()
 
@@ -3617,7 +3596,7 @@ sub RenderPlayerMenu()
 
         for j = startS to lastS
             si = m.menuSubItems[j]
-            sy = PANEL_Y + 114 + (j - startS) * ROW_STEP
+            sy = PANEL_Y + 94 + (j - startS) * ROW_STEP
             sfoc = (j = m.menuSubCursor)
             sact = (si.active = true and si.pending <> true)
             sbg = m.playerMenu.CreateChild("Rectangle")
@@ -3662,12 +3641,12 @@ sub RenderTrackPanel()
         audioRows = GetSubListForMode("audio")
         captionRows = m.menuSubItems
     end if
-    visibleRows = audioRows.Count()
-    if captionRows.Count() > visibleRows then visibleRows = captionRows.Count()
-    if visibleRows > 6 then visibleRows = 6
-    if visibleRows < 1 then visibleRows = 1
-    panelHeight = 150 + visibleRows * 78
-    panelY = 64 + Int((726 - panelHeight) / 2)
+    panelHeight = 330
+    panelY = 450
+    divider = m.playerMenu.CreateChild("Rectangle")
+    divider.translation = [960, panelY + 30]
+    divider.width = 2 : divider.height = panelHeight - 60
+    divider.color = "0x39BBFF66"
     for each mode in ["audio", "subs"]
         columnX = 185
         title = "AUDIO"
@@ -3678,10 +3657,6 @@ sub RenderTrackPanel()
         activeColumn = m.menuSubMode = mode
         items = audioRows
         if mode = "subs" then items = captionRows
-        panel = m.playerMenu.CreateChild("Rectangle")
-        panel.translation = [columnX, panelY]
-        panel.width = 760 : panel.height = panelHeight
-        panel.color = "0x101F38FF"
         accent = m.playerMenu.CreateChild("Rectangle")
         accent.translation = [columnX + 24, panelY + 30]
         accent.width = 5 : accent.height = 40
@@ -3701,25 +3676,25 @@ sub RenderTrackPanel()
                 if items[i].active = true then cursor = i : exit for
             end for
         end if
-        first = cursor - 3
+        first = cursor - 1
         if first < 0 then first = 0
-        maxFirst = items.Count() - 6
+        maxFirst = items.Count() - 3
         if maxFirst < 0 then maxFirst = 0
         if first > maxFirst then first = maxFirst
-        last = first + 5
+        last = first + 2
         if last >= items.Count() then last = items.Count() - 1
         for j = first to last
             item = items[j]
-            y = panelY + 90 + (j - first) * 78
+            y = panelY + 70 + (j - first) * 68
             focused = activeColumn and j = cursor
             bg = m.playerMenu.CreateChild("Rectangle")
             bg.translation = [columnX + 24, y]
-            bg.width = 712 : bg.height = 68
+            bg.width = 712 : bg.height = 60
             bg.color = Tern(focused, "0x174D76FF", "0x081321FF")
             if focused
                 trackFrame = m.playerMenu.CreateChild("FocusFrame")
                 trackFrame.translation = [columnX + 20, y - 4]
-                trackFrame.frameWidth = 720 : trackFrame.frameHeight = 76
+                trackFrame.frameWidth = 720 : trackFrame.frameHeight = 68
             end if
             badge = ""
             if item.pending = true or item.kind = "pending"
@@ -3741,7 +3716,7 @@ sub RenderTrackPanel()
             label = m.playerMenu.CreateChild("Label")
             label.translation = [columnX + 45, y]
             label.width = Tern(badge <> "", 470, 670)
-            label.height = 68
+            label.height = 60
             label.font = FormatMenuText("", 23, focused)
             label.vertAlign = "center" : label.ellipsisText = "..."
             label.color = Tern(focused, "0xFFFFFFFF", "0xE2E8F0FF")
@@ -3750,12 +3725,12 @@ sub RenderTrackPanel()
             ' La evidencia no comparte el espacio del idioma ni el foco.
             if badge <> ""
                 badgeBg = m.playerMenu.CreateChild("Rectangle")
-                badgeBg.translation = [columnX + 540, y + 12]
+                badgeBg.translation = [columnX + 540, y + 8]
                 badgeBg.width = 172 : badgeBg.height = 44
                 badgeBg.color = Tern(focused, "0x101F38FF", "0x174D76FF")
                 badgeLabel = m.playerMenu.CreateChild("Label")
                 badgeLabel.translation = [columnX + 540, y]
-                badgeLabel.width = 172 : badgeLabel.height = 68
+                badgeLabel.width = 172 : badgeLabel.height = 60
                 badgeLabel.horizAlign = "center" : badgeLabel.vertAlign = "center"
                 badgeLabel.font = FormatMenuText("", 18, true)
                 badgeLabel.color = THEME_ACCENT_LT()
