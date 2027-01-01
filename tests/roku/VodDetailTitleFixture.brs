@@ -899,6 +899,7 @@ sub CheckTechnicalSeasonLabels()
     conflict = {name:"Serie sintética T1_99",episodeNumber:4,seasonNumber:1,contentId:"episode-d"}
     m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
     m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailLoading = false : m.vodErrorActive = false : m.vodSynopsisExpanded = false
     m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
     m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-one",episodes:[generated,coded,human,conflict]}]
     m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
