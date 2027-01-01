@@ -47,6 +47,22 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if CheckSettingsRail()
+        m.navIdx=5 : m.navCursor=5
+        m.top.settingsOverlayVisible=true
+        RenderRail()
+        check_value("Settings selected without catalog selection",true,m.navBgs[6].blendColor=THEME_ACCENT() and m.navBgs[5].blendColor="0x00000000")
+        check_value("Overlay never shows Home focus frame",true,not m.top.nodes.navFrame5.visible and not m.top.nodes.navFrame6.visible)
+        check_value("Overlay preserves catalog context",true,m.navIdx=5 and m.navCursor=5 and m.catIdx=2 and m.gridIdx=6 and m.rowOffset=1)
+        m.navCursor=3
+        RenderRail()
+        check_value("Rerender while overlay remains cannot select stale cursor",true,m.navBgs[6].blendColor=THEME_ACCENT() and m.navBgs[3].blendColor="0x00000000" and not m.top.nodes.navFrame3.visible)
+        m.top.settingsOverlayVisible=false
+        RenderRail()
+        check_value("Close restores section selection and actual cursor",true,m.navBgs[5].blendColor=THEME_ACCENT() and m.top.nodes.navFrame3.visible and m.navBgs[6].blendColor="0x00000000")
+        print "FAILURES=";m.failures
+        return
+    end if
     RenderRail()
     check_value("Visible navigation keeps original content origin",true,m.top.nodes.railBg.width=300 and m.content.translation[0]=300)
     Move("down")

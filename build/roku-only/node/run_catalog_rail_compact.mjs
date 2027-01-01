@@ -25,10 +25,10 @@ try {
     const routines=["RenderRail","Move","Select_","MoveBack","IsLiveSection","IsVodFavoriteShelf"];
     if(shelf) routines.push("ChooseCat","LoadItemsForCurrentCategory","LoadFavoriteShelf","IsCatAdult");
     const utility=shelf?[routine(readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8"),"SafeStr")]:[];
-    writeFileSync(script,[...routines.map(n=>routine(home,n).replaceAll("InStr(name,", "InStr(1,name,")),...utility,...constants,routine(theme,"ThemeScaledSize"),routine(theme,"TextW"),`function CheckFavoriteComposition() as Boolean\nreturn ${shelf}\nend function`,...["CatalogRailCompactFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
+    writeFileSync(script,[...routines.map(n=>routine(home,n).replaceAll("InStr(name,", "InStr(1,name,")),...utility,...constants,`function CheckSettingsRail() as Boolean\nreturn ${phase.startsWith("settings-")}\nend function`,routine(theme,"ThemeScaledSize"),routine(theme,"TextW"),`function CheckFavoriteComposition() as Boolean\nreturn ${shelf}\nend function`,...["CatalogRailCompactFixture.brs","check_value.brs"].map(n=>readFileSync(new URL("../../../tests/roku/"+n,import.meta.url),"utf8"))].join("\n"));
     const result=runDirectedBrs(brs,["-r",work,script],{encoding:"utf8",timeout:15000});
     assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
     process.stdout.write(result.stdout);
-    assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="shelf-green"?3:17);
-    assert.equal(result.stdout.match(/^FAIL /gm)?.length??0,0);
+    assert.equal(result.stdout.match(/^PASS /gm)?.length,phase==="settings-red"?2:phase==="settings-green"?5:phase==="shelf-green"?3:17);
+    assert.equal(result.stdout.match(/^FAIL /gm)?.length??0,phase==="settings-red"?3:0);
 } finally {rmSync(work,{recursive:true,force:true});}

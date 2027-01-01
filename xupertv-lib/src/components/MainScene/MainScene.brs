@@ -210,6 +210,7 @@ sub OnShowSettings(event as Object)
     m.top.showSettings = false
     if not CanOpenSceneOverlay(m.homeScreen, m.settingsScreen, m.debugScreen) then return
     m.homeScreen.CallFunc("RefreshHistoryScope", true)
+    m.homeScreen.settingsOverlayVisible = true
     ShowOverlayFromHome(m.homeScreen, m.settingsScreen)
 end sub
 sub OnSettingsAction(event as Object)
@@ -233,6 +234,7 @@ sub OnSettingsAction(event as Object)
         m.settingsScreen.CallFunc("ShowTemporaryCacheResult", result)
     else if action = "close"
         m.homeScreen.CallFunc("RefreshHistoryScope", true)
+        m.homeScreen.settingsOverlayVisible = false
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
         m.homeResumePending = ResumeDeferredHome(m.homeScreen, m.homeResumePending)
         m.homeScreen.CallFunc("ResumeHistoryArtwork")

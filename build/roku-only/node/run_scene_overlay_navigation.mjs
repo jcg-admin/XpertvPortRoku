@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(["red", "green", "reset-red", "reset-green"].includes(phase));
+assert.ok(["red", "green", "reset-red", "reset-green", "settings-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const name = "SceneOverlayNavigation.brs";
 const scene = readFileSync(sceneMember(source,"MainScene.brs"),"utf8");
@@ -31,6 +31,7 @@ try {
   const file = join(sandbox, "Scene.brs");
   writeFileSync(file, [
     ...bodies,
+    "function CheckSettingsOverlayRail() as Boolean\nreturn "+(phase==="settings-green")+"\nend function",
     "function CheckTechnicalResetFailure() as Boolean\nreturn "+phase.startsWith("reset-")+"\nend function",
     ...["SceneOverlayNavigationTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
@@ -42,7 +43,7 @@ try {
   process.stdout.write(run.stdout);
   const results = [...run.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)].map(
     ([, status, row]) => [status, JSON.parse(row).label]);
-  assert.equal(results.length, phase.startsWith("reset-")?26:21);
+  assert.equal(results.length, phase==="settings-green"?5:phase.startsWith("reset-")?26:21);
   const failed = results.filter(([status]) => status === "FAIL").map(([, label]) => label);
   const expected = phase === "reset-red"?[
     "Rejected technical reset keeps the owning Debug visible",
