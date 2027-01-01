@@ -4453,6 +4453,13 @@ sub RenderVodPlayableDetail(g as Object)
     meta.id = "vodDetailMetadata"
     meta.translation = [textX, 214] : meta.width = textWidth : meta.height = 38
     meta.text = VodSecondaryLine(item, data)
+    if m.vodDetailMode = "movie"
+        durationText = VodExplicitDurationLabel(data,item)
+        if durationText <> ""
+            if meta.text <> "" then meta.text += "  ·  "
+            meta.text += "Duración: " + durationText
+        end if
+    end if
     if leftInformation
         meta.wrap = true : meta.maxLines = 2 : meta.height = 48
     end if

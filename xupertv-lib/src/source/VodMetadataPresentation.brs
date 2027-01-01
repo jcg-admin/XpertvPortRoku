@@ -164,6 +164,38 @@ function VodDisplayGenres(primary as Dynamic, secondary as Dynamic) as String
     return ""
 end function
 
+function VodExplicitDurationLabel(primary as Dynamic, secondary as Dynamic) as String
+    ' Conserva únicamente duraciones con unidades reconocibles.
+    for each source in [primary, secondary]
+        if Type(source) = "roAssociativeArray"
+            for each field in ["duration","timeLen","totalTime","playTime","length"]
+                value = source[field]
+                if GetInterface(value,"ifString") <> invalid
+                    label = value.Trim()
+                    length = Len(label)
+                    if length = 5 or length = 8
+                        valid = true
+                        for index = 1 to length
+                            c = Mid(label,index,1)
+                            if index mod 3 = 0
+                                if c <> ":" then valid = false
+                            else if Instr(1,"0123456789",c) = 0
+                                valid = false
+                            end if
+                        end for
+                        first = Val(Left(label,2))
+                        second = Val(Mid(label,4,2))
+                        third = 0
+                        if length = 8 then third = Val(Right(label,2))
+                        if valid and first < 60 and second < 60 and third < 60 and first+second+third > 0 then return label
+                    end if
+                end if
+            end for
+        end if
+    end for
+    return ""
+end function
+
 function VodSecondaryLine(item as Object, data as Dynamic) as String
     out = ""
     year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear", "releaseTime"])

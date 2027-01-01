@@ -801,6 +801,21 @@ sub CheckCinematicMovie()
     m.watchRegistry.raw=FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90},{scope:scope,contentId:"movie",seriesId:"",position:91}])
     RenderVodDetail()
     check_value("Contradictory progress never displays continue or progress bar",true,FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodMovieResumeLabel")=invalid)
+    m.vodDetailItem.duration="02:08:00"
+    RenderVodDetail()
+    check_value("Explicit movie duration is displayed without foreign detail data",true,Instr(1,FixtureMovieNode("vodDetailMetadata").text,"02:08:00")>0)
+    m.vodDetailItem.duration="128:00"
+    RenderVodDetail()
+    check_value("Unexpected duration format is omitted",0,Instr(1,FixtureMovieNode("vodDetailMetadata").text,"128:00"))
+    m.vodDetailItem.duration="02:60:00"
+    RenderVodDetail()
+    check_value("Malformed duration components are omitted",0,Instr(1,FixtureMovieNode("vodDetailMetadata").text,"02:60:00"))
+    m.vodDetailItem.duration=180
+    RenderVodDetail()
+    check_value("Numeric duration remains omitted without units",0,Instr(1,FixtureMovieNode("vodDetailMetadata").text,"180"))
+    m.vodDetailItem.duration="12:34"
+    RenderVodDetail()
+    check_value("Explicit minutes and seconds are displayed",true,Instr(1,FixtureMovieNode("vodDetailMetadata").text,"12:34")>0)
     m.vodDetailItem.Delete("backdropUrl")
     m.vodDetailItem.posterUrl="https://fixture.invalid/portrait.jpg"
     RenderVodDetail()
