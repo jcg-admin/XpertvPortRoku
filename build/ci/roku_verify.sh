@@ -223,6 +223,7 @@ run_directed run_vod_watchdog mature-recovery-green
 run_directed run_vod_watchdog first-advance-green
 run_directed run_vod_resume_osd green
 run_directed run_vod_watchdog buffer-position-green
+run_directed run_vod_watchdog seek-before-buffer-green
 run_directed run_finite_seek observed-green
 run_directed run_playback_status_projection rebuffer-green
 run_directed run_video_position_owner persist-owner
@@ -324,6 +325,8 @@ run_directed run_vod_season_ids detail-inflight-green
 run_directed run_vod_detail_title green
 run_directed run_vod_detail_title episode-cards
 run_directed run_vod_detail_title detail-rail
+run_directed run_vod_detail_title episode-progress
+run_directed run_vod_detail_title cinematic-movie
 "$node" build/roku-only/run_vod_detail_owner_probe.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" direct-admission
 run_directed run_history_list_identity series-pair
@@ -414,6 +417,7 @@ run_directed run_dynamic_audio_inventory terminal-green
 run_directed run_vod_ts_audio_preference green
 run_directed run_native_audio_preference_entry green
 run_directed run_native_audio_preference_entry terminal-green
+run_directed run_native_audio_preference_entry numeric-green
 run_directed run_ts_audio_roster anchor-green
 run_directed run_terminal_video_renewal handoff
 run_directed run_terminal_video_renewal context
