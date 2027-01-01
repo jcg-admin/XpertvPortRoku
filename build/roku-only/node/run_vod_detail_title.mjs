@@ -62,9 +62,9 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
-  else if(seriesResume) assert.deepEqual(outcomes,Array(5).fill("PASS"));
+  else if(seriesResume) assert.deepEqual(outcomes,Array(6).fill("PASS"));
   else if(compactCards) assert.deepEqual(outcomes,Array(4).fill("PASS"));
-  else if(favoriteDetail) assert.deepEqual(outcomes,Array(15).fill("PASS"));
+  else if(favoriteDetail) assert.deepEqual(outcomes,Array(16).fill("PASS"));
   else if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
   else if(cinematic) assert.deepEqual(outcomes,Array(23).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));

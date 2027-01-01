@@ -4499,6 +4499,10 @@ sub RenderVodPlayableDetail(g as Object)
         resume = MovieDetailResume(item)
     end if
     m.vodMovieResumeOffer = resume
+    if m.vodDetailRegion = "favorite" and CurrentVodDetailFavorite() = invalid
+        m.vodDetailRegion = "play"
+        if resume <> invalid then m.vodDetailRegion = "restart"
+    end if
     if resume = invalid and m.vodDetailRegion = "restart" then m.vodDetailRegion = "play"
     if resume <> invalid
         if m.vodMovieResumeFocusInitialized <> true
@@ -4614,6 +4618,7 @@ sub RenderVodSeriesDetail(g as Object)
         readHint.text = "* Leer sinopsis" : readHint.font = ThemeFont(16, true) : readHint.color = THEME_ACCENT_LT()
     end if
     AddVodTechnicalTags(g, item, data, 410, 420)
+    if m.vodDetailRegion = "favorite" and CurrentVodDetailFavorite() = invalid then m.vodDetailRegion = "seasons"
     favoriteShown = false
     if m.favoritesScope <> invalid then favoriteShown = RenderVodDetailFavorite(g,layout.textX,466,48,48)
     watchRecords = []
@@ -4627,6 +4632,7 @@ sub RenderVodSeriesDetail(g as Object)
         end for
         m.vodSeriesResumeAction = CurrentSeriesResumeAction(watchRecords)
     end if
+    if m.vodSeriesResumeAction = invalid and m.vodDetailRegion = "series_resume" then m.vodDetailRegion = "seasons"
     if m.vodSeriesResumeAction <> invalid
         actionX = layout.textX
         if favoriteShown then actionX += 66
