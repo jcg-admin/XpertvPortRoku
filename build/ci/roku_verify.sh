@@ -327,6 +327,8 @@ run_directed run_vod_detail_title episode-cards
 run_directed run_vod_detail_title detail-rail
 run_directed run_vod_detail_title episode-progress
 run_directed run_vod_detail_title cinematic-movie
+run_directed run_vod_detail_title technical-season-labels
+run_directed run_vod_detail_title detail-favorites
 "$node" build/roku-only/run_vod_detail_owner_probe.mjs "$brs_cli" \
     "$work_native/source/components/HomeScreen/HomeScreen.brs" direct-admission
 run_directed run_history_list_identity series-pair
