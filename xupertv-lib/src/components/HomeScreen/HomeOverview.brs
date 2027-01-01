@@ -25,6 +25,23 @@ function HomeOverviewFilterAdmits(kind as String, item as Object) as Boolean
     return true
 end function
 
+function HomeOverviewProgress(item as Object, records as Object, scope as String) as Dynamic
+    if item._homeContinueScope <> scope or not IsWatchScope(scope) then return invalid
+    contentId = HomeHistoryVodContentId(item)
+    seriesId = HomeHistoryVodParent(item)
+    if contentId = "" or seriesId = invalid then return invalid
+    selected = invalid
+    for each record in records
+        if IsWatchProgressRecord(record) and record.scope = scope and record.contentId = contentId and record.seriesId = seriesId
+            if selected <> invalid then return invalid
+            selected = record
+        end if
+    end for
+    if selected = invalid then return invalid
+    if selected.completed = true or selected.duration = invalid or selected.position <> item._homeWatchPosition then return invalid
+    return {position:selected.position,duration:selected.duration}
+end function
+
 function BuildHomeOverviewRows() as Object
     scope = CurrentWatchScope()
     rows = []
@@ -52,7 +69,11 @@ function BuildHomeOverviewRows() as Object
         for each item in source.items
             key = HomeOverviewItemKey(source.kind,item)
             if key <> ""
-                if counts[key] = 1 and SafeStr(item.name).Trim() <> "" and HomeOverviewFilterAdmits(source.kind,item) then cards.Push({key:key,item:item})
+                if counts[key] = 1 and SafeStr(item.name).Trim() <> "" and HomeOverviewFilterAdmits(source.kind,item)
+                    card = {key:key,item:item}
+                    if source.kind = "continue" then card.progress = HomeOverviewProgress(item,progress,scope)
+                    cards.Push(card)
+                end if
             end if
             if cards.Count() >= 10 then exit for
         end for
@@ -291,6 +312,20 @@ sub RenderHomeOverview()
                 progress.text = "Continuar · "+elapsed
                 progress.translation = [10,artHeight+28] : progress.width = TILE_W()-20 : progress.height = 24
                 progress.font = ThemeFont(15,false) : progress.color = THEME_ACCENT_LT()
+                measurement = entry.card.progress
+                if measurement <> invalid
+                    track = tile.CreateChild("Rectangle")
+                    track.id = "homeOverviewProgressTrack"
+                    track.translation = [0,artHeight-6]
+                    track.width = TILE_W() : track.height = 6
+                    track.color = THEME_SURFACE()
+                    fill = tile.CreateChild("Rectangle")
+                    fill.id = "homeOverviewProgressFill"
+                    fill.translation = [0,artHeight-6]
+                    fill.width = Int(TILE_W()*CDbl(measurement.position)/CDbl(measurement.duration))
+                    fill.height = 6
+                    fill.color = THEME_ACCENT_LT()
+                end if
             end if
             frame = tile.CreateChild("FocusFrame")
             frame.translation = [-4,-4]
