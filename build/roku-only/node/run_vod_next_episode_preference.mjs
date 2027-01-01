@@ -22,6 +22,6 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS /gm)?.length,13);
+  assert.equal(result.stdout.match(/^PASS /gm)?.length,14);
   assert.doesNotMatch(result.stdout,/^FAIL /m);
 } finally {rmSync(dir,{recursive:true,force:true});}
