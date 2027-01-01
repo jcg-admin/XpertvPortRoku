@@ -141,6 +141,9 @@ sub ApplySubChoice(it as Object)
     end if
     selectedIndex = it.idx
     if m.osdMode = "vod" and it.kind = "srt"
+        if m.vodPlaybackCatalogContext <> invalid
+            if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+        end if
         ' Una fila de otro título no es dueña de la pista ni del Video actual.
         idxType = LCase(Type(it.idx))
         if idxType <> "integer" and idxType <> "roint" and idxType <> "rointeger" and idxType <> "longinteger" and idxType <> "rolonginteger" then return

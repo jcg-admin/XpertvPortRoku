@@ -124,6 +124,9 @@ sub SubOff()
     m.subGroup.visible = false
 end sub
 sub LoadSub(url as String, durable = false as Boolean)
+    if m.osdMode = "vod" and m.vodPlaybackCatalogContext <> invalid
+        if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+    end if
     SubOff()
     if url = "" then return
     if m.vodWatchAttemptScope <> invalid then RememberExternalSubtitleResource(url,durable)
@@ -161,6 +164,16 @@ sub OnSrtParsed(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.isSameNode(m.srtTask) then return
+    ' La descarga pertenece al contexto técnico aunque no exista
+    ' un ámbito de persistencia local para recordar su idioma.
+    if m.osdMode = "vod" and m.vodPlaybackCatalogContext <> invalid
+        if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext()
+            m.subLangIdx = -1
+            SubOff()
+            if m.menuOpen = true then RenderPlayerMenu()
+            return
+        end if
+    end if
     external = m.externalSubtitleRequest
     if external <> invalid
         revokedMode = external.durable = true and m.video <> invalid
