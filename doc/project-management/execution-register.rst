@@ -3151,3 +3151,13 @@ El siguiente corte incorpora la corrección del oráculo 3c9bcc95,
 los modos de índices 8ce784a3 y la lectura de Ajustes dea1b268.
 Se requiere verificación integral exacta antes de construir otro
 candidato. Mantener 2.0.106 reservado y no modificar su evidencia.
+
+Entrega técnica de LAB-0064
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección recibió el candidato técnico 2.0.107 del corte 7e465161.
+Se verificaron el ZIP y recibo reproducibles, la biblioteca embebida y
+los controles locales; la evidencia se conserva en custodia privada.
+Git y la CI hospedada no se publicaron. La instalación, cualificación
+física, aceptación y promoción siguen separadas. El siguiente corte
+continúa pistas, Historial, Ajustes y gobernanza sin alterar el anterior.

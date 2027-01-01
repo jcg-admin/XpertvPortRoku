@@ -4786,3 +4786,17 @@ El cambio 2db8ac5d rechaza acciones manuales de audio y subtítulos VOD
 cuando el renderer pertenece a un contexto técnico retirado. Se conservan
 Live y el acceso directo sin ámbito local. RED 47/5, GREEN 52/52 y 200
 controles vecinos separados. No acredita audibilidad ni visibilidad física.
+
+Cualificación pendiente del candidato técnico anterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0064 / 2.0.107 se construyó desde
+7e465161cdb07223e896244096a57547519614dd. Dos construcciones privadas
+del Modelo B y sus recibos fueron idénticos. SHA-256 del ZIP:
+7b7630a94d9744a70a44f2914f1a5617c2282bd0aed775ff650d63bae172d859.
+
+La verificación pública pasó; la campaña Roku local completó 315 fases
+y el replay histórico separado 362/362. La revisión técnica no equivale
+a cualificación física ni autorización de instalación o promoción.
+Mantener PHYSICAL_QUALIFICATION_PENDING para la experiencia real.
+El corte posterior no modifica el artefacto anterior.
