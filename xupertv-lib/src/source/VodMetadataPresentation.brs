@@ -221,16 +221,40 @@ function CanonicalVodNumber(text as String) as String
     return text
 end function
 
+function VodSeriesTitleWithoutTechnicalSeason(title as String, seasonNumber as String) as String
+    season = CanonicalVodNumber(seasonNumber)
+    if season = "" then return title
+    text = title.Trim()
+    words = text.Split(" ")
+    if words.Count() < 2 then return title
+    suffix = words.Peek()
+    if Len(suffix) < 2 or LCase(Left(suffix, 1)) <> "t" then return title
+    if CanonicalVodNumber(Mid(suffix, 2)) <> season then return title
+    return Left(text, Len(text) - Len(suffix)).Trim()
+end function
+
 function IsGeneratedVodEpisodeTitle(text as String, seriesTitle as String, seasonNumber as String, episodeNumber as String) as Boolean
     if seriesTitle = "" or seriesTitle = "Sin título" then return false
     season = CanonicalVodNumber(seasonNumber)
     episode = CanonicalVodNumber(episodeNumber)
     if season = "" or episode = "" then return false
-    prefix = seriesTitle + " T"
-    if Left(text, Len(prefix)) <> prefix then return false
-    parts = Mid(text, Len(prefix) + 1).Split("_")
-    if parts.Count() <> 2 then return false
-    return CanonicalVodNumber(parts[0]) = season and CanonicalVodNumber(parts[1]) = episode
+    ' Sólo normalizar el código completo corroborado por la ficha. Un
+    ' título de serie puede incluir ya el mismo sufijo técnico de temporada.
+    prefixes = ["", seriesTitle.Trim() + " "]
+    base = VodSeriesTitleWithoutTechnicalSeason(seriesTitle, season)
+    if base <> seriesTitle and base <> "" then prefixes.Push(base + " ")
+    for each prefix in prefixes
+        if Left(text, Len(prefix)) = prefix
+            code = Mid(text, Len(prefix) + 1)
+            if Len(code) > 1 and LCase(Left(code, 1)) = "t"
+                parts = Mid(code, 2).Split("_")
+                if parts.Count() = 2
+                    if CanonicalVodNumber(parts[0]) = season and CanonicalVodNumber(parts[1]) = episode then return true
+                end if
+            end if
+        end if
+    end for
+    return false
 end function
 
 function VodSeriesHeading(item as Object, detail as Dynamic) as String
@@ -240,5 +264,5 @@ function VodSeriesHeading(item as Object, detail as Dynamic) as String
     for each suffix in [" - Temporada " + number, " Temporada " + number]
         if Len(title) > Len(suffix) and Right(title, Len(suffix)) = suffix then return Left(title, Len(title) - Len(suffix)).Trim()
     end for
-    return title
+    return VodSeriesTitleWithoutTechnicalSeason(title, number)
 end function
