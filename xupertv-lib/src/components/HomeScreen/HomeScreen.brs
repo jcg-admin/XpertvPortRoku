@@ -4672,11 +4672,21 @@ sub RenderVodSeriesDetail(g as Object)
         label.text = epName : label.font = ThemeFont(17,focused) : label.color = "0xFFFFFFFF"
         label.wrap = true : label.maxLines = 2 : label.ellipsisText = "..."
         if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
-            watchPosition = FindVodWatchPosition(watchRecords, SafeStr(ep.contentId), watchSeasonId)
-            if watchPosition <> invalid
+            progress = VodEpisodeWatchPresentation(watchRecords, SafeStr(ep.contentId), watchSeasonId)
+            if progress <> invalid
                 marker = g.CreateChild("Label")
                 marker.translation = [x+10,y+236] : marker.width = 174 : marker.height = 24
-                marker.text = "Continuar viendo" : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
+                marker.text = progress.label : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
+                if progress.fraction <> invalid
+                    track = g.CreateChild("Rectangle")
+                    track.id = "episodeProgressTrack" + i.ToStr()
+                    track.translation = [x+10,y+174] : track.width = card.artWidth : track.height = 4
+                    track.color = "0x334B66FF"
+                    fill = g.CreateChild("Rectangle")
+                    fill.id = "episodeProgressFill" + i.ToStr()
+                    fill.translation = track.translation : fill.width = Int(card.artWidth * progress.fraction) : fill.height = 4
+                    fill.color = THEME_ACCENT()
+                end if
             end if
         end if
         codec = VodCodecForItem(ep)
