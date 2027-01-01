@@ -72,27 +72,33 @@ sub Main()
     m.menuCursor=0 : m.menuSubCursor=0 : m.menuSubMode=""
     m.subtitleRosterReads=0
     RenderPlayerMenu()
-    ' MAIN centered panel x=555 y=300, first row x=581 y=414.
-    check_value("Main menu has one rectangular focus outline",true,FocusMatches(577,410,766,74))
+    ' Integrated dock x=555 y=450, first row starts y=544.
+    check_value("Main menu has one rectangular focus outline",true,FocusMatches(577,540,766,58))
     check_value("Former rounded focus indicator not present",false,OldPillFocusPresent())
     m.menuCursor=1
     RenderPlayerMenu()
-    check_value("Moving main selection replaces the single outline",true,FocusMatches(577,484,766,74))
+    check_value("Moving main selection replaces the single outline",true,FocusMatches(577,596,766,58))
     m.menuSubMode="screen" : m.menuSubCursor=1
     RenderPlayerMenu()
     ' Combined panels start x=248, sub starts x=1082.
-    check_value("Submenu receives the only focus outline",true,FocusMatches(1102,484,550,74))
+    check_value("Submenu receives the only focus outline",true,FocusMatches(1102,596,550,58))
     check_value("Active track label independent of focused submenu row",true,HasMenuLabel("Activa: Completa") and HasMenuLabel("Original") and m.menuCursor=1 and m.menuSubCursor=1)
     check_value("No rounded outline survives submenu rebuild",false,OldPillFocusPresent())
     m.osdMode="vod" : m.menuSubMode="audio" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,438,720,76))
+    check_value("VOD audio panel focuses only selected row",true,FocusMatches(205,584,720,68))
     check_value("Audio active badge remains a separate confirmed label",true,HasMenuLabel("ACTIVA") and HasMenuLabel("Inglés"))
     m.menuSubMode="subs" : m.menuSubCursor=1
     RenderPlayerMenu()
-    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,438,720,76))
+    check_value("VOD subtitle panel moves unique outline between columns",true,FocusMatches(995,584,720,68))
     check_value("Subtitle active/off labels and roster ownership remain unchanged",true,HasMenuLabel("APAGADOS") and m.subtitleRosterReads=1 and m.menuSubCursor=1)
-    if CheckMenuGeometry() then CheckMenuSafeArea()
+    if CheckMenuGeometry()
+        CheckMenuSafeArea()
+        m.menuSubMode="" : RenderPlayerMenu()
+        check_value("VOD options use an integrated lower band",true,IntegratedMenuSurface())
+        m.menuSubMode="audio" : RenderPlayerMenu()
+        check_value("Track options share the integrated lower band without floating cards",true,IntegratedMenuSurface())
+    end if
     m.menuOpen=false
     RenderPlayerMenu()
     check_value("Closing menu removes all visual focus nodes",true,not m.playerMenu.visible and VisibleMenuFrames().Count()=0 and m.playerMenu.children.Count()=0)
@@ -136,3 +142,19 @@ sub CheckMenuSafeArea()
     RenderPlayerMenu()
     check_value("Quality submenu closes when alternatives disappear", true, m.menuSubMode="" and VisibleMenuFrames().Count()=1)
 end sub
+
+function IntegratedMenuSurface() as Boolean
+    surfaces=0
+    for each child in m.playerMenu.children
+        if child.kind="Poster" and child.uri="pkg:/images/ui/card_white.9.png" then return false
+        if child.kind="Rectangle" and child.width=1920 and child.height=340 and child.translation[1]=450
+            if child.color="0x08132199" then return false
+            surfaces++
+        end if
+        if child.kind="Rectangle" and child.width=760 and child.color="0x101F38FF" then return false
+    end for
+    for each child in m.playerMenu.children
+        if child.translation=invalid or child.translation[1]<450 then return false
+    end for
+    return surfaces=1 and VisibleMenuFrames().Count()=1 and MenuLeavesCaptionArea()
+end function
