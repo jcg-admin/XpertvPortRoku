@@ -140,7 +140,7 @@ try {
   if (recoveryCaptions) expected.push("PASS",phase === "recovery-captions-red" ? "FAIL" : "PASS","PASS","PASS","PASS");
   if (mature) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS")));
   if (menuProjection) expected.push(phase === "menu-projection-red" ? "FAIL" : "PASS");
-  if (seekBeforeBuffer) expected.push(...Array(8).fill("PASS"));
+  if (seekBeforeBuffer) expected.push(...Array(14).fill("PASS"));
   if (firstAdvance) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS"] : Array(7).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;

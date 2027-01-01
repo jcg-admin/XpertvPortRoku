@@ -5,6 +5,7 @@ sub init()
     m.playerMenu  = m.top.FindNode("playerMenu")
     m.spinner     = m.top.FindNode("spinner")
     m.playbackStatus = m.top.FindNode("playbackStatus")
+    m.vodBufferingLabel = m.top.FindNode("vodBufferingLabel")
     m.osd         = m.top.FindNode("osd")
     m.liveOsd     = m.top.FindNode("liveOsd")
     m.liveNavigationHints = m.top.FindNode("liveNavigationHints")
@@ -1547,6 +1548,7 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
     m.audioFormatHasNoticeEpoch = false
     m.videoFormatHasNoticeEpoch = false
     m.positionHasNoticeEpoch = false
+    m.videoBufferingHasNoticeEpoch = false
     if hasEpoch
         m.availableSubtitleTracksHasNoticeEpoch = renderer.ObserveField("availableSubtitleTracks", "OnCaptionProjectionChanged", ["playbackNoticeEpoch"])
         m.currentSubtitleTrackHasNoticeEpoch = renderer.ObserveField("currentSubtitleTrack", "OnCaptionProjectionChanged", ["playbackNoticeEpoch"])
@@ -1556,6 +1558,7 @@ function ObserveVideoRenderer(renderer as Object, requireState = false as Boolea
         m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
         m.audioFormatHasNoticeEpoch = renderer.ObserveField("audioFormat", "OnAudioFormat", ["playbackNoticeEpoch"])
         m.positionHasNoticeEpoch = renderer.ObserveField("position", "OnPosition", ["playbackNoticeEpoch"])
+        if renderer.HasField("bufferingStatus") then m.videoBufferingHasNoticeEpoch = renderer.ObserveField("bufferingStatus", "OnVideoBufferingStatus", ["playbackNoticeEpoch"])
     end if
     if m.positionHasNoticeEpoch <> true then renderer.ObserveField("position", "OnPosition")
     if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
@@ -1589,10 +1592,12 @@ function RenewTerminalVodRenderer() as Boolean
     ' La sustitución sólo toma posesión si puede informar su estado.
     if not ObserveVideoRenderer(replacement, true) then return false
     m.video = invalid
+    if previous.HasField("bufferingStatus") then previous.UnobserveField("bufferingStatus")
     for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack", "availableSubtitleTracks", "currentSubtitleTrack", "globalCaptionMode"]
         previous.UnobserveField(field)
     end for
     if not m.videoFrame.ReplaceChild(replacement, index)
+        if replacement.HasField("bufferingStatus") then replacement.UnobserveField("bufferingStatus")
         for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks", "currentAudioTrack", "availableSubtitleTracks", "currentSubtitleTrack", "globalCaptionMode"]
             replacement.UnobserveField(field)
         end for
@@ -1718,7 +1723,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.currentAudioTrackHasNoticeEpoch = true or m.availableSubtitleTracksHasNoticeEpoch = true or m.currentSubtitleTrackHasNoticeEpoch = true or m.globalCaptionModeHasNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.currentAudioTrackHasNoticeEpoch = true or m.availableSubtitleTracksHasNoticeEpoch = true or m.currentSubtitleTrackHasNoticeEpoch = true or m.globalCaptionModeHasNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true or m.videoBufferingHasNoticeEpoch = true
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
@@ -2249,6 +2254,7 @@ sub OnPosition(event as Object)
             now = CreateObject("roDateTime").AsSeconds()
             arrived = false
             if Abs(posn - pending.target) <= 2
+                if pending.target = pending.origin and posn = pending.origin then arrived = true
                 if pending.target > pending.origin and posn > pending.origin then arrived = true
                 if pending.target < pending.origin and posn < pending.origin then arrived = true
             end if
@@ -2338,7 +2344,11 @@ sub OnPosition(event as Object)
                     nearTarget = Abs(posn - m.vodRebufferSeekTarget) <= 2
                     origin = m.vodRebufferPosition
                     if origin <> invalid
-                        if m.vodRebufferSeekTarget < origin
+                        if m.vodRebufferSeekTarget = origin
+                            ' Una inversión del seek puede volver al origen.
+                            ' Conservar sólo la llegada exacta como referencia.
+                            nearTarget = posn = origin
+                        else if m.vodRebufferSeekTarget < origin
                             nearTarget = nearTarget and posn < origin
                         else
                             nearTarget = nearTarget and posn > origin

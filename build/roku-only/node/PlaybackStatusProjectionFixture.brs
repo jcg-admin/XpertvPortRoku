@@ -49,6 +49,7 @@ sub Main()
     if CheckMenuOverlay() then CheckMenuOwnsForeground()
     if CheckForegroundOwner() then CheckBothStatusLayersHonorMenu()
     if CheckEstablishedRebuffer() then CheckOwnedRebufferPresentation()
+    if CheckBufferingPercentage() then CheckOwnedBufferingPercentage()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -177,3 +178,102 @@ sub CheckOwnedRebufferPresentation()
     m.osdMode = "live"
     CheckProjection("buffering", "Cargando contenido…", true)
 end sub
+
+function BufferNode() as Object
+    return m.node
+end function
+function BufferInfo() as Object
+    return {playbacknoticeepoch:m.epoch}
+end function
+function BufferData() as Dynamic
+    return m.data
+end function
+function SameBufferNode(node as Object) as Boolean
+    return m.identity = node.identity
+end function
+sub BufferNotice(value as Dynamic, epoch as Integer, sender = invalid as Dynamic)
+    if sender = invalid then sender = m.video
+    OnVideoBufferingStatus({node:sender,epoch:epoch,data:value,GetRoSGNode:BufferNode,GetInfo:BufferInfo,GetData:BufferData})
+end sub
+sub CheckOwnedBufferingPercentage()
+    m.top.displayMode = "fullscreen"
+    m.top.vodContentId = "title"
+    m.top.vodSeriesContentId = ""
+    m.top.statusMessage = ""
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.vodSourceInstalled = true
+    m.rendererVodTitle = "title"
+    m.rendererVodSeries = ""
+    m.vodGen = 7
+    m.audioMenuPlaybackSerial = 4
+    m.video = {identity:"new",IsSameNode:SameBufferNode,playbackNoticeEpoch:9,state:"buffering",content:{},bufferingStatus:{percentage:42}}
+    m.videoBufferingHasNoticeEpoch = true
+    m.vodBufferingLabel = {visible:false,text:""}
+    m.menuOpen = false
+    SetPlaybackUiState("buffering")
+    check_value("Buffering without owned percentage is generic", "Cargando contenido…", m.playbackStatus.message)
+    BufferNotice({percentage:42},9)
+    check_value("Native integer labels buffering phase not playback position", "Cargando contenido… 42%", m.playbackStatus.message)
+    m.video.bufferingStatus = {percentage:0}
+    BufferNotice({percentage:0},9)
+    check_value("Zero is a valid native percentage", "Cargando contenido… 0%", m.playbackStatus.message)
+    m.video.bufferingStatus = {percentage:81}
+    BufferNotice({percentage:81},8)
+    check_value("Old epoch cannot project a new percentage", "Cargando contenido… 0%", m.playbackStatus.message)
+    BufferNotice({percentage:81},9,{identity:"retired",IsSameNode:SameBufferNode})
+    check_value("Foreign renderer cannot project a new percentage", "Cargando contenido… 0%", m.playbackStatus.message)
+    m.video.bufferingStatus = {percentage:101}
+    BufferNotice({percentage:101},9)
+    check_value("Out-of-range percentage restores generic status", "Cargando contenido…", m.playbackStatus.message)
+    m.video.bufferingStatus = {percentage:"42"}
+    BufferNotice({percentage:"42"},9)
+    check_value("Text percentage cannot be coerced", "Cargando contenido…", m.playbackStatus.message)
+    m.video.bufferingStatus = {percentage:55}
+    m.vodWatchTimer = {vodGeneration:7,playbackAttempt:4,watchKind:"buffering"}
+    m.vodRebufferSeekTarget = 60
+    m.vodRetryProgress = {generation:7,attempt:4,position:30,contentId:"title",seriesId:""}
+    BufferNotice({percentage:55},9)
+    check_value("Established seek displays only discrete native loading label", true, m.vodBufferingLabel.visible and m.vodBufferingLabel.text = "Carga 55%" and not m.playbackStatus.visible and m.playbackStatus.hint = "")
+    m.menuOpen = true
+    SetPlaybackUiState("buffering")
+    check_value("Menu hides loading evidence without taking playback ownership", true, not m.vodBufferingLabel.visible and not m.playbackStatus.visible)
+    m.menuOpen = false
+    m.audioMenuPlaybackSerial++
+    SetPlaybackUiState("buffering")
+    check_value("New attempt cannot inherit buffered percentage", true, not m.vodBufferingLabel.visible and m.playbackStatus.message = "Cargando contenido…")
+    m.videoBufferingHasNoticeEpoch = false
+    BufferNotice({percentage:55},9)
+    check_value("Legacy observer without epoch never projects percentage", "Cargando contenido…", m.playbackStatus.message)
+    m.videoBufferingHasNoticeEpoch = true
+    m.video.bufferingStatus = {percentage:55}
+    BufferNotice({percentage:55},9)
+    m.video.bufferingStatus = invalid
+    BufferNotice(invalid,9)
+    check_value("Invalid completion report clears previously owned percentage", "Cargando contenido…", m.playbackStatus.message)
+    m.video.state = "playing"
+    SetPlaybackUiState("playing")
+    check_value("Completion clears loading label and spinner", true, not m.vodBufferingLabel.visible and not m.spinner.visible and m.playbackStatus.message = "")
+    renderer = {playbackNoticeEpoch:9,bufferingStatus:invalid,HasField:BufferHasField,ObserveField:BufferObserve,observed:{},rejected:false}
+    check_value("Optional buffering observer wires contextual field", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = true and renderer.observed.bufferingStatus = "context")
+    renderer.rejected = true
+    renderer.observed = {}
+    check_value("Rejected buffering observer never uses legacy fallback", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = false and renderer.observed.bufferingStatus = "rejected")
+    renderer.Delete("bufferingStatus")
+    renderer.observed = {}
+    check_value("Absent buffering field does not block renderer state", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = false and renderer.observed.bufferingStatus = invalid)
+    check_value("Observer rejection leaves renderer state contextual", true, m.videoStateHasNoticeEpoch = true and renderer.observed.state = "context")
+end sub
+
+function BufferHasField(key as String) as Boolean
+    return m.DoesExist(key)
+end function
+function BufferObserve(field as String, callback as String, context = invalid as Dynamic) as Boolean
+    if field = "bufferingStatus" and m.rejected
+        m.observed[field] = "rejected"
+        return false
+    end if
+    m.observed[field] = "legacy"
+    if context <> invalid then m.observed[field] = "context"
+    return true
+end function
