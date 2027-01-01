@@ -31,7 +31,7 @@ function SafeStr(value as Dynamic) as String
 end function
 
 function MakeEvent(sender as Object, value as Dynamic) as Object
-    return {sender:sender, value:value, GetRoSGNode:EventNode, GetData:EventValue}
+    return {sender:sender, value:value, GetRoSGNode:EventNode, GetData:EventValue, GetField:CloseEventField}
 end function
 
 sub Main()
@@ -179,4 +179,8 @@ end sub
 
 function IsLiveSection(section as String) as Boolean
     return false
+end function
+
+function CloseEventField() as String
+    return "wasClosed"
 end function
