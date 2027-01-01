@@ -250,6 +250,10 @@ function IsGeneratedVodEpisodeTitle(text as String, seriesTitle as String, seaso
                 parts = Mid(code, 2).Split("_")
                 if parts.Count() = 2
                     if CanonicalVodNumber(parts[0]) = season and CanonicalVodNumber(parts[1]) = episode then return true
+                else if parts.Count() = 1 and prefix <> ""
+                    ' Algunos capítulos repiten sólo el nombre padre y su
+                    ' temporada. El número de episodio ya debe estar acreditado.
+                    if CanonicalVodNumber(parts[0]) = season then return true
                 end if
             end if
         end if
