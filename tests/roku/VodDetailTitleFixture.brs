@@ -1,5 +1,10 @@
 sub Main()
     m.failures = 0
+    if IncludeTechnicalSeasonLabels()
+        CheckTechnicalSeasonLabels()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeEpisodeProgressCards()
         CheckEpisodeProgressCards()
         print "FAILURES=";m.failures
@@ -795,4 +800,42 @@ sub CheckCinematicMovie()
     RenderVodDetail()
     check_value("Retained mini preserves aperture without backdrop or durable choice",true,FixtureMovieNode("vodCinematicBackdrop")=invalid and FixtureMovieNode("vodMovieProgress")=invalid)
     m.vodRetainedDetail=invalid
+end sub
+
+sub CheckTechnicalSeasonLabels()
+    series = {name:"Serie sintética T1",contentId:"series"}
+    generated = {name:"Serie sintética T1_1",episodeNumber:1,seasonNumber:1,contentId:"episode-a"}
+    coded = {name:"T1_2",episodeNumber:2,seasonNumber:1,contentId:"episode-b"}
+    human = {name:"Serie sintética T1_3",title:"La llegada",episodeNumber:3,seasonNumber:1,contentId:"episode-c"}
+    conflict = {name:"Serie sintética T1_99",episodeNumber:4,seasonNumber:1,contentId:"episode-d"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid : m.vodDetailSeriesData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{key:"1",name:"Temporada 1",seasonId:"season-one",episodes:[generated,coded,human,conflict]}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    labels = {}
+    for each child in m.vodDetailOverlay.children
+        if child.text <> invalid then labels[SafeStr(child.text)] = true
+    end for
+    check_value("Season-coded series heading does not repeat on every episode", true, labels.DoesExist("Episodio 1") and not labels.DoesExist("E1  ·  Serie sintética T1_1"))
+    check_value("Standalone corroborated season code is not a descriptive title", true, labels.DoesExist("Episodio 2") and not labels.DoesExist("E2  ·  T1_2"))
+    check_value("Descriptive alias survives generated name with season suffix", true, labels.DoesExist("E3  ·  La llegada"))
+    check_value("Conflicting index remains as delivered", true, labels.DoesExist("E4  ·  Serie sintética T1_99"))
+    repeated = {name:"Serie sintética T1",episodeNumber:1,seasonNumber:1,contentId:"episode-a"}
+    m.vodDetailSeasons[0].episodes[0] = repeated
+    RenderVodDetail()
+    repeatedLabels = {}
+    for each child in m.vodDetailOverlay.children
+        if child.text <> invalid then repeatedLabels[SafeStr(child.text)] = true
+    end for
+    check_value("Repeated exact series and season becomes independently numbered episode", true, repeatedLabels.DoesExist("Episodio 1") and not repeatedLabels.DoesExist("E1  ·  Serie sintética T1"))
+    check_value("Repeated season label does not override human chapter alias", "La llegada", VodDetailTitle({name:"Serie sintética T1",title:"La llegada",contentId:"episode-a"},invalid,"Episodio 1","Serie sintética T1","1","1"))
+    check_value("Bare series, standalone season and contradictory season remain intact", true, not IsGeneratedVodEpisodeTitle("Serie sintética","Serie sintética","1","1") and not IsGeneratedVodEpisodeTitle("T1","Serie sintética","1","1") and not IsGeneratedVodEpisodeTitle("Serie sintética T2","Serie sintética","1","1") and not IsGeneratedVodEpisodeTitle("Otra serie T1","Serie sintética","1","1") and not IsGeneratedVodEpisodeTitle("Serie sintética T1","Serie sintética","1",""))
+    m.vodDetailOverlay.children = []
+    OpenVodEpisodeDetail(generated)
+    check_value("Simplified detail retains exact selected episode and parent", true, FixtureDetailText("title") = "Episodio 1" and m.vodDetailItem.contentId = "episode-a" and m.vodEpisodeParentId = "season-one")
+    check_value("Corroborated zero padded season heading strips technical suffix", "Serie sintética", VodSeriesHeading({name:"Serie sintética T01",seasonNumber:1},invalid))
+    check_value("Different or unknown season heading is not silently normalized", true, VodSeriesHeading({name:"Serie sintética T2",seasonNumber:1},invalid) = "Serie sintética T2" and VodSeriesHeading({name:"Serie sintética T1"},invalid) = "Serie sintética T1")
+    check_value("Descriptive, foreign and uncorroborated names remain intact", true, not IsGeneratedVodEpisodeTitle("Serie sintética T1_1 El inicio","Serie sintética T1","1","1") and not IsGeneratedVodEpisodeTitle("Otra serie T1_1","Serie sintética T1","1","1") and not IsGeneratedVodEpisodeTitle("T1_1","Serie sintética T1","1",""))
 end sub
