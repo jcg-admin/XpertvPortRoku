@@ -2,6 +2,9 @@ function CurrentWatchScope() as Dynamic
     if m.foreign then return "v1:"+String(64,"b")
     return "v1:"+String(64,"a")
 end function
+function CurrentPortalCatalogContext() as Dynamic
+    return m.providerContext
+end function
 function FakeWatchRegistry() as Object
     return m.registry
 end function
@@ -66,6 +69,8 @@ end function
 sub Setup()
     m.foreign=false
     m.vodWatchAttemptScope=CurrentWatchScope()
+    m.providerContext="provider-a"
+    m.vodPlaybackCatalogContext=m.providerContext
     m.osdMode="vod"
     m.vodPlaybackState="PLAYBACK_PLAYING"
     m.vodSourceInstalled=true
@@ -259,6 +264,7 @@ sub Main()
     row=ParseJson(m.registry.raw)[0]
     check_value("Revoked Off is not written",true,row.subtitleMode=invalid)
     CheckExternalWatchLanguage()
+    CheckTechnicalTrackContext()
     boxed=CreateObject("roInt")
     boxed.SetInt(100)
     check_value("Owned native boxed integer duration is accepted",100,WatchNativeDuration(boxed))
@@ -382,4 +388,58 @@ sub CheckExternalWatchLanguage()
     check_value("Turning system captions Off later does not retry the automatic overlay",true,m.srtTask=invalid and m.subLangIdx=-1)
     projected=ProjectWatchRecord({scope:CurrentWatchScope(),contentId:"title",seriesId:"series",position:31,subtitleMode:"external",subtitleLanguage:"und-us"})
     check_value("Undetermined language never becomes an external preference",true,projected.subtitleMode=invalid and projected.subtitleLanguage=invalid)
+end sub
+
+sub CheckTechnicalTrackContext()
+    Setup()
+    m.registry.raw=""
+    ChooseEnglish()
+    ConfirmEnglish()
+    SaveAdvance()
+    saved=m.registry.raw
+    Setup()
+    RestoreInventory()
+    m.providerContext="provider-b"
+    OnAvailableAudioTracks(Notice("availableAudioTracks",3))
+    OnCaptionProjectionChanged(Notice("availableSubtitleTracks",3))
+    check_value("Retired technical context cannot restore native tracks in same scope",true,m.video.audioTrack="new-es" and m.video.subtitleTrack="new-es-cc")
+    Setup()
+    RestoreInventory()
+    m.vodPlaybackCatalogContext=invalid
+    OnAvailableAudioTracks(Notice("availableAudioTracks",3))
+    OnCaptionProjectionChanged(Notice("availableSubtitleTracks",3))
+    check_value("Missing technical owner cannot restore durable tracks",true,m.video.audioTrack="new-es" and m.video.subtitleTrack="new-es-cc")
+    Setup()
+    RestoreInventory()
+    m.providerContext="provider-b"
+    m.vodPlaybackCatalogContext="provider-b"
+    OnAvailableAudioTracks(Notice("availableAudioTracks",3))
+    OnCaptionProjectionChanged(Notice("availableSubtitleTracks",3))
+    check_value("Fresh technical session with same scope restores durable languages",true,m.video.audioTrack="new-en" and m.video.subtitleTrack="new-en-cc")
+    Setup()
+    m.registry.raw=""
+    ChooseEnglish()
+    ConfirmEnglish()
+    m.providerContext="provider-b"
+    SaveAdvance()
+    row=ParseJson(m.registry.raw)[0]
+    check_value("Retired technical context cannot persist a track selection",true,row.audioLanguage=invalid and row.subtitleMode=invalid)
+    Setup()
+    m.registry.raw=""
+    url="https://fixture.invalid/srt"
+    ExternalRoster(url)
+    ChooseExternal(url)
+    pending=m.srtTask
+    m.providerContext="provider-b"
+    PublishExternal(pending)
+    check_value("Late SRT completion is retired by technical context replacement",true,m.srtTask=invalid and m.subCues.Count()=0 and not m.subGroup.visible)
+    Setup()
+    m.registry.raw=saved
+    ChooseEnglish()
+    m.providerContext="provider-b"
+    m.video.currentAudioTrack="eng-id"
+    OnCurrentAudioTrack(Notice("currentAudioTrack",3))
+    m.video.currentSubtitleTrack="en-cc"
+    OnCaptionProjectionChanged(Notice("currentSubtitleTrack",3))
+    check_value("Late effective native notice cannot confirm a retired request",true,m.nativeAudioPreference<>invalid and m.nativeAudioPreference.confirmed<>true and m.nativeCaptionPreference<>invalid and m.nativeCaptionPreference.confirmed<>true)
 end sub

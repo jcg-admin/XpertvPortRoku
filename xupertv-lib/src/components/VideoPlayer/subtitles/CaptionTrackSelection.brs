@@ -199,6 +199,9 @@ end sub
 
 sub OnCaptionProjectionChanged(event as Object)
     if m.osdMode <> "vod" then return
+    if m.vodPlaybackCatalogContext <> invalid
+        if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+    end if
     if CaptionRendererRetired() then return
     if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     if m.video = invalid or m.video.content = invalid then return
@@ -307,7 +310,7 @@ sub RememberNativeCaptionRequest(requested as String)
     if count <> 1 or language = "" then return
     m.nativeCaptionPreference = {generation:m.vodGen,contentId:m.top.vodContentId,
         seriesId:m.top.vodSeriesContentId,attempt:m.audioMenuPlaybackSerial,
-        trackId:requested,language:language,confirmed:false,scope:m.vodWatchAttemptScope}
+        trackId:requested,language:language,confirmed:false,scope:m.vodWatchAttemptScope,catalogContext:m.vodPlaybackCatalogContext}
     ConfirmNativeCaptionPreference()
 end sub
 
@@ -316,6 +319,9 @@ function OwnsNativeCaptionPreference(preference as Object) as Boolean
     if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
     if preference.scope <> invalid
         if preference.scope <> m.vodWatchAttemptScope or preference.scope <> CurrentWatchScope() then return false
+    end if
+    if preference.catalogContext <> invalid
+        if preference.catalogContext <> m.vodPlaybackCatalogContext or preference.catalogContext <> CurrentPortalCatalogContext() then return false
     end if
     return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
 end function
@@ -404,7 +410,7 @@ sub RestoreDurableNativeCaptionPreference()
     end for
     if count <> 1 then return
     counts = CaptionIdentityCounts(tracks)
-    if counts[candidate] <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    if counts[candidate] <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) or owner.catalogContext <> m.vodPlaybackCatalogContext then return
     owner.trackId = candidate
     owner.language = record.subtitleLanguage
     owner.confirmed = false
