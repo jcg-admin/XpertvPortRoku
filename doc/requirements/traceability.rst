@@ -4705,3 +4705,59 @@ realiza una comparación física de píxeles.
      - Valores separados y preferencia automática por defecto
      - Verificar mando, valores persistidos y cancelación de cambio de temporada en físico.
      - run_settings_visual green; run_vod_episode_navigation auto-immediate
+
+Seguimiento del siguiente incremento ejecutable
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tras la base técnica 3d92a8fd se conservaron las evidencias anteriores.
+Los cambios siguientes son locales y no acreditan proveedor ni Roku físico:
+
+* CAT-02/03 (f50c3fe3): la consulta original no cambia. Sólo cuando ambos
+  grupos confirman vacío se prueba una vez la variante sin acentos,
+  incluidas vocales con marcas combinantes; se conserva ñ. GREEN 38/38,
+  vecinos de propiedad 59/59 y paginación parcial 55/55.
+* VID-05 / SER-02 (ff03de83, 2263770a): una transición automática sin
+  temporada verificable no deja el reproductor cargando; una respuesta
+  retirada durante el análisis no cancela al sucesor. GREEN 140/140 para
+  navegación, vecinos de reproducción 153/153 en la revisión independiente.
+* AUD-01/02 y SUB-01/02 (4edffa05): normalizar el índice entero encapsulado
+  de audio TS y SRT sin aceptar texto, flotantes ni booleanos. RED real en
+  el intérprete de prueba; GREEN 55 y 215 controles vecinos separados.
+* RES-01/02 y UX-02 (0e69c0d4): retener la sesión de ficha sólo si el
+  contexto técnico, el contenido y el renderer corresponden al intento.
+  La ausencia de identidad persistente no impide el acceso técnico directo
+  válido. Home 22/22, Player 23/23; revisión integrada 281/281 controles
+  dirigidos de retención y pistas.
+* SEC-01 (a06b6770): revalidar la exclusión de sesión después de leer el
+  registro. GREEN 21/21, reset 32/32; revisión separada 412/412 controles.
+  No se demuestra una secuencia transitoria completa durante la lectura.
+* La revisión documental registra la directiva de continuidad en
+  :doc:`/project-management/governance`. La revisión de ejemplos Roku
+  completos y la equivalencia visual física continúan pendientes.
+
+Las comprobaciones anteriores no son una suma de cobertura ni aceptación
+del producto. Búsqueda efectiva con proveedor, audio audible, subtítulos
+visibles, continuidad física, mando y equivalencia visual requieren Roku
+identificado. Los estados de LAB previos no cambian.
+
+Resultado de control y corrección de la carga de ficha
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0063 / 2.0.106, corte 3d92a8fd: pública PASS, pero Roku local
+FAILED en tres aserciones de run_vod_detail_loading. El oráculo
+esperaba caja de 48 px y texto lateral; el diseño autorizado utiliza
+una banda centrada y texto inferior. Se conserva el FAIL completo.
+No se construyó ZIP ni se concede aceptación. La versión 2.0.106 no se
+reutiliza para contenido distinto.
+
+En 3c9bcc95 se comprueba la geometría del renderizado productivo:
+banda y texto centrados, separación, límites del lienzo, foco y ciclo
+de vida. GREEN 19/19 y tres mutaciones detectadas, además de 64
+controles vecinos separados. No se afirma equivalencia de píxeles.
+8ce784a3 incorpora los modos de índice encapsulado al carril CI;
+las pruebas existentes mantienen sus negativos.
+
+Ajustes (dea1b268) usa una sola lectura efectiva para mostrar el formato
+y confirmar el guardado; si otro escritor cambió el valor, no declara
+guardado el destino anterior. RED 20/1, GREEN 21/21, vecinos separados.
+La revisión física permanece PHYSICAL_QUALIFICATION_PENDING.

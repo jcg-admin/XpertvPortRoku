@@ -40,7 +40,7 @@ El backlog no despachado, las dependencias y las correspondencias de rutas
 se controlan en :doc:`worker-activity-control`.
 
 Despacho concurrente posterior a LAB-0063
----------------------------------------
+-----------------------------------------
 
 La coordinación utiliza los perfiles de ``.agents/roles/`` y el backlog
 existente. El corte de LAB-0063 no se modifica: las tareas siguientes
