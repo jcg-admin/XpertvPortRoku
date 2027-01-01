@@ -47,7 +47,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  if(technicalSeason) assert.deepEqual(outcomes,Array(8).fill("PASS"));
+  if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
   else if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
   else if(cinematic) assert.deepEqual(outcomes,Array(7).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));
