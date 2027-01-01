@@ -1,5 +1,10 @@
 sub Main()
     m.failures = 0
+    if IncludeEpisodeProgressCards()
+        CheckEpisodeProgressCards()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeDetailRail()
         CheckDetailRailJourney()
         print "FAILURES=";m.failures
@@ -719,4 +724,33 @@ sub CheckDetailRailJourney()
     m.player.visible=true
     RenderVodDetail()
     check_value("Retained native mini viewport keeps its original coordinates",true,m.rail.visible=false and FormatJson(g.translation)="[0,0]" and FormatJson(g.scale)="[1,1]")
+end sub
+
+sub CheckEpisodeProgressCards()
+    scope=CurrentWatchScope()
+    m.watchRegistry={raw:FormatJson([{scope:scope,contentId:"complete",seriesId:"season-a",position:100,duration:100,completed:true},{scope:scope,contentId:"partial",seriesId:"season-a",position:25,duration:100},{scope:scope,contentId:"legacy",seriesId:"season-a",position:30},{scope:scope,contentId:"ambiguous",seriesId:"season-a",position:10,duration:100},{scope:scope,contentId:"ambiguous",seriesId:"season-a",position:20,duration:100},{scope:scope,contentId:"foreign-season",seriesId:"season-b",position:100,duration:100,completed:true}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    series={contentId:"root",name:"Serie sintética"}
+    m.vodDetailSeries=series : m.vodDetailItem=series : m.vodDetailData=invalid
+    m.vodDetailMode="series" : m.vodDetailRegion="episodes"
+    m.vodDetailSeasonIdx=0 : m.vodDetailEpisodeIdx=0
+    m.vodDetailLoading=false : m.vodErrorActive=false
+    m.vodDetailSeasons=[{key:"1",seasonId:"season-a",episodes:[{contentId:"complete",episodeNumber:1},{contentId:"partial",title:"Título real"},{contentId:"legacy",episodeNumber:3},{contentId:"ambiguous",episodeNumber:4},{contentId:"foreign-season",episodeNumber:5}]}]
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    seen=0 : resume=0 : bars=[] : tracks=0
+    for each child in m.vodDetailOverlay.children
+        if child.text="Visto" and child.translation[0]=114 then seen++
+        if child.text="Continuar viendo" then resume++
+        if Left(SafeStr(child.id),19)="episodeProgressFill" then bars.Push(child)
+        if Left(SafeStr(child.id),20)="episodeProgressTrack" then tracks++
+    end for
+    check_value("Only confirmed completion for the exact parent is marked seen",1,seen)
+    check_value("Partial and legacy progress show resume while duplicates remain inert",2,resume)
+    valid=false
+    if bars.Count()=2
+        valid=bars[0].width=288 and bars[1].width=72 and bars[0].translation[1]=850 and bars[1].translation[1]=850
+    end if
+    check_value("Confirmed duration renders full and one-quarter bars",true,valid)
+    check_value("Legacy durationless and ambiguous progress have no fabricated track",2,tracks)
+    check_value("All five cards share one scoped progress snapshot",1,m.watchRegistry.reads)
 end sub
