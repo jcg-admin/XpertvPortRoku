@@ -5879,6 +5879,11 @@ sub OnPlayerState(event as Object)
     if m.vodRetainedDetail <> invalid and m.player.displayMode = "vod-mini"
         owner = m.vodRetainedDetail
         if owner.phase = "paused"
+            ' El aviso de estado puede llegar antes que el de retención.
+            if not RetainedVodContextCurrent(owner)
+                CloseRetiredVodDetail()
+                return
+            end if
             if not m.player.CallFunc("CanPresentVodRetainedPause", owner.contentId, owner.seriesId) then ClosePlayer()
             return
         end if
