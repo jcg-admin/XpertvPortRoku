@@ -26,7 +26,6 @@ const catalog=collect("components/HomeScreen/SearchCatalog.brs",[
 ]);
 const helpers=[
  read("source/VodCatalogPageNumber.brs"),
- ...collect("source/ChannelUtilities.brs",["SafeStr"]),
  ...collect("source/VisualTheme.brs",["Tern"]),
  ...collect("source/WatchPersistence/WatchPersistenceContext.brs",["WatchContextId","IsWatchScope"]),
  ...collect("source/ProtocolAndParentalControls.brs",["HasVodSeasonRestrictionShape"]),
@@ -39,21 +38,51 @@ try {
  const write=(path,data)=>writeFileSync(join(root,path),data);
  mkdirSync(join(root,"components"));mkdirSync(join(root,"source"));
  write("manifest","title=Search Journey Fixture\n");
+ const portalSession=read("source/PortalService/PortalSessionState.brs");
+ const portalRoute=read("components/PortalService/PortalRouting.brs");
+ const portalApi=read("components/PortalService/PortalApi.brs");
+ const scopeSource=read("source/WatchPersistence/WatchPersistenceContext.brs");
+ const utility=read("source/ChannelUtilities.brs");
+ const actualProvider=[
+   ...["q9","v4a21_activeKv","v4a28","v4a29","v4a30","v4a31","v4a32","CurrentPortalCatalogContext"].map(n=>routine(portalSession,n)),
+   ...["Api_NormalizePortalHost","Api_PortalHosts","Api_RemovePortalUrlScheme","Api_HostFromUrl","Api_BasePathOf","Api_BuildPortalUrls","Api_PlanPortalUrls"].map(n=>routine(portalRoute,n)),
+   ...["SafeStr","IsValidStr"].map(n=>routine(utility,n)),
+   routine(scopeSource,"CurrentWatchScope"),
+   read("source/PortalValueFormatting.brs"),
+   routine(portalApi,"Api_OpTask").replace('createObject("roSGNode", "PortalRequestTask")',"FixturePortalTask()")
+ ];
  const provider=`
-function CurrentPortalCatalogContext() as Dynamic
- return "fixture-provider"
+function v4a21() as Object
+ return {key:"fixture-key",kv:"fixture-version",base:"https://fixture.invalid/api",hosts:["fixture.invalid"],ops:{search:{path:"/search-fixture",tpl:"{"+Chr(34)+"query"+Chr(34)+":"+Chr(34)+"{{value}}"+Chr(34)+","+Chr(34)+"page"+Chr(34)+":{{page}}"+"}"}}}
 end function
-function CurrentWatchScope() as Dynamic
- return invalid
+function v4a25() as Object
+ return {}
 end function
-function Api_OpTask(op as String,args as Object) as Dynamic
- if op <> "search" or args.value <> "movie" or args.page <> 1 then return invalid
+function v4a26() as Boolean
+ return false
+end function
+function WatchStorageUnavailable() as Boolean
+ return false
+end function
+function v4a04(payload as String,key as String) as String
+ return payload
+end function
+function Api_PreferredPortalHost() as String
+ return ""
+end function
+function Api_DefaultPortalHosts() as Object
+ return []
+end function
+function Api_PortalHeaders(config as Object) as Object
+ return {}
+end function
+function FixturePortalTask() as Dynamic
  task=CreateObject("roSGNode","FixturePortalTask")
  m.global.fixtureTask=task
  return task
 end function
 function FixtureResponse(mode as String) as String
- data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Movie"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Series"}]}}
+ data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Película Ágil",cover:"https://fixture.invalid/movie.jpg"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Serie Ágil",cover:"https://fixture.invalid/series.jpg"}]}}
  if mode="partial" then data.seriesResult={seriesList:"malformed"}
  if mode="numeric"
     data={resourceResult:{resourceList:[{contentId:42,name:"Numeric movie"}]},seriesResult:{seriesList:[{contentId:2147483649&,name:"Numeric series"}]}}
@@ -64,7 +93,7 @@ function FixtureResponse(mode as String) as String
  return FormatJson({returnCode:"0",data:data})
 end function
 `;
- write("source/ProviderFixture.brs",provider);
+ write("source/ProviderFixture.brs",[...actualProvider,provider].join("\n"));
  write("components/HomeProbe.xml",'<component name="HomeProbe" extends="Group"><interface><function name="ExecuteSearch"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/HomeProbe.brs"/><children><Group id="catRow"/><Group id="liveCatOverlay"/><SearchScreen id="searchScreen" visible="false"/></children></component>');
  write("components/HomeProbe.brs",[...home,...catalog,...helpers,...api,read("components/HomeScreen/SearchRequestOwnerAdapter.brs"),fixture].join("\n"));
  const xml=read("components/SearchScreen/SearchRequestOwner.xml").replace(/<script[^>]*\/>/g,"").replace("</component>",'<script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/SearchRequestOwner.brs"/></component>');
@@ -77,10 +106,17 @@ end function
  write("components/FocusFrame.xml",frameXml);
  write("components/FocusFrame.brs",read("source/VisualTheme.brs")+"\n"+read("components/FocusFrame/FocusFrame.brs"));
  write("components/FixtureKeyboard.xml",'<component name="FixtureKeyboard" extends="Group"><interface><field id="title" type="string"/><field id="buttons" type="array"/><field id="text" type="string"/><field id="buttonSelected" type="integer" alwaysNotify="true"/><field id="close" type="boolean" onChange="CloseKeyboard"/><field id="wasClosed" type="boolean" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/components/FixtureKeyboard.brs"/></component>');
- write("components/FixtureKeyboard.brs",'sub CloseKeyboard()\n if m.top.close then m.top.wasClosed=true\nend sub\n');
- write("components/FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
+ write("components/FixtureKeyboard.brs",'sub CloseKeyboard()\n if m.top.close and m.global.fixtureMode <> "event-no-data" and m.global.fixtureMode <> "wrong-close-field" then m.top.wasClosed=true\nend sub\n');
+ write("components/FixturePortalTask.xml",'<component name="FixturePortalTask" extends="Group"><interface><field id="control" type="string" onChange="OnControl"/><field id="body" type="string"/><field id="url" type="string"/><field id="urls" type="array"/><field id="headers" type="assocarray"/><field id="rawResp" type="string" alwaysNotify="true"/><field id="error" type="string" alwaysNotify="true"/></interface><script type="text/brightscript" uri="pkg:/source/ProviderFixture.brs"/><script type="text/brightscript" uri="pkg:/components/FixturePortalTask.brs"/></component>');
  write("components/FixturePortalTask.brs",`sub OnControl()
  if m.top.control <> "RUN" then return
+ payload=ParseJson(m.top.body)
+ expected="movie"
+ if m.global.fixtureMode="accent-query" then expected="PELÍCULA Ágil"
+ if payload=invalid or payload.query<>expected or payload.page<>1 or m.top.url<>"https://fixture.invalid/api/search-fixture" or m.top.urls.Count()<>1
+    m.top.error="fixture-invalid-request"
+    return
+ end if
  mode=m.global.fixtureMode
  if mode="retired" then return
  if mode="error"
@@ -91,7 +127,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -102,8 +138,8 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,14,result.stdout);
- for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
+ assert.equal(rows.length,17,result.stdout);
+ for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
    assert.equal(row.dialogRetired,true,row.mode);
@@ -117,10 +153,11 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="valid"||row.mode==="boxed"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+   }else if(row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
+     if(row.mode==="accent-query") {assert.equal(row.query,"PELÍCULA Ágil"); assert.equal(row.items[0].name,"Película Ágil");assert.equal(row.items[1].cover,"https://fixture.invalid/series.jpg");}
    }else if(row.mode==="partial"){
      assert.deepEqual(row.renderedIds,["movie-one"]);
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);

@@ -55,6 +55,7 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         if m.searchDlg=invalid or not m.searchDlg.IsSameNode(dlg) then return {mode:mode,failed:"Stale keyboard retired replacement"}
     end if
     dlg.text = "movie"
+    if mode = "accent-query" then dlg.text = "PELÍCULA Ágil"
     if mode = "invalid-buttons"
         invalidButton=CreateObject("roInt")
         invalidButton.SetInt(-1)
@@ -76,6 +77,14 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         dlg.buttonSelected = 0
     else
         dlg.buttonSelected = 0
+    end if
+    if mode = "event-no-data" or mode = "wrong-close-field"
+        if mode = "wrong-close-field"
+            OnSearchClosed(SearchCloseEvent(dlg,"text",true))
+            if m.searchDlg=invalid or m.global.fixtureTask<>invalid then return {mode:mode,failed:"Wrong field retired keyboard"}
+        end if
+        OnSearchClosed(SearchCloseEvent(dlg,"wasClosed",invalid))
+        if m.searchDlg<>invalid or m.global.fixtureTask=invalid then return {mode:mode,failed:"Event without payload did not submit"}
     end if
     controlHint = ""
     if m.searchScreen.GetChildCount()=5 then controlHint=m.searchScreen.GetChild(4).text
@@ -180,4 +189,11 @@ function SearchButtonEventNode() as Object
 end function
 function SearchButtonEventData() as Dynamic
     return m.value
+end function
+
+function SearchCloseEvent(dialog as Object, field as String, value as Dynamic) as Object
+    return {node:dialog,field:field,value:value,GetField:SearchCloseEventField,GetRoSGNode:SearchButtonEventNode,GetData:SearchButtonEventData}
+end function
+function SearchCloseEventField() as String
+    return m.field
 end function

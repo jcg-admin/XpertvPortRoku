@@ -33,7 +33,7 @@ sub CloseSearch(text, cancel)
     m.searchText = text
     m.searchDlg.text = text
     m.searchCancel = cancel
-    OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf})
+    OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf, GetField:CloseEventField})
 end sub
 sub Main()
     m.failures = 0
@@ -61,3 +61,7 @@ sub Main()
     check_value("accepted search submits exactly its term", "example", m.submitted)
     print "FAILURES=";m.failures
 end sub
+
+function CloseEventField() as String
+    return "wasClosed"
+end function

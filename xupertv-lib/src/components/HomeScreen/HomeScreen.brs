@@ -6679,7 +6679,7 @@ sub OnSearchButton(event as Object)
     dlg.close = true
 end sub
 sub OnSearchClosed(event as Object)
-    if event.GetData() <> true then return
+    if event.GetField() <> "wasClosed" then return
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
