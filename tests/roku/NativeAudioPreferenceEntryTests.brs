@@ -7,10 +7,10 @@ end function
 function PreferenceNoticeInfo() as Object
     return {playbackNoticeEpoch:m.epoch}
 end function
-function PreferenceNoticeData() as String
+function PreferenceNoticeData() as Dynamic
     return m.value
 end function
-function MakePreferenceNotice(node as Object, epoch as Integer, value as String) as Object
+function MakePreferenceNotice(node as Object, epoch as Integer, value as Dynamic) as Object
     return {node:node,epoch:epoch,value:value,GetRoSGNode:PreferenceNoticeNode,
         GetInfo:PreferenceNoticeInfo,GetData:PreferenceNoticeData}
 end function
@@ -59,6 +59,7 @@ sub Main()
     CheckRegionalNativeAudioRestoration()
     CheckOvertakenAudioRequest()
     if CheckTerminalAudioEntry() then CheckRetiredAudioEntry()
+    if CheckNumericAudioEntry() then CheckNumericAudioRepresentation()
     print "FAILURES=";m.failures
 end sub
 
@@ -168,4 +169,47 @@ sub CheckRetiredAudioEntry()
     check_value("Recreated renderer rejects old Video confirmation",false,m.nativeAudioPreference.confirmed)
     OnCurrentAudioTrack(MakePreferenceNotice(m.video,1,"new-eng"))
     check_value("Recreated renderer confirms only its own notice",true,m.nativeAudioPreference.confirmed)
+end sub
+
+
+sub CheckNumericAudioRepresentation()
+    m.top.vodContentId="title"
+    m.vodPlaybackState="PLAYBACK_PLAYING"
+    m.vodSourceInstalled=true
+    m.audioMenuPlaybackSerial=50
+    m.video.state="playing"
+    m.video.playbackNoticeEpoch=50
+    m.video.audioTrack="11"
+    m.video.currentAudioTrack=11
+    m.video.availableAudioTracks=[{Track:11,Language:"spa"},{Track:22,Language:"eng"}]
+    ApplyAudioChoice({kind:"native",trackId:"22",label:"Inglés"})
+    check_value("Numeric inventory manual request remains pending",true,m.video.audioTrack="22" and not m.nativeAudioPreference.confirmed and m.feedback="Audio solicitado: Inglés")
+    boxed = CreateObject("roInt")
+    boxed.SetInt(22)
+    m.video.currentAudioTrack=boxed
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,49,boxed))
+    check_value("Retired numeric effective event cannot confirm",false,m.nativeAudioPreference.confirmed)
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,50,boxed))
+    check_value("Owned numeric current track confirms the same requested ID",true,m.nativeAudioPreference.confirmed and m.nativeAudioPreference.language="eng")
+    m.audioMenuPlaybackSerial=51
+    m.video.playbackNoticeEpoch=51
+    m.video.audioTrack="33"
+    m.video.currentAudioTrack=33
+    m.video.availableAudioTracks=[{Track:33,Language:"spa"},{Track:44,Language:"eng"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,51,""))
+    check_value("Confirmed numeric track restores language on new attempt without claiming playback",true,m.video.audioTrack="44" and m.video.currentAudioTrack=33)
+    m.audioMenuPlaybackSerial=52
+    m.video.playbackNoticeEpoch=52
+    m.video.audioTrack="55"
+    m.video.currentAudioTrack=55
+    m.video.availableAudioTracks=[{Track:55,Language:"spa"},{Track:66,Language:"eng"}]
+    OnAvailableAudioTracks(MakePreferenceNotice(m.video,52,""))
+    m.video.audioTrack="55"
+    m.video.currentAudioTrack=55
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,52,55))
+    check_value("New confirmed numeric native system choice revokes prior preference",invalid,m.nativeAudioPreference)
+    ApplyAudioChoice({kind:"native",trackId:"66",label:"Inglés"})
+    m.video.currentAudioTrack=true
+    OnCurrentAudioTrack(MakePreferenceNotice(m.video,52,true))
+    check_value("Unrelated boolean effective field cannot confirm a track",false,m.nativeAudioPreference.confirmed)
 end sub
