@@ -64,7 +64,7 @@
       </Label>
       <Rectangle id="optBg4" translation="[0,148]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame4" translation="[0,148]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt4" text="Siguiente episodio: Desactivado · OK: Preguntar" translation="[24,148]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt4" text="Siguiente episodio: Automático · OK: Desactivar" translation="[24,148]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg6" translation="[0,292]" width="1200" height="58" color="0x101F38FF" />
