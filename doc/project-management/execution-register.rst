@@ -2877,3 +2877,127 @@ corrección física; LAB-0058 HOLD y su FAIL original
 se conservan. El registro posterior no altera el ZIP
 ni exige reconstrucción. RTM VISTA PREVIA, sin
 modificar ancestro ni denominadores.
+
+Incremento de diseño aprobado y siguiente cualificación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+PRE: Dirección aprueba como implementación las once imágenes de diseño
+aportadas en esta ejecución. No concede aceptación física. Base de
+gestión e33ae65e; LAB-0059 permanece inmutable y pendiente de cualificación.
+Las imágenes y los datos del proveedor permanecen bajo custodia privada;
+este registro no reproduce su contenido ni infiere mediciones no obtenidas.
+
+Los incrementos son candidatos locales; las pruebas se atribuyen
+exclusivamente a las revisiones y cohortes indicadas, no al ZIP anterior.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Frente y propietario
+     - Resultado local
+     - Siguiente control de aceptación
+   * - Video/Media y QA: seek, pausa, recuperación
+     - 4d7ebaee liga rebuffering al seek vigente sin extender plazo;
+       RED 15 PASS/3 FAIL, GREEN 18/18. 5a6a61c3 persiste posición
+       confirmada al pausar/detener; regresión 55/55.
+     - Seek -15/+15, llegada y avance posterior efectivos, pausa,
+       buffering, reintento sin VOD-002 prematuro, retiro de intento.
+       Reiniciar y comprobar posición guardada, no destino solicitado.
+   * - Audio y QA: pistas nativas
+     - 38beda34 admite identificadores numéricos de pista sin booleanos,
+       conserva dueño e idioma explícito. RED 14 PASS/3 FAIL, GREEN 17/17.
+     - Seleccionar idiomas reales sin perder posición; confirmar
+       renderer y audibilidad, subtítulos visibles y sincronía por
+       separado; no usar sólo el indicador de selección.
+   * - Catalog/Series y SceneGraph: temporadas y tarjetas
+     - a17b6588/9fee146f proyectan progreso por capítulo/temporada;
+       Visto sólo con término registrado, barra sólo con duración
+       validada. Dirigido 5/5; arnés de arte mantiene aserciones.
+     - Recorrer temporadas por ID y episodios reales, portada
+       proporcional, anterior/siguiente correcto y sin autoplay no
+       autorizado, estado guardado al reiniciar.
+   * - Architecture/Roku: ficha/minirreproductor
+     - 17dcd90f presenta panorama propio y oscurecimiento, progreso
+       inequívoco y diálogo Continuar/Reiniciar preexistente, mini sin
+       fondo sobre la apertura. RED 3 PASS/4 FAIL, GREEN 7/7.
+     - Contraste azul y legibilidad, ausencia de recorte, foco/retorno,
+       mini/fullscreen con continuidad del mismo intento. Sin panorama
+       no inventar fondo; recomendaciones requieren datos reales.
+   * - SceneGraph/Settings y QA: Ajustes
+     - 11264928 ordena preferencias reales de reproducción antes de
+       información del equipo y mantiene acciones. RED 48 PASS/4 FAIL,
+       GREEN 52/52.
+     - Navegar por categoría, modificar y releer preferencias reales,
+       distinguir diagnóstico/capacidades y almacenamiento por ámbito.
+   * - Catalog/Search/Portal y QA: búsqueda
+     - 46520ba1/75da4967 verifican estados y refrescan controles del
+       resultado dueño: carga, vacío, error. RED 9 PASS/4 FAIL,
+       GREEN 13/13.
+     - Consulta real conocida, resultados seleccionables progresivos,
+       filtros, error/reintento, cancelación y retorno sin cruce.
+       P0 búsqueda permanece abierto.
+   * - Video/SceneGraph: superficie de controles
+     - 012af94c/d44833c4 añaden dos filas de controles azules, accesos a
+       audio/subtítulos/calidad y vecinos de episodio verificados;
+       4e3f1c4f integra localmente la superficie.
+     - Mando, foco único, navegación sin seek accidental, opciones
+       funcionales, banda y subtítulos libres, retiro del dueño anterior.
+   * - Product/Catalog/Persistence y QA: Inicio/Historial
+     - Los incrementos de progreso y portada aportan capacidad
+       transversal; no acreditan composición integral nueva de Inicio
+       ni recomendaciones reales de ficha en este lote.
+     - Filas con datos reales; Continuar viendo, favoritos, historial y
+       último canal al reiniciar; aislamiento, retorno, portada física,
+       caché acotada sin rankings ni recomendaciones inventadas.
+
+cf94ab72 incorpora controles locales seek-before-buffer-green,
+episode-progress, cinematic-movie y numeric-green al carril existente.
+No equivale a CI hospedada ni a cualificación del candidato exacto.
+Quality Engineering conserva revisión independiente, Modelo B,
+reproducción nativa y separación experimental. RTM VISTA PREVIA,
+aceptación NOT_GRANTED y P0 abierto; no cerrar por conteos o nuevos ZIP.
+
+Referencias complementarias consultadas (Roku Developer Documentation,
+consulta 31 de diciembre de 2026, revisión web vigente sin copia
+versionada fijada en esta ejecución):
+
+* https://developer.roku.com/dev/docs/video y
+  https://developer.roku.com/dev/docs/playing-videos : estado, buffering,
+  posición y selección de pistas.
+* https://developer.roku.com/dev/docs/poster y
+  https://developer.roku.com/dev/docs/data-management : escalado,
+  recursos y retiro de nodos.
+* https://developer.roku.com/dev/docs/remote-control-events ,
+  https://developer.roku.com/dev/docs/keyboarddialog y
+  https://developer.roku.com/dev/docs/scenegraph-xml : foco único,
+  teclado nativo y composición de vistas.
+
+No acreditan compatibilidad del firmware físico particular. Las
+referencias previamente autorizadas Playlet 0.48.11,
+Samples-master/samples2, Hydra y SGDEX permanecen identificadas en
+el índice de referencias de conocimiento
+:doc:`../knowledge-base/references/index`. No se acredita lectura,
+versión efectiva ni integridad de sus copias de Library en este despacho;
+recuperarlas antes de ampliar implementaciones basadas en ellas.
+
+POST de Dirección sobre LAB-0059 / 2.0.102:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En nueva evidencia física, Dirección reporta búsqueda todavía sin
+funcionar, falta de acción visible Agregar a Favoritos en fichas de
+película/serie, portada de serie repetida y controles antiguos; confirma
+visibilidad de catálogo y canales favoritos. Es recepción parcial de
+observaciones, no aceptación global; conservar identidad del ZIP y
+resultados técnicos previos sin modificarlos. No se atribuyen estas
+observaciones al candidato local posterior.
+
+Catalog/Search/Portal y QA mantienen P0 búsqueda abierto hasta
+resultados reales visibles y seleccionables con retorno y aislamiento.
+SceneGraph/Library/Persistence deben incorporar acción visible y
+funcional Agregar/Quitar de Favoritos de película/serie y comprobar el
+descriptor persistente, ámbito y restricciones; no habilitar una acción
+que sólo cambie el indicador. Series/Detail/Video revalidan arte de
+capítulo, proporciones y controles sobre el siguiente corte exacto.
+Registrar los resultados físicos de Dirección separadamente, sin
+publicar imágenes ni datos del proveedor.
