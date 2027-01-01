@@ -13,7 +13,7 @@ if (verifySetup) symbols.push("ShowSearchDialog");
 const code = symbols.map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);
-  return match[0].replace('CreateObject("roSGNode", "KeyboardDialog")', "CreateFixtureSearchDialog()");
+  return match[0].replace(/CreateObject\("roSGNode",\s*"(?:Standard)?KeyboardDialog"\)/g, "CreateFixtureSearchDialog()");
 });
 if (code.join("\n").includes("NonnegativeVodCatalogInteger(")) code.push(readFileSync(join(dirname(source),"../../source/VodCatalogPageNumber.brs"),"utf8"));
 // Las preimágenes históricas todavía no tienen el retiro de catálogo.

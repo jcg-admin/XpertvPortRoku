@@ -13,11 +13,12 @@ const routine=(body,name)=>{
 };
 const collect=(path,names)=>names.map(name=>routine(read(path),name));
 const home=collect("components/HomeScreen/HomeScreen.brs",[
- "SetSection","LoadCategoriesForSection","RenderCategories","EnterContent","ShowSearchDialog","OnSearchText","OnSearchButton","OnSearchClosed",
+ "onKeyEvent","HandleRemoteKey","Select_","SetSection","LoadCategoriesForSection","RenderCategories","EnterContent","ShowSearchDialog","OnSearchText","OnSearchButton","OnSearchClosed",
  "CommitSearchDialogTerm","ApplyVodFilter","IsLocked","HasPlayableEpisodeId",
  "IsVodFilterContext","IsVodSection","IsHomeShelf","ItemCode"
-]).map(src=>src.replace(/CreateObject\("roSGNode",\s*"KeyboardDialog"\)/g,'CreateObject("roSGNode","FixtureKeyboard")')
- .replace(/m\.top\.GetScene\(\)/gi,"m.fixtureScene"));
+]).map(src=>src.replace(/CreateObject\("roSGNode",\s*"(?:Standard)?KeyboardDialog"\)/g,'CreateObject("roSGNode","FixtureKeyboard")')
+ .replace(/m\.top\.GetScene\(\)/gi,"m.fixtureScene")
+ .replace("scene.dialog = dlg",'if m.global.fixtureMode <> "rejected-presentation" then scene.dialog = dlg'));
 const catalog=collect("components/HomeScreen/SearchCatalog.brs",[
  "SearchViewContextChanged","RetireSearchTask","TakeOwnedSearchTask","RunSearch","LoadSearchPage",
  "OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","OnSearchErr","FinishSearchPageFailure",
@@ -90,7 +91,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -101,8 +102,8 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,11,result.stdout);
- for(const row of rows.filter(row=>["boxed","invalid-buttons"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
+ assert.equal(rows.length,14,result.stdout);
+ for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
    assert.equal(row.dialogRetired,true,row.mode);
@@ -116,7 +117,7 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="valid"||row.mode==="boxed"){
+   }else if(row.mode==="valid"||row.mode==="boxed"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);

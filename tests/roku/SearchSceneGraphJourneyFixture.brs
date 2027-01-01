@@ -14,6 +14,7 @@ sub init()
     m.categories = [] : m.sectionTitle = {text:""}
     m.items = [] : m.rawItems = [] : m.gridIdx = 0 : m.rowOffset = 0
     m.gridState = "ready"
+    m.vodDetailMode = ""
     m.renderedIds = []
 end sub
 
@@ -23,11 +24,36 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     if not m.global.HasField("fixtureTask") then m.global.AddField("fixtureTask","node",false)
     m.global.fixtureMode = mode
     m.global.fixtureTask = invalid
-    EnterContent()
+    onKeyEvent("OK",true)
     initialAction = m.searchScreen.visible and m.navIdx=1 and m.region="search_entry" and m.searchScreen.GetChildCount()=2
     if initialAction then initialAction = m.searchScreen.GetChild(0).GetChild(2).text="Buscar títulos"
     dlg = m.searchDlg
-    if dlg = invalid then return {failed:"keyboard not created"}
+    if mode = "rejected-presentation"
+        if dlg<>invalid or m.global.fixtureTask<>invalid then return {mode:mode,failed:"Rejected presentation retains keyboard owner"}
+        m.global.fixtureMode="valid"
+        onKeyEvent("OK",true)
+        dlg=m.searchDlg
+    end if
+    if dlg = invalid then return {mode:mode,failed:"keyboard not created"}
+    if mode = "foreign-modal"
+        foreign=CreateObject("roSGNode","FixtureKeyboard")
+        scene.dialog=foreign
+        onKeyEvent("OK",true)
+        if scene.dialog=invalid or not scene.dialog.IsSameNode(foreign) then return {mode:mode,failed:"Search replaced unrelated modal"}
+        scene.dialog=invalid
+        onKeyEvent("OK",true)
+        dlg=m.searchDlg
+        if dlg=invalid or scene.dialog=invalid then return {mode:mode,failed:"Search never recovered after modal dismissal"}
+    else if mode = "detached-keyboard"
+        stale=dlg
+        scene.dialog=invalid
+        onKeyEvent("OK",true)
+        dlg=m.searchDlg
+        if dlg=invalid or dlg.IsSameNode(stale) or scene.dialog=invalid then return {mode:mode,failed:"Stale keyboard blocks focused OK",allocated:m.global.fixtureTask<>invalid}
+        ' Un aviso de cierre anterior no debe retirar el teclado nuevo.
+        stale.wasClosed=true
+        if m.searchDlg=invalid or not m.searchDlg.IsSameNode(dlg) then return {mode:mode,failed:"Stale keyboard retired replacement"}
+    end if
     dlg.text = "movie"
     if mode = "invalid-buttons"
         invalidButton=CreateObject("roInt")
@@ -83,6 +109,13 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     end if
     editAccessible = true
     if mode="cancel" or mode="stale-dialog" or mode="invalid-buttons"
+        if mode="stale-dialog"
+            foreign=scene.dialog
+            if foreign=invalid then return {mode:mode,failed:"Stale callback replaced modal"}
+            onKeyEvent("OK",true)
+            if scene.dialog=invalid or not scene.dialog.IsSameNode(foreign) or m.searchDlg<>invalid then return {mode:mode,failed:"Search stole modal focus"}
+            scene.dialog=invalid
+        end if
         editAccessible = m.region = "search_entry" and HandleSearchTypeKey("OK") and m.searchDlg<>invalid
         if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
     else if mode="valid"

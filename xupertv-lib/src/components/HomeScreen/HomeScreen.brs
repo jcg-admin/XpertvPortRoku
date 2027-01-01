@@ -6568,17 +6568,36 @@ sub MaybeEnterPending()
     if m.gridState = "ready" and m.region = "nav" and m.navCursor = m.navIdx then EnterContent()
 end sub
 sub ShowSearchDialog()
-    if m.searchDlg <> invalid then return
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    oldDialog = m.searchDlg
+    if oldDialog <> invalid
+        if scene.dialog <> invalid and oldDialog.IsSameNode(scene.dialog) then return
+        ' Una ventana no presentada o ya retirada no puede bloquear otro OK.
+        m.searchDlg = invalid
+        m.searchHasHistoryButton = false
+        m.searchDecision = ""
+        m.searchCancel = true
+        m.searchHistoryRequested = false
+        m.searchDialogScopeBound = false
+        oldDialog.UnobserveField("text")
+        oldDialog.UnobserveField("buttonSelected")
+        oldDialog.UnobserveField("wasClosed")
+    end if
+    if scene.dialog <> invalid then return
     if m.searchViewScopeBound = true and SearchViewContextChanged()
         m.lastSearch = invalid
         m.searchSnapshot = invalid
     end if
-    scene = m.top.GetScene()
-    if scene = invalid then return
     scope = CurrentWatchScope()
     catalogContext = CurrentPortalCatalogContext()
-    dlg = CreateObject("roSGNode", "KeyboardDialog")
-    if dlg = invalid then return
+    ' Usar el teclado estándar del SDK; mantener sólo compatibilidad legada.
+    dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
+    if dlg = invalid then dlg = CreateObject("roSGNode", "KeyboardDialog")
+    if dlg = invalid
+        ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
+        return
+    end if
     dlg.title = "Buscar películas o series"
     dlg.buttons = ["Buscar", "Cancelar"]
     hasHistoryButton = HistorySearchSuggestions().Count() > 0
@@ -6618,6 +6637,18 @@ sub ShowSearchDialog()
     m.searchDialogCatalogContext = catalogContext
     m.searchDialogScopeBound = true
     scene.dialog = dlg
+    if scene.dialog = invalid or not dlg.IsSameNode(scene.dialog)
+        m.searchDlg = invalid
+        m.searchHasHistoryButton = false
+        m.searchDialogScopeBound = false
+        m.searchDialogCatalogContext = invalid
+        m.searchTargetIdx = invalid
+        dlg.UnobserveField("text")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        if scene.dialog = invalid then m.top.SetFocus(true)
+        ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
+    end if
 end sub
 sub OnSearchText(event as Object)
     dlg = event.GetRoSGNode()
@@ -6671,6 +6702,7 @@ sub OnSearchClosed(event as Object)
     scene = m.top.GetScene()
     if scene = invalid then return
     if scene.dialog <> invalid and not dlg.IsSameNode(scene.dialog) then return
+    if scene.dialog <> invalid then scene.dialog = invalid
     if m.top.visible <> true then return
     m.top.SetFocus(true)
     if contextChanged

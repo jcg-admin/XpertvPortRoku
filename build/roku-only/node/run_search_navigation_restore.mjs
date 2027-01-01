@@ -18,7 +18,7 @@ const names=["HandleRemoteKey","IsHomeShelf","SetSection","EnterContent","LoadCa
 if(inflight) names.push("MoveBack","Select_","ShowSearchDialog","OnSearchButton","OnSearchClosed","CommitSearchDialogTerm");
 const parts=names.map(name=>{
   const m=home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"));
-  assert.ok(m,name);return m[0].replace('CreateObject("roSGNode", "KeyboardDialog")',"MakeInflightKeyboard()");
+  assert.ok(m,name);return m[0].replace(/CreateObject\("roSGNode",\s*"(?:Standard)?KeyboardDialog"\)/g,"MakeInflightKeyboard()");
 });
 const persistence=readFileSync(join(source,"source/WatchPersistence/WatchPersistenceContext.brs"),"utf8");
 const identity=persistence.match(/^function WatchContextId\([^\n]*\n[\s\S]*?^end function/m)[0];
