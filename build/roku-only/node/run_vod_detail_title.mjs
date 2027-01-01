@@ -47,7 +47,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
-  if(cinematic) assert.deepEqual(outcomes,Array(7).fill("PASS"));
+  else if(cinematic) assert.deepEqual(outcomes,Array(7).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));
   else if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
