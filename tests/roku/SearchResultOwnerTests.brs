@@ -33,6 +33,7 @@ function Api_ParseOp(value as String) as Object
     if value = "malformed_resources_valid_series" then return {resourceResult:"bad", seriesResult:{seriesList:[{contentId:"series-1"}]}}
     if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
     if value = "omitted_groups" then return {}
+    if value = "unrelated_object" then return {assetData:{simpleProgramList:[]}}
     if value = "fully_locked" then return {resourceResult:{resourceList:[{isLock:true}]}}
     if value = "blocked_rows"
         return {resourceResult:{resourceList:[{contentId:"film",title:"Pelicula"}, {title:"Bloqueado", isLock:true}]}, seriesResult:{seriesList:[{title:"Restringida", restricted:"1"}, {contentId:"series",title:"Serie"}]}}
@@ -131,8 +132,13 @@ sub Main()
     for each name in ["explicit_empty", "omitted_groups", "fully_locked"]
         ConfigureFixture("search")
         OnSearchResp(ResultEvent(m.searchTask, name))
-        check_value("Search legitimately has no rows: " + name, 0, m.items.Count())
-        check_value("Search legitimately has no error: " + name, "", m.errorCode)
+        if name = "omitted_groups"
+            check_value("Omitted search groups preserve the prior rows", 1, m.items.Count())
+            check_value("Omitted search groups are not evidence of emptiness", "invalid_response", m.errorCode)
+        else
+            check_value("Search legitimately has no rows: " + name, 0, m.items.Count())
+            check_value("Search legitimately has no error: " + name, "", m.errorCode)
+        end if
     end for
     CheckSearchRetry()
     ConfigureFixture("search")
@@ -151,6 +157,7 @@ sub Main()
     CheckSearchObserverRetirement()
     if IncludeOpenableIdentity() then CheckOpenableIdentity()
     if IncludeAdmissionBoundary() then CheckAdmissionBoundary()
+    if IncludeSearchEnvelope() then CheckSearchEnvelope()
     print "FAILURES=";m.failures
 end sub
 
@@ -468,4 +475,36 @@ sub CheckAdmissionBoundary()
             check_value("Rejected scope leaves previously admitted rows and cursor",true,m.items.Count()=1 and m.items[0].contentId="retained" and m.searchPage=1 and m.searchPageFailed)
         end if
     end for
+end sub
+
+sub CheckSearchEnvelope()
+    ConfigureSearchRetry("search",invalid)
+    m.searchQuery="" : m.searchViewScopeBound=false
+    m.gridState="empty" : m.rawItems=[] : m.items=[]
+    check_value("Initial search explains how to enter a query", "Selecciona Buscar títulos para empezar", SearchPageNotice())
+    ConfigureSearchRetry("search","Synthetic term")
+    m.searchQuery=m.lastSearch : m.rawItems=[] : m.items=[]
+    m.searchExhausted=false
+    owner=m.searchTask
+    OnSearchResp(ResultEvent(owner,"omitted_groups"))
+    check_value("Missing groups make first page retryable, not empty success",true,m.gridState="error" and m.errorCode="invalid_response" and m.searchPage=0 and not m.searchExhausted)
+    check_value("First page error exposes the existing OK action","No se pudieron cargar los resultados · OK para reintentar",SearchPageNotice())
+    if m.gridState="error"
+        Select_()
+        Select_()
+    end if
+    check_value("OK requests the original term and first page once",true,m.searchRequests.Count()=1 and m.searchRequests[0].term="Synthetic term" and m.searchRequests[0].page=1)
+    if m.searchTask<>invalid then OnSearchResp(ResultEvent(m.searchTask,"explicit_empty"))
+    check_value("Explicit empty array can prove successful exhaustion",true,m.searchRequests.Count()=1 and m.searchPage=1 and m.searchExhausted and m.items.Count()=0)
+    ConfigureSearchRetry("search","Continuation")
+    m.searchQuery=m.lastSearch
+    m.searchPage=1 : m.searchPendingPage=2 : m.searchExhausted=false : m.gridIdx=0
+    m.rawItems=[{contentId:"retained",_searchResultKind:"resourceList"}] : m.items=m.rawItems
+    owner=m.searchTask
+    OnSearchResp(ResultEvent(owner,"unrelated_object"))
+    check_value("Unrelated object retains rows, cursor and retryable page",true,m.searchPage=1 and not m.searchExhausted and m.searchPageFailed and m.items.Count()=1 and m.items[0].contentId="retained" and m.gridIdx=0)
+    requested=RequestMoreSearchResults()
+    check_value("Continuation retries the same page rather than advancing",true,requested and m.searchRequests.Count()=1 and m.searchRequests[0].page=2)
+    if requested then OnSearchResp(ResultEvent(m.searchTask,"new_series_only"))
+    check_value("Owned retry accepts a valid single group",true,m.searchPage=2 and not m.searchPageFailed and m.items.Count()=2 and m.items[1].contentId="series-1")
 end sub
