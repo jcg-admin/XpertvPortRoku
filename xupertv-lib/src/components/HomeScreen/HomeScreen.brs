@@ -4592,7 +4592,9 @@ sub RenderVodSeriesDetail(g as Object)
             if choices <> invalid and HasPlayableEpisodeId(group.seasonId)
                 optionNumber = choices[SafeStr(group.seasonId)]
                 if choices.Count() > 1 and optionNumber <> invalid
-                    seasonLabel += " · opción " + optionNumber.ToStr() + " de " + choices.Count().ToStr()
+                    ordinal% = optionNumber
+                    optionCount% = choices.Count()
+                    seasonLabel += " · opción " + Str(ordinal%).Trim() + " de " + Str(optionCount%).Trim()
                     label.wrap = true : label.maxLines = 2
                 end if
             end if
