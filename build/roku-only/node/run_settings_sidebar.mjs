@@ -47,6 +47,10 @@ if (phase !== "geometry-red" && phase !== "return-focus-red") {
   const background=xml.match(/<Rectangle[^>]*color="0x081321FF"[^>]*\/>/)[0];
   const viewport=bounds(attr(background,"translation") ? background : background.replace("<Rectangle","<Rectangle translation=\"[0,0]\""));
   assert.deepEqual(viewport,{x:300,y:0,right:1920,bottom:1080},"Settings must not cover the existing main rail");
+  const playbackRows=[12,4,11,6].map(id=>nodeById("opt"+id));
+  const playbackReport=nodeById("avcMark");
+  for (let i=1;i<playbackRows.length;i++) assert.ok(playbackRows[i-1].bottom<=playbackRows[i].y,"Playback controls follow the visible focus order");
+  assert.ok(playbackRows[3].bottom<=playbackReport.y,"Saved preferences precede playback capability report");
   for (const [,group,children] of panels) {
     const [x,y]=JSON.parse(attr(group,"translation"));
     for (const [tag] of children.matchAll(/<(?:Label|Rectangle|FocusFrame)\s[^>]*>/g)) {
@@ -78,7 +82,7 @@ const files = ["SettingsSidebarFixture.brs", "check_value.brs"].map(name => read
 const lab = mkdtempSync(join(tmpdir(),"xpr-settings-sidebar-"));
 try {
   const script = join(lab,"Test.brs");
-  writeFileSync(script,[...sections,helper,`function IncludeMainRailTests() as Boolean\nreturn ${phase!=="geometry-red"&&phase!=="return-focus-red"}\nend function`,...files].join("\n"));
+  writeFileSync(script,[...sections,helper,`function IncludeMainRailTests() as Boolean\nreturn ${phase!=="geometry-red"&&phase!=="return-focus-red"}\nend function`,`function IncludePlaybackOrderTests() as Boolean\nreturn ${phase!=="geometry-red"&&phase!=="return-focus-red"}\nend function`,...files].join("\n"));
   const result = runDirectedBrs(brs,["-r",lab,script],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
@@ -86,5 +90,5 @@ try {
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]);
   if (phase === "return-focus-red") { assert.equal(outcomes.length,43); assert.equal(outcomes.filter(value=>value === "FAIL").length,2); }
-  else assert.deepEqual(outcomes,Array(phase === "geometry-red" ? 43 : 46).fill("PASS"));
+  else assert.deepEqual(outcomes,Array(phase === "geometry-red" ? 43 : 52).fill("PASS"));
 } finally { rmSync(lab,{recursive:true,force:true}); }
