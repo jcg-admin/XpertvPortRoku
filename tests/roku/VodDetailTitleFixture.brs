@@ -259,24 +259,24 @@ sub CheckDetailPosterBorder()
         m.vodDetailSeasons = [] : m.vodErrorActive = false : m.vodDetailLoading = false
         m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
         RenderVodDetail()
+        artX=936 : artY=104 : width=832 : height=468
+        if mode="series" then artX=104 : artY=92 : width=260 : height=390
         count = 0 : outer = invalid : inner = invalid : artwork = invalid
         for each child in m.vodDetailOverlay.children
-            if child.translation <> invalid and child.translation[0] >= 96 and child.translation[0] <= 104 and child.translation[1] >= 84 and child.translation[1] <= 92
+            if child.translation <> invalid and child.translation[0] >= artX-4 and child.translation[0] <= artX and child.translation[1] >= artY-4 and child.translation[1] <= artY
                 if child.color = "0x39BBFFFF" or child.color = "0x39BBFFDD" or child.blendColor = "0x39BBFFFF"
                     count += 1
                     outer = child
                 else if child.kind = "Rectangle"
                     inner = child
-                else if child.kind = "Poster" and child.translation[0] = 104 and child.translation[1] = 92
+                else if child.kind = "Poster" and child.translation[0] = artX and child.translation[1] = artY
                     artwork = child
                 end if
             end if
         end for
-        width = 400 : height = 600
-        if mode = "series" then width = 260 : height = 390
         valid = false
         if count = 1 and outer <> invalid and inner <> invalid and artwork <> invalid
-            valid = outer.kind = "Rectangle" and outer.color = "0x39BBFFFF" and outer.translation[0] = 100 and outer.translation[1] = 88 and outer.width = width + 8 and outer.height = height + 8 and inner.translation[0] = 104 and inner.translation[1] = 92 and inner.width = width and inner.height = height
+            valid = outer.kind = "Rectangle" and outer.color = "0x39BBFFFF" and outer.translation[0] = artX-4 and outer.translation[1] = artY-4 and outer.width = width + 8 and outer.height = height + 8 and inner.translation[0] = artX and inner.translation[1] = artY and inner.width = width and inner.height = height
         end if
         check_value(mode + " poster has one rectangular four-pixel border", true, valid)
     end for
@@ -477,19 +477,19 @@ sub CheckCinematicDetail()
     artwork = invalid : title = invalid : meta = invalid : frame = invalid
     for each child in m.vodDetailOverlay.children
         if child.kind = "Poster" and child.translation <> invalid
-            if child.translation[0] = 104 and child.translation[1] = 92 then artwork = child
+            if child.translation[0] = 936 and child.translation[1] = 104 then artwork = child
         end if
         if child.id = "vodDetailTitle" then title = child
         if child.id = "vodDetailMetadata" then meta = child
         if child.kind = "FocusFrame" then frame = child
     end for
-    check_value("Explicit landscape uses the same 16:9 aperture as paused video", true, artwork <> invalid and artwork.width = 400 and artwork.height = 225)
+    check_value("Explicit landscape uses the same 16:9 aperture as paused video", true, artwork <> invalid and artwork.width = 832 and artwork.height = 468)
     check_value("Wide artwork prioritizes panorama and retains only owned portrait fallback", true, m.artworkCalls = 1 and m.artworkItem.posterUrl = invalid and m.artworkItem.backdropUrl = "https://fixture.invalid/wide.jpg" and m.artworkDetail.backdropUrl = invalid and m.artworkDetail.posterList.Count() = 1 and m.artworkDetail.posterList[0].fileUrl = "https://fixture.invalid/portrait.jpg")
     valid = false
     if title <> invalid and meta <> invalid then valid = title.wrap = true and title.maxLines = 2 and title.translation[1] + title.height < meta.translation[1]
     check_value("Title reserves two lines and a separate metadata region", true, valid)
     valid = false
-    if frame <> invalid then valid = frame.translation[0] = 560 and frame.frameWidth = 340 and frame.frameHeight = 72
+    if frame <> invalid then valid = frame.translation[0] = 104 and frame.frameWidth = 340 and frame.frameHeight = 72
     check_value("Playable action has one rectangular focus frame", true, valid)
 
     m.vodDetailMode = "series"
@@ -779,20 +779,25 @@ end function
 sub CheckCinematicMovie()
     scope=CurrentWatchScope()
     m.vodDetailMode="movie" : m.vodDetailRegion="play"
-    m.vodDetailItem={contentId:"movie",name:"Film",backdropUrl:"https://fixture.invalid/wide.jpg"}
-    m.vodDetailData={contentId:"foreign",backdropUrl:"https://fixture.invalid/other.jpg"}
+    m.vodDetailItem={contentId:"movie",name:"Film",year:"2024",genres:"Drama",duration:"180",backdropUrl:"https://fixture.invalid/wide.jpg"}
+    m.vodDetailData={contentId:"foreign",year:"1999",backdropUrl:"https://fixture.invalid/other.jpg"}
     m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     m.vodDetailLoading=false : m.vodErrorActive=false
     m.watchRegistry={raw:FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90,duration:180}]),reads:0,Exists:WatchExists,Read:WatchRead}
     RenderVodDetail()
-    backdrop=FixtureMovieNode("vodCinematicBackdrop")
-    check_value("Backdrop uses selected explicit panorama rather than foreign detail",true,backdrop<>invalid and backdrop.uri="https://fixture.invalid/wide.jpg" and backdrop.width=1920 and backdrop.height=1080)
-    shade=FixtureMovieNode("vodCinematicShade")
-    check_value("Cinematic image has dark readability overlay",true,shade<>invalid and shade.width=1920 and shade.height=1080)
+    artwork=invalid
+    for each child in m.vodDetailOverlay.children
+        if child.kind="Poster" and child.translation<>invalid
+            if child.translation[0]=936 and child.translation[1]=104 then artwork=child
+        end if
+    end for
+    check_value("Movie owns a right 16:9 panorama without duplicate full backdrop",true,artwork<>invalid and artwork.width=832 and artwork.height=468 and m.artworkItem.backdropUrl="https://fixture.invalid/wide.jpg" and FixtureMovieNode("vodCinematicBackdrop")=invalid)
+    title=FixtureMovieNode("vodDetailTitle") : meta=FixtureMovieNode("vodDetailMetadata")
+    check_value("Movie information uses owned left column and actual metadata",true,title.translation[0]=104 and title.translation[0]+title.width<936 and meta.translation[0]=104 and Instr(1,meta.text,"2024")>0 and Instr(1,meta.text,"Drama")>0 and Instr(1,meta.text,"180")>0 and Instr(1,meta.text,"1999")=0)
     progress=FixtureMovieNode("vodMovieProgress")
-    check_value("Confirmed local position and duration render progress without autoplay",true,progress<>invalid and progress.width=400)
+    check_value("Confirmed local position and duration render progress without autoplay",true,progress<>invalid and progress.width=380)
     label=FixtureMovieNode("vodMovieResumeLabel")
-    check_value("Confirmed movie exposes continue and restart choice",true,label<>invalid and Instr(1,label.text,"Continuar")>0)
+    check_value("Confirmed movie exposes continue and restart choice",true,label<>invalid and Instr(1,label.text,"Continuar")>0 and Instr(1,label.text,"3 min")>0)
     m.watchRegistry.raw=FormatJson([{scope:scope,contentId:"movie",seriesId:"",position:90},{scope:scope,contentId:"movie",seriesId:"",position:91}])
     RenderVodDetail()
     check_value("Contradictory progress never displays continue or progress bar",true,FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodMovieResumeLabel")=invalid)
@@ -800,10 +805,16 @@ sub CheckCinematicMovie()
     m.vodDetailItem.posterUrl="https://fixture.invalid/portrait.jpg"
     RenderVodDetail()
     check_value("Portrait is not fabricated into panoramic background",invalid,FixtureMovieNode("vodCinematicBackdrop"))
-    m.vodRetainedDetail={phase:"paused",previewRect:[104,92,400,225]}
+    m.vodRetainedDetail={phase:"paused",previewRect:[936,104,832,468]}
     m.vodDetailItem.backdropUrl="https://fixture.invalid/wide.jpg"
     RenderVodDetail()
-    check_value("Retained mini preserves aperture without backdrop or durable choice",true,FixtureMovieNode("vodCinematicBackdrop")=invalid and FixtureMovieNode("vodMovieProgress")=invalid)
+        overlap=false
+    for each child in m.vodDetailOverlay.children
+        if child.kind="Rectangle" and child.translation<>invalid
+            if child.translation[0]<1768 and child.translation[0]+child.width>936 and child.translation[1]<572 and child.translation[1]+child.height>104 then overlap=true
+        end if
+    end for
+    check_value("Retained right mini preserves aperture without backdrop or durable choice",true,not overlap and FixtureMovieNode("vodCinematicBackdrop")=invalid and FixtureMovieNode("vodMovieProgress")=invalid and FixtureMovieNode("vodDetailTitle").translation[0]=104)
     m.vodRetainedDetail=invalid
 end sub
 
@@ -916,7 +927,7 @@ sub CheckDetailFavorites()
     for each child in m.vodDetailOverlay.children
         if child.id="vodDetailFavoriteIcon" then icon=child
         if child.id="vodDetailFavoriteLabel" then textButton=true
-        if child.kind="FocusFrame" and child.translation[0]=920 and child.frameWidth=72 and child.frameHeight=72 then focusStar=true
+        if child.kind="FocusFrame" and child.translation[0]=464 and child.frameWidth=72 and child.frameHeight=72 then focusStar=true
     end for
     check_value("Favorite uses only a compact blue star and rectangular focus",true,icon<>invalid and not textButton and focusStar and icon.width=52 and icon.height=52 and icon.blendColor=THEME_ACCENT_LT())
     check_value("Entering the star announces the actual action through screen reader",true,m.favoriteAudioGuide.spoken.Count()=1 and m.favoriteAudioGuide.spoken[0]="Agregar a Favoritos")
