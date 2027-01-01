@@ -250,6 +250,25 @@ sub Main()
     m.fixtureCatalogContext="provider-b"
     resumed=ResumeRetainedVodDetail()
     check_value("Retired explicit resume closes obsolete detail without restart",true,not resumed and m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.player.resumes=0 and m.newStarts=0 and m.player.commits=0)
+    if IncludeRetainedStateOrder() then CheckRetainedStateOrder()
+    print "FAILURES=";m.failures
+end sub
+
+function DetailChildren(count as Integer, start as Integer) as Object
+    return []
+end function
+sub RemoveDetailChildren(children as Object)
+end sub
+sub RetireVodDetailPoster()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailTask()
+end sub
+sub RetireVodDetailProbe()
+end sub
+
+sub CheckRetainedStateOrder()
     ArrangeDetail()
     m.player.miniAdmit=true
     HandleRemoteKey("back")
@@ -269,19 +288,4 @@ sub Main()
     m.player.state="error"
     OnPlayerState({node:m.player,data:"error",GetRoSGNode:EventNode,GetData:EventData})
     check_value("Same-context state loss still stops mini and restores owned detail",true,m.vodRetainedDetail=invalid and m.vodDetailMode="episode" and m.vodDetailOverlay.visible and m.player.control="stop" and m.player.commits=1)
-    print "FAILURES=";m.failures
-end sub
-
-function DetailChildren(count as Integer, start as Integer) as Object
-    return []
-end function
-sub RemoveDetailChildren(children as Object)
-end sub
-sub RetireVodDetailPoster()
-end sub
-sub RetireVodDetailWarning()
-end sub
-sub RetireVodDetailTask()
-end sub
-sub RetireVodDetailProbe()
 end sub
