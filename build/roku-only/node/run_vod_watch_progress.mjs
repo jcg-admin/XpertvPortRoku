@@ -53,7 +53,7 @@ try {
   assert.equal(result.stderr,"");
   console.log(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
-  assert.equal(outcomes.length, 54);
+  assert.equal(outcomes.length, 55);
   const failed = outcomes.filter(([, status]) => status === "FAIL").map(([, , row]) => JSON.parse(row).label);
   assert.deepEqual(failed, phase === "cadence-red" ? [
     "Next title saves confirmed advance within previous cadence",

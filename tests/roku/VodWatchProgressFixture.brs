@@ -132,7 +132,10 @@ sub Main()
     check_value("Early terminal never infers completion", before, m.registry.writes)
     m.video.state = "paused"
     CompleteFixtureTerminal("paused",253)
-    check_value("Pause inside cadence does not write again", before, m.registry.writes)
+    check_value("Pause flushes the latest confirmed position inside cadence", true, m.registry.writes = before + 1 and ParseJson(m.registry.raw)[0].position = 41)
+    afterFirstPause = m.registry.writes
+    CompleteFixtureTerminal("paused",254)
+    check_value("Repeated pause does not rewrite the same position", afterFirstPause, m.registry.writes)
     CompleteFixtureTerminal("paused",257)
     check_value("Pause saves confirmed advance after cadence", 41, ParseJson(m.registry.raw)[0].position)
     afterPause = m.registry.writes

@@ -121,8 +121,9 @@ sub FinalizeVodWatchProgress(state as String, now as Integer)
     else if state = "paused" or state = "stop"
         if state = "paused" and m.video.state <> "paused" then return
         if m.video.state <> "paused" and m.video.state <> "playing" then return
-        ' Sólo el último avance comprobado, nunca la posición del aviso terminal.
-        SaveVodWatchProgress(confirmed, now, false)
+        ' Pausa y salida guardan el último avance comprobado aun dentro de la
+        ' cadencia. El almacén omite representaciones idénticas.
+        SaveVodWatchProgress(confirmed, now, true)
         if state = "stop" then m.vodWatchProgressConfirmed = invalid
     end if
 end sub
