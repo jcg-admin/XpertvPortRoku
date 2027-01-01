@@ -31,7 +31,7 @@ const helpers=[
  ...collect("source/ProtocolAndParentalControls.brs",["HasVodSeasonRestrictionShape"]),
  ...collect("source/VodCatalogPageData.brs",["CatalogRowLocalScopeAllowed","VodCatalogRowContextAllowed","IsMergeableVodRow","MergeVodPageRows"])
 ];
-const api=collect("components/PortalService/PortalApi.brs",["Api_ParseOp","Api_ReadReturnCode"]);
+const api=collect("components/PortalService/PortalApi.brs",["Api_ParseOp","Api_ReadReturnCode"]).map(code=>code.replace("ParseJSON(rawResp)","FixtureParseOuter(rawResp)"));
 const fixture=readFileSync(new URL("../../../tests/roku/SearchSceneGraphJourneyFixture.brs",import.meta.url),"utf8");
 const root=mkdtempSync(join(tmpdir(),"xpr-search-journey-"));
 try {
@@ -81,8 +81,25 @@ function FixturePortalTask() as Dynamic
  m.global.fixtureTask=task
  return task
 end function
+function FixtureParseOuter(raw as String) as Dynamic
+ outer=ParseJson(raw)
+ if m.global.fixtureMode="boxed-envelope" and Type(outer)="roAssociativeArray"
+    if Type(outer.data)="String"
+        boxed=CreateObject("roString")
+        boxed.SetString(outer.data)
+        outer.data=boxed
+    end if
+ end if
+ return outer
+end function
+function v4a05(encoded as String,key as String) as String
+ if encoded<>"synthetic-envelope" then return ""
+ return FormatJson({resourceResult:{resourceList:[{contentId:"movie-one",name:"Movie"}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Series"}]}})
+end function
 function FixtureResponse(mode as String) as String
  data={resourceResult:{resourceList:[{contentId:"movie-one",name:"Película Ágil",cover:"https://fixture.invalid/movie.jpg"},{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[{contentId:"series-one",name:"Serie Ágil",cover:"https://fixture.invalid/series.jpg"}]}}
+ if mode="encrypted" or mode="boxed-envelope" then return FormatJson({returnCode:"0",data:"synthetic-envelope"})
+ if mode="bad-encrypted" then return FormatJson({returnCode:"0",data:"synthetic-bad"})
  if mode="partial" then data.seriesResult={seriesList:"malformed"}
  if mode="numeric"
     data={resourceResult:{resourceList:[{contentId:42,name:"Numeric movie"}]},seriesResult:{seriesList:[{contentId:2147483649&,name:"Numeric series"}]}}
@@ -156,7 +173,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -167,7 +184,7 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,26,result.stdout);
+ assert.equal(rows.length,29,result.stdout);
  for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
@@ -189,7 +206,7 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+   }else if(row.mode==="encrypted"||row.mode==="boxed-envelope"||row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
      assert.equal(row.state,"ready");assert.equal(row.page,row.mode==="fold-page"?2:1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
@@ -199,7 +216,7 @@ end sub
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
    }else{
      assert.deepEqual(row.renderedIds,[]);
-     assert.equal(row.state,["error","missing","fold-error"].includes(row.mode)?"error":["retired","fold-retired"].includes(row.mode)?"loading":"empty");
+     assert.equal(row.state,["error","missing","fold-error","bad-encrypted"].includes(row.mode)?"error":["retired","fold-retired"].includes(row.mode)?"loading":"empty");
    }
    assert.equal(row.allocated,!["cancel","stale-dialog","invalid-buttons"].includes(row.mode));
    if(["retired","fold-retired"].includes(row.mode)) assert.equal(row.stopped,true);
