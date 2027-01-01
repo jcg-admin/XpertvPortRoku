@@ -1166,6 +1166,15 @@ sub CheckRelatedMovies()
     series={contentId:"series",name:"Series",programType:"teleplay",genre:"Drama"}
     foreign={contentId:"foreign",name:"Foreign",programType:"movie",genre:"Drama",_historyScope:"v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
     m.rawItems=[root,action,drama,unrelated,locked,category,ambiguous,{contentId:"duplicate",name:"Duplicate again",programType:"movie",genre:"Drama"},series,foreign]
+    malformedField=FixtureRelatedMalformedField()
+    if malformedField<>""
+        objectRow={contentId:"malformed-object",name:"Invalid object movie",programType:"movie",genre:"Drama"}
+        objectRow[malformedField]={value:"movie"}
+        arrayRow={contentId:"malformed-array",name:"Invalid array movie",programType:"movie",genre:"Drama"}
+        arrayRow[malformedField]=["movie"]
+        m.rawItems.Push(objectRow)
+        m.rawItems.Push(arrayRow)
+    end if
     m.items=m.rawItems
     m.vodDetailItem=root
     m.vodPageCache={}
