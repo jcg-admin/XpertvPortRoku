@@ -37,6 +37,8 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     else
         dlg.buttonSelected = 0
     end if
+    controlHint = ""
+    if m.searchScreen.GetChildCount()=5 then controlHint=m.searchScreen.GetChild(4).text
     stopped = false
     if mode = "retired"
         if m.searchTask = invalid or m.global.fixtureTask = invalid then return {failed:"request not retained"}
@@ -76,7 +78,7 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
         editAccessible = editAccessible and m.items.Count()=2 and m.searchQuery="movie"
     end if
-    return {editAccessible:editAccessible,initialAction:initialAction,screenVisible:m.searchScreen.visible,controlGeometry:controlGeometry,mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
+    return {controlHint:controlHint,editAccessible:editAccessible,initialAction:initialAction,screenVisible:m.searchScreen.visible,controlGeometry:controlGeometry,mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
 end function
 
 function HistorySearchSuggestions() as Object
