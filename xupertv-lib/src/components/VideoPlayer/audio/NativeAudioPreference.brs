@@ -78,6 +78,7 @@ sub OnAvailableAudioTracks(event as Object)
         end if
         RestoreNativeAudioPreference()
     end if
+    if m.vodWatchAttemptScope <> invalid and m.audioTracksHaveNoticeEpoch = true then RestoreDurableNativeAudioPreference()
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub
@@ -271,13 +272,16 @@ sub RememberNativeAudioRequest(requested as String)
     if matches <> 1 or language = "" then return
     m.nativeAudioPreference = {generation:m.vodGen, contentId:m.top.vodContentId,
         seriesId:m.top.vodSeriesContentId, attempt:m.audioMenuPlaybackSerial,
-        trackId:requested, language:language, confirmed:false}
+        trackId:requested, language:language, confirmed:false, scope:m.vodWatchAttemptScope}
     ConfirmNativeAudioPreference()
 end sub
 
 function OwnsNativeAudioPreference(preference as Object) as Boolean
     if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return false
     if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
+    if preference.scope <> invalid
+        if preference.scope <> m.vodWatchAttemptScope or preference.scope <> CurrentWatchScope() then return false
+    end if
     return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
 end function
 
@@ -329,4 +333,45 @@ sub RestoreNativeAudioPreference()
     preference.trackId = candidate
     current = NativeAudioFieldText(m.video.currentAudioTrack)
     if current <> candidate then m.video.audioTrack = candidate
+end sub
+
+sub RestoreDurableNativeAudioPreference()
+    owner = CurrentVodTrackOwner()
+    if owner = invalid then return
+    prior = m.nativeAudioPreference
+    if m.manualAudioSet = true
+        ' Sólo una solicitud durable sin confirmar puede reintentarse en otro intento.
+        if prior = invalid or prior.durable <> true or not OwnsNativeAudioPreference(prior) then return
+        if prior.attempt = owner.attempt then return
+    end if
+    if prior <> invalid and OwnsNativeAudioPreference(prior)
+        if prior.attempt = owner.attempt then return
+    end if
+    record = ReadOwnedVodTrackRecord(owner)
+    if record = invalid or record.audioLanguage = invalid then return
+    tracks = m.video.availableAudioTracks
+    if Type(tracks) <> "roArray" then return
+    candidate = ""
+    count = 0
+    for each track in tracks
+        tid = NativeAudioTrackId(track)
+        if tid <> "" and NativeAudioLanguageIdentity(track.Language) = record.audioLanguage
+            candidate = tid
+            count += 1
+        end if
+    end for
+    if count <> 1 then return
+    count = 0
+    for each track in tracks
+        if NativeAudioTrackId(track) = candidate then count += 1
+    end for
+    if count <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    owner.trackId = candidate
+    owner.language = record.audioLanguage
+    owner.confirmed = false
+    owner.durable = true
+    m.nativeAudioPreference = owner
+    m.manualAudioSet = true
+    m.video.audioTrack = candidate
+    ConfirmNativeAudioPreference()
 end sub

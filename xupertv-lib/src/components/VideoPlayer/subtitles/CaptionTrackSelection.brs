@@ -152,6 +152,7 @@ sub ApplySubChoice(it as Object)
         if current.url = "" or current.url <> it.url then return
     end if
     if it.kind = "off"
+        if m.vodWatchAttemptScope <> invalid then RememberDurableCaptionManual("off")
         m.captionOffRequested = true
         m.nativeCaptionPreference = invalid
         m.subLangIdx = -1
@@ -161,6 +162,7 @@ sub ApplySubChoice(it as Object)
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         FlashAV("Subtítulos: Apagados")
     else if it.kind = "srt"
+        if m.vodWatchAttemptScope <> invalid then RememberDurableCaptionManual("srt")
         m.captionOffRequested = false
         m.nativeCaptionPreference = invalid
         m.nativeSubTrack = ""
@@ -175,6 +177,7 @@ sub ApplySubChoice(it as Object)
         requested = CaptionFieldText(it.trackId)
         counts = CaptionIdentityCounts(tracks)
         if not counts.DoesExist(requested) or counts[requested] <> 1 then return
+        if m.vodWatchAttemptScope <> invalid then RememberDurableCaptionManual("native")
         SubOff()
         m.subLangIdx = -1
         m.captionOffRequested = false
@@ -231,6 +234,7 @@ sub OnCaptionProjectionChanged(event as Object)
                         if counts.DoesExist(requested) and counts[requested] = 1
                             if m.nativeSubTrack = preference.trackId then m.nativeSubTrack = ""
                             m.nativeCaptionPreference = invalid
+                            if m.vodWatchAttemptScope <> invalid then RememberDurableCaptionManual("system")
                         end if
                     end if
                 end if
@@ -256,6 +260,7 @@ sub OnCaptionProjectionChanged(event as Object)
             RestoreNativeCaptionPreference()
         end if
     end if
+    if field = "availablesubtitletracks" and hasEpoch and m.vodWatchAttemptScope <> invalid then RestoreDurableNativeCaptionPreference()
     if m.menuOpen = true then RenderPlayerMenu()
 end sub
 
@@ -289,13 +294,16 @@ sub RememberNativeCaptionRequest(requested as String)
     if count <> 1 or language = "" then return
     m.nativeCaptionPreference = {generation:m.vodGen,contentId:m.top.vodContentId,
         seriesId:m.top.vodSeriesContentId,attempt:m.audioMenuPlaybackSerial,
-        trackId:requested,language:language,confirmed:false}
+        trackId:requested,language:language,confirmed:false,scope:m.vodWatchAttemptScope}
     ConfirmNativeCaptionPreference()
 end sub
 
 function OwnsNativeCaptionPreference(preference as Object) as Boolean
     if m.osdMode <> "vod" or m.top = invalid or m.video = invalid then return false
     if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
+    if preference.scope <> invalid
+        if preference.scope <> m.vodWatchAttemptScope or preference.scope <> CurrentWatchScope() then return false
+    end if
     return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
 end function
 
@@ -345,4 +353,51 @@ sub RestoreNativeCaptionPreference()
     preference.trackId = candidate
     m.nativeSubTrack = candidate
     if CaptionFieldText(m.video.currentSubtitleTrack) <> candidate then m.video.subtitleTrack = candidate
+end sub
+
+sub RememberDurableCaptionManual(kind as String)
+    owner = CurrentVodTrackOwner()
+    if owner = invalid then return
+    owner.kind = kind
+    m.nativeCaptionManualOwner = owner
+end sub
+
+sub RestoreDurableNativeCaptionPreference()
+    owner = CurrentVodTrackOwner()
+    if owner = invalid or m.subLangIdx <> -1 or m.captionOffRequested = true then return
+    manual = m.nativeCaptionManualOwner
+    if manual <> invalid
+        if manual.scope = owner.scope and manual.generation = owner.generation and manual.contentId = owner.contentId and manual.seriesId = owner.seriesId then return
+    end if
+    prior = m.nativeCaptionPreference
+    if prior <> invalid and OwnsNativeCaptionPreference(prior)
+        if prior.durable <> true or prior.attempt = owner.attempt then return
+    end if
+    mode = CaptionFieldText(m.video.globalCaptionMode)
+    if mode <> "On" and mode <> "Instant replay" and mode <> "When mute" then return
+    if not m.video.HasField("subtitleTrack") then return
+    record = ReadOwnedVodTrackRecord(owner)
+    if record = invalid or record.subtitleMode <> "language" or record.subtitleLanguage = invalid then return
+    tracks = m.video.availableSubtitleTracks
+    if Type(tracks) <> "roArray" then return
+    candidate = ""
+    count = 0
+    for each track in tracks
+        tid = CaptionTrackId(track)
+        if tid <> "" and NativeCaptionLanguageIdentity(track.Language) = record.subtitleLanguage
+            candidate = tid
+            count += 1
+        end if
+    end for
+    if count <> 1 then return
+    counts = CaptionIdentityCounts(tracks)
+    if counts[candidate] <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    owner.trackId = candidate
+    owner.language = record.subtitleLanguage
+    owner.confirmed = false
+    owner.durable = true
+    m.nativeCaptionPreference = owner
+    m.nativeSubTrack = candidate
+    m.video.subtitleTrack = candidate
+    ConfirmNativeCaptionPreference()
 end sub
