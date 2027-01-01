@@ -4285,3 +4285,38 @@ oráculo ni imputar PASS integral al intento previo.
 cinco pruebas PASS; no modifica ZIP construido.
 Físico NOT_RUN, no publicación Git acreditada,
 P0 abierto y aceptación no otorgada; RTM VISTA PREVIA.
+
+Recepción física 2.0.100: búsqueda y navegación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección reporta LAB-0057 2.0.100, f66f79df,
+búsqueda sin resultados visibles (P0), Historial
+sin portada, siguiente abre ficha en lugar de
+reproducción, menú flotante y toggle Contraer/Ampliar.
+No deducir causa única ni aceptación; conservar
+PASS locales previos y reporte 2.0.96 de carga parcial.
+
+H22/H29, CAT-03/CAT-02 y SEC-01: 3c1708fe código
+Portal roInteger sin coerción amplia (RED10P/6F,
+GREEN16/16 y nativo16/16 separados), 652b1336
+identidad de tarjeta visible y consulta/filtro,
+77109b3b rechazo de sobre sin grupos preservando
+filas anteriores (RED33P/10F GREEN43/43,
+regresiones353/353 separadas). P0 físico abierto.
+
+H21: 5a47bf2c revoca renderer previo antes de STOP,
+protege carga y dueño sucesores; RED21P/4F GREEN25/25.
+H23/H30/H33: f06444df valida identidad externa y
+temporada, comprueba campos internos, mantiene arte
+transitorio; QA owned-envelope8/8, retorno38/38,
+restart14/14, overlay17/17 y owner18/18 separados.
+UX-02/H15/H18: 3e9bc438 dock inferior con foco
+rectangular y rail principal fijo sin toggle,
+RED11P/7F GREEN18/18; Ajustes/ficha en integración
+separada, no acreditar resultado físico.
+
+bd0f5d29/07a240f4 CI Roku local, entrada11/11 PASS.
+2.0.101 reservado en 93e6ed77; pruebas completas,
+ZIP y físico pendientes. No atribuir cambios al
+ZIP 2.0.100 ni sumar poblaciones. RTM VISTA PREVIA;
+P0 abierto, sin aceptación ni promoción.

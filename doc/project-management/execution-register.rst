@@ -2751,3 +2751,67 @@ LAB-0057 permanece inmutable, sin publicación
 Git acreditada, cualificación física NOT_RUN.
 P0 físico VOD/recorridos abierto, admisión y
 aceptación no otorgadas, RTM VISTA PREVIA.
+
+Recepción física 2.0.100 y siguiente incremento
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: Dirección reporta nuevas incidencias en 2.0.100,
+LAB-0057, fuente asociada f66f79df: búsqueda sin
+resultados visibles (prioridad P0), Historial sin
+portada, siguiente episodio abre ficha en vez de
+reproducción, menú flotante y control Contraer/Ampliar.
+La disposición exige rail principal fijo y controles
+integrados; no se adjudica causa física única ni
+aceptación de las vistas por estas observaciones.
+Conservar la evidencia local previa de LAB-0057 y
+el reporte físico positivo parcial 2.0.96 de
+Películas/Series. No modificar artefactos ni recibos.
+
+Correcciones locales preliminares posteriores, no
+atribuidas al ZIP 2.0.100:
+
+* H21 y reproducción: 5a47bf2c revoca renderer previo,
+  publica carga sucesora antes de STOP y rechaza
+  terminales/residuales anteriores. RED21 PASS/4 FAIL,
+  GREEN25/25; el recorrido siguiente automático/
+  manual y apertura efectiva siguen pendientes de
+  comprobar físicamente.
+* H22/H29, CAT-03 y SEC-01: 3c1708fe reconoce
+  roInteger del código de retorno Portal sin coerción
+  amplia; RED10 PASS/6 FAIL, GREEN16/16 y nativo16/16
+  separados. 652b1336 vincula tarjetas a consulta,
+  filtro e identidades visibles para no reutilizar
+  resultados obsoletos. 77109b3b rechaza sobres sin
+  grupos de búsqueda, conserva filas admitidas en
+  continuación inválida, guía inicial y reintento.
+  RED33 PASS/10 FAIL, GREEN43/43, regresiones353/353
+  dirigidas separadas. No acredita proveedor real
+  ni explica por sí solo ausencia física de resultados.
+* H23/H30/H33: f06444df conserva identidad externa
+  comprobada y evidencia de temporada del sobre
+  dueño, valida campos internos y rechaza ausentes/
+  contradictorios sin persistir URI privada. QA
+  independiente owned-envelope8/8, retorno38/38,
+  restart14/14, overlay17/17 y owner18/18 separados.
+  Portada visible, persistencia/reinicio físicos
+  siguen pendientes.
+* UX-02, H15/H18 y navegación: 3e9bc438 ancla
+  Opciones en banda inferior con pistas inline, una
+  selección rectangular, viewport y región de
+  subtítulos conservados; elimina toggle del rail
+  en vistas principales y mantiene etiquetas/foco/
+  rutas. RED11 PASS/7 FAIL, GREEN18/18 dirigidos.
+  Ajustes y ficha están en otro alcance de integración;
+  no acreditar su rail ni geometría física todavía.
+
+bd0f5d29 y 07a240f4 amplían controles del carril
+Roku existente; entrada CI local 11/11 PASS.
+El corte 93e6ed77 reserva 2.0.101; verificación
+integral exacta, ZIP y cualificación física pendientes.
+P0 búsqueda abierto: Catalog/Search/Portal/Library
+y QA deben probar consulta real, resultados visibles
+seleccionables, error/reintento, filtros y retorno
+sin cruce de contexto; Video/SceneGraph y Persistence
+revalidan siguiente, dock/rail e Historial por separado.
+RTM VISTA PREVIA, prioridades y claves conservadas,
+sin aceptación física, publicación ni promoción.
