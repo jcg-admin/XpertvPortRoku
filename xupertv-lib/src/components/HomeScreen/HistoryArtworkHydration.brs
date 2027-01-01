@@ -69,6 +69,30 @@ function HistoryArtworkCandidate(row as Object, channels as Object, scope as Str
     return HistoryArtworkSafeUri(selected)
 end function
 
+function HomeOverviewLiveArtwork(row as Object) as Object
+    ' Sólo una copia visual de una caché pública vigente; nunca actualizar
+    ' el historial, los favoritos ni las tarjetas que poseen la navegación.
+    if row._historyKind <> "live" or row._historyLiveConfirmed <> true then return row
+    scope = CurrentWatchScope()
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or context = invalid or row._historyScope <> scope then return row
+    if not CatalogRowLocalScopeAllowed(row) or not HasVodSeasonRestrictionShape(row) or IsLocked(row) then return row
+    if HistoryDescriptorId(row.channelCode) = invalid or ImageUrlsForItem(row).Count() > 0 then return row
+    column = LiveFavoriteColumn(row._historyColumnId)
+    if column = invalid or m.catCache = invalid or m.itemCache = invalid then return row
+    if m.historyArtworkOwner <> invalid then return row
+    now = HistoryArtworkNow()
+    if not HistoryArtworkColumnAllowed(column,now) then return row
+    channels = ReadLiveCatalogCacheEntry(m.itemCache,"vivo:"+SafeStr(column),"items",now)
+    if Type(channels) <> "roArray" then return row
+    url = HistoryArtworkCandidate(row,channels,scope)
+    if url = invalid then return row
+    if not VodCacheArtwork(url) or CurrentWatchScope() <> scope or CurrentPortalCatalogContext() <> context then return row
+    visual = ParseJson(FormatJson(row))
+    visual.posterUrl = url
+    return visual
+end function
+
 function HistoryArtworkSafeUri(selected as Object) as Dynamic
     for each url in ImageUrlsForItem(selected)
         if Len(url) <= 2048

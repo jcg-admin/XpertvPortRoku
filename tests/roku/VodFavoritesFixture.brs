@@ -751,6 +751,7 @@ sub ClearGridArea()
 end sub
 sub SetupGridPoster(node as Object,item as Object,w as Integer,h as Integer,mode as String,container=invalid as Dynamic,retireOnHide=true as Boolean)
     node.width=w : node.height=h
+    node.fixturePosterUrl=item.posterUrl
     m.overviewPosters++
 end sub
 function ThemeFont(size as Integer,bold as Boolean) as String
@@ -860,9 +861,56 @@ sub ExerciseHomeOverview()
         end for
     end for
     check_value("Compact rail geometry keeps cards bounded with one focus",true,safe and OverviewVisibleFrameCount(m.gridArea)=1)
+    if CheckOverviewHero()
+        m.catCache={vivo:[{id:7,name:"News"}]}
+        m.itemCache={"vivo:7":[{channelCode:"a",id:"a",posterUrl:"https://fixture.invalid/live.png"}]}
+        m.liveCatalogCacheStamps={"categories:vivo":{scope:scope,catalogContext:"fixture",at:1000},"items:vivo:7":{scope:scope,catalogContext:"fixture",at:1000}}
+    end if
     HandleRemoteKey("down")
     HandleRemoteKey("down")
     check_value("Down browses to last real Live row without tuning",true,m.homeOverview.rowIndex=4 and m.tunes=0)
+    if CheckOverviewHero()
+        liveLogo=false
+        for each rowGroup in m.gridArea.children
+            for each tile in rowGroup.children
+                if tile.kind="Group"
+                    for each visual in tile.children
+                        if visual.kind="Poster" and visual.fixturePosterUrl="https://fixture.invalid/live.png" then liveLogo=true
+                    end for
+                end if
+            end for
+        end for
+        check_value("Fresh exact Live cache supplies the actual recent channel logo without persistence",true,liveLogo and m.homeOverview.rows[4].cards[0].item.posterUrl=invalid and m.tunes=0)
+        row=m.homeOverview.rows[4].cards[0].item
+        snapshot=FormatJson(m.itemCache)
+        m.liveCatalogCacheStamps["items:vivo:7"].scope=other
+        check_value("Foreign cache scope cannot hydrate recent Live artwork",invalid,HomeOverviewLiveArtwork(row).posterUrl)
+        m.liveCatalogCacheStamps["items:vivo:7"].scope=scope
+        m.liveCatalogCacheStamps["items:vivo:7"].at=880
+        check_value("Expired cache cannot hydrate recent Live artwork",invalid,HomeOverviewLiveArtwork(row).posterUrl)
+        RenderGrid()
+        noLogo=true
+        for each rowGroup in m.gridArea.children
+            for each tile in rowGroup.children
+                if tile.kind="Group"
+                    for each visual in tile.children
+                        if visual.kind="Poster" and visual.fixturePosterUrl="https://fixture.invalid/live.png" then noLogo=false
+                    end for
+                end if
+            end for
+        end for
+        check_value("Next render removes previously displayed expired artwork",true,noLogo and OverviewVisibleFrameCount(m.gridArea)=1)
+        m.itemCache=ParseJson(snapshot)
+        m.liveCatalogCacheStamps["items:vivo:7"]={scope:scope,catalogContext:"fixture",at:1000}
+        m.itemCache["vivo:7"][0].posterUrl="https://fixture.invalid/live.png?sig=synthetic"
+        check_value("Signed URL cannot escape public cache art policy",invalid,HomeOverviewLiveArtwork(row).posterUrl)
+        m.itemCache=ParseJson(snapshot)
+        m.catCache.vivo[0].restricted=true
+        check_value("Protected category cannot hydrate recent Live artwork",invalid,HomeOverviewLiveArtwork(row).posterUrl)
+        m.catCache.vivo[0].restricted=false
+        m.itemCache["vivo:7"].Push({channelCode:"a",id:"duplicate",posterUrl:"https://fixture.invalid/other.png"})
+        check_value("Contradictory matching channel cannot hydrate artwork",invalid,HomeOverviewLiveArtwork(row).posterUrl)
+    end if
     if CheckOverviewHero()
         heroTitle=invalid
         for each visual in m.gridArea.children[0].children

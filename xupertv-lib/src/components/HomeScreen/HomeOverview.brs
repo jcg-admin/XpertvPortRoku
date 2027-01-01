@@ -231,7 +231,7 @@ sub RenderHomeOverview()
         cards = []
         for idx = first to first + GRID_COLS()-1
             if idx >= row.cards.Count() then exit for
-            cards.Push({index:idx,card:row.cards[idx]})
+            cards.Push({index:idx,card:row.cards[idx],artworkItem:ParseJson(FormatJson(HomeOverviewLiveArtwork(row.cards[idx].item)))})
         end for
         viewport.Push({index:rowIndex,label:row.label,cards:cards})
     end for
@@ -256,7 +256,7 @@ sub RenderHomeOverview()
         group.translation = [0,rowOrigin]
         rowTop = 190
         if projected.index = owner.topRow and projected.cards.Count() > 0
-            RenderHomeOverviewHero(group, projected.label, projected.cards[0].card.item, cardStep)
+            RenderHomeOverviewHero(group, projected.label, projected.cards[0].artworkItem, cardStep)
         else
             group.translation = [0,rowOrigin+rowTop]
             rowTop = 0
@@ -276,7 +276,7 @@ sub RenderHomeOverview()
             surface.width = TILE_W() : surface.height = cardHeight
             surface.color = THEME_SURFACE()
             artwork = tile.CreateChild("Poster")
-            SetupGridPoster(artwork,item,TILE_W(),artHeight,"scaleToFit")
+            SetupGridPoster(artwork,entry.artworkItem,TILE_W(),artHeight,"scaleToFit")
             title = tile.CreateChild("Label")
             title.text = SafeStr(item.name)
             title.translation = [10,artHeight]
