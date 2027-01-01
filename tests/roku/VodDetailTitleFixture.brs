@@ -1156,7 +1156,7 @@ sub CheckRelatedMovies()
     m.NAV=[{id:"vod",vodCol:76177}]
     m.navIdx=0 : m.catIdx=0 : m.categories=[{tag:"all",name:"Todos"}]
     m.gridState="ready" : m.gridIdx=0 : m.rowOffset=0
-    root={contentId:"root",name:"Current film",programType:"movie",genres:"Drama, Action"}
+    root={contentId:"root",name:"Current film",programType:"movie",genres:"Drama, Action",resolution:String(60,"R")}
     action={contentId:"action",name:"Action film",programType:"movie",genre:"Acción"}
     drama={contentId:"drama",name:"Drama film",programType:"movie",genres:["Drama"]}
     unrelated={contentId:"other",name:"Other",programType:"movie",genre:"Comedy"}
@@ -1184,6 +1184,18 @@ sub CheckRelatedMovies()
     bounds=false
     if present then bounds=first.translation[0]>=936 and first.translation[1]>=572 and second.translation[0]+second.width<=1768 and second.translation[1]+second.height<=1000
     check_value("Related cards remain below panorama away from left actions",true,bounds)
+    overlap=false : badgeExtendsRight=false
+    if heading<>invalid
+        for each child in m.vodDetailOverlay.children
+            if child.translation<>invalid and child.width<>invalid and child.height<>invalid
+                if child.translation[1]=639 or child.translation[1]=640
+                    if child.translation[0]+child.width>936 then badgeExtendsRight=true
+                    if child.translation[0]<heading.translation[0]+heading.width and child.translation[0]+child.width>heading.translation[0] and child.translation[1]<heading.translation[1]+heading.height and child.translation[1]+child.height>heading.translation[1] then overlap=true
+                end if
+            end if
+        end for
+    end if
+    check_value("Related heading stays below the widest real technical badges",true,badgeExtendsRight and not overlap)
     HandleVodDetailKey("down")
     entered=m.vodDetailRegion="related"
     check_value("Down enters related without playback",true,entered and m.playRequests=0)
@@ -1253,3 +1265,13 @@ end sub
 sub RenderGrid()
     m.relatedGridRenderedIndex=m.gridIdx
 end sub
+
+function Hardware_CodecFromMetadata(data as Dynamic) as String
+    return "H.265/HEVC"
+end function
+function Hardware_CodecSupported(info as Dynamic, codec as String) as Boolean
+    return false
+end function
+function VodAudioForItem(item as Object,data as Dynamic) as String
+    return String(60,"A")
+end function
