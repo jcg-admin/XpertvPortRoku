@@ -218,6 +218,7 @@ RUNNERS = (
     ("run_vod_detail_title.mjs", "cinematic-movie"),
     ("run_vod_detail_title.mjs", "technical-season-labels"),
     ("run_vod_detail_title.mjs", "detail-favorites"),
+    ("run_vod_detail_title.mjs", "related-movies"),
     ("run_vod_detail_owner_probe.mjs", "direct-admission"),
     ("run_history_list_identity.mjs", "series-pair"),
     ("run_history_list_identity.mjs", "scope"),
@@ -583,6 +584,18 @@ exit 2
     def test_history_parent_pair_failure_stops_before_replay(self):
         runner = "run_history_artwork_hydration.mjs"
         phase = "parent-pair-green"
+        stop = RUNNERS.index((runner, phase)) + 1
+        result = self.run_verification(fail_runner=f"{runner} {phase}")
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green",
+                          f"{LIBRARY_HANDOFF} ack", f"{LIBRARY_HANDOFF} scope-recovery"] +
+                         PORTAL_PREFLIGHTS + [f"{name} {mode}" for name, mode in RUNNERS[:stop]])
+        self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
+
+    def test_related_movies_failure_stops_before_replay(self):
+        runner = "run_vod_detail_title.mjs"
+        phase = "related-movies"
         stop = RUNNERS.index((runner, phase)) + 1
         result = self.run_verification(fail_runner=f"{runner} {phase}")
         self.assertEqual(result.returncode, 7, result.stderr)
