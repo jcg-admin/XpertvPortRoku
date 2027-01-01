@@ -89,9 +89,9 @@ Comparar la salida contra los archivos PNG bajo
 vectorial propia, sin fuentes, descargas ni recursos externos.
 
 Indicador de carga compartido
-----------------------------
+-----------------------------
 
-`LoadingIndicator.xml <../../xupertv-lib/src/components/LoadingIndicator.xml>`_
+`LoadingIndicator.xml <../../xupertv-lib/src/components/LoadingIndicator/LoadingIndicator.xml>`_
 mantiene el contrato original (control y tamaño opcional). Cuando
 un consumidor declara un tamaño positivo y las dos dimensiones locales
 ``centerWidth`` y ``centerHeight``, centra el BusySpinner interno por
@@ -117,3 +117,56 @@ OSD, subtítulos o resolución de TV. Pendientes: retirar colores literales
 en cada pantalla, integrar todos los iconos en sus controles, verificar
 controles en HD/FHD y cualificación física. No se construye un laboratorio
 ni se adjudica calidad física por pruebas de fuente.
+
+Composición vigente de Inicio, fichas y Ajustes
+-----------------------------------------------
+
+El corte de fuente `cef94937` organiza la presentación dentro de la
+biblioteca local del Modelo B; la app anfitriona conserva el arranque y
+la activación de la biblioteca, no implementa otro catálogo ni Video.
+Las coordenadas indicadas describen el lienzo lógico FHD, no la
+resolución de salida negociada con el televisor.
+
+* Inicio usa las filas de `HomeOverview.brs <../../xupertv-lib/src/components/HomeScreen/HomeOverview.brs>`_:
+  continuar viendo, vistos recientemente, favoritos de películas y
+  series, y últimos canales. Cada tarjeta conserva identidad y ámbito.
+  El progreso requiere un registro vigente, único y congruente con
+  la posición del elemento. La banda editorial no crea otra acción
+  navegable; puede reutilizar arte panorámico explícito de una ficha
+  admitida del mismo contexto. No constituye un recomendador ni
+  demuestra disponibilidad de recomendaciones del proveedor.
+* La ficha de película y la ficha reproducible de episodio sitúan la
+  información y acciones junto al arte o a un Video nativo retenido.
+  La apertura de éste es ``[936,104,832,468]`` (x, y, ancho, alto),
+  16:9 exacto. La ficha sin reproducción previa no inicia una fuente
+  automáticamente. El fondo y los controles de ficha no deben cubrir
+  dicha apertura; la reanudación es explícita. El favorito conserva
+  una estrella diferenciable sin texto permanente.
+* `VodDetailLayout.brs <../../xupertv-lib/src/components/HomeScreen/VodDetailLayout.brs>`_
+  distingue los campos panorámicos explícitos de la portada vertical.
+  La imagen se ajusta conservando proporción; su URL no prueba que el
+  archivo sea accesible ni que su contenido sea panorámico. Las
+  tarjetas de episodio usan miniaturas propias admitidas; cuando
+  faltan, el modo compacto evita repetir arte de serie como si fuera
+  una imagen de cada capítulo. La acción de continuar una serie usa
+  episodios identificados en las temporadas admitidas, no episodios
+  inferidos de su título ni temporadas aún sin cargar.
+* Buscar mantiene una superficie visible propia dentro de Home y un
+  propietario separado de solicitud. La normalización excepcional de
+  una consulta sólo permite un reintento cuando ambos grupos válidos
+  están explícitamente vacíos; no convierte errores o parciales en
+  resultados vacíos ni sustituye el texto original del usuario.
+* `SettingsScreen.xml <../../xupertv-lib/src/components/SettingsScreen/SettingsScreen.xml>`_
+  presenta categorías con iconos, filas con nombre y valor actual,
+  y navegación rectangular independiente del foco del reproductor.
+  Una transición de foco no equivale a guardar una preferencia.
+
+Los arneses de `build/roku-only/node` comprueban geometría, identidades
+y recorridos con dobles; entre ellos se incluyen
+``run_vod_detail_title.mjs``, ``run_settings_sidebar.mjs``,
+``run_search_scenegraph_journey.mjs`` y
+``run_retained_viewport_lifecycle.mjs``. Quedan pendientes la
+composición y legibilidad nativas, el retorno de foco con el mando,
+las imágenes realmente entregadas, la búsqueda con resultados reales
+y la disponibilidad de recomendaciones. No se adjudica aceptación
+física a partir de esta descripción.

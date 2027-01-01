@@ -169,3 +169,84 @@ OnVideoState conserva PLAYBACK_LOADING mientras existe una solicitud Bridge pend
 
 Evidencia reproducida por Coordinación sobre fuentes integradas, sin
 cualificación física ni promoción institucional.
+
+Contrato vigente de controles y Video retenido
+----------------------------------------------
+
+El corte `cef94937` conserva una sola sesión nativa bajo el propietario
+de VideoPlayer en la biblioteca local del Modelo B. La app anfitriona
+no mantiene un segundo renderer. Las secciones precedentes son
+evidencia histórica de incrementos, no la especificación completa del
+producto actual.
+
+`VideoPlayer.xml <../../xupertv-lib/src/components/VideoPlayer/VideoPlayer.xml>`_
+y `VodControlFocus.brs <../../xupertv-lib/src/components/VideoPlayer/VodControlFocus.brs>`_
+contienen el overlay de pantalla completa. La primera fila admite
+anterior (cuando existe episodio verificable), retroceso, pausa o
+reproducción, avance y siguiente (cuando existe episodio verificable).
+La segunda abre Audio, Subtítulos, Calidad y Opciones mediante los
+contratos del menú. Las flechas cambian foco; OK vuelve a comprobar la
+acción disponible. El intervalo de seek es una preferencia (15 segundos
+por omisión), no una confirmación de movimiento.
+El overlay se autooculta mediante un temporizador propietario durante
+reproducción; la pausa conserva los controles. Atrás con overlay
+visible primero lo descarta; los menús conservan su propio manejo.
+
+`VodProgressPresentation.brs <../../xupertv-lib/src/components/VideoPlayer/vod/VodProgressPresentation.brs>`_
+distingue el reloj del Video instalado del objetivo de un seek.
+La barra representa avance y tiempo restante con duración disponible;
+un dato desconocido no se presenta como duración confirmada. La burbuja
+de seek es intención hasta observar llegada compatible. No hay una
+medición independiente de cantidad de video descargado en esa barra;
+el estado de buffering no equivale a un porcentaje de búfer. Un
+buffering real o una recuperación acotada conservan sus controles de
+estado, sin eludir errores de acceso o de formato.
+
+`VodRetainedPause.brs <../../xupertv-lib/src/components/VideoPlayer/vod/VodRetainedPause.brs>`_
+exige renderer, título, serie, ámbito, generación, intento y época
+contextual vigentes antes de retener una sesión nativa. La solicitud
+normal de pausa espera su confirmación; si el Video ya está pausado
+y el estado está proyectado, no envía otro comando. Una intención
+pendiente de reanudar bloquea esa admisión. No admite productores
+Bridge, TS proxy o seek pendiente bajo este contrato de retención.
+Home establece un plazo de tres segundos para la confirmación;
+si no llega, usa la ruta de cierre existente (la lista de temporada
+interrumpe su solicitud sin cerrar la reproducción). La pérdida de
+propiedad o estado de pausa revoca la retención.
+
+`VideoViewportLayout.brs <../../xupertv-lib/src/components/VideoPlayer/VideoViewportLayout.brs>`_
+reduce el mismo nodo a la apertura de ficha ``[936,104,832,468]``,
+sin cargar otra fuente ni cambiar sus pistas o posición. Al regresar
+a pantalla completa restaura la geometría antes de reanudar
+explícitamente. Una notificación antigua de modo no puede proyectar
+otra geometría sobre el propietario actual. No se crea una miniatura
+simulada ni un preview activo para una ficha nunca reproducida. La
+conservación efectiva de cuadro, audio y subtítulos requiere Roku.
+
+La ruta manual de episodio usa la reproducción directa sin pasar por
+una ficha intermedia. Al final natural confirmado, el modo automático
+inicia el sucesor identificado sin diálogo de autorización; ausencia de
+preferencia y modo histórico de preguntar se interpretan como
+automático. Desactivar explícitamente esa preferencia se conserva.
+Un cambio de temporada pendiente sigue sujeto a identidad, plazo y
+cancelación; no se inventa un siguiente episodio.
+
+Las preferencias duraderas de pistas pertenecen a
+`WatchProgressStore.brs <../../xupertv-lib/src/source/WatchPersistence/WatchProgressStore.brs>`_
+y `VodWatchProgress.brs <../../xupertv-lib/src/components/VideoPlayer/vod/VodWatchProgress.brs>`_.
+Conservan idiomas confirmados y, para subtítulos, la opción desactivada
+cuando existe prueba del propietario correspondiente; no guardan URL
+ni identificador temporal de pista. La restauración de idioma nativo
+sólo solicita una coincidencia única del inventario actual y mantiene
+la prioridad manual y las restricciones del modo global de subtítulos.
+No acredita audibilidad, visibilidad ni disponibilidad de todas las
+pistas en otra variante.
+
+Verificación dirigida: ``run_vod_control_focus.mjs``,
+``run_vod_resume_osd.mjs``, ``run_vod_retained_pause.mjs``,
+``run_retained_viewport_lifecycle.mjs``,
+``run_vod_episode_navigation.mjs`` y
+``run_vod_watch_progress.mjs`` en ``build/roku-only/node/``.
+Son pruebas de fuente sobre callbacks y dobles de transporte; se
+requieren adicionalmente aceptación física de composición, manejo de
+mando, seek observado, reproducción, continuidad y pistas efectivas.
