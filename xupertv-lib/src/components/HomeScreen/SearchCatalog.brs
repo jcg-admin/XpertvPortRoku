@@ -214,6 +214,13 @@ sub OnSearchResp(event as Object)
             for each pair in accents
                 alternate = alternate.Replace(pair[0],pair[1])
             end for
+            ' La misma vocal puede llegar como carácter compuesto o como
+            ' vocal seguida de un diacrítico. No eliminar marcas ajenas ni
+            ' convertir la letra española ñ en n.
+            decomposed = [["Á","a"],["É","e"],["Í","i"],["Ó","o"],["Ú","u"],["Ü","u"],["á","a"],["é","e"],["í","i"],["ó","o"],["ú","u"],["ü","u"],["Ñ","ñ"],["ñ","ñ"],["Ñ","ñ"]]
+            for each pair in decomposed
+                alternate = alternate.Replace(pair[0],pair[1])
+            end for
             alternate = LCase(alternate)
             if alternate <> m.searchQuery
                 m.searchAlternateQuery = alternate
