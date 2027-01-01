@@ -25,7 +25,22 @@ sub ArmVodWatchdog(kind as String)
     if kind = "portal" then timer.duration = 72
     timer.repeat = false
     if not timer.ObserveField("fire", "OnVodWatchdog") then return
-    if kind = "buffering" then m.vodRebufferPosition = m.video.position
+    if kind = "buffering"
+        m.vodRebufferPosition = m.video.position
+        ' Un seek suele provocar buffering después de emitir la orden.
+        ' Conservar su origen y destino sólo mientras sean del intento vigente.
+        pending = m.vodManualSeek
+        if pending <> invalid and m.vodSourceInstalled = true
+            if pending.generation = m.vodGen and pending.attempt = m.audioMenuPlaybackSerial
+                now = CreateObject("roDateTime").AsSeconds()
+                if now >= pending.issuedAt and now - pending.issuedAt < 3
+                    m.vodRebufferPosition = pending.origin
+                    m.vodRebufferSeekTarget = pending.target
+                    m.vodRebufferSeekSample = invalid
+                end if
+            end if
+        end if
+    end if
     if kind = "startup" and m.video.position <> invalid and m.video.position > 0
         ' El nodo reutilizado puede conservar la posición de la fuente retirada.
         m.vodStartupRetainedPosition = m.video.position
