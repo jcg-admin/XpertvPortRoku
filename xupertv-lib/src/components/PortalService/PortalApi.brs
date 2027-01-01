@@ -46,10 +46,13 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
         end if
         return invalid
     end if
-    if Type(outer.data) = "String" and outer.data <> ""
+    dataType = LCase(Type(outer.data))
+    if dataType = "string" or dataType = "rostring"
+        encoded$ = outer.data
+        if encoded$ = "" then return encoded$
         k = v4a21()
         if k = invalid then return invalid
-        plain = v4a05(outer.data, k.key)
+        plain = v4a05(encoded$, k.key)
         if plain = "" then return invalid
         return ParseJSON(plain)
     end if
