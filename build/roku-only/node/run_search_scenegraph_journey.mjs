@@ -53,7 +53,9 @@ try {
  ];
  const provider=`
 function v4a21() as Object
- return {key:"fixture-key",kv:"fixture-version",base:"https://fixture.invalid/api",hosts:["fixture.invalid"],ops:{search:{path:"/search-fixture",tpl:"{"+Chr(34)+"query"+Chr(34)+":"+Chr(34)+"{{value}}"+Chr(34)+","+Chr(34)+"page"+Chr(34)+":{{page}}"+"}"}}}
+ version="fixture-version"
+ if m.global.HasField("fixtureContextChanged") and m.global.fixtureContextChanged then version="fixture-successor"
+ return {key:"fixture-key",kv:version,base:"https://fixture.invalid/api",hosts:["fixture.invalid"],ops:{search:{path:"/search-fixture",tpl:"{"+Chr(34)+"query"+Chr(34)+":"+Chr(34)+"{{value}}"+Chr(34)+","+Chr(34)+"page"+Chr(34)+":{{page}}"+"}"}}}
 end function
 function v4a25() as Object
  return {}
@@ -83,6 +85,7 @@ function FixturePortalTask() as Dynamic
 end function
 function FixtureParseOuter(raw as String) as Dynamic
  outer=ParseJson(raw)
+ if m.global.fixtureMode="context-during-decode" then m.global.fixtureContextChanged=true
  if m.global.fixtureMode="boxed-envelope" and Type(outer)="roAssociativeArray"
     if Type(outer.data)="String"
         boxed=CreateObject("roString")
@@ -173,7 +176,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -184,10 +187,11 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,29,result.stdout);
+ assert.equal(rows.length,30,result.stdout);
  for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
+   if(row.mode==="context-during-decode") assert.deepEqual(row.renderedIds,[],"Decode must not publish retired scope");
    if(row.mode.startsWith("fold-")) {
       const expected=[row.mode==="fold-same"?"movie":"PELÍCULA Ágil"];
       if(["fold-found","fold-empty","fold-page"].includes(row.mode)) expected.push("pelicula agil");

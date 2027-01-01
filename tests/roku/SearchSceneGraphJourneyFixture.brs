@@ -22,6 +22,8 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     m.fixtureScene = scene
     if not m.global.HasField("fixtureMode") then m.global.AddField("fixtureMode","string",false)
     if not m.global.HasField("fixtureTask") then m.global.AddField("fixtureTask","node",false)
+    if not m.global.HasField("fixtureContextChanged") then m.global.AddField("fixtureContextChanged","boolean",false)
+    m.global.fixtureContextChanged=false
     m.global.fixtureMode = mode
     m.global.fixtureTask = invalid
     if not m.global.HasField("fixtureQueries") then m.global.AddField("fixtureQueries","array",false)
@@ -176,8 +178,12 @@ sub SetGridError(op as String, detail as Dynamic)
     m.gridState = "error"
 end sub
 sub ClearRetiredSearchView()
-    m.gridState = "error"
+    ' Representar el retiro de vista productivo, sin dependencias de Video.
     RetireSearchTask()
+    m.searchViewScopeBound=false : m.searchQuery="" : m.searchPage=0
+    m.items=[] : m.rawItems=[] : m.gridIdx=0 : m.rowOffset=0
+    m.gridState="empty" : m.region="search_entry"
+    RenderCategories() : RenderGrid()
 end sub
 sub ShowUiNotice(message as String)
     m.gridState = "error"
