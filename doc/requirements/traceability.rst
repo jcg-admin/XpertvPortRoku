@@ -4819,3 +4819,18 @@ una ficha retirada no se vuelve a mostrar ni confirma progreso. Si el
 contexto continúa vigente se conserva el retorno normal. GREEN 27/27 y
 29/29 corresponden a recorridos distintos. La validación física queda
 pendiente; no se modifica el candidato anterior.
+
+Candidato técnico anterior y revisión del retiro
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LAB-0066 / 2.0.109, corte 58e8743f06fcfe3f92bbda87d3ec140285cc0e5f:
+pública PASS, 316 fases Roku locales y replay 362/362 separado.
+Dos construcciones privadas y sus recibos coincidieron; SHA-256 del ZIP:
+b257fdcb183d3c81079f7d22102602b101b47c8c8ecc05164bf9ca4f714d178b.
+El rechazo inicial por directorio de custodia ausente no produjo artefacto;
+se conservan los registros originales.
+
+La revisión independiente del delta 47a84dc8 reprodujo el orden de avisos
+de estado y pausa: RED 28/1, GREEN 29/29. Los 250 controles vecinos se
+ejecutaron por separado. El corte 7748515d pasó cinco recorridos dirigidos;
+no equivale a cualificación física del renderer ni del mando.
