@@ -1,6 +1,7 @@
 function WatchNativeDuration(value as Dynamic) as Dynamic
     kind = LCase(Type(value))
-    if kind <> "integer" and kind <> "roint" and kind <> "float" and kind <> "rofloat" and kind <> "double" and kind <> "rodouble" then return invalid
+    if kind <> "integer" and kind <> "roint" and kind <> "rointeger" and kind <> "float" and kind <> "rofloat" and kind <> "double" and kind <> "rodouble" then return invalid
+    if kind = "roint" or kind = "rointeger" then value = value.GetInt()
     if not (value >= 1 and value <= 86400) then return invalid
     return Int(value)
 end function
@@ -38,6 +39,9 @@ sub ObserveVodWatchProgress(progress as Object, now as Integer)
     confirmed = {scope:current.scope, contentId:current.contentId, seriesId:current.seriesId, generation:current.generation, attempt:current.attempt, position:current.position}
     if current.duration <> invalid and current.duration = previous.duration then confirmed.duration = current.duration
     m.vodWatchProgressConfirmed = confirmed
+    if Type(m.vodSubs) = "roArray" and m.vodSourceInstalled = true
+        if m.vodSubs.Count() > 0 then RestoreDurableExternalSubtitlePreference(confirmed)
+    end if
     SaveVodWatchProgress(confirmed, now, false)
 end sub
 
@@ -117,7 +121,20 @@ sub CaptureVodWatchTracks(progress as Object)
             end if
         end if
     end if
-    if m.subLangIdx <> -1 then return
+    if m.subLangIdx <> -1
+        external = m.externalSubtitleRequest
+        if external <> invalid and external.ready = true and m.srtTask = invalid
+            if SameWatchAttempt(external,owner) and OwnsExternalSubtitleResource(external)
+                if Type(m.subCues) = "roArray" and m.video.globalCaptionMode = "Off"
+                    if m.subCues.Count() > 0 and UniqueExternalSubtitleLanguageIndex(external.language) = m.subLangIdx
+                        progress.subtitleMode = "external"
+                        progress.subtitleLanguage = external.language
+                    end if
+                end if
+            end if
+        end if
+        return
+    end if
     caption = m.nativeCaptionPreference
     mode = m.video.globalCaptionMode
     if mode = "Off"

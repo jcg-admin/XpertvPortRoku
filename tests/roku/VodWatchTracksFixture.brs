@@ -43,11 +43,7 @@ sub AutoSelectSpanishAudio()
 end sub
 sub RenderPlayerMenu()
 end sub
-sub SubOff()
-end sub
 sub FlashAV(message as String)
-end sub
-sub LoadSub(url as String)
 end sub
 function LangName(lang as String) as String
     return lang
@@ -96,6 +92,19 @@ sub Setup()
     m.vodWatchProgressWriteOwner=invalid
     m.vodWatchProgressLastWrite=invalid
     m.vodWatchReturned=invalid
+    m.vodSubs=[]
+    m.srtTask=invalid
+    m.subCache=CreateSubtitleCache()
+    m.subCachePolicy=invalid
+    m.subCues=[]
+    m.subLabel={text:""}
+    m.subShadow={text:""}
+    m.subGroup={visible:false}
+    m.subOffset=0
+    m.video.position=31
+    m.externalSubtitleRequest=invalid
+    m.externalSubtitleRestoreAttempt=invalid
+    m.subtitleTaskCount=0
 end sub
 sub SaveAdvance()
     p={contentId:"title",seriesId:"series",generation:2,attempt:3,position:30,duration:100}
@@ -249,5 +258,128 @@ sub Main()
     SaveAdvance()
     row=ParseJson(m.registry.raw)[0]
     check_value("Revoked Off is not written",true,row.subtitleMode=invalid)
+    CheckExternalWatchLanguage()
+    boxed=CreateObject("roInt")
+    boxed.SetInt(100)
+    check_value("Owned native boxed integer duration is accepted",100,WatchNativeDuration(boxed))
+    boxed.SetInt(0)
+    check_value("Invalid boxed duration remains rejected",invalid,WatchNativeDuration(boxed))
     print "FAILURES=";m.failures
+end sub
+
+function FixtureSubtitleTask() as Object
+    m.subtitleTaskCount++
+    return {id:m.subtitleTaskCount,IsSameNode:FixtureSame,ObserveField:FixtureSubtitleObserve,UnobserveField:FixtureSubtitleDetach,resultCode:"ready",control:""}
+end function
+function FixtureSubtitleObserve(field as String, callback as String) as Boolean
+    return true
+end function
+sub FixtureSubtitleDetach(field as String)
+end sub
+sub ExternalRoster(url as String)
+    m.vodSubs=[{lang:"es",url:"https://fixture.invalid/spanish.srt"},{lang:"en-US",url:url}]
+    m.video.globalCaptionMode="Off"
+end sub
+sub ChooseExternal(url as String)
+    ApplySubChoice({kind:"srt",idx:1,url:url,label:"English"})
+end sub
+sub PublishExternal(task as Object)
+    if task=invalid then return
+    task.cues=[{s:30,e:34,t:"Synthetic subtitle"}]
+    OnSrtParsed({node:task,field:"cues",GetRoSGNode:FixtureNode,GetData:FixtureData})
+end sub
+sub CheckExternalWatchLanguage()
+    Setup()
+    m.registry.raw=""
+    oldUrl="https://fixture.invalid/english.srt?token=old"
+    ExternalRoster(oldUrl)
+    ChooseExternal(oldUrl)
+    SaveAdvance()
+    row=ParseJson(m.registry.raw)[0]
+    check_value("Pending external subtitle does not persist a language",true,row.subtitleMode=invalid and row.subtitleLanguage=invalid)
+    PublishExternal(m.srtTask)
+    SaveVodWatchProgress(m.vodWatchProgressConfirmed,120,true)
+    row=ParseJson(m.registry.raw)[0]
+    check_value("Prepared explicit external subtitle persists only its language",true,row.subtitleMode="external" and row.subtitleLanguage="eng-us" and Instr(1,m.registry.raw,"fixture.invalid")=0 and Instr(1,m.registry.raw,"token")=0)
+    saved=m.registry.raw
+    newUrl="https://fixture.invalid/rotated.srt?token=new"
+    Setup()
+    ExternalRoster(newUrl)
+    SaveAdvance()
+    check_value("Fresh license unique language restores rotated resource without changing CC",true,m.srtTask<>invalid and m.srtTask.url=newUrl and m.video.globalCaptionMode="Off" and m.subLabel.text="" and m.subLangIdx=1)
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    m.vodSubs.Push({lang:"eng-us",url:"https://fixture.invalid/duplicate.srt"})
+    SaveAdvance()
+    check_value("Duplicate external languages do not restore",true,m.srtTask=invalid and m.subLangIdx=-1)
+    Setup()
+    m.registry.raw=saved
+    m.vodSubs=[{lang:"jpn",url:newUrl}]
+    m.video.globalCaptionMode="Off"
+    SaveAdvance()
+    check_value("Absent external language does not restore",true,m.srtTask=invalid and m.subLangIdx=-1)
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    m.video.globalCaptionMode="On"
+    SaveAdvance()
+    check_value("System CC On prevents automatic external overlay",true,m.srtTask=invalid and m.video.globalCaptionMode="On")
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    ApplySubChoice({kind:"off"})
+    SaveAdvance()
+    check_value("Manual Off prevents stored external restoration",true,m.srtTask=invalid and m.subLangIdx=-1)
+    Setup()
+    m.registry.raw=""
+    ExternalRoster(oldUrl)
+    ChooseExternal(oldUrl)
+    pending=m.srtTask
+    m.foreign=true
+    PublishExternal(pending)
+    check_value("Scope-revoked external completion cannot publish cues",true,m.srtTask=invalid and m.subCues.Count()=0 and m.subLabel.text="" and not m.subGroup.visible)
+    Setup()
+    m.registry.raw=""
+    ExternalRoster(oldUrl)
+    ChooseExternal(oldUrl)
+    pending=m.srtTask
+    m.vodSubs[1].url=newUrl
+    PublishExternal(pending)
+    check_value("Changed license resource cannot publish old external cues",true,m.srtTask=invalid and m.subCues.Count()=0 and m.subLabel.text="" and not m.subGroup.visible)
+
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    SaveAdvance()
+    pending=m.srtTask
+    m.video.globalCaptionMode="On"
+    OnCaptionProjectionChanged(Notice("globalCaptionMode",3))
+    PublishExternal(pending)
+    check_value("System mode revocation retires a pending restored external overlay",true,m.srtTask=invalid and m.subLangIdx=-1 and pending<>invalid and pending.control="STOP" and m.video.globalCaptionMode="On" and m.subCues.Count()=0)
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    SaveAdvance()
+    PublishExternal(m.srtTask)
+    m.video.globalCaptionMode="On"
+    OnCaptionProjectionChanged(Notice("globalCaptionMode",3))
+    check_value("System mode revocation clears a prepared restored overlay",true,m.subLangIdx=-1 and not m.subGroup.visible and m.subCues.Count()=0 and m.video.globalCaptionMode="On")
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    m.vodSubs.Push({lang:"ja",url:newUrl})
+    SaveAdvance()
+    check_value("Contradictory languages for one external URL do not restore",true,m.srtTask=invalid and m.subLangIdx=-1)
+    Setup()
+    m.registry.raw=saved
+    ExternalRoster(newUrl)
+    m.video.globalCaptionMode="On"
+    SaveAdvance()
+    m.video.globalCaptionMode="Off"
+    p={contentId:"title",seriesId:"series",generation:2,attempt:3,position:32,duration:100}
+    ObserveVodWatchProgress(p,102)
+    check_value("Turning system captions Off later does not retry the automatic overlay",true,m.srtTask=invalid and m.subLangIdx=-1)
+    projected=ProjectWatchRecord({scope:CurrentWatchScope(),contentId:"title",seriesId:"series",position:31,subtitleMode:"external",subtitleLanguage:"und-us"})
+    check_value("Undetermined language never becomes an external preference",true,projected.subtitleMode=invalid and projected.subtitleLanguage=invalid)
 end sub
