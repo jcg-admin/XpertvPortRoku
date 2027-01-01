@@ -114,8 +114,8 @@ sub Main()
     m.vodDetailSeasons = [{key:"1",seasonId:"season-a",episodes:[{contentId:"missing",name:"Missing"},{contentId:"active",name:"Active",posterUrl:"https://old.invalid/first.jpg"},{contentId:"other",name:"Other",posterUrl:"https://old.invalid/second.jpg"}]},{key:"2",seasonId:"season-b",episodes:[{contentId:"replacement",name:"Replacement",posterUrl:"https://new.invalid/art.jpg"}]}]
     RenderVodDetail()
     thumbs = EpisodeThumbNodes()
-    missing = thumbs[0] : active = thumbs[1]
-    check_value("Episode without art shows a static regional absence state", true, missing.label <> invalid and missing.label.visible and missing.label.text = "Sin imagen")
+    active = thumbs[0]
+    check_value("Episode without art creates no thumbnail request",true,thumbs.Count()=2 and m.episodeArtworkOwners.Count()=2)
     check_value("Visible episode thumbs have their own shared bounded loading owner", true, m.episodeArtworkOwners <> invalid and m.episodeArtworkTimer <> invalid and active.spinner <> invalid and active.spinner.visible and active.observed = "OnEpisodePosterLoadStatus")
     oldCallback = active.observed
     oldTimer = m.episodeArtworkTimer
@@ -141,7 +141,7 @@ sub Main()
     RenderVodDetail()
     visibleRows = EpisodeThumbNodes()
     timer = m.episodeArtworkTimer
-    check_value("Five visible rows share one 15-second deadline without changing cursor or order", true, visibleRows.Count() = 5 and m.episodeArtworkOwners.Count() = 5 and m.timerAttempts = beforeAttempts + 1 and timer.duration = 15 and timer.repeat = false and m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[1].episodes[1].contentId = "second")
+    check_value("Five visible rows share one 15-second deadline without changing cursor or order", true, visibleRows.Count() = 4 and m.episodeArtworkOwners.Count() = 4 and m.timerAttempts = beforeAttempts + 1 and timer.duration = 15 and timer.repeat = false and m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[1].episodes[1].contentId = "second")
     ready = visibleRows[0] : failed = visibleRows[1] : pending = visibleRows[2]
     check_value("Panoramic card loader admits wide artwork first with portrait fallback", true, ready.width = 288 and ready.height = 162 and ready.loadDisplayMode = "scaleToFit" and ready.uri = "https://fixture.invalid/wide.jpg" and ready.fallbackUrls.Count() = 2 and ready.fallbackUrls[1] = "https://fixture.invalid/ready.jpg")
     m.vodDetailOverlay.visible = false
@@ -217,13 +217,12 @@ sub CheckArtworkChainLoad()
     RenderVodDetail()
     thumb = EpisodeThumbNodes()[0]
     oldTimer = m.episodeArtworkTimer
-    check_value("Admitted chapter art loads before season and series", true, thumb.uri = raw[0].posterUrl and thumb.fallbackUrls.Count() = 3)
+    check_value("Admitted chapter art excludes season and series poster fallbacks", true, thumb.uri = raw[0].posterUrl and thumb.fallbackUrls.Count() = 1)
     EpisodeStatus(thumb,"failed","OnEpisodePosterLoadStatus")
-    check_value("Failed chapter requests admitted season within same deadline", true, thumb.uri = season.posterUrl and oldTimer.IsSameNode(m.episodeArtworkTimer))
+    check_value("Failed chapter never requests the season poster", true, thumb.uri <> season.posterUrl)
     EpisodeStatus(thumb,"failed","OnEpisodePosterLoadStatus")
-    check_value("Failed season requests admitted series without changing identity", true,thumb.uri = series.posterUrl and m.vodDetailSeasons[0].episodes[0].contentId = "episode")
-    EpisodeStatus(thumb,"ready","OnEpisodePosterLoadStatus")
-    check_value("Confirmed fallback retires deadline without reporting missing image", true, m.episodeArtworkTimer = invalid and not thumb.label.visible and not thumb.spinner.visible)
+    check_value("Failed chapter never requests series art or changes identity", true,thumb.uri <> series.posterUrl and m.vodDetailSeasons[0].episodes[0].contentId = "episode")
+    check_value("Failure retires deadline and presents unavailable state", true, m.episodeArtworkTimer = invalid and thumb.label.visible and thumb.label.text = "No disponible")
     CloseVodDetail(false)
 end sub
 function ArtworkRowAdmitted(row as Object) as Boolean

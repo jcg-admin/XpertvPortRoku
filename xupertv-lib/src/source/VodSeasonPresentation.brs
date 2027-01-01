@@ -164,6 +164,7 @@ function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, 
             projected = {}
             projected.Append(episode)
             own = imageFor(episode)
+            projected._episodeArtworkInherited = own = ""
             if own = "" and fallbacks.Count() > 0 then projected.posterUrl = fallbacks[0].fileUrl
             if fallbacks.Count() > 0
                 candidates = []

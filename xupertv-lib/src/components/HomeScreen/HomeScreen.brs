@@ -4658,14 +4658,16 @@ sub RenderVodSeriesDetail(g as Object)
         watchSeasonId = SafeStr(season.seasonId)
         watchRecords = ReadVodWatchSnapshot()
     end if
-    seriesArtwork = {}
-    seriesArtwork.SetModeCaseSensitive()
-    for each url in ImageUrlsForItem(item)
-        seriesArtwork[url] = true
-    end for
     for i = firstEp to lastEp
         ep = eps[i]
         card = VodEpisodeCardGeometry(i-firstEp)
+        artwork = VodEpisodeOwnArtwork(ep,[item,data])
+        hasArtwork = ImageUrlsForItem(artwork).Count() > 0
+        titleY = 178 : trackY = 174 : markerY = 236
+        if not hasArtwork
+            card.height = 114
+            titleY = 10 : trackY = 64 : markerY = 76
+        end if
         x = card.x : y = card.y
         focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx and m.vodDetailRailFocused <> true)
         row = g.CreateChild("Rectangle")
@@ -4675,31 +4677,15 @@ sub RenderVodSeriesDetail(g as Object)
             eRing = g.CreateChild("FocusFrame")
             eRing.translation = [x,y] : eRing.frameWidth = card.width : eRing.frameHeight = card.height
         end if
-        thumb = g.CreateChild("Poster")
-        thumb.translation = [x+10,y+10]
-        panorama = VodPanoramicSources(ep)
-        ' La misma cadena puede pasar de una panorámica a una portada vertical.
-        ' Ajustar al rectángulo 16:9 conserva ambas proporciones sin recortes.
-        if panorama.Count() > 0
-            SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToFit",ep)
-        else
-            SetupEpisodePoster(thumb,ep,card.artWidth,card.artHeight,"scaleToFit")
-        end if
-        episodeArtwork = ImageUrlsForItem(ep)
-        sharedArtwork = episodeArtwork.Count() > 0
-        for each url in episodeArtwork
-            if seriesArtwork[url] <> true then sharedArtwork = false : exit for
-        end for
-        if sharedArtwork
-            ' Sólo indicar procedencia compartida cuando todas las URLs
-            ' coinciden con las de la serie seleccionada.
-            badgeBg = g.CreateChild("Rectangle")
-            badgeBg.translation = [x+12,y+146] : badgeBg.width = 112 : badgeBg.height = 24
-            badgeBg.color = "0x081321E8"
-            badge = g.CreateChild("Label")
-            badge.translation = [x+16,y+146] : badge.width = 104 : badge.height = 24
-            badge.text = "Arte de serie" : badge.font = ThemeFont(13,false) : badge.color = "0xFFFFFFFF"
-            badge.vertAlign = "center"
+        if hasArtwork
+            thumb = g.CreateChild("Poster")
+            thumb.translation = [x+10,y+10]
+            panorama = VodPanoramicSources(artwork)
+            if panorama.Count() > 0
+                SetupEpisodePoster(thumb,panorama,card.artWidth,card.artHeight,"scaleToFit",artwork)
+            else
+                SetupEpisodePoster(thumb,artwork,card.artWidth,card.artHeight,"scaleToFit")
+            end if
         end if
         epNo = VodVisibleNumber(EpisodeNumberText(ep), ep.contentId)
         epName = VodDetailTitle(ep, invalid, "", title.text, VodVisibleNumber(SafeStr(season.key)), epNo)
@@ -4710,19 +4696,20 @@ sub RenderVodSeriesDetail(g as Object)
             epName = "E" + epNo + "  ·  " + epName
         end if
         label = g.CreateChild("Label")
-        label.translation = [x+10,y+178] : label.width = card.artWidth : label.height = 52
+        label.translation = [x+10,y+titleY] : label.width = card.artWidth : label.height = 52
         label.text = epName : label.font = ThemeFont(17,focused) : label.color = "0xFFFFFFFF"
         label.wrap = true : label.maxLines = 2 : label.ellipsisText = "..."
+        progress = invalid
         if watchSeasonId <> "" and HasPlayableEpisodeId(ep.contentId)
             progress = VodEpisodeWatchPresentation(watchRecords, SafeStr(ep.contentId), watchSeasonId)
             if progress <> invalid
                 marker = g.CreateChild("Label")
-                marker.translation = [x+10,y+236] : marker.width = 174 : marker.height = 24
+                marker.translation = [x+10,y+markerY] : marker.width = 174 : marker.height = 24
                 marker.text = progress.label : marker.font = ThemeFont(15, false) : marker.color = THEME_MUTED()
                 if progress.fraction <> invalid
                     track = g.CreateChild("Rectangle")
                     track.id = "episodeProgressTrack" + i.ToStr()
-                    track.translation = [x+10,y+174] : track.width = card.artWidth : track.height = 4
+                    track.translation = [x+10,y+trackY] : track.width = card.artWidth : track.height = 4
                     track.color = "0x334B66FF"
                     fill = g.CreateChild("Rectangle")
                     fill.id = "episodeProgressFill" + i.ToStr()
@@ -4731,11 +4718,12 @@ sub RenderVodSeriesDetail(g as Object)
                 end if
             end if
         end if
-        codec = VodCodecForItem(ep)
-        if codec <> ""
+        detailLabel = VodEpisodeDurationLabel(ep,progress)
+        if detailLabel = "" then detailLabel = VodCodecForItem(ep)
+        if detailLabel <> ""
             tag = g.CreateChild("Label")
-            tag.translation = [x+188,y+236] : tag.width = 110 : tag.height = 24
-            tag.text = codec : tag.font = ThemeFont(14, true) : tag.color = "0xD8DBE4FF"
+            tag.translation = [x+188,y+markerY] : tag.width = 110 : tag.height = 24
+            tag.text = detailLabel : tag.font = ThemeFont(14, true) : tag.color = "0xD8DBE4FF"
             tag.horizAlign = "right" : tag.vertAlign = "center" : tag.ellipsisText = "..."
         end if
     end for

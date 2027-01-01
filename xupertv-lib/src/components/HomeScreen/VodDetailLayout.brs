@@ -117,6 +117,7 @@ function VodEpisodeWatchPresentation(records as Object, contentId as String, ser
         position# = selected.position
         duration# = selected.duration
         presentation.fraction = position# / duration#
+        presentation.duration = selected.duration
     end if
     return presentation
 end function
@@ -184,4 +185,80 @@ function MovieDetailResume(item as Object) as Dynamic
         end if
     end for
     return result
+end function
+
+function VodEpisodeOwnArtwork(ep as Object, parents as Object) as Object
+    if ep._episodeArtworkInherited = true then return {}
+    excluded = {}
+    excluded.SetModeCaseSensitive()
+    for each parent in parents
+        if Type(parent) = "roAssociativeArray"
+            for each url in ImageUrlsForItem(parent)
+                excluded[url] = true
+            end for
+        end if
+    end for
+    if Type(ep.posterList) = "roArray"
+        for each candidate in ep.posterList
+            if Type(candidate) = "roAssociativeArray"
+                kind = SafeStr(candidate.fileType)
+                if kind = "season-fallback" or kind = "title-fallback" or kind = "series-fallback"
+                    excluded[SafeStr(candidate.fileUrl)] = true
+                end if
+            end if
+        end for
+    end if
+    result = {}
+    for each field in ["showIconUrl","posterUrl","showPosterUrl","poster","image","iconUrl","icon","coverUrl","cover","imageUrl","picture","pic","backdropUrl","backdrop","landscapeUrl","landscape","wideImage","bannerImage","showBackdropUrl"]
+        value = ep[field]
+        if GetInterface(value,"ifString") <> invalid
+            url = value.Trim()
+            lower = LCase(url)
+            if excluded[url] <> true and (Left(lower,8) = "https://" or Left(lower,7) = "http://") then result[field] = url
+        end if
+    end for
+    candidates = []
+    for each url in ImageUrlsForItem(ep)
+        lower = LCase(url)
+        if excluded[url] <> true and (Left(lower,8) = "https://" or Left(lower,7) = "http://") then candidates.Push({fileUrl:url})
+    end for
+    if candidates.Count() > 0 then result.posterList = candidates
+    return result
+end function
+
+function VodEpisodeDurationLabel(ep as Object, progress as Dynamic) as String
+    if progress <> invalid
+        if progress.duration <> invalid
+            seconds% = progress.duration
+            minutes% = Int(seconds%/60)
+            if minutes% > 0 then return Str(minutes%).Trim() + " min"
+            return Str(seconds%).Trim() + " s"
+        end if
+    end if
+    ' Sólo aceptar duración de proveedor con unidades explícitas HH:MM:SS
+    ' o MM:SS; no interpretar números opacos como segundos o minutos.
+    for each field in ["duration","timeLen","totalTime","playTime","length"]
+        value = ep[field]
+        if GetInterface(value,"ifString") <> invalid
+            label = value.Trim()
+            length = Len(label)
+            if length = 5 or length = 8
+                valid = true
+                for i = 1 to length
+                    c = Mid(label,i,1)
+                    if i mod 3 = 0
+                        if c <> ":" then valid = false
+                    else if Instr(1,"0123456789",c) = 0
+                        valid = false
+                    end if
+                end for
+                first = Val(Left(label,2))
+                second = Val(Mid(label,4,2))
+                third = 0
+                if length = 8 then third = Val(Right(label,2))
+                if valid and first < 60 and second < 60 and third < 60 and first+second+third > 0 then return label
+            end if
+        end if
+    end for
+    return ""
 end function

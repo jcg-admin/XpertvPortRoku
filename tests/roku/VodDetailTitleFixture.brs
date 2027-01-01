@@ -222,7 +222,7 @@ sub CheckEpisodeProgressMarker()
     for each child in m.vodDetailOverlay.children
         if child.text = "Continuar viendo" then markers.Push(child.translation[1])
     end for
-    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 912)
+    check_value("Only the exact positive episode and season pair receives the marker", true, markers.Count() = 1 and markers[0] = 752)
     check_value("A render reads progress once for all visible rows", 1, m.watchRegistry.reads)
     m.vodDetailSeasons[0].seasonId = invalid
     m.vodDetailOverlay.children = []
@@ -540,13 +540,13 @@ sub CheckHorizontalEpisodeCards()
     m.playRequests = 0 : m.closeRequests = 0
     episodes = []
     for i = 1 to 7
-        episodes.Push({contentId:"chapter-"+i.ToStr(),name:"Chapter "+i.ToStr(),episodeNumber:i})
+        episodes.Push({contentId:"chapter-"+i.ToStr(),name:"Chapter "+i.ToStr(),episodeNumber:i,posterUrl:"https://fixture.invalid/chapter-"+i.ToStr()+".jpg"})
     end for
-    episodes[0].posterUrl=m.vodDetailSeries.posterUrl
+    episodes[0].posterUrl="https://fixture.invalid/chapter-one.jpg"
     episodes[1].posterUrl="https://fixture.invalid/episode-cover.jpg"
     episodes[2].posterUrl=m.vodDetailSeries.posterUrl
     episodes[2].backdropUrl="https://fixture.invalid/episode-three.jpg"
-    m.vodDetailSeasons = [{key:"1",seasonId:"season-a",loaded:true,episodes:episodes},{key:"2",seasonId:"season-b",loaded:true,episodes:[{contentId:"other",name:"Other"}]}]
+    m.vodDetailSeasons = [{key:"1",seasonId:"season-a",loaded:true,episodes:episodes},{key:"2",seasonId:"season-b",loaded:true,episodes:[{contentId:"other",name:"Other",posterUrl:"https://fixture.invalid/other.jpg"}]}]
     m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     HandleVodDetailKey("OK")
     thumbs = EpisodeCardThumbs()
@@ -562,13 +562,8 @@ sub CheckHorizontalEpisodeCards()
     for each child in m.vodDetailOverlay.children
         if child.text="Arte de serie" then sharedBadges.Push(child)
     end for
-    check_value("Only exact exclusively shared series artwork receives a provenance badge",true,sharedBadges.Count()=1)
-    if sharedBadges.Count()=1
-        badge=sharedBadges[0]
-        check_value("Shared artwork badge remains inside its card without covering title",true,badge.translation[0]>=104 and badge.translation[0]+badge.width<=412 and badge.translation[1]>=686 and badge.translation[1]+badge.height<=848)
-    else
-        check_value("Shared artwork badge remains inside its card without covering title",true,false)
-    end if
+    check_value("Series artwork is not projected as episode imagery",true,sharedBadges.Count()=0)
+    check_value("Own panorama never falls back to the series poster",true,thumbs[2].episodeArtworkItem.backdropUrl="https://fixture.invalid/episode-three.jpg" and thumbs[2].episodeArtworkFallback.posterUrl=invalid)
     frame = invalid
     for each child in m.vodDetailOverlay.children
         if child.kind = "FocusFrame" and child.translation[1] = 676 then frame = child
@@ -754,7 +749,7 @@ sub CheckEpisodeProgressCards()
     m.vodDetailMode="series" : m.vodDetailRegion="episodes"
     m.vodDetailSeasonIdx=0 : m.vodDetailEpisodeIdx=0
     m.vodDetailLoading=false : m.vodErrorActive=false
-    m.vodDetailSeasons=[{key:"1",seasonId:"season-a",episodes:[{contentId:"complete",episodeNumber:1},{contentId:"partial",title:"Título real"},{contentId:"legacy",episodeNumber:3},{contentId:"ambiguous",episodeNumber:4},{contentId:"foreign-season",episodeNumber:5}]}]
+    m.vodDetailSeasons=[{key:"1",seasonId:"season-a",episodes:[{contentId:"complete",episodeNumber:1,posterUrl:"https://fixture.invalid/complete.jpg"},{contentId:"partial",title:"Título real",posterUrl:"https://fixture.invalid/partial.jpg"},{contentId:"legacy",episodeNumber:3},{contentId:"ambiguous",episodeNumber:4},{contentId:"foreign-season",episodeNumber:5}]}]
     m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     RenderVodDetail()
     seen=0 : resume=0 : bars=[] : tracks=0
