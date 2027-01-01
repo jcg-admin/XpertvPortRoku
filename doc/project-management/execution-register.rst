@@ -2725,3 +2725,29 @@ y cualificación física de LAB-0057 NOT_RUN.
 No modificar ni reusar artefactos 2.0.97–99
 retenidos, sus FAIL ni recibos. RTM VISTA PREVIA,
 admisión/aceptación no otorgadas ni promoción.
+
+Verificación exacta concluida de LAB-0057
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0057, 2.0.100, corte f66f79df:
+verify.sh full con Node22.16 PASS, además de
+la comprobación pública Node24 anteriormente
+registrada. roku_verify.sh integral PASS, 267
+fases dirigidas y replay histórico 362/362
+separado; compilación BSC verificada como
+población independiente. No sumar poblaciones
+ni trasladar resultado al sucesor documental.
+
+Una ejecución exploratoria paralela cold-green
+registró timeout bajo carga concurrente; la
+campaña canónica posterior terminó PASS sin
+cambiar el límite. Se conserva el timeout y no
+se modifica el oráculo por ese resultado.
+El commit exclusivamente documental 1fb96963
+fue verificado con Gate, fsck, estructura y
+cinco pruebas PASS; no cambia la fuente construida.
+
+LAB-0057 permanece inmutable, sin publicación
+Git acreditada, cualificación física NOT_RUN.
+P0 físico VOD/recorridos abierto, admisión y
+aceptación no otorgadas, RTM VISTA PREVIA.
