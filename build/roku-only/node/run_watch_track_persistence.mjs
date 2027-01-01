@@ -20,6 +20,7 @@ try {
   const result=runDirectedBrs(brs,["-r",work,entry],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
   console.log(result.stdout);
+  assert.equal([...result.stdout.matchAll(/^(PASS|FAIL) /gm)].length,16);
   const failures=Number(result.stdout.match(/^FAILURES=\s*(\d+)/m)?.[1] ?? -1);
   if (phase === "red") assert.ok(failures > 0);
   else assert.equal(failures,0);
