@@ -7242,7 +7242,12 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = target.seriesId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
             if owner.resumeSerial <> invalid
-                if not HasPlayableEpisodeId(ad.contentId) or SafeStr(ad.contentId) <> target.seriesId or ad.simpleProgramList.Count() > 500 then return
+                if not HasPlayableEpisodeId(ad.contentId) or SafeStr(ad.contentId) <> target.seriesId or ad.simpleProgramList.Count() > 500
+                    ' El FINISHED automático ya consumió el recibo y dejó loading.
+                    ' Cerrar ese intento sin afectar el Video de una elección manual.
+                    if owner.automatic then ClosePlayer()
+                    return
+                end if
             end if
             season = seasons[target.seasonIndex]
             direction = 1

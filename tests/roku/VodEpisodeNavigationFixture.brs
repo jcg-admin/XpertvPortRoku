@@ -746,6 +746,7 @@ sub CheckResumeSeasonBoundary()
             check_value("Automatic resumed boundary cannot advance after "+cause,true,task<>invalid and task.control="STOP" and m.started=invalid)
         end if
     end for
+    if CheckRejectedAutomaticBoundary() then CheckRejectedResumeBoundaryTerminal()
     request = PrepareResumeSeasonBoundary()
     navigation = m.player.episodeNavigation
     check_value("Exact related consecutive season is offered only as a loading intent",true,navigation.nextPending=true and navigation.nextSeriesId="season-two" and navigation.nextId="" and m.player.position=42 and m.started=invalid)
@@ -780,5 +781,38 @@ sub CheckResumeSeasonBoundary()
         if cause="late" and owner<>invalid then RetireVodEpisodeSeasonRequest()
         NotifySeasonResult(task,data)
         check_value("Rejected boundary leaves resume playback untouched: "+cause,true,task<>invalid and task.control="STOP" and m.started=invalid and m.player.position=42 and m.player.visible)
+    end for
+end sub
+
+sub CheckRejectedResumeBoundaryTerminal()
+    for each cause in ["missing-parent","oversized"]
+        for each automatic in [true,false]
+            request=PrepareResumeSeasonBoundary()
+            if automatic
+                m.player.state="finished"
+                m.player.receipt=request
+                NotifyTerminal("finished",m.player)
+            else
+                m.player.state="paused"
+                OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+            end if
+            task=m.lastTask
+            owner=m.vodEpisodeSeasonRequest
+            data={assetData:{contentId:"season-two",seasonNumber:"2",simpleProgramList:[{contentId:"d",seasonNumber:"2",episodeNumber:1,seriesContentId:"season-two"}]}}
+            if cause="missing-parent" then data.assetData.Delete("contentId")
+            if cause="oversized"
+                for i=1 to 500
+                    data.assetData.simpleProgramList.Push({contentId:"synthetic-"+i.ToStr(),seasonNumber:"2",episodeNumber:i+1,seriesContentId:"season-two"})
+                end for
+            end if
+            NotifySeasonResult(task,data)
+            NotifySeasonResult(task,{assetData:{contentId:"season-two",seasonNumber:"2",simpleProgramList:[{contentId:"d",seasonNumber:"2",episodeNumber:1,seriesContentId:"season-two"}]}})
+            retired=task<>invalid and task.control="STOP" and owner.dialog.close=true and m.vodEpisodeSeasonRequest=invalid and m.started=invalid
+            if automatic
+                check_value("Rejected "+cause+" closes only consumed automatic completion once",true,retired and m.closes=1 and not m.player.visible)
+            else
+                check_value("Rejected "+cause+" preserves manual paused source",true,retired and m.closes=0 and m.player.visible and m.player.state="paused" and m.player.position=42)
+            end if
+        end for
     end for
 end sub
