@@ -61,6 +61,7 @@
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveFavorites.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/CatalogPosterArtwork.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodDetailLayout.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/VodRelatedMovies.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodCatalogPageData.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveStartupRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveBrowserPresentation.brs" />

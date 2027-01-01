@@ -33,6 +33,8 @@ try {
   const entry = join(dir, "Probe.brs");
   const fixtures = ["VodDetailTitleFixture.brs", "check_value.brs"].map(name => {
     let fixture=readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8");
+    if(related && name === "VodDetailTitleFixture.brs")
+      fixture=fixture.replace(/^sub CloseVodDetail\([^\n]*\)[\s\S]*?^end sub/m,"");
     if(cards) for(const symbol of ["RememberVodEpisodeFocus","EnterVodSeasonEpisodes","ReturnToVodSeriesDetail"]) fixture=fixture.replace(new RegExp("^sub "+symbol+"\\([^\\n]*\\)[\\s\\S]*?^end sub","m"),"");
     if(red && name === "VodDetailTitleFixture.brs")
       fixture=fixture.replace(/    m\.vodDetailSeasonIdx = 8\n    RenderVodDetail\(\)[\s\S]*?(?=end sub\n\nsub CheckCinematicDetail)/,"");
@@ -47,14 +49,21 @@ try {
   const pick = (code,name) => code.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"))?.[0];
   const favoriteHelpers = [
     ...["VodFavoriteKind","VodFavoriteKey","VodFavoriteLabel","CurrentVodDetailFavorite","RenderVodDetailFavorite","AnnounceVodDetailFavorite","ApplyVodDetailFavorite","ToggleVodFavorite","ProjectVodFavoriteDescriptor","LoadVodFavoriteRows","IsVodFavoriteArtwork"].map(name=>pick(favoriteSource,name)?.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureDetailFavoriteRegistry()").replaceAll('CreateObject("roAudioGuide")',"FixtureFavoriteAudioGuide()")),
-    ...["IsSeries","IsLocked","IsCatAdult","ReadFavoriteGroups","RecoverFavoriteStorage","PersistFavoriteStorage","FavoriteStorageMatches"].map(name=>pick(home,name)),
+    ...["IsSeries","IsLocked","IsCatAdult","ReadFavoriteGroups","RecoverFavoriteStorage","PersistFavoriteStorage","FavoriteStorageMatches"].map(name=>pick(home,name)?.replaceAll("InStr(name,", "InStr(1,name,")),
     pick(read("components/HomeScreen/LiveFavorites.brs"),"LiveFavoriteRestrictionAllowed"),
     pick(read("source/ProtocolAndParentalControls.brs"),"HasVodSeasonRestrictionShape"),
     pick(read("components/HomeScreen/HomeContinueWatching.brs"),"HomeHistoryVodContentId"),
     pick(read("components/HomeScreen/HistoryDescriptor.brs"),"HistoryDescriptorText"),
     pick(read("components/HomeScreen/VodMetadataCache.brs"),"VodCacheArtwork")
   ].filter(Boolean);
-  writeFileSync(entry, [...helpers, ...favoriteHelpers, `function IncludeRelatedMovies() as Boolean\nreturn ${related}\nend function`, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
+  const relatedHelpers = related ? [
+    ...["CloseVodDetail","CurrentVodPageCacheKey","VodCacheFocusId","UniqueVodCacheFocusIndex","RememberVodCacheFocus","IsVodSection"].map(name=>pick(home,name)),
+    pick(read("source/WatchPersistence/WatchPersistenceContext.brs"),"WatchContextId"),
+    pick(read("source/VodCatalogPageData.brs"),"CatalogRowLocalScopeAllowed"),
+    read("source/CatalogViewport.brs"),
+    read("components/HomeScreen/VodRelatedMovies.brs")
+  ] : [];
+  writeFileSync(entry, [...helpers, ...favoriteHelpers, ...relatedHelpers, `function IncludeRelatedMovies() as Boolean\nreturn ${related}\nend function`, `function IncludeSeriesResumeAction() as Boolean\nreturn ${seriesResume}\nend function`, `function IncludeEpisodeCompactCards() as Boolean\nreturn ${compactCards}\nend function`, `function IncludeTechnicalSeasonLabels() as Boolean\nreturn ${technicalSeason}\nend function`, `function IncludeDetailFavorites() as Boolean\nreturn ${favoriteDetail}\nend function`, `function IncludeEpisodeProgressCards() as Boolean\nreturn ${progressCards}\nend function`, `function IncludeCinematicMovie() as Boolean\nreturn ${cinematic}\nend function`, `function IncludeDetailRail() as Boolean\nreturn ${rail}\nend function`, `function IncludeEpisodeCards() as Boolean\nreturn ${cards}\nend function`, `function IncludeSeasonOptionLabels() as Boolean\nreturn ${!red&&!seasonRed&&!cards}\nend function`, read("components/HomeScreen/VodDetailLayout.brs"), scopeCheck, artworkUrls, ...artworkSafety, read("source/VodMetadataPresentation.brs"), (read("components/VideoPlayer/vod/VodWatchProgress.brs")+"\n"+read("source/WatchPersistence/WatchProgressStore.brs")).replaceAll('CreateObject("roRegistrySection", "jglcustoms")', "FakeWatchRegistry()"), safeStr, tern,
     ...themed.split("\n").filter(line => /^function (THEME_|RAIL_W_)/.test(line)), ...fixtures].join("\n"));
   const result = runDirectedBrs(brs, ["-r", dir, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -62,7 +71,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  if(related) assert.deepEqual(outcomes,Array(9).fill("PASS"));
+  if(related) assert.deepEqual(outcomes,Array(12).fill("PASS"));
   else if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
   else if(seriesResume) assert.deepEqual(outcomes,Array(6).fill("PASS"));
   else if(compactCards) assert.deepEqual(outcomes,Array(4).fill("PASS"));

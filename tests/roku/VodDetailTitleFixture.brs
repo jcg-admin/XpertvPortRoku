@@ -1151,6 +1151,7 @@ sub CheckRelatedMovies()
     m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
     m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
     m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.content={visible:false} : m.rail={visible:true}
     m.watchRegistry={raw:"[]",reads:0,Exists:WatchExists,Read:WatchRead}
     m.NAV=[{id:"vod",vodCol:76177}]
     m.navIdx=0 : m.catIdx=0 : m.categories=[{tag:"all",name:"Todos"}]
@@ -1193,6 +1194,10 @@ sub CheckRelatedMovies()
     HandleVodDetailKey("down")
     if m.vodDetailRegion="related" then HandleVodDetailKey("OK")
     check_value("OK opens the exact related movie and restores its catalog focus",true,m.relatedOpens=1 and m.relatedOpenedId="action" and m.gridIdx=1 and m.playRequests=0)
+    HandleVodDetailKey("back")
+    check_value("Real detail close restores the selected catalog grid",true,m.vodDetailMode="" and m.content.visible and m.rail.visible and m.relatedGridRenderedIndex=1 and m.vodRelatedGridFocusPending=invalid)
+    m.vodDetailMode="movie" : m.vodDetailContextRetired=false
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
     m.vodDetailItem=root : m.gridIdx=0 : m.vodDetailRegion="play"
     RenderVodDetail()
     HandleVodDetailKey("down")
@@ -1205,20 +1210,46 @@ sub CheckRelatedMovies()
     m.vodDetailRegion="play" : m.vodRetainedDetail={phase:"paused",previewRect:[936,104,832,468]}
     RenderVodDetail()
     check_value("Retained mini playback never presents related controls",invalid,FixtureMovieNode("vodRelatedHeading"))
+    m.vodRetainedDetail=invalid
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.rawItems=[root,{contentId:"action",name:"Action film",programType:"movie",genre:"Acción",isLock:true},drama]
+    RenderVodDetail()
+    remaining=FixtureMovieNode("vodRelatedCard0")
+    check_value("Retired raw restriction cannot survive in a visible candidate",true,remaining<>invalid and remaining.text="Drama film" and FixtureMovieNode("vodRelatedCard1")=invalid)
+    m.vodCacheActiveKey=invalid
+    RenderVodDetail()
+    check_value("Missing confirmed catalog owner hides the related strip",invalid,FixtureMovieNode("vodRelatedHeading"))
 end sub
 
 sub OpenVodDetail(item as Object)
     m.relatedOpens++
     m.relatedOpenedId=item.contentId
+    m.vodDetailItem=item
 end sub
-function CurrentVodPageCacheKey(identity=invalid as Dynamic) as Dynamic
-    return FormatJson([CurrentWatchScope(),CurrentPortalCatalogContext(),"vod",76177,"all"])
-end function
 function GRID_COLS() as Integer
     return 6
 end function
 function VisRows() as Integer
     return 2
 end function
-sub RememberVodCacheFocus()
+
+sub RetireVodResumeSeason()
+end sub
+sub ClosePlayer(restoreFocus=true as Boolean)
+end sub
+sub RetireEpisodePosterArtwork()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailTask()
+end sub
+function RestoreHomeOverview() as Boolean
+    return false
+end function
+sub LoadHomeContinueShelf()
+end sub
+sub LoadHomeRecentShelf()
+end sub
+sub RenderGrid()
+    m.relatedGridRenderedIndex=m.gridIdx
 end sub
