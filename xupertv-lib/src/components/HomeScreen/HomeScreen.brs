@@ -7216,6 +7216,11 @@ sub FinishVodEpisodeSeasonRequest(owner as Object, data as Dynamic)
     if scene <> invalid and scene.dialog <> invalid
         dialogOwned = owner.dialog.IsSameNode(scene.dialog) and owner.dialog.wasClosed <> true
     end if
+    ' Api_ParseOp puede emitir una señal de renovación antes de regresar.
+    ' Sólo el dueño que termina puede retirar la solicitud aún instalada.
+    current = m.vodEpisodeSeasonRequest
+    if current = invalid then return
+    if not current.task.IsSameNode(owner.task) or not current.dialog.IsSameNode(owner.dialog) then return
     RetireVodEpisodeSeasonRequest()
     ' Un terminal o cancelación de otro contexto no controla el reproductor.
     if owner.catalogContext = invalid or owner.catalogContext <> CurrentPortalCatalogContext() or owner.scope = invalid or owner.scope <> CurrentWatchScope() or owner.scope <> m.vodPlaybackScope then return

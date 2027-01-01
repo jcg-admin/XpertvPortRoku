@@ -85,6 +85,7 @@ function Api_OpTask(op as String, args as Object) as Dynamic
 end function
 function Api_ParseOp(value as Dynamic) as Dynamic
     m.seasonParses++
+    if m.replaceSeasonOnSignal = true then return ParseSeasonSignal(value)
     return value
 end function
 function FirstImageUrl(item as Object) as String
@@ -132,6 +133,7 @@ function v4a25() as Dynamic
 end function
 sub PrepareAutoFixture()
     m.changeContextOnSeasonObserve=false
+    m.replaceSeasonOnSignal=false
     m.fixtureProviderConfig={kv:"A"}
     m.fixtureProviderSession={portalCode:"provider",token:"A-token"}
     m.seasonParses=0
@@ -174,6 +176,7 @@ sub Main()
     m.failures = 0
     group = EpisodeFixtureGroup()
     if group = "all" or group = "season" then CheckSeasonTransfers()
+    if group = "season" and CheckSeasonDecodeOwner() then CheckReplacedSeasonDuringDecode()
     if group = "all" or group = "player" then CheckPlayerNavigation()
     if group = "all" or group = "resume" then CheckResumeJourneys()
     if group = "all" or group = "boundary"
@@ -815,4 +818,40 @@ sub CheckRejectedResumeBoundaryTerminal()
             end if
         end for
     end for
+end sub
+
+function SeasonSceneHasField(key as String) as Boolean
+    return m.DoesExist(key)
+end function
+function v4a37(code as String) as Boolean
+    ' Doble del throttle: sólo autoriza la señal sintética de renovación.
+    return code = "fixture-renew"
+end function
+sub PublishSeasonSignal(owner as Object)
+    owner.sessionStale = true
+    m.renewalSignalled = true
+    ' Simula la reentrada en la frontera de escritura de un campo observado.
+    RetireVodEpisodeSeasonRequest()
+    m.top.scene.dialog = invalid
+    m.replaceSeasonOnSignal = false
+    request = {epoch:7,contentId:"b",seriesId:"season",targetId:"",targetSeriesId:"next-season",pending:true,direction:"next"}
+    OnVodEpisodeAction({owner:m.player,payload:request,GetRoSGNode:EventOwner,GetData:EventPayload})
+end sub
+sub CheckReplacedSeasonDuringDecode()
+    PrepareUnloadedSeason(false)
+    old=m.lastTask
+    oldDialog=m.vodEpisodeSeasonRequest.dialog
+    m.top.scene.HasField=SeasonSceneHasField
+    m.top.scene.sessionStale=false
+    m.renewalSignalled=false
+    m.replaceSeasonOnSignal=true
+    NotifySeasonResult(old,FormatJson({returnCode:"fixture-renew"}))
+    successor=m.lastTask
+    current=m.vodEpisodeSeasonRequest
+    check_value("Real parser signals renewal and replacement dispatches",true,m.renewalSignalled and old.control="STOP" and oldDialog.close and successor<>invalid and not successor.IsSameNode(old))
+    check_value("Retired decode cannot consume successor season request",true,current<>invalid and current.task.IsSameNode(successor) and successor.control="RUN" and not current.dialog.close and m.started=invalid and m.closes=0)
+    data={assetData:{contentId:"next-season",simpleProgramList:[{contentId:"verified"}]}}
+    NotifySeasonResult(successor,data)
+    NotifySeasonResult(old,data)
+    check_value("Successor response alone starts the verified episode",true,m.started<>invalid and m.started.id="verified" and m.started.parent="next-season" and successor.control="STOP" and m.vodEpisodeSeasonRequest=invalid)
 end sub
