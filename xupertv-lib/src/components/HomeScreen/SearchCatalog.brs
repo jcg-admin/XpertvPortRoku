@@ -140,6 +140,7 @@ sub LoadSearchPage(page as Integer)
     end if
     m.searchPendingPage = page
     m.searchPageFailed = false
+    if page = 1 and m.searchAlternateQuery <> invalid then print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"alternate"})
     wireQuery = m.searchQuery
     if m.searchAlternateQuery <> invalid then wireQuery = m.searchAlternateQuery
     m.searchTask = CreateSearchRequestOwner(wireQuery, page, m.searchViewScope, m.searchViewCatalogContext)
@@ -207,7 +208,6 @@ sub OnSearchResp(event as Object)
             alternate = LCase(alternate)
             if alternate <> m.searchQuery
                 m.searchAlternateQuery = alternate
-                print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"alternate"})
                 LoadSearchPage(1)
                 return
             end if
