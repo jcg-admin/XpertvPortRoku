@@ -43,7 +43,7 @@ try {
   const favoriteSource = read("components/HomeScreen/VodFavorites.brs");
   const pick = (code,name) => code.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\)[\\s\\S]*?^end \\1","m"))?.[0];
   const favoriteHelpers = [
-    ...["VodFavoriteKind","VodFavoriteKey","VodFavoriteLabel","CurrentVodDetailFavorite","RenderVodDetailFavorite","ApplyVodDetailFavorite","ToggleVodFavorite","ProjectVodFavoriteDescriptor","LoadVodFavoriteRows","IsVodFavoriteArtwork"].map(name=>pick(favoriteSource,name)?.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureDetailFavoriteRegistry()")),
+    ...["VodFavoriteKind","VodFavoriteKey","VodFavoriteLabel","CurrentVodDetailFavorite","RenderVodDetailFavorite","AnnounceVodDetailFavorite","ApplyVodDetailFavorite","ToggleVodFavorite","ProjectVodFavoriteDescriptor","LoadVodFavoriteRows","IsVodFavoriteArtwork"].map(name=>pick(favoriteSource,name)?.replaceAll('CreateObject("roRegistrySection", "jglcustoms")',"FixtureDetailFavoriteRegistry()").replaceAll('CreateObject("roAudioGuide")',"FixtureFavoriteAudioGuide()")),
     ...["IsSeries","IsLocked","IsCatAdult","ReadFavoriteGroups","RecoverFavoriteStorage","PersistFavoriteStorage","FavoriteStorageMatches"].map(name=>pick(home,name)),
     pick(read("components/HomeScreen/LiveFavorites.brs"),"LiveFavoriteRestrictionAllowed"),
     pick(read("source/ProtocolAndParentalControls.brs"),"HasVodSeasonRestrictionShape"),
@@ -60,7 +60,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
   if(technicalSeason) assert.deepEqual(outcomes,Array(11).fill("PASS"));
-  else if(favoriteDetail) assert.deepEqual(outcomes,Array(12).fill("PASS"));
+  else if(favoriteDetail) assert.deepEqual(outcomes,Array(15).fill("PASS"));
   else if(progressCards) assert.deepEqual(outcomes,Array(5).fill("PASS"));
   else if(cinematic) assert.deepEqual(outcomes,Array(7).fill("PASS"));
   else if(rail) assert.deepEqual(outcomes,Array(9).fill("PASS"));

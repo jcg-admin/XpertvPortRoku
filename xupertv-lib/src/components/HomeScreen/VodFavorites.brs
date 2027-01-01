@@ -202,9 +202,9 @@ function CurrentVodDetailFavorite() as Dynamic
     if VodFavoriteKind(item) <> m.vodDetailMode then return invalid
     key = VodFavoriteKey(item)
     if key = "" then return invalid
-    action = "Agregar a Favoritos"
-    if m.vodFavs <> invalid and m.vodFavs[key] <> invalid then action = "Quitar de Favoritos"
-    return {item:item,key:key,scope:scope,context:context,label:action}
+    selected = m.vodFavs <> invalid and m.vodFavs[key] <> invalid
+    action = Tern(selected,"Quitar de Favoritos","Agregar a Favoritos")
+    return {item:item,key:key,scope:scope,context:context,label:action,selected:selected}
 end function
 
 function RenderVodDetailFavorite(g as Object,x as Integer,y as Integer,w as Integer,h as Integer) as Boolean
@@ -218,11 +218,14 @@ function RenderVodDetailFavorite(g as Object,x as Integer,y as Integer,w as Inte
         frame = g.CreateChild("FocusFrame")
         frame.translation = surface.translation : frame.frameWidth = w : frame.frameHeight = h
     end if
-    label = g.CreateChild("Label")
-    label.id = "vodDetailFavoriteLabel"
-    label.translation = surface.translation : label.width = w : label.height = h
-    label.text = owner.label : label.font = ThemeFont(22,true) : label.color = THEME_TEXT()
-    label.horizAlign = "center" : label.vertAlign = "center"
+    icon = g.CreateChild("Poster")
+    icon.id = "vodDetailFavoriteIcon"
+    size = h-20
+    icon.translation = [x+Int((w-size)/2),y+Int((h-size)/2)]
+    icon.width = size : icon.height = size
+    icon.loadWidth = size : icon.loadHeight = size : icon.loadDisplayMode = "scaleToFit"
+    icon.uri = Tern(owner.selected,"pkg:/images/ui/star_white.png","pkg:/images/ui/star_outline.png")
+    icon.blendColor = THEME_ACCENT_LT()
     failure = m.vodDetailFavoriteFailure
     if failure <> invalid and failure.key = owner.key and failure.scope = owner.scope and failure.context = owner.context
         notice = g.CreateChild("Label")
@@ -233,6 +236,12 @@ function RenderVodDetailFavorite(g as Object,x as Integer,y as Integer,w as Inte
     end if
     return true
 end function
+
+sub AnnounceVodDetailFavorite(label as String)
+    ' roAudioGuide sólo habla cuando el lector de pantalla está habilitado.
+    guide = CreateObject("roAudioGuide")
+    if guide <> invalid then guide.Say(label,false,false)
+end sub
 
 sub ApplyVodDetailFavorite()
     owner = CurrentVodDetailFavorite()
@@ -254,4 +263,10 @@ sub ApplyVodDetailFavorite()
         RefreshFavCategoryLabel()
     end if
     RenderVodDetail()
+    if outcome = "error"
+        AnnounceVodDetailFavorite("No se pudo guardar Favoritos")
+    else
+        current = CurrentVodDetailFavorite()
+        if current <> invalid then AnnounceVodDetailFavorite(current.label)
+    end if
 end sub

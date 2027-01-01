@@ -880,14 +880,23 @@ sub LoadFavoriteShelf()
 end sub
 sub LoadHomeFavoriteShelf()
 end sub
-function FavoriteDetailLabel() as String
+function FavoriteDetailIcon() as String
     for each child in m.vodDetailOverlay.children
-        if child.id="vodDetailFavoriteLabel" then return child.text
+        if child.id="vodDetailFavoriteIcon" then return child.uri
     end for
     return ""
 end function
+
+function FixtureFavoriteAudioGuide() as Object
+    return m.favoriteAudioGuide
+end function
+function RecordFavoriteSpeech(value as String, flush as Boolean, dontRepeat as Boolean) as Integer
+    m.spoken.Push(value)
+    return m.spoken.Count()
+end function
 sub CheckDetailFavorites()
     m.fixtureFavoriteContext="provider-config"
+    m.favoriteAudioGuide={spoken:[],Say:RecordFavoriteSpeech}
     m.favoritesScope=CurrentWatchScope() : m.vodFavs={}
     foreign="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     stored=FormatJson([{scope:m.favoritesScope,items:[{channelCode:"live"}],vodItems:[]},{scope:foreign,items:[],vodItems:[{contentId:"foreign"}]}])
@@ -900,37 +909,46 @@ sub CheckDetailFavorites()
     m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
     m.vodDetailOverlay={visible:true,children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
     RenderVodDetail()
-    check_value("Movie detail offers a visible add action","Agregar a Favoritos",FavoriteDetailLabel())
+    check_value("Movie detail offers a visible add action","pkg:/images/ui/star_outline.png",FavoriteDetailIcon())
     HandleVodDetailKey("right")
     check_value("Right focuses favorite instead of playback",true,m.vodDetailRegion="favorite" and m.playRequests=0)
+    icon=invalid : textButton=false : focusStar=false
+    for each child in m.vodDetailOverlay.children
+        if child.id="vodDetailFavoriteIcon" then icon=child
+        if child.id="vodDetailFavoriteLabel" then textButton=true
+        if child.kind="FocusFrame" and child.translation[0]=920 and child.frameWidth=72 and child.frameHeight=72 then focusStar=true
+    end for
+    check_value("Favorite uses only a compact blue star and rectangular focus",true,icon<>invalid and not textButton and focusStar and icon.width=52 and icon.height=52 and icon.blendColor=THEME_ACCENT_LT())
+    check_value("Entering the star announces the actual action through screen reader",true,m.favoriteAudioGuide.spoken.Count()=1 and m.favoriteAudioGuide.spoken[0]="Agregar a Favoritos")
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
-    check_value("Focused OK adds the exact movie and reflects removal",true,m.detailFavoriteRegistry.attempts=1 and FavoriteDetailLabel()="Quitar de Favoritos" and m.vodFavs[FormatJson(["movie","movie-one"])]<>invalid)
+    check_value("Focused OK adds the exact movie and reflects removal",true,m.detailFavoriteRegistry.attempts=1 and FavoriteDetailIcon()="pkg:/images/ui/star_white.png" and m.vodFavs[FormatJson(["movie","movie-one"])]<>invalid)
+    check_value("Successful toggle announces the now-filled state action",true,m.favoriteAudioGuide.spoken.Count()=2 and m.favoriteAudioGuide.spoken[1]="Quitar de Favoritos")
     m.detailFavoriteRegistry.reject=true
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
-    check_value("Failed storage keeps the existing removal action",true,m.detailFavoriteRegistry.attempts=2 and FavoriteDetailLabel()="Quitar de Favoritos")
+    check_value("Failed storage keeps the existing removal action",true,m.detailFavoriteRegistry.attempts=2 and FavoriteDetailIcon()="pkg:/images/ui/star_white.png")
     m.detailFavoriteRegistry.reject=false
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
-    check_value("Second confirmed toggle removes the same movie",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailLabel()="Agregar a Favoritos")
+    check_value("Second confirmed toggle removes the same movie",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailIcon()="pkg:/images/ui/star_outline.png")
     HandleVodDetailKey("left")
     check_value("Left returns to Reproducir without starting it",true,m.vodDetailRegion="play" and m.playRequests=0)
     HandleVodDetailKey("right")
     m.fixtureFavoriteContext="different-provider"
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
-    check_value("A retired provider cannot mutate favorites",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailLabel()="")
+    check_value("A retired provider cannot mutate favorites",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailIcon()="")
     m.fixtureFavoriteContext="provider-config"
     m.vodDetailItem={contentId:"protected",name:"Protected",isLock:true}
     m.vodDetailRegion="play" : m.adultUnlocked=true
     RenderVodDetail()
-    check_value("Protected movie has no favorite action even with unlock",true,FavoriteDetailLabel()="")
+    check_value("Protected movie has no favorite action even with unlock",true,FavoriteDetailIcon()="")
     m.vodDetailItem={contentId:"series-one",name:"Series",programType:"teleplay"} : m.vodDetailSeries=m.vodDetailItem
     m.vodDetailMode="series" : m.vodDetailRegion="seasons"
     m.vodDetailSeasons=[{seasonId:"one",key:"1",episodes:[]},{seasonId:"two",key:"2",episodes:[]}]
     m.vodDetailSeasonIdx=1 : m.vodDetailEpisodeIdx=0
     RenderVodDetail()
     HandleVodDetailKey("up")
-    check_value("Series favorite is visible and reachable above its season rail",true,FavoriteDetailLabel()="Agregar a Favoritos" and m.vodDetailRegion="favorite")
+    check_value("Series favorite is visible and reachable above its season rail",true,FavoriteDetailIcon()="pkg:/images/ui/star_outline.png" and m.vodDetailRegion="favorite")
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
-    check_value("Series action adds the root not the selected season",true,m.detailFavoriteRegistry.attempts=4 and m.vodFavs[FormatJson(["series","series-one"])]<>invalid and FavoriteDetailLabel()="Quitar de Favoritos")
+    check_value("Series action adds the root not the selected season",true,m.detailFavoriteRegistry.attempts=4 and m.vodFavs[FormatJson(["series","series-one"])]<>invalid and FavoriteDetailIcon()="pkg:/images/ui/star_white.png")
     if m.vodDetailRegion="favorite" then HandleVodDetailKey("down")
     check_value("Down restores exact season selection without playback",true,m.vodDetailRegion="seasons" and m.vodDetailSeasonIdx=1 and m.playRequests=0)
     groups=ParseJson(m.detailFavoriteRegistry.data.favoritesScopedV1)
