@@ -109,6 +109,7 @@ sub ResetSubContent()
     m.vodSubs = []
 end sub
 sub SubOff()
+    m.externalSubtitleRequest = invalid
     retiringTask = m.srtTask
     m.srtTask = invalid
     if retiringTask <> invalid
@@ -122,12 +123,14 @@ sub SubOff()
     m.subShadow.text = ""
     m.subGroup.visible = false
 end sub
-sub LoadSub(url as String)
+sub LoadSub(url as String, durable = false as Boolean)
     SubOff()
     if url = "" then return
+    if m.vodWatchAttemptScope <> invalid then RememberExternalSubtitleResource(url,durable)
     cached = ReadSubtitleCache(url, SubtitleCacheNow())
     if cached <> invalid
         m.subCues = cached
+        if m.externalSubtitleRequest <> invalid then m.externalSubtitleRequest.ready = cached.Count() > 0
         m.subGroup.visible = true
         RenderSubAt(SubtitlePosition())
         FlashAV("Subtítulos preparados")
@@ -136,6 +139,7 @@ sub LoadSub(url as String)
     end if
     task = CreateObject("roSGNode", "SubtitleTask")
     if task = invalid
+        m.externalSubtitleRequest = invalid
         m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
         if m.menuOpen = true then RenderPlayerMenu()
@@ -143,6 +147,7 @@ sub LoadSub(url as String)
     end if
     task.url = url
     if not task.ObserveField("cues", "OnSrtParsed")
+        m.externalSubtitleRequest = invalid
         m.subLangIdx = -1
         FlashAV("No se pudieron cargar los subtítulos")
         if m.menuOpen = true then RenderPlayerMenu()
@@ -156,6 +161,17 @@ sub OnSrtParsed(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.isSameNode(m.srtTask) then return
+    external = m.externalSubtitleRequest
+    if external <> invalid
+        revokedMode = external.durable = true and m.video <> invalid
+        if revokedMode then revokedMode = m.video.globalCaptionMode <> "Off"
+        if not OwnsExternalSubtitleResource(external) or src.url <> external.url or revokedMode
+            m.subLangIdx = -1
+            SubOff()
+            if m.menuOpen = true then RenderPlayerMenu()
+            return
+        end if
+    end if
     if m.osdMode = "vod"
         ' El resultado de una descarga propia deja de ser admisible al terminar el Video.
         terminal = m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_FINISHED" or m.vodPlaybackState = "PLAYBACK_CANCELLED"
@@ -181,6 +197,7 @@ sub OnSrtParsed(event as Object)
     m.subCues = cues
     m.subCueIdx = 0
     if cues.Count() = 0
+        m.externalSubtitleRequest = invalid
         m.subLangIdx = -1
         notice = "Subtítulo vacío"
         if resultCode = "access_denied" then notice = "El servidor no autorizó los subtítulos"
@@ -198,6 +215,7 @@ sub OnSrtParsed(event as Object)
         if m.menuOpen = true then RenderPlayerMenu()
         return
     end if
+    if m.externalSubtitleRequest <> invalid then m.externalSubtitleRequest.ready = true
     m.subGroup.visible = true
     RenderSubAt(SubtitlePosition())
     FlashAV("Subtítulos preparados")
@@ -314,4 +332,73 @@ sub SetLocalSubtitleOffset(offset as Float)
     sign = "+"
     if offset < 0 then sign = ""
     FlashAV("Sync subtítulos locales: " + sign + Str(offset).Trim() + "s")
+end sub
+
+' El proveedor sólo declara idioma y URL; no existe ID estable de archivo.
+function UniqueExternalSubtitleLanguageIndex(language as Dynamic) as Integer
+    if WatchTrackLanguage(language) = invalid or Type(m.vodSubs) <> "roArray" then return -1
+    candidate = -1
+    for index = 0 to m.vodSubs.Count() - 1
+        item = m.vodSubs[index]
+        if Type(item) = "roAssociativeArray"
+            if CaptionFieldText(item.url) <> "" and NativeCaptionLanguageIdentity(item.lang) = language
+                if candidate >= 0 then return -1
+                candidate = index
+            end if
+        end if
+    end for
+    if candidate < 0 then return -1
+    url = m.vodSubs[candidate].url
+    ' Una misma URL con declaraciones de idioma distintas es ambigua.
+    matches = 0
+    for each item in m.vodSubs
+        if Type(item) = "roAssociativeArray" and CaptionFieldText(item.url) = url then matches += 1
+    end for
+    if matches <> 1 then return -1
+    return candidate
+end function
+
+sub RememberExternalSubtitleResource(url as String, durable as Boolean)
+    owner = CurrentVodTrackOwner()
+    if owner = invalid or Type(m.vodSubs) <> "roArray" then return
+    if m.subLangIdx < 0 or m.subLangIdx >= m.vodSubs.Count() then return
+    item = m.vodSubs[m.subLangIdx]
+    if Type(item) <> "roAssociativeArray" or CaptionFieldText(item.url) <> url then return
+    owner.url = url
+    owner.language = NativeCaptionLanguageIdentity(item.lang)
+    owner.ready = false
+    owner.durable = durable
+    m.externalSubtitleRequest = owner
+end sub
+
+function OwnsExternalSubtitleResource(owner as Object) as Boolean
+    if owner = invalid or m.osdMode <> "vod" or m.top = invalid then return false
+    if owner.scope <> m.vodWatchAttemptScope or owner.scope <> CurrentWatchScope() then return false
+    if owner.generation <> m.vodGen or owner.contentId <> m.top.vodContentId or owner.seriesId <> m.top.vodSeriesContentId then return false
+    if Type(m.vodSubs) <> "roArray" or m.subLangIdx < 0 then return false
+    if m.subLangIdx >= m.vodSubs.Count() then return false
+    item = m.vodSubs[m.subLangIdx]
+    if Type(item) <> "roAssociativeArray" then return false
+    return CaptionFieldText(item.url) = owner.url and NativeCaptionLanguageIdentity(item.lang) = owner.language
+end function
+
+sub RestoreDurableExternalSubtitlePreference(confirmed as Object)
+    if SameWatchAttempt(m.externalSubtitleRestoreAttempt,confirmed) then return
+    owner = CurrentVodTrackOwner()
+    if not SameWatchAttempt(confirmed,owner) then return
+    if m.vodPlaybackState <> "PLAYBACK_PLAYING" or m.video.state <> "playing" then return
+    m.externalSubtitleRestoreAttempt = owner
+    if m.subLangIdx <> -1 or m.srtTask <> invalid or m.captionOffRequested = true then return
+    if m.video.globalCaptionMode <> "Off" then return
+    manual = m.nativeCaptionManualOwner
+    if manual <> invalid
+        if manual.scope = owner.scope and manual.generation = owner.generation and manual.contentId = owner.contentId and manual.seriesId = owner.seriesId then return
+    end if
+    ' Sólo una consulta local por intento, sin reintentar una pista ausente.
+    record = ReadOwnedVodTrackRecord(owner)
+    if record = invalid or record.subtitleMode <> "external" then return
+    candidate = UniqueExternalSubtitleLanguageIndex(record.subtitleLanguage)
+    if candidate < 0 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    m.subLangIdx = candidate
+    LoadSub(m.vodSubs[candidate].url,true)
 end sub

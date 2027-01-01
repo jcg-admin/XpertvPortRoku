@@ -220,7 +220,15 @@ sub OnCaptionProjectionChanged(event as Object)
     if field <> "availablesubtitletracks"
         if CaptionFieldText(event.GetData()) <> CaptionFieldText(m.video[field]) then return
     end if
-    if field = "globalcaptionmode" and (m.video.globalCaptionMode = "On" or m.video.globalCaptionMode = "Instant replay" or m.video.globalCaptionMode = "When mute") then m.captionOffRequested = false
+    if field = "globalcaptionmode" and (m.video.globalCaptionMode = "On" or m.video.globalCaptionMode = "Instant replay" or m.video.globalCaptionMode = "When mute")
+        m.captionOffRequested = false
+        external = m.externalSubtitleRequest
+        if external <> invalid and external.durable = true
+            ' La elección del sistema puede retirar un overlay restaurado.
+            m.subLangIdx = -1
+            SubOff()
+        end if
+    end if
     if m.nativeCaptionPreference <> invalid
         if field = "currentsubtitletrack"
             preference = m.nativeCaptionPreference

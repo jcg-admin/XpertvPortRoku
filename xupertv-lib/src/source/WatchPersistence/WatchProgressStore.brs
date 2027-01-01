@@ -7,7 +7,7 @@ function WatchTrackLanguage(value as Dynamic) as Dynamic
     if Type(value) <> "String" and Type(value) <> "roString" then return invalid
     if Len(value) < 2 or Len(value) > 35 then return invalid
     tag = LCase(value.Trim())
-    if tag <> value or tag = "und" then return invalid
+    if tag <> value or tag = "und" or Left(tag,4) = "und-" then return invalid
     pattern = CreateObject("roRegex", "^[a-z]{2,3}(-[a-z0-9]{2,8})*$", "")
     if pattern = invalid or not pattern.IsMatch(tag) then return invalid
     return tag
@@ -53,10 +53,10 @@ function ProjectWatchRecord(record as Object) as Object
     if audio <> invalid then result.audioLanguage = audio
     if record.subtitleMode = "off"
         result.subtitleMode = "off"
-    else if record.subtitleMode = "language"
+    else if record.subtitleMode = "language" or record.subtitleMode = "external"
         subtitle = WatchTrackLanguage(record.subtitleLanguage)
         if subtitle <> invalid
-            result.subtitleMode = "language"
+            result.subtitleMode = record.subtitleMode
             result.subtitleLanguage = subtitle
         end if
     end if
