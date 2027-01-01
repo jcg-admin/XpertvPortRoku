@@ -24,6 +24,24 @@ sub init()
         m.categoryPanels.Push(m.top.FindNode("categoryPanel" + suffix))
         m.categoryFrames.Push(m.top.FindNode("categoryFrame" + suffix))
     end for
+    m.preferenceRowTitles = {}
+    m.preferenceRowValues = {}
+    for i = 4 to 12
+        suffix = i.ToStr()
+        title = m.top.FindNode("optTitle"+suffix)
+        value = m.top.FindNode("optValue"+suffix)
+        if title <> invalid and value <> invalid
+            m.preferenceRowTitles[suffix] = title
+            m.preferenceRowValues[suffix] = value
+            if m.labels[i].ObserveField("text","OnSettingsPreferenceText")
+                PresentSettingsPreferenceRow(i)
+            else
+                m.labels[i].opacity = 1
+                title.visible = false
+                value.visible = false
+            end if
+        end if
+    end for
     m.confirmAction = ""
     m.settingsStorageRecovery = invalid
     m.pinDlg = invalid
@@ -33,6 +51,31 @@ sub init()
     m.pinResetDlg = invalid
     m.pinResetMessage = ""
     m.top.ObserveField("visible", "OnSettingsShown")
+end sub
+sub OnSettingsPreferenceText(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid then return
+    for i = 4 to 12
+        if m.labels[i].IsSameNode(sender)
+            PresentSettingsPreferenceRow(i)
+            return
+        end if
+    end for
+end sub
+
+sub PresentSettingsPreferenceRow(index as Integer)
+    suffix = index.ToStr()
+    title = m.preferenceRowTitles[suffix]
+    value = m.preferenceRowValues[suffix]
+    if title = invalid or value = invalid then return
+    projection = SettingsPreferenceRow(index,m.labels[index].text)
+    m.labels[index].opacity = 1
+    title.visible = projection <> invalid
+    value.visible = projection <> invalid
+    if projection = invalid then return
+    title.text = projection.title
+    value.text = projection.value
+    m.labels[index].opacity = 0
 end sub
 sub OnSettingsShown(event as Object)
     ' Ignorar el aviso de ocultación que ya no corresponde a la vista.
