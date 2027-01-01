@@ -44,6 +44,21 @@ try {
   if(red) { assert.equal(outcomes.length,46); assert.equal(outcomes.filter(row=>row==="FAIL").length,3); }
   else if (seasonRed) { assert.equal(outcomes.length,48); assert.equal(outcomes.filter(row=>row==="FAIL").length,2); }
   else assert.deepEqual(outcomes, Array(cards ? 22 : 51).fill("PASS"));
+  if (!red && !seasonRed && !cards) {
+    // Emulate only storage boxing with the real roInt wrapper supported by
+    // BRS. The actual Roku roInteger type is unavailable in this interpreter.
+    const sourceText=readFileSync(entry,"utf8");
+    const assignment="choices[candidateId] = choices.Count()+1";
+    assert.ok(sourceText.includes(assignment));
+    writeFileSync(entry,sourceText.replace(assignment,"choices[candidateId] = BoxFixtureSeasonOption(choices.Count()+1)")+
+      "\nfunction BoxFixtureSeasonOption(value as Object) as Object\nreturn value\nend function");
+    const boxed=runDirectedBrs(brs,["-r",dir,entry],{encoding:"utf8",timeout:15000});
+    assert.ifError(boxed.error);
+    assert.equal(boxed.status,0,boxed.stderr);
+    assert.equal(boxed.stderr,"");
+    process.stdout.write(boxed.stdout);
+    assert.deepEqual([...boxed.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),Array(51).fill("PASS"));
+  }
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
