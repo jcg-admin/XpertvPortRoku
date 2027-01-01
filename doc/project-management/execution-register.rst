@@ -2855,3 +2855,25 @@ pública y Roku integral exactas en curso, construcción
 pendiente al registrar. P0 físico abierto, RTM VISTA
 PREVIA, admisión/aceptación no otorgadas; no trasladar
 resultados ni alterar LAB-0058 o fallas anteriores.
+
+Recepción técnica local LAB-0059
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0059, XuperTV Roku 2.0.102, corte exacto
+``0c256076afbcce6eb465dc07de24ad89ec018101``.
+Doble construcción privada byte-idéntica PASS;
+SHA-256 ZIP
+``d5f9224b5c03cd271f827abc793af4d3d27f78a05faf81c46aa7f46d63441464``.
+Verificación pública full Node22 PASS; Roku integral
+PASS, 271 fases dirigidas y replay histórico 362/362
+separado. BSC, Git Gate y fsck PASS. No sumar
+poblaciones ni atribuir resultado a otro corte.
+
+Físico NOT_RUN; aceptación/admisión NOT_GRANTED.
+No se acredita publicación Git: dry-run sin
+autenticación efectiva. P0 búsqueda y los recorridos
+físicos registrados permanecen abiertos, sin afirmar
+corrección física; LAB-0058 HOLD y su FAIL original
+se conservan. El registro posterior no altera el ZIP
+ni exige reconstrucción. RTM VISTA PREVIA, sin
+modificar ancestro ni denominadores.
