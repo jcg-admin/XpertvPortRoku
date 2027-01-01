@@ -179,7 +179,8 @@ end sub
  for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same","encrypted","boxed-envelope","bad-encrypted","context-during-decode"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
-    print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
+    result=home.CallFunc("ExecuteSearch",scene,mode)
+    print "RESULT " ; FormatJson(result)
  end for
 end sub
 `);
@@ -230,4 +231,19 @@ end sub
  const hints=rows.filter(row=>expectedHints[row.mode]).map(row=>({mode:row.mode,actual:row.controlHint,expected:expectedHints[row.mode]}));
  for(const hint of hints) console.log(`${hint.actual===hint.expected?"PASS":"FAIL"} Search control state ${hint.mode}`);
  assert.deepEqual(hints.map(row=>row.actual),hints.map(row=>row.expected));
+ const tracePrefix="XPR_SEARCH_TRACE ";
+ const traces=result.stdout.split("\n").filter(line=>line.startsWith(tracePrefix)).map(line=>JSON.parse(line.slice(tracePrefix.length)));
+ const allowedStages=new Set(["keyboard","confirmation","submission","request","portal","transport","admission","grid","detail"]);
+ const allowedResults=new Set(["scene_missing","modal_busy","allocation_failed","observer_failed","context_changed","presentation_failed","presented","invalid_button","accepted","cancelled","history","empty","submitted","context_unavailable","owner_unavailable","dispatched","config_unavailable","body_unavailable","route_unavailable","task_unavailable","task_prepared","started","response","error","invalid","partial","complete","alternate","published","retired_owner","successor_present","opened","restricted"]);
+ assert.ok(traces.length>0,"Search trace is required for diagnosis");
+ for(const trace of traces){
+   assert.ok(Object.keys(trace).every(key=>["stage","result","page","rawCount","visibleCount","resourceGroup","seriesGroup"].includes(key)));
+   assert.ok(allowedStages.has(trace.stage));assert.ok(allowedResults.has(trace.result));
+   for(const key of ["page","rawCount","visibleCount"]) if(key in trace) assert.ok(Number.isInteger(trace[key])&&trace[key]>=0);
+   for(const key of ["resourceGroup","seriesGroup"]) if(key in trace) assert.equal(typeof trace[key],"boolean");
+ }
+ for(const [stage,status] of [["keyboard","presented"],["confirmation","accepted"],["submission","submitted"],["portal","task_prepared"],["transport","response"],["admission","invalid"],["admission","partial"],["admission","complete"],["admission","context_changed"],["grid","published"]]){
+   assert.ok(traces.some(trace=>trace.stage===stage&&trace.result===status),stage+":"+status);
+ }
+ console.log("PASS Search trace contains only enumerated decisions and counts");
 }finally{rmSync(root,{recursive:true,force:true});}
