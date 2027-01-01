@@ -827,4 +827,29 @@ sub CheckPendingSeekBeforeBuffer()
     timer = m.vodWatchTimer
     Fire(timer)
     check_value("Unadvanced current buffer still has terminal timeout", "vod_timeout_buffering", m.top.lastErrorDetail)
+
+    BeginSeekBeforeBuffer()
+    SeekBy(15)
+    SeekBy(-15)
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    check_value("Opposite shortcuts return to origin under same buffer deadline", true, m.vodRebufferSeekTarget = 30 and m.vodRebufferPosition = 30)
+    PublishState("playing")
+    SendCurrentVodPosition(30)
+    check_value("Origin landing remains only a sample", true, m.vodWatchTimer <> invalid and timer.IsSameNode(m.vodWatchTimer))
+    SendCurrentVodPosition(33)
+    check_value("Advancing from cancelled seek origin retires buffer deadline", true, m.vodWatchTimer = invalid)
+    Fire(timer)
+    check_value("Old timer cannot fail current advancing playback", "playing", m.top.state)
+
+    BeginSeekBeforeBuffer()
+    SeekBy(15)
+    SeekBy(-15)
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    PublishState("playing")
+    SendCurrentVodPosition(30)
+    SendCurrentVodPosition(30)
+    Fire(timer)
+    check_value("Cancelled seek with no subsequent advance still times out", "vod_timeout_buffering", m.top.lastErrorDetail)
 end sub
