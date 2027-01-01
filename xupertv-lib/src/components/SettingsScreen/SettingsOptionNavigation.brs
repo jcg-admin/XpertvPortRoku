@@ -28,3 +28,18 @@ function NextVisibleSettingsOption(labels as Object, index as Integer, delta as 
     end while
     return index
 end function
+
+function SettingsPreferenceRow(index as Integer, text as Dynamic) as Dynamic
+    if index < 4 or index > 12 then return invalid
+    if Type(text) <> "String" and Type(text) <> "roString" then return invalid
+    colon = Instr(1,text,": ")
+    if colon <= 1 then return invalid
+    title = Left(text,colon-1)
+    value = Mid(text,colon+2)
+    suffix = Instr(1,value," · OK: ")
+    if suffix > 0 then value = Left(value,suffix-1)
+    if value = "" then return invalid
+    if index = 8 then title = "Reducir sincronía externa"
+    if index = 9 then title = "Aumentar sincronía externa"
+    return {title:title,value:value}
+end function

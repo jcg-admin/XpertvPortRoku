@@ -37,8 +37,9 @@
     <Rectangle translation="[596,150]" width="1252" height="744" color="0x101F38FF" />
     <Rectangle id="categoryBg0" translation="[334,172]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame0" translation="[334,172]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Reproducción" translation="[350,172]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category0" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon0" translation="[352,194]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/ui/play.png" blendColor="0xA4DEFFFF" />
+    <Label text="Reproducción" translation="[386,172]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category0" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel0" translation="[610,180]" visible="true">
       <Label text="Reproducción" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -64,29 +65,42 @@
       </Label>
       <Rectangle id="optBg4" translation="[0,148]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame4" translation="[0,148]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt4" text="Siguiente episodio: Automático · OK: Desactivar" translation="[24,148]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt4" text="Siguiente episodio: Automático · OK: Desactivar" translation="[24,148]" width="1152" height="58" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle4" translation="[24,148]" width="575" height="58" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue4" translation="[625,148]" width="551" height="58" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider4" translation="[24,204]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg6" translation="[0,292]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame6" translation="[0,292]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt6" text="Intervalo de avance/retroceso: 15 s · OK: 30 s" translation="[24,292]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt6" text="Intervalo de avance/retroceso: 15 s · OK: 30 s" translation="[24,292]" width="1152" height="58" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle6" translation="[24,292]" width="575" height="58" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue6" translation="[625,292]" width="551" height="58" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider6" translation="[24,348]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg11" translation="[0,220]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame11" translation="[0,220]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt11" text="Calidad inicial VOD: Automática" translation="[24,220]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt11" text="Calidad inicial VOD: Automática" translation="[24,220]" width="1152" height="58" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle11" translation="[24,220]" width="575" height="58" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue11" translation="[625,220]" width="551" height="58" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider11" translation="[24,276]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg12" translation="[0,76]" width="1200" height="58" color="0x101F38FF" />
       <FocusFrame id="optFrame12" translation="[0,76]" frameWidth="1200" frameHeight="58" visible="false" />
-      <Label id="opt12" text="Primera opción al retomar: Continuar viendo" translation="[24,76]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt12" text="Primera opción al retomar: Continuar viendo" translation="[24,76]" width="1152" height="58" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle12" translation="[24,76]" width="575" height="58" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue12" translation="[625,76]" width="551" height="58" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider12" translation="[24,132]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg1" translation="[334,256]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame1" translation="[334,256]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Audio y subtítulos" translation="[350,256]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category1" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon1" translation="[352,278]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/ui/audio.png" blendColor="0xA4DEFFFF" />
+    <Label text="Audio y subtítulos" translation="[386,256]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category1" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel1" translation="[610,180]" visible="false">
       <Label text="Audio y subtítulos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -97,35 +111,48 @@
       </Label>
       <Rectangle id="optBg5" translation="[0,140]" width="1200" height="72" color="0x101F38FF" />
       <FocusFrame id="optFrame5" translation="[0,140]" frameWidth="1200" frameHeight="72" visible="false" />
-      <Label id="opt5" text="Audio preferido: Automático · OK: Español" translation="[24,140]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt5" text="Audio preferido: Automático · OK: Español" translation="[24,140]" width="1152" height="72" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Label id="optTitle5" translation="[24,140]" width="575" height="72" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue5" translation="[625,140]" width="551" height="72" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider5" translation="[24,210]" width="1152" height="1" color="0x2B4968FF" />
       <Label text="Subtítulos externos SRT/WebVTT; los subtítulos nativos dependen de Roku." translation="[0,218]" width="1200" height="58" color="0xA4DEFFFF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
       <Rectangle id="optBg7" translation="[0,282]" width="1200" height="60" color="0x101F38FF" />
       <FocusFrame id="optFrame7" translation="[0,282]" frameWidth="1200" frameHeight="60" visible="false" />
-      <Label id="opt7" text="Tamaño externo: Mediano · OK: Grande" translation="[24,282]" width="1152" height="60" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt7" text="Tamaño externo: Mediano · OK: Grande" translation="[24,282]" width="1152" height="60" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle7" translation="[24,282]" width="575" height="60" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue7" translation="[625,282]" width="551" height="60" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider7" translation="[24,340]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg8" translation="[0,348]" width="1200" height="60" color="0x101F38FF" />
       <FocusFrame id="optFrame8" translation="[0,348]" frameWidth="1200" frameHeight="60" visible="false" />
-      <Label id="opt8" text="Sincronía externa: +2 s · OK: -0.5 s" translation="[24,348]" width="1152" height="60" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt8" text="Sincronía externa: +2 s · OK: -0.5 s" translation="[24,348]" width="1152" height="60" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle8" translation="[24,348]" width="575" height="60" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue8" translation="[625,348]" width="551" height="60" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider8" translation="[24,406]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg9" translation="[0,414]" width="1200" height="60" color="0x101F38FF" />
       <FocusFrame id="optFrame9" translation="[0,414]" frameWidth="1200" frameHeight="60" visible="false" />
-      <Label id="opt9" text="Sincronía externa: +2 s · OK: +0.5 s" translation="[24,414]" width="1152" height="60" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt9" text="Sincronía externa: +2 s · OK: +0.5 s" translation="[24,414]" width="1152" height="60" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
+      <Label id="optTitle9" translation="[24,414]" width="575" height="60" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue9" translation="[625,414]" width="551" height="60" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider9" translation="[24,472]" width="1152" height="1" color="0x2B4968FF" />
       <Label text="Las preferencias se aplican cuando la pista y el reproductor son compatibles. Puedes cambiar las pistas durante la reproducción." translation="[0,492]" width="1200" height="94" color="0xE2E8F0FF" wrap="true">
         <Font role="font" uri="font:SystemFontFile" size="24" />
       </Label>
     </Group>
     <Rectangle id="categoryBg2" translation="[334,340]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame2" translation="[334,340]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Pantalla" translation="[350,340]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category2" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon2" translation="[352,362]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/ui/fullscreen.png" blendColor="0xA4DEFFFF" />
+    <Label text="Pantalla" translation="[386,340]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category2" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel2" translation="[610,180]" visible="false">
       <Label text="Pantalla" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -139,14 +166,18 @@
       </Label>
       <Rectangle id="optBg10" translation="[0,370]" width="1200" height="72" color="0x101F38FF" />
       <FocusFrame id="optFrame10" translation="[0,370]" frameWidth="1200" frameHeight="72" visible="false" />
-      <Label id="opt10" text="Formato: Original (Auto)" translation="[24,370]" width="1152" height="72" vertAlign="center" color="0xE2E8F0FF">
+      <Label id="opt10" text="Formato: Original (Auto)" translation="[24,370]" width="1152" height="72" opacity="0" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Label id="optTitle10" translation="[24,370]" width="575" height="72" color="0xE2E8F0FF" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:BoldSystemFontFile" size="23" /></Label>
+      <Label id="optValue10" translation="[625,370]" width="551" height="72" color="0xA4DEFFFF" horizAlign="right" vertAlign="center" wrap="true" maxLines="2"><Font role="font" uri="font:SystemFontFile" size="23" /></Label>
+      <Rectangle id="optDivider10" translation="[24,440]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg3" translation="[334,424]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame3" translation="[334,424]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Red y diagnóstico" translation="[350,424]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category3" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon3" translation="[352,446]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/nav/live.png" blendColor="0xA4DEFFFF" />
+    <Label text="Red y diagnóstico" translation="[386,424]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category3" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel3" translation="[610,180]" visible="false">
       <Label text="Red y diagnóstico" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -166,11 +197,13 @@
       <Label id="opt3" text="Actualizar observaciones locales" translation="[24,510]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Rectangle id="optDivider3" translation="[24,580]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg4" translation="[334,508]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame4" translation="[334,508]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Almacenamiento" translation="[350,508]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category4" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon4" translation="[352,530]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/ui/list.png" blendColor="0xA4DEFFFF" />
+    <Label text="Almacenamiento" translation="[386,508]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category4" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel4" translation="[610,180]" visible="false">
       <Label text="Almacenamiento" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -193,11 +226,13 @@
       <Label id="opt13" text="Limpiar caché temporal" translation="[24,558]" width="1152" height="58" vertAlign="center" color="0xE2E8F0FF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Rectangle id="optDivider13" translation="[24,614]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg5" translation="[334,592]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame5" translation="[334,592]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Historial y favoritos" translation="[350,592]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category5" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon5" translation="[352,614]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/nav/history.png" blendColor="0xA4DEFFFF" />
+    <Label text="Historial y favoritos" translation="[386,592]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category5" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel5" translation="[610,180]" visible="false">
       <Label text="Historial y favoritos" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -211,16 +246,19 @@
       <Label id="opt0" text="Borrar todo el historial" translation="[24,200]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Rectangle id="optDivider0" translation="[24,270]" width="1152" height="1" color="0x2B4968FF" />
       <Rectangle id="optBg1" translation="[0,292]" width="1200" height="72" color="0x101F38FF" />
       <FocusFrame id="optFrame1" translation="[0,292]" frameWidth="1200" frameHeight="72" visible="false" />
       <Label id="opt1" text="Vaciar favoritos multimedia" translation="[24,292]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Rectangle id="optDivider1" translation="[24,362]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg6" translation="[334,676]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame6" translation="[334,676]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Control parental" translation="[350,676]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category6" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon6" translation="[352,698]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/ui/lock.png" blendColor="0xA4DEFFFF" />
+    <Label text="Control parental" translation="[386,676]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category6" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel6" translation="[610,180]" visible="false">
       <Label text="Control parental" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
@@ -234,11 +272,13 @@
       <Label id="opt2" text="Configurar PIN +18" translation="[24,220]" width="1152" height="72" vertAlign="center" color="0xFFFFFFFF">
         <Font role="font" uri="font:BoldSystemFontFile" size="26" />
       </Label>
+      <Rectangle id="optDivider2" translation="[24,290]" width="1152" height="1" color="0x2B4968FF" />
     </Group>
     <Rectangle id="categoryBg7" translation="[334,760]" width="240" height="72" color="0x101F38FF" />
     <FocusFrame id="categoryFrame7" translation="[334,760]" frameWidth="240" frameHeight="72" visible="false" />
-    <Label text="Información del sistema" translation="[350,760]" width="208" height="72" color="0xE2E8F0FF" wrap="true" id="category7" vertAlign="center">
-      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    <Poster id="categoryIcon7" translation="[352,782]" width="28" height="28" loadWidth="28" loadHeight="28" loadDisplayMode="scaleToFit" uri="pkg:/images/nav/settings.png" blendColor="0xA4DEFFFF" />
+    <Label text="Información del sistema" translation="[386,760]" width="172" height="72" color="0xE2E8F0FF" wrap="true" id="category7" vertAlign="center">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
     <Group id="categoryPanel7" translation="[610,180]" visible="false">
       <Label text="Información del sistema" translation="[0,0]" width="1210" height="56" color="0xA4DEFFFF" wrap="true">
