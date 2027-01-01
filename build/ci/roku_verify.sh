@@ -361,6 +361,7 @@ run_directed run_history_artwork_hydration vod-type-green
 run_directed run_history_artwork_hydration envelope-green
 run_directed run_history_artwork_hydration owned-envelope-green
 run_directed run_history_artwork_hydration outer-artwork-green
+run_directed run_history_artwork_hydration parent-pair-green
 run_directed run_history_artwork_hydration queue-green
 run_directed run_history_artwork_hydration return-green
 run_directed run_catalog_state_view green
