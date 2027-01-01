@@ -30,6 +30,6 @@ try {
     fixture,readFileSync(new URL("../../../tests/roku/check_value.brs",import.meta.url),"utf8")].join("\n"));
   const result=runDirectedBrs(brs,["-r",dir,program],{encoding:"utf8",timeout:15000});
   assert.ifError(result.error); assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
-  console.log(result.stdout.trim()); assert.equal(result.stdout.match(/^PASS \{/gm)?.length,19);
+  console.log(result.stdout.trim()); assert.equal(result.stdout.match(/^PASS \{/gm)?.length,21);
   assert.match(result.stdout,/FAILURES= 0/);
 } finally {rmSync(dir,{recursive:true,force:true});}
