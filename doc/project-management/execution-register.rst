@@ -2684,3 +2684,44 @@ ni con reproducción de episodios.
 cualificación física pendientes. P0 físico abierto,
 RTM VISTA PREVIA y aceptación no otorgada; se
 conservan todos los fallos/artefactos anteriores.
+
+Recepción técnica de LAB-0057
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+POST: LAB-0057, versión 2.0.100, corte exacto
+``f66f79df81e613d350c005310246c1ec41e6c3a4``.
+Doble construcción privada byte-idéntica PASS;
+SHA-256 ZIP
+``d349b79e3e41f86b3e31847847e487f119fd6a3e9a9f1f949ca331836d8166f5``.
+Replay histórico 362/362 PASS. Verificación pública
+local con Node24 PASS, no equivalente al perfil
+canónico Node22; éste y la campaña Roku integral
+exacta están en curso al registrar. No acreditar
+PASS integral ni aceptación hasta sus resultados.
+
+El corte integra correcciones posteriores a la
+recepción física 2.0.96: separación de vista de
+búsqueda y conservación de scope de snapshot;
+foco vertical de Opciones y acceso durante buffering
+instalado; identidad explícita y aviso de temporada
+no resuelta, etiquetas de opciones de IDs distintos,
+formato de ordinal entero 758426ba e identidad
+episódica roInteger desencapsulada baf0c7a2 sin
+modificar identidades textuales. Recuperación de
+arte Historial acotada por dueño, contexto e identidad,
+incluido rechazo de sobres contradictorios y
+ventana de diez filas. Se conservan las pruebas
+dirigidas de cada revisión, no sumarlas ni transferir
+al corte anterior.
+
+Dirección reportó Películas y Series visibles en
+2.0.96; la búsqueda, controles/retorno, temporadas/
+episodios e Historial seguían con incidencias.
+No deducir éxito ni causa física del corte nuevo
+a partir de esos resultados locales. P0
+disponibilidad VOD y criterios de recorrido completo
+permanecen abiertos a repetición física; instalación
+y cualificación física de LAB-0057 NOT_RUN.
+No modificar ni reusar artefactos 2.0.97–99
+retenidos, sus FAIL ni recibos. RTM VISTA PREVIA,
+admisión/aceptación no otorgadas ni promoción.
