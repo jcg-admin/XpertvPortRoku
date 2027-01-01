@@ -27,6 +27,12 @@ const parts = [
     .map((name) => routine(player, name)),
   fixture, here("VodResumeOsdFixture.brs"), here("../../../tests/roku/check_value.brs"),
 ];
+if (player.includes("RefreshVodControlSurface()")) {
+  const controls=readFileSync(join(source,"components/VideoPlayer/VodControlFocus.brs"),"utf8");
+  parts.push(...["RefreshVodControlSurface","VodControlEpisodeAction"].map(name=>routine(controls,name)));
+  parts.push(routine(readFileSync(join(source,"source/ChannelUtilities.brs"),"utf8"),"SafeStr"));
+  parts.push("function CheckEpisodeSurfaceProjection() as Boolean\nreturn true\nend function");
+} else parts.push("function CheckEpisodeSurfaceProjection() as Boolean\nreturn false\nend function");
 if (player.includes("sub ArmOsdTimer(")) parts.push(routine(player, "ArmOsdTimer").replace('CreateObject("roSGNode", "Timer")', "MakeResumeTimer()"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));
 try {
@@ -41,6 +47,7 @@ try {
   const expected = ["PASS", phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (checkMenu) expected.push(...(phase === "menu-layer-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS"] : Array(5).fill("PASS")));
   if (liveNavigation) expected.push(...(phase === "live-navigation-red" ? ["FAIL","PASS","FAIL","PASS","FAIL"] : Array(5).fill("PASS")));
+  if (player.includes("RefreshVodControlSurface()")) expected.push("PASS","PASS");
   assert.deepEqual(outcomes, expected);
   if (phase === "green") {
     const xml = readFileSync(join(source,"components/VideoPlayer/VideoPlayer.xml"),"utf8");

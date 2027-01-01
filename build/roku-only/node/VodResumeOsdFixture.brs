@@ -26,6 +26,7 @@ sub Main()
     check_value("Playing remains active", "playing", m.top.state)
     if CheckMenuLayer() then CheckForegroundAndSeek()
     if CheckLiveNavigationHints() then CheckLiveHintOwner()
+    if CheckEpisodeSurfaceProjection() then CheckEpisodeSurface()
     print "FAILURES=";m.failures
 end sub
 function MakeResumeTimer() as Object
@@ -84,4 +85,24 @@ sub CheckLiveHintOwner()
     m.top.liveNavigationAvailable = invalid
     ShowOSD()
     check_value("Unknown navigation context cannot imply channels or guide", true, not m.liveNavigationHints.visible)
+end sub
+
+function SurfaceProjectionNode(id as String) as Dynamic
+    return m.surfaceNodes[id]
+end function
+sub CheckEpisodeSurface()
+    m.osdMode = "vod"
+    m.menuOpen = false
+    m.vodSourceInstalled = true
+    m.vodIgnoreTerminal = false
+    m.video.state = "playing"
+    m.vodControlHighlight = {}
+    m.top.FindNode = SurfaceProjectionNode
+    m.top.surfaceNodes = {vodPreviousEpisode:{visible:false},vodNextEpisode:{visible:false}}
+    m.top.episodeNavigation = {epoch:3,contentId:m.top.vodContentId,seriesId:m.top.vodSeriesContentId,previousId:"previous",nextId:"next"}
+    ShowOSD()
+    check_value("Physical OSD refresh projects current episodic actions",true,m.top.surfaceNodes.vodPreviousEpisode.visible and m.top.surfaceNodes.vodNextEpisode.visible)
+    m.top.episodeNavigation.contentId = "different"
+    ShowOSD()
+    check_value("Physical OSD refresh hides stale episodic actions",true,not m.top.surfaceNodes.vodPreviousEpisode.visible and not m.top.surfaceNodes.vodNextEpisode.visible)
 end sub

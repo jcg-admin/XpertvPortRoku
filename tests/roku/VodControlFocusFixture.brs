@@ -7,22 +7,20 @@ sub ShowOSD()
 end sub
 sub RenderPlayerMenu()
     m.menus++
-    m.menuRows = [{id:"playpause"},{id:"quality",hasSub:true},{id:"audio",hasSub:true},{id:"subs",hasSub:true}]
+    m.menuRows = BuildPlayerMenuRows()
+end sub
+function BuildPlayerMenuRows() as Object
+    rows = [{id:"playpause"},{id:"quality",hasSub:true},{id:"audio",hasSub:true},{id:"subs",hasSub:true}]
     if m.top.episodeNavigation <> invalid
         ep = m.top.episodeNavigation
-        if ep.nextId <> invalid then m.menuRows.Push({id:"nextEpisode",episode:{epoch:ep.epoch,contentId:ep.contentId,seriesId:ep.seriesId,targetId:ep.nextId,targetSeriesId:ep.nextSeriesId,direction:"next"}})
-        if ep.previousId <> invalid then m.menuRows.Push({id:"previousEpisode",episode:{epoch:ep.epoch,contentId:ep.contentId,seriesId:ep.seriesId,targetId:ep.previousId,targetSeriesId:ep.previousSeriesId,direction:"previous"}})
+        if ep.nextId <> invalid then rows.Push({id:"nextEpisode",episode:{epoch:ep.epoch,contentId:ep.contentId,seriesId:ep.seriesId,targetId:ep.nextId,targetSeriesId:ep.nextSeriesId,direction:"next"}})
+        if ep.previousId <> invalid then rows.Push({id:"previousEpisode",episode:{epoch:ep.epoch,contentId:ep.contentId,seriesId:ep.seriesId,targetId:ep.previousId,targetSeriesId:ep.previousSeriesId,direction:"previous"}})
     end if
-end sub
-function HandleMenuKey(key as String) as Boolean
-    row = m.menuRows[m.menuCursor]
-    if row.episode <> invalid
-        m.top.episodeAction = row.episode
-        ClosePlayerMenu()
-    else if row.hasSub = true
-        m.openedRow = row.id
-    end if
-    return true
+    return rows
+end function
+function GetSubListForMode(mode as String) as Object
+    m.openedRow = mode
+    return [{label:"Requested",active:false},{label:"Effective",active:true}]
 end function
 sub SetPlaybackUiState(state as String)
 end sub
@@ -54,11 +52,13 @@ sub Main()
     end for
     m.top.nodes.vodSeekBackHint.translation = [540,875]
     m.top.nodes.vodSeekBackHint.width = 230
+    m.top.nodes.vodSeekBackIcon = {translation:[500,875],width:36,height:36}
     m.top.nodes.vodPlayPauseHint.translation = [860,875]
     m.top.nodes.vodPlayPauseHint.width = 200
     m.top.nodes.vodPlayRing.translation = [804,870]
     m.top.nodes.vodSeekForwardHint.translation = [1125,875]
     m.top.nodes.vodSeekForwardHint.width = 230
+    m.top.nodes.vodSeekForwardIcon = {translation:[1085,875],width:36,height:36}
     m.top.nodes.vodOptionsHint.translation = [1320,936]
     m.top.nodes.vodOptionsHint.width = 310
     m.top.nodes.vodOptionsIcon.translation = [1330,940]
@@ -73,7 +73,7 @@ sub Main()
     HandleVodControlKey("back")
     check_value("Up reveals and focuses pause control", true, HandleVodControlKey("up") and m.top.nodes.vodControlHighlight.visible = true and m.top.nodes.vodControlHighlight.translation[0] = 800 and m.top.nodes.vodControlHighlight.frameWidth = 264 and m.top.nodes.vodControlHighlight.frameHeight = 58)
     check_value("OK publishes existing pause transport", true, HandleVodControlKey("OK") and m.top.transport = "playpause")
-    check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1121 and m.top.nodes.vodControlHighlight.frameWidth = 238)
+    check_value("Right moves focus without seeking", true, HandleVodControlKey("right") and m.top.transport = "playpause" and m.top.nodes.vodControlHighlight.translation[0] = 1081 and m.top.nodes.vodControlHighlight.frameWidth = 278)
     check_value("OK publishes existing forward transport", true, HandleVodControlKey("OK") and m.top.transport = "seekfwd")
     check_value("Left twice selects back", true, HandleVodControlKey("left") and HandleVodControlKey("left") and HandleVodControlKey("OK") and m.top.transport = "seekback")
     check_value("Physical play key is not consumed by focus", false, HandleVodControlKey("play"))
@@ -155,17 +155,29 @@ sub Main()
     HandleVodControlKey("down")
     HandleVodControlKey("left")
     HandleVodControlKey("OK")
-    check_value("Audio shortcut opens its existing submenu without selecting a track", true, m.openedRow="audio" and m.menuOpen)
+    check_value("Audio shortcut opens its existing submenu without selecting a track", true, m.openedRow="audio" and m.menuOpen and m.menuSubCursor=1)
     ClosePlayerMenu()
     HandleVodControlKey("up")
     HandleVodControlKey("down")
     HandleVodControlKey("OK")
-    check_value("Subtitle shortcut opens its existing submenu", true, m.openedRow="subs" and m.menuOpen)
+    check_value("Subtitle shortcut opens its existing submenu", true, m.openedRow="subs" and m.menuOpen and m.menuSubCursor=1)
     ClosePlayerMenu()
     HandleVodControlKey("up")
     HandleVodControlKey("right")
     HandleVodControlKey("down")
     HandleVodControlKey("OK")
-    check_value("Quality shortcut opens its existing submenu", true, m.openedRow="quality" and m.menuOpen)
+    check_value("Quality shortcut opens its existing submenu", true, m.openedRow="quality" and m.menuOpen and m.menuSubCursor=1)
+    ClosePlayerMenu()
+    m.top.episodeNavigation.contentId = "current"
+    m.top.episodeNavigation.nextPending = true
+    HandleVodControlKey("up")
+    check_value("Unresolved season edge never presents a verified next episode", true, not m.top.nodes.vodNextEpisode.visible)
+    m.top.episodeNavigation.nextPending = false
+    HandleVodControlKey("right")
+    HandleVodControlKey("right")
+    m.top.episodeNavigation.nextId = ""
+    lastAction = m.top.episodeAction
+    HandleVodControlKey("OK")
+    check_value("Disappearing focused episode cannot become a transport command", true, FormatJson(m.top.episodeAction)=FormatJson(lastAction) and m.vodControlIndex=2 and m.top.transport=beforeTransport)
     print "FAILURES=";m.failures
 end sub
