@@ -5,6 +5,11 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if IncludeEpisodeCompactCards()
+        CheckEpisodeCompactCards()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeEpisodeProgressCards()
         CheckEpisodeProgressCards()
         print "FAILURES=";m.failures
@@ -957,4 +962,27 @@ sub CheckDetailFavorites()
         preserved=groups[0].items[0].channelCode="live" and groups[0].vodItems[0].contentId="series-one" and groups[1].scope=foreign and groups[1].vodItems[0].contentId="foreign"
     end if
     check_value("Favorite transaction preserves live and foreign scope records",true,preserved)
+end sub
+
+sub CheckEpisodeCompactCards()
+    series={contentId:"series",name:"Series",posterUrl:"https://fixture.invalid/series.jpg"}
+    m.vodDetailSeries=series : m.vodDetailItem=series : m.vodDetailData=invalid
+    m.vodDetailMode="series" : m.vodDetailRegion="episodes" : m.vodDetailLoading=false : m.vodErrorActive=false
+    m.vodDetailSeasonIdx=0 : m.vodDetailEpisodeIdx=1
+    m.vodDetailSeasons=[{key:"1",seasonId:"season",episodes:[{contentId:"real",name:"Real art",posterUrl:"https://fixture.invalid/episode.jpg",duration:"00:42:00"},{contentId:"shared",episodeNumber:2,posterUrl:series.posterUrl},{contentId:"missing",episodeNumber:3,duration:999},{contentId:"inherited",episodeNumber:4,posterUrl:"https://fixture.invalid/season.jpg",_episodeArtworkInherited:true}]}]
+    m.watchRegistry={raw:FormatJson([{scope:CurrentWatchScope(),contentId:"shared",seriesId:"season",position:60,duration:120}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    m.vodDetailOverlay={children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    thumbs=EpisodeCardThumbs()
+    check_value("Only episode-owned art creates a poster",true,thumbs.Count()=1)
+    frame=invalid : durationCount=0 : confirmed=0 : compactTitle=0
+    for each child in m.vodDetailOverlay.children
+        if child.kind="FocusFrame" and child.translation[1]=676 then frame=child
+        if child.text="00:42:00" then durationCount++
+        if child.text="2 min" then confirmed++
+        if child.text="Episodio 2" and child.translation[1]=686 then compactTitle++
+    end for
+    check_value("Missing and inherited art use compact exact focus, not a blank image",true,frame<>invalid and frame.frameHeight=114 and compactTitle=1)
+    check_value("Only explicit formatted or confirmed duration becomes visible",true,durationCount=1 and confirmed=1)
+    check_value("One scoped progress read still serves all episode cards",1,m.watchRegistry.reads)
 end sub
