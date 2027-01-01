@@ -141,6 +141,7 @@ run_directed run_catalog_overlay_focus green
 run_directed run_startup_timer_owner green
 run_directed run_settings_device_presentation green
 run_directed run_settings_sidebar green
+run_directed run_settings_visual green
 run_directed run_shared_visual_widgets green
 run_directed run_settings_storage_diagnostic green
 run_directed run_settings_audio_preference green
@@ -232,6 +233,8 @@ run_directed run_video_position_owner persist-owner
 run_directed run_vod_watch_progress green
 run_directed run_vod_duration_owner green
 run_directed run_watch_progress_storage green
+run_directed run_watch_track_persistence green
+run_directed run_vod_watch_tracks green
 run_directed run_playing_notice finished-handoff
 run_directed run_vod_resume_choice green
 run_directed run_vod_control_focus green
@@ -252,6 +255,7 @@ run_directed run_retained_episode_list retained-identity-green
 run_directed run_retained_episode_list retained-dialog-green
 run_directed run_composite_vod_journey green
 run_directed run_vod_episode_navigation green
+run_directed run_vod_episode_navigation auto-immediate
 run_directed run_vod_episode_navigation near-end-green
 run_directed run_vod_episode_navigation episode-modal-green
 run_directed run_vod_near_end_notice green
@@ -260,6 +264,7 @@ run_directed run_vod_next_episode_preference green
 run_directed run_vod_watch_scope green
 run_directed run_portal_session_storage green
 run_directed run_portal_session_storage reset-green
+run_directed run_portal_json_controls green
 run_directed run_provider_local_context green
 run_directed run_provider_local_context readback-green
 run_directed run_provider_local_context snapshot-green
@@ -326,6 +331,8 @@ run_directed run_vod_season_ids metadata-cache
 run_directed run_vod_season_ids detail-inflight-green
 run_directed run_vod_detail_title green
 run_directed run_vod_detail_title episode-cards
+run_directed run_vod_detail_title episode-compact
+run_directed run_vod_detail_title series-resume
 run_directed run_vod_detail_title detail-rail
 run_directed run_vod_detail_title episode-progress
 run_directed run_vod_detail_title cinematic-movie
@@ -352,6 +359,7 @@ run_directed run_history_artwork_hydration vod-green
 run_directed run_history_artwork_hydration vod-type-green
 run_directed run_history_artwork_hydration envelope-green
 run_directed run_history_artwork_hydration owned-envelope-green
+run_directed run_history_artwork_hydration outer-artwork-green
 run_directed run_history_artwork_hydration queue-green
 run_directed run_history_artwork_hydration return-green
 run_directed run_catalog_state_view green
