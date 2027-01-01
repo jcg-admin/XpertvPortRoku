@@ -3032,3 +3032,18 @@ video no demuestra por sí sola la ausencia de reproducción. Pendientes:
 búsqueda y selección reales, acción de favoritos y persistencia, arte
 en frío, foco con mando, audio/subtítulos y continuidad de reproducción
 en Roku. No se modifica LAB-0059 ni se declara aceptación física.
+
+
+LAB-0060 en HOLD y sucesor técnico
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El corte 50d58d6d8479a88b46049ff5182ce8fc78f3ccfe produjo dos
+construcciones privadas idénticas de 2.0.103, SHA-256
+6ea62e227761fe585a5287bb5cbb10c03e708ed3cfdbfd25320c05d02700fa32.
+La verificación pública falló: 6 de 98 casos esperaban una lista de
+invocaciones anterior. La campaña Roku de este corte se interrumpió
+después de detectar el fallo público; no constituye PASS completo.
+Conservar LAB-0060 en HOLD, sin instalación ni admisión. El commit
+38b32c8d incorpora las ocho invocaciones al oráculo explícito de
+entrada, conservando comprobaciones de orden y fallo temprano.
+La versión sucesora no reutiliza 2.0.103.
