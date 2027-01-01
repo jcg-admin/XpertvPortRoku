@@ -1861,6 +1861,7 @@ sub ShowOSD()
             m.vodSeekBackHint.text = "Retroceder " + interval
             m.vodSeekForwardHint.text = "Adelantar " + interval
         end if
+        if Type(m.top) = "roSGNode" or m.vodControlHighlight <> invalid then RefreshVodControlSurface()
         m.osd.visible = true
         vdLog = 0
         if m.video <> invalid and m.video.duration <> invalid then vdLog = m.video.duration

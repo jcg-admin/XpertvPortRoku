@@ -41,7 +41,7 @@ class VodControlOverlayTest(unittest.TestCase):
         self.assertGreaterEqual(bounds(self.node("vodOptionsHint"))[1],
                                 bounds(self.node("vodPlayPauseHint"))[-1])
 
-    def test_explicit_hardware_hint_not_unimplemented_episode_action(self):
+    def test_explicit_hardware_hint_and_owned_episode_projection(self):
         for name, text in (("vodSeekBackHint", "Retroceder"),
                            ("vodPlayPauseHint", "Reproducir/Pausa"),
                            ("vodSeekForwardHint", "Adelantar"),
@@ -57,8 +57,25 @@ class VodControlOverlayTest(unittest.TestCase):
         self.assertIn('interval = SeekIntervalPreference().ToStr() + " s"', entry)
         self.assertIn('m.vodSeekBackHint.text = "Retroceder " + interval', entry)
         self.assertIn('m.vodSeekForwardHint.text = "Adelantar " + interval', entry)
-        self.assertIsNone(self.osd.find(".//*[@id='vodPreviousEpisode']"))
-        self.assertIsNone(self.osd.find(".//*[@id='vodNextEpisode']"))
+        for name in ("vodPreviousEpisode", "vodNextEpisode"):
+            self.assertEqual(self.node(name).get("visible"), "false")
+        self.assertIn("RefreshVodControlSurface()", entry)
+
+    def test_two_rows_have_distinct_safe_focus_boxes(self):
+        rows = [
+            ("vodPreviousEpisode", "vodSeekBackHint", "vodPlayPauseHint",
+             "vodSeekForwardHint", "vodNextEpisode"),
+            ("vodAudioHint", "vodSubtitleHint", "vodQualityHint", "vodOptionsHint"),
+        ]
+        px, py, pr, pb = bounds(self.node("vodControlsPanel"))
+        for row in rows:
+            boxes = [bounds(self.node(name)) for name in row]
+            for x, y, right, bottom in boxes:
+                self.assertTrue(px <= x < right <= pr and py <= y < bottom <= pb)
+            for left, right in zip(boxes, boxes[1:]):
+                self.assertLess(left[2] + 8, right[0])
+        self.assertLess(max(bounds(self.node(n))[3] for n in rows[0]),
+                        min(bounds(self.node(n))[1] for n in rows[1]))
 
     def test_knob_geometry_agrees_with_reset_and_projection(self):
         track = self.node("progressBg")

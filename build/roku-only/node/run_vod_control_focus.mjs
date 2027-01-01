@@ -13,7 +13,7 @@ const routines=existsSync(path)?readFileSync(path,"utf8"):"function HandleVodCon
 const hide=player.match(/^sub HideOSD\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
 const retire=player.match(/^sub RetireOsdTimer\([^\r\n]*\)[\s\S]*?^end sub/m)?.[0];
 assert.ok(hide && retire);
-const menu=["OpenPlayerMenu","ClosePlayerMenu"].map(name=>player.match(new RegExp("^function "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end function","m"))?.[0]);
+const menu=["OpenPlayerMenu","ClosePlayerMenu","HandleMenuKey"].map(name=>player.match(new RegExp("^function "+name+"\\([^\\r\\n]*\\)[\\s\\S]*?^end function","m"))?.[0]);
 assert.ok(menu.every(Boolean));
 const temp=mkdtempSync(join(tmpdir(),"xpr-control-focus-"));
 try {
@@ -35,5 +35,5 @@ try {
       }
     }
   }
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(29).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m=>m[1]),phase==="geometry-red"? ["PASS","FAIL","FAIL","PASS","FAIL",...Array(11).fill("PASS"),"FAIL","PASS"]:phase==="first-ok-red"? ["PASS","FAIL",...Array(14).fill("PASS"),"FAIL","PASS"]:Array(40).fill("PASS"));
 } finally {rmSync(temp,{recursive:true,force:true});}
