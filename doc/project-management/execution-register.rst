@@ -3092,3 +3092,30 @@ instalación o publicación estable:
 La búsqueda y la cualificación física no se cierran por compilación,
 pruebas sintéticas o construcción del ZIP. Registrar los bloqueos
 específicos sin detener los trabajos independientes.
+
+Resultado local del incremento posterior a LAB-0062
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Catalog/Search: e161d55a corrige el sobre roString y el callback
+  retirado después de decodificar. RED de sucesor tardío y GREEN 36/36;
+  vecinos 213/213 separados. Traza por etapas sin datos sensibles.
+* Roku Media: fc79177b proyecta el porcentaje nativo de carga sólo para
+  el renderer vigente; 30/30 y 218 controles vecinos. No acredita búfer
+  temporal ni reproducción física.
+* Audio/Subtitle: 28001616 restaura idioma SRT sólo si la licencia nueva
+  es inequívoca y hay avance confirmado. GREEN 35/35 y 178 vecinos.
+* Architecture: ca1dc49a revalida el ámbito después de lecturas y de
+  resolver la reanudación. GREEN 29/29; no se reutilizan datos ajenos.
+* UX/UI: 0c45e952, 8a8f4392, 8623c6c7, 4e3c15c7 y fa6ad7ae corrigen
+  foco, carga centrada y destacado navegable con identidad real.
+  Revisión de diez vistas según descripción; no equivalencia de píxeles.
+* Quality revisó 3d0ac156 en ocho fases dirigidas; sin defectos
+  bloqueantes observados en esos contratos. El marco retirado se probó
+  después. Documentación conserva los estados históricos y los límites
+  de acceso a los ejemplos. Build integra el modo de porcentaje al carril
+  público sin dispensar controles.
+* Siguiente despacho: ejecutar CI integral del corte exacto, construir
+  dos veces sólo si pasa y registrar SHA y limitaciones en custodia
+  privada. Búsqueda, reproducción, pistas, episodios, retorno, favoritos,
+  foco y visuales siguen pendientes en Roku físico. No se concede
+  instalación, aceptación ni promoción.

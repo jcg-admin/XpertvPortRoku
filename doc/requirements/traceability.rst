@@ -4490,28 +4490,28 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P0
      - Roku Catalog/Search
      - HomeScreen/SearchCatalog.brs; SearchScreen/; PortalService/PortalApi.brs
-     - Parcial
-     - run_search_scenegraph_journey green; run_search_result_owner; run_search_navigation_restore
-     - LAB62: journey 30/30, restauración 35/35; transporte simulado
-     - Causa física/proveedor no determinada; falta comprobar consulta real y apertura
+     - Parcial, implementación local
+     - run_search_scenegraph_journey green; run_search_result_owner; run_portal_scene_recovery
+     - e161d55a: recorrido 36/36; vecinos 213/213 por separado; RED de sobre y sucesor tardío
+     - Acceso real al proveedor, búsquedas parciales/acentos y selección en Roku pendientes
      - Texto→solicitud autorizada→respuesta→tarjetas→ficha; filtros, error, vacío, cancelación y retorno correctos.
    * - 3. Reproductor · VID-01–04 / UX-02
      - P0
      - Roku Media
      - components/VideoPlayer/; PlaybackTransportControls.brs; VodControlFocus.brs
-     - Parcial
-     - run_vod_control_focus; run_vod_seek_intent; run_vod_seek_burst; run_vod_retained_detail
-     - LAB62: 43/43, 7/7, 30/30 y 18/18 en modos distintos
-     - Búfer y reproducción física; continuidad mini/retorno sin pantalla negra
+     - Parcial, implementación local
+     - run_playback_status_projection percentage-green; run_vod_seek_intent; run_vod_watchdog
+     - fc79177b: porcentaje 30/30; 218 vecinos separados; seek-origen 24/24 en revisión
+     - Sólo porcentaje de fase informado por Video, no tramo temporal de búfer; medición física pendiente
      - Controles sobre video, ±15 o intervalo elegido, posición sólo confirmada; pausa conservada y sin error terminal prematuro.
    * - 4. Progreso · RES-01/02
      - P0
      - Roku Media / Audio
      - WatchPersistence/WatchProgressStore.brs; VideoPlayer/vod/VodWatchProgress.brs; HomeScreen/HomeContinueWatching.brs
-     - Parcial
-     - run_vod_watch_progress; run_watch_track_persistence; run_vod_resume_choice
-     - LAB62: 55/55, 16/16, 27/27; poblaciones separadas
-     - Reapertura real después de cerrar Roku y almacenamiento pendientes
+     - Parcial, implementación local
+     - run_vod_watch_tracks green; run_watch_progress_storage green; run_vod_resume_choice
+     - 28001616: 35/35; ca1dc49a: 29/29; pruebas independientes de propietarios
+     - Reapertura en dispositivo y posición efectiva pendientes; no usar posición solicitada como avance
      - Guardar avance observado con cadencia y al salir/pausar; ofrecer continuar o reiniciar con identidad y ámbito válidos.
    * - 5. Siguiente episodio · VID-05 / SER-02
      - P0
@@ -4526,46 +4526,46 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1/P0 continuidad
      - UX/UI / Software Architect
      - HomeScreen/HomeScreen.brs; VodDetailLayout.brs; source/VodMetadataPresentation.brs
-     - Parcial
-     - run_vod_detail_title cinematic-movie; run_vod_detail_poster reuse; run_vod_resume_choice
-     - LAB62: 23/23, 27/27 y 27/27; geometría y datos sintéticos
-     - Relacionados sin contrato acreditado; mini físico y foco pendientes
+     - Parcial, implementación local
+     - run_vod_detail_title cinematic-movie; run_vod_favorites detail-favorites
+     - 8a8f4392: cine 26/26; 0c45e952: foco de favorito 16/16
+     - No hay relación de títulos acreditada para recomendados; verificar mini y composición en Roku
      - Información izquierda, arte/video derecho, título y metadatos reales, sinopsis, acciones y retorno coherentes.
    * - 7. Serie y episodios · SER-01/02
      - P0
      - UX/UI / Catalog
      - HomeScreen/HomeScreen.brs; VodDetailLayout.brs; source/VodSeasonPresentation.brs
-     - Parcial
-     - run_vod_detail_title episode-compact; series-resume; technical-season-labels
-     - LAB62: 4/4 y 5/5; numeración y propietarios simulados
-     - Temporadas no cargadas y arte físico no acreditados
+     - Parcial, implementación local
+     - run_vod_detail_title series-resume; episode-compact; technical-season-labels
+     - 0c45e952: foco/reanudación 6/6; 8a8f4392: tarjetas 22/22
+     - Comprobar foco, temporadas y arte realmente disponibles en Roku
      - Temporadas horizontales; tarjetas sólo con arte propio o filas compactas; progreso/duración reales y selección correcta.
    * - 8. Audio y subtítulos · AUD-01/02 / SUB-01/02
      - P0
      - Audio/Subtitle
      - VideoPlayer/audio/; VideoPlayer/subtitles/; WatchProgressStore.brs
-     - Parcial
-     - run_vod_watch_tracks; run_native_audio_preference_entry; run_subtitle_selection; run_subtitle_lifecycle
-     - LAB62: 19/19, 12/12, 9/9; ciclo por modos separados
-     - Audibilidad, visibilidad y SRT externo entre sesiones pendientes; no hay ID estable de archivo
+     - Parcial, implementación local
+     - run_vod_watch_tracks green; run_subtitle_selection; run_subtitle_lifecycle
+     - 28001616: 35/35 y 178 vecinos; SRT restaura sólo idioma inequívoco con licencia vigente
+     - Audibilidad, visibilidad y sincronía físicas pendientes; no guardar URL ni cambiar CC del sistema
      - Sólo pistas disponibles y selección confirmada; no guardar URL; restituir preferencia únicamente si es inequívoca y autorizada.
    * - 9. Favoritos · SEC-01 / CAT-01
      - P1
      - UX/UI / Library
      - HomeScreen/VodFavorites.brs; HomeScreen/HomeScreen.brs; source/WatchPersistence/
-     - Parcial
-     - run_vod_detail_title detail-favorites; run_vod_favorites green; run_live_catalog_layout green
-     - LAB62: 15/15, 34/34, 27/27
-     - Estrella y persistencia física pendientes
+     - Parcial, implementación local
+     - run_vod_favorites green; run_vod_detail_title detail-favorites
+     - 0c45e952: foco 16/16; 28/28 en ciclo live_catalog_layout tras liberar el marco
+     - Persistencia y estrella sin texto permanente se deben confirmar con mando físico
      - Estrella vacía/llena sin texto permanente; OK guarda o retira con ámbito y restricciones; mando accesible.
    * - 10. Inicio · HOME-01
      - P1
      - UX/UI / Catalog
      - HomeScreen/HomeOverview.brs; HomeScreen/HomeContinueWatching.brs
-     - Parcial
-     - run_vod_favorites overview-green; run_home_continue_watching
-     - LAB62: overview 41/41; continuidad por datos locales
-     - Panorama sólo si hay detalle en caché; sin fuente de recomendaciones por título
+     - Parcial, implementación local
+     - run_vod_favorites overview-green; overview-focus; overview-single
+     - 4e3c15c7: 49/49; panorama 368×207 y acción real con retorno; vecinos separados
+     - Hero desplazado editorial; sin fuente de recomendaciones por título. Escala física pendiente
      - Destacado real, continuar horizontal con progreso, filas no vacías reales y foco restaurable; no inventar recomendaciones.
    * - 11. Ajustes · SET-01/02
      - P1
@@ -4580,47 +4580,73 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - P1/P0 navegación
      - UX/UI / Architecture
      - source/VisualTheme.brs; components/FocusFrame/; build/roku/branding/icons/
-     - Parcial
-     - run_live_catalog_layout green; run_settings_visual green; run_vod_detail_title cinematic-movie
-     - LAB62: 27/27, 10/10, 23/23; no inspección física
-     - Escalado HD/FHD y correspondencia visual completa pendientes
+     - Parcial, implementación local
+     - run_vod_detail_title cinematic-movie; run_vod_favorites overview-green; run_live_catalog_layout green
+     - 8a8f4392: cargas centradas 26/26; fa6ad7ae: liberación de foco 28/28
+     - Comparación de píxeles, mando y escalado HD/FHD sólo en dispositivo
      - Componentes reutilizables, azul aprobado, foco visible, iconos originales y navegación con mando.
    * - 13. Referencias técnicas
      - Transversal
      - Architecture / Documentation
      - Referencias Roku indicadas por Dirección; doc/architecture/television-design-system.rst
      - Acceso bloqueado
-     - Inspección del SDK local y documentación oficial; no lectura .sources.md
-     - HTTP 403 de Library en conversación anterior; no acredita ejemplos completos
-     - Faltan fuentes completas adjuntas directamente
+     - Se leyó la directiva pegada; no se pudieron leer las fuentes .sources.md
+     - HTTP 403 al contenido de referencia; revisión de código propio y documentación SDK, no de ejemplos completos
+     - Adjuntar fuentes de ejemplos y LoadingIndicator.brs.txt/.xml.txt para contrastar su implementación
      - Contrastar ejemplos individuales y registrar procedencia, versión y aplicabilidad sin copiar recursos ni declarar revisión no realizada.
    * - 14. Criterios físicos
      - P0
      - Quality Engineering / Dirección
      - doc/requirements/traceability.rst; build/ci/roku_verify.sh
      - Pendiente físico
-     - Campaña LAB62: pública, Roku dirigida y replay sintético separados
-     - LAB62: 556/14 suites, 312 fases, replay 362/362; ZIP técnico SHA 130b2a53…
-     - Sin Roku físico ni aceptación funcional
+     - Pruebas dirigidas independientes; CI y construcción se registran en recibo del corte
+     - QA sobre 3d0ac156: ocho fases dirigidas PASS; no sustituye el dispositivo
+     - Búsqueda, reproducción, audio, subtítulos, episodios, retorno y foco físicos NOT_RUN
      - Repetir búsqueda, video/audio, seek, reanudación, episodios, subtítulos, favoritos, Live, foco y privacidad en dispositivo identificado.
    * - 15. Continuidad y entrega
      - Transversal
      - Project Manager / DevOps / Documentation
      - doc/project-management/execution-register.rst; planning/backlog/modular-refinement.json; build/ci/
-     - En ejecución
-     - Git Gate G01/G02, fsck y controles de construcción
-     - LAB62: fuente 23cbe27f; bundle SHA d53e617d…; CI local PASS
-     - LAB63 aún no construido; publicación, CI hospedada y cualificación separadas
+     - Incremento local, sin aceptación
+     - Git Gate G01/G02; fsck; CI pública, Roku y construcción del corte exacto
+     - Commits de trabajo preservados; resultados finales por corte en recibo privado
+     - Publicación Git, CI hospedada, instalación y aceptación se verifican por separado
      - Entregar código y evidencias con genealogía íntegra, matriz actualizada y ZIP sólo tras controles aplicables; no promover ramas protegidas.
+
+Procedencia del incremento posterior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Búsqueda (e161d55a): desenvuelve roString en el sobre cifrado;
+  un callback conserva generación, ámbito y consulta antes de procesar y
+  rechaza sucesores incluso si ya terminaron. Se reprodujo el reemplazo
+  obsoleto con fuentes productivas y transporte simulado. La traza
+  XPR_SEARCH_TRACE sólo registra etapas, estados y conteos; no consultas,
+  identificadores, URLs ni credenciales. Esto no acredita la causa del
+  dispositivo ni acceso real al proveedor.
+* Reproductor (fc79177b): porcentaje únicamente del campo nativo y del
+  propietario/epoch vigente; no es un rango temporal descargado. Se conserva
+  el control de posicionamiento confirmado y el ciclo de sesión.
+* Persistencia y pistas (ca1dc49a, 28001616): revalidar ámbito después de
+  leer; restaurar SRT externo sólo por idioma inequívoco de licencia nueva,
+  tras avance confirmado y respetando CC del sistema y selección manual.
+* UX (0c45e952, 8a8f4392, 8623c6c7, 4e3c15c7, fa6ad7ae): foco visible
+  después de retirar acciones, indicador centrado y destacado panorámico
+  con acción VOD real y retorno. No se inventan imágenes ni recomendaciones.
+* Revisión independiente: 3d0ac156, ocho fases dirigidas PASS; la limpieza
+  posterior del marco se verifica separadamente. La matriz visual compara
+  composición de código con descripciones autorizadas; no acredita una
+  comparación física de píxeles. Los cortes, poblaciones y resultados
+  completos de construcción se consignan en el recibo privado.
 
 Comparación visual individual de la directiva
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 La comparación describe composición y contratos observables en código,
 no equivalencia de píxeles ni cualificación física. Las referencias son las
-diez imágenes privadas de Dirección; no se incluyen sus bytes.
+diez vistas descritas por Dirección; no se incluyen capturas ni se
+realiza una comparación física de píxeles.
 
-.. list-table:: Diferencias por pantalla sobre LAB-0062
+.. list-table:: Diferencias por pantalla después de LAB-0062
    :header-rows: 1
    :widths: 15 23 23 28 22
 
@@ -4631,9 +4657,9 @@ diez imágenes privadas de Dirección; no se incluyen sus bytes.
      - Control de referencia
    * - Inicio
      - Hero panorámico y acceso a Continuar viendo, colecciones reales
-     - Banda editorial y tarjetas horizontales/verticales; arte en caché verificada
-     - Comparar proporción, acción de destacado, filas y recuperación de foco; no inventar relacionados.
-     - run_vod_favorites overview-green
+     - Destacado panorámico con acción VOD real; tarjetas y arte en caché verificada
+     - Verificar proporción, retorno de foco y filas en Roku; no inventar relacionados.
+     - run_vod_favorites overview-green; overview-focus; overview-single
    * - Ficha de película
      - Información/acciones izquierda, imagen o video 16:9 derecha, relacionados debajo
      - Distribución 832×468 derecha y acciones visibles
