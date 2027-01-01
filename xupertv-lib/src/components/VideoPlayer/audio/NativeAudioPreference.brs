@@ -25,11 +25,10 @@ sub OnCurrentAudioTrack(event as Object)
     preference = m.nativeAudioPreference
     if preference <> invalid
         if preference.confirmed = true and OwnsNativeAudioPreference(preference) and preference.attempt = m.audioMenuPlaybackSerial
-            requested = m.video.audioTrack
-            requestedType = Type(requested)
-            currentType = Type(m.video.currentAudioTrack)
-            if (requestedType = "String" or requestedType = "roString") and (currentType = "String" or currentType = "roString")
-                if requested <> "" and requested = m.video.currentAudioTrack and requested <> preference.trackId
+            requested = NativeAudioFieldText(m.video.audioTrack)
+            current = NativeAudioFieldText(m.video.currentAudioTrack)
+            if requested <> "" and current <> ""
+                if requested = current and requested <> preference.trackId
                     tracks = m.video.availableAudioTracks
                     count = 0
                     if Type(tracks) = "roArray"
@@ -286,10 +285,9 @@ sub ConfirmNativeAudioPreference()
     preference = m.nativeAudioPreference
     if preference = invalid or not OwnsNativeAudioPreference(preference) then return
     if preference.attempt <> m.audioMenuPlaybackSerial then return
-    current = m.video.currentAudioTrack
-    currentType = Type(current)
-    if currentType <> "String" and currentType <> "roString" then return
-    if current <> preference.trackId then return
+    ' El mismo ID efectivo puede llegar como entero o cadena del Video.
+    current = NativeAudioFieldText(m.video.currentAudioTrack)
+    if current = "" or current <> preference.trackId then return
     tracks = m.video.availableAudioTracks
     if Type(tracks) <> "roArray" then return
     count = 0
@@ -329,6 +327,6 @@ sub RestoreNativeAudioPreference()
     ' que está reproduciéndose ahora. Sólo una solicitud por intento.
     preference.attempt = m.audioMenuPlaybackSerial
     preference.trackId = candidate
-    current = m.video.currentAudioTrack
+    current = NativeAudioFieldText(m.video.currentAudioTrack)
     if current <> candidate then m.video.audioTrack = candidate
 end sub
