@@ -156,11 +156,7 @@ sub RenderLiveBrowser(target as Object, view as Object)
         end if
 
         bic = preview.CreateChild("Poster")
-        iconUri = btnIcons[b]
-        if canFavoritePreview and b = 1 and bfoc and not isFav
-            iconUri = "pkg:/images/ui/star_white.png"
-        end if
-        bic.uri = iconUri
+        bic.uri = btnIcons[b]
         bic.width = 24
         bic.height = 24
         bic.translation = [bx + 20, 726]
@@ -289,8 +285,6 @@ sub RenderLiveBrowser(target as Object, view as Object)
         favStar = row.CreateChild("Poster")
         if chFav
             favStar.uri = "pkg:/images/ui/star_gold.png"
-        else if favFocused
-            favStar.uri = "pkg:/images/ui/star_white.png"
         else
             favStar.uri = "pkg:/images/ui/star_outline.png"
         end if
