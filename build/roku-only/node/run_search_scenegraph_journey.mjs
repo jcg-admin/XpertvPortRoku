@@ -233,16 +233,17 @@ end sub
  assert.deepEqual(hints.map(row=>row.actual),hints.map(row=>row.expected));
  const tracePrefix="XPR_SEARCH_TRACE ";
  const traces=result.stdout.split("\n").filter(line=>line.startsWith(tracePrefix)).map(line=>JSON.parse(line.slice(tracePrefix.length)));
- const allowedStages=new Set(["keyboard","confirmation","submission","request","portal","transport","admission","grid","detail"]);
- const allowedResults=new Set(["scene_missing","modal_busy","allocation_failed","observer_failed","context_changed","presentation_failed","presented","invalid_button","accepted","cancelled","history","empty","submitted","context_unavailable","owner_unavailable","dispatched","config_unavailable","body_unavailable","route_unavailable","task_unavailable","task_prepared","started","response","error","invalid","partial","complete","alternate","published","retired_owner","successor_present","opened","restricted"]);
+ const allowedStages=new Set(["keyboard","confirmation","submission","request","portal","transport","decode","admission","classification","grid","detail"]);
+ const allowedResults=new Set(["scene_missing","modal_busy","allocation_failed","observer_failed","context_changed","presentation_failed","presented","invalid_button","accepted","cancelled","history","empty","submitted","context_unavailable","owner_unavailable","dispatched","config_unavailable","body_unavailable","route_unavailable","task_unavailable","task_prepared","started","response","error","invalid","partial","complete","alternate","published","retired_owner","successor_present","opened","restricted","object","not_object","admitted"]);
  assert.ok(traces.length>0,"Search trace is required for diagnosis");
  for(const trace of traces){
-   assert.ok(Object.keys(trace).every(key=>["stage","result","page","rawCount","visibleCount","resourceGroup","seriesGroup"].includes(key)));
+   assert.ok(Object.keys(trace).every(key=>["stage","result","page","rawCount","visibleCount","resourceGroup","seriesGroup","movieCount","seriesCount","kind"].includes(key)));
    assert.ok(allowedStages.has(trace.stage));assert.ok(allowedResults.has(trace.result));
-   for(const key of ["page","rawCount","visibleCount"]) if(key in trace) assert.ok(Number.isInteger(trace[key])&&trace[key]>=0);
+   for(const key of ["page","rawCount","visibleCount","movieCount","seriesCount"]) if(key in trace) assert.ok(Number.isInteger(trace[key])&&trace[key]>=0);
    for(const key of ["resourceGroup","seriesGroup"]) if(key in trace) assert.equal(typeof trace[key],"boolean");
+   if("kind" in trace) assert.ok(["movie","series"].includes(trace.kind));
  }
- for(const [stage,status] of [["keyboard","presented"],["confirmation","accepted"],["submission","submitted"],["portal","task_prepared"],["transport","response"],["admission","invalid"],["admission","partial"],["admission","complete"],["admission","context_changed"],["grid","published"]]){
+ for(const [stage,status] of [["keyboard","presented"],["confirmation","accepted"],["submission","submitted"],["portal","task_prepared"],["transport","response"],["decode","object"],["decode","invalid"],["classification","admitted"],["admission","invalid"],["admission","partial"],["admission","complete"],["admission","context_changed"],["grid","published"]]){
    assert.ok(traces.some(trace=>trace.stage===stage&&trace.result===status),stage+":"+status);
  }
  console.log("PASS Search trace contains only enumerated decisions and counts");

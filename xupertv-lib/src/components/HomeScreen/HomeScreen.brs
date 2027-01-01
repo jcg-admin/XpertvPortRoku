@@ -5543,7 +5543,11 @@ sub OpenItem(idx as Integer)
             end if
             return
         end if
-        if nav.id = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"detail",result:"dispatched"})
+        if nav.id = "search"
+            kind = "movie"
+            if IsSeries(it) then kind = "series"
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"detail",result:"dispatched",kind:kind})
+        end if
         OpenVodDetail(it)
         return
     end if

@@ -169,6 +169,10 @@ sub OnSearchResp(event as Object)
     if page = invalid then page = 1
     m.searchPendingPage = invalid
     data = Api_ParseOp(event.GetData())
+    decoded = "not_object"
+    if data = invalid then decoded = "invalid"
+    if Type(data) = "roAssociativeArray" then decoded = "object"
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"decode",result:decoded,page:page})
     ' La lectura del sobre puede notificar renovación del Portal.
     ' Una respuesta no tiene autoridad después de cambiar su contexto.
     if m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search"
@@ -214,6 +218,12 @@ sub OnSearchResp(event as Object)
         m.rowOffset = 0
     end if
     if admission.changed then m.rawItems = admission.rows
+    movieCount = 0 : seriesCount = 0
+    for each row in m.rawItems
+        if row._searchResultKind = "resourceList" then movieCount++
+        if row._searchResultKind = "seriesList" then seriesCount++
+    end for
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"classification",result:"admitted",movieCount:movieCount,seriesCount:seriesCount})
     m.searchExhausted = admission.exhausted
     m.searchPartialPageAdvanced = admission.partialAdvanced
     if admission.state = "partial"
