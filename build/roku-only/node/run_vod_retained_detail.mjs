@@ -10,7 +10,7 @@ const home=readFileSync(join(source,"components/HomeScreen/HomeScreen.brs"),"utf
 function routine(name) {
   return home.match(new RegExp("^(sub|function) "+name+"\\([^\\n]*\\n[\\s\\S]*?^end \\1","m"))?.[0];
 }
-const required=["HandleRemoteKey","IsHomeShelf","ClosePlayer","CloseVodDetail","HandleVodDetailKey","PlayVodDetail"];
+const required=["HandleRemoteKey","IsHomeShelf","ClosePlayer","CloseVodDetail","HandleVodDetailKey","PlayVodDetail","OnPlayerState"];
 const optional=[["TryReturnVodDetailPaused",'function TryReturnVodDetailPaused() as Boolean\nreturn false\nend function'],
  ["OnVodRetainedPauseStatus",'sub OnVodRetainedPauseStatus(event as Object)\nend sub'],
  ["OnVodRetainedPauseTimeout",'sub OnVodRetainedPauseTimeout(event as Object)\nend sub'],
@@ -30,6 +30,6 @@ try {
  assert.equal(result.status,0,result.stderr); assert.equal(result.stderr,"");
  console.log(result.stdout);
  const rows=[...result.stdout.matchAll(/^(PASS|FAIL) (\{.*\})$/gm)];
- assert.equal(rows.length,27);
+ assert.equal(rows.length,29);
  assert.deepEqual(rows.filter(([,s])=>s==="FAIL").map(([, ,row])=>JSON.parse(row).label),phase==="context-red"?["Retired pause response also closes the obsolete detail","Retired pending context closes detail before another key","Retired paused context closes detail before navigation","Retired pause timeout does not restore an obsolete detail","Retired explicit resume closes obsolete detail without restart"]:[]);
 } finally {rmSync(work,{recursive:true,force:true});}

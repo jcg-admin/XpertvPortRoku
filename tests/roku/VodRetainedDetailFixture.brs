@@ -250,6 +250,25 @@ sub Main()
     m.fixtureCatalogContext="provider-b"
     resumed=ResumeRetainedVodDetail()
     check_value("Retired explicit resume closes obsolete detail without restart",true,not resumed and m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.player.resumes=0 and m.newStarts=0 and m.player.commits=0)
+    ArrangeDetail()
+    m.player.miniAdmit=true
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.fixtureCatalogContext="provider-b"
+    m.player.confirmed=false
+    m.player.state="paused"
+    OnPlayerState({node:m.player,data:"paused",GetRoSGNode:EventNode,GetData:EventData})
+    m.player.vodRetainedPauseStatus="idle"
+    OnVodRetainedPauseStatus({node:m.player,data:"idle",GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Player state first after context retirement closes obsolete detail without commit",true,m.vodRetainedDetail=invalid and m.vodDetailMode="" and not m.vodDetailOverlay.visible and m.content.visible and m.player.control="stop" and m.player.commits=0)
+    ArrangeDetail()
+    m.player.miniAdmit=true
+    HandleRemoteKey("back")
+    ConfirmDetail()
+    m.player.confirmed=false
+    m.player.state="error"
+    OnPlayerState({node:m.player,data:"error",GetRoSGNode:EventNode,GetData:EventData})
+    check_value("Same-context state loss still stops mini and restores owned detail",true,m.vodRetainedDetail=invalid and m.vodDetailMode="episode" and m.vodDetailOverlay.visible and m.player.control="stop" and m.player.commits=1)
     print "FAILURES=";m.failures
 end sub
 
