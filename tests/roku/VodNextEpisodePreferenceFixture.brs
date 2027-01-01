@@ -43,7 +43,7 @@ sub Main()
     m.registry.raw = "1"
     m.registry.rejectFlush = true
     ActivateSetting()
-    check_value("Failed flush must not leave automatic enabled", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia.")
+    check_value("Failed flush restores the prior persisted value", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia.")
     m.registry.rejectFlush = false
     m.registry.raw = "0"
     m.registry.reject = true
@@ -53,7 +53,7 @@ sub Main()
     m.registry.raw = "1"
     m.registry.ignoreWrite = true
     ActivateSetting()
-    check_value("Accepted but ineffective write cannot announce automatic playback", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia." and m.labels[4].text = "Siguiente episodio: Automático · OK: Desactivar")
+    check_value("Accepted but ineffective write cannot announce a changed mode", true, m.registry.raw = "1" and m.status.text = "No se pudo guardar la preferencia." and m.labels[4].text = "Siguiente episodio: Automático · OK: Desactivar")
     m.registry.ignoreWrite = false
     m.registry.raw = invalid
     m.registry.rejectFlush = true

@@ -33,9 +33,9 @@ const dir=mkdtempSync(join(tmpdir(),"xpr-episode-navigation-"));
 try {
   // Los recorridos que comparten objeto y acciones consecutivas permanecen
   // juntos; los escenarios con inicialización independiente tienen su plazo.
-  const expected=phase==="auto-immediate"?33:phase==="episode-modal-green"?88:phase==="near-end-green"?97:phase==="green"?145:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
+  const expected=phase==="auto-immediate"?33:phase==="episode-modal-green"?72:phase==="near-end-green"?81:phase==="green"?133:phase==="resume-boundary-red"?93:phase==="resume-status-red"?117:phase==="provider-season-red"?85:84;
   const groups=phase==="auto-immediate" ? [["player",expected]] : phase==="green"
-    ? [["season",35],["player",49],["resume",39],["boundary",22]]
+    ? [["season",35],["player",33],["resume",39],["boundary",26]]
     : [["all",expected]];
   let output="";
   for(const [group,count] of groups) {

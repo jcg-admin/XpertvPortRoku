@@ -54,6 +54,13 @@ function VodNextEpisodeMode() as String
     if not m.offerEnabled then return "off"
     return m.offerMode
 end function
+function FakeNextTimer() as Dynamic
+    ' Doble conservado para reproducir el RED del temporizador retirado.
+    if m.failTimer then return invalid
+    if m.timerSerial = invalid then m.timerSerial = 20
+    m.timerSerial++
+    return {serial:m.timerSerial,IsSameNode:NodeMatches,ObserveField:ObserveFakeDialog,UnobserveField:UnobserveFakeDialog,control:"stop"}
+end function
 function FakeNextDialog() as Dynamic
     if m.failDialog then return invalid
     if m.promptSerial = invalid then m.promptSerial = 3
@@ -722,6 +729,23 @@ function PrepareResumeSeasonBoundary(cause = "" as String) as Object
 end function
 
 sub CheckResumeSeasonBoundary()
+    for each cause in ["success","cancel","scope","off"]
+        request=PrepareResumeSeasonBoundary()
+        m.player.state="finished"
+        m.player.receipt=request
+        NotifyTerminal("finished",m.player)
+        task=m.lastTask
+        owner=m.vodEpisodeSeasonRequest
+        if cause="cancel" and owner<>invalid then NotifySeasonCancel(owner.dialog,0,"buttonSelected")
+        if cause="scope" then m.fixtureScope="changed"
+        if cause="off" then m.offerEnabled=false
+        NotifySeasonResult(task,{assetData:{contentId:"season-two",seasonNumber:"2",simpleProgramList:[{contentId:"d",seasonNumber:"2",episodeNumber:1,seriesContentId:"season-two"}]}})
+        if cause="success"
+            check_value("Resumed history naturally crosses owned season without authorization",true,m.started<>invalid and m.started.id="d" and m.started.parent="season-two" and m.player.saved=invalid and m.vodDetailWarning=invalid)
+        else
+            check_value("Automatic resumed boundary cannot advance after "+cause,true,task<>invalid and task.control="STOP" and m.started=invalid)
+        end if
+    end for
     request = PrepareResumeSeasonBoundary()
     navigation = m.player.episodeNavigation
     check_value("Exact related consecutive season is offered only as a loading intent",true,navigation.nextPending=true and navigation.nextSeriesId="season-two" and navigation.nextId="" and m.player.position=42 and m.started=invalid)
