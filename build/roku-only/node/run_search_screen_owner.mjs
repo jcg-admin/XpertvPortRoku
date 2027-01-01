@@ -18,7 +18,10 @@ assert.match(homeXml,/pkg:\/components\/HomeScreen\/SearchRequestOwnerAdapter\.b
 assert.match(adapter,/CreateChild\("SearchRequestOwner"\)/);
 assert.match(adapter,/RemoveChild\(owner\)/);
 assert.doesNotMatch(catalog,/Api_OpTask\("search"/);
-assert.match(catalog,/CreateSearchRequestOwner\(m\.searchQuery, page, m\.searchViewScope, m\.searchViewCatalogContext\)/);
+assert.match(catalog,/wireQuery = m\.searchQuery\s+if m\.searchAlternateQuery <> invalid then wireQuery = m\.searchAlternateQuery\s+m\.searchTask = CreateSearchRequestOwner\(wireQuery, page, m\.searchViewScope, m\.searchViewCatalogContext\)/);
+assert.match(catalog,/m\.searchQuery = term\s+m\.searchAlternateQuery = invalid/);
+assert.match(catalog,/if admission\.emptyConfirmed = true and page = 1 and m\.searchAlternateQuery = invalid and m\.searchViewScopeBound = true and not SearchViewContextChanged\(\)/);
+assert.match(catalog,/if alternate <> m\.searchQuery\s+m\.searchAlternateQuery = alternate\s+LoadSearchPage\(1\)/);
 const root=mkdtempSync(join(tmpdir(),"xpr-search-screen-owner-"));
 try {
  const script=join(root,"probe.brs");
@@ -48,7 +51,7 @@ try {
  const bridge=runDirectedBrs(brs,["-r",root,script],{encoding:"utf8",timeout:15000});
  assert.ifError(bridge.error);assert.equal(bridge.status,0,bridge.stderr);assert.equal(bridge.stderr,"");
  process.stdout.write(bridge.stdout);
- assert.equal(bridge.stdout.match(/^PASS /gm)?.length,14);
+ assert.equal(bridge.stdout.match(/^PASS /gm)?.length,20);
  assert.doesNotMatch(bridge.stdout,/^FAIL /m);
 
 } finally {rmSync(root,{recursive:true,force:true});}

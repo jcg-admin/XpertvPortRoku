@@ -1,7 +1,7 @@
 function MakeSearchOwner(component as String) as Dynamic
     if component <> "SearchRequestOwner" then return invalid
     m.serial++
-    owner = {id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:invalid,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",control:"",rawResp:"",error:"",CallFunc:OwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureSearchRequest:ConfigureSearchRequest,GetSearchRequest:GetSearchRequest,OnSearchControl:OnSearchControl,StartSearchTransport:StartSearchTransport,RetireSearchTransport:RetireSearchTransport,RetireSearchRequest:RetireSearchRequest,TakeSearchTransport:TakeSearchTransport,SearchTransportContextCurrent:SearchTransportContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnSearchTransportResponse:OnSearchTransportResponse,OnSearchTransportError:OnSearchTransportError}
+    owner = {id:m.serial.ToStr(),parent:m,request:invalid,requestState:"idle",transportTask:invalid,providerContext:"provider",watchScope:m.scopeForOwner,requests:[],fixtureTask:FixtureTask(m.serial.ToStr()+"-transport"),observed:[],detached:[],denied:"",control:"",rawResp:"",error:"",CallFunc:OwnerCall,GetParent:OwnerParent,IsSameNode:FixtureSameTask,ObserveField:FixtureObserve,UnobserveField:FixtureDetach,ConfigureSearchRequest:ConfigureSearchRequest,GetSearchRequest:GetSearchRequest,OnSearchControl:OnSearchControl,StartSearchTransport:StartSearchTransport,RetireSearchTransport:RetireSearchTransport,RetireSearchRequest:RetireSearchRequest,TakeSearchTransport:TakeSearchTransport,SearchTransportContextCurrent:SearchTransportContextCurrent,CurrentPortalCatalogContext:CurrentPortalCatalogContext,CurrentWatchScope:CurrentWatchScope,Api_OpTask:Api_OpTask,OnSearchTransportResponse:OnSearchTransportResponse,OnSearchTransportError:OnSearchTransportError}
     owner.top = owner
     m.children.Push(owner)
     return owner
@@ -41,6 +41,7 @@ sub PrepareHome()
     m.searchViewScope = invalid
     m.searchViewCatalogContext = "provider"
     m.searchQuery = "movie"
+    m.searchAlternateQuery = invalid
     m.NAV = [{id:"search"}]
     m.navIdx = 0
     m.changed = false
@@ -92,5 +93,44 @@ sub Main()
     pending.rejectRetirement=false
     LoadSearchPage(2)
     check_value("Confirmed retry removes prior owner before allocating next",true,m.searchRetirementPending=invalid and m.top.removed=1 and m.searchTask<>invalid and m.searchTask.request.page=2 and pending.fixtureTask.control="STOP")
+    CheckWireQueryBridge()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckWireQueryBridge()
+    PrepareHome()
+    scope="v1:"+String(64,"a")
+    m.searchViewScope=scope
+    m.top.scopeForOwner=scope
+    m.searchQuery="PELÍCULA Ágil"
+    LoadSearchPage(1)
+    original=m.searchTask
+    original.OnSearchControl()
+    check_value("Original spelling reaches the scoped owner unchanged",true,original.request.query="PELÍCULA Ágil" and original.request.scope=scope and original.request.catalogContext="provider" and original.requests[0].args.value="PELÍCULA Ágil")
+    raw=original.transportTask
+    original.OnSearchTransportResponse(Reply(raw,"explicit empty result"))
+    accepted=TakeOwnedSearchTask(Reply(original,original.rawResp))
+    ' El recorrido SceneGraph verifica la admisión real y el único reintento.
+    ' Aquí se verifica el traspaso del término alterno ya aceptado al dueño.
+    m.searchAlternateQuery="pelicula agil"
+    LoadSearchPage(1)
+    alternate=m.searchTask
+    alternate.OnSearchControl()
+    check_value("Alternate gets independent generation but same scope and page",true,accepted and alternate.request.generation=2 and alternate.request.query="pelicula agil" and alternate.request.page=1 and alternate.request.scope=scope and alternate.request.catalogContext="provider" and alternate.requests[0].args.value="pelicula agil" and m.searchQuery="PELÍCULA Ágil")
+    check_value("Original duplicate cannot consume alternate owner",true,not TakeOwnedSearchTask(Reply(original,"late")) and m.searchTask.IsSameNode(alternate))
+    active=alternate.transportTask
+    alternate.OnSearchTransportResponse(Reply(active,"accepted alternate result"))
+    consumed=TakeOwnedSearchTask(Reply(alternate,alternate.rawResp))
+    LoadSearchPage(2)
+    nextPage=m.searchTask
+    nextPage.OnSearchControl()
+    check_value("Later page preserves alternate wire query and original display",true,consumed and nextPage.request.generation=3 and nextPage.request.query="pelicula agil" and nextPage.request.page=2 and nextPage.request.scope=scope and nextPage.requests[0].args.value="pelicula agil" and m.searchQuery="PELÍCULA Ágil")
+    m.changed=true
+    RetireSearchTask()
+    before=m.top.children.Count()
+    LoadSearchPage(3)
+    check_value("Changed scope prevents another alternate owner or task",true,m.searchTask=invalid and m.top.children.Count()=before and m.clearCount=1)
+    PrepareHome()
+    LoadSearchPage(1)
+    check_value("Fresh query uses original term without previous wire state",true,m.searchTask.request.query="movie" and m.searchTask.request.page=1 and m.searchTask.request.generation=1)
 end sub
