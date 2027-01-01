@@ -5,6 +5,11 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if IncludeSeriesResumeAction()
+        CheckSeriesResumeAction()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeEpisodeCompactCards()
         CheckEpisodeCompactCards()
         print "FAILURES=";m.failures
@@ -980,4 +985,36 @@ sub CheckEpisodeCompactCards()
     check_value("Missing and inherited art use compact exact focus, not a blank image",true,frame<>invalid and frame.frameHeight=114 and compactTitle=1)
     check_value("Only explicit formatted or confirmed duration becomes visible",true,durationCount=1 and confirmed=1)
     check_value("One scoped progress read still serves all episode cards",1,m.watchRegistry.reads)
+end sub
+
+sub CheckSeriesResumeAction()
+    scope=CurrentWatchScope()
+    m.fixtureFavoriteContext="provider"
+    m.vodDetailViewContext={scope:scope,catalogContext:m.fixtureFavoriteContext}
+    m.vodDetailContextRetired=false : m.vodDetailLoading=false : m.vodErrorActive=false
+    m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
+    m.vodDetailOverlay={visible:true,children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    m.vodDetailSeries={contentId:"series",name:"Series"} : m.vodDetailItem=m.vodDetailSeries
+    m.vodDetailMode="series" : m.vodDetailRegion="seasons"
+    m.vodDetailSeasonIdx=0 : m.vodDetailEpisodeIdx=0 : m.playRequests=0
+    m.vodDetailSeasons=[{key:"1",seasonId:"a",loaded:true,episodes:[{contentId:"same",name:"First"}]},{key:"2",seasonId:"b",loaded:true,episodes:[{contentId:"same",name:"Second"}]}]
+    m.watchRegistry={raw:FormatJson([{scope:scope,contentId:"same",seriesId:"b",position:40,duration:120},{scope:scope,contentId:"same",seriesId:"a",position:20,duration:120}]),reads:0,Exists:WatchExists,Read:WatchRead}
+    RenderVodDetail()
+    action=FixtureMovieNode("vodSeriesResumeAction")
+    check_value("Series presents latest verified loaded episode action",true,action<>invalid and action.text="Continuar episodio")
+    HandleVodDetailKey("up")
+    check_value("Up enters explicit resume focus without playback",true,m.vodDetailRegion="series_resume" and m.playRequests=0)
+    if m.vodDetailRegion="series_resume" then HandleVodDetailKey("OK")
+    check_value("OK uses the latest exact child and season through existing playback entry",true,m.playRequests=1 and m.vodDetailMode="episode" and m.vodDetailSeasonIdx=1 and m.vodEpisodeParentId="b" and m.vodDetailItem.contentId="same")
+    m.vodDetailMode="series" : m.vodDetailItem=m.vodDetailSeries : m.vodDetailRegion="seasons"
+    RenderVodDetail()
+    HandleVodDetailKey("up")
+    m.fixtureFavoriteContext="changed"
+    if m.vodDetailRegion="series_resume" then HandleVodDetailKey("OK")
+    check_value("Changed provider cannot play a previously offered episode",true,m.playRequests=1 and m.vodDetailMode="series")
+    m.fixtureFavoriteContext="provider" : m.vodDetailRegion="seasons"
+    m.vodDetailSeasons[1].episodes[0].isLock=true
+    m.vodDetailSeasons[0].episodes[0].isLock=true
+    RenderVodDetail()
+    check_value("Protected saved episodes do not offer a resume action",invalid,FixtureMovieNode("vodSeriesResumeAction"))
 end sub
