@@ -15,6 +15,11 @@ sub Main()
         print "FAILURES=";m.failures
         return
     end if
+    if IncludeDetailFavorites()
+        CheckDetailFavorites()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeDetailRail()
         CheckDetailRailJourney()
         print "FAILURES=";m.failures
@@ -838,4 +843,100 @@ sub CheckTechnicalSeasonLabels()
     check_value("Corroborated zero padded season heading strips technical suffix", "Serie sintética", VodSeriesHeading({name:"Serie sintética T01",seasonNumber:1},invalid))
     check_value("Different or unknown season heading is not silently normalized", true, VodSeriesHeading({name:"Serie sintética T2",seasonNumber:1},invalid) = "Serie sintética T2" and VodSeriesHeading({name:"Serie sintética T1"},invalid) = "Serie sintética T1")
     check_value("Descriptive, foreign and uncorroborated names remain intact", true, not IsGeneratedVodEpisodeTitle("Serie sintética T1_1 El inicio","Serie sintética T1","1","1") and not IsGeneratedVodEpisodeTitle("Otra serie T1_1","Serie sintética T1","1","1") and not IsGeneratedVodEpisodeTitle("T1_1","Serie sintética T1","1",""))
+end sub
+
+function CurrentPortalCatalogContext() as Dynamic
+    return m.fixtureFavoriteContext
+end function
+function FixtureDetailFavoriteRegistry() as Object
+    return m.detailFavoriteRegistry
+end function
+function DetailFavoriteExists(key as String) as Boolean
+    return m.data.DoesExist(key)
+end function
+function DetailFavoriteRead(key as String) as String
+    return m.data[key]
+end function
+function DetailFavoriteWrite(key as String,value as String) as Boolean
+    m.attempts++
+    if m.reject then return false
+    m.data[key]=value
+    return true
+end function
+function DetailFavoriteDelete(key as String) as Boolean
+    m.data.Delete(key)
+    return true
+end function
+function DetailFavoriteFlush() as Boolean
+    return true
+end function
+function IsHomeShelf(kind = "" as String) as Boolean
+    return false
+end function
+function IsVodFavoriteShelf() as Boolean
+    return false
+end function
+sub LoadFavoriteShelf()
+end sub
+sub LoadHomeFavoriteShelf()
+end sub
+function FavoriteDetailLabel() as String
+    for each child in m.vodDetailOverlay.children
+        if child.id="vodDetailFavoriteLabel" then return child.text
+    end for
+    return ""
+end function
+sub CheckDetailFavorites()
+    m.fixtureFavoriteContext="provider-config"
+    m.favoritesScope=CurrentWatchScope() : m.vodFavs={}
+    foreign="v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    stored=FormatJson([{scope:m.favoritesScope,items:[{channelCode:"live"}],vodItems:[]},{scope:foreign,items:[],vodItems:[{contentId:"foreign"}]}])
+    m.detailFavoriteRegistry={data:{favoritesScopedV1:stored},attempts:0,reject:false,Exists:DetailFavoriteExists,Read:DetailFavoriteRead,Write:DetailFavoriteWrite,Delete:DetailFavoriteDelete,Flush:DetailFavoriteFlush}
+    m.vodDetailViewContext={scope:m.favoritesScope,catalogContext:m.fixtureFavoriteContext}
+    m.vodDetailContextRetired=false : m.favoritesPersistenceSuspended=false
+    m.vodDetailItem={contentId:"movie-one",name:"Movie"} : m.vodDetailData=invalid
+    m.vodDetailMode="movie" : m.vodDetailRegion="play" : m.vodDetailLoading=false
+    m.vodErrorActive=false : m.vodSynopsisExpanded=false : m.playRequests=0 : m.detailFavoriteRegistry.attempts=0
+    m.top={visible:true,SetFocus:SynopsisFixtureFocus,focusCount:0}
+    m.vodDetailOverlay={visible:true,children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    check_value("Movie detail offers a visible add action","Agregar a Favoritos",FavoriteDetailLabel())
+    HandleVodDetailKey("right")
+    check_value("Right focuses favorite instead of playback",true,m.vodDetailRegion="favorite" and m.playRequests=0)
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
+    check_value("Focused OK adds the exact movie and reflects removal",true,m.detailFavoriteRegistry.attempts=1 and FavoriteDetailLabel()="Quitar de Favoritos" and m.vodFavs[FormatJson(["movie","movie-one"])]<>invalid)
+    m.detailFavoriteRegistry.reject=true
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
+    check_value("Failed storage keeps the existing removal action",true,m.detailFavoriteRegistry.attempts=2 and FavoriteDetailLabel()="Quitar de Favoritos")
+    m.detailFavoriteRegistry.reject=false
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
+    check_value("Second confirmed toggle removes the same movie",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailLabel()="Agregar a Favoritos")
+    HandleVodDetailKey("left")
+    check_value("Left returns to Reproducir without starting it",true,m.vodDetailRegion="play" and m.playRequests=0)
+    HandleVodDetailKey("right")
+    m.fixtureFavoriteContext="different-provider"
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
+    check_value("A retired provider cannot mutate favorites",true,m.detailFavoriteRegistry.attempts=3 and FavoriteDetailLabel()="")
+    m.fixtureFavoriteContext="provider-config"
+    m.vodDetailItem={contentId:"protected",name:"Protected",isLock:true}
+    m.vodDetailRegion="play" : m.adultUnlocked=true
+    RenderVodDetail()
+    check_value("Protected movie has no favorite action even with unlock",true,FavoriteDetailLabel()="")
+    m.vodDetailItem={contentId:"series-one",name:"Series",programType:"teleplay"} : m.vodDetailSeries=m.vodDetailItem
+    m.vodDetailMode="series" : m.vodDetailRegion="seasons"
+    m.vodDetailSeasons=[{seasonId:"one",key:"1",episodes:[]},{seasonId:"two",key:"2",episodes:[]}]
+    m.vodDetailSeasonIdx=1 : m.vodDetailEpisodeIdx=0
+    RenderVodDetail()
+    HandleVodDetailKey("up")
+    check_value("Series favorite is visible and reachable above its season rail",true,FavoriteDetailLabel()="Agregar a Favoritos" and m.vodDetailRegion="favorite")
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("OK")
+    check_value("Series action adds the root not the selected season",true,m.detailFavoriteRegistry.attempts=4 and m.vodFavs[FormatJson(["series","series-one"])]<>invalid and FavoriteDetailLabel()="Quitar de Favoritos")
+    if m.vodDetailRegion="favorite" then HandleVodDetailKey("down")
+    check_value("Down restores exact season selection without playback",true,m.vodDetailRegion="seasons" and m.vodDetailSeasonIdx=1 and m.playRequests=0)
+    groups=ParseJson(m.detailFavoriteRegistry.data.favoritesScopedV1)
+    preserved=false
+    if groups.Count()=2 and groups[0].vodItems.Count()>0
+        preserved=groups[0].items[0].channelCode="live" and groups[0].vodItems[0].contentId="series-one" and groups[1].scope=foreign and groups[1].vodItems[0].contentId="foreign"
+    end if
+    check_value("Favorite transaction preserves live and foreign scope records",true,preserved)
 end sub
