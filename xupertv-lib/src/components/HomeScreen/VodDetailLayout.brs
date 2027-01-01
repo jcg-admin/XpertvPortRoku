@@ -117,6 +117,7 @@ function VodEpisodeWatchPresentation(records as Object, contentId as String, ser
         position# = selected.position
         duration# = selected.duration
         presentation.fraction = position# / duration#
+        presentation.duration = selected.duration
     end if
     return presentation
 end function
@@ -185,3 +186,161 @@ function MovieDetailResume(item as Object) as Dynamic
     end for
     return result
 end function
+
+function VodEpisodeOwnArtwork(ep as Object, parents as Object) as Object
+    if ep._episodeArtworkInherited = true then return {}
+    excluded = {}
+    excluded.SetModeCaseSensitive()
+    for each parent in parents
+        if Type(parent) = "roAssociativeArray"
+            for each url in ImageUrlsForItem(parent)
+                excluded[url] = true
+            end for
+        end if
+    end for
+    if Type(ep.posterList) = "roArray"
+        for each candidate in ep.posterList
+            if Type(candidate) = "roAssociativeArray"
+                kind = SafeStr(candidate.fileType)
+                if kind = "season-fallback" or kind = "title-fallback" or kind = "series-fallback"
+                    excluded[SafeStr(candidate.fileUrl)] = true
+                end if
+            end if
+        end for
+    end if
+    result = {}
+    for each field in ["showIconUrl","posterUrl","showPosterUrl","poster","image","iconUrl","icon","coverUrl","cover","imageUrl","picture","pic","backdropUrl","backdrop","landscapeUrl","landscape","wideImage","bannerImage","showBackdropUrl"]
+        value = ep[field]
+        if GetInterface(value,"ifString") <> invalid
+            url = value.Trim()
+            lower = LCase(url)
+            if excluded[url] <> true and (Left(lower,8) = "https://" or Left(lower,7) = "http://") then result[field] = url
+        end if
+    end for
+    candidates = []
+    for each url in ImageUrlsForItem(ep)
+        lower = LCase(url)
+        if excluded[url] <> true and (Left(lower,8) = "https://" or Left(lower,7) = "http://") then candidates.Push({fileUrl:url})
+    end for
+    if candidates.Count() > 0 then result.posterList = candidates
+    return result
+end function
+
+function VodEpisodeDurationLabel(ep as Object, progress as Dynamic) as String
+    if progress <> invalid
+        if progress.duration <> invalid
+            seconds% = progress.duration
+            minutes% = Int(seconds%/60)
+            if minutes% > 0 then return Str(minutes%).Trim() + " min"
+            return Str(seconds%).Trim() + " s"
+        end if
+    end if
+    ' Sólo aceptar duración de proveedor con unidades explícitas HH:MM:SS
+    ' o MM:SS; no interpretar números opacos como segundos o minutos.
+    for each field in ["duration","timeLen","totalTime","playTime","length"]
+        value = ep[field]
+        if GetInterface(value,"ifString") <> invalid
+            label = value.Trim()
+            length = Len(label)
+            if length = 5 or length = 8
+                valid = true
+                for i = 1 to length
+                    c = Mid(label,i,1)
+                    if i mod 3 = 0
+                        if c <> ":" then valid = false
+                    else if Instr(1,"0123456789",c) = 0
+                        valid = false
+                    end if
+                end for
+                first = Val(Left(label,2))
+                second = Val(Mid(label,4,2))
+                third = 0
+                if length = 8 then third = Val(Right(label,2))
+                if valid and first < 60 and second < 60 and third < 60 and first+second+third > 0 then return label
+            end if
+        end if
+    end for
+    return ""
+end function
+
+function CurrentSeriesResumeAction(records as Object) as Dynamic
+    if records.Count() = 0 or m.vodDetailMode <> "series" or m.vodDetailLoading = true or m.vodDetailContextRetired = true then return invalid
+    if m.vodSeasonRequest <> invalid or m.vodRetainedDetail <> invalid or m.vodDetailPinGrant <> invalid then return invalid
+    if m.top = invalid or m.top.visible <> true or m.vodDetailOverlay = invalid or m.vodDetailOverlay.visible <> true then return invalid
+    if Type(m.vodDetailViewContext) <> "roAssociativeArray" or Type(m.vodDetailSeries) <> "roAssociativeArray" then return invalid
+    scope = CurrentWatchScope()
+    context = CurrentPortalCatalogContext()
+    if not IsWatchScope(scope) or context = invalid then return invalid
+    if m.vodDetailViewContext.scope <> scope or m.vodDetailViewContext.catalogContext <> context then return invalid
+    if not LiveFavoriteRestrictionAllowed(m.vodDetailSeries) then return invalid
+    for each field in ["_historyScope","_homeContinueScope"]
+        if m.vodDetailSeries[field] <> invalid and m.vodDetailSeries[field] <> scope then return invalid
+    end for
+    if m.categories <> invalid and m.catIdx <> invalid
+        if m.catIdx >= 0 and m.catIdx < m.categories.Count()
+            if IsCatAdult(m.categories[m.catIdx]) then return invalid
+        end if
+    end if
+    if Type(m.vodDetailData) = "roAssociativeArray"
+        if not LiveFavoriteRestrictionAllowed(m.vodDetailData) then return invalid
+    end if
+    titleId = SafeStr(m.vodDetailSeries.contentId)
+    if not IsWatchProgressId(titleId,false) then return invalid
+    ' El registro guarda primero el avance más reciente; sólo considerar
+    ' episodios y temporadas ya admitidos en esta ficha.
+    for each record in records
+        if IsWatchProgressRecord(record) and record.scope = scope and record.completed <> true and record.seriesId <> ""
+            match = invalid : matches = 0 : seasonMatches = 0
+            for si = 0 to m.vodDetailSeasons.Count()-1
+                season = m.vodDetailSeasons[si]
+                if HasPlayableEpisodeId(season.seasonId) and SafeStr(season.seasonId) = record.seriesId
+                    seasonMatches++
+                    if season.ownerUnresolved <> true and Type(season.episodes) = "roArray"
+                        for ei = 0 to season.episodes.Count()-1
+                            ep = season.episodes[ei]
+                            if HasPlayableEpisodeId(ep.contentId) and SafeStr(ep.contentId) = record.contentId
+                                matches++
+                                allowed = LiveFavoriteRestrictionAllowed(ep)
+                                for each field in ["_historyScope","_homeContinueScope"]
+                                    if ep[field] <> invalid and ep[field] <> scope then allowed = false
+                                end for
+                                if allowed then match = {season:si,episode:ei}
+                            end if
+                        end for
+                    end if
+                end if
+            end for
+            if match <> invalid and matches = 1 and seasonMatches = 1
+                progress = VodEpisodeWatchPresentation(records,record.contentId,record.seriesId)
+                if progress <> invalid and progress.label = "Continuar viendo" and scope = CurrentWatchScope() and context = CurrentPortalCatalogContext()
+                    return {scope:scope,context:context,titleId:titleId,child:record.contentId,parent:record.seriesId,position:record.position,season:match.season,episode:match.episode}
+                end if
+            end if
+        end if
+    end for
+    return invalid
+end function
+
+sub ApplySeriesResumeAction()
+    expected = m.vodSeriesResumeAction
+    current = CurrentSeriesResumeAction(ReadVodWatchSnapshot())
+    matches = expected <> invalid and current <> invalid
+    if matches
+        for each field in ["scope","context","titleId","child","parent","position","season","episode"]
+            if expected[field] <> current[field] then matches = false
+        end for
+    end if
+    if not matches
+        m.vodDetailRegion = "seasons"
+        RenderVodDetail()
+        return
+    end if
+    m.vodDetailSeasonIdx = current.season
+    m.vodDetailEpisodeIdx = current.episode
+    season = m.vodDetailSeasons[current.season]
+    ep = season.episodes[current.episode]
+    OpenVodEpisodeDetail(ep)
+    if m.vodDetailMode = "episode" and SafeStr(m.vodDetailItem.contentId) = current.child and m.vodEpisodeParentId = current.parent
+        PlayVodDetail()
+    end if
+end sub
