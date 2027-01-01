@@ -64,7 +64,7 @@ end function
 
 function ApplyVodMiniViewport() as Object
     ' La misma ventana nativa reducida, sin mover el nodo padre ni cargar otra fuente.
-    rect = [104, 92, 400, 225]
+    rect = [936, 104, 832, 468]
     m.playerBg.translation = [rect[0], rect[1]]
     m.playerBg.width = rect[2]
     m.playerBg.height = rect[3]
