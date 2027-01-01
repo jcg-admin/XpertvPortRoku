@@ -160,6 +160,7 @@ sub Init()
     if CheckPendingRetryPosition() then CheckUnappliedRetryPosition()
     if CheckOwnedRetryDeadline() then CheckExpirationWhileRetryWaits()
     if CheckFirstAdvance() then CheckFirstAdvanceDeadline()
+    if CheckSeekBeforeBuffer() then CheckPendingSeekBeforeBuffer()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -774,4 +775,56 @@ sub CheckCorrectedBufferTitleOwner()
         SendCurrentVodPosition(31)
         check_value(format + " matching chapter and parent still confirm a corrected clock", true, m.vodWatchTimer = invalid and m.vodRetryProgress.position = 31 and m.vodRetryProgress.seriesId = "series")
     end for
+end sub
+
+sub BeginSeekBeforeBuffer()
+    m.video.position = 0
+    StartSyntheticVod()
+    m.pendingVodSeek = 0
+    m.video.position = 29
+    PublishState("playing")
+    SendCurrentVodPosition(29)
+    SendCurrentVodPosition(30)
+end sub
+
+sub CheckPendingSeekBeforeBuffer()
+    BeginSeekBeforeBuffer()
+    SeekBy(-15)
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    check_value("Rebuffer after seek retains origin and requested rewind", true, m.vodRebufferSeekTarget = 15 and m.vodRebufferPosition = 30)
+    PublishState("playing")
+    SendCurrentVodPosition(15)
+    check_value("Rewind landing alone preserves bounded timer", true, m.vodWatchTimer <> invalid and timer.IsSameNode(m.vodWatchTimer))
+    SendCurrentVodPosition(16)
+    Fire(timer)
+    check_value("Observed rewind advance avoids premature terminal error", true, m.vodWatchTimer = invalid and m.top.state = "playing")
+
+    BeginSeekBeforeBuffer()
+    SeekBy(15)
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    PublishState("playing")
+    SendCurrentVodPosition(45)
+    check_value("Forward landing alone cannot retire rebuffer deadline", true, m.vodWatchTimer <> invalid and timer.IsSameNode(m.vodWatchTimer))
+    SendCurrentVodPosition(46)
+    Fire(timer)
+    check_value("Forward advance retires original deadline", true, m.vodWatchTimer = invalid and m.top.state = "playing")
+
+    BeginSeekBeforeBuffer()
+    SeekBy(-15)
+    PublishState("buffering")
+    timer = m.vodWatchTimer
+    PublishState("paused")
+    Fire(timer)
+    check_value("Confirmed pause retires pending seek buffering timer", true, m.vodWatchTimer = invalid and m.top.state = "paused")
+
+    BeginSeekBeforeBuffer()
+    SeekBy(-15)
+    m.vodManualSeek.attempt = m.audioMenuPlaybackSerial - 1
+    PublishState("buffering")
+    check_value("Other attempt cannot bind its seek to current buffer", true, m.vodRebufferSeekTarget = invalid)
+    timer = m.vodWatchTimer
+    Fire(timer)
+    check_value("Unadvanced current buffer still has terminal timeout", "vod_timeout_buffering", m.top.lastErrorDetail)
 end sub
