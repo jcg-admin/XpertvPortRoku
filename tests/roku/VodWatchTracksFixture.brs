@@ -265,6 +265,24 @@ sub Main()
     check_value("Revoked Off is not written",true,row.subtitleMode=invalid)
     CheckExternalWatchLanguage()
     CheckTechnicalTrackContext()
+    Setup()
+    url="https://fixture.invalid/retired-srt"
+    ExternalRoster(url)
+    m.providerContext="provider-b"
+    ChooseExternal(url)
+    late=m.srtTask
+    check_value("Retired context cannot start a manual SRT request",true,late=invalid)
+    PublishExternal(late)
+    check_value("Retired context cannot present SRT cues after unowned request",true,m.subCues.Count()=0 and not m.subGroup.visible)
+    Setup()
+    m.vodWatchAttemptScope=invalid
+    ExternalRoster(url)
+    ChooseExternal(url)
+    direct=m.srtTask
+    check_value("Current technical context supports SRT without durable scope",true,direct<>invalid)
+    m.providerContext="provider-b"
+    PublishExternal(direct)
+    check_value("Retired unscoped SRT completion cannot display old cues",true,m.srtTask=invalid and m.subCues.Count()=0 and not m.subGroup.visible)
     boxed=CreateObject("roInt")
     boxed.SetInt(100)
     check_value("Owned native boxed integer duration is accepted",100,WatchNativeDuration(boxed))
