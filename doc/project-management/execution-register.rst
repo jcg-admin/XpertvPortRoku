@@ -3204,3 +3204,12 @@ vigente. No se inventan recomendaciones, imágenes ni consultas nuevas.
 El control de tipos rechaza metadatos malformados; la fila conserva foco,
 apertura y retorno. Build registra su modo dirigido y Calidad revisa la
 frontera de propiedad. La cualificación física permanece pendiente.
+
+Adjudicación local de relacionados
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La revisión independiente verificó el índice acotado, los tipos y el
+retorno en 8ebed4b8. El control CI relacionado está registrado en
+f0507244. El corte integrado conserva los cambios originales y debe
+superar la campaña completa antes de construir. La prueba física y la
+aceptación permanecen pendientes.

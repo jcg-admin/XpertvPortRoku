@@ -4849,3 +4849,18 @@ La composición y el mando se deben verificar físicamente.
 El modo related-movies verifica navegación, aislamiento, geometría y
 tipos de metadatos. La revisión independiente comprueba además valores
 estructurados malformados sin aceptar identidades ambiguas.
+
+Verificación independiente de relacionados
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El modo de películas relacionadas usa identidades inequívocas de la
+página activa y coincidencia de género declarado. Los índices locales
+a la proyección se construyen una vez por colección, con límite de 128;
+duplicados y metadatos estructurados se rechazan. No se conservan entre
+contextos ni se introducen consultas nuevas.
+
+La revisión independiente del corte 8ebed4b8 verificó tres variantes
+de 14/14 con el límite original del arnés. Se conserva el timeout anterior
+de 633fcfc3 y los negativos de identidad. El modo está registrado en el
+carril CI; la prueba de mando, legibilidad y navegación física sigue
+pendiente.
