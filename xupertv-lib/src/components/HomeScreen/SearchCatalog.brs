@@ -60,6 +60,7 @@ sub RunSearch(term as String, preserveType = false as Boolean)
     m.adultPendingIdx = -1
     m.lastSearch = term
     m.searchQuery = term
+    m.searchAlternateQuery = invalid
     m.searchTypeFilter = retainedType
     m.searchTypeCursor = 0
     if retainedType = "movies" then m.searchTypeCursor = 1
@@ -131,7 +132,9 @@ sub LoadSearchPage(page as Integer)
     end if
     m.searchPendingPage = page
     m.searchPageFailed = false
-    m.searchTask = CreateSearchRequestOwner(m.searchQuery, page, m.searchViewScope, m.searchViewCatalogContext)
+    wireQuery = m.searchQuery
+    if m.searchAlternateQuery <> invalid then wireQuery = m.searchAlternateQuery
+    m.searchTask = CreateSearchRequestOwner(wireQuery, page, m.searchViewScope, m.searchViewCatalogContext)
     if m.searchTask = invalid
         FinishSearchPageFailure(page, "operation_unavailable") : return
     end if
@@ -158,6 +161,23 @@ sub OnSearchResp(event as Object)
     if admission.state = "invalid"
         FinishSearchPageFailure(page, admission.detail)
         return
+    end if
+    ' Un único intento alternativo sólo ante ambos grupos explícitamente vacíos.
+    ' No reinterpretar errores, resultados restringidos ni páginas posteriores.
+    if admission.emptyConfirmed = true and page = 1 and m.searchAlternateQuery = invalid and m.searchViewScopeBound = true and not SearchViewContextChanged()
+        if m.searchPage = 0 and m.searchPartialPageAdvanced <> true and m.rawItems.Count() = 0
+            alternate = m.searchQuery
+            accents = [["Á","a"],["É","e"],["Í","i"],["Ó","o"],["Ú","u"],["Ü","u"],["á","a"],["é","e"],["í","i"],["ó","o"],["ú","u"],["ü","u"]]
+            for each pair in accents
+                alternate = alternate.Replace(pair[0],pair[1])
+            end for
+            alternate = LCase(alternate)
+            if alternate <> m.searchQuery
+                m.searchAlternateQuery = alternate
+                LoadSearchPage(1)
+                return
+            end if
+        end if
     end if
     if admission.replace
         m.gridIdx = 0
@@ -210,7 +230,8 @@ function ResolveSearchPageAdmission(data as Dynamic, page as Integer, previousRo
         return {state:"partial", detail:"invalid_response", rows:rows, replace:replace, changed:changed, acceptedPage:invalid, exhausted:false, partialAdvanced:previousPartial or changed}
     end if
     exhausted = not advanced and not previousPartial and not pageEvidence.hasRestrictedRows
-    return {state:"complete", detail:"", rows:rows, replace:replace, changed:changed, acceptedPage:page, exhausted:exhausted, partialAdvanced:false}
+    emptyConfirmed = resourceValid and seriesValid and items.Count() = 0 and not pageEvidence.hasRestrictedRows
+    return {state:"complete", emptyConfirmed:emptyConfirmed, detail:"", rows:rows, replace:replace, changed:changed, acceptedPage:page, exhausted:exhausted, partialAdvanced:false}
 end function
 function AppendSearchRows(items as Object, group as Dynamic, listField as String, evidence as Object) as Boolean
     if Type(group) <> "roAssociativeArray" then return false
@@ -331,7 +352,7 @@ sub RememberSearchNavigation()
     if previous <> invalid
         if previous.scope = scope and previous.catalogContext = context and previous.query = term then at = previous.at
     end if
-    snapshot = {scope:scope,catalogContext:context,query:term,at:at,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
+    snapshot = {scope:scope,catalogContext:context,query:term,alternateQuery:m.searchAlternateQuery,at:at,typeFilter:SearchTypeFilterValue(),page:m.searchPage,exhausted:m.searchExhausted,failed:m.searchPageFailed,partial:m.searchPartialPageAdvanced,state:m.gridState,focusKey:"",offset:m.rowOffset}
     if m.searchTask <> invalid
         snapshot.failed = true
         if m.rawItems.Count() = 0 then snapshot.state = "error"
@@ -357,6 +378,7 @@ sub RememberSearchNavigation()
     end if
     if Len(encoded) = 0 or Len(encoded) > 131072
         ' Mantener la consulta, no truncar resultados ni simular agotamiento.
+        snapshot.alternateQuery = invalid
         snapshot.rowsJson = "[]"
         snapshot.page = 0
         snapshot.exhausted = false
@@ -384,6 +406,7 @@ function RestoreSearchNavigation() as Boolean
     expired = entry.at = invalid
     if not expired then expired = now < entry.at or now - entry.at >= 120
     if expired
+        entry.alternateQuery = invalid
         entry.rowsJson = "[]"
         entry.page = 0
         entry.exhausted = false
@@ -406,6 +429,7 @@ function RestoreSearchNavigation() as Boolean
     m.searchViewCatalogContext = entry.catalogContext
     m.searchViewScopeBound = true
     m.searchQuery = entry.query
+    m.searchAlternateQuery = entry.alternateQuery
     m.lastSearch = entry.query
     m.searchTypeFilter = entry.typeFilter
     m.searchTypeFilter = SearchTypeFilterValue()
@@ -477,6 +501,7 @@ sub ClearRetiredSearchView()
     m.searchViewCatalogContext = invalid
     m.searchViewScopeBound = false
     m.searchQuery = ""
+    m.searchAlternateQuery = invalid
     m.searchTypeFilter = "all"
     m.searchTypeCursor = 0
     m.lastSearch = invalid

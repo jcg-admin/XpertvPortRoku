@@ -24,6 +24,8 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     if not m.global.HasField("fixtureTask") then m.global.AddField("fixtureTask","node",false)
     m.global.fixtureMode = mode
     m.global.fixtureTask = invalid
+    if not m.global.HasField("fixtureQueries") then m.global.AddField("fixtureQueries","array",false)
+    m.global.fixtureQueries=[]
     onKeyEvent("OK",true)
     initialAction = m.searchScreen.visible and m.navIdx=1 and m.region="search_entry" and m.searchScreen.GetChildCount()=2
     if initialAction then initialAction = m.searchScreen.GetChild(0).GetChild(2).text="Buscar títulos"
@@ -55,7 +57,7 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         if m.searchDlg=invalid or not m.searchDlg.IsSameNode(dlg) then return {mode:mode,failed:"Stale keyboard retired replacement"}
     end if
     dlg.text = "movie"
-    if mode = "accent-query" then dlg.text = "PELÍCULA Ágil"
+    if mode = "accent-query" or (Left(mode,5)="fold-" and mode<>"fold-same") then dlg.text = "PELÍCULA Ágil"
     if mode = "invalid-buttons"
         invalidButton=CreateObject("roInt")
         invalidButton.SetInt(-1)
@@ -88,13 +90,20 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
     end if
     controlHint = ""
     if m.searchScreen.GetChildCount()=5 then controlHint=m.searchScreen.GetChild(4).text
+    if mode="fold-page"
+        if not RequestMoreSearchResults() then return {mode:mode,failed:"Alternate query continuation unavailable"}
+    end if
     stopped = false
-    if mode = "retired"
+    if mode = "retired" or mode="fold-retired"
         if m.searchTask = invalid or m.global.fixtureTask = invalid then return {failed:"request not retained"}
         old = m.global.fixtureTask
         RetireSearchTask()
         stopped = old.control = "STOP"
-        old.rawResp = FixtureResponse("valid")
+        if mode="fold-retired"
+            old.rawResp = FormatJson({returnCode:"0",data:{resourceResult:{resourceList:[]},seriesResult:{seriesList:[]}}})
+        else
+            old.rawResp = FixtureResponse("valid")
+        end if
         old.error = "late error"
     end if
     ' Geometría de controles reales, sin captura de píxeles del Roku físico.
@@ -134,7 +143,7 @@ function ExecuteSearch(scene as Object, mode as String) as Dynamic
         if m.searchDlg<>invalid then m.searchDlg.buttonSelected=1
         editAccessible = editAccessible and m.items.Count()=2 and m.searchQuery="movie"
     end if
-    return {controlHint:controlHint,editAccessible:editAccessible,initialAction:initialAction,screenVisible:m.searchScreen.visible,controlGeometry:controlGeometry,mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
+    return {queries:m.global.fixtureQueries,controlHint:controlHint,editAccessible:editAccessible,initialAction:initialAction,screenVisible:m.searchScreen.visible,controlGeometry:controlGeometry,mode:mode,state:m.gridState,page:m.searchPage,query:m.searchQuery,items:m.items,renderedIds:m.renderedIds,partial:m.searchPartialPageAdvanced,failedPage:m.searchPageFailed,taskRetired:m.searchTask=invalid,dialogRetired:m.searchDlg=invalid,children:m.top.GetChildCount(),allocated:m.global.fixtureTask<>invalid,stopped:stopped}
 end function
 
 function HistorySearchSuggestions() as Object

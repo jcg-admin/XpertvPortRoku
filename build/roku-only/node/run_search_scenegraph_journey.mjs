@@ -21,7 +21,7 @@ const home=collect("components/HomeScreen/HomeScreen.brs",[
  .replace("scene.dialog = dlg",'if m.global.fixtureMode <> "rejected-presentation" then scene.dialog = dlg'));
 const catalog=collect("components/HomeScreen/SearchCatalog.brs",[
  "SearchViewContextChanged","RetireSearchTask","TakeOwnedSearchTask","RunSearch","LoadSearchPage",
- "OnSearchResp","ResolveSearchPageAdmission","AppendSearchRows","OnSearchErr","FinishSearchPageFailure",
+ "OnSearchResp","RequestMoreSearchResults","ResolveSearchPageAdmission","AppendSearchRows","OnSearchErr","FinishSearchPageFailure",
  "SearchRowKey","MergeSearchPageRows","SearchTypeFilterValue","SearchTypeFilterIndex","RenderSearchTypeTabs","HandleSearchTypeKey"
 ]);
 const helpers=[
@@ -113,11 +113,40 @@ end function
  payload=ParseJson(m.top.body)
  expected="movie"
  if m.global.fixtureMode="accent-query" then expected="PELÍCULA Ágil"
- if payload=invalid or payload.query<>expected or payload.page<>1 or m.top.url<>"https://fixture.invalid/api/search-fixture" or m.top.urls.Count()<>1
+ mode=m.global.fixtureMode
+ requests=m.global.fixtureQueries
+ if Left(mode,5)="fold-"
+    expected="PELÍCULA Ágil"
+    if requests.Count()>0 then expected="pelicula agil"
+    if mode="fold-same" then expected="movie"
+ end if
+ expectedPage=1
+ if mode="fold-page" and requests.Count()=2 then expectedPage=2
+ if payload=invalid or payload.query<>expected or payload.page<>expectedPage or m.top.url<>"https://fixture.invalid/api/search-fixture" or m.top.urls.Count()<>1
     m.top.error="fixture-invalid-request"
     return
  end if
- mode=m.global.fixtureMode
+ requests.Push(payload.query)
+ m.global.fixtureQueries=requests
+ if mode="fold-error"
+    m.top.error="offline"
+    return
+ end if
+ if Left(mode,5)="fold-"
+    if mode="fold-retired" then return
+    if mode="fold-locked"
+       m.top.rawResp=FormatJson({returnCode:"0",data:{resourceResult:{resourceList:[{contentId:"locked",name:"Locked",isLock:true}]},seriesResult:{seriesList:[]}}})
+    else if mode="fold-partial"
+       m.top.rawResp=FixtureResponse("partial")
+    else if mode="fold-missing"
+       m.top.rawResp=FixtureResponse("empty")
+    else if mode="fold-empty" or mode="fold-same" or requests.Count()=1 or expectedPage=2
+       m.top.rawResp=FormatJson({returnCode:"0",data:{resourceResult:{resourceList:[]},seriesResult:{seriesList:[]}}})
+    else
+       m.top.rawResp=FixtureResponse("valid")
+    end if
+    return
+ end if
  if mode="retired" then return
  if mode="error"
     m.top.error="offline"
@@ -127,7 +156,7 @@ end function
 end sub
 `);
  write("source/Main.brs",`sub Main()
- for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query"]
+ for each mode in ["valid","partial","error","retired","cancel","stale-dialog","numeric","empty","missing","boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"]
     scene=CreateObject("roSGNode","Scene")
     home=scene.CreateChild("HomeProbe")
     print "RESULT " ; FormatJson(home.CallFunc("ExecuteSearch",scene,mode))
@@ -138,10 +167,17 @@ end sub
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
  assert.equal(result.stderr,"");
  const rows=result.stdout.split("\n").filter(line=>line.startsWith("RESULT ")).map(line=>JSON.parse(line.slice(7)));
- assert.equal(rows.length,17,result.stdout);
- for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
+ assert.equal(rows.length,26,result.stdout);
+ for(const row of rows.filter(row=>["boxed","invalid-buttons","detached-keyboard","rejected-presentation","foreign-modal","event-no-data","wrong-close-field","accent-query","fold-found","fold-empty","fold-partial","fold-missing","fold-error","fold-page","fold-retired","fold-locked","fold-same"].includes(row.mode))) console.log("KEYBOARD "+row.mode+": "+JSON.stringify({failed:row.failed,state:row.state,allocated:row.allocated,dialogRetired:row.dialogRetired,taskRetired:row.taskRetired}));
  for(const row of rows){
    assert.equal(row.failed,undefined);
+   if(row.mode.startsWith("fold-")) {
+      const expected=[row.mode==="fold-same"?"movie":"PELÍCULA Ágil"];
+      if(["fold-found","fold-empty","fold-page"].includes(row.mode)) expected.push("pelicula agil");
+      if(row.mode==="fold-page") expected.push("pelicula agil");
+      assert.deepEqual(row.queries,expected,row.mode);
+      assert.equal(row.query,expected[0]);
+   }
    assert.equal(row.dialogRetired,true,row.mode);
    assert.equal(row.taskRetired,true,row.mode);
    assert.equal(row.children,3,row.mode);
@@ -153,20 +189,20 @@ end sub
      assert.equal(row.state,"ready");assert.equal(row.page,1);
      assert.deepEqual(row.renderedIds,[42,2147483649]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
-   }else if(row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
-     assert.equal(row.state,"ready");assert.equal(row.page,1);
+   }else if(row.mode==="valid"||row.mode==="boxed"||row.mode==="event-no-data"||row.mode==="wrong-close-field"||row.mode==="accent-query"||row.mode==="fold-found"||row.mode==="fold-page"||(row.mode==="detached-keyboard"||row.mode==="rejected-presentation"||row.mode==="foreign-modal")){
+     assert.equal(row.state,"ready");assert.equal(row.page,row.mode==="fold-page"?2:1);
      assert.deepEqual(row.renderedIds,["movie-one","series-one"]);
      assert.equal(row.failedPage,false);assert.equal(row.partial,false);
      if(row.mode==="accent-query") {assert.equal(row.query,"PELÍCULA Ágil"); assert.equal(row.items[0].name,"Película Ágil");assert.equal(row.items[1].cover,"https://fixture.invalid/series.jpg");}
-   }else if(row.mode==="partial"){
+   }else if(["partial","fold-partial"].includes(row.mode)){
      assert.deepEqual(row.renderedIds,["movie-one"]);
      assert.equal(row.page,0);assert.equal(row.failedPage,true);assert.equal(row.partial,true);
    }else{
      assert.deepEqual(row.renderedIds,[]);
-     assert.equal(row.state,["error","missing"].includes(row.mode)?"error":row.mode==="retired"?"loading":"empty");
+     assert.equal(row.state,["error","missing","fold-error"].includes(row.mode)?"error":["retired","fold-retired"].includes(row.mode)?"loading":"empty");
    }
    assert.equal(row.allocated,!["cancel","stale-dialog","invalid-buttons"].includes(row.mode));
-   if(row.mode==="retired") assert.equal(row.stopped,true);
+   if(["retired","fold-retired"].includes(row.mode)) assert.equal(row.stopped,true);
    console.log("PASS SceneGraph search "+row.mode);
  }
  const expectedHints={error:"OK para reintentar la búsqueda",missing:"OK para reintentar la búsqueda",empty:"Edita la búsqueda o cambia el filtro",retired:"Buscando títulos…"};
