@@ -787,7 +787,7 @@ sub ExerciseHomeOverview()
       {_historyScope:scope,_historyKind:"vod",contentId:"other",name:"Other"},
       {_historyScope:scope,_historyKind:"live",_historyLiveConfirmed:true,channelCode:"a",name:"Canal A",_historyColumnId:7},
       {_historyScope:scope,_historyKind:"live",channelCode:"attempt",name:"Attempt",_historyColumnId:7}]
-    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90},{scope:scope,contentId:"other",seriesId:"",position:45}]
+    m.fixtureProgress=[{scope:scope,contentId:"chapter",seriesId:"season",position:90,duration:180},{scope:scope,contentId:"other",seriesId:"",position:45}]
     LoadCategoriesForSection()
     overview=IsHomeShelf("overview")
     check_value("Home starts with actual overview when multiple real rows exist",true,overview)
@@ -811,6 +811,20 @@ sub ExerciseHomeOverview()
         if heroArtwork<>invalid then heroValid=heroArtwork.width=400 and heroArtwork.height=160
         check_value("Home hero uses panorama artwork within the presentation band",true,heroValid)
         check_value("Home hero reserves its band before actionable rows",true,m.gridArea.children[1].translation[1]>=468 and OverviewVisibleFrameCount(m.gridArea)=1)
+        bars=[]
+        for each group in m.gridArea.children
+            for each tile in group.children
+                if tile.kind="Group"
+                    for each visual in tile.children
+                        if visual.id="homeOverviewProgressFill" then bars.Push(visual)
+                    end for
+                end if
+            end for
+        end for
+        check_value("Only the exact unfinished record with known duration shows progress",1,bars.Count())
+        half=false
+        if bars.Count()=1 then half=bars[0].width=Int(TILE_W()/2) and bars[0].translation[1]=CH_TILE_H()-6
+        check_value("Confirmed 90 of 180 seconds renders a half-width bounded progress bar",true,half)
     end if
     valid=false
     if overview
