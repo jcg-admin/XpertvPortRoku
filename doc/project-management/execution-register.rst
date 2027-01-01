@@ -3174,3 +3174,11 @@ histórico 362/362 son poblaciones distintas. El SHA-256 del ZIP es
 No hubo publicación Git, instalación, aceptación física ni liberación.
 El siguiente corte conserva estos resultados y agrega el control de
 acciones manuales de pistas ante un contexto técnico retirado.
+
+Retiro de ficha y continuidad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El siguiente incremento conserva el dueño de la ficha y comprueba el
+orden de los avisos del reproductor. La revisión independiente debe
+confirmar tanto el retiro como el retorno válido antes de construir.
+No implica aceptación física ni autorización de publicación.

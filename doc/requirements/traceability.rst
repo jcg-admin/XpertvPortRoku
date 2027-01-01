@@ -4809,3 +4809,13 @@ pública PASS, Roku local PASS (316 fases), replay 362/362 separado y
 doble construcción privada idéntica. El SHA-256 del ZIP es
 0d07b671f629401230dc0fadc4dd472f9a25a02e8c6741727140263c105d2477.
 La cualificación física continúa pendiente; no se concede aceptación.
+
+Retiro de ficha ante cambio de contexto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+59f0c0c6 centraliza la propiedad técnica de la ficha retenida. El aviso
+de estado 47a84dc8 también comprueba ese contexto antes de cerrar:
+una ficha retirada no se vuelve a mostrar ni confirma progreso. Si el
+contexto continúa vigente se conserva el retorno normal. GREEN 27/27 y
+29/29 corresponden a recorridos distintos. La validación física queda
+pendiente; no se modifica el candidato anterior.
