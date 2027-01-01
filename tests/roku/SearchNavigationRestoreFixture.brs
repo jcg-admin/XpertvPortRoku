@@ -84,6 +84,7 @@ sub PrepareSearch()
     m.NAV = [{id:"search",label:"Buscar"},{id:"settings",label:"Ajustes"}]
     m.navIdx = 0 : m.navCursor = 0 : m.section = "search" : m.region = "grid"
     m.searchQuery = "owned query" : m.lastSearch = m.searchQuery
+    m.searchAlternateQuery = invalid
     m.searchViewCatalogContext = CurrentPortalCatalogContext()
     m.searchViewScope = m.scope
     m.searchViewScopeBound = true
@@ -112,8 +113,11 @@ sub Main()
         return
     end if
     PrepareSearch()
+    m.searchQuery = "Owned query" : m.lastSearch = m.searchQuery
+    m.searchAlternateQuery = "owned query"
     task = m.searchTask
     SetSection(1)
+    m.searchAlternateQuery = invalid
     check_value("Leaving search retires active page owner", true,task.control = "STOP" and task.detached = 2)
     legacyRows=ParseJson(m.searchSnapshot.rowsJson)
     legacyRows.Push({contentId:"bad-scalar",_searchResultKind:"resourceList",restricted:"unknown"})
@@ -121,12 +125,12 @@ sub Main()
     m.searchSnapshot.rowsJson=FormatJson(legacyRows)
     m.navCursor = 0
     EnterContent()
-    check_value("Returning restores query without opening a new keyboard", true,m.navIdx = 0 and m.searchQuery = "owned query" and m.keyboards = 0)
+    check_value("Returning restores query without opening a new keyboard", true,m.navIdx = 0 and m.searchQuery = "Owned query" and m.searchAlternateQuery = "owned query" and m.keyboards = 0)
     check_value("Returning restores admitted rows and exact result kind", true,m.items.Count() = 3 and m.gridIdx = 2 and m.items[m.gridIdx]._searchResultKind = "seriesList")
     check_value("Cancelled later page remains an explicit retry", true,m.searchPage = 2 and m.searchPageFailed = true and m.searchTask = invalid)
     check_value("Restoration does not issue provider requests", 0,m.requests.Count())
     if m.navIdx = 0 then RequestMoreSearchResults()
-    check_value("Only explicit retry requests the cancelled page", true,m.requests.Count() = 1 and m.requests[0].op = "search" and m.requests[0].args.page = 3)
+    check_value("Only explicit retry requests the cancelled page", true,m.requests.Count() = 1 and m.requests[0].op = "search" and m.requests[0].args.page = 3 and m.requests[0].args.value = "owned query")
     PrepareSearch()
     SetSection(1)
     m.scope = "v1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
