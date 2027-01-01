@@ -513,3 +513,54 @@ sub CheckHistoryArtworkOuterPresentation()
         end if
     end for
 end sub
+
+sub CheckHistoryArtworkParentPair()
+    VodHistorySetup(true)
+    first=m.rawItems[0]
+    second=ParseJson(FormatJson(first))
+    second._historySeriesContentId="other-parent"
+    m.rawItems.Push(second)
+    m.items.Append([second])
+    StartHistoryArtworkHydration()
+    started=m.requests.Count()=1
+    check_value("Distinct explicit episode parents admit a bounded artwork request",true,started)
+    if started
+        uri="https://fixture.invalid/first.jpg?sig=synthetic"
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:{contentId:"title",seasonId:"parent",posterUrl:uri}}))
+    end if
+    check_value("Exact parent response decorates only its own episode",true,first.posterUrl="https://fixture.invalid/first.jpg?sig=synthetic" and second.posterUrl=invalid)
+    if m.requests.Count()=2
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[1],{assetData:{contentId:"title",seasonId:"parent",posterUrl:"https://fixture.invalid/wrong.jpg"}}))
+    end if
+    check_value("Other parent request cannot borrow verified sibling artwork",true,m.requests.Count()=2 and second.posterUrl=invalid and first.posterUrl="https://fixture.invalid/first.jpg?sig=synthetic")
+    check_value("Signed episode artwork remains absent from durable descriptor",invalid,ProjectHistoryDescriptor(first,"vod",m.scope).posterUrl)
+    RetireHistoryArtwork()
+    check_value("Retirement and descriptor preserve transient-only artwork",true,first.posterUrl=invalid and second.posterUrl=invalid)
+
+    VodHistorySetup(true)
+    first=m.rawItems[0]
+    second=ParseJson(FormatJson(first))
+    second._historySeriesContentId="other-parent"
+    m.rawItems.Push(second)
+    StartHistoryArtworkHydration()
+    if m.requests.Count()=1
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],{assetData:{contentId:"title",seasonId:"parent",posterUrl:"https://fixture.invalid/first.jpg?sig=synthetic"}}))
+    end if
+    if m.requests.Count()=2
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[1],{assetData:{contentId:"title",seasonId:"other-parent",posterUrl:"https://fixture.invalid/second.jpg?sig=synthetic"}}))
+    end if
+    check_value("Both explicit parent responses can independently decorate their episodes",true,m.requests.Count()=2 and first.posterUrl="https://fixture.invalid/first.jpg?sig=synthetic" and second.posterUrl="https://fixture.invalid/second.jpg?sig=synthetic")
+
+    for each mode in ["duplicate","unknown-parent","movie-alias"]
+        VodHistorySetup(true)
+        second=ParseJson(FormatJson(m.rawItems[0]))
+        if mode="unknown-parent" then second.Delete("_historySeriesContentId")
+        if mode="movie-alias"
+            second._historySeriesMode=false
+            second.Delete("_historySeriesContentId")
+        end if
+        m.rawItems.Push(second)
+        StartHistoryArtworkHydration()
+        check_value("Ambiguous shared episode ID rejects artwork request: "+mode,0,m.requests.Count())
+    end for
+end sub
