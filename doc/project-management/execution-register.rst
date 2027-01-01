@@ -3195,3 +3195,12 @@ conservan; no hubo publicación Git ni instalación.
 El siguiente corte corrige la retención y el retiro de ficha ante cambios
 de contexto. La revisión de la frontera de avisos fue independiente.
 La cualificación física, aceptación y promoción siguen pendientes.
+
+Relacionados de ficha
+~~~~~~~~~~~~~~~~~~~~
+
+Catalog/UX incorporó una fila acotada por género explícito de la página
+vigente. No se inventan recomendaciones, imágenes ni consultas nuevas.
+El control de tipos rechaza metadatos malformados; la fila conserva foco,
+apertura y retorno. Build registra su modo dirigido y Calidad revisa la
+frontera de propiedad. La cualificación física permanece pendiente.

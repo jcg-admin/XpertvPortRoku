@@ -4529,7 +4529,7 @@ Los ejecutores dirigidos están en build/roku-only/node/.
      - PARTIALLY_IMPLEMENTED
      - run_vod_detail_title cinematic-movie; run_vod_detail_title detail-favorites
      - 8a8f4392: cine 26/26; 0c45e952: foco de favorito 16/16
-     - No hay relación de títulos acreditada para recomendados; verificar mini y composición en Roku
+     - Fila por género sólo con catálogo vigente; comprobar composición y navegación en Roku
      - Información izquierda, arte/video derecho, título y metadatos reales, sinopsis, acciones y retorno coherentes.
    * - 7. Serie y episodios · SER-01/02
      - P0
@@ -4663,7 +4663,7 @@ realiza una comparación física de píxeles.
    * - Ficha de película
      - Información/acciones izquierda, imagen o video 16:9 derecha, relacionados debajo
      - Distribución 832×468 derecha y acciones visibles
-     - Falta fuente de relacionados vinculada al título; comprobar apertura y retorno del video.
+     - Relacionados por género sólo si hay catálogo vigente; comprobar apertura y retorno del video.
      - run_vod_detail_title cinematic-movie
    * - Ficha de serie
      - Información y continuar a la izquierda; panorama a la derecha
@@ -4834,3 +4834,18 @@ La revisión independiente del delta 47a84dc8 reprodujo el orden de avisos
 de estado y pausa: RED 28/1, GREEN 29/29. Los 250 controles vecinos se
 ejecutaron por separado. El corte 7748515d pasó cinco recorridos dirigidos;
 no equivale a cualificación física del renderer ni del mando.
+
+Películas relacionadas por género
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La fila identifica explícitamente títulos del mismo género, no una
+recomendación personalizada. Sólo usa películas públicas, visibles y
+sin ambigüedad de la página de catálogo activa, con identidad y género
+coincidentes con su caché verificada. Sin esos datos no muestra la fila.
+No solicita portadas ni añade llamadas de red. El foco entra desde las
+acciones de ficha; OK abre la ficha y Atrás restaura la selección.
+La composición y el mando se deben verificar físicamente.
+
+El modo related-movies verifica navegación, aislamiento, geometría y
+tipos de metadatos. La revisión independiente comprueba además valores
+estructurados malformados sin aceptar identidades ambiguas.

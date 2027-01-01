@@ -217,3 +217,15 @@ propiedad con dobles; no verifican acceso al proveedor real, rendimiento
 ni resolución física. No se atribuye a los ejemplos externos ninguna
 implementación adicional: la lista de referencias ``.sources.md`` no
 pudo recuperarse (HTTP 403), por lo que no se acredita su lectura íntegra.
+
+Fila contextual de películas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+VodRelatedMovies limita la fila de ficha a títulos reales del mismo
+género dentro de la página de catálogo actual. Verifica identidad,
+restricciones y contexto antes de presentar o abrir. No constituye
+personalización ni infiere portadas. La fila no aparece si no existe
+una coincidencia verificable. Mantiene foco explícito y usa la ruta
+normal de ficha para regresar al catálogo. Los límites visuales de
+la banda se verifican localmente; el mando y la pantalla Roku quedan
+pendientes de cualificación física.
