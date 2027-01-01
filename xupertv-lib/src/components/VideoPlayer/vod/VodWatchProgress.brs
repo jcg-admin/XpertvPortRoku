@@ -76,10 +76,12 @@ function CurrentVodTrackOwner() as Dynamic
     if m.bridgeTask <> invalid or m.playingBridge = true or m.bridgeUsed = true then return invalid
     scope = m.vodWatchAttemptScope
     if not IsWatchScope(scope) or scope <> CurrentWatchScope() then return invalid
+    context = m.vodPlaybackCatalogContext
+    if context = invalid or context <> CurrentPortalCatalogContext() then return invalid
     if not IsWatchProgressId(m.top.vodContentId,false) or not IsWatchProgressId(m.top.vodSeriesContentId,true) then return invalid
     if m.rendererVodTitle <> m.top.vodContentId or m.rendererVodSeries <> m.top.vodSeriesContentId then return invalid
     if m.vodGen = invalid or m.audioMenuPlaybackSerial = invalid then return invalid
-    return {scope:scope,contentId:m.top.vodContentId,seriesId:m.top.vodSeriesContentId,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial}
+    return {scope:scope,catalogContext:context,contentId:m.top.vodContentId,seriesId:m.top.vodSeriesContentId,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial}
 end function
 
 function ReadOwnedVodTrackRecord(owner as Object) as Dynamic
@@ -91,7 +93,7 @@ function ReadOwnedVodTrackRecord(owner as Object) as Dynamic
             found = record
         end if
     end for
-    if not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return invalid
+    if not SameWatchAttempt(owner,CurrentVodTrackOwner()) or owner.catalogContext <> m.vodPlaybackCatalogContext then return invalid
     return found
 end function
 
@@ -104,7 +106,7 @@ sub CaptureVodWatchTracks(progress as Object)
     if not SameWatchAttempt(progress,owner) then return
     audio = m.nativeAudioPreference
     if audio <> invalid and audio.confirmed = true
-        if SameWatchAttempt(audio,owner) and m.currentAudioTrackHasNoticeEpoch = true and m.audioTracksHaveNoticeEpoch = true
+        if SameWatchAttempt(audio,owner) and audio.catalogContext = owner.catalogContext and m.currentAudioTrackHasNoticeEpoch = true and m.audioTracksHaveNoticeEpoch = true
             if NativeAudioFieldText(m.video.audioTrack) = audio.trackId and NativeAudioFieldText(m.video.currentAudioTrack) = audio.trackId
                 tracks = m.video.availableAudioTracks
                 if Type(tracks) = "roArray"
@@ -124,7 +126,7 @@ sub CaptureVodWatchTracks(progress as Object)
     if m.subLangIdx <> -1
         external = m.externalSubtitleRequest
         if external <> invalid and external.ready = true and m.srtTask = invalid
-            if SameWatchAttempt(external,owner) and OwnsExternalSubtitleResource(external)
+            if SameWatchAttempt(external,owner) and external.catalogContext = owner.catalogContext and OwnsExternalSubtitleResource(external)
                 if Type(m.subCues) = "roArray" and m.video.globalCaptionMode = "Off"
                     if m.subCues.Count() > 0 and UniqueExternalSubtitleLanguageIndex(external.language) = m.subLangIdx
                         progress.subtitleMode = "external"
@@ -140,11 +142,11 @@ sub CaptureVodWatchTracks(progress as Object)
     if mode = "Off"
         manual = m.nativeCaptionManualOwner
         if manual <> invalid and manual.kind = "off" and m.captionOffRequested = true
-            if SameWatchAttempt(manual,owner) and m.video.subtitleTrack = "" then progress.subtitleMode = "off"
+            if SameWatchAttempt(manual,owner) and manual.catalogContext = owner.catalogContext and m.video.subtitleTrack = "" then progress.subtitleMode = "off"
         end if
     else if mode = "On" or mode = "Instant replay" or mode = "When mute"
         if caption <> invalid and caption.confirmed = true
-            if SameWatchAttempt(caption,owner) and m.currentSubtitleTrackHasNoticeEpoch = true and m.availableSubtitleTracksHasNoticeEpoch = true
+            if SameWatchAttempt(caption,owner) and caption.catalogContext = owner.catalogContext and m.currentSubtitleTrackHasNoticeEpoch = true and m.availableSubtitleTracksHasNoticeEpoch = true
                 if CaptionFieldText(m.video.subtitleTrack) = caption.trackId and CaptionFieldText(m.video.currentSubtitleTrack) = caption.trackId
                     tracks = m.video.availableSubtitleTracks
                     if Type(tracks) = "roArray"

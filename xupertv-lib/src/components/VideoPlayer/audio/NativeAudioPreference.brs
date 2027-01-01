@@ -2,6 +2,9 @@ sub OnCurrentAudioTrack(event as Object)
     if m.osdMode <> "vod" and m.osdMode <> "live" then return
     if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return
     if m.osdMode = "vod"
+        if m.vodPlaybackCatalogContext <> invalid
+            if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+        end if
         state = m.vodPlaybackState
         if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
@@ -54,6 +57,9 @@ end sub
 sub OnAvailableAudioTracks(event as Object)
     if m.osdMode = "live" and m.acceptLiveVideoEvents = false then return
     if m.osdMode = "vod"
+        if m.vodPlaybackCatalogContext <> invalid
+            if m.vodPlaybackCatalogContext <> CurrentPortalCatalogContext() then return
+        end if
         state = m.vodPlaybackState
         if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
@@ -272,7 +278,7 @@ sub RememberNativeAudioRequest(requested as String)
     if matches <> 1 or language = "" then return
     m.nativeAudioPreference = {generation:m.vodGen, contentId:m.top.vodContentId,
         seriesId:m.top.vodSeriesContentId, attempt:m.audioMenuPlaybackSerial,
-        trackId:requested, language:language, confirmed:false, scope:m.vodWatchAttemptScope}
+        trackId:requested, language:language, confirmed:false, scope:m.vodWatchAttemptScope, catalogContext:m.vodPlaybackCatalogContext}
     ConfirmNativeAudioPreference()
 end sub
 
@@ -281,6 +287,9 @@ function OwnsNativeAudioPreference(preference as Object) as Boolean
     if m.top.vodContentId = invalid or m.top.vodContentId = "" then return false
     if preference.scope <> invalid
         if preference.scope <> m.vodWatchAttemptScope or preference.scope <> CurrentWatchScope() then return false
+    end if
+    if preference.catalogContext <> invalid
+        if preference.catalogContext <> m.vodPlaybackCatalogContext or preference.catalogContext <> CurrentPortalCatalogContext() then return false
     end if
     return preference.generation = m.vodGen and preference.contentId = m.top.vodContentId and preference.seriesId = m.top.vodSeriesContentId
 end function
@@ -365,7 +374,7 @@ sub RestoreDurableNativeAudioPreference()
     for each track in tracks
         if NativeAudioTrackId(track) = candidate then count += 1
     end for
-    if count <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    if count <> 1 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) or owner.catalogContext <> m.vodPlaybackCatalogContext then return
     owner.trackId = candidate
     owner.language = record.audioLanguage
     owner.confirmed = false

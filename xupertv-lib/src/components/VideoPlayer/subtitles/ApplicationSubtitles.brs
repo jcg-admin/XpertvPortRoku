@@ -374,6 +374,7 @@ end sub
 function OwnsExternalSubtitleResource(owner as Object) as Boolean
     if owner = invalid or m.osdMode <> "vod" or m.top = invalid then return false
     if owner.scope <> m.vodWatchAttemptScope or owner.scope <> CurrentWatchScope() then return false
+    if owner.catalogContext = invalid or owner.catalogContext <> m.vodPlaybackCatalogContext or owner.catalogContext <> CurrentPortalCatalogContext() then return false
     if owner.generation <> m.vodGen or owner.contentId <> m.top.vodContentId or owner.seriesId <> m.top.vodSeriesContentId then return false
     if Type(m.vodSubs) <> "roArray" or m.subLangIdx < 0 then return false
     if m.subLangIdx >= m.vodSubs.Count() then return false
@@ -398,7 +399,7 @@ sub RestoreDurableExternalSubtitlePreference(confirmed as Object)
     record = ReadOwnedVodTrackRecord(owner)
     if record = invalid or record.subtitleMode <> "external" then return
     candidate = UniqueExternalSubtitleLanguageIndex(record.subtitleLanguage)
-    if candidate < 0 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) then return
+    if candidate < 0 or not SameWatchAttempt(owner,CurrentVodTrackOwner()) or owner.catalogContext <> m.vodPlaybackCatalogContext then return
     m.subLangIdx = candidate
     LoadSub(m.vodSubs[candidate].url,true)
 end sub

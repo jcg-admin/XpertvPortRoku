@@ -24,7 +24,7 @@ try {
    fixture,readFileSync(new URL("../../../tests/roku/check_value.brs",import.meta.url),"utf8")].join("\n"));
  const result=runDirectedBrs(brs,["-r",root,entry],{encoding:"utf8",timeout:20000});
  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
- console.log(result.stdout);assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length,35);
+ console.log(result.stdout);assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length,41);
  assert.ok(!result.stdout.includes("FAIL {"));
  assert.ok(result.stdout.includes("FAILURES= 0")||result.stdout.includes("FAILURES=0"));
 }finally{rmSync(root,{recursive:true,force:true});}
