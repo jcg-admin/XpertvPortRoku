@@ -303,11 +303,16 @@ sub OnVodContentSet(event as Object)
     ClearPlaybackError()
     m.acceptLiveVideoEvents = false
     m.liveSourceObservedLoad = false
+    ' Revocar el origen anterior antes de STOP; Portal aún no instaló otro.
+    m.osdMode = "vod"
+    m.vodSourceInstalled = false
+    m.vodIgnoreTerminal = true
+    m.top.stateGeneration = m.liveGen
+    m.top.state = "loading"
     if m.video <> invalid
         m.video.control = "stop"
         m.video.content = invalid
     end if
-    m.osdMode = "vod"
     m.pendingVodSeek = 0
     m.vodRetrySeek = invalid
     if retryPosition > 0 then m.vodRetrySeek = { generation:m.vodGen, position:retryPosition }
