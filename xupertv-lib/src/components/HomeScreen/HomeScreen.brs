@@ -3073,6 +3073,7 @@ sub ClearGridArea()
     m.tileGridSignature = ""
     m.homeOverviewRenderStamp = invalid
     m.homeOverviewRendered = invalid
+    m.homeOverviewHeroFrame = invalid
 end sub
 function HasActiveLivePreview() as Boolean
     return m.player <> invalid and m.player.visible and SafeStr(m.player.channelCode) <> ""

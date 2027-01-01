@@ -37,7 +37,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), phase==="partial-red"?[...Array(3).fill("PASS"),"FAIL","FAIL","PASS","PASS",...Array(6).fill("PASS")]:phase==="favorite-overlap-red"?[...Array(13).fill("PASS"),"FAIL","FAIL","FAIL","PASS","FAIL","PASS","PASS","PASS","PASS"]:phase==="favorite-advisory-red"?[...Array(15).fill("PASS"),"FAIL",...Array(6).fill("PASS")]:Array(favoriteIcons?27:22).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), phase==="partial-red"?[...Array(3).fill("PASS"),"FAIL","FAIL","PASS","PASS",...Array(6).fill("PASS")]:phase==="favorite-overlap-red"?[...Array(13).fill("PASS"),"FAIL","FAIL","FAIL","PASS","FAIL","PASS","PASS","PASS","PASS"]:phase==="favorite-advisory-red"?[...Array(15).fill("PASS"),"FAIL",...Array(6).fill("PASS")]:Array(favoriteIcons?28:22).fill("PASS"));
   assert.match(result.stdout, phase==="favorite-overlap-red"?/^FAILURES= 4\s*$/m:phase==="favorite-advisory-red"?/^FAILURES= 1\s*$/m:phase==="partial-red"?/^FAILURES= 2\s*$/m:/^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive: true, force: true});
