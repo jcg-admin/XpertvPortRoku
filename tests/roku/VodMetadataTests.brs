@@ -36,9 +36,23 @@ sub VerifyCodecBadgeClaims()
     m.tagText = []
     item = {codec:"H.264/AVC", audio:"AAC", duration:"01:52:00", year:"2024", genres:["Drama", "Comedia"]}
     AddVodTechnicalTags({}, item, invalid, 0, 0)
-    check_value("Detail does not repeat duration from technical badges", "2024  ·  Drama · Comedia", VodSecondaryLine(item, invalid))
+    check_value("Secondary metadata preserves year and genres without duplicate duration", "2024  ·  Drama · Comedia", VodSecondaryLine(item, invalid))
     check_value("An AVC declaration does not promise that playback works", "H.264/AVC · Códec indicado", m.tagText[0])
-    check_value("Audio and duration stay visible as details", "AAC:01:52:00", m.tagText[1] + ":" + m.tagText[2])
+    check_value("Audio remains technical while explicit movie duration is projected separately", true, FormatJson(m.tagText)=FormatJson(["H.264/AVC · Códec indicado","AAC"]) and VodExplicitDurationLabel(invalid,item)="01:52:00")
+    check_value("Opaque numeric movie duration is omitted", "", VodExplicitDurationLabel({duration:112},invalid))
+    check_value("Opaque string movie duration is omitted", "", VodExplicitDurationLabel({duration:"112"},invalid))
+    check_value("Out of range movie duration is omitted", "", VodExplicitDurationLabel({duration:"01:60:00"},invalid))
+    check_value("Malformed and zero durations are omitted", "", VodExplicitDurationLabel({duration:"xx:52:00"},{duration:"00:00"}))
+    check_value("Explicit minute and second fallback remains available", "52:03", VodExplicitDurationLabel({duration:"112"},{duration:"52:03"}))
+    m.tagText = []
+    m.vodDetailMode = "episode"
+    AddVodTechnicalTags({}, item, invalid, 0, 0)
+    episode = FormatJson(m.tagText)
+    m.tagText = []
+    m.vodDetailMode = "series"
+    AddVodTechnicalTags({}, item, invalid, 0, 0)
+    check_value("Episode and series preserve their existing technical duration label", true, episode=FormatJson(["H.264/AVC · Códec indicado","AAC","01:52:00"]) and FormatJson(m.tagText)=episode)
+    m.vodDetailMode = "movie"
     m.tagText = []
     AddVodTechnicalTags({}, {codec:"H.265/HEVC"}, invalid, 0, 0)
     check_value("Explicit hardware rejection refers to the device, not a Roku product family", "H.265/HEVC · No admitido en este Roku", m.tagText[0])

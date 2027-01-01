@@ -35,6 +35,7 @@ if (genre || malformed || phase === "codec-badge") {
 program.push(`function CheckGenreLabels() as Boolean\nreturn ${genre}\nend function`, `function CheckMalformedGenre() as Boolean\nreturn ${malformed}\nend function`);
 if (phase === "codec-badge") {
   program.push(routine(home + ".brs", "AddVodTechnicalTags"));
+  program.push(routine(projection, "VodExplicitDurationLabel"));
   program.push(routine("roku:/source/HardwareCapabilities.brs", "Hardware_CodecSupported"));
   program.push("function CheckCodecBadges() as Boolean\nreturn true\nend function");
 } else {
@@ -58,7 +59,7 @@ try {
   } else {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
-    assert.deepEqual(outcomes, phase === "genre-red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","PASS","FAIL"] : phase === "genre-malformed-fallback-red" ? [...Array(11).fill("PASS"), "FAIL"] : Array(phase === "codec-badge" || genre ? 14 : malformed ? 12 : 8).fill("PASS"));
+    assert.deepEqual(outcomes, phase === "genre-red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","PASS","FAIL"] : phase === "genre-malformed-fallback-red" ? [...Array(11).fill("PASS"), "FAIL"] : Array(phase === "codec-badge" ? 20 : genre ? 14 : malformed ? 12 : 8).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive: true, force: true});
