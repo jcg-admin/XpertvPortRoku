@@ -118,5 +118,13 @@ sub Main()
     m.labels[1].visible = false
     onKeyEvent("right",true)
     check_value("A retired action cannot regain focus", true, m.idx = 0 and m.activations = 1)
+    if IncludeMainRailTests()
+        m.top.action=""
+        onKeyEvent("left",true)
+        check_value("Left from action returns to settings category first",true,not m.settingsInActions and m.top.action="")
+        check_value("Left from category requests return to the existing main rail",true,onKeyEvent("left",true) and m.top.action="close")
+        m.top.action="" : m.confirmDlg={owner:"confirm"}
+        check_value("Left cannot close Settings over the owning confirmation",true,not onKeyEvent("left",true) and m.top.action="")
+    end if
     print "FAILURES=";m.failures
 end sub
