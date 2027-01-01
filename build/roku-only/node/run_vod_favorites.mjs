@@ -36,6 +36,13 @@ if(home.includes("ProjectLiveFavoriteDescriptor(")) code.push(readFileSync(join(
 const overviewPath=join(source,"components/HomeScreen/HomeOverview.brs");
 if(existsSync(overviewPath)) {
   code.push(readFileSync(overviewPath,"utf8"));
+  if(readFileSync(overviewPath,"utf8").includes("HomeOverviewLiveArtwork(")){
+    const hydration=readFileSync(join(source,"components/HomeScreen/HistoryArtworkHydration.brs"),"utf8");
+    const artwork=readFileSync(join(source,"components/HomeScreen/CatalogPosterArtwork.brs"),"utf8");
+    code.push(...["HomeOverviewLiveArtwork","HistoryArtworkColumnAllowed","HistoryArtworkCandidate","HistoryArtworkSafeUri"].map(n=>routine(hydration,n)));
+    code.push("function HistoryArtworkNow() as Integer\nreturn 1000\nend function");
+    code.push(...["UrlHost","IsSafeArtworkHost"].map(n=>routine(artwork,n)));
+  }
   code.push(...readFileSync(join(source,"source/VisualTheme.brs"),"utf8").split("\n").filter(line=>/^function (GRID_COLS|GRID_GAP|TILE_W|CH_TILE_H|TILE_LABEL_H|THEME_TEXT|THEME_SURFACE|THEME_ACCENT_LT)\(/.test(line)));
 }
 code.push(`function CheckFavoriteStorageLegacyBaseline() as Boolean\nreturn ${phase==="storage-red"}\nend function`,
@@ -84,7 +91,7 @@ if(phase.startsWith("storage-owner-")) {
    assert.deepEqual(marks,phase.endsWith("-red")?["PASS","FAIL","PASS","FAIL","FAIL"]:Array(5).fill("PASS"));
 } else if(overview) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(25).fill("PASS"));
+   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(32).fill("PASS"));
 } else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));
