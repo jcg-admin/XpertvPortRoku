@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green", "mature-recovery-red", "mature-recovery-green", "recovery-captions-red", "missing-rebuffer-red", "buffer-position-red", "buffer-position-green","first-advance-red","first-advance-green", "buffer-correction-red", "buffer-correction-green", "buffer-owner-red", "buffer-owner-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "retry-deadline-red", "retry-deadline-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green", "mature-recovery-red", "mature-recovery-green", "recovery-captions-red", "missing-rebuffer-red", "buffer-position-red", "buffer-position-green","first-advance-red","first-advance-green", "buffer-correction-red", "buffer-correction-green", "buffer-owner-red", "buffer-owner-green", "seek-before-buffer-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -81,7 +81,9 @@ const rewind = phase.startsWith("rewind-zero-");
 parts.push(`function CheckRewindNearStart() as Boolean\nreturn ${rewind}\nend function`);
 const noopRewind = phase.startsWith("noop-rewind-");
 parts.push(`function CheckNoopRewind() as Boolean\nreturn ${noopRewind}\nend function`);
-if (rebuffer || cycle || manual || rewind || noopRewind) parts.push(routine(read("components/VideoPlayer/PlaybackTransportControls.brs"), "SeekBy"));
+const seekBeforeBuffer = phase === "seek-before-buffer-green";
+parts.push(`function CheckSeekBeforeBuffer() as Boolean\nreturn ${seekBeforeBuffer}\nend function`);
+if (seekBeforeBuffer || rebuffer || cycle || manual || rewind || noopRewind) parts.push(routine(read("components/VideoPlayer/PlaybackTransportControls.brs"), "SeekBy"));
 const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
 const queuedOrigin = phase.startsWith("queued-origin-");
@@ -138,6 +140,7 @@ try {
   if (recoveryCaptions) expected.push("PASS",phase === "recovery-captions-red" ? "FAIL" : "PASS","PASS","PASS","PASS");
   if (mature) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS")));
   if (menuProjection) expected.push(phase === "menu-projection-red" ? "FAIL" : "PASS");
+  if (seekBeforeBuffer) expected.push(...Array(8).fill("PASS"));
   if (firstAdvance) expected.push(...(phase.endsWith("-red") ? ["FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS"] : Array(7).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
