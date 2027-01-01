@@ -30,7 +30,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-portal-values-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Local formatting model\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...bodies, ...["PortalValueFormattingTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...bodies, "function CheckJsonControls() as Boolean\nreturn false\nend function", "function CheckJsonRoundTrip() as Boolean\nreturn false\nend function", ...["PortalValueFormattingTests.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL("tests/roku/" + name, repo), "utf8"))].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
