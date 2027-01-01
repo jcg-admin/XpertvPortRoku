@@ -103,9 +103,11 @@ sub Main()
 
     owner = m.gridArea.CreateChild("CatalogStateView")
     m.activeLiveLoadingView = owner
+    if IncludeFavoriteIconStates() then m.homeOverviewHeroFrame = m.gridArea.CreateChild("FocusFrame")
     ClearGridArea()
     check_value("Grid retires the loading component before removing it", true,
                 m.activeLiveLoadingView = invalid and owner.clearState = "clear" and m.gridArea.children.Count() = 0)
+    if IncludeFavoriteIconStates() then check_value("Retiring the grid releases the detached hero focus node",true,m.homeOverviewHeroFrame=invalid)
 
     live = {categoryStatus:"", activePreview:false, canExpandPreview:false, canFavoritePreview:false,
             playingCode:"", previewTitle:"Canal de prueba", previewArtwork:"", isFavorite:false,
