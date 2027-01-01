@@ -140,15 +140,23 @@ end function
 
 function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Object, scope as String) as Dynamic
     if CurrentWatchScope() <> scope or Type(data) <> "roAssociativeArray" then return invalid
+    identityVerified = false
+    parentVerified = false
     if Type(data.assetData) = "roAssociativeArray"
-        if data.contentId <> invalid and HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+        if data.contentId <> invalid
+            if HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+            identityVerified = true
+        end if
         if data.type <> invalid and HistoryDescriptorId(data.type) <> target.itemType then return invalid
         if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
         for each field in ["seasonId","seriesContentId"]
             if data[field] <> invalid
                 outerParent = HistoryDescriptorId(data[field])
                 if outerParent = invalid then return invalid
-                if target.episode and outerParent <> target.parent then return invalid
+                if target.episode
+                    if outerParent <> target.parent then return invalid
+                    parentVerified = true
+                end if
                 if data.assetData[field] <> invalid and HistoryDescriptorId(data.assetData[field]) <> outerParent then return invalid
             end if
         end for
@@ -156,7 +164,11 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
     else if data.assetData <> invalid
         return invalid
     end if
-    if HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+    if data.contentId <> invalid
+        if HistoryDescriptorId(data.contentId) <> target.contentId then return invalid
+        identityVerified = true
+    end if
+    if not identityVerified then return invalid
     if data.type <> invalid and HistoryDescriptorId(data.type) <> target.itemType then return invalid
     if not CatalogRowLocalScopeAllowed(data) or not HasVodSeasonRestrictionShape(data) or IsLocked(data) then return invalid
     if HistoryDescriptorId(row.contentId) <> target.contentId or (row._historySeriesMode=true) <> target.episode then return invalid
@@ -168,14 +180,13 @@ function HistoryVodArtworkCandidate(row as Object, data as Dynamic, target as Ob
     if itemType <> target.itemType then return invalid
     if target.episode
         if HistoryDescriptorId(row._historySeriesContentId) <> target.parent then return invalid
-        verified = false
         for each field in ["seasonId","seriesContentId"]
             if data[field] <> invalid
                 if HistoryDescriptorId(data[field]) <> target.parent then return invalid
-                verified = true
+                parentVerified = true
             end if
         end for
-        if not verified then return invalid
+        if not parentVerified then return invalid
     end if
     return HistoryArtworkSafeUri(data)
 end function

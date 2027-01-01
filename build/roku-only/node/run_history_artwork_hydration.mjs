@@ -48,6 +48,7 @@ const parts=[
  if(["vod-red","vod-green"].includes(phase) && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkOverlay()\n    CheckHistoryArtworkVod()");
  if(phase.startsWith("vod-type-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkOverlay()\n    CheckHistoryArtworkTypeChange()");
  if(phase.startsWith("envelope-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace("    CheckHistoryArtworkOverlay()","    CheckHistoryArtworkOverlay()\n    CheckHistoryArtworkEnvelope()");
+ if(phase.startsWith("owned-envelope-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace(/^sub Main\([^\n]*\)[\s\S]*?^end sub/m,"sub Main()\n    m.failures=0\n    CheckHistoryArtworkOwnedEnvelope()\n    print \"FAILURES=\";m.failures\nend sub");
  if(phase.startsWith("queue-") && name==="HistoryArtworkHydrationFixture.brs") fixture=fixture.replace(/^sub Main\([^\n]*\)[\s\S]*?^end sub/m,"sub Main()\n    m.failures=0\n    CheckHistoryArtworkQueue()\n    print \"FAILURES=\";m.failures\nend sub");
  return fixture;
  }),
@@ -68,6 +69,8 @@ try {
  else if(phase==="vod-type-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,37); assert.doesNotMatch(r.stdout,/^FAIL /m); }
  else if(phase==="envelope-red") { assert.deepEqual([...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label),["Reject foreign Live envelope before image assignment","Reject malformed or conflicting envelope outer-type","Reject malformed or conflicting envelope outer-parent","Reject malformed or conflicting envelope query-control","Reject malformed or conflicting envelope query-del"]); assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,35); }
  else if(phase==="envelope-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,40); assert.doesNotMatch(r.stdout,/^FAIL /m); }
+ else if(phase==="owned-envelope-red") { assert.deepEqual([...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label),["Owned envelope identity and parent outer-id","Owned envelope identity and parent outer-parent"]); assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,6); }
+ else if(phase==="owned-envelope-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,8); assert.doesNotMatch(r.stdout,/^FAIL /m); }
  else if(phase==="queue-red") { assert.equal([...r.stdout.matchAll(/^FAIL /gm)].length,3); assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,0); }
  else if(phase==="queue-green") { assert.equal([...r.stdout.matchAll(/^PASS /gm)].length,3); assert.doesNotMatch(r.stdout,/^FAIL /m); }
  else if(returnCase) { const failures=[...r.stdout.matchAll(/^FAIL (.+)$/gm)].map(row=>JSON.parse(row[1]).label); assert.deepEqual(failures,phase==="return-red"?["Movie Back restores History artwork","Direct Live Back restores History artwork","A second Back after retained detail returns to History"]:[]); assert.equal([...r.stdout.matchAll(/^(PASS|FAIL) /gm)].length,38); }

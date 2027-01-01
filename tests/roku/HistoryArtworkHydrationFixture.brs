@@ -461,3 +461,24 @@ sub CheckHistoryArtworkQueue()
     end for
     check_value("All six distinct Live columns advance past first batch",true,m.requests.Count()=6 and m.rawItems[5].posterUrl<>invalid and m.rawItems[2].posterUrl=invalid)
 end sub
+
+sub CheckHistoryArtworkOwnedEnvelope()
+    for each mode in ["outer-id","outer-parent","both-absent","conflicting-id","conflicting-parent","missing-parent"]
+        episode = mode = "outer-parent" or mode = "conflicting-parent" or mode = "missing-parent"
+        VodHistorySetup(episode)
+        StartHistoryArtworkHydration()
+        uri = "https://fixture.invalid/owned.jpg?sig=synthetic"
+        response = {assetData:{posterUrl:uri}}
+        if mode = "outer-id" or episode then response.contentId = "title"
+        if mode = "outer-parent" or mode = "conflicting-parent" then response.seasonId = "parent"
+        if mode = "conflicting-id"
+            response.contentId = "title"
+            response.assetData.contentId = "different"
+        end if
+        if mode = "conflicting-parent" then response.assetData.seasonId = "different"
+        OnHistoryArtworkResponse(FixtureEvent(m.requests[0],response))
+        accepted = mode = "outer-id" or mode = "outer-parent"
+        check_value("Owned envelope identity and parent "+mode,accepted,m.rawItems[0].posterUrl=uri)
+        if accepted then check_value("Owned envelope signed artwork stays transient "+mode,invalid,ProjectHistoryDescriptor(m.rawItems[0],"vod",m.scope).posterUrl)
+    end for
+end sub
