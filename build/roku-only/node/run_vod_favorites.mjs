@@ -47,6 +47,7 @@ code.push(`function CheckFavoriteStorageLegacyBaseline() as Boolean\nreturn ${ph
  `function CheckOverviewFilter() as Boolean\nreturn ${phase.startsWith("overview-filter-")}\nend function`,
  `function CheckOverviewReads() as Boolean\nreturn ${phase.startsWith("overview-read-")}\nend function`,
  `function CheckOverviewFocus() as Boolean\nreturn ${phase.startsWith("overview-focus-")}\nend function`,
+ `function CheckOverviewHero() as Boolean\nreturn ${phase==="overview-green"}\nend function`,
  `function CheckHomeOverview() as Boolean\nreturn ${phase==="overview-green"||phase==="overview-red"}\nend function`,
  `function CheckDirectLiveKeys() as Boolean\nreturn ${phase.startsWith("direct-key-")}\nend function`,
  `function CheckHomeRecentLive() as Boolean\nreturn ${recentLive}\nend function`,
@@ -83,7 +84,7 @@ if(phase.startsWith("storage-owner-")) {
    assert.deepEqual(marks,phase.endsWith("-red")?["PASS","FAIL","PASS","FAIL","FAIL"]:Array(5).fill("PASS"));
 } else if(overview) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
-   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(20).fill("PASS"));
+   assert.deepEqual(marks,phase==="overview-red"?["FAIL","FAIL","PASS",...Array(6).fill("FAIL")]:Array(25).fill("PASS"));
 } else if(phase.startsWith("direct-key-")) {
    const marks=[...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]);
    assert.deepEqual(marks,Array(6).fill(phase.endsWith("-red")?"FAIL":"PASS"));

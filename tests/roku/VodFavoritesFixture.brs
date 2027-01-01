@@ -797,6 +797,20 @@ sub ExerciseHomeOverview()
     valid=false
     if overview then valid=m.gridArea.children.Count()=2 and m.overviewPosters<=10 and OverviewVisibleFrameCount(m.gridArea)=1
     check_value("Actual renderer presents two bounded rows and one focus",true,valid)
+    if CheckOverviewHero() and overview
+        heroTitle=invalid : heroArtwork=invalid
+        for each visual in m.gridArea.children[0].children
+            if visual.id="homeOverviewHeroTitle" then heroTitle=visual
+            if visual.id="homeOverviewHeroArtwork" then heroArtwork=visual
+        end for
+        heroValid=false
+        if heroTitle<>invalid then heroValid=heroTitle.text="Chapter"
+        check_value("Home hero presents the first actual continuing title",true,heroValid)
+        heroValid=false
+        if heroArtwork<>invalid then heroValid=heroArtwork.width=400 and heroArtwork.height=160
+        check_value("Home hero uses panorama artwork within the presentation band",true,heroValid)
+        check_value("Home hero reserves its band before actionable rows",true,m.gridArea.children[1].translation[1]>=468 and OverviewVisibleFrameCount(m.gridArea)=1)
+    end if
     valid=false
     if overview
         before=m.overviewPosters
@@ -849,6 +863,15 @@ sub ExerciseHomeOverview()
     HandleRemoteKey("down")
     HandleRemoteKey("down")
     check_value("Down browses to last real Live row without tuning",true,m.homeOverview.rowIndex=4 and m.tunes=0)
+    if CheckOverviewHero()
+        heroTitle=invalid
+        for each visual in m.gridArea.children[0].children
+            if visual.id="homeOverviewHeroTitle" then heroTitle=visual
+        end for
+        heroValid=false
+        if heroTitle<>invalid then heroValid=heroTitle.text=SafeStr(m.homeOverview.rows[m.homeOverview.topRow].cards[0].item.name)
+        check_value("Scrolling updates hero to the current visible row without tuning",true,heroValid and m.tunes=0)
+    end if
     HandleRemoteKey("OK")
     check_value("Explicit overview Live selection enters existing native shelf only once",true,m.tunes=1 and m.player.visible and IsHomeShelf("recent-live") and m.homeOverviewReturn<>invalid)
     check_value("Active direct Live preserves overview return owner",true,not RestoreHomeOverview() and m.homeOverviewReturn<>invalid)
@@ -879,6 +902,9 @@ sub ExerciseHomeOverview()
         valid=m.opened=invalid and m.tunes=1
     end if
     check_value("Retired overview scope never opens prior content",true,valid)
+    if CheckOverviewHero()
+        check_value("Empty replacement scope removes previous hero and focus",true,m.gridArea.children.Count()=0 and m.region="cats")
+    end if
 end sub
 
 sub ExerciseOverviewReads()
