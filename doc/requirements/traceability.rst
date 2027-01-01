@@ -4416,3 +4416,37 @@ persistencia por ámbito, restauración y restricciones; comprobar que
 no sólo se modifica un indicador. SER-01/02 y VID-05: comprobar imagen
 del capítulo y control efectivo en siguiente corte. No atribuir estas
 observaciones a cambios posteriores ni alterar el laboratorio.
+
+Continuidad UX/UI posterior a LAB-0061
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La observación de Dirección sobre 2.0.104 mantiene CAT-02/03 como P0:
+la pantalla visible y el teclado no acreditan resultados efectivos.
+Se conserva el texto original de consulta y se permite un solo intento
+normalizado cuando ambos grupos válidos están vacíos. Errores,
+resultados parciales, restricciones y propietarios retirados no
+autorizan ese intento. La búsqueda real y la apertura de fichas
+requieren comprobación con el proveedor y el Roku físico.
+
+* VID-05, SER-01/02 y RES-01: la continuación automática no solicita
+  confirmación; el control manual usa la ruta de reproducción del
+  episodio. Se conservan identidad, ámbito y cancelación al cambiar
+  de temporada. La acción de continuar en serie sólo usa episodios
+  identificados en temporadas ya admitidas.
+* CAT-01, UX-02/04/05 y HOME-01: ficha de película con información y
+  acciones a la izquierda y arte o video retenido a la derecha;
+  estrella sin texto permanente. Episodios sin miniatura propia usan
+  una tarjeta compacta. El inicio proyecta progreso y panorama sólo
+  cuando existen datos válidos del título y ámbito.
+* SET-01/02: categorías con iconos y filas separadas de nombre y valor
+  actual; los controles conservan sus operaciones existentes.
+* SEC-01, AUD-01/02 y SUB-02: preferencias de pistas identificadas
+  sólo mediante datos confirmados y ámbito válido. No se conservan
+  URLs ni identificadores temporales de pistas.
+
+Los resultados dirigidos son técnicos, no aceptación visual o de
+reproducción. Persisten la comprobación de audio audible, subtítulos
+visibles, búsqueda, continuidad, foco, datos de temporada no cargados
+y fuentes reales de arte y recomendaciones. No se incorporan
+capturas privadas ni datos del proveedor. Mantener LAB-0061 y sus
+resultados históricos sin cambios.

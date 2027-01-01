@@ -3047,3 +3047,17 @@ Conservar LAB-0060 en HOLD, sin instalación ni admisión. El commit
 38b32c8d incorpora las ocho invocaciones al oráculo explícito de
 entrada, conservando comprobaciones de orden y fallo temprano.
 La versión sucesora no reutiliza 2.0.103.
+
+Directiva UX/UI posterior a LAB-0061
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En el alcance existente de CAT-02/03, VID-05, SER-01/02, RES-01,
+HOME-01, SET-01/02, UX-02/04/05 y SEC-01 se coordinan búsqueda,
+continuación automática, fichas, Inicio, Ajustes y progreso. Los
+responsables de Roku, SceneGraph, Catálogo, Video y Calidad conservan
+sus contratos y revisiones independientes. Consultar la
+:doc:`../requirements/traceability` para límites y criterios pendientes.
+
+La construcción de un candidato no cierra la cualificación. Mantener
+los hallazgos físicos abiertos hasta repetir los recorridos con el
+corte y dispositivo identificados. Las capturas se conservan privadas.
