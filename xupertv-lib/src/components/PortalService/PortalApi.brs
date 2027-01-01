@@ -19,17 +19,30 @@ function Api_PortalHeaders(k as Object) as Object
 end function
 function Api_OpTask(op as String, args as Object) as Dynamic
     k = v4a21()
-    if k = invalid then return invalid
+    if k = invalid
+        if op = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"portal",result:"config_unavailable"})
+        return invalid
+    end if
     body = v4a32(op, args)
-    if body = "" then return invalid
+    if body = ""
+        if op = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"portal",result:"body_unavailable"})
+        return invalid
+    end if
     urls = Api_BuildPortalUrls(op, k)
-    if urls.Count() = 0 then return invalid
+    if urls.Count() = 0
+        if op = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"portal",result:"route_unavailable"})
+        return invalid
+    end if
     t = createObject("roSGNode", "PortalRequestTask")
-    if t = invalid then return invalid
+    if t = invalid
+        if op = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"portal",result:"task_unavailable"})
+        return invalid
+    end if
     t.url     = urls[0]
     t.urls    = urls
     t.headers = Api_PortalHeaders(k)
     t.body    = body
+    if op = "search" then print "XPR_SEARCH_TRACE " + FormatJson({stage:"portal",result:"task_prepared"})
     return t
 end function
 function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic

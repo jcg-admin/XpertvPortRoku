@@ -17,8 +17,14 @@ end sub
 function TakeOwnedSearchTask(event as Object) as Boolean
     if m.NAV[m.navIdx].id <> "search" then return false
     sender = event.GetRoSGNode()
-    if sender = invalid or m.searchTask = invalid then return false
-    if not m.searchTask.IsSameNode(sender) then return false
+    if sender = invalid or m.searchTask = invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"retired_owner"})
+        return false
+    end if
+    if not m.searchTask.IsSameNode(sender)
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"retired_owner"})
+        return false
+    end if
     if SearchViewContextChanged()
         ClearRetiredSearchView()
         return false
@@ -122,10 +128,12 @@ end function
 sub LoadSearchPage(page as Integer)
     if m.searchViewScopeBound = true
         if SearchViewContextChanged()
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"request",result:"context_changed"})
             ClearRetiredSearchView()
             return
         end if
         if m.searchViewCatalogContext = invalid
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"request",result:"context_unavailable"})
             FinishSearchPageFailure(page, "operation_unavailable")
             return
         end if
@@ -136,12 +144,14 @@ sub LoadSearchPage(page as Integer)
     if m.searchAlternateQuery <> invalid then wireQuery = m.searchAlternateQuery
     m.searchTask = CreateSearchRequestOwner(wireQuery, page, m.searchViewScope, m.searchViewCatalogContext)
     if m.searchTask = invalid
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"request",result:"owner_unavailable"})
         FinishSearchPageFailure(page, "operation_unavailable") : return
     end if
     searchTask = m.searchTask
     responseObserved = searchTask.ObserveField("rawResp", "OnSearchResp")
     errorObserved = searchTask.ObserveField("error", "OnSearchErr")
     if responseObserved <> true or errorObserved <> true
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"request",result:"observer_failed"})
         m.searchTask = invalid
         searchTask.UnobserveField("rawResp")
         searchTask.UnobserveField("error")
@@ -149,6 +159,7 @@ sub LoadSearchPage(page as Integer)
         FinishSearchPageFailure(page, "operation_unavailable")
         return
     end if
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"request",result:"dispatched",page:page})
     searchTask.control = "RUN"
     if page > 1 or m.searchPartialPageAdvanced = true then RenderHeader()
 end sub
@@ -160,12 +171,22 @@ sub OnSearchResp(event as Object)
     data = Api_ParseOp(event.GetData())
     ' La lectura del sobre puede notificar renovación del Portal.
     ' Una respuesta no tiene autoridad después de cambiar su contexto.
-    if m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search" then return
+    if m.searchTask <> invalid or m.NAV[m.navIdx].id <> "search"
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"successor_present"})
+        return
+    end if
     if SearchViewContextChanged()
+        print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"context_changed"})
         ClearRetiredSearchView()
         return
     end if
     admission = ResolveSearchPageAdmission(data, page, m.rawItems, m.searchPartialPageAdvanced = true)
+    resourceGroup = false : seriesGroup = false
+    if Type(data) = "roAssociativeArray"
+        resourceGroup = data.DoesExist("resourceResult")
+        seriesGroup = data.DoesExist("seriesResult")
+    end if
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:admission.state,page:page,resourceGroup:resourceGroup,seriesGroup:seriesGroup})
     if admission.state = "invalid"
         FinishSearchPageFailure(page, admission.detail)
         return
@@ -182,6 +203,7 @@ sub OnSearchResp(event as Object)
             alternate = LCase(alternate)
             if alternate <> m.searchQuery
                 m.searchAlternateQuery = alternate
+                print "XPR_SEARCH_TRACE " + FormatJson({stage:"admission",result:"alternate"})
                 LoadSearchPage(1)
                 return
             end if
@@ -196,7 +218,10 @@ sub OnSearchResp(event as Object)
     m.searchPartialPageAdvanced = admission.partialAdvanced
     if admission.state = "partial"
         if admission.replace then m.searchPage = 0
-        if admission.changed then ApplyVodFilter(not admission.replace)
+        if admission.changed
+            ApplyVodFilter(not admission.replace)
+            print "XPR_SEARCH_TRACE " + FormatJson({stage:"grid",result:"published",rawCount:m.rawItems.Count(),visibleCount:m.items.Count()})
+        end if
         FinishSearchPageFailure(page, admission.detail)
         if admission.changed then RenderGrid()
         return
@@ -204,6 +229,7 @@ sub OnSearchResp(event as Object)
     m.searchPage = admission.acceptedPage
     m.searchPageFailed = false
     ApplyVodFilter(not admission.replace)
+    print "XPR_SEARCH_TRACE " + FormatJson({stage:"grid",result:"published",rawCount:m.rawItems.Count(),visibleCount:m.items.Count()})
     RenderHeader() : RenderCategories() : RenderGrid()
 end sub
 
