@@ -82,6 +82,7 @@ function ApplyVodMiniViewport() as Object
         m.spinner.control = "stop"
     end if
     if m.playbackStatus <> invalid then m.playbackStatus.visible = false
+    if m.vodBufferingLabel <> invalid then m.vodBufferingLabel.visible = false
     if m.liveStatus <> invalid then m.liveStatus.visible = false
     return rect
 end function

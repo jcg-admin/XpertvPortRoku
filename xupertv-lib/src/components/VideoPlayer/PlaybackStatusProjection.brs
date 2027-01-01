@@ -30,11 +30,30 @@ sub SetPlaybackUiState(state as String)
             end if
         end if
     end if
+    percentage = invalid
+    notice = m.vodBufferingNotice
+    if state = "buffering" and notice <> invalid and m.video <> invalid
+        if m.videoBufferingHasNoticeEpoch = true and m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "buffering" and (m.vodPlaybackState = "PLAYBACK_LOADING" or m.vodPlaybackState = "PLAYBACK_PLAYING")
+            if notice.renderer.IsSameNode(m.video) and notice.epoch = m.video.playbackNoticeEpoch and notice.generation = m.vodGen and notice.attempt = m.audioMenuPlaybackSerial
+                if notice.contentId = SafeStr(m.top.vodContentId) and notice.seriesId = SafeStr(m.top.vodSeriesContentId)
+                    percentage = notice.percentage
+                end if
+            end if
+        end if
+    end if
+    if percentage = invalid then m.vodBufferingNotice = invalid
+    if m.vodBufferingLabel <> invalid
+        m.vodBufferingLabel.text = ""
+        if pendingOwnedSeek and percentage <> invalid then m.vodBufferingLabel.text = "Carga " + percentage.ToStr() + "%"
+    end if
     status = ""
     if state = "loading"
         status = "Preparando reproducción…"
     else if state = "buffering"
-        if not pendingOwnedSeek then status = "Cargando contenido…"
+        if not pendingOwnedSeek
+            status = "Cargando contenido…"
+            if percentage <> invalid then status = status + " " + percentage.ToStr() + "%"
+        end if
     else if state = "recovering"
         status = "Probando otra fuente…"
     else if state = "timeout"
@@ -55,6 +74,9 @@ end sub
 
 sub RefreshPlaybackForeground()
     mode = m.top.displayMode
+    if m.vodBufferingLabel <> invalid
+        m.vodBufferingLabel.visible = mode = "fullscreen" and m.osdMode = "vod" and m.menuOpen <> true and m.playbackUiState = "buffering" and m.vodBufferingLabel.text <> ""
+    end if
     if mode = "vod-mini"
         if m.spinner <> invalid
             m.spinner.visible = false
@@ -78,4 +100,31 @@ sub RefreshPlaybackForeground()
         secondaryEligible = mode = "fullscreen" and hasNotice
         m.liveStatus.visible = secondaryEligible and not menuOwnsForeground and not primaryVisible
     end if
+end sub
+
+sub OnVideoBufferingStatus(event as Object)
+    ' El porcentaje describe la fase de carga, no un tramo del contenido.
+    if m.videoBufferingHasNoticeEpoch <> true or m.video = invalid then return
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.video) then return
+    info = event.GetInfo()
+    if info = invalid or info.playbacknoticeepoch <> m.video.playbackNoticeEpoch then return
+    if m.osdMode <> "vod" or m.vodSourceInstalled <> true or m.video.content = invalid or m.video.state <> "buffering" then return
+    if m.vodPlaybackState <> "PLAYBACK_LOADING" and m.vodPlaybackState <> "PLAYBACK_PLAYING" then return
+    if SafeStr(m.rendererVodTitle) = "" or SafeStr(m.rendererVodTitle) <> SafeStr(m.top.vodContentId) or SafeStr(m.rendererVodSeries) <> SafeStr(m.top.vodSeriesContentId) then return
+    data = event.GetData()
+    actual = m.video.bufferingStatus
+    ' Una notificación que ya no representa el campo observado no cambia UI.
+    if FormatJson(data) <> FormatJson(actual) then return
+    m.vodBufferingNotice = invalid
+    if Type(data) = "roAssociativeArray"
+        value = data.percentage
+        kind = LCase(Type(value))
+        if kind = "integer" or kind = "roint" or kind = "longinteger" or kind = "rolonginteger"
+            if value >= 0 and value <= 100
+                m.vodBufferingNotice = {renderer:sender,epoch:info.playbacknoticeepoch,generation:m.vodGen,attempt:m.audioMenuPlaybackSerial,contentId:SafeStr(m.top.vodContentId),seriesId:SafeStr(m.top.vodSeriesContentId),percentage:value}
+            end if
+        end if
+    end if
+    if m.playbackUiState = "buffering" then SetPlaybackUiState("buffering")
 end sub

@@ -38,7 +38,7 @@ const rebuffer = phase.startsWith("rebuffer-");
 const percent = phase === "percentage-green";
 const parts = [
   `function CheckBufferingPercentage() as Boolean\nreturn ${percent}\nend function`,
-  ...(percent ? [player.includes("sub OnVideoBufferingStatus(") ? routine(player, "OnVideoBufferingStatus") : "sub OnVideoBufferingStatus(event as Object)\nend sub"] : []),
+  ...(percent ? [player.includes("sub OnVideoBufferingStatus(") ? routine(player, "OnVideoBufferingStatus") : "sub OnVideoBufferingStatus(event as Object)\nend sub", routine(read("components/VideoPlayer/VideoPlayer.brs"), "ObserveVideoRenderer")] : []),
   `function CheckEstablishedRebuffer() as Boolean\nreturn ${rebuffer}\nend function`,
   ...(phases || menu || foreground ? [routine(playerMenu, "OpenPlayerMenu"), routine(playerMenu, "ClosePlayerMenu"),
     "sub RenderPlayerMenu()\nend sub", "sub RetireOsdTimer()\nend sub",
@@ -79,7 +79,7 @@ try {
   if (foreground) expected.push(...(phase === "foreground-red"
     ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")));
   if (rebuffer) expected.push("PASS", "PASS", phase === "rebuffer-red" ? "FAIL" : "PASS", ...Array(6).fill("PASS"));
-  if (percent) expected.push(...Array(12).fill("PASS"));
+  if (percent) expected.push(...Array(17).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((state) => state === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);

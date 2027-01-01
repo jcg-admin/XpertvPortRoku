@@ -221,7 +221,7 @@ sub CheckOwnedBufferingPercentage()
     m.video.bufferingStatus = {percentage:81}
     BufferNotice({percentage:81},8)
     check_value("Old epoch cannot project a new percentage", "Cargando contenido… 0%", m.playbackStatus.message)
-    BufferNotice({percentage:81},9,{identity:"retired"})
+    BufferNotice({percentage:81},9,{identity:"retired",IsSameNode:SameBufferNode})
     check_value("Foreign renderer cannot project a new percentage", "Cargando contenido… 0%", m.playbackStatus.message)
     m.video.bufferingStatus = {percentage:101}
     BufferNotice({percentage:101},9)
@@ -245,7 +245,35 @@ sub CheckOwnedBufferingPercentage()
     m.videoBufferingHasNoticeEpoch = false
     BufferNotice({percentage:55},9)
     check_value("Legacy observer without epoch never projects percentage", "Cargando contenido…", m.playbackStatus.message)
+    m.videoBufferingHasNoticeEpoch = true
+    m.video.bufferingStatus = {percentage:55}
+    BufferNotice({percentage:55},9)
+    m.video.bufferingStatus = invalid
+    BufferNotice(invalid,9)
+    check_value("Invalid completion report clears previously owned percentage", "Cargando contenido…", m.playbackStatus.message)
     m.video.state = "playing"
     SetPlaybackUiState("playing")
     check_value("Completion clears loading label and spinner", true, not m.vodBufferingLabel.visible and not m.spinner.visible and m.playbackStatus.message = "")
+    renderer = {playbackNoticeEpoch:9,bufferingStatus:invalid,HasField:BufferHasField,ObserveField:BufferObserve,observed:{},rejected:false}
+    check_value("Optional buffering observer wires contextual field", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = true and renderer.observed.bufferingStatus = "context")
+    renderer.rejected = true
+    renderer.observed = {}
+    check_value("Rejected buffering observer never uses legacy fallback", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = false and renderer.observed.bufferingStatus = "rejected")
+    renderer.Delete("bufferingStatus")
+    renderer.observed = {}
+    check_value("Absent buffering field does not block renderer state", true, ObserveVideoRenderer(renderer) and m.videoBufferingHasNoticeEpoch = false and renderer.observed.bufferingStatus = invalid)
+    check_value("Observer rejection leaves renderer state contextual", true, m.videoStateHasNoticeEpoch = true and renderer.observed.state = "context")
 end sub
+
+function BufferHasField(key as String) as Boolean
+    return m.DoesExist(key)
+end function
+function BufferObserve(field as String, callback as String, context = invalid as Dynamic) as Boolean
+    if field = "bufferingStatus" and m.rejected
+        m.observed[field] = "rejected"
+        return false
+    end if
+    m.observed[field] = "legacy"
+    if context <> invalid then m.observed[field] = "context"
+    return true
+end function

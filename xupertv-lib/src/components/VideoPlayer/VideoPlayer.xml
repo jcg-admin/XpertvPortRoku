@@ -291,5 +291,9 @@
     <Group id="playerMenu" visible="false" />
     <LoadingIndicator id="spinner" translation="[920, 500]" spinnerSize="80" clippingRect="[0, 0, 80, 80]" visible="false" />
     <PlaybackStatusOverlay id="playbackStatus" translation="[720, 604]" visible="false" />
+    <Label id="vodBufferingLabel" translation="[840, 604]" width="240" height="36"
+      horizAlign="center" vertAlign="center" color="0xF8FAFCFF" visible="false">
+      <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+    </Label>
   </children>
 </component>
